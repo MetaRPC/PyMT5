@@ -223,7 +223,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить тип ордера
 for order in data.opened_orders:
     if order.type == pb2.BMT5_ORDER_TYPE_BUY_LIMIT:
-        print(f"Buy Limit order: {order.ticket}")
+        print(f"Ордер Buy Limit: {order.ticket}")
 ```
 
 ### `BMT5_ENUM_ORDER_STATE` (для поля `OpenedOrderInfo.state`)
@@ -250,7 +250,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить состояние ордера
 for order in data.opened_orders:
     if order.state == pb2.BMT5_ORDER_STATE_PLACED:
-        print(f"Order {order.ticket} is active")
+        print(f"Ордер {order.ticket} активен")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE_FILLING` (для поля `OpenedOrderInfo.type_filling`)
@@ -271,7 +271,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить тип исполнения
 for order in data.opened_orders:
     if order.type_filling == pb2.BMT5_ORDER_FILLING_FOK:
-        print(f"Order {order.ticket} uses Fill-or-Kill")
+        print(f"Ордер {order.ticket} использует Fill-or-Kill")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE_TIME` (для поля `OpenedOrderInfo.type_time`)
@@ -292,7 +292,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить тип срока действия
 for order in data.opened_orders:
     if order.type_time == pb2.BMT5_ORDER_TIME_GTC:
-        print(f"Order {order.ticket} is GTC")
+        print(f"Ордер {order.ticket} является GTC")
 ```
 
 ### `BMT5_ENUM_POSITION_TYPE` (для поля `PositionInfo.type`)
@@ -311,7 +311,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить тип позиции
 for pos in data.position_infos:
     if pos.type == pb2.BMT5_POSITION_TYPE_BUY:
-        print(f"Long position: {pos.ticket}")
+        print(f"Длинная позиция: {pos.ticket}")
 ```
 
 ### `BMT5_ENUM_POSITION_REASON` (для поля `PositionInfo.reason`)
@@ -335,7 +335,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить причину позиции
 for pos in data.position_infos:
     if pos.reason == pb2.BMT5_POSITION_REASON_EXPERT:
-        print(f"Position {pos.ticket} opened by EA")
+        print(f"Позиция {pos.ticket} открыта EA")
 ```
 
 ---
@@ -382,17 +382,17 @@ async def main():
             deadline=deadline
         )
 
-        print(f"Pending orders: {len(data.opened_orders)}")
-        print(f"Open positions: {len(data.position_infos)}")
+        print(f"Отложенные ордера: {len(data.opened_orders)}")
+        print(f"Открытые позиции: {len(data.position_infos)}")
 
         # Показать позиции
         for pos in data.position_infos:
-            print(f"Position #{pos.ticket} {pos.symbol}: "
+            print(f"Позиция #{pos.ticket} {pos.symbol}: "
                   f"{pos.volume} lots @ {pos.price_open}, P/L: ${pos.profit:.2f}")
 
         # Показать ордера
         for order in data.opened_orders:
-            print(f"Order #{order.ticket} {order.symbol}: "
+            print(f"Ордер #{order.ticket} {order.symbol}: "
                   f"{order.volume_initial} lots @ {order.price_open}")
 
     finally:
@@ -414,9 +414,9 @@ async def get_opened_summary(account: MT5Account) -> dict:
         "total_count": len(data.opened_orders) + len(data.position_infos)
     }
 
-    print(f"[OK] Pending orders: {summary['orders_count']}")
-    print(f"[OK] Open positions: {summary['positions_count']}")
-    print(f"[OK] Total: {summary['total_count']}")
+    print(f"[OK] Отложенные ордера: {summary['orders_count']}")
+    print(f"[OK] Открытые позиции: {summary['positions_count']}")
+    print(f"[OK] Всего: {summary['total_count']}")
 
     return summary
 
@@ -433,13 +433,13 @@ async def get_total_profit(account: MT5Account) -> float:
 
     total_profit = sum(pos.profit for pos in data.position_infos)
 
-    print(f"Total floating P/L: ${total_profit:+.2f}")
+    print(f"Общий плавающий P/L: ${total_profit:+.2f}")
     return total_profit
 
 # Использование:
 profit = await get_total_profit(account)
 if profit < 0:
-    print(f"[WARNING] Account in loss: ${profit:.2f}")
+    print(f"[WARNING] Счёт в убытке: ${profit:.2f}")
 ```
 
 ### 4) Найти позиции по символу
@@ -457,7 +457,7 @@ async def get_positions_by_symbol(
         if pos.symbol == symbol
     ]
 
-    print(f"[OK] Found {len(positions)} position(s) for {symbol}")
+    print(f"[OK] Найдено {len(positions)} позиций по {symbol}")
     return positions
 
 # Использование:
@@ -474,11 +474,11 @@ async def display_positions(account: MT5Account):
     data = await account.opened_orders()
 
     if not data.position_infos:
-        print("[INFO] No open positions")
+        print("[INFO] Нет открытых позиций")
         return
 
     print(f"\n{'='*80}")
-    print(f"OPEN POSITIONS ({len(data.position_infos)})")
+    print(f"ОТКРЫТЫЕ ПОЗИЦИИ ({len(data.position_infos)})")
     print(f"{'='*80}")
     print(f"{'Ticket':<12} {'Symbol':<10} {'Volume':<8} {'Price':<10} {'Current':<10} {'Profit':<12}")
     print(f"{'-'*80}")
@@ -521,10 +521,10 @@ async def monitor_opened(account: MT5Account, interval: float = 5.0):
                 closed_items = previous_tickets - current_tickets
 
                 for item_type, ticket in new_items:
-                    print(f"[+] New {item_type}: #{ticket}")
+                    print(f"[+] Новый {item_type}: #{ticket}")
 
                 for item_type, ticket in closed_items:
-                    print(f"[-] Closed {item_type}: #{ticket}")
+                    print(f"[-] Закрыт {item_type}: #{ticket}")
 
             previous_tickets = current_tickets
 
@@ -552,7 +552,7 @@ async def get_worst_positions(account: MT5Account, limit: int = 5):
 
     worst = sorted_positions[:limit]
 
-    print(f"\nWorst {limit} positions:")
+    print(f"\nХудшие {limit} позиций:")
     for i, pos in enumerate(worst, 1):
         print(f"{i}. #{pos.ticket} {pos.symbol}: ${pos.profit:+.2f}")
 
@@ -575,15 +575,15 @@ async def has_position_for_symbol(
     has_pos = any(pos.symbol == symbol for pos in data.position_infos)
 
     if has_pos:
-        print(f"[OK] Position found for {symbol}")
+        print(f"[OK] Позиция найдена по {symbol}")
     else:
-        print(f"[INFO] No position for {symbol}")
+        print(f"[INFO] Нет позиции по {symbol}")
 
     return has_pos
 
 # Использование:
 if not await has_position_for_symbol(account, "EURUSD"):
-    print("Can open new EURUSD position")
+    print("Можно открыть новую позицию EURUSD")
 ```
 
 ---

@@ -1,374 +1,369 @@
-# MT5Service - Mid-Level API Overview
+# MT5Service - Descripción general de la API de nivel intermedio
 
 ---
 
-## ⚠️ Critical Understanding
+## ⚠️ Concepto fundamental
 
-**MT5Service is an architectural middleware** - it sits between MT5Account (gRPC protobuf) and MT5Sugar (business logic).
+**MT5Service es un middleware arquitectónico**: se sitúa entre MT5Account (gRPC protobuf) y MT5Sugar (lógica de negocio).
 
-### Three-Layer Architecture:
+### Arquitectura de tres capas
 
-```text
+```
 ┌──────────────────────────────────────────────────────────┐
-│ MT5Sugar  —  HIGH                                        │
-│ Business logic, ready patterns, one-line operations      │
+│ MT5Sugar — ALTO                                          │
+│ Lógica de negocio, patrones listos para usar,            │
+│ operaciones de una sola línea                            │
 └────────────────────┬─────────────────────────────────────┘
-                     │  uses Service methods
+                     │ Utiliza métodos de Service
                      ▼
 ┌──────────────────────────────────────────────────────────┐
-│ MT5Service  —  MID     ← you are here                    │
-│ Unpacks protobuf into dataclasses                        │
-│ (some methods add value, some are pass-through)          │
+│ MT5Service — MEDIO ← estás aquí                          │
+│ Desempaqueta protobuf en dataclasses                     │
+│ (algunos métodos añaden valor, otros son de paso directo)│
 └────────────────────┬─────────────────────────────────────┘
-                     │  calls Account methods
+                     │ Llama a métodos de Account
                      ▼
 ┌──────────────────────────────────────────────────────────┐
-│ MT5Account  —  LOW                                       │
-│ Direct gRPC calls, returns protobuf Data objects         │
+│ MT5Account — BAJO                                        │
+│ Llamadas gRPC directas, devuelve objetos Data de protobuf│
 └────────────────────┬─────────────────────────────────────┘
-                     │  gRPC
+                     │ gRPC
                      ▼
-                     MT5 Terminal
+                  MT5 Terminal
 ```
 
-### Value Reality Check
+### Evaluación real del valor
 
-**Not all MT5Service methods add the same value:**
+**No todos los métodos de MT5Service aportan el mismo valor:**
 
-- ✅ **HIGH/VERY HIGH value** - Complex protobuf unpacking + dataclass conversion
+- ✅ **Valor ALTO/MUY ALTO**: desempaquetado complejo de protobuf + conversión a dataclasses.
+- ⚪ **Valor MEDIO/BAJO**: extracción sencilla de campos de protobuf.
+- ⚪ **SIN valor**: paso directo (`return await account.method()` o `yield data`).
 
-- ⚪ **MEDIUM/LOW value** - Simple protobuf field extraction
-
-- ⚪ **NONE value** - Direct pass-through (`return await account.method()` or `yield data`)
-
-**Key insight:** MT5Service exists primarily for **MT5Sugar's architectural needs**. For direct usage, evaluate each method's actual processing value.
+**Idea clave:** MT5Service existe principalmente para satisfacer las necesidades arquitectónicas de **MT5Sugar**. Para el uso directo, evalúa el procesamiento que realmente realiza cada método.
 
 ---
 
-## Quick Navigation - Section Overviews
+## Navegación rápida: descripción general de las secciones
 
-### [1. Account Information](./1.%20Account_Information.md)
+### 1. Información de la cuenta
 
-**4 methods** - Account balance/equity/margin/leverage
+**4 métodos**: saldo, patrimonio, margen y apalancamiento de la cuenta.
 
-- ✅ 1 HIGH value: `get_account_summary()` - aggregates 5 RPC calls + datetime conversion
+- ✅ 1 método de valor ALTO: `get_account_summary()` — combina 5 llamadas RPC + conversión de fechas y horas.
+- ⚪ 3 métodos SIN valor: wrappers sencillos de paso directo, utilizados para mantener la coherencia arquitectónica.
 
-- ⚪ 3 NONE value: Simple pass-through wrappers for architectural consistency
+### 2. Información de los símbolos
 
-### [2. Symbol Information](./2.%20Symbol_Information.md)
+**13 métodos**: propiedades de los símbolos, cotizaciones y condiciones de negociación.
 
-**13 methods** - Symbol properties, quotes, trading conditions
+- ✅ 9 métodos aportan valor: MT5Account devuelve datos protobuf que necesitan desempaquetarse (desde MUY ALTO hasta BAJO).
+- ⚪ 4 métodos SIN valor: paso directo para mantener la coherencia arquitectónica.
 
-- ✅ 9 methods have value - MT5Account returns protobuf Data that needs unpacking (VERY HIGH to LOW)
-- ⚪ 4 methods NONE value - Direct pass-through for architectural consistency
+### 3. Posiciones y órdenes
 
-### [3. Positions & Orders](./3.%20Positions_Orders.md)
+**5 métodos**: posiciones abiertas, órdenes pendientes e historial.
 
-**5 methods** - Open positions, pending orders, history
+- ✅ 1 método de valor MEDIO: `get_opened_tickets()` — convierte protobuf repeated en listas de Python.
+- ⚪ 1 método de valor BAJO: desempaquetado sencillo.
+- ⚪ 3 métodos SIN valor: paso directo.
 
-- ✅ 1 MEDIUM value: `get_opened_tickets()` - converts protobuf repeated → Python lists
+### 4. Profundidad de mercado
 
-- ⚪ 1 LOW value: Simple unpacking
+**3 métodos**: cotizaciones de nivel II y libro de órdenes (DOM).
 
-- ⚪ 3 NONE value: Direct pass-through
+- ✅ 1 método de valor ALTO: `get_market_depth()` — convierte protobuf repeated en `List[BookInfo]`.
+- ⚪ 2 métodos de valor MEDIO: desempaquetado sencillo de valores booleanos.
 
-### [4. Market Depth](./4.%20Market_Depth.md)
+### 5. Operaciones de trading
 
-**3 methods** - Level II quotes, order book (DOM)
+**6 métodos**: ejecución de órdenes y cálculos de margen.
 
-- ✅ 1 HIGH value: `get_market_depth()` - converts protobuf repeated → List[BookInfo]
+- ✅ 1 método de valor MUY ALTO: `check_order()` — extrae una estructura protobuf profundamente anidada.
+- ✅ 2 métodos de valor ALTO: `place_order()`, `modify_order()` — convierten 10 campos en una dataclass.
+- ⚪ 3 métodos de valor BAJO: extracción sencilla de un solo campo.
 
-- ⚪ 2 MEDIUM value: Simple bool unpacking
+### 6. Métodos de streaming
 
-### [5. Trading Operations](./5.%20Trading_Operations.md)
+**5 generadores asíncronos**: ticks, operaciones y beneficios en tiempo real.
 
-**6 methods** - Order execution, margin calculations
-
-- ✅ 1 VERY HIGH value: `check_order()` - extracts deeply nested protobuf structure
-
-- ✅ 2 HIGH value: `place_order()`, `modify_order()` - flatten 10 fields → dataclass
-
-- ⚪ 3 LOW value: Simple single-field extraction
-
-### [6. Streaming Methods](./6.%20Streaming_Methods.md)
-
-**5 async generators** - Real-time ticks, trades, profits
-
-- ✅ 1 HIGH value: `stream_ticks()` - datetime conversion + dataclass creation
-
-- ⚪ 4 NONE value: Direct pass-through (`yield data`)
+- ✅ 1 método de valor ALTO: `stream_ticks()` — conversión de fechas y creación de dataclasses.
+- ⚪ 4 métodos SIN valor: paso directo (`yield data`).
 
 ---
 
-## All 36 Methods - Grouped by Value
+## Los 36 métodos: clasificación por valor
 
-### ✅ Methods Worth Using Directly
+### ✅ Métodos que merece la pena utilizar directamente
 
-**VERY HIGH Value** (1 method):
+**Valor MUY ALTO** (1 método):
 
-- `check_order()` - Extracts deeply nested `mql_trade_check_result` → OrderCheckResult
+- `check_order()` — extrae `mql_trade_check_result`, una estructura profundamente anidada, y la convierte en `OrderCheckResult`.
 
-**HIGH Value** (7 methods):
+**Valor ALTO** (7 métodos):
 
-- `get_account_summary()` - Aggregates 5 RPC calls + datetime conversion
-- `get_symbol_params_many()` - Aggregates 17 fields + unpacks protobuf list
-- `get_symbol_tick()` - Unix timestamp → datetime + unpacks 8 fields
-- `get_symbol_session_quote()` - 2x protobuf Timestamp → datetime
-- `get_symbol_session_trade()` - 2x protobuf Timestamp → datetime
-- `place_order()` - Flattens 10 protobuf fields → OrderResult dataclass
-- `modify_order()` - Flattens 10 protobuf fields → OrderResult dataclass
-- `get_market_depth()` - Converts protobuf repeated → List[BookInfo] dataclass
-- `stream_ticks()` - Converts protobuf Timestamp → datetime + SymbolTick dataclass
+- `get_account_summary()` — combina 5 llamadas RPC + conversión de fechas y horas.
+- `get_symbol_params_many()` — combina 17 campos + desempaqueta una lista protobuf.
+- `get_symbol_tick()` — convierte una marca de tiempo Unix en `datetime` + desempaqueta 8 campos.
+- `get_symbol_session_quote()` — convierte 2 valores protobuf Timestamp en `datetime`.
+- `get_symbol_session_trade()` — convierte 2 valores protobuf Timestamp en `datetime`.
+- `place_order()` — transforma 10 campos protobuf en una dataclass `OrderResult`.
+- `modify_order()` — transforma 10 campos protobuf en una dataclass `OrderResult`.
+- `get_market_depth()` — convierte protobuf repeated en una dataclass `List[BookInfo]`.
+- `stream_ticks()` — convierte protobuf Timestamp en `datetime` + crea una dataclass `SymbolTick`.
 
-**MEDIUM Value** (3 methods):
+**Valor MEDIO** (3 métodos):
 
-- `get_symbol_margin_rate()` - Unpacks protobuf + creates dataclass
-- `get_opened_tickets()` - Converts protobuf repeated → Python lists
-- `subscribe_market_depth()` - Unpacks `data.opened_successfully` from protobuf
-- `unsubscribe_market_depth()` - Unpacks `data.closed_successfully` from protobuf
+- `get_symbol_margin_rate()` — desempaqueta protobuf + crea una dataclass.
+- `get_opened_tickets()` — convierte protobuf repeated en listas de Python.
+- `subscribe_market_depth()` — extrae `data.opened_successfully` de protobuf.
+- `unsubscribe_market_depth()` — extrae `data.closed_successfully` de protobuf.
 
-### ⚪ Methods with Minimal/No Value
+### ⚪ Métodos con valor mínimo o nulo
 
-**LOW Value** (8 methods) - Simple single-field extraction:
+**Valor BAJO** (8 métodos): extracción sencilla de un solo campo.
 
-- `get_symbols_total()` - Unpacks `data.total`
-- `get_symbol_double()` - Unpacks `data.value`
-- `get_symbol_integer()` - Unpacks `data.value`
-- `get_symbol_string()` - Unpacks `data.value`
-- `get_positions_total()` - Unpacks `data.total_positions`
-- `close_order()` - Unpacks `data.returned_code`
-- `calculate_margin()` - Unpacks `data.margin`
-- `calculate_profit()` - Unpacks `data.profit`
+- `get_symbols_total()` — extrae `data.total`.
+- `get_symbol_double()` — extrae `data.value`.
+- `get_symbol_integer()` — extrae `data.value`.
+- `get_symbol_string()` — extrae `data.value`.
+- `get_positions_total()` — extrae `data.total_positions`.
+- `close_order()` — extrae `data.returned_code`.
+- `calculate_margin()` — extrae `data.margin`.
+- `calculate_profit()` — extrae `data.profit`.
 
-**NONE Value** (18 methods) - Direct pass-through:
+**SIN valor** (18 métodos): paso directo.
 
-- `get_account_double()` - Just calls `account.account_info_double()`
-- `get_account_integer()` - Just calls `account.account_info_integer()`
-- `get_account_string()` - Just calls `account.account_info_string()`
-- `symbol_exist()` - Just calls `account.symbol_exist()`
-- `get_symbol_name()` - Just calls `account.symbol_name()`
-- `symbol_select()` - Just calls `account.symbol_select()`
-- `is_symbol_synchronized()` - Just calls `account.symbol_is_synchronized()`
-- `get_opened_orders()` - Just calls `account.opened_orders()`
-- `get_order_history()` - Just calls `account.order_history()`
-- `get_positions_history()` - Just calls `account.positions_history()`
-- `stream_trade_updates()` - Just `yield data`
-- `stream_position_profits()` - Just `yield data`
-- `stream_opened_tickets()` - Just `yield data`
-- `stream_transactions()` - Just `yield data`
+- `get_account_double()` — simplemente llama a `account.account_info_double()`.
+- `get_account_integer()` — simplemente llama a `account.account_info_integer()`.
+- `get_account_string()` — simplemente llama a `account.account_info_string()`.
+- `symbol_exist()` — simplemente llama a `account.symbol_exist()`.
+- `get_symbol_name()` — simplemente llama a `account.symbol_name()`.
+- `symbol_select()` — simplemente llama a `account.symbol_select()`.
+- `is_symbol_synchronized()` — simplemente llama a `account.symbol_is_synchronized()`.
+- `get_opened_orders()` — simplemente llama a `account.opened_orders()`.
+- `get_order_history()` — simplemente llama a `account.order_history()`.
+- `get_positions_history()` — simplemente llama a `account.positions_history()`.
+- `stream_trade_updates()` — simplemente ejecuta `yield data`.
+- `stream_position_profits()` — simplemente ejecuta `yield data`.
+- `stream_opened_tickets()` — simplemente ejecuta `yield data`.
+- `stream_transactions()` — simplemente ejecuta `yield data`.
 
 ---
 
-## When to Use MT5Service vs MT5Account
+## Cuándo utilizar MT5Service y cuándo MT5Account
 
-### Use MT5Service When:
+### Utiliza MT5Service cuando:
 
-- ✅ Method adds significant value (HIGH/VERY HIGH from list above)
-- ✅ You need cleaner API than protobuf (datetime conversion, dataclasses)
-- ✅ Working with MT5Sugar (architectural requirement)
+- ✅ El método aporta un valor significativo (ALTO/MUY ALTO en la lista anterior).
+- ✅ Necesitas una API más sencilla que protobuf (conversión de fechas y horas, dataclasses).
+- ✅ Trabajas con MT5Sugar (requisito arquitectónico).
 
-### Use MT5Account Directly When:
+### Utiliza MT5Account directamente cuando:
 
-- Method has NONE/LOW value (direct pass-through or simple unpacking)
-- Need full control over protobuf structures
-- Performance critical (avoid extra layer)
-- Method not available in MT5Service
+- El método tiene un valor NULO/BAJO (paso directo o desempaquetado sencillo).
+- Necesitas un control total sobre las estructuras protobuf.
+- El rendimiento es crítico (para evitar una capa adicional).
+- El método no está disponible en MT5Service.
 
-**Access MT5Account from MT5Service:**
+**Acceder a MT5Account desde MT5Service:**
 
-```python
+```
 account = service.get_account()
-# Now call low-level methods directly
+# Ahora puedes llamar directamente a los métodos de bajo nivel
 ```
 
 ---
 
-## Usage Pattern
+## Patrón de uso
 
-```python
+```
 import asyncio
 from uuid import uuid4
-from MetaRpcMT5 import MT5Account  # Low-level gRPC client
-from pymt5.mt5_service import MT5Service  # Mid-level wrapper
+from MetaRpcMT5 import MT5Account  # Cliente gRPC de bajo nivel
+from pymt5.mt5_service import MT5Service  # Wrapper de nivel intermedio
 from MetaRpcMT5 import mt5_term_api_account_information_pb2 as account_info_pb2
 
+
 async def main():
-    # 1. Create MT5Account (low-level gRPC client)
+    # 1. Crear MT5Account (cliente gRPC de bajo nivel)
     account = MT5Account(
-        user=12345678,  # MT5 login number
+        user=12345678,  # Número de login de MT5
         password="password",
-        grpc_server="mt5.mrpc.pro:443",  # default "mt5.mrpc.pro:443"
-        id_=uuid4()  # optional UUID for terminal instance
+        grpc_server="mt5.mrpc.pro:443",  # Predeterminado: "mt5.mrpc.pro:443"
+        id_=uuid4()  # UUID opcional para la instancia del terminal
     )
 
-    # 2. Connect to MT5 server
+    # 2. Conectarse al servidor de MT5
     await account.connect_by_server_name(
-        server_name="MetaQuotes-Demo",  # MT5 broker server/cluster name
-        base_chart_symbol="EURUSD",  # symbol for chart initialization
+        server_name="MetaQuotes-Demo",  # Nombre del servidor/clúster del bróker de MT5
+        base_chart_symbol="EURUSD",  # Símbolo para inicializar el gráfico
         timeout_seconds=120
     )
 
-    # 3. Wrap in MT5Service (mid-level)
+    # 3. Envolver en MT5Service (nivel intermedio)
     service = MT5Service(account)
 
-    # 4. Use HIGH-value methods
+    # 4. Utilizar métodos de valor ALTO
     summary = await service.get_account_summary()
-    print(f"Balance: ${summary.balance:.2f}, Equity: ${summary.equity:.2f}")
+    print(f"Saldo: ${summary.balance:.2f}, Patrimonio: ${summary.equity:.2f}")
 
-    # 5. For NONE-value methods, consider calling Account directly
-    # Instead of: balance = await service.get_account_double(account_info_pb2.ACCOUNT_BALANCE)
-    # Direct call: balance = await account.account_info_double(account_info_pb2.ACCOUNT_BALANCE)
+    # 5. Para los métodos SIN valor, considera llamar directamente a Account
+    # En lugar de: balance = await service.get_account_double(account_info_pb2.ACCOUNT_BALANCE)
+    # Llamada directa: balance = await account.account_info_double(account_info_pb2.ACCOUNT_BALANCE)
 
-    # 6. Close connection when done
+    # 6. Cerrar la conexión cuando hayas terminado
     await account.disconnect()
+
 
 asyncio.run(main())
 ```
 
 ---
 
-## Complete Method Index
+## Índice completo de métodos
 
-### 1. Account Information (4 methods)
+### 1. Información de la cuenta (4 métodos)
 
-**Overview:** [Account_Information.md](./1.%20Account_Information.md)
+**Descripción general:** Account_Information.md
 
-| Method | Value | What It Does |
-|--------|-------|--------------|
-| `get_account_summary()` | ✅ HIGH | Aggregates 5 RPC calls + datetime conversion |
-| `get_account_double()` | ⚪ NONE | Pass-through: `return await account.account_info_double()` |
-| `get_account_integer()` | ⚪ NONE | Pass-through: `return await account.account_info_integer()` |
-| `get_account_string()` | ⚪ NONE | Pass-through: `return await account.account_info_string()` |
-
----
-
-### 2. Symbol Information (13 methods)
-
-**Overview:** [Symbol_Information.md](./2.%20Symbol_Information.md)
-
-| Method | Value | What It Does |
-|--------|-------|--------------|
-| `get_symbol_params_many()` | ✅ VERY HIGH | Aggregates 17 fields + unpacks protobuf list |
-| `get_symbol_tick()` | ✅ HIGH | Unix timestamp → datetime + unpacks 8 fields |
-| `get_symbol_session_quote()` | ✅ HIGH | 2x protobuf Timestamp → datetime |
-| `get_symbol_session_trade()` | ✅ HIGH | 2x protobuf Timestamp → datetime |
-| `get_symbol_margin_rate()` | ⚪ MEDIUM | Unpacks protobuf + creates dataclass |
-| `get_symbols_total()` | ⚪ LOW | Unpacks `data.total` from protobuf |
-| `get_symbol_double()` | ⚪ LOW | Unpacks `data.value` from protobuf |
-| `get_symbol_integer()` | ⚪ LOW | Unpacks `data.value` from protobuf |
-| `get_symbol_string()` | ⚪ LOW | Unpacks `data.value` from protobuf |
-| `symbol_exist()` | ⚪ NONE | Pass-through: `return await account.symbol_exist()` |
-| `get_symbol_name()` | ⚪ NONE | Pass-through: `return await account.symbol_name()` |
-| `symbol_select()` | ⚪ NONE | Pass-through: `return await account.symbol_select()` |
-| `is_symbol_synchronized()` | ⚪ NONE | Pass-through: `return await account.symbol_is_synchronized()` |
+| Método                  | Valor  | Qué hace                                                    |
+| ----------------------- | ------ | ----------------------------------------------------------- |
+| `get_account_summary()` | ✅ ALTO | Combina 5 llamadas RPC + conversión de fechas y horas       |
+| `get_account_double()`  | ⚪ NULO | Paso directo: `return await account.account_info_double()`  |
+| `get_account_integer()` | ⚪ NULO | Paso directo: `return await account.account_info_integer()` |
+| `get_account_string()`  | ⚪ NULO | Paso directo: `return await account.account_info_string()`  |
 
 ---
 
-### 3. Positions & Orders (5 methods)
+### 2. Información de los símbolos (13 métodos)
 
-**Overview:** [Positions_Orders.md](./3.%20Positions_Orders.md)
+**Descripción general:** Symbol_Information.md
 
-| Method | Value | What It Does |
-|--------|-------|--------------|
-| `get_opened_tickets()` | ✅ MEDIUM | Converts protobuf repeated → Python lists |
-| `get_positions_total()` | ⚪ LOW | Unpacks `data.total_positions` from protobuf |
-| `get_opened_orders()` | ⚪ NONE | Pass-through: `return await account.opened_orders()` |
-| `get_order_history()` | ⚪ NONE | Pass-through: `return await account.order_history()` |
-| `get_positions_history()` | ⚪ NONE | Pass-through: `return await account.positions_history()` |
-
----
-
-### 4. Market Depth (3 methods)
-
-**Overview:** [Market_Depth.md](./4.%20Market_Depth.md)
-
-| Method | Value | What It Does |
-|--------|-------|--------------|
-| `get_market_depth()` | ✅ HIGH | Converts protobuf repeated → List[BookInfo] dataclass |
-| `subscribe_market_depth()` | ⚪ MEDIUM | Unpacks `data.opened_successfully` from protobuf |
-| `unsubscribe_market_depth()` | ⚪ MEDIUM | Unpacks `data.closed_successfully` from protobuf |
+| Método                       | Valor      | Qué hace                                                                 |
+| ---------------------------- | ---------- | ------------------------------------------------------------------------ |
+| `get_symbol_params_many()`   | ✅ MUY ALTO | Combina 17 campos + desempaqueta una lista protobuf                      |
+| `get_symbol_tick()`          | ✅ ALTO     | Convierte una marca de tiempo Unix en `datetime` + desempaqueta 8 campos |
+| `get_symbol_session_quote()` | ✅ ALTO     | Convierte 2 valores protobuf Timestamp en `datetime`                     |
+| `get_symbol_session_trade()` | ✅ ALTO     | Convierte 2 valores protobuf Timestamp en `datetime`                     |
+| `get_symbol_margin_rate()`   | ⚪ MEDIO    | Desempaqueta protobuf + crea una dataclass                               |
+| `get_symbols_total()`        | ⚪ BAJO     | Extrae `data.total` de protobuf                                          |
+| `get_symbol_double()`        | ⚪ BAJO     | Extrae `data.value` de protobuf                                          |
+| `get_symbol_integer()`       | ⚪ BAJO     | Extrae `data.value` de protobuf                                          |
+| `get_symbol_string()`        | ⚪ BAJO     | Extrae `data.value` de protobuf                                          |
+| `symbol_exist()`             | ⚪ NULO     | Paso directo: `return await account.symbol_exist()`                      |
+| `get_symbol_name()`          | ⚪ NULO     | Paso directo: `return await account.symbol_name()`                       |
+| `symbol_select()`            | ⚪ NULO     | Paso directo: `return await account.symbol_select()`                     |
+| `is_symbol_synchronized()`   | ⚪ NULO     | Paso directo: `return await account.symbol_is_synchronized()`            |
 
 ---
 
-### 5. Trading Operations (6 methods)
+### 3. Posiciones y órdenes (5 métodos)
 
-**Overview:** [Trading_Operations.md](./5.%20Trading_Operations.md)
+**Descripción general:** Positions_Orders.md
 
-| Method | Value | What It Does |
-|--------|-------|--------------|
-| `check_order()` | ✅ VERY HIGH | Extracts deeply nested `mql_trade_check_result` → OrderCheckResult (8 fields) |
-| `place_order()` | ✅ HIGH | Flattens 10 protobuf fields → OrderResult dataclass |
-| `modify_order()` | ✅ HIGH | Flattens 10 protobuf fields → OrderResult dataclass |
-| `close_order()` | ⚪ LOW | Unpacks `data.returned_code` from protobuf → int |
-| `calculate_margin()` | ⚪ LOW | Unpacks `data.margin` from protobuf → float |
-| `calculate_profit()` | ⚪ LOW | Unpacks `data.profit` from protobuf → float |
-
----
-
-### 6. Streaming Methods (5 async generators)
-
-**Overview:** [Streaming_Methods.md](./6.%20Streaming_Methods.md)
-
-| Method | Value | What It Does |
-|--------|-------|--------------|
-| `stream_ticks()` | ✅ HIGH | Converts protobuf Timestamp → datetime + creates SymbolTick dataclass (8 fields) |
-| `stream_trade_updates()` | ⚪ NONE | Pass-through: `async for data in account.on_trade(): yield data` |
-| `stream_position_profits()` | ⚪ NONE | Pass-through: `async for data in account.on_position_profit(): yield data` |
-| `stream_opened_tickets()` | ⚪ NONE | Pass-through: `async for data in account.on_positions_and_pending_orders_tickets(): yield data` |
-| `stream_transactions()` | ⚪ NONE | Pass-through: `async for data in account.on_trade_transaction(): yield data` |
+| Método                    | Valor   | Qué hace                                                 |
+| ------------------------- | ------- | -------------------------------------------------------- |
+| `get_opened_tickets()`    | ✅ MEDIO | Convierte protobuf repeated en listas de Python          |
+| `get_positions_total()`   | ⚪ BAJO  | Extrae `data.total_positions` de protobuf                |
+| `get_opened_orders()`     | ⚪ NULO  | Paso directo: `return await account.opened_orders()`     |
+| `get_order_history()`     | ⚪ NULO  | Paso directo: `return await account.order_history()`     |
+| `get_positions_history()` | ⚪ NULO  | Paso directo: `return await account.positions_history()` |
 
 ---
 
-## Best Practices
+### 4. Profundidad de mercado (3 métodos)
 
-### 1. Use HIGH-value Methods
+**Descripción general:** Market_Depth.md
 
-```python
-# GOOD - use methods that add real value
-summary = await service.get_account_summary()  # Aggregates 5 RPC calls
-symbols, _ = await service.get_symbol_params_many("EURUSD")  # Aggregates 17 fields
-result = await service.check_order(request)  # Extracts deeply nested protobuf
+| Método                       | Valor   | Qué hace                                                      |
+| ---------------------------- | ------- | ------------------------------------------------------------- |
+| `get_market_depth()`         | ✅ ALTO  | Convierte protobuf repeated en una dataclass `List[BookInfo]` |
+| `subscribe_market_depth()`   | ⚪ MEDIO | Extrae `data.opened_successfully` de protobuf                 |
+| `unsubscribe_market_depth()` | ⚪ MEDIO | Extrae `data.closed_successfully` de protobuf                 |
 
-# CONSIDER - for NONE-value methods, call Account directly
+---
+
+### 5. Operaciones de trading (6 métodos)
+
+**Descripción general:** Trading_Operations.md
+
+| Método               | Valor      | Qué hace                                                                                                                        |
+| -------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `check_order()`      | ✅ MUY ALTO | Extrae `mql_trade_check_result`, una estructura protobuf profundamente anidada, y la convierte en `OrderCheckResult` (8 campos) |
+| `place_order()`      | ✅ ALTO     | Transforma 10 campos protobuf en una dataclass `OrderResult`                                                                    |
+| `modify_order()`     | ✅ ALTO     | Transforma 10 campos protobuf en una dataclass `OrderResult`                                                                    |
+| `close_order()`      | ⚪ BAJO     | Extrae `data.returned_code` de protobuf → int                                                                                   |
+| `calculate_margin()` | ⚪ BAJO     | Extrae `data.margin` de protobuf → float                                                                                        |
+| `calculate_profit()` | ⚪ BAJO     | Extrae `data.profit` de protobuf → float                                                                                        |
+
+---
+
+### 6. Métodos de streaming (5 generadores asíncronos)
+
+**Descripción general:** Streaming_Methods.md
+
+| Método                      | Valor  | Qué hace                                                                                        |
+| --------------------------- | ------ | ----------------------------------------------------------------------------------------------- |
+| `stream_ticks()`            | ✅ ALTO | Convierte protobuf Timestamp en `datetime` + crea una dataclass `SymbolTick` (8 campos)         |
+| `stream_trade_updates()`    | ⚪ NULO | Paso directo: `async for data in account.on_trade(): yield data`                                |
+| `stream_position_profits()` | ⚪ NULO | Paso directo: `async for data in account.on_position_profit(): yield data`                      |
+| `stream_opened_tickets()`   | ⚪ NULO | Paso directo: `async for data in account.on_positions_and_pending_orders_tickets(): yield data` |
+| `stream_transactions()`     | ⚪ NULO | Paso directo: `async for data in account.on_trade_transaction(): yield data`                    |
+
+---
+
+## Buenas prácticas
+
+### 1. Utiliza métodos de valor ALTO
+
+```
+# BIEN: utiliza métodos que aportan valor real
+summary = await service.get_account_summary()  # Combina 5 llamadas RPC
+symbols, _ = await service.get_symbol_params_many("EURUSD")  # Combina 17 campos
+result = await service.check_order(request)  # Extrae estructuras protobuf profundamente anidadas
+
+# CONSIDERA: para los métodos SIN valor, llama directamente a Account
 balance = await account.account_info_double(account_info_pb2.ACCOUNT_BALANCE)
-# Instead of: balance = await service.get_account_double(account_info_pb2.ACCOUNT_BALANCE)
+# En lugar de: balance = await service.get_account_double(account_info_pb2.ACCOUNT_BALANCE)
 ```
 
-### 2. Validate Trading Operations
+### 2. Valida las operaciones de trading
 
-```python
-# ALWAYS use check_order() before place_order() - it has VERY HIGH value!
+```
+# UTILIZA SIEMPRE check_order() antes de place_order(): ¡tiene un valor MUY ALTO!
 check = await service.check_order(request)
 if check.returned_code == 0:
     result = await service.place_order(request)
     if result.returned_code == 10009:
-        print(f"Success! Order: {result.order}")
+        print(f"¡Éxito! Orden: {result.order}")
 ```
 
-### 3. Handle Errors
+### 3. Gestiona los errores
 
-```python
+```
 try:
     summary = await service.get_account_summary()
 except Exception as e:
     print(f"Error: {e}")
 ```
 
-### 4. Use Cancellation Events for Streams
+### 4. Utiliza eventos de cancelación para los streams
 
-```python
+```
 import asyncio
 
 cancel_event = asyncio.Event()
 
-# Use HIGH-value stream_ticks()
+# Utiliza el stream de valor ALTO stream_ticks()
 async for tick in service.stream_ticks(["EURUSD"], cancel_event):
-    print(f"{tick.time}: {tick.bid:.5f}")  # time is already datetime!
+    print(f"{tick.time}: {tick.bid:.5f}")  # time ya es de tipo datetime
     if should_stop:
         cancel_event.set()
 ```
 
 ---
 
+**¡Elige los métodos según el valor real de su procesamiento, no solo por su nivel dentro de la API!**
 
-**Choose wisely based on actual processing value, not just API level!**
+Corrige el recuento total de métodosAclara la recomendación sobre rendimiento

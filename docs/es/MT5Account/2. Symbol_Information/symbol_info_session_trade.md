@@ -231,8 +231,8 @@ quote_session = await account.symbol_info_session_quote(
 )
 
 print(f"Sesiones del lunes para XAUUSD:")
-print(f"  Trading: {getattr(trade_session, "from").seconds // 3600:02d}:{(getattr(trade_session, "from").seconds % 3600) // 60:02d} - {trade_session.to.seconds // 3600:02d}:{(trade_session.to.seconds % 3600) // 60:02d}")
-print(f"  Cotización: {getattr(quote_session, "from").seconds // 3600:02d}:{(getattr(quote_session, "from").seconds % 3600) // 60:02d} - {quote_session.to.seconds // 3600:02d}:{(quote_session.to.seconds % 3600) // 60:02d}")
+print(f"  Trading: {getattr(trade_session, "from").seconds // 3600:02d}:{(getattr(trade_session, '"from").seconds % 3600) // 60:02d} - {trade_session.to.seconds // 3600:02d}:{(trade_session.to.seconds % 3600) // 60:02d}")
+print(f"  Cotización: {getattr(quote_session, "from").seconds // 3600:02d}:{(getattr(quote_session, '"from").seconds % 3600) // 60:02d} - {quote_session.to.seconds // 3600:02d}:{(quote_session.to.seconds % 3600) // 60:02d}")
 
 if getattr(trade_session, "from").seconds != getattr(quote_session, "from").seconds:
     print("  ¡Las sesiones de trading y de cotización son diferentes!")

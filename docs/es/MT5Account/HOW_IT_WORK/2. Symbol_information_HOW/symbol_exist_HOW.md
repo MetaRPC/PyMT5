@@ -1,20 +1,20 @@
-## symbol_exist — How it works
+## symbol_exist — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example demonstrates how to check **whether a trading symbol exists in the terminal** using the low-level asynchronous method `symbol_exist()`.
+Este ejemplo muestra cómo comprobar **si un símbolo de trading existe en el terminal** mediante el método asíncrono de bajo nivel `symbol_exist()`.
 
-The method is used for basic input data validation: before subscribing, before trading, or before loading symbol parameters.
+El método sirve para validar datos de entrada básicos: antes de suscribirse, antes de operar o antes de cargar los parámetros del símbolo.
 
-It answers only one question:
+Responde a una sola pregunta:
 
-> *Is a symbol with this name known to the terminal?*
+> *¿El terminal reconoce un símbolo con este nombre?*
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_exist(
@@ -24,16 +24,16 @@ async def symbol_exist(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — symbol name as a string (e.g., `"EURUSD"`)
-* `deadline` and `cancellation_event` control execution time
-* The method returns an object with information about symbol existence
+* El método es asíncrono y debe llamarse con `await`.
+* `symbol`: nombre del símbolo como cadena (por ejemplo, `"EURUSD"`).
+* `deadline` y `cancellation_event` controlan el tiempo de ejecución.
+* El método devuelve un objeto con información sobre la existencia del símbolo.
 
 ---
 
-## 🧩 Code Example — Checking Multiple Symbols
+## 🧩 Ejemplo de código — Comprobar varios símbolos
 
 ```python
 async def check_symbols(account: MT5Account, symbols: list[str]):
@@ -45,95 +45,95 @@ async def check_symbols(account: MT5Account, symbols: list[str]):
 
     for symbol, exists in results.items():
         status = "[OK]" if exists else "[ERROR]"
-        print(f"{status} {symbol}: {'exists' if exists else 'not found'}")
+        print(f"{status} {symbol}: {'existe' if exists else 'no encontrado'}")
 
     return results
 ```
 
-In this example, `symbol_exist()` is used to sequentially check a list of symbols.
+En este ejemplo, `symbol_exist()` comprueba secuencialmente una lista de símbolos.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Iterating Through Symbol List
+### 1️⃣ Recorrer la lista de símbolos
 
 ```python
 for symbol in symbols:
 ```
 
-The function iterates through a list of strings, where each string is a trading symbol name.
+La función recorre una lista de cadenas, cada una con el nombre de un símbolo de trading.
 
-Checks are performed **sequentially**, for each symbol separately.
+Las comprobaciones se realizan **una por una**, por separado para cada símbolo.
 
 ---
 
-### 2️⃣ Checking Symbol Existence
+### 2️⃣ Comprobar si existe el símbolo
 
 ```python
 data = await account.symbol_exist(symbol=symbol)
 ```
 
-At this step, one asynchronous call is executed.
+En este paso se realiza una llamada asíncrona.
 
-* The symbol name is passed to the method
-* The terminal checks whether such a symbol is known
-* The result is returned as a response object
+* Se pasa el nombre del símbolo al método.
+* El terminal comprueba si reconoce ese símbolo.
+* El resultado se devuelve en un objeto de respuesta.
 
-The method does not throw an error if the symbol is not found — this information is returned in the response data.
+Si no encuentra el símbolo, el método no genera un error: esa información se devuelve en los datos de respuesta.
 
 ---
 
-### 3️⃣ Extracting Check Result
+### 3️⃣ Extraer el resultado de la comprobación
 
 ```python
 results[symbol] = data.exists
 ```
 
-The response object contains the `exists` field.
+El objeto de respuesta contiene el campo `exists`.
 
-* `True` — symbol exists
-* `False` — symbol not found
+* `True`: el símbolo existe.
+* `False`: no se encontró el símbolo.
 
-Only this fact is saved to the dictionary, without additional symbol information.
+En el diccionario se guarda únicamente este dato, sin información adicional sobre el símbolo.
 
 ---
 
-### 4️⃣ Processing Results
+### 4️⃣ Procesar los resultados
 
 ```python
 for symbol, exists in results.items():
 ```
 
-After all checks are completed, results are processed separately.
+Cuando terminan todas las comprobaciones, los resultados se procesan por separado.
 
-This allows:
+Esto permite:
 
-* First collecting data
-* Then making decisions or displaying information
+* recopilar primero los datos;
+* y después tomar decisiones o mostrar la información.
 
 ---
 
-### 5️⃣ Displaying Information
+### 5️⃣ Mostrar la información
 
 ```python
 status = "[OK]" if exists else "[ERROR]"
-print(f"{status} {symbol}: {'exists' if exists else 'not found'}")
+print(f"{status} {symbol}: {'existe' if exists else 'no encontrado'}")
 ```
 
-Regular application logic is used here:
+Aquí se aplica la lógica habitual de la aplicación:
 
-* A human-readable status is formed
-* Symbol name and check result are displayed
+* se prepara un estado legible para las personas;
+* se muestran el nombre del símbolo y el resultado de la comprobación.
 
-This code does not affect the check itself — it's only for convenience.
+Este código no afecta a la comprobación; solo facilita la lectura del resultado.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `symbol_exist()` is used as a simple way to verify the correctness of symbol names.
+En este ejemplo, `symbol_exist()` permite comprobar de forma sencilla que los nombres de los símbolos sean válidos.
 
-The method is called for each symbol separately, returns information about its existence, and all result processing logic remains on the calling code side.
+El método se llama por separado para cada símbolo y devuelve información sobre su existencia. El código que lo llama se encarga de procesar los resultados.

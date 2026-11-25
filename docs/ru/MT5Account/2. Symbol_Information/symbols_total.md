@@ -150,11 +150,11 @@ async def main():
     try:
         # Подсчитать все символы
         data_all = await account.symbols_total(selected_only=False)
-        print(f"Total symbols available: {data_all.total}")
+        print(f"Всего доступно символов: {data_all.total}")
 
         # Подсчитать символы Market Watch
         data_mw = await account.symbols_total(selected_only=True)
-        print(f"Market Watch symbols: {data_mw.total}")
+        print(f"Символы Market Watch: {data_mw.total}")
 
     finally:
         await account.channel.close()
@@ -171,10 +171,10 @@ async def compare_symbol_counts(account: MT5Account):
     all_symbols = await account.symbols_total(selected_only=False)
     mw_symbols = await account.symbols_total(selected_only=True)
 
-    print(f"\nSymbol Statistics:")
-    print(f"  All available: {all_symbols.total}")
+    print(f"\nСтатистика по символу:")
+    print(f"  Всего доступно: {all_symbols.total}")
     print(f"  Market Watch: {mw_symbols.total}")
-    print(f"  Not in Market Watch: {all_symbols.total - mw_symbols.total}")
+    print(f"  Не в Market Watch: {all_symbols.total - mw_symbols.total}")
 
     return {
         "all": all_symbols.total,
@@ -194,15 +194,15 @@ async def has_symbols(account: MT5Account) -> bool:
     data = await account.symbols_total(selected_only=False)
 
     if data.total > 0:
-        print(f"[OK] {data.total} symbols available")
+        print(f"[OK] Доступно {data.total} символов")
         return True
     else:
-        print("[WARNING] No symbols available")
+        print("[WARNING] Нет доступных символов")
         return False
 
 # Использование:
 if await has_symbols(account):
-    print("Ready to trade")
+    print("Готов к торговле")
 ```
 
 ### 4) Отслеживать изменения количества символов
@@ -219,11 +219,11 @@ async def monitor_symbol_count(account: MT5Account, interval: float = 60.0):
 
             if previous_count is not None and count != previous_count:
                 if count > previous_count:
-                    print(f"[+] Symbol added to Market Watch: {count} total")
+                    print(f"[+] Символ добавлен в Market Watch: {count} всего")
                 else:
-                    print(f"[-] Symbol removed from Market Watch: {count} total")
+                    print(f"[-] Символ удалён из Market Watch: {count} всего")
             else:
-                print(f"[{datetime.now().strftime('%H:%M:%S')}] Market Watch: {count} symbols")
+                print(f"[{datetime.now().strftime('%H:%M:%S')}] Market Watch: {count} символов")
 
             previous_count = count
 
@@ -245,10 +245,10 @@ async def iterate_symbols_safe(account: MT5Account):
     data = await account.symbols_total(selected_only=True)
 
     if data.total == 0:
-        print("[WARNING] No symbols in Market Watch")
+        print("[WARNING] Нет символов в Market Watch")
         return []
 
-    print(f"[OK] Found {data.total} symbols")
+    print(f"[OK] Найдено {data.total} символов")
 
     # Теперь безопасно перебирать
     symbols = []
@@ -260,7 +260,7 @@ async def iterate_symbols_safe(account: MT5Account):
 
 # Использование:
 symbols = await iterate_symbols_safe(account)
-print(f"Symbols: {symbols}")
+print(f"Символы: {symbols}")
 ```
 
 ### 6) Рассчитать использование Market Watch
@@ -281,8 +281,8 @@ async def calculate_mw_usage(account: MT5Account) -> dict:
         "usage_percent": usage_pct
     }
 
-    print(f"\nMarket Watch Usage:")
-    print(f"  Using {used} of {total} symbols ({usage_pct:.1f}%)")
+    print(f"\nИспользование Market Watch:")
+    print(f"  Используется {used} из {total} символов ({usage_pct:.1f}%)")
 
     return result
 
@@ -303,7 +303,7 @@ async def wait_for_symbols(
     import time
     start_time = time.time()
 
-    print(f"Waiting for at least {min_symbols} symbol(s)...")
+    print(f"Ожидание хотя бы {min_symbols} символов...")
 
     while True:
         # Проверить тайм-аут
@@ -316,10 +316,10 @@ async def wait_for_symbols(
         count = data.total
 
         if count >= min_symbols:
-            print(f"[OK] {count} symbols loaded")
+            print(f"[OK] Загружено {count} символов")
             return count
 
-        print(f"[INFO] Waiting... ({count} symbols)")
+        print(f"[INFO] Ожидание... ({count} символов)")
         await asyncio.sleep(check_interval)
 
 # Использование:

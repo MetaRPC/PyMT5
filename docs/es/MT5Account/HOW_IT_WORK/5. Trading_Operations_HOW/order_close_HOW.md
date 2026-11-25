@@ -1,22 +1,18 @@
-## order_close — How it works
+## order_close — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level method `order_close()` for **actually closing an already open trading position**.
+Este ejemplo muestra cómo utilizar el método de bajo nivel `order_close()` para **cerrar realmente una posición de trading que ya está abierta**.
 
-Unlike calculation and validation methods, `order_close()` initiates an **actual trading operation** that:
+A diferencia de los métodos de cálculo y validación, `order_close()` inicia una **operación de trading real** que modifica el estado de la cuenta, cierra la posición y fija el resultado financiero.
 
-* changes account state
-* closes the position
-* locks in the financial result
-
-The method is used when a position already exists and its `ticket` is known.
+El método se utiliza cuando ya existe una posición y se conoce su `ticket`.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def order_close(
@@ -26,146 +22,116 @@ async def order_close(
 ) -> OrderCloseData
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous
-* executes a trading operation
-* works with a specific ticket
-* returns the execution result
+* el método es asíncrono;
+* ejecuta una operación de trading;
+* trabaja con un ticket concreto;
+* devuelve el resultado de la ejecución.
 
 ---
 
-## 🧩 Code Example — Closing entire position
+## 🧩 Ejemplo de código — Cerrar una posición completa
 
 ```python
 request = OrderCloseRequest(
     ticket=123456,
-    volume=0,        # 0 = close position completely
-    slippage=20      # maximum acceptable slippage
+    volume=0,        # 0 = cerrar la posición por completo
+    slippage=20      # desviación máxima aceptable
 )
 
 result = await account.order_close(request)
 
 if result.returned_code == 10009:
-    print("[SUCCESS] Position closed")
+    print("[ÉXITO] Posición cerrada")
 else:
-    print(f"[FAILED] Code: {result.returned_code}")
-    print(f"Description: {result.returned_code_description}")
+    print(f"[ERROR] Código: {result.returned_code}")
+    print(f"Descripción: {result.returned_code_description}")
 ```
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Specifying Position Ticket
+### 1️⃣ Indicar el ticket de la posición
 
 ```python
 ticket=123456
 ```
 
-The ticket uniquely identifies the position:
+El ticket identifica la posición de forma única. El método no la busca automáticamente ni comprueba de antemano que exista; el usuario debe asegurarse de que el ticket sea correcto.
 
-* the method does not search for the position automatically
-* does not check its existence beforehand
-* responsibility for ticket correctness lies with the user
-
-If the ticket is incorrect — the server will return an error.
+Si el ticket no es válido, el servidor devolverá un error.
 
 ---
 
-### 2️⃣ Full Position Close via `volume = 0`
+### 2️⃣ Cerrar la posición completa con `volume = 0`
 
 ```python
 volume=0
 ```
 
-Parameter feature:
+Este parámetro significa que se debe cerrar **toda la posición**. El servidor determina el volumen actual por sí mismo, por lo que no es necesario conocer su tamaño.
 
-* `0` means **close position completely**
-* the server determines the current position volume itself
-* no need to know the actual size
-
-If you specify `volume > 0`, a **partial close** will be executed.
+Si se especifica `volume > 0`, se realiza un cierre parcial.
 
 ---
 
-### 3️⃣ Slippage Control
+### 3️⃣ Controlar el deslizamiento
 
 ```python
 slippage=20
 ```
 
-This parameter sets:
+Este parámetro establece la desviación máxima de precio aceptable, protege frente a una ejecución desfavorable y actúa como restricción de trading, no como lógica de la API.
 
-* maximum acceptable price deviation
-* protection against unfavorable execution
-* trading constraint, not API logic
-
-If the price moved beyond the acceptable range — the close may be rejected.
+Si el precio se mueve más allá del límite aceptable, el cierre puede ser rechazado.
 
 ---
 
-### 4️⃣ Executing Trading Operation
+### 4️⃣ Ejecutar la operación de trading
 
 ```python
 result = await account.order_close(request)
 ```
 
-At this stage:
+En esta etapa se envía una instrucción de trading al servidor y se intenta cerrar la posición al precio de mercado. El estado de la cuenta puede cambiar.
 
-* a trading command is sent to the server
-* an attempt to close the position at market occurs
-* account state may change
-
-This is an **unsafe operation** in the sense that it affects the trading result.
+Es una operación que afecta al resultado de trading.
 
 ---
 
-### 5️⃣ Checking Execution Result
+### 5️⃣ Comprobar el resultado de la ejecución
 
 ```python
 result.returned_code
 ```
 
-The return code determines the operation outcome:
+El código de retorno indica el resultado:
 
-* `10009` — successful execution
-* any other value — rejection
+* `10009`: ejecución correcta;
+* cualquier otro valor: rechazo.
 
-Additionally, a text description of the rejection reason is returned.
-
-Checking the result is a mandatory part of correct method usage.
+También se devuelve una descripción textual del motivo del rechazo. Comprobar el resultado es obligatorio para utilizar correctamente el método.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`order_close()`** envía al servidor la instrucción de cierre de la posición, intenta ejecutarla y devuelve el resultado técnico.
 
-**`order_close()`**:
-
-* sends the position close command
-* attempts to execute it on the server
-* returns the technical result
-
-**User code**:
-
-* selects the position to close
-* determines the close volume
-* sets acceptable slippage
-* analyzes the result
-* makes further decisions
+El código de la aplicación elige la posición que se va a cerrar, determina el volumen y el deslizamiento aceptable, analiza el resultado y toma las decisiones posteriores.
 
 ---
 
-## Summary
+## Resumen
 
-The `order_close()` method is used for **explicit and controlled position closing**.
+`order_close()` se utiliza para **cerrar posiciones de forma explícita y controlada**.
 
-Correct usage pattern:
+Patrón de uso:
 
-> **form request → send → check result → act further**
+> **crear la solicitud → enviarla → comprobar el resultado → actuar**
 
-This is a basic building block for automated trading systems, risk management, and market exit strategies.
+Es un componente básico de los sistemas de trading automatizado, la gestión del riesgo y las estrategias de salida del mercado.

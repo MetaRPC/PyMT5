@@ -150,7 +150,7 @@ async def monitor_ticks():
                   f"Spread={tick.ask - tick.bid:.5f}")
 
     except KeyboardInterrupt:
-        print("Stopping tick stream...")
+        print("Остановка потока тиков...")
 
     finally:
         await account.channel.close()
@@ -183,7 +183,7 @@ async def monitor_multiple_symbols():
     async def auto_cancel():
         await asyncio.sleep(30)
         cancel_event.set()
-        print("\nStopping stream...")
+        print("\nОстановка потока...")
 
     try:
         # Запускаем задачу авто-отмены
@@ -254,17 +254,17 @@ async def track_spread_stats():
         await stop_task
 
         # Печатаем статистику
-        print("\n=== Spread Statistics ===")
+        print("\n=== Статистика Spread ===")
         for symbol, spread_list in spreads.items():
             avg_spread = sum(spread_list) / len(spread_list)
             min_spread = min(spread_list)
             max_spread = max(spread_list)
 
             print(f"\n{symbol}:")
-            print(f"  Ticks received: {len(spread_list)}")
-            print(f"  Average spread: {avg_spread * 10000:.1f} pips")
-            print(f"  Min spread: {min_spread * 10000:.1f} pips")
-            print(f"  Max spread: {max_spread * 10000:.1f} pips")
+            print(f"  Получено тиков: {len(spread_list)}")
+            print(f"  Средний spread: {avg_spread * 10000:.1f} pips")
+            print(f"  Мин. spread: {min_spread * 10000:.1f} pips")
+            print(f"  Макс. spread: {max_spread * 10000:.1f} pips")
 
     finally:
         await account.channel.close()
@@ -312,7 +312,7 @@ async def price_alert_system():
                 alert_key = f"{symbol}_above"
                 if alert_key not in triggered:
                     print(f"\n[ALERT] {symbol} bid {tick.bid:.5f} "
-                          f"is ABOVE {alerts[symbol]['above']:.5f}")
+                          f"выше {alerts[symbol]['above']:.5f}")
                     triggered.add(alert_key)
 
             # Проверяем порог снизу
@@ -320,12 +320,12 @@ async def price_alert_system():
                 alert_key = f"{symbol}_below"
                 if alert_key not in triggered:
                     print(f"\n[ALERT] {symbol} bid {tick.bid:.5f} "
-                          f"is BELOW {alerts[symbol]['below']:.5f}")
+                          f"ниже {alerts[symbol]['below']:.5f}")
                     triggered.add(alert_key)
 
             # Останавливаем, если все оповещения сработали
             if len(triggered) == len(alerts) * 2:
-                print("\nAll alerts triggered. Stopping...")
+                print("\nВсе оповещения сработали. Остановка...")
                 break
 
     finally:
@@ -389,11 +389,11 @@ async def log_ticks_to_csv():
                 tick_count += 1
 
                 if tick_count % 100 == 0:
-                    print(f"Logged {tick_count} ticks...")
+                    print(f"Записано {tick_count} ticks...")
                     csvfile.flush()  # Сброс на диск
 
         await stop_task
-        print(f"\nTotal ticks logged: {tick_count}")
+        print(f"\nВсего записано тиков: {tick_count}")
 
     finally:
         await account.channel.close()
@@ -440,7 +440,7 @@ async def main():
         )
 
     except KeyboardInterrupt:
-        print("\nStopping streams...")
+        print("\nОстановка потоков...")
 
     finally:
         await account.channel.close()

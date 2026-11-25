@@ -30,7 +30,7 @@
 ```python
 # Пример 1: Получить баланс счёта (Sugar — проще всего)
 # balance = await sugar.get_balance()
-# print(f"Balance: {balance:.2f}")
+# print(f"Баланс: {balance:.2f}")
 ```
 
 Просто удалите `#`, чтобы активировать!
@@ -105,16 +105,16 @@ balance_sugar = await sugar.get_balance()
 ```python
 # Sugar API (проще всего)
 balance = await sugar.get_balance()
-print(f"Balance: {balance:.2f}")
+print(f"Баланс: {balance:.2f}")
 
 # Service API (больше деталей)
 account_info = await service.get_account_summary()
-print(f"Balance: {account_info.balance:.2f} {account_info.currency}")
-print(f"Equity:  {account_info.equity:.2f}")
+print(f"Баланс: {account_info.balance:.2f} {account_info.currency}")
+print(f"Средства:  {account_info.equity:.2f}")
 
 # Account API (полный контроль)
 summary = await account.account_summary()
-print(f"Balance: {summary.account_balance:.2f}")
+print(f"Баланс: {summary.account_balance:.2f}")
 ```
 
 ### Получить текущую цену
@@ -136,9 +136,9 @@ print(f"EURUSD Bid: {tick.bid:.5f}, Ask: {tick.ask:.5f}")
 # Sugar API (проще всего)
 try:
     ticket = await sugar.buy_market("EURUSD", 0.01)
-    print(f"Order opened: #{ticket}")
+    print(f"Ордер открыт: #{ticket}")
 except Exception as e:
-    print(f"Order failed: {e}")
+    print(f"Ордер не удался: {e}")
 
 # С SL/TP в пипсах
 ticket = await sugar.buy_market_with_pips("EURUSD", 0.01, sl_pips=20, tp_pips=30)
@@ -168,7 +168,7 @@ ticket = await sugar.sell_limit_with_sltp("EURUSD", 0.01, price=1.1050,
 ```python
 # Sugar API
 positions = await sugar.get_open_positions()
-print(f"Open positions: {len(positions)}")
+print(f"Открытых позиций: {len(positions)}")
 for pos in positions:
     print(f"  #{pos.ticket} {pos.symbol} {pos.volume:.2f} lot, "
           f"Profit: {pos.profit:.2f}")
@@ -209,7 +209,7 @@ await sugar.modify_position_tp(ticket, tp=1.0950)
 ```python
 # Рассчитать размер позиции на основе риска
 volume = await sugar.calculate_position_size("EURUSD", risk_percent=2.0, sl_pips=20)
-print(f"Volume for 2% risk with 20 pip SL: {volume:.2f} lot")
+print(f"Объём для риска 2% со стопом 20 pip: {volume:.2f} lot")
 
 # Затем используйте рассчитанный объём
 ticket = await sugar.buy_market("EURUSD", volume)
@@ -236,11 +236,11 @@ result = await service.place_order(request)
 
 # Проверяем RetCode
 if result.returned_code == 10009:  # Успех для рыночных ордеров
-    print(f"[OK] Order opened: #{result.order}")
+    print(f"[OK] Ордер открыт: #{result.order}")
 elif result.returned_code == 10008:  # Успех для отложенных ордеров
-    print(f"[OK] Pending order placed: #{result.order}")
+    print(f"[OK] Отложенный ордер размещён: #{result.order}")
 else:
-    print(f"[X] Order failed: {result.comment} (code {result.returned_code})")
+    print(f"[X] Ордер не удался: {result.comment} (код {result.returned_code})")
 ```
 
 **Распространённые RetCodes:**
@@ -263,7 +263,7 @@ PyMT5 использует исключения Python для обработки
 try:
     result = await service.place_order(request)
 except Exception as e:
-    print(f"Connection or network error: {e}")
+    print(f"Ошибка соединения или сети: {e}")
     return
 ```
 
@@ -272,7 +272,7 @@ except Exception as e:
 ```python
 result = await service.place_order(request)
 if result.returned_code != 10009:
-    print(f"Trade rejected: {result.comment}")
+    print(f"Сделка отклонена: {result.comment}")
 ```
 
 **Всегда проверяйте ОБА варианта!**
@@ -284,12 +284,12 @@ try:
     result = await service.place_order(request)
 
     if result.returned_code == 10009:
-        print(f"[OK] Success: Order #{result.order}")
+        print(f"[OK] Успех: ордер #{result.order}")
     else:
-        print(f"[X] Failed: {result.comment} (code: {result.returned_code})")
+        print(f"[X] Не удалось: {result.comment} (код: {result.returned_code})")
 
 except Exception as e:
-    print(f"[X] Error: {e}")
+    print(f"[X] Ошибка: {e}")
 ```
 
 ## 📝 Документация
@@ -359,9 +359,9 @@ ticket = await sugar.buy_market("EURUSD", 0.01)  # Нет try/except!
 ```python
 try:
     ticket = await sugar.buy_market("EURUSD", 0.01)
-    print(f"Order opened: #{ticket}")
+    print(f"Ордер открыт: #{ticket}")
 except Exception as e:
-    print(f"Error: {e}")
+    print(f"Ошибка: {e}")
 ```
 
 [X] **Не проверяете returned_code**
@@ -374,7 +374,7 @@ result = await service.place_order(request)
 ```python
 result = await service.place_order(request)
 if result.returned_code != 10009:
-    print(f"Trade failed: {result.comment}")
+    print(f"Сделка не удалась: {result.comment}")
     return
 ```
 
@@ -397,14 +397,14 @@ async def run_user_code():
         # Загружаем конфигурацию
         config = load_settings()
     except Exception as e:
-        print(f"Config error: {e}")
+        print(f"Ошибка конфигурации: {e}")
         return
 
     try:
         # Подключаемся к MT5
         account = await create_and_connect_mt5(config)
     except Exception as e:
-        print(f"Connection error: {e}")
+        print(f"Ошибка соединения: {e}")
         return
 
     # Создаём обёртки service и sugar
@@ -414,9 +414,9 @@ async def run_user_code():
     # Получаем информацию о счёте
     try:
         balance = await sugar.get_balance()
-        print(f"Balance: {balance:.2f}")
+        print(f"Баланс: {balance:.2f}")
     except Exception as e:
-        print(f"Balance error: {e}")
+        print(f"Ошибка получения баланса: {e}")
         return
 
     # Рассчитываем размер позиции на основе риска (1% при SL 50 пипсов)
@@ -425,19 +425,19 @@ async def run_user_code():
                                                       risk_percent=1.0,
                                                       sl_pips=50)
     except Exception as e:
-        print(f"Position size error: {e}")
+        print(f"Ошибка расчёта размера позиции: {e}")
         return
 
     # Открываем позицию с рассчитанным объёмом
     try:
         ticket = await sugar.buy_market_with_pips("EURUSD", volume,
                                                    sl_pips=50, tp_pips=100)
-        print(f"[OK] Position opened: #{ticket} with {volume:.2f} lot")
+        print(f"[OK] Позиция открыта: #{ticket} объёмом {volume:.2f} lot")
     except Exception as e:
-        print(f"Order error: {e}")
+        print(f"Ошибка ордера: {e}")
         return
 
-    print("Strategy execution completed!")
+    print("Выполнение стратегии завершено!")
 
 
 if __name__ == "__main__":

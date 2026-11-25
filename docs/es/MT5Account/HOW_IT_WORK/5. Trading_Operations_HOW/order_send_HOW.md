@@ -1,21 +1,21 @@
-## order_send — How it works
+## order_send — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level method `order_send()` for **actually sending a trading order** to the server with result handling and retry logic.
+Este ejemplo muestra cómo utilizar el método de bajo nivel `order_send()` para **enviar realmente una orden de trading al servidor**, gestionar el resultado y reintentar el envío.
 
-The `order_send()` method is the key point of the entire trading chain:
+El método `order_send()` es un punto clave de toda la secuencia de trading:
 
-* calculations and checks are performed before it
-* account state may change after it
+* antes se realizan los cálculos y las comprobaciones;
+* después, el estado de la cuenta puede cambiar.
 
-This is where the trading decision turns into action.
+En este punto, la decisión de trading se convierte en una acción.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def order_send(
@@ -25,16 +25,16 @@ async def order_send(
 ) -> OrderSendData
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous
-* executes a real trading operation
-* sends order to the server
-* returns the execution result
+* el método es asíncrono;
+* ejecuta una operación de trading real;
+* envía la orden al servidor;
+* devuelve el resultado de la ejecución.
 
 ---
 
-## 🧩 Code Example — Order with retry logic
+## 🧩 Ejemplo de código — Enviar una orden con reintentos
 
 ```python
 request = OrderSendRequest(
@@ -43,7 +43,7 @@ request = OrderSendRequest(
     volume=0.01,
     price=0,
     slippage=20,
-    comment="Order with retry",
+    comment="Orden con reintentos",
     expert_id=12345
 )
 
@@ -51,17 +51,17 @@ max_retries = 3
 retry_delay = 1.0
 
 for attempt in range(1, max_retries + 1):
-    print(f"[ATTEMPT {attempt}/{max_retries}]")
+    print(f"[INTENTO {attempt}/{max_retries}]")
 
     result = await account.order_send(request)
 
     if result.returned_code == 10009:
-        print(f"[SUCCESS] Order executed on attempt {attempt}")
-        print(f"Deal: #{result.deal}, Price: {result.price}")
+        print(f"[ÉXITO] Orden ejecutada en el intento {attempt}")
+        print(f"Operación: #{result.deal}, precio: {result.price}")
         break
     else:
-        print(f"[FAILED] Code: {result.returned_code}")
-        print(f"Reason: {result.returned_code_description}")
+        print(f"[ERROR] Código: {result.returned_code}")
+        print(f"Motivo: {result.returned_code_description}")
 
         if attempt < max_retries:
             await asyncio.sleep(retry_delay)
@@ -69,119 +69,87 @@ for attempt in range(1, max_retries + 1):
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Forming Trading Request
+### 1️⃣ Crear la solicitud de trading
 
 ```python
 request = OrderSendRequest(...)
 ```
 
-At this stage:
+En esta etapa se crea una solicitud de trading completa, se especifican los parámetros necesarios y se describe la operación prevista.
 
-* a complete trading order is formed
-* all required parameters are specified
-* the request fully describes the future trade
-
-This is the same object used in actual trading.
+Es el mismo tipo de objeto que se utiliza para operar realmente.
 
 ---
 
-### 2️⃣ Sending Order to Server
+### 2️⃣ Enviar la orden al servidor
 
 ```python
 result = await account.order_send(request)
 ```
 
-On each call:
+En cada llamada, la solicitud se envía al servidor de trading, que intenta ejecutarla y devuelve el resultado.
 
-* the request is sent to the trading server
-* the server attempts to execute the order
-* the execution result is returned
-
-Important: absence of exception **does not mean success**.
+Importante: que no se produzca una excepción **no significa que la operación haya tenido éxito**.
 
 ---
 
-### 3️⃣ Checking Execution Result
+### 3️⃣ Comprobar el resultado de la ejecución
 
 ```python
 result.returned_code
 ```
 
-The return code determines the operation outcome:
+El código de retorno indica el resultado:
 
-* `10009` — order successfully executed
-* any other value — rejection
+* `10009`: la orden se ejecutó correctamente;
+* cualquier otro valor: rechazo.
 
-Additionally, the server returns:
-
-* deal number (`deal`)
-* execution price (`price`)
-* text description of rejection reason
+El servidor también devuelve el número de operación (`deal`), el precio de ejecución (`price`) y una descripción textual del motivo del rechazo.
 
 ---
 
-### 4️⃣ Retry Logic
+### 4️⃣ Lógica de reintentos
 
 ```python
 for attempt in range(...)
 ```
 
-Retry logic is implemented **entirely in user code**:
+La lógica de reintentos se implementa **íntegramente en el código de la aplicación**:
 
-* the API does not retry automatically
-* the user decides how many times to try
-* a pause is maintained between attempts
+* la API no reintenta automáticamente;
+* el usuario decide cuántas veces volver a intentarlo;
+* se espera un intervalo entre los intentos.
 
-This allows adaptation to changing market conditions.
-
----
-
-### 5️⃣ Loop Completion
-
-The loop terminates:
-
-* on successful order execution
-* or after exhausting all attempts
-
-In both cases, user code knows exactly the operation outcome.
+Esto permite adaptarse a las condiciones cambiantes del mercado.
 
 ---
 
-## The Role of Low-Level Method
+### 5️⃣ Finalizar el bucle
 
-Clear boundary of responsibility:
+El bucle termina cuando la orden se ejecuta correctamente o cuando se agotan todos los intentos.
 
-**`order_send()`**:
-
-* sends the trading order
-* attempts to execute it on the server
-* returns the technical result
-* does not guarantee success
-* does not retry attempts
-
-**User code**:
-
-* forms the trading decision
-* defines retry strategy
-* analyzes the result
-* manages the risk of repeated submissions
+En ambos casos, el código de la aplicación conoce el resultado de la operación.
 
 ---
 
-## Summary
+## Responsabilidad del método de bajo nivel
 
-The `order_send()` method is the final step of the trading chain:
+**`order_send()`** envía la orden de trading, intenta ejecutarla en el servidor y devuelve el resultado técnico. No garantiza el éxito ni reintenta la operación.
 
-> **calculation → validation → sending → result**
+El código de la aplicación forma la decisión de trading, define la estrategia de reintentos, analiza el resultado y gestiona el riesgo de los envíos repetidos.
 
-Correct usage always implies:
+---
 
-* checking `returned_code`
-* handling rejections
-* conscious management of retry attempts
+## Resumen
 
-This approach makes trading systems robust and predictable in real market conditions.
+`order_send()` es el paso final de la secuencia de trading:
+
+> **cálculo → validación → envío → resultado**
+
+Para utilizarlo correctamente, siempre hay que comprobar `returned_code`, gestionar los rechazos y controlar conscientemente los reintentos.
+
+Este enfoque hace que los sistemas de trading sean más robustos y previsibles en condiciones reales de mercado.

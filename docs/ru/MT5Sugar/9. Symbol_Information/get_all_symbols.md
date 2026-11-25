@@ -124,8 +124,8 @@ async def list_symbols():
     # Получить все символы
     symbols = await sugar.get_all_symbols()
 
-    print(f"Total symbols available: {len(symbols)}")
-    print(f"First 10 symbols: {symbols[:10]}")
+    print(f"Всего доступно символов: {len(symbols)}")
+    print(f"Первые 10 символов: {symbols[:10]}")
 
 # Вывод:
 # Total symbols available: 358
@@ -158,7 +158,7 @@ async def find_forex_pairs():
         if len(s) == 6 and s[:3] in currencies and s[3:] in currencies
     ]
 
-    print(f"Forex pairs: {len(forex_pairs)}")
+    print(f"Форекс-пары: {len(forex_pairs)}")
     print(forex_pairs)
 
 # Вывод:
@@ -185,15 +185,15 @@ async def search_symbols():
 
     # Найти символы золота
     gold_symbols = [s for s in all_symbols if 'XAU' in s or 'GOLD' in s]
-    print(f"Gold symbols: {gold_symbols}")
+    print(f"Золотые символы: {gold_symbols}")
 
     # Найти пары EUR
     eur_pairs = [s for s in all_symbols if s.startswith('EUR')]
-    print(f"EUR pairs ({len(eur_pairs)}): {eur_pairs}")
+    print(f"Пары EUR ({len(eur_pairs)}): {eur_pairs}")
 
     # Найти криптовалюты
     crypto = [s for s in all_symbols if 'BTC' in s or 'ETH' in s]
-    print(f"Crypto: {crypto}")
+    print(f"Крипто: {crypto}")
 ```
 
 ---
@@ -305,7 +305,7 @@ async def group_symbols_by_type():
             groups['Other'].append(symbol)
 
     for category, syms in groups.items():
-        print(f"{category}: {len(syms)} symbols")
+        print(f"{category}: {len(syms)} символов")
 ```
 
 **Совет 3: Создание автодополнения символов**

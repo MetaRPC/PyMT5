@@ -1,16 +1,16 @@
-## symbol_params_many — How it works
+## symbol_params_many — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `symbol_params_many()` to retrieve **parameters for all symbols** using pagination loading.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `symbol_params_many()` para obtener **los parámetros de todos los símbolos mediante paginación**.
 
-The `symbol_params_many()` method is designed for batch retrieval of information for multiple symbols at once. Since the number of symbols can be large, the API uses **pagination**.
+El método está diseñado para recuperar información de varios símbolos en una sola operación. Como puede haber muchos símbolos, la API divide los resultados en **páginas**.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_params_many(
@@ -20,16 +20,16 @@ async def symbol_params_many(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* Request parameters are passed through a `SymbolParamsManyRequest` object
-* Pagination settings are specified in the request
-* The method returns one page of data per call
+* El método es asíncrono y se llama con `await`.
+* Los parámetros de la solicitud se pasan mediante un objeto `SymbolParamsManyRequest`.
+* La solicitud especifica la configuración de paginación.
+* Cada llamada devuelve una página de datos.
 
 ---
 
-## 🧩 Code Example — Iterating through all pages
+## 🧩 Ejemplo de código — Recorrer todas las páginas
 
 ```python
 async def get_all_symbols(account):
@@ -45,7 +45,7 @@ async def get_all_symbols(account):
         data = await account.symbol_params_many(request)
 
         all_symbols.extend(data.symbol_infos)
-        print(f"Page {page_number}: Retrieved {len(data.symbol_infos)} symbols")
+        print(f"Página {page_number}: se obtuvieron {len(data.symbol_infos)} símbolos")
 
         if len(all_symbols) >= data.symbols_total:
             break
@@ -55,33 +55,33 @@ async def get_all_symbols(account):
 
         page_number += 1
 
-    print(f"Total symbols retrieved: {len(all_symbols)}")
+    print(f"Total de símbolos obtenidos: {len(all_symbols)}")
     return all_symbols
 ```
 
-In this example, the `symbol_params_many()` method is used inside a loop to sequentially retrieve all pages.
+En este ejemplo, `symbol_params_many()` se utiliza dentro de un bucle para obtener todas las páginas secuencialmente.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Initializing Pagination Parameters
+### 1️⃣ Inicializar los parámetros de paginación
 
 ```python
 page_number = 0
 items_per_page = 100
 ```
 
-* `page_number` specifies the page number (numbering starts from `0`)
-* `items_per_page` determines the maximum number of symbols per page
+* `page_number` indica el número de página (empieza en `0`).
+* `items_per_page` establece la cantidad máxima de símbolos por página.
 
-The page size is chosen by the user based on the balance between speed and data volume.
+El usuario elige el tamaño de página buscando un equilibrio entre la velocidad y el volumen de datos.
 
 ---
 
-### 2️⃣ Forming the Request
+### 2️⃣ Crear la solicitud
 
 ```python
 request = account_helper_pb2.SymbolParamsManyRequest()
@@ -89,103 +89,82 @@ request.page_number = page_number
 request.items_per_page = items_per_page
 ```
 
-At each step of the loop:
+En cada iteración del bucle:
 
-* a new request object is created
-* current page parameters are set in it
+* se crea un objeto de solicitud nuevo;
+* se establecen en él los parámetros de la página actual.
 
-The method does not store pagination state — all page management is on the user code side.
+El método no conserva el estado de paginación; el código de la aplicación gestiona todas las páginas.
 
 ---
 
-### 3️⃣ Retrieving One Page of Data
+### 3️⃣ Obtener una página de datos
 
 ```python
 data = await account.symbol_params_many(request)
 ```
 
-At this step:
+En este paso se realiza una llamada asíncrona. El servidor devuelve una página de símbolos y la respuesta contiene:
 
-* one asynchronous call is performed
-* the server returns one page of symbols
-* the response contains:
-
-  * list of symbol parameters for the current page
-  * total number of symbols (`symbols_total`)
+* la lista de parámetros de los símbolos de la página actual;
+* la cantidad total de símbolos (`symbols_total`).
 
 ---
 
-### 4️⃣ Accumulating Results
+### 4️⃣ Acumular los resultados
 
 ```python
 all_symbols.extend(data.symbol_infos)
 ```
 
-The retrieved data is added to the overall list.
+Los datos obtenidos se añaden a la lista general.
 
-The API does not aggregate pages automatically — this is done manually in user code.
+La API no combina las páginas automáticamente; el código de la aplicación lo hace de forma explícita.
 
 ---
 
-### 5️⃣ Loop Exit Conditions
+### 5️⃣ Condiciones para salir del bucle
 
 ```python
 if len(all_symbols) >= data.symbols_total:
     break
 ```
 
-The loop terminates when:
+El bucle termina cuando la cantidad de símbolos recopilados alcanza el total.
 
-* the number of collected symbols reaches the total count
-
----
+También se aplica una comprobación de seguridad adicional:
 
 ```python
 if len(data.symbol_infos) == 0:
     break
 ```
 
-Additional safety check:
-
-* if the server returned an empty page
-* further requests make no sense
+Si el servidor devuelve una página vacía, no tiene sentido seguir solicitando páginas.
 
 ---
 
-### 6️⃣ Moving to Next Page
+### 6️⃣ Pasar a la página siguiente
 
 ```python
 page_number += 1
 ```
 
-After processing the current page, the number is incremented and the loop continues.
+Después de procesar la página actual, se incrementa el número y continúa el bucle.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`symbol_params_many()`** devuelve una página de parámetros de símbolos e informa de la cantidad total, pero no gestiona la paginación ni combina los datos.
 
-**`symbol_params_many()`**:
-
-* returns one page of symbol parameters
-* reports the total number of symbols
-* does not manage pagination
-* does not aggregate data
-
-**`get_all_symbols()`**:
-
-* manages page numbers
-* accumulates results
-* determines termination conditions
-* forms the final list
+**`get_all_symbols()`** gestiona los números de página, acumula los resultados, determina cuándo terminar y construye la lista final.
 
 ---
 
-## Summary
+## Resumen
 
-This example demonstrates the standard pattern of working with paginated low-level methods:
+Este ejemplo muestra el patrón habitual para trabajar con métodos de bajo nivel paginados:
 
-> **request page → process data → check conditions → request next page**
+> **solicitar una página → procesar los datos → comprobar las condiciones → solicitar la siguiente**
 
-The `symbol_params_many()` method provides access to data by pages, while all iteration and aggregation logic is implemented on the user code side.
+`symbol_params_many()` proporciona acceso página por página; el código de la aplicación se encarga de recorrerlas y combinar los resultados.

@@ -142,7 +142,7 @@ async def sell_the_rally():
         comment="Sell rally at 1.0860"
     )
 
-    print(f"SELL LIMIT order placed: #{ticket}")
+    print(f"Ордер SELL LIMIT размещён: #{ticket}")
 
 # Вывод:
 # SELL LIMIT order placed: #123456792
@@ -164,7 +164,7 @@ async def profit_targets():
 
     # Сначала открыть позицию BUY
     buy_ticket = await sugar.buy_market(volume=0.3)
-    print(f"BUY position: #{buy_ticket}")
+    print(f"Позиция BUY: #{buy_ticket}")
 
     # Разместить ордера SELL LIMIT как цели по прибыли
     # Текущая цена: 1.0850
@@ -182,7 +182,7 @@ async def profit_targets():
             volume=volume,
             comment=f"TP at {price}"
         )
-        print(f"Profit target #{ticket} at {price}")
+        print(f"Цель по прибыли #{ticket} по {price}")
 ```
 
 ### Пример 3: Продажа на уровне сопротивления
@@ -212,13 +212,13 @@ async def sell_at_resistance():
             volume=0.1,
             comment="Sell at resistance"
         )
-        print(f"SELL LIMIT at resistance {resistance}: #{ticket}")
+        print(f"SELL LIMIT на сопротивлении {resistance}: #{ticket}")
 
         # Расстояние до сопротивления
         pips_away = (resistance - bid) / 0.0001
-        print(f"Resistance is {pips_away:.1f} pips away")
+        print(f"Сопротивление в {pips_away:.1f} pips")
     else:
-        print("Already above resistance level")
+        print("Уже выше уровня сопротивления")
 ```
 
 ---
@@ -291,7 +291,7 @@ for i in range(1, 6):
         volume=0.01,
         comment=f"Grid sell {i}"
     )
-    print(f"Grid level {i}: {price}")
+    print(f"Уровень сетки {i}: {price}")
 ```
 
 **Совет 2: Сочетайте с поддержкой/сопротивлением**
@@ -309,7 +309,7 @@ for level in resistance_levels:
             volume=0.1,
             comment=f"Resistance at {level}"
         )
-        print(f"Order placed at resistance: {level}")
+        print(f"Ордер размещён на сопротивлении: {level}")
         break
 ```
 

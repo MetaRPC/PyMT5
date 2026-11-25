@@ -52,9 +52,9 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
                 closed = previous_tickets - current_tickets
 
                 for ticket in new:
-                    print(f"[+] New ticket: #{ticket}")
+                    print(f"[+] Новый тикет: #{ticket}")
                 for ticket in closed:
-                    print(f"[-] Closed ticket: #{ticket}")
+                    print(f"[-] Закрыт тикет: #{ticket}")
 
             previous_tickets = current_tickets
 
@@ -135,7 +135,7 @@ closed = previous_tickets - current_tickets
 
 ```python
 for ticket in new:
-    print(f"[+] New ticket: #{ticket}")
+    print(f"[+] Новый тикет: #{ticket}")
 ```
 
 Пользовательский код:

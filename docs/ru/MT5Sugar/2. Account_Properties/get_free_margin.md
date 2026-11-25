@@ -88,7 +88,7 @@ AccountInformationService.AccountInfoDouble(property_id=11)
 free_margin = await sugar.get_free_margin()
 
 if free_margin < 100:
-    print("Insufficient margin to trade")
+    print("Недостаточно маржи для торговли")
     return
 
 # Можно безопасно продолжать
@@ -104,8 +104,8 @@ free_margin = await sugar.get_free_margin()
 # Предположим, 1 лот требует ~1000 маржи
 max_lots = free_margin / 1000
 
-print(f"Free Margin:  ${free_margin:.2f}")
-print(f"Max Lots:     {max_lots:.2f}")
+print(f"Свободная маржа:  ${free_margin:.2f}")
+print(f"Макс. лотов:     {max_lots:.2f}")
 
 # Лучше: используйте calculate_position_size()
 lot_size = await sugar.calculate_position_size("EURUSD", 2.0, 50)
@@ -122,13 +122,13 @@ free_margin = await sugar.get_free_margin()
 
 margin_level = (equity / margin * 100) if margin > 0 else 0
 
-print(f"Equity:       ${equity:.2f}")
-print(f"Used Margin:  ${margin:.2f}")
-print(f"Free Margin:  ${free_margin:.2f}")
-print(f"Margin Level: {margin_level:.0f}%")
+print(f"Эквити:       ${equity:.2f}")
+print(f"Задействованная маржа:  ${margin:.2f}")
+print(f"Свободная маржа:  ${free_margin:.2f}")
+print(f"Уровень маржи: {margin_level:.0f}%")
 
 if free_margin < 500:
-    print("WARNING: Low free margin!")
+    print("ВНИМАНИЕ: Низкая свободная маржа!")
 ```
 
 ---

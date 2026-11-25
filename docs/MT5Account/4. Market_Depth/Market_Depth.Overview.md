@@ -55,7 +55,7 @@
 * **Async methods:** All DOM operations are async - use `await`.
 * **Automatic reconnection:** All methods have built-in reconnection via `execute_with_reconnect`.
 * **Per-symbol basis:** Subscribe/unsubscribe each symbol separately.
-* **Type enum:** In `MrpcMqlBookInfo`, type 1 = SELL orders, type 2 = BUY orders.
+* **Type enum:** In `MrpcMqlBookInfo`, types 0 and 2 = SELL orders, types 1 and 3 = BUY orders.
 * **Volume fields:** Use `volume_real` (double) instead of `volume` (int64).
 * **Real-time data:** DOM is updated in real-time, call `market_book_get` repeatedly for monitoring.
 

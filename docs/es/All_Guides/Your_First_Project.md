@@ -1,58 +1,122 @@
-# Your First Project in 10 Minutes (Python)
+# Tu primer proyecto en 10 minutos (Python)
 
-> **Hands-on Quick Start** - Create a working trading project with MetaTrader 5 and PyMT5 from scratch.
-
----
-
-## Step 0: Obtain Your API Key
-
-To connect to MetaRPC endpoints (`mt5.mrpc.pro:443`), obtain your API key:
-
-1. Register for free at [https://mrpc.pro/signup](https://mrpc.pro/signup).
-2. Generate your API token in your dashboard at [https://mrpc.pro/my](https://mrpc.pro/my).
-3. Keep the token handy — supply it via the `MRPC_API_KEY` environment variable (defaults to `TRIAL` for trying things out).
+> **Guía práctica de inicio rápido:** crea un script pequeño pero completo con PyMT5: conectar, leer una cotización, operar con dimensionamiento por riesgo e informar.
 
 ---
 
-## Step 1: Create Your Project
+## Paso 0: Obtén tu clave de API
 
-Create a new directory for your trading bot and install the package:
+Para conectarte a los endpoints de MetaRPC (`mt5.mrpc.pro:443`), obtén tu clave de API:
+
+1. Regístrate gratis en [https://mrpc.pro/signup](https://mrpc.pro/signup).
+2. Genera tu token de API en tu panel en [https://mrpc.pro/my](https://mrpc.pro/my).
+3. Ten el token a mano — pásalo mediante la variable de entorno `MRPC_API_KEY` (o usa el valor literal `TRIAL` para una primera prueba sin clave).
+
+Define la variable en tu shell antes de ejecutar el script:
 
 ```bash
-mkdir my_pymt5_bot
-cd my_pymt5_bot
-pip install MetaRpcMT5
+# macOS / Linux (bash / zsh)
+export MRPC_API_KEY="your_token_here"
 ```
+
+```powershell
+# Windows (PowerShell)
+$env:MRPC_API_KEY = "your_token_here"
+```
+
+También necesitas una cuenta **demo** de MT5 (login / contraseña / servidor, p. ej. `MetaQuotes-Demo`) — consulta [MT5 para principiantes](MT5_For_Beginners.md) para crear una.
 
 ---
 
-## Step 2: Write Your Trading Code
+## Paso 1: Prepara tu proyecto
 
-Create `main.py` and paste the following. Every call is asynchronous, so the whole thing runs inside `asyncio.run(...)`:
+El SDK de tres capas (`MT5Account` → `MT5Service` → `MT5Sugar`) viene con el repositorio, así que clónalo e instala el cliente de bajo nivel:
+
+```bash
+git clone https://github.com/MetaRPC/PyMT5.git
+cd PyMT5
+python -m pip install ./package
+```
+
+Crea `main.py` en la raíz del repositorio. Todas las llamadas son asíncronas, así que el script completo se ejecuta dentro de `asyncio.run(...)`.
+
+---
+
+## Paso 2: Conexión
+
+PyMT5 está organizado en **tres capas** que puedes combinar libremente: la capa de bajo nivel `MT5Account` (gRPC puro), la capa intermedia `MT5Service` (objetos tipados) y la capa de alto nivel `MT5Sugar` (ayudantes de una línea). Este proyecto usa la cómoda capa **Sugar**, que envuelve a las otras dos:
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
+from pymt5 import MT5Service, MT5Sugar
 
 async def main():
-    # Build the client (session id is generated and attached automatically).
-    # The constructor takes: user, password, grpc_server, id_
+    # Construimos el cliente de bajo nivel (el id de sesión se genera y se adjunta automáticamente).
     account = MT5Account(
-        user=591129415,                  # your MT5 login
+        user=591129415,                  # tu login de MT5
         password="your_password",
-        grpc_server="mt5.mrpc.pro:443",  # the MetaRPC gateway address
+        grpc_server="mt5.mrpc.pro:443",  # la dirección del gateway de MetaRPC
     )
 
-    # Connect by broker server name (recommended)
-    await account.connect_by_server_name(
-        "MetaQuotes-Demo",               # your broker/cluster server name
-        base_chart_symbol="EURUSD",
-        timeout_seconds=30,
-    )
+    # Lo envolvemos en Service + Sugar, con un símbolo por defecto para cada ayudante.
+    sugar = MT5Sugar(MT5Service(account), default_symbol="EURUSD")
 
-    # Read the account summary
-    summary = await account.account_summary()
-    print(f"Balance: {summary.account_balance}, Equity: {summary.account_equity}")
+    # Nos conectamos por nombre de bróker/clúster (usa las credenciales de arriba).
+    await sugar.quick_connect("MetaQuotes-Demo", timeout_seconds=30)
+    print("¿conectado?", sugar.is_connected())
+```
+
+> ¿Prefieres no incrustar secretos? Lee `user` / `password` desde variables de entorno y pasa tu clave de API mediante `MRPC_API_KEY` (o `TRIAL` para una prueba rápida sin clave). Consulta [Primeros pasos → Clave de API](GETTING_STARTED.md).
+
+---
+
+## Paso 3: Mira el mercado
+
+```python
+    symbol = "EURUSD"
+    price = await sugar.get_price_info(symbol)
+    print(f"{symbol}  bid {price.bid:.5f}  ask {price.ask:.5f}  spread {price.spread:.5f}")
+```
+
+`get_price_info()` devuelve un `PriceInfo` con `.bid`, `.ask`, `.spread` (ask − bid, en unidades de precio) y `.time`.
+
+---
+
+## Paso 4: Opera con dimensionamiento por riesgo
+
+Deja que el SDK calcule el tamaño de la posición por ti — arriesga el 1% del balance sobre un stop de 20 pips, con un objetivo de 40 pips:
+
+```python
+    # Dimensiona la operación: arriesga el 1% del balance sobre un stop de 20 pips.
+    lots = await sugar.calculate_position_size(symbol, risk_percent=1.0, sl_pips=20)
+
+    # Comprobación previa antes de enviar nada al bróker.
+    can_open, reason = await sugar.can_open_position(symbol, lots)
+    if not can_open:
+        raise RuntimeError(f"Cannot trade: {reason}")
+
+    # BUY a mercado con SL/TP expresados en pips.
+    ticket = await sugar.buy_market_with_pips(symbol, lots, sl_pips=20, tp_pips=40)
+    print(f"abierta #{ticket} con {lots} lotes")
+```
+
+`can_open_position()` devuelve una tupla `(can_open, reason)`; `buy_market_with_pips()` devuelve el **ticket de la posición**.
+
+---
+
+## Paso 5: Gestiona e informa
+
+```python
+    print("posiciones abiertas:", await sugar.count_open_positions())
+    print("P/L flotante:", await sugar.get_total_profit())
+
+    # Ordena todo tras la demo — cierra lo que hayamos abierto.
+    await sugar.close_all_positions()
+
+    # Resumen diario, directamente desde el historial de posiciones.
+    stats = await sugar.get_daily_stats()
+    print(f"hoy: {stats.deals_count} operaciones, neto {stats.profit:.2f}")
 
     await account.disconnect()
 
@@ -60,28 +124,34 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-> Fill in your own `user`, `password` and server name from your MT5 demo account (see [MT5 for Beginners](MT5_For_Beginners.md) to create one).
+`close_all_positions()` devuelve cuántas posiciones cerró; `get_daily_stats()` devuelve un `DailyStats` con `.deals_count`, `.profit`, `.volume`, `.commission` y `.swap`.
 
 ---
 
-## Step 3: Run the Program
+## Paso 6: Ejecútalo
 
 ```bash
 python main.py
 ```
 
-You should see your account balance and equity, e.g.:
+Deberías ver el indicador de conexión, la cotización en vivo, el ticket abierto y el resumen diario, p. ej.:
 
 ```
-Balance: 10000.0, Equity: 10000.0
+connected? True
+EURUSD  bid 1.08542  ask 1.08559  spread 0.00017
+opened #123456789 with 0.5 lots
+open positions: 1
+floating P/L: -0.17
+today: 1 deals, net -0.02
 ```
 
 ---
 
-## 🚀 Next Steps
+## 🚀 Qué sigue
 
-Congratulations! You have successfully established a direct gRPC connection to MetaTrader 5. Next:
+¡Enhorabuena! Has construido un ciclo completo de conectar → cotizar → operar → informar. A continuación:
 
-- Explore **[gRPC Streaming](GRPC_STREAM_MANAGEMENT.md)** to listen to live ticks.
-- Check the **[API Reference](../MT5Account/MT5Account.Master.Overview.md)** for all 43 available terminal methods.
-- Learn about high-level risk management and auto-normalization in **[MT5Sugar](../MT5Sugar/MT5Sugar.Master.Overview.md)**.
+- Transmite precios en vivo → **[Streaming gRPC](GRPC_STREAM_MANAGEMENT.md)**.
+- Bucles de estrategia → **[Resumen de estrategias](../Strategies/Strategies.Master.Overview.md)**.
+- Todos los ayudantes → **[API de MT5Sugar](../MT5Sugar/MT5Sugar.Master.Overview.md)** (62 métodos + 7 propiedades).
+- API completa del terminal → **[MT5Account](../MT5Account/MT5Account.Master.Overview.md)** (43 métodos).

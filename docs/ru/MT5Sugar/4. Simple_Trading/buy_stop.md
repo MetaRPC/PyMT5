@@ -144,7 +144,7 @@ async def breakout_buy():
         comment="Breakout buy at 1.0875"
     )
 
-    print(f"BUY STOP order placed: #{ticket}")
+    print(f"Ордер BUY STOP размещён: #{ticket}")
 
 # Вывод:
 # BUY STOP order placed: #123456793
@@ -179,9 +179,9 @@ async def tiered_breakout():
             comment=f"Breakout {resistance}"
         )
         tickets.append(ticket)
-        print(f"BUY STOP at {stop_price}: #{ticket}")
+        print(f"BUY STOP по {stop_price}: #{ticket}")
 
-    print(f"Total breakout orders: {len(tickets)}")
+    print(f"Всего ордеров пробоя: {len(tickets)}")
 ```
 
 ### Пример 3: Следование за трендом с BUY STOP
@@ -214,8 +214,8 @@ async def trend_following():
         comment="Trend confirmation"
     )
 
-    print(f"BUY STOP at {stop_price} (confirms uptrend)")
-    print(f"Order: #{ticket}")
+    print(f"BUY STOP по {stop_price} (подтверждает восходящий тренд)")
+    print(f"Ордер: #{ticket}")
 ```
 
 ---

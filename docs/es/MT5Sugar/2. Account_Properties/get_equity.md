@@ -1,16 +1,16 @@
-# Get Account Equity (`get_equity`)
+# Obtener el capital de la cuenta (`get_equity`)
 
-> **Sugar method:** Returns current equity (balance + floating P/L) in one line.
+> **Método Sugar:** obtiene en una sola llamada el capital actual (balance más P/L flotante).
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.get_equity()`
-* **Returns:** Current equity as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.get_equity()`
+* **Devuelve:** el capital actual como `float`.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def get_equity(self) -> float
@@ -18,47 +18,47 @@ async def get_equity(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ Entrada y salida
 
-| Input | Type | Description |
-|-------|------|-------------|
-| *None* | - | No parameters required |
+| Entrada | Tipo | Descripción |
+|---------|------|-------------|
+| *Ninguna* | — | No se requieren parámetros. |
 
-| Output | Type | Description |
+| Salida | Tipo | Descripción |
 |--------|------|-------------|
-| `equity` | `float` | Current equity (balance + floating profit) |
+| `equity` | `float` | Capital actual (balance más P/L flotante). |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-* **What it is:** Current account value including open positions' floating profit/loss.
-* **Why you need it:** Real-time account worth, margin level calculations, risk management.
-* **Formula:** Equity = Balance + Floating Profit - Floating Loss
+* **Qué es:** valor actual de la cuenta, incluidas las ganancias o pérdidas flotantes de las posiciones abiertas.
+* **Para qué sirve:** conocer el valor actual de la cuenta, calcular el nivel de margen y gestionar el riesgo.
+* **Fórmula:** capital = balance + beneficio o pérdida flotante.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.get_equity()
-    ↓ calls
+    ↓ llama a
 MT5Service.get_account_summary()
-    ↓ calls
+    ↓ llama a
 MT5Account.account_summary()
-    ↓ gRPC protobuf
+    ↓ protobuf por gRPC
 AccountHelperService.AccountSummary()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**What happens:**
+**Qué ocurre:**
 
-1. **Sugar Layer:** Simple async method extracts equity field
-2. **Service Layer:** Returns AccountSummary dataclass
-3. **Account Layer:** gRPC call to terminal
-4. **Result:** Balance + all open positions P/L
+1. **Capa Sugar:** el método asíncrono extrae el campo del capital.
+2. **Capa Service:** devuelve el dataclass `AccountSummary`.
+3. **Capa Account:** realiza una llamada gRPC al terminal.
+4. **Resultado:** el balance más el P/L de las posiciones abiertas.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:396`
 - Service: `src/pymt5/mt5_service.py:254`
@@ -66,52 +66,44 @@ AccountHelperService.AccountSummary()
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Risk management** - Calculate margin level and available funds
-
-**Position monitoring** - Track real-time account value
-
-**Stop-out prevention** - Monitor equity to avoid margin calls
-
-**Performance tracking** - See total account value including open trades
-
-**Before trading** - Verify sufficient equity for new positions
+- **Gestión del riesgo:** calcular el nivel de margen y los fondos disponibles.
+- **Supervisión de posiciones:** seguir el valor actual de la cuenta.
+- **Prevención del stop out:** vigilar el capital para evitar llamadas de margen.
+- **Seguimiento del rendimiento:** consultar el valor total de la cuenta, incluidas las operaciones abiertas.
+- **Antes de operar:** comprobar que el capital sea suficiente para abrir nuevas posiciones.
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 Ejemplos de uso
 
-### 1) Basic usage
+### 1) Uso básico
 
 ```python
 equity = await sugar.get_equity()
-print(f"Equity: ${equity:.2f}")
-# Output: Equity: $10250.50
+print(f"Capital: ${equity:.2f}")
+# Salida: Capital: $10250.50
 ```
 
----
-
-### 2) Compare balance vs equity
+### 2) Comparar el balance y el capital
 
 ```python
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 floating_pl = equity - balance
 
-print(f"Balance:      ${balance:.2f}")
-print(f"Equity:       ${equity:.2f}")
-print(f"Floating P/L: ${floating_pl:+.2f}")
+print(f"Balance:       ${balance:.2f}")
+print(f"Capital:       ${equity:.2f}")
+print(f"P/L flotante:  ${floating_pl:+.2f}")
 
-# Output:
-# Balance:      $10000.00
-# Equity:       $10250.50
-# Floating P/L: +$250.50
+# Salida:
+# Balance:       $10000.00
+# Capital:       $10250.50
+# P/L flotante:  +$250.50
 ```
 
----
-
-### 3) Monitor margin level
+### 3) Supervisar el nivel de margen
 
 ```python
 equity = await sugar.get_equity()
@@ -119,86 +111,84 @@ margin = await sugar.get_margin()
 
 if margin > 0:
     margin_level = (equity / margin) * 100
-    print(f"Equity:        ${equity:.2f}")
-    print(f"Margin:        ${margin:.2f}")
-    print(f"Margin Level:  {margin_level:.2f}%")
+    print(f"Capital:         ${equity:.2f}")
+    print(f"Margen:          ${margin:.2f}")
+    print(f"Nivel de margen: {margin_level:.2f}%")
 
     if margin_level < 100:
-        print("WARNING: Low margin level!")
+        print("ADVERTENCIA: el nivel de margen es bajo")
 ```
 
 ---
 
-## Related Methods
+## Métodos relacionados
 
-**Account value methods:**
+**Métodos para consultar el valor de la cuenta:**
 
-* `get_balance()` - Balance without open positions
-* `get_floating_profit()` - Only the P/L from open positions
-* `get_margin()` - Used margin
-* `get_margin_level()` - Margin level percentage
-* `get_account_info()` - All account data at once
+* `get_balance()`: balance sin incluir el P/L de las posiciones abiertas.
+* `get_floating_profit()`: solo el P/L de las posiciones abiertas.
+* `get_margin()`: margen utilizado.
+* `get_margin_level()`: nivel de margen en porcentaje.
+* `get_account_info()`: todos los datos de la cuenta de una vez.
 
-**Key difference:**
+**Diferencia principal:**
+
 ```python
-# Balance: What you started with + closed trades
+# Balance: fondos iniciales más resultados de operaciones cerradas
 balance = await sugar.get_balance()
 
-# Equity: Balance + floating P/L (reality check)
+# Capital: balance más P/L flotante
+# Refleja el valor actual de la cuenta
 equity = await sugar.get_equity()
 
-# The difference is your open positions P/L
+# La diferencia corresponde al P/L de las posiciones abiertas
 floating = equity - balance
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-### 1) Using balance instead of equity for margin checks
+### 1) Utilizar el balance en vez del capital para comprobar el margen
 
 ```python
-# WRONG - balance doesn't reflect open positions
+# INCORRECTO: el balance no refleja las posiciones abiertas
 balance = await sugar.get_balance()
 if balance < 1000:
-    print("Low funds")  # Might be wrong!
+    print("Fondos bajos")  # Puede dar una impresión equivocada
 
-# CORRECT - equity shows real account value
+# CORRECTO: el capital muestra el valor actual de la cuenta
 equity = await sugar.get_equity()
 if equity < 1000:
-    print("Low funds")  # Accurate check
+    print("Fondos bajos")
 ```
 
-### 2) Not considering floating losses
+### 2) No tener en cuenta las pérdidas flotantes
 
 ```python
-# WRONG - only checking balance
+# INCORRECTO: consultar solo el balance
 balance = await sugar.get_balance()
-print(f"I have ${balance:.2f}")  # Misleading if positions are losing
+print(f"Tengo ${balance:.2f}")  # Puede ser engañoso si hay posiciones con pérdidas
 
-# CORRECT - check equity for reality
+# CORRECTO: consultar el capital para conocer la situación actual
 equity = await sugar.get_equity()
-print(f"Real value: ${equity:.2f}")  # Shows true situation
+print(f"Valor actual: ${equity:.2f}")
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-1. **Equity is reality** - Always use equity for current account worth
-
-2. **Margin level formula** - (Equity / Margin) * 100
-
-3. **Stop-out watch** - Brokers close positions when margin level drops below threshold (typically 20-50%)
-
-4. **Use get_account_info()** - Get equity, balance, margin all at once
-
-5. **Track equity changes** - Monitor equity over time to measure performance
+1. **El capital refleja el valor actual:** utilízalo para consultar el valor de la cuenta en este momento.
+2. **Fórmula del nivel de margen:** (capital / margen) × 100.
+3. **Vigila el stop out:** los brókeres pueden cerrar posiciones si el nivel cae por debajo de su umbral (a menudo 20-50 %).
+4. **Utiliza `get_account_info()`:** permite obtener el capital, el balance y el margen en una sola llamada de alto nivel.
+5. **Registra los cambios del capital:** seguirlo a lo largo del tiempo ayuda a medir el rendimiento.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_balance](get_balance.md) - Get current account balance
-- [get_floating_profit](get_floating_profit.md) - Get current floating profit/loss
-- [get_margin_level](get_margin_level.md) - Get margin level percentage
+- [get_balance](get_balance.md): obtener el balance actual.
+- [get_floating_profit](get_floating_profit.md): obtener el P/L flotante actual.
+- [get_margin_level](get_margin_level.md): obtener el nivel de margen.

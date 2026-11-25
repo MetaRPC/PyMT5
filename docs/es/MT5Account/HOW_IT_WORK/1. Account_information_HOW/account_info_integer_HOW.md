@@ -1,18 +1,18 @@
-## account_info_integer — How it works
+## account_info_integer — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to retrieve **integer account properties** using the low-level asynchronous method `account_info_integer()`.
+Este ejemplo muestra cómo obtener **propiedades enteras de la cuenta** mediante el método asíncrono de bajo nivel `account_info_integer()`.
 
-The method is used to request values that are represented in MetaTrader as integers: whether trading is allowed, leverage size, account login, trade mode, and other flags or parameters.
+El método solicita valores que MetaTrader representa como enteros: si se permite operar, el apalancamiento, el número de cuenta, el modo de trading y otros indicadores o parámetros.
 
-Unlike `account_info_double()`, this method always returns an **integer (`int`)**.
+A diferencia de `account_info_double()`, este método siempre devuelve un **entero (`int`)**.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def account_info_integer(
@@ -22,54 +22,54 @@ async def account_info_integer(
 ) -> int
 ```
 
-**Key Points:**
+**Puntos clave:**
 
-* The method is asynchronous and called with `await`.
-* `property_id` specifies **which integer property** of the account to request.
-* `deadline` and `cancellation_event` control call execution time.
-* The result is returned as a regular Python `int`.
+* El método es asíncrono y se llama con `await`.
+* `property_id` indica **qué propiedad entera** de la cuenta se solicita.
+* `deadline` y `cancellation_event` controlan el tiempo de ejecución de la llamada.
+* El resultado se devuelve como un `int` normal de Python.
 
 ---
 
-## 🧩 Code Example — Pre-validation of Account Before Trading
+## 🧩 Ejemplo de código — Validar la cuenta antes de operar
 
 ```python
 async def validate_account_for_trading(account: MT5Account) -> bool:
     deadline = datetime.now(timezone.utc) + timedelta(seconds=5)
 
-    # Check: is trading allowed on the account
+    # Comprobar si se permite operar en la cuenta
     trade_allowed = await account.account_info_integer(
         account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_TRADE_ALLOWED,
         deadline
     )
 
     if not trade_allowed:
-        print("[ERROR] Trading is disabled on this account")
+        print("[ERROR] La operativa está desactivada en esta cuenta")
         return False
 
-    # Check: is leverage configured correctly
+    # Comprobar si el apalancamiento está configurado correctamente
     leverage = await account.account_info_integer(
         account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_LEVERAGE,
         deadline
     )
 
     if leverage < 1:
-        print("[ERROR] Invalid leverage setting")
+        print("[ERROR] El apalancamiento no es válido")
         return False
 
-    print(f"[OK] Account ready to trade (Leverage: 1:{leverage})")
+    print(f"[OK] La cuenta está lista para operar (apalancamiento: 1:{leverage})")
     return True
 ```
 
-In this example, `account_info_integer()` is used as a source of **flags and parameters** needed for basic validation of account readiness for trading.
+En este ejemplo, `account_info_integer()` proporciona **indicadores y parámetros** necesarios para una validación básica de la cuenta antes de operar.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Checking Trading Permission
+### 1️⃣ Comprobar si se permite operar
 
 ```python
 trade_allowed = await account.account_info_integer(
@@ -78,38 +78,38 @@ trade_allowed = await account.account_info_integer(
 )
 ```
 
-Here, a request is made for a single integer account property — a flag that indicates whether trading is allowed.
+Aquí se solicita una única propiedad entera de la cuenta: un indicador que señala si se permite operar.
 
-* the method performs an asynchronous call
-* the return value is an integer (`int`)
+* El método realiza una llamada asíncrona.
+* El valor devuelto es un entero (`int`).
 
-In practice, this value is used as a boolean flag:
+En la práctica, este valor se utiliza como indicador booleano:
 
-* `0` — trading is disabled
-* non-zero value — trading is allowed
+* `0`: la operativa está desactivada;
+* cualquier valor distinto de cero: se permite operar.
 
-The method itself **does not interpret** this value — it only returns a number.
+El método no interpreta el valor; solo devuelve un número.
 
 ---
 
-### 2️⃣ Using the Value in Application Logic
+### 2️⃣ Usar el valor en la lógica de la aplicación
 
 ```python
 if not trade_allowed:
-    print("[ERROR] Trading is disabled on this account")
+    print("[ERROR] La operativa está desactivada en esta cuenta")
     return False
 ```
 
-At this stage, regular user logic begins:
+En este punto comienza la lógica propia de la aplicación:
 
-* the value received from `account_info_integer()` is used in a condition
-* when trading is disabled, function execution terminates
+* el valor recibido de `account_info_integer()` se utiliza en una condición;
+* si no se permite operar, la función termina.
 
-This decision is completely **outside the responsibility of the low-level API**.
+Esta decisión queda completamente **fuera de las responsabilidades de la API de bajo nivel**.
 
 ---
 
-### 3️⃣ Checking Leverage
+### 3️⃣ Comprobar el apalancamiento
 
 ```python
 leverage = await account.account_info_integer(
@@ -118,44 +118,44 @@ leverage = await account.account_info_integer(
 )
 ```
 
-Here, a second call to the same method is performed, but with a different `property_id`.
+Aquí se realiza una segunda llamada al mismo método, pero con un `property_id` diferente.
 
-Important:
+Ten en cuenta que:
 
-* each call requests **exactly one property**
-* the method does not cache values
-* each value is retrieved independently
+* cada llamada solicita **exactamente una propiedad**;
+* el método no almacena valores en caché;
+* cada valor se obtiene de forma independiente.
 
 ---
 
-### 4️⃣ Applying the Check
+### 4️⃣ Aplicar la comprobación
 
 ```python
 if leverage < 1:
-    print("[ERROR] Invalid leverage setting")
+    print("[ERROR] El apalancamiento no es válido")
     return False
 ```
 
-The received value is used directly:
+El valor recibido se utiliza directamente:
 
-* compared against expected threshold
-* when value is incorrect, execution is interrupted
+* se compara con el umbral esperado;
+* si el valor no es válido, se interrumpe la ejecución.
 
-As in the previous case:
+Como en el caso anterior:
 
-* the method doesn't know which leverage is considered acceptable
-* value interpretation is the calling code's responsibility
+* el método no sabe qué nivel de apalancamiento es aceptable;
+* la interpretación del valor es responsabilidad del código que llama al método.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `account_info_integer()` is used as a simple source of integer account parameters.
+En este ejemplo, `account_info_integer()` se utiliza como fuente de parámetros enteros de la cuenta.
 
-The method is called multiple times with different `property_id`, and all decision-making logic is built on top of the returned values.
+El método se llama varias veces con distintos valores de `property_id`, y la lógica de decisión se construye a partir de los valores devueltos.
 
-This approach allows:
+Este enfoque permite:
 
-* separating data retrieval from interpretation
-* reusing low-level API in different strategies
-* explicitly controlling trading logic behavior
+* separar la obtención de datos de su interpretación;
+* reutilizar la API de bajo nivel en distintas estrategias;
+* controlar explícitamente el comportamiento de la lógica de trading.

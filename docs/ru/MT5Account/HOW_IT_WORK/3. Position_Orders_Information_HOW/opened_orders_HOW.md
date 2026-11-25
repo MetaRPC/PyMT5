@@ -40,20 +40,20 @@ data = await account.opened_orders(
     deadline=deadline
 )
 
-print(f"Pending orders: {len(data.opened_orders)}")
-print(f"Open positions: {len(data.position_infos)}")
+print(f"Отложенные ордера: {len(data.opened_orders)}")
+print(f"Открытые позиции: {len(data.position_infos)}")
 
 # Показать позиции
 for pos in data.position_infos:
     print(
-        f"Position #{pos.ticket} {pos.symbol}: "
+        f"Позиция #{pos.ticket} {pos.symbol}: "
         f"{pos.volume} lots @ {pos.price_open}, P/L: ${pos.profit:.2f}"
     )
 
 # Показать ордера
 for order in data.opened_orders:
     print(
-        f"Order #{order.ticket} {order.symbol}: "
+        f"Ордер #{order.ticket} {order.symbol}: "
         f"{order.volume_initial} lots @ {order.price_open}"
     )
 ```

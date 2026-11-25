@@ -40,7 +40,21 @@ A **live account** uses your real money. Only move to live trading when you:
 
 ## Quick Start: Creating a Demo Account
 
-The fastest way to get started is to create a demo account directly through the MT5 terminal application.
+You can get an MT5 demo account two ways — **instantly for $1** via the MetaRPC Explorer, or **free** by creating one in the MT5 terminal (the step-by-step route below).
+
+### ⚡ Fastest — one click on mrpc.pro ($1)
+
+The **[MT5 Client API Explorer](https://mrpc.pro/explorer/mt5-client)** (a live API playground) spins up a demo account instantly — no terminal install:
+
+1. Open the **[MT5 Client API Explorer](https://mrpc.pro/explorer/mt5-client)** (sign in first). Your **API key** is already shown at the top (*Active* · **Copy key**).
+2. The demo **server is fixed to `MetaQuotes-Demo`**. Click **Open demo account ($1)**. The **$1 is charged to your MetaRPC balance** (the account that holds your API key) — *not* to a broker.
+3. The demo is created **instantly** with a ready **login / password / server** — you can even run real API calls right on that page (the key is attached automatically).
+
+Copy the demo **login / password / server** and jump straight to [Getting Started](GETTING_STARTED.md) to connect from Python.
+
+### 🖥️ Free — create a demo in the MT5 terminal
+
+The no-cost route: create a MetaQuotes demo account directly through the MT5 terminal application. The rest of this section walks through it step by step.
 
 ### Step 1️⃣: Download and Install MT5 Terminal
 
@@ -224,6 +238,58 @@ python main.py
 When trading operations occur, your demo account balance will increase or decrease accordingly. **Experiment freely** - it's virtual money, so there's no risk!
 
 All trades executed by PyMT5 will appear in your MT5 terminal in real-time.
+
+---
+
+## 💡 Core Trading Concepts
+
+Before you automate anything, these are the few ideas that make the rest of the docs click.
+
+### The money words
+
+| Term | In one line |
+| ---- | ----------- |
+| **Balance** | Your settled money (no open trades counted). |
+| **Equity** | Balance **plus** the profit/loss of trades you have open right now. |
+| **Margin** | Money "reserved" while a trade is open. |
+| **Free margin** | What's left to open new trades. |
+
+When you open a trade, equity moves tick by tick. When you close it, the result folds into balance. In PyMT5 these are `sugar.get_balance()`, `sugar.get_equity()`, `sugar.get_margin()` and `sugar.get_free_margin()`.
+
+### Buying and selling
+
+* **Buy** (go long) — you profit if the price **rises**.
+* **Sell** (go short) — you profit if the price **falls**.
+
+You trade in **lots** (volume). `0.01` is a micro lot — the smallest typical size, perfect for learning.
+
+Two ways to enter:
+
+* **Market order** — fill **now** at the current price (`sugar.buy_market` / `sugar.sell_market`).
+* **Pending order** — wait for a price. A **LIMIT** waits for a better price; a **STOP** waits for a breakout (`sugar.buy_limit` / `sugar.sell_stop`, …).
+
+### Protecting a trade
+
+* **Stop-Loss (SL)** — auto-close if the price goes against you by so much. Caps the loss.
+* **Take-Profit (TP)** — auto-close once you've hit your target.
+
+Set them as prices, or let the SDK compute them from **pip** distances:
+
+```python
+# 20-pip stop, 40-pip target, sized automatically (risk 1% of balance)
+lots = await sugar.calculate_position_size("EURUSD", risk_percent=1.0, sl_pips=20)
+await sugar.buy_market_with_pips("EURUSD", lots, sl_pips=20, tp_pips=40)
+```
+
+### Orders, positions, deals
+
+This trips up newcomers, so remember:
+
+* An **order** is the *instruction*.
+* A **position** is the resulting *open trade*.
+* A **deal** is each *execution* (fill) that builds a position.
+
+On MT5 these are **separate** things (unlike MT4). A filled market BUY gives you a **position**, identified by a **ticket** — the number `buy_market()` returns and that `close_position(ticket)` takes.
 
 ---
 

@@ -154,8 +154,8 @@ async def main():
         deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
         data = await account.opened_orders_tickets(deadline=deadline)
 
-        print(f"Order tickets: {data.opened_orders_tickets}")
-        print(f"Position tickets: {data.opened_position_tickets}")
+        print(f"Тикеты ордеров: {data.opened_orders_tickets}")
+        print(f"Тикеты позиций: {data.opened_position_tickets}")
 
     finally:
         await account.channel.close()
@@ -176,15 +176,15 @@ async def ticket_exists(account: MT5Account, ticket: int) -> bool:
     )
 
     if exists:
-        print(f"[OK] Ticket #{ticket} found")
+        print(f"[OK] Тикет #{ticket} найден")
     else:
-        print(f"[INFO] Ticket #{ticket} not found")
+        print(f"[INFO] Тикет #{ticket} не найден")
 
     return exists
 
 # Использование:
 if await ticket_exists(account, 123456):
-    print("Order/position still open")
+    print("Ордер/позиция ещё открыт")
 ```
 
 ### 3) Отслеживать изменения тикетов
@@ -205,9 +205,9 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
                 closed = previous_tickets - current_tickets
 
                 for ticket in new:
-                    print(f"[+] New ticket: #{ticket}")
+                    print(f"[+] Новый тикет: #{ticket}")
                 for ticket in closed:
-                    print(f"[-] Closed ticket: #{ticket}")
+                    print(f"[-] Закрыт тикет: #{ticket}")
 
             previous_tickets = current_tickets
 
@@ -229,12 +229,12 @@ async def get_all_tickets(account: MT5Account) -> list[int]:
 
     all_tickets = list(data.opened_orders_tickets) + list(data.opened_position_tickets)
 
-    print(f"[OK] Total tickets: {len(all_tickets)}")
+    print(f"[OK] Всего тикетов: {len(all_tickets)}")
     return all_tickets
 
 # Использование:
 tickets = await get_all_tickets(account)
-print(f"All tickets: {tickets}")
+print(f"Все тикеты: {tickets}")
 ```
 
 ### 5) Сравнить с предыдущим снимком
@@ -256,13 +256,13 @@ async def compare_tickets(
     }
 
     if result["new_orders"]:
-        print(f"[+] New orders: {result['new_orders']}")
+        print(f"[+] Новые ордера: {result['new_orders']}")
     if result["closed_orders"]:
-        print(f"[-] Closed orders: {result['closed_orders']}")
+        print(f"[-] Закрытые ордера: {result['closed_orders']}")
     if result["new_positions"]:
-        print(f"[+] New positions: {result['new_positions']}")
+        print(f"[+] Новые позиции: {result['new_positions']}")
     if result["closed_positions"]:
-        print(f"[-] Closed positions: {result['closed_positions']}")
+        print(f"[-] Закрытые позиции: {result['closed_positions']}")
 
     return result
 

@@ -618,8 +618,8 @@ if data.symbol_infos:
     print(f"Volumen mínimo: {info.volume_min}")
     print(f"Volumen máximo: {info.volume_max}")
     print(f"Paso de volumen: {info.volume_step}")
-    print(f"Swap Long: {info.swap_long}")
-    print(f"Swap Short: {info.swap_short}")
+    print(f"Swap largo: {info.swap_long}")
+    print(f"Swap corto: {info.swap_short}")
 ```
 
 ### 2) Obtener todos los símbolos con paginación
@@ -762,7 +762,7 @@ for symbol in symbols_to_compare:
         print(f"  Valor del tick: {info.trade_tick_value}")
         print(f"  Tamaño del contrato: {info.trade_contract_size}")
         print(f"  Volumen mínimo/máximo: {info.volume_min} / {info.volume_max}")
-        print(f"  Swap Long/Short: {info.swap_long} / {info.swap_short}")
+        print(f"  Swap largo/corto: {info.swap_long} / {info.swap_short}")
         print(f"  Margen inicial: {info.margin_initial}")
 ```
 

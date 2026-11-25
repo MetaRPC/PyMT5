@@ -86,7 +86,7 @@ AccountHelperService.AccountSummary()
 
 ```python
 equity = await sugar.get_equity()
-print(f"Equity: ${equity:.2f}")
+print(f"Эквити: ${equity:.2f}")
 # Вывод: Equity: $10250.50
 ```
 
@@ -99,9 +99,9 @@ balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 floating_pl = equity - balance
 
-print(f"Balance:      ${balance:.2f}")
-print(f"Equity:       ${equity:.2f}")
-print(f"Floating P/L: ${floating_pl:+.2f}")
+print(f"Баланс:      ${balance:.2f}")
+print(f"Эквити:       ${equity:.2f}")
+print(f"Плавающий P/L: ${floating_pl:+.2f}")
 
 # Вывод:
 # Balance:      $10000.00
@@ -119,12 +119,12 @@ margin = await sugar.get_margin()
 
 if margin > 0:
     margin_level = (equity / margin) * 100
-    print(f"Equity:        ${equity:.2f}")
-    print(f"Margin:        ${margin:.2f}")
-    print(f"Margin Level:  {margin_level:.2f}%")
+    print(f"Эквити:        ${equity:.2f}")
+    print(f"Маржа:        ${margin:.2f}")
+    print(f"Уровень маржи:  {margin_level:.2f}%")
 
     if margin_level < 100:
-        print("WARNING: Low margin level!")
+        print("ВНИМАНИЕ: Низкий уровень маржи!")
 ```
 
 ---
@@ -161,12 +161,12 @@ floating = equity - balance
 # НЕВЕРНО - баланс не отражает открытые позиции
 balance = await sugar.get_balance()
 if balance < 1000:
-    print("Low funds")  # Может быть неверно!
+    print("Недостаточно средств")  # Может быть неверно!
 
 # ВЕРНО - средства (equity) показывают реальную стоимость счёта
 equity = await sugar.get_equity()
 if equity < 1000:
-    print("Low funds")  # Точная проверка
+    print("Недостаточно средств")  # Точная проверка
 ```
 
 ### 2) Игнорирование плавающих убытков
@@ -174,11 +174,11 @@ if equity < 1000:
 ```python
 # НЕВЕРНО - проверяется только баланс
 balance = await sugar.get_balance()
-print(f"I have ${balance:.2f}")  # Вводит в заблуждение, если позиции убыточны
+print(f"У меня ${balance:.2f}")  # Вводит в заблуждение, если позиции убыточны
 
 # ВЕРНО - проверяйте средства (equity) для реальной картины
 equity = await sugar.get_equity()
-print(f"Real value: ${equity:.2f}")  # Показывает истинную ситуацию
+print(f"Реальная стоимость: ${equity:.2f}")  # Показывает истинную ситуацию
 ```
 
 ---

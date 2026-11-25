@@ -178,7 +178,7 @@ async def calc_buy_profit():
 
     try:
         # Рассчитать прибыль для BUY 0.10 лотов EURUSD
-        # Вход: 1.10000, Выход: 1.10100 (прибыль 100 пипсов)
+        # Вход: 1.10000, Выход: 1.10100 (прибыль 10 пипсов)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -189,11 +189,11 @@ async def calc_buy_profit():
 
         result = await account.order_calc_profit(request)
 
-        print(f"[PROFIT CALCULATION]")
-        print(f"  Entry: 1.10000")
-        print(f"  Exit: 1.10100")
-        print(f"  Volume: 0.10 lots")
-        print(f"  Profit: ${result.profit:.2f}")
+        print(f"[РАСЧЁТ ПРИБЫЛИ]")
+        print(f"  Вход: 1.10000")
+        print(f"  Выход: 1.10100")
+        print(f"  Объём: 0.10 lots")
+        print(f"  Прибыль: ${result.profit:.2f}")
 
     finally:
         await account.channel.close()
@@ -222,7 +222,7 @@ async def calc_sell_loss():
 
     try:
         # Рассчитать убыток для SELL 0.01 лота EURUSD
-        # Вход: 1.10000, Выход: 1.10050 (убыток 50 пипсов)
+        # Вход: 1.10000, Выход: 1.10050 (убыток 5 пипсов)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_SELL,
             symbol="EURUSD",
@@ -233,11 +233,11 @@ async def calc_sell_loss():
 
         result = await account.order_calc_profit(request)
 
-        print(f"[LOSS CALCULATION]")
-        print(f"  Entry: 1.10000")
-        print(f"  Exit: 1.10050")
-        print(f"  Volume: 0.01 lots")
-        print(f"  Loss: ${result.profit:.2f}")  # Будет отрицательным
+        print(f"[РАСЧЁТ УБЫТКА]")
+        print(f"  Вход: 1.10000")
+        print(f"  Выход: 1.10050")
+        print(f"  Объём: 0.01 lots")
+        print(f"  Убыток: ${result.profit:.2f}")  # Будет отрицательным
 
     finally:
         await account.channel.close()
@@ -266,8 +266,8 @@ async def calc_risk_reward():
 
     try:
         entry = 1.10000
-        stop_loss = 1.09950  # SL 50 пипсов
-        take_profit = 1.10100  # TP 100 пипсов
+        stop_loss = 1.09950  # SL 5 пипсов
+        take_profit = 1.10100  # TP 10 пипсов
 
         # Рассчитать потенциальный убыток (срабатывание SL)
         loss_req = trade_pb2.OrderCalcProfitRequest(
@@ -293,13 +293,17 @@ async def calc_risk_reward():
         profit_result = await account.order_calc_profit(profit_req)
         reward = profit_result.profit
 
+        if risk == 0:
+            print("[WARNING] Рассчитанный риск равен 0; невозможно вычислить соотношение R:R.")
+            return
+
         rr_ratio = reward / risk
 
         print(f"[RISK/REWARD ANALYSIS]")
-        print(f"  Entry: {entry}")
-        print(f"  SL: {stop_loss} (Risk: ${risk:.2f})")
-        print(f"  TP: {take_profit} (Reward: ${reward:.2f})")
-        print(f"  R:R Ratio: 1:{rr_ratio:.2f}")
+        print(f"  Вход: {entry}")
+        print(f"  SL: {stop_loss} (Риск: ${risk:.2f})")
+        print(f"  TP: {take_profit} (Вознаграждение: ${reward:.2f})")
+        print(f"  Соотношение риск/прибыль: 1:{rr_ratio:.2f}")
 
     finally:
         await account.channel.close()
@@ -340,9 +344,9 @@ async def calc_pip_value():
 
         result = await account.order_calc_profit(request)
 
-        print(f"[PIP VALUE CALCULATION]")
-        print(f"  Symbol: EURUSD")
-        print(f"  Volume: 0.10 lots")
+        print(f"[РАСЧЁТ СТОИМОСТИ ПИПА]")
+        print(f"  Символ: EURUSD")
+        print(f"  Объём: 0.10 lots")
         print(f"  1 pip = ${result.profit:.2f}")
 
     finally:
@@ -377,8 +381,8 @@ async def compare_symbols():
     ]
 
     try:
-        print("[PROFITABILITY COMPARISON]")
-        print("Same pip movement (100 pips), same lot size (0.10)")
+        print("[СРАВНЕНИЕ ДОХОДНОСТИ]")
+        print("Одинаковое движение в pips (10 pips), одинаковый размер лота (0.10)")
         print()
 
         for symbol, entry, exit in symbols:
@@ -422,9 +426,10 @@ async def calc_position_size():
     try:
         max_risk = 100.00  # Максимальный риск $100
         entry = 1.10000
-        stop_loss = 1.09950  # SL 50 пипсов
+        stop_loss = 1.09950  # SL 5 пипсов
 
         # Протестировать разные размеры лота, чтобы найти подходящий
+        recommended_size = None
         for volume in [0.01, 0.05, 0.10, 0.20]:
             request = trade_pb2.OrderCalcProfitRequest(
                 order_type=trade_pb2.ORDER_TYPE_TF_BUY,
@@ -437,14 +442,17 @@ async def calc_position_size():
             result = await account.order_calc_profit(request)
             risk = abs(result.profit)
 
-            print(f"Volume: {volume} lots -> Risk: ${risk:.2f}")
+            print(f"Объём: {volume} lots -> Риск: ${risk:.2f}")
 
             if risk <= max_risk:
                 recommended_size = volume
             else:
                 break
 
-        print(f"\n[RECOMMENDATION] Use {recommended_size} lots for max ${max_risk} risk")
+        if recommended_size is None:
+            print(f"[WARNING] Даже минимальный объём превышает макс. риск ${max_risk}")
+        else:
+            print(f"\n[RECOMMENDATION] Используйте {recommended_size} lots для макс. риска ${max_risk}")
 
     finally:
         await account.channel.close()

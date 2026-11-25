@@ -1,22 +1,22 @@
-## symbol_info_margin_rate — How it works
+## symbol_info_margin_rate — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example demonstrates how to retrieve **margin requirements for a trading symbol** depending on trade direction using the low-level asynchronous method `symbol_info_margin_rate()`.
+Este ejemplo muestra cómo obtener **los requisitos de margen de un símbolo de trading** según la dirección de la operación mediante el método asíncrono de bajo nivel `symbol_info_margin_rate()`.
 
-Unlike symbol parameters that don't depend on direction (digits, spread, swap, etc.), margin requirements can **differ for BUY and SELL**.
+A diferencia de los parámetros del símbolo que no dependen de la dirección (decimales, spread, swap, etc.), los requisitos de margen **pueden variar entre BUY y SELL**.
 
-The method is used when you need to understand:
+Este método sirve para averiguar:
 
-* How much margin is required to open a position
-* Whether conditions are the same for buying and selling
-* How account type or instrument affects margin calculations
+* cuánto margen hace falta para abrir una posición;
+* si las condiciones son iguales para comprar y vender;
+* cómo influyen el tipo de cuenta o el instrumento en el cálculo del margen.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_info_margin_rate(
@@ -27,50 +27,50 @@ async def symbol_info_margin_rate(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — trading symbol name (e.g., `"XAUUSD"`)
-* `order_type` specifies trade direction (`BUY`, `SELL`, etc.)
-* `deadline` and `cancellation_event` control execution time
-* The method returns an object with margin coefficients
+* El método es asíncrono y debe llamarse con `await`.
+* `symbol`: nombre del símbolo de trading (por ejemplo, `"XAUUSD"`).
+* `order_type` indica la dirección de la operación (`BUY`, `SELL`, etc.).
+* `deadline` y `cancellation_event` controlan el tiempo de ejecución.
+* El método devuelve un objeto con los coeficientes de margen.
 
 ---
 
-## 🧩 Code Example — Comparing Margin for BUY and SELL
+## 🧩 Ejemplo de código — Comparar el margen para BUY y SELL
 
 ```python
-# Get BUY margin rates
+# Obtener las tasas de margen para BUY
 buy_rates = await account.symbol_info_margin_rate(
     symbol="XAUUSD",
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-# Get SELL margin rates
+# Obtener las tasas de margen para SELL
 sell_rates = await account.symbol_info_margin_rate(
     symbol="XAUUSD",
     order_type=market_info_pb2.ORDER_TYPE_SELL
 )
 
-print(f"XAUUSD Margin Rates:")
-print(f"  BUY  - Initial: {buy_rates.initial_margin_rate}, Maintenance: {buy_rates.maintenance_margin_rate}")
-print(f"  SELL - Initial: {sell_rates.initial_margin_rate}, Maintenance: {sell_rates.maintenance_margin_rate}")
+print(f"Tasas de margen de XAUUSD:")
+print(f"  BUY  - Inicial: {buy_rates.initial_margin_rate}, mantenimiento: {buy_rates.maintenance_margin_rate}")
+print(f"  SELL - Inicial: {sell_rates.initial_margin_rate}, mantenimiento: {sell_rates.maintenance_margin_rate}")
 
 if buy_rates.initial_margin_rate == sell_rates.initial_margin_rate:
-    print("  Same margin rates for both directions (hedge account)")
+    print("  Las tasas de margen son iguales en ambas direcciones (cuenta de cobertura)")
 else:
-    print("  Different margin rates (check account type)")
+    print("  Las tasas de margen son distintas (comprueba el tipo de cuenta)")
 ```
 
-In this example, the method is called twice for the same symbol but with different trade directions.
+En este ejemplo, se llama al método dos veces para el mismo símbolo, pero con distintas direcciones de operación.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Requesting Margin Parameters for BUY
+### 1️⃣ Solicitar los parámetros de margen para BUY
 
 ```python
 buy_rates = await account.symbol_info_margin_rate(
@@ -79,17 +79,17 @@ buy_rates = await account.symbol_info_margin_rate(
 )
 ```
 
-At this step:
+En este paso:
 
-* One asynchronous call is executed
-* Symbol name and BUY order type are passed to the terminal
-* An object with margin parameters for buying is returned
+* se realiza una llamada asíncrona;
+* se pasan al terminal el nombre del símbolo y el tipo de orden BUY;
+* se devuelve un objeto con los parámetros de margen para una compra.
 
-The returned object contains coefficients that the terminal uses when calculating margin for a BUY position.
+El objeto devuelto contiene los coeficientes que utiliza el terminal al calcular el margen de una posición BUY.
 
 ---
 
-### 2️⃣ Requesting Margin Parameters for SELL
+### 2️⃣ Solicitar los parámetros de margen para SELL
 
 ```python
 sell_rates = await account.symbol_info_margin_rate(
@@ -98,87 +98,79 @@ sell_rates = await account.symbol_info_margin_rate(
 )
 ```
 
-The method is called again:
+Se vuelve a llamar al método con:
 
-* Same symbol
-* Same method
-* Different trade direction
+* el mismo símbolo;
+* el mismo método;
+* una dirección de operación distinta.
 
-The result is a second object with margin parameters — now for a SELL position.
+El resultado es un segundo objeto con los parámetros de margen, esta vez para una posición SELL.
 
-Each call:
-
-* Is independent
-* Is executed with a separate request
-* Returns data only for the specified direction
+Cada llamada es independiente, se ejecuta mediante una solicitud aparte y devuelve datos únicamente para la dirección indicada.
 
 ---
 
-### 3️⃣ Working with Retrieved Data
+### 3️⃣ Trabajar con los datos obtenidos
 
 ```python
 buy_rates.initial_margin_rate
 buy_rates.maintenance_margin_rate
 ```
 
-Both objects (`buy_rates` and `sell_rates`) contain the same fields:
+Ambos objetos (`buy_rates` y `sell_rates`) contienen los mismos campos:
 
-* `initial_margin_rate` — initial margin coefficient
-* `maintenance_margin_rate` — maintenance margin coefficient
+* `initial_margin_rate`: coeficiente de margen inicial;
+* `maintenance_margin_rate`: coeficiente de margen de mantenimiento.
 
-These are numeric values that can be:
-
-* Compared
-* Logged
-* Used in your own calculations
+Son valores numéricos que puedes comparar, registrar o utilizar en tus propios cálculos.
 
 ---
 
-### 4️⃣ Comparing Margin Requirements
+### 4️⃣ Comparar los requisitos de margen
 
 ```python
 if buy_rates.initial_margin_rate == sell_rates.initial_margin_rate:
 ```
 
-Application logic begins.
+Aquí comienza la lógica de la aplicación.
 
-In the example, the **initial margin** for BUY and SELL is compared:
+En el ejemplo se compara el **margen inicial** para BUY y SELL:
 
-* If values are equal — margin conditions are symmetric
-* If they differ — requirements depend on trade direction
+* si los valores son iguales, las condiciones de margen son simétricas;
+* si son distintos, los requisitos dependen de la dirección de la operación.
 
-This comparison is not part of the API — it's a user code decision.
+Esta comparación no forma parte de la API: es una decisión del código de la aplicación.
 
 ---
 
-### 5️⃣ Interpreting Results
+### 5️⃣ Interpretar los resultados
 
 ```python
-print("Same margin rates for both directions (hedge account)")
+print("Las tasas de margen son iguales en ambas direcciones (cuenta de cobertura)")
 ```
 
-When values match, you can usually conclude that:
+Si los valores coinciden, normalmente se puede concluir que:
 
-* The account operates in hedge mode
-* Margin requirements are the same for BUY and SELL
+* la cuenta funciona en modo de cobertura;
+* los requisitos de margen son iguales para BUY y SELL.
 
 ---
 
 ```python
-print("Different margin rates (check account type)")
+print("Las tasas de margen son distintas (comprueba el tipo de cuenta)")
 ```
 
-If values differ:
+Si los valores son distintos:
 
-* Margin depends on position direction
-* This may be related to account type or instrument
+* el margen depende de la dirección de la posición;
+* esto puede estar relacionado con el tipo de cuenta o el instrumento.
 
-The code makes no assumptions, only records the fact of difference.
+El código no presupone la causa; solo registra que hay una diferencia.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `symbol_info_margin_rate()` is used to retrieve and compare margin requirements for one symbol across different trade directions.
+En este ejemplo, `symbol_info_margin_rate()` obtiene y compara los requisitos de margen de un símbolo para distintas direcciones de operación.
 
-The method returns margin coefficients for the specified symbol and order type, and all analysis and interpretation logic remains on the calling code side.
+El método devuelve los coeficientes de margen correspondientes al símbolo y al tipo de orden indicados. El código que lo llama se encarga del análisis y la interpretación.

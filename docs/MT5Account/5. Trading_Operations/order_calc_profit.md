@@ -178,7 +178,7 @@ async def calc_buy_profit():
 
     try:
         # Calculate profit for BUY 0.10 lots EURUSD
-        # Entry: 1.10000, Exit: 1.10100 (100 pips profit)
+        # Entry: 1.10000, Exit: 1.10100 (10 pips profit)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -222,7 +222,7 @@ async def calc_sell_loss():
 
     try:
         # Calculate loss for SELL 0.01 lots EURUSD
-        # Entry: 1.10000, Exit: 1.10050 (50 pips loss)
+        # Entry: 1.10000, Exit: 1.10050 (5 pips loss)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_SELL,
             symbol="EURUSD",
@@ -266,8 +266,8 @@ async def calc_risk_reward():
 
     try:
         entry = 1.10000
-        stop_loss = 1.09950  # 50 pips SL
-        take_profit = 1.10100  # 100 pips TP
+        stop_loss = 1.09950  # 5 pips SL
+        take_profit = 1.10100  # 10 pips TP
 
         # Calculate potential loss (hitting SL)
         loss_req = trade_pb2.OrderCalcProfitRequest(
@@ -292,6 +292,10 @@ async def calc_risk_reward():
 
         profit_result = await account.order_calc_profit(profit_req)
         reward = profit_result.profit
+
+        if risk == 0:
+            print("[WARNING] Calculated risk is 0; cannot compute the R:R ratio.")
+            return
 
         rr_ratio = reward / risk
 
@@ -378,7 +382,7 @@ async def compare_symbols():
 
     try:
         print("[PROFITABILITY COMPARISON]")
-        print("Same pip movement (100 pips), same lot size (0.10)")
+        print("Same pip movement (10 pips), same lot size (0.10)")
         print()
 
         for symbol, entry, exit in symbols:
@@ -422,9 +426,10 @@ async def calc_position_size():
     try:
         max_risk = 100.00  # Maximum $100 risk
         entry = 1.10000
-        stop_loss = 1.09950  # 50 pips SL
+        stop_loss = 1.09950  # 5 pips SL
 
         # Test different lot sizes to find appropriate size
+        recommended_size = None
         for volume in [0.01, 0.05, 0.10, 0.20]:
             request = trade_pb2.OrderCalcProfitRequest(
                 order_type=trade_pb2.ORDER_TYPE_TF_BUY,
@@ -444,7 +449,10 @@ async def calc_position_size():
             else:
                 break
 
-        print(f"\n[RECOMMENDATION] Use {recommended_size} lots for max ${max_risk} risk")
+        if recommended_size is None:
+            print(f"[WARNING] Even the minimum volume exceeds the ${max_risk} max risk")
+        else:
+            print(f"\n[RECOMMENDATION] Use {recommended_size} lots for max ${max_risk} risk")
 
     finally:
         await account.channel.close()

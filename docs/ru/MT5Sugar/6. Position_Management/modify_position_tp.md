@@ -125,7 +125,7 @@ async def add_tp():
         tp_pips=None  # Сначала без TP
     )
 
-    print(f"Position opened: #{ticket} with SL only")
+    print(f"Позиция открыта: #{ticket} только с SL")
 
     # Позже добавить Тейк-профит
     entry = 1.0850
@@ -134,7 +134,7 @@ async def add_tp():
     success = await sugar.modify_position_tp(ticket, tp=tp_price)
 
     if success:
-        print(f"TP added at {tp_price}")
+        print(f"TP добавлен по {tp_price}")
 
 ```
 
@@ -162,7 +162,7 @@ async def extend_tp():
     entry = await sugar.get_ask()
     initial_tp = entry + 0.0050
 
-    print(f"Initial TP: {initial_tp} (50 pips)")
+    print(f"Начальный TP: {initial_tp} (50 pips)")
 
     # Если тренд продолжается, расширить TP
     await asyncio.sleep(300)
@@ -175,7 +175,7 @@ async def extend_tp():
         success = await sugar.modify_position_tp(ticket, tp=new_tp)
 
         if success:
-            print(f"TP extended to {new_tp} (100 pips)")
+            print(f"TP расширен до {new_tp} (100 pips)")
 
 ```
 
@@ -214,8 +214,8 @@ async def dynamic_tp():
     success = await sugar.modify_position_tp(ticket, tp=tp_price)
 
     if success:
-        print(f"Dynamic TP set at {tp_price}")
-        print(f"TP distance: {tp_distance:.5f}")
+        print(f"Динамический TP установлен по {tp_price}")
+        print(f"Расстояние TP: {tp_distance:.5f}")
 
 ```
 
@@ -309,7 +309,7 @@ for new_tp in tps:
         await asyncio.sleep(10)
 
     await sugar.modify_position_tp(ticket, tp=new_tp)
-    print(f"TP extended to {new_tp}")
+    print(f"TP расширен до {new_tp}")
 ```
 
 ---

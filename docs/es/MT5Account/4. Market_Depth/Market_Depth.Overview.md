@@ -57,7 +57,7 @@
 - **Métodos asíncronos:** todas las operaciones DOM son asíncronas; utiliza `await`.
 - **Reconexión automática:** todos los métodos incluyen reconexión integrada mediante `execute_with_reconnect`.
 - **Por símbolo:** cada símbolo debe suscribirse y cancelar su suscripción por separado.
-- **Enum de tipo:** en `MrpcMqlBookInfo`, el tipo 1 corresponde a órdenes SELL y el tipo 2 a órdenes BUY.
+- **Enum de tipo:** en `MrpcMqlBookInfo`, los tipos 0 y 2 corresponden a órdenes SELL; los tipos 1 y 3, a órdenes BUY.
 - **Campos de volumen:** utiliza `volume_real` (double) en lugar de `volume` (int64).
 - **Datos en tiempo real:** el DOM se actualiza en tiempo real. Llama repetidamente a `market_book_get` para supervisarlo.
 
@@ -125,7 +125,7 @@ async def get_dom():
         print(f"[DOM] EURUSD tiene {len(dom_data.mql_book_infos)} niveles")
 
         for entry in dom_data.mql_book_infos[:5]:  # Mostrar los primeros 5
-            entry_type = "SELL" if entry.type in [0, 2] else "BUY"
+            entry_type = "VENTA" if entry.type in [0, 2] else "COMPRA"
             print(f"{entry_type:<6} {entry.price:.5f} Vol: {entry.volume_real:.2f}")
 
     finally:
@@ -208,7 +208,7 @@ async def dom_workflow():
             buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
             print(f"  [{i+1}/10] Niveles: {len(dom_data.mql_book_infos)}, "
-                  f"BUY: {buy_volume:.2f}, SELL: {sell_volume:.2f}")
+                  f"COMPRA: {buy_volume:.2f}, VENTA: {sell_volume:.2f}")
 
             await asyncio.sleep(1)
 
@@ -309,7 +309,7 @@ async def monitor_multiple_symbols():
                 buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
                 print(f"{symbol:<8} Niveles: {len(dom_data.mql_book_infos):<4} "
-                      f"BUY: {buy_volume:>8.2f}  SELL: {sell_volume:>8.2f}")
+                      f"COMPRA: {buy_volume:>8.2f}  VENTA: {sell_volume:>8.2f}")
 
             await asyncio.sleep(2)
 
@@ -396,7 +396,7 @@ async def find_key_levels():
         print(f"[NIVELES CLAVE] {symbol} - Los 5 niveles con mayor volumen:\n")
 
         for i, entry in enumerate(sorted_levels[:5], 1):
-            entry_type = "SELL" if entry.type in [0, 2] else "BUY"
+            entry_type = "VENTA" if entry.type in [0, 2] else "COMPRA"
             print(f"{i}. {entry_type:<6} {entry.price:.5f} - {entry.volume_real:.2f} lotes")
 
         # Liberar recursos

@@ -1,16 +1,16 @@
-## symbol_name — How it works
+## symbol_name — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to retrieve **trading symbol names by index** using the low-level asynchronous method `symbol_name()` and how to safely build a list of symbols with error handling based on it.
+Este ejemplo muestra cómo obtener **nombres de símbolos de trading por índice** mediante el método asíncrono de bajo nivel `symbol_name()` y cómo crear de forma segura una lista de símbolos gestionando los errores.
 
-The `symbol_name()` method itself is very simple — it returns the symbol name by a given index. However, in practice, it is almost always used **in pair with `symbols_total()`** and inside a loop.
+El método `symbol_name()` es sencillo: devuelve el nombre del símbolo correspondiente a un índice. En la práctica, casi siempre se utiliza **junto con `symbols_total()`** y dentro de un bucle.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_name(
@@ -21,19 +21,18 @@ async def symbol_name(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* `index` — symbol index (numbering starts from `0`)
-* `selected` determines where the symbol list is taken from:
-
-  * `True` — only symbols from Market Watch
-  * `False` — all available symbols
-* The method returns an object with the symbol name
+* El método es asíncrono y se llama con `await`.
+* `index`: índice del símbolo (empieza en `0`).
+* `selected` determina de qué lista se obtiene el símbolo:
+  * `True`: solo símbolos de Observación del mercado (Market Watch);
+  * `False`: todos los símbolos disponibles.
+* El método devuelve un objeto con el nombre del símbolo.
 
 ---
 
-## 🧩 Code Example — Safe retrieval of symbol list
+## 🧩 Ejemplo de código — Obtener la lista de símbolos de forma segura
 
 ```python
 async def get_symbols_safe(account, selected_only: bool = True) -> list[str]:
@@ -48,129 +47,114 @@ async def get_symbols_safe(account, selected_only: bool = True) -> list[str]:
                 symbol_data = await account.symbol_name(index=i, selected=selected_only)
                 symbols.append(symbol_data.name)
             except Exception as e:
-                print(f"Error getting symbol at index {i}: {e}")
+                print(f"Error al obtener el símbolo del índice {i}: {e}")
                 continue
 
-        print(f"Successfully retrieved {len(symbols)} out of {total} symbols")
+        print(f"Se obtuvieron {len(symbols)} de {total} símbolos")
 
     except Exception as e:
-        print(f"Error getting symbol count: {e}")
+        print(f"Error al obtener la cantidad de símbolos: {e}")
 
     return symbols
 ```
 
-This example demonstrates an error-resistant way to iterate through the symbol list.
+Este ejemplo muestra una forma tolerante a errores de recorrer la lista de símbolos.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Getting Symbol Count
+### 1️⃣ Obtener la cantidad de símbolos
 
 ```python
 count_data = await account.symbols_total(selected_only=selected_only)
 total = count_data.total
 ```
 
-At this step:
+En este paso:
 
-* a separate low-level call is performed
-* the server returns the total number of symbols
-* this value is used as the loop boundary
+* se realiza una llamada independiente de bajo nivel;
+* el servidor devuelve la cantidad total de símbolos;
+* este valor se utiliza como límite del bucle.
 
-Without this step, it is impossible to correctly use `symbol_name()`.
+Sin este paso, no se puede utilizar correctamente `symbol_name()` para recorrer la lista.
 
 ---
 
-### 2️⃣ Iterating Through Indices
+### 2️⃣ Recorrer los índices
 
 ```python
 for i in range(total):
 ```
 
-The code iterates through all possible indices:
+El código recorre todos los índices disponibles:
 
-* each index corresponds to one symbol
-* the order is determined by the server
+* cada índice corresponde a un símbolo;
+* el servidor determina el orden.
 
-Indices are not stable identifiers for symbols.
+Los índices no son identificadores estables de los símbolos.
 
 ---
 
-### 3️⃣ Getting Symbol Name by Index
+### 3️⃣ Obtener el nombre del símbolo por índice
 
 ```python
 symbol_data = await account.symbol_name(index=i, selected=selected_only)
 ```
 
-At this step:
+En este paso se realiza una llamada asíncrona y el servidor devuelve el nombre del símbolo correspondiente al índice indicado. El nombre está en el campo `symbol_data.name`.
 
-* one asynchronous call is performed
-* the server returns the symbol name for the given index
-* the name is available in the `symbol_data.name` field
-
-The method does not return any additional information about the symbol.
+El método no devuelve información adicional sobre el símbolo.
 
 ---
 
-### 4️⃣ Local Error Handling
+### 4️⃣ Gestionar errores localmente
 
 ```python
 except Exception as e:
-    print(f"Error getting symbol at index {i}: {e}")
+    print(f"Error al obtener el símbolo del índice {i}: {e}")
     continue
 ```
 
-Here, important protective logic is implemented:
+Esta lógica evita que un error al obtener un símbolo interrumpa todo el proceso: se omite el índice problemático y el bucle continúa.
 
-* an error retrieving one symbol does not interrupt the entire process
-* the problematic index is simply skipped
-* the loop continues
-
-This is especially important when working with large symbol lists.
+Esto es especialmente útil con listas de símbolos grandes.
 
 ---
 
-### 5️⃣ Handling Symbol Count Error
+### 5️⃣ Gestionar errores al obtener la cantidad de símbolos
 
 ```python
 except Exception as e:
-    print(f"Error getting symbol count: {e}")
+    print(f"Error al obtener la cantidad de símbolos: {e}")
 ```
 
-If the total number of symbols could not be retrieved:
-
-* further iteration is impossible
-* the function returns an empty list
+Si no se puede obtener la cantidad total de símbolos, no es posible continuar el recorrido y la función devuelve una lista vacía.
 
 ---
 
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
+## Responsabilidad del método de bajo nivel
 
 **`symbol_name()`**:
 
-* returns the symbol name by index
-* does not know the total number of symbols
-* does not manage list iteration
-* does not handle iteration errors
+* devuelve el nombre del símbolo por índice;
+* no conoce la cantidad total de símbolos;
+* no gestiona el recorrido de la lista ni los errores de iteración.
 
 **`get_symbols_safe()`**:
 
-* retrieves the number of symbols
-* manages the loop
-* handles errors
-* forms the final list
+* obtiene la cantidad de símbolos;
+* gestiona el bucle y los errores;
+* construye la lista final.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the standard pattern of working with index-based low-level methods:
+Este ejemplo muestra el patrón habitual para trabajar con métodos de bajo nivel basados en índices:
 
-> **get size → iterate → handle errors → collect result**
+> **obtener la cantidad → recorrer → gestionar errores → recopilar resultados**
 
-The `symbol_name()` method provides minimal data access, while all iteration and resilience logic is implemented on the user code side.
+`symbol_name()` proporciona acceso básico a los datos. El código de la aplicación se encarga del recorrido y de recuperarse de los errores.

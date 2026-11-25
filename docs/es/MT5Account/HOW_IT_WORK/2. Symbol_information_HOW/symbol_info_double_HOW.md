@@ -1,18 +1,18 @@
-## symbol_info_double — How it works
+## symbol_info_double — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example demonstrates how to retrieve a **numeric property of a trading symbol** using the low-level asynchronous method `symbol_info_double()`.
+Este ejemplo muestra cómo obtener **una propiedad numérica de un símbolo de trading** mediante el método asíncrono de bajo nivel `symbol_info_double()`.
 
-The method is used to read symbol parameters that are represented in MetaTrader as floating-point numbers: swaps, spreads, price step, minimum distances, and other trading characteristics.
+El método permite leer parámetros que MetaTrader representa con números de coma flotante: swaps, spreads, incrementos de precio, distancias mínimas y otras características de trading.
 
-Each method call requests **one specific numeric property of one symbol**.
+Cada llamada solicita **una propiedad numérica concreta de un símbolo**.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_info_double(
@@ -23,35 +23,35 @@ async def symbol_info_double(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — trading symbol name (e.g., `"GBPUSD"`)
-* `property` specifies **which numeric property of the symbol** to retrieve
-* `deadline` and `cancellation_event` control execution time
-* The method returns an object with the numeric property value
+* El método es asíncrono y debe llamarse con `await`.
+* `symbol`: nombre del símbolo de trading (por ejemplo, `"GBPUSD"`).
+* `property` indica **qué propiedad numérica del símbolo** se quiere obtener.
+* `deadline` y `cancellation_event` controlan el tiempo de ejecución.
+* El método devuelve un objeto con el valor de la propiedad numérica.
 
 ---
 
-## 🧩 Code Example — Getting Swap Rates for a Symbol
+## 🧩 Ejemplo de código — Obtener las tasas swap de un símbolo
 
 ```python
 async def get_swap_info(account: MT5Account, symbol: str):
-    # Get long swap
+    # Obtener el swap para posiciones largas
     long_swap_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_SWAP_LONG
     )
 
-    # Get short swap
+    # Obtener el swap para posiciones cortas
     short_swap_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_SWAP_SHORT
     )
 
-    print(f"Swap for {symbol}:")
-    print(f"  Long: {long_swap_data.value:.2f}")
-    print(f"  Short: {short_swap_data.value:.2f}")
+    print(f"Swap de {symbol}:")
+    print(f"  Largo: {long_swap_data.value:.2f}")
+    print(f"  Corto: {short_swap_data.value:.2f}")
 
     return {
         "long": long_swap_data.value,
@@ -59,15 +59,15 @@ async def get_swap_info(account: MT5Account, symbol: str):
     }
 ```
 
-In this example, `symbol_info_double()` is used to retrieve swap values for long and short positions for one symbol.
+En este ejemplo, `symbol_info_double()` obtiene los valores swap para posiciones largas y cortas de un mismo símbolo.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Requesting Numeric Symbol Property
+### 1️⃣ Solicitar una propiedad numérica del símbolo
 
 ```python
 long_swap_data = await account.symbol_info_double(
@@ -76,17 +76,17 @@ long_swap_data = await account.symbol_info_double(
 )
 ```
 
-At this step, one asynchronous call is executed.
+En este paso se realiza una llamada asíncrona.
 
-* The symbol name is passed to the method
-* The second argument specifies the type of numeric property
-* A request to the terminal is executed
+* Se pasa el nombre del símbolo al método.
+* El segundo argumento indica el tipo de propiedad numérica.
+* Se envía una solicitud al terminal.
 
-The result is a response object containing the property value.
+El resultado es un objeto de respuesta que contiene el valor de la propiedad.
 
 ---
 
-### 2️⃣ Repeated Call for Another Property
+### 2️⃣ Llamar de nuevo para otra propiedad
 
 ```python
 short_swap_data = await account.symbol_info_double(
@@ -95,33 +95,33 @@ short_swap_data = await account.symbol_info_double(
 )
 ```
 
-The method is called again, but with a different `property` value.
+El método se vuelve a llamar, esta vez con otro valor para `property`.
 
-Important:
+Ten en cuenta que:
 
-* Each call requests **exactly one property**
-* Values are not cached
-* Each parameter is retrieved with a separate request
+* cada llamada solicita **exactamente una propiedad**;
+* los valores no se almacenan en caché;
+* cada parámetro se obtiene mediante una solicitud independiente.
 
 ---
 
-### 3️⃣ Extracting Numeric Value
+### 3️⃣ Extraer el valor numérico
 
 ```python
 long_swap_data.value
 short_swap_data.value
 ```
 
-The returned object contains a `value` field.
+El objeto devuelto contiene un campo `value`.
 
-* This field holds the numeric property value
-* The value type is `float`
+* Este campo contiene el valor numérico de la propiedad.
+* El tipo del valor es `float`.
 
-After extracting `.value`, you can work with the number as a regular Python value.
+Una vez extraído `.value`, puedes utilizar el número como cualquier valor normal de Python.
 
 ---
 
-### 4️⃣ Using Retrieved Data
+### 4️⃣ Usar los datos obtenidos
 
 ```python
 return {
@@ -130,18 +130,18 @@ return {
 }
 ```
 
-The retrieved values are combined into a dictionary.
+Los valores obtenidos se agrupan en un diccionario.
 
-This is done solely for convenience of the calling code — the `symbol_info_double()` method:
+Esto se hace únicamente para facilitar el uso desde el código que llama al método. `symbol_info_double()`:
 
-* Does not combine properties
-* Does not interpret values
-* Does not know how they will be used
+* no combina propiedades;
+* no interpreta los valores;
+* no sabe cómo se utilizarán.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `symbol_info_double()` is used as a source of numeric trading symbol parameters.
+En este ejemplo, `symbol_info_double()` se utiliza para obtener parámetros numéricos de un símbolo de trading.
 
-The method is called as many times as properties need to be retrieved, and all processing and data combination logic is performed on the user side.
+El método se llama tantas veces como propiedades se necesiten. El código de la aplicación se encarga de procesar y combinar los datos.

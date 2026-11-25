@@ -208,7 +208,7 @@ async def main():
             deadline=deadline
         )
 
-        print(f"Account Balance: ${balance:.2f}")
+        print(f"Баланс счёта: ${balance:.2f}")
 
     finally:
         await account.channel.close()
@@ -232,7 +232,7 @@ async def get_equity(account: MT5Account) -> float:
 
 # Использование:
 equity = await get_equity(account)
-print(f"Current Equity: ${equity:.2f}")
+print(f"Текущий эквити: ${equity:.2f}")
 ```
 
 ### 3) Проверить уровень маржи перед торговлей
@@ -259,7 +259,7 @@ async def check_margin_level(account: MT5Account, min_level: float = 200.0) -> b
         deadline=deadline
     )
 
-    print(f"Margin Level: {margin_level:.2f}%")
+    print(f"Уровень маржи: {margin_level:.2f}%")
 
     if margin_level < min_level:
         raise ValueError(
@@ -271,9 +271,9 @@ async def check_margin_level(account: MT5Account, min_level: float = 200.0) -> b
 # Использование:
 try:
     await check_margin_level(account, min_level=200.0)
-    print("[OK] Safe to trade")
+    print("[OK] Безопасно торговать")
 except ValueError as e:
-    print(f"[ERROR] Cannot trade: {e}")
+    print(f"[ERROR] Торговля невозможна: {e}")
 ```
 
 ### 4) Получить свободную маржу
@@ -290,7 +290,7 @@ async def get_free_margin(account: MT5Account) -> float:
 
 # Использование:
 free_margin = await get_free_margin(account)
-print(f"Free Margin: ${free_margin:.2f}")
+print(f"Свободная маржа: ${free_margin:.2f}")
 ```
 
 ### 5) Мониторинг плавающей прибыли/убытка
@@ -310,10 +310,10 @@ async def monitor_profit(account: MT5Account, interval: float = 5.0):
             sign = "+" if profit >= 0 else ""
             timestamp = datetime.now().strftime("%H:%M:%S")
 
-            print(f"[{timestamp}] Floating P/L: {sign}${profit:.2f}")
+            print(f"[{timestamp}] Плавающий P/L: {sign}${profit:.2f}")
 
         except Exception as e:
-            print(f"Error: {e}")
+            print(f"Ошибка: {e}")
 
         await asyncio.sleep(interval)
 
@@ -362,10 +362,10 @@ async def get_margin_info(account: MT5Account) -> MarginInfo:
 
 # Использование:
 info = await get_margin_info(account)
-print(f"Margin Info:")
-print(f"  Used: ${info.used_margin:.2f}")
-print(f"  Free: ${info.free_margin:.2f}")
-print(f"  Level: {info.margin_level:.2f}%")
+print(f"Информация о марже:")
+print(f"  Задействовано: ${info.used_margin:.2f}")
+print(f"  Свободно: ${info.free_margin:.2f}")
+print(f"  Уровень: {info.margin_level:.2f}%")
 
 # Примечание: Для лучшей производительности используйте вместо этого account_summary()
 # чтобы получить все свойства за один вызов
@@ -383,7 +383,7 @@ async def get_balance_cancellable(account: MT5Account, cancel_event: asyncio.Eve
         )
         return balance
     except asyncio.CancelledError:
-        print("Operation cancelled")
+        print("Операция отменена")
         raise
 
 # Использование:
@@ -399,7 +399,7 @@ cancel_event.set()
 try:
     balance = await task
 except asyncio.CancelledError:
-    print("Cancelled by user")
+    print("Отменено пользователем")
 ```
 
 ---
@@ -428,10 +428,10 @@ async def can_trade(account: MT5Account, required_margin: float) -> bool:
     )
 
     if free_margin < required_margin:
-        print(f"[ERROR] Insufficient margin: need ${required_margin:.2f}, have ${free_margin:.2f}")
+        print(f"[ERROR] Недостаточно маржи: нужно ${required_margin:.2f}, есть ${free_margin:.2f}")
         return False
 
-    print(f"[OK] Sufficient margin: ${free_margin:.2f} available")
+    print(f"[OK] Достаточно маржи: доступно ${free_margin:.2f}")
     return True
 ```
 
@@ -448,13 +448,13 @@ async def check_margin_warning(account: MT5Account):
     )
 
     if level < 100:
-        print(f"[CRITICAL] Margin level {level:.2f}% - Stop out imminent!")
+        print(f"[CRITICAL] Уровень маржи {level:.2f}% - Стоп-аут неизбежен!")
     elif level < 200:
-        print(f"[WARNING] Margin level {level:.2f}% - Margin call zone")
+        print(f"[WARNING] Уровень маржи {level:.2f}% - Зона маржин-колла")
     elif level < 500:
-        print(f"[CAUTION] Margin level {level:.2f}% - Monitor closely")
+        print(f"[CAUTION] Уровень маржи {level:.2f}% - Следите внимательно")
     else:
-        print(f"[OK] Margin level {level:.2f}%")
+        print(f"[OK] Уровень маржи {level:.2f}%")
 ```
 
 ### Проверка состояния счёта
@@ -485,19 +485,19 @@ async def check_account_health(account: MT5Account):
         deadline
     )
 
-    print(f"Account Health Report:")
-    print(f"  Balance: ${balance:.2f}")
-    print(f"  Equity: ${equity:.2f}")
-    print(f"  Floating P/L: ${profit:+.2f}")
-    print(f"  Margin Level: {margin_level:.2f}%")
+    print(f"Отчёт о состоянии счёта:")
+    print(f"  Баланс: ${balance:.2f}")
+    print(f"  Эквити: ${equity:.2f}")
+    print(f"  Плавающий P/L: ${profit:+.2f}")
+    print(f"  Уровень маржи: {margin_level:.2f}%")
 
     # Оценка состояния
     if margin_level > 500 and equity >= balance:
-        print("  Status: [HEALTHY]")
+        print("  Статус: [HEALTHY]")
     elif margin_level > 200:
-        print("  Status: [MODERATE]")
+        print("  Статус: [MODERATE]")
     else:
-        print("  Status: [RISKY]")
+        print("  Статус: [RISKY]")
 ```
 
 ---

@@ -105,7 +105,7 @@ data = await account.symbol_params_many(request=request)
 if data.symbol_infos:
     info = data.symbol_infos[0]
     print(f"BID: {info.bid}, ASK: {info.ask}")
-    print(f"Spread: {info.spread}, Digits: {info.digits}")
+    print(f"Spread: {info.spread}, Dígitos: {info.digits}")
     print(f"Tamaño del contrato: {info.trade_contract_size}")
 ```
 

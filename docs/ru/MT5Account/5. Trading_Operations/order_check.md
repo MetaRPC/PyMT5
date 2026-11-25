@@ -182,7 +182,7 @@ trade_pb2.ORDER_TYPE_TF_BUY_LIMIT   # = 2
 | ----------------------- | ----- | ------------------------------------ |
 | `ORDER_FILLING_FOK`     | 0     | Fill or Kill                         |
 | `ORDER_FILLING_IOC`     | 1     | Immediate or Cancel                  |
-| `ORDER_FILLING_RETURN`  | 2     | Return order                         |
+| `ORDER_FILLING_RETURN`  | 2     | Исполнить доступный объём, остаток оставить в системе (Return)                         |
 | `ORDER_FILLING_BOC`     | 3     | Book or Cancel                       |
 
 **Использование:**
@@ -202,7 +202,7 @@ trade_pb2.ORDER_FILLING_IOC     # = 1
 | -------------------------- | ----- | ------------------------------------ |
 | `ORDER_TIME_GTC`           | 0     | Действует до отмены                  |
 | `ORDER_TIME_DAY`           | 1     | Действует до конца текущего торгового дня |
-| `ORDER_TIME_SPECIFIED`     | 2     | Действует до указанной даты          |
+| `ORDER_TIME_SPECIFIED`     | 2     | Действует до указанных даты и времени          |
 | `ORDER_TIME_SPECIFIED_DAY` | 3     | Действует до указанного дня          |
 
 **Использование:**
@@ -231,6 +231,7 @@ trade_pb2.ORDER_TIME_DAY        # = 1
 * **Проверка маржи:** Возвращает необходимую маржу и свободную маржу после ордера.
 * **Код возврата:** Проверяйте поле `returned_code` (0 = успех).
 * **Лучшая практика:** Всегда проверяйте перед отправкой, особенно для крупных объёмов.
+* **Не гарантирует исполнение:** успешная проверка не гарантирует заполнение; рыночные условия (цена, спред, маржа) могут измениться до `order_send`.
 
 ---
 
@@ -272,14 +273,14 @@ async def check_order():
         result = await account.order_check(request)
 
         if result.mql_trade_check_result.returned_code == 0:  # 0 = корректно
-            print(f"[VALID] Order can be executed!")
-            print(f"  Margin required: ${result.mql_trade_check_result.margin:.2f}")
-            print(f"  Free margin after: ${result.mql_trade_check_result.free_margin:.2f}")
-            print(f"  Balance after: ${result.mql_trade_check_result.balance_after_deal:.2f}")
+            print(f"[VALID] Ордер может быть исполнен!")
+            print(f"  Требуемая маржа: ${result.mql_trade_check_result.margin:.2f}")
+            print(f"  Свободная маржа после: ${result.mql_trade_check_result.free_margin:.2f}")
+            print(f"  Баланс после: ${result.mql_trade_check_result.balance_after_deal:.2f}")
         else:
-            print(f"[INVALID] Order cannot be executed!")
-            print(f"  Code: {result.mql_trade_check_result.returned_code}")
-            print(f"  Comment: {result.mql_trade_check_result.comment}")
+            print(f"[INVALID] Ордер не может быть исполнен!")
+            print(f"  Код: {result.mql_trade_check_result.returned_code}")
+            print(f"  Комментарий: {result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
@@ -324,8 +325,8 @@ async def check_and_send():
         check_result = await account.order_check(check_request)
 
         if check_result.mql_trade_check_result.returned_code == 0:
-            print(f"[CHECK PASSED] Order is valid")
-            print(f"  Margin: ${check_result.mql_trade_check_result.margin:.2f}")
+            print(f"[CHECK PASSED] Ордер действителен")
+            print(f"  Маржа: ${check_result.mql_trade_check_result.margin:.2f}")
 
             # Теперь отправить ордер как рыночный.
             # OrderSendRequest плоский (без mql_trade_request) и находится в trading_helper.
@@ -340,14 +341,14 @@ async def check_and_send():
             send_result = await account.order_send(send_request)
 
             if send_result.returned_code == 10009:
-                print(f"[SUCCESS] Order executed!")
-                print(f"  Deal: #{send_result.deal}")
-                print(f"  Price: {send_result.price}")
+                print(f"[SUCCESS] Ордер исполнен!")
+                print(f"  Сделка: #{send_result.deal}")
+                print(f"  Цена: {send_result.price}")
             else:
                 print(f"[FAILED] {send_result.returned_code_description}")
         else:
-            print(f"[CHECK FAILED] Cannot send order")
-            print(f"  Reason: {check_result.mql_trade_check_result.comment}")
+            print(f"[CHECK FAILED] Невозможно отправить ордер")
+            print(f"  Причина: {check_result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
@@ -377,7 +378,7 @@ async def check_multiple_volumes():
     volumes = [0.01, 0.05, 0.10, 0.50, 1.00]
 
     try:
-        print("Checking volumes for EURUSD BUY:")
+        print("Проверка объёмов для EURUSD BUY:")
         print("-" * 60)
 
         for volume in volumes:
@@ -395,8 +396,8 @@ async def check_multiple_volumes():
 
             if result.mql_trade_check_result.returned_code == 0:
                 print(f"[OK] {volume:>6.2f} lots - "
-                      f"Margin: ${result.mql_trade_check_result.margin:>10,.2f}, "
-                      f"Free: ${result.mql_trade_check_result.free_margin:>10,.2f}")
+                      f"Маржа: ${result.mql_trade_check_result.margin:>10,.2f}, "
+                      f"Свободно: ${result.mql_trade_check_result.free_margin:>10,.2f}")
             else:
                 print(f"[FAIL] {volume:>6.2f} lots - "
                       f"{result.mql_trade_check_result.comment}")
@@ -453,7 +454,7 @@ async def find_max_volume():
             else:
                 break
 
-        print(f"[RESULT] Maximum volume: {max_volume:.2f} lots")
+        print(f"[RESULT] Максимальный объём: {max_volume:.2f} lots")
 
     finally:
         await account.channel.close()
@@ -461,15 +462,16 @@ async def find_max_volume():
 asyncio.run(find_max_volume())
 ```
 
-### 5) Калькулятор риска
+### 5) Калькулятор использования маржи
+
+> **Примечание:** требуемая маржа — это не максимальный убыток сделки. Здесь измеряется **использование маржи**, а не риск; для реального риска (убыток до SL) используй `order_calc_profit`.
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
-async def calculate_risk_percent(volume: float):
+async def calculate_margin_usage_percent(volume: float):
     account = MT5Account(
         user=12345,
         password="password",
@@ -483,9 +485,8 @@ async def calculate_risk_percent(volume: float):
 
     try:
         # Получить текущий баланс
-        summary_req = account_pb2.AccountSummaryRequest()
-        summary = await account.account_summary(summary_req)
-        current_balance = summary.balance
+        summary = await account.account_summary()
+        current_balance = summary.account_balance
 
         # Проверить ордер
         request = trade_pb2.OrderCheckRequest()
@@ -502,21 +503,21 @@ async def calculate_risk_percent(volume: float):
 
         if result.mql_trade_check_result.returned_code == 0:
             margin_required = result.mql_trade_check_result.margin
-            risk_percent = (margin_required / current_balance) * 100
+            margin_use_percent = (margin_required / current_balance) * 100
 
-            print(f"[RISK ANALYSIS]")
-            print(f"  Volume: {volume:.2f} lots")
-            print(f"  Current balance: ${current_balance:,.2f}")
-            print(f"  Margin required: ${margin_required:,.2f}")
-            print(f"  Risk: {risk_percent:.2f}% of balance")
-            print(f"  Free margin after: ${result.mql_trade_check_result.free_margin:,.2f}")
+            print(f"[ИСПОЛЬЗОВАНИЕ МАРЖИ]")
+            print(f"  Объём: {volume:.2f} lots")
+            print(f"  Текущий баланс: ${current_balance:,.2f}")
+            print(f"  Требуемая маржа: ${margin_required:,.2f}")
+            print(f"  Использование маржи: {margin_use_percent:.2f}% от баланса")
+            print(f"  Свободная маржа после: ${result.mql_trade_check_result.free_margin:,.2f}")
         else:
             print(f"[ERROR] {result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
 
-asyncio.run(calculate_risk_percent(0.10))
+asyncio.run(calculate_margin_usage_percent(0.10))
 ```
 
 ### 6) Проверка ордера перед автоматической торговлей
@@ -614,9 +615,9 @@ async def main():
         result = await validator.validate_and_execute(trade_request)
 
         if result['success']:
-            print(f"[SUCCESS] Deal: #{result['deal']}, Price: {result['price']}")
+            print(f"[SUCCESS] Сделка: #{result['deal']}, Цена: {result['price']}")
         else:
-            print(f"[FAILED] Stage: {result['stage']}, Error: {result['error']}")
+            print(f"[FAILED] Этап: {result['stage']}, Ошибка: {result['error']}")
 
     finally:
         await account.channel.close()

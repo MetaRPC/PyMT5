@@ -60,7 +60,7 @@
 
 * **Стриминг = асинхронные генераторы** - Методы возвращают асинхронные генераторы, используйте `async for` для получения данных.
 * **Отмена** - Используйте `asyncio.Event` и вызывайте `event.set()`, чтобы корректно остановить потоки.
-* **Требуется async/await** - Все методы стриминга должны вызываться с `await` внутри асинхронных функций.
+* **Async-генераторы (не `await`)** - Стриминговые методы возвращают асинхронные генераторы и потребляются через `async for`, а не вызываются простым `await`.
 * **on_symbol_tick** - Высокая частота, может генерировать множество обновлений в секунду.
 * **on_trade** - Срабатывает при каждом торговом событии (открытие, закрытие, модификация, удаление).
 * **on_trade_transaction** - Самый подробный, включает все типы и состояния транзакций.
@@ -95,7 +95,7 @@ async def stream_ticks():
             print(f"EURUSD: Bid={tick.bid:.5f}, Ask={tick.ask:.5f}")
 
     except KeyboardInterrupt:
-        print("Stopping...")
+        print("Остановка...")
     finally:
         await account.channel.close()
 
@@ -120,9 +120,9 @@ async def monitor_trades():
             event = trade_data.event_data
 
             if event.new_positions:
-                print(f"New positions: {len(event.new_positions)}")
+                print(f"Новые позиции: {len(event.new_positions)}")
             if event.disappeared_positions:
-                print(f"Closed positions: {len(event.disappeared_positions)}")
+                print(f"Закрытые позиции: {len(event.disappeared_positions)}")
 
     finally:
         await account.channel.close()
@@ -174,8 +174,8 @@ async def monitor_tickets():
         async for update in account.on_positions_and_pending_orders_tickets(
             interval_ms=1000
         ):
-            print(f"Open positions: {len(update.position_tickets)}")
-            print(f"Pending orders: {len(update.pending_order_tickets)}")
+            print(f"Открытые позиции: {len(update.position_tickets)}")
+            print(f"Отложенные ордера: {len(update.pending_order_tickets)}")
 
     finally:
         await account.channel.close()
@@ -199,8 +199,8 @@ async def transaction_log():
     try:
         async for tx_data in account.on_trade_transaction():
             tx = tx_data.trade_transaction
-            print(f"Transaction: Order #{tx.order_ticket}, "
-                  f"Deal #{tx.deal_ticket}, State: {tx.order_state}")
+            print(f"Транзакция: Ордер #{tx.order_ticket}, "
+                  f"Сделка #{tx.deal_ticket}, Состояние: {tx.order_state}")
 
     finally:
         await account.channel.close()
@@ -239,7 +239,7 @@ async def multiple_streams():
         async for trade_data in account.on_trade(
             cancellation_event=cancel_event
         ):
-            print(f"[TRADE] Event received")
+            print(f"[TRADE] Событие получено")
 
     try:
         # Запускаем несколько потоков одновременно
@@ -292,7 +292,7 @@ async def stream_with_cancellation():
 
     except KeyboardInterrupt:
         cancel_event.set()
-        print("\nGracefully stopping stream...")
+        print("\nКорректная остановка потока...")
 
     finally:
         await account.channel.close()

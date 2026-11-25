@@ -134,9 +134,9 @@ async def subscribe_dom():
         result = await account.market_book_add("EURUSD")
 
         if result.opened_successfully:
-            print(f"[SUCCESS] Suscripción al DOM de EURUSD realizada")
+            print(f"[ÉXITO] Suscripción al DOM de EURUSD realizada")
         else:
-            print(f"[FAILED] No se pudo suscribir al DOM")
+            print(f"[ERROR] No se pudo suscribir al DOM")
 
     finally:
         await account.channel.close()
@@ -253,14 +253,14 @@ async def subscribe_with_error_handling():
         result = await account.market_book_add(symbol)
 
         if result.opened_successfully:
-            print(f"[SUCCESS] Suscripción al DOM de {symbol} realizada")
+            print(f"[ÉXITO] Suscripción al DOM de {symbol} realizada")
             return True
         else:
-            print(f"[WARNING] La suscripción devolvió False")
+            print(f"[ADVERTENCIA] La suscripción devolvió False")
             return False
 
     except ApiExceptionMT5 as e:
-        print(f"[API ERROR] {e}")
+        print(f"[ERROR DE API] {e}")
         return False
 
     except Exception as e:
@@ -353,10 +353,10 @@ async def monitor_dom(symbol: str, duration: int = 10):
         result = await account.market_book_add(symbol)
 
         if not result.opened_successfully:
-            print(f"[FAILED] No se pudo suscribir al DOM de {symbol}")
+            print(f"[ERROR] No se pudo suscribir al DOM de {symbol}")
             return
 
-        print(f"[SUBSCRIBED] Supervisando el DOM de {symbol} durante {duration} segundos\n")
+        print(f"[SUSCRITO] Supervisando el DOM de {symbol} durante {duration} segundos\n")
 
         start_time = asyncio.get_event_loop().time()
 
@@ -374,14 +374,14 @@ async def monitor_dom(symbol: str, duration: int = 10):
             print("-" * 45)
 
             for book_entry in dom_data.mql_book_infos[:10]:  # Mostrar los primeros 10 niveles
-                entry_type = "BUY" if book_entry.type in [1, 3] else "SELL"
+                entry_type = "COMPRA" if book_entry.type in [1, 3] else "VENTA"
                 print(f"{entry_type:<10} {book_entry.price:<15.5f} {book_entry.volume_real:<15.2f}")
 
             await asyncio.sleep(1)  # Actualizar cada segundo
 
         # Cancelar la suscripción al terminar
         await account.market_book_release(symbol)
-        print(f"\n[UNSUBSCRIBED] Se ha detenido la supervisión del DOM de {symbol}")
+        print(f"\n[CANCELADA LA SUSCRIPCIÓN] Se ha detenido la supervisión del DOM de {symbol}")
 
     finally:
         await account.channel.close()

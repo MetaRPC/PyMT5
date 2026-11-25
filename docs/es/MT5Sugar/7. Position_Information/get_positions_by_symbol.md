@@ -1,312 +1,79 @@
-# Get Positions by Symbol (`get_positions_by_symbol`)
+# Obtener posiciones por símbolo (`get_positions_by_symbol`)
 
-> **Sugar method:** Returns all positions for specific symbol.
+> **Método de Sugar:** devuelve todas las posiciones abiertas de un símbolo concreto.
 
-**API Information:**
+**API:** `sugar.get_positions_by_symbol(symbol)` devuelve una lista de `PositionInfo`, que puede estar vacía. Capa: HIGH (MT5Sugar).
 
-* **Method:** `sugar.get_positions_by_symbol(symbol)`
-* **Returns:** List of positions for symbol (may be empty)
-* **Layer:** HIGH (MT5Sugar)
-
----
-
-## Method Signature
+## Firma
 
 ```python
 async def get_positions_by_symbol(self, symbol: str)
 ```
 
----
+## 🔽 Parámetro y valor devuelto
 
-## 🔽 Input Parameters
+| Parámetro | Tipo | Obligatorio | Predeterminado | Descripción |
+|---|---|---|---|---|
+| `symbol` | `str` | Sí | — | Símbolo de trading, por ejemplo `"EURUSD"` |
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
+Devuelve una lista con las posiciones cuyo símbolo coincide exactamente. La lista está vacía si no hay coincidencias. La comparación distingue mayúsculas y minúsculas e incluye posiciones BUY y SELL.
 
----
+## 🏛️ Conceptos esenciales
 
-## Return Value
+Filtra las posiciones abiertas por símbolo. Admite varias posiciones para un mismo símbolo; no devuelve órdenes pendientes.
 
-| Type | Description |
-|------|-------------|
-| `list[PositionInfo]` | List of positions for symbol (empty list if none) |
+## ⚡ Qué ocurre internamente
 
----
+Obtiene `position_infos` mediante `MT5Service.get_opened_orders(sort_mode=0)` y conserva los elementos cuyo `pos.symbol == symbol`.
 
-## 🏛️ Essentials
+**Archivos relacionados:** `src/pymt5/mt5_sugar.py:1353`, `src/pymt5/mt5_service.py:742`.
 
-**What it does:**
+## Cuándo usarlo
 
-- Filters all open positions by symbol
-- Returns list of matching positions
-- Returns empty list if no matches
-- Case-sensitive symbol matching
+Úsalo para gestionar posiciones o calcular la exposición de un símbolo. Para obtener todas las posiciones, usa `get_open_positions()`; para contarlas, `count_open_positions(symbol)`; para comprobar si existen, `has_open_position(symbol)`.
 
-**Key behaviors:**
+## 🔗 Ejemplos
 
-- Returns list (may be empty)
-- Exact symbol match required
-- Includes both BUY and SELL positions
-- Multiple positions for same symbol supported
+### Consultar posiciones EURUSD
 
----
-
-## ⚡ Under the Hood
-
-```
-MT5Sugar.get_positions_by_symbol()
-    ↓ calls
-MT5Service.get_opened_orders(sort_mode=0)
-    ↓ filters position_infos
-    ↓ pos.symbol == symbol
-    ↓ returns filtered list
-```
-
-**Call chain:**
-
-1. Sugar calls Service.get_opened_orders()
-2. Sugar filters position_infos by symbol
-3. Returns list of matching positions
-4. Returns empty list if no matches
-
-**Related files:**
-
-- Sugar: `src/pymt5/mt5_sugar.py:1353`
-- Service: `src/pymt5/mt5_service.py:742`
-
----
-
-## When to Use
-
-**Use `get_positions_by_symbol()` when:**
-
-- Managing positions for specific symbol
-- Calculating symbol-specific exposure
-- Closing all positions for symbol
-- Symbol-focused strategies
-
-**Don't use when:**
-
-- Need all positions (use `get_open_positions()`)
-- Only need count (use `count_open_positions(symbol)`)
-- Only checking existence (use `has_open_position(symbol)`)
-
----
-
-## 🔗 Examples
-
-### Example 1: Get EURUSD Positions
-
-```python
-from pymt5 import MT5Sugar, MT5Service, MT5Account
-
-async def eurusd_positions():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    # Get all EURUSD positions
-    eurusd_positions = await sugar.get_positions_by_symbol("EURUSD")
-
-    if not eurusd_positions:
-        print("No EURUSD positions")
-    else:
-        print(f"EURUSD positions: {len(eurusd_positions)}")
-
-        for pos in eurusd_positions:
-            direction = "BUY" if pos.type == 0 else "SELL"
-            print(f"  #{pos.ticket}: {direction} {pos.volume} lots, "
-                  f"${pos.profit:.2f}")
-
-# Output:
-# EURUSD positions: 2
-#   #123456: BUY 0.1 lots, $12.50
-#   #123457: SELL 0.05 lots, -$3.20
-```
-
-### Example 2: Close All Symbol Positions
-
-```python
-async def close_symbol_positions():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    symbol = "GBPUSD"
-
-    # Get all GBPUSD positions
-    positions = await sugar.get_positions_by_symbol(symbol)
-
-    print(f"Closing {len(positions)} {symbol} positions...")
-
-    closed = 0
-    for pos in positions:
-        success = await sugar.close_position(pos.ticket)
-
-        if success:
-            closed += 1
-            print(f"Closed #{pos.ticket}")
-
-    print(f"Closed {closed}/{len(positions)} positions")
-```
-
-### Example 3: Symbol Exposure Analysis
-
-```python
-async def symbol_exposure():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    symbol = "EURUSD"
-    positions = await sugar.get_positions_by_symbol(symbol)
-
-    if positions:
-        # Calculate net exposure
-        buy_volume = sum(p.volume for p in positions if p.type == 0)
-        sell_volume = sum(p.volume for p in positions if p.type == 1)
-        net_volume = buy_volume - sell_volume
-
-        # Calculate P&L
-        total_profit = sum(p.profit for p in positions)
-
-        print(f"{symbol} Exposure:")
-        print(f"  BUY: {buy_volume} lots")
-        print(f"  SELL: {sell_volume} lots")
-        print(f"  NET: {net_volume:+.2f} lots")
-        print(f"  P&L: ${total_profit:.2f}")
-```
-
----
-
-## Common Pitfalls
-
-**Pitfall 1: Case sensitivity**
-```python
-# ERROR: Symbol case matters
-positions = await sugar.get_positions_by_symbol("eurusd")
-# Returns [] if positions are "EURUSD"
-```
-
-**Solution:** Use uppercase symbol names
 ```python
 positions = await sugar.get_positions_by_symbol("EURUSD")
-# or
-symbol = "eurusd".upper()
-positions = await sugar.get_positions_by_symbol(symbol)
-```
-
-**Pitfall 2: Assuming list is never empty**
-```python
-# ERROR: Crashes if no positions
-positions = await sugar.get_positions_by_symbol("EURUSD")
-first = positions[0]  # IndexError if empty
-```
-
-**Solution:** Check if list is empty
-```python
-positions = await sugar.get_positions_by_symbol("EURUSD")
-
-if positions:
-    first = positions[0]
-else:
-    print("No EURUSD positions")
-```
-
-**Pitfall 3: Modifying while iterating**
-```python
-# ERROR: Closing positions while iterating
-positions = await sugar.get_positions_by_symbol("EURUSD")
-
 for pos in positions:
-    await sugar.close_position(pos.ticket)
-    # List won't update during iteration
+    side = "BUY" if pos.type == 0 else "SELL"
+    print(f"#{pos.ticket} {side}, {pos.volume} lotes, P/L {pos.profit:.2f}")
 ```
 
-**Solution:** Collect tickets first
+### Sumar el volumen del símbolo
+
 ```python
 positions = await sugar.get_positions_by_symbol("EURUSD")
-tickets = [p.ticket for p in positions]
+total_volume = sum(pos.volume for pos in positions)
+print(f"Volumen abierto en EURUSD: {total_volume} lotes")
+```
 
+### Cerrar las posiciones de un símbolo
+
+```python
+positions = await sugar.get_positions_by_symbol("EURUSD")
+tickets = [pos.ticket for pos in positions]
 for ticket in tickets:
-    await sugar.close_position(ticket)
+    success = await sugar.close_position(ticket)
+    print(f"Cierre de #{ticket}: {'correcto' if success else 'fallido'}")
 ```
 
----
+## Errores frecuentes
 
-## Pro Tips
+- **Símbolo con mayúsculas/minúsculas distintas:** la coincidencia es exacta.
+- **Suponer que siempre hay resultados:** gestiona una lista vacía.
+- **Esperar solo BUY o SELL:** el resultado puede contener ambos tipos.
 
-**Tip 1: Calculate net position**
-```python
-positions = await sugar.get_positions_by_symbol("EURUSD")
+## Consejos
 
-# Calculate net exposure (BUY - SELL)
-net = sum(
-    p.volume if p.type == 0 else -p.volume
-    for p in positions
-)
+Comprueba si la lista está vacía antes de acceder a un índice y guarda los tickets antes de cerrar varias posiciones.
 
-if net > 0:
-    print(f"Net LONG: {net} lots")
-elif net < 0:
-    print(f"Net SHORT: {abs(net)} lots")
-else:
-    print("Flat (hedged)")
-```
+## 📚 Véase también
 
-**Tip 2: Find largest position**
-```python
-positions = await sugar.get_positions_by_symbol("EURUSD")
-
-if positions:
-    largest = max(positions, key=lambda p: p.volume)
-    print(f"Largest position: #{largest.ticket} ({largest.volume} lots)")
-```
-
-**Tip 3: Check all symbols at once**
-```python
-async def analyze_all_symbols(sugar):
-    """Analyze exposure for all traded symbols."""
-    all_positions = await sugar.get_open_positions()
-
-    # Group by symbol
-    symbols = set(p.symbol for p in all_positions)
-
-    for symbol in symbols:
-        symbol_positions = await sugar.get_positions_by_symbol(symbol)
-
-        total_volume = sum(p.volume for p in symbol_positions)
-        total_profit = sum(p.profit for p in symbol_positions)
-
-        print(f"{symbol}: {len(symbol_positions)} pos, "
-              f"{total_volume} lots, ${total_profit:.2f}")
-```
-
----
-
-## 📚 See Also
-
-- [get_open_positions](get_open_positions.md) - Get all positions
-- [get_position_by_ticket](get_position_by_ticket.md) - Get specific position
-- [count_open_positions](count_open_positions.md) - Count by symbol
-- [get_profit_by_symbol](get_profit_by_symbol.md) - Symbol profit
-- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - Close all for symbol
+- [get_open_positions](get_open_positions.md): obtener todas las posiciones
+- [get_position_by_ticket](get_position_by_ticket.md): buscar por ticket
+- [count_open_positions](count_open_positions.md): contar por símbolo
+- [has_open_position](has_open_position.md): comprobar si hay posiciones

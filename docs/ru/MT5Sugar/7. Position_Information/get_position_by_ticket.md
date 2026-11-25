@@ -115,18 +115,18 @@ async def check_position():
 
     # Открыть позицию
     ticket = await sugar.buy_market(volume=0.1)
-    print(f"Opened position #{ticket}")
+    print(f"Открыта позиция #{ticket}")
 
     # Позже: получить детали позиции
     position = await sugar.get_position_by_ticket(ticket)
 
     if position:
-        print(f"Position found:")
-        print(f"  Symbol: {position.symbol}")
-        print(f"  Volume: {position.volume}")
-        print(f"  Profit: ${position.profit:.2f}")
+        print(f"Позиция найдена:")
+        print(f"  Символ: {position.symbol}")
+        print(f"  Объём: {position.volume}")
+        print(f"  Прибыль: ${position.profit:.2f}")
     else:
-        print(f"Position #{ticket} not found (already closed?)")
+        print(f"Позиция #{ticket} не найдена (уже закрыта?)")
 ```
 
 ### Пример 2: Мониторинг позиции до достижения цели
@@ -149,19 +149,19 @@ async def monitor_until_target():
     ticket = await sugar.buy_market(volume=0.1)
     target_profit = 50.0
 
-    print(f"Monitoring position #{ticket} until ${target_profit} profit")
+    print(f"Мониторинг позиции #{ticket} до прибыли ${target_profit}")
 
     while True:
         position = await sugar.get_position_by_ticket(ticket)
 
         if position is None:
-            print("Position closed (SL/TP hit or manually closed)")
+            print("Позиция закрыта (сработал SL/TP или закрыта вручную)")
             break
 
-        print(f"Current profit: ${position.profit:.2f}")
+        print(f"Текущая прибыль: ${position.profit:.2f}")
 
         if position.profit >= target_profit:
-            print("Target reached, closing position")
+            print("Цель достигнута, закрытие позиции")
             await sugar.close_position(ticket)
             break
 
@@ -200,8 +200,8 @@ async def verify_positions():
         else:
             closed.append(ticket)
 
-    print(f"Still open: {len(still_open)}")
-    print(f"Closed: {len(closed)}")
+    print(f"Ещё открыто: {len(still_open)}")
+    print(f"Закрыто: {len(closed)}")
 ```
 
 ---
@@ -222,7 +222,7 @@ position = await sugar.get_position_by_ticket(ticket)
 if position:
     profit = position.profit
 else:
-    print("Position not found")
+    print("Позиция не найдена")
 ```
 
 **Ошибка 2: Использование неправильного тикета**
@@ -291,7 +291,7 @@ position = await sugar.get_position_by_ticket(ticket)
 
 if position:
     pips_moved = (position.price_current - entry_price) / 0.0001
-    print(f"Moved {pips_moved:.1f} pips from entry")
+    print(f"Прошло {pips_moved:.1f} pips от входа")
 ```
 
 **Совет 3: Пакетная проверка нескольких тикетов**
@@ -311,7 +311,7 @@ async def check_tickets(sugar, tickets):
 # Использование
 tickets = [123456, 123457, 123458]
 positions = await check_tickets(sugar, tickets)
-print(f"Found {len(positions)} of {len(tickets)} positions")
+print(f"Найдено {len(positions)} из {len(tickets)} позиций")
 ```
 
 ---

@@ -227,7 +227,7 @@ volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)
 ### 1. Простой рыночный ордер
 ```python
 ticket = await sugar.buy_market("EURUSD", volume=0.10)
-print(f"Position opened: #{ticket}")
+print(f"Позиция открыта: #{ticket}")
 ```
 
 ### 2. Рыночный ордер с SL/TP в пунктах
@@ -236,7 +236,7 @@ ticket = await sugar.buy_market_with_sltp(
     "EURUSD", volume=0.10,
     sl_pips=50, tp_pips=100
 )
-print(f"BUY #{ticket} opened (1:2 R:R)")
+print(f"BUY #{ticket} открыт (1:2 R:R)")
 ```
 
 ### 3. Расчёт размера позиции на основе риска
@@ -251,10 +251,10 @@ volume = await sugar.calculate_position_size(symbol, risk_percent, sl_pips)
 # Проверить перед торговлей
 can_open, reason = await sugar.can_open_position(symbol, volume)
 if not can_open:
-    print(f"Cannot trade: {reason}")
+    print(f"Торговля невозможна: {reason}")
 else:
     ticket = await sugar.buy_market_with_sltp(symbol, volume, sl_pips=50, tp_pips=100)
-    print(f"Position #{ticket} opened (risking {risk_percent}%)")
+    print(f"Позиция #{ticket} открыта (риск {risk_percent}%)")
 ```
 
 ### 4. Полный торговый процесс
@@ -276,27 +276,27 @@ if not can_open:
 
 # Шаг 5: Торговля
 ticket = await sugar.buy_market_with_sltp("EURUSD", volume, sl_pips=50, tp_pips=100)
-print(f"Position #{ticket} opened")
+print(f"Позиция #{ticket} открыта")
 ```
 
 ### 5. Мониторинг позиций и закрытие при просадке
 ```python
 total_profit = await sugar.get_total_profit()
-print(f"Floating P/L: ${total_profit:.2f}")
+print(f"Плавающий P/L: ${total_profit:.2f}")
 
 if total_profit < -500:
-    print("Drawdown $500 -- closing all positions")
+    print("Просадка $500 -- закрытие всех позиций")
     closed_count = await sugar.close_all_positions()
-    print(f"Closed {closed_count} positions")
+    print(f"Закрыто {closed_count} позиций")
 ```
 
 ### 6. Дневной отчёт об эффективности
 ```python
 info = await sugar.get_account_info()
-print(f"Account: #{info.login}, Balance: ${info.balance:.2f}, Equity: ${info.equity:.2f}")
+print(f"Счёт: #{info.login}, Баланс: ${info.balance:.2f}, Эквити: ${info.equity:.2f}")
 
 stats = await sugar.get_daily_stats()
-print(f"Today -- Deals: {stats.deals_count}, Profit: ${stats.profit:.2f}")
+print(f"Сегодня -- Сделок: {stats.deals_count}, Прибыль: ${stats.profit:.2f}")
 ```
 
 ### 7. Анализ по конкретному символу
@@ -304,15 +304,15 @@ print(f"Today -- Deals: {stats.deals_count}, Profit: ${stats.profit:.2f}")
 symbol = "EURUSD"
 
 has_pos = await sugar.has_open_position(symbol)
-print(f"{symbol} has open position: {has_pos}")
+print(f"{symbol} имеет открытую позицию: {has_pos}")
 
 if has_pos:
     profit = await sugar.get_profit_by_symbol(symbol)
-    print(f"{symbol} floating P/L: ${profit:.2f}")
+    print(f"{symbol} плавающий P/L: ${profit:.2f}")
 
     if profit < -100:
         closed = await sugar.close_all_positions(symbol)
-        print(f"Closed {closed} positions for {symbol}")
+        print(f"Закрыто {closed} позиций по {symbol}")
 ```
 
 ### 8. Отложенный ордер с проверкой
@@ -323,7 +323,7 @@ limit_price = 1.08500
 
 # Получить текущую цену
 price_info = await sugar.get_price_info(symbol)
-print(f"Current bid: {price_info.bid}, ask: {price_info.ask}")
+print(f"Текущий bid: {price_info.bid}, ask: {price_info.ask}")
 
 # Проверить маржу
 margin_needed = await sugar.calculate_required_margin(symbol, volume)
@@ -338,28 +338,28 @@ if limit_price < price_info.ask:
         symbol, volume, price=limit_price,
         sl=1.08000, tp=1.09000
     )
-    print(f"Buy Limit placed: #{ticket}")
+    print(f"Buy Limit размещён: #{ticket}")
 ```
 
 ### 9. Отслеживание недельной эффективности
 ```python
 deals = await sugar.get_deals_this_week()
-print(f"Trades this week: {len(deals)}")
+print(f"Сделок на этой неделе: {len(deals)}")
 
 if deals:
     total_profit = sum(d.profit for d in deals)
     winners = sum(1 for d in deals if d.profit > 0)
     win_rate = (winners / len(deals)) * 100
 
-    print(f"Win rate: {win_rate:.1f}%")
-    print(f"Total profit: ${total_profit:.2f}")
+    print(f"Винрейт: {win_rate:.1f}%")
+    print(f"Общая прибыль: ${total_profit:.2f}")
 ```
 
 ### 10. Портфель из нескольких символов
 ```python
 symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
-print("PORTFOLIO STATUS")
+print("СОСТОЯНИЕ ПОРТФЕЛЯ")
 print("=" * 40)
 
 total_floating = 0.0
@@ -373,9 +373,9 @@ for symbol in symbols:
         profit = await sugar.get_profit_by_symbol(symbol)
         total_floating += profit
 
-    print(f"{symbol}: {count} positions, P/L: ${profit:.2f}")
+    print(f"{symbol}: {count} позиций, P/L: ${profit:.2f}")
 
-print(f"\nTotal floating P/L: ${total_floating:.2f}")
+print(f"\nОбщий плавающий P/L: ${total_floating:.2f}")
 ```
 
 ---
@@ -452,7 +452,7 @@ volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)  # Хорошо
 # ВСЕГДА проверяйте перед торговлей
 can_open, reason = await sugar.can_open_position("EURUSD", volume)
 if not can_open:
-    print(f"Cannot trade: {reason}")
+    print(f"Торговля невозможна: {reason}")
 else:
     ticket = await sugar.buy_market_with_sltp("EURUSD", volume, sl_pips=50, tp_pips=100)
 ```
@@ -463,9 +463,9 @@ else:
 # ВСЕГДА проверяйте ошибки
 try:
     ticket = await sugar.buy_market("EURUSD", volume=0.1)
-    print(f"Success: #{ticket}")
+    print(f"Успех: #{ticket}")
 except RuntimeError as e:
-    print(f"Trade failed: {e}")
+    print(f"Сделка не удалась: {e}")
 ```
 
 ### Используйте методы на основе пунктов
@@ -524,8 +524,8 @@ async def main():
         "EURUSD", volume,
         sl_pips=50, tp_pips=100
     )
-    print(f"Position #{ticket} opened")
-    print(f"Risk: 2% | SL: 50 pips | TP: 100 pips | R:R 1:2")
+    print(f"Позиция #{ticket} открыта")
+    print(f"Риск: 2% | SL: 50 pips | TP: 100 pips | R:R 1:2")
 ```
 
 ---

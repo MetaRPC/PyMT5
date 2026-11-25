@@ -131,9 +131,9 @@ async def subscribe_dom():
         result = await account.market_book_add("EURUSD")
 
         if result.opened_successfully:
-            print(f"[SUCCESS] Subscribed to EURUSD DOM")
+            print(f"[SUCCESS] Подписка на DOM EURUSD оформлена")
         else:
-            print(f"[FAILED] Could not subscribe to DOM")
+            print(f"[FAILED] Не удалось подписаться на DOM")
 
     finally:
         await account.channel.close()
@@ -164,19 +164,19 @@ async def subscribe_and_verify():
 
         # Сначала убедиться, что символ выбран в Market Watch
         await account.symbol_select(symbol=symbol, select=True)
-        print(f"[1] Symbol {symbol} selected in Market Watch")
+        print(f"[1] Символ {symbol} выбран в Market Watch")
 
         # Теперь подписаться на DOM
         result = await account.market_book_add(symbol)
 
         if result.opened_successfully:
-            print(f"[2] Successfully subscribed to {symbol} DOM")
+            print(f"[2] Успешно оформлена подписка на DOM {symbol}")
 
             # Проверить, получив данные DOM
             dom_data = await account.market_book_get(symbol)
-            print(f"[3] DOM has {len(dom_data.mql_book_infos)} levels")
+            print(f"[3] В DOM {len(dom_data.mql_book_infos)} уровней")
         else:
-            print(f"[2] Failed to subscribe to DOM")
+            print(f"[2] Не удалось подписаться на DOM")
 
     finally:
         await account.channel.close()
@@ -209,9 +209,9 @@ async def subscribe_multiple():
             result = await account.market_book_add(symbol)
 
             if result.opened_successfully:
-                print(f"[OK] {symbol} - DOM subscribed")
+                print(f"[OK] {symbol} - подписка на DOM оформлена")
             else:
-                print(f"[FAIL] {symbol} - Could not subscribe")
+                print(f"[FAIL] {symbol} - Не удалось подписаться")
 
     finally:
         await account.channel.close()
@@ -244,10 +244,10 @@ async def subscribe_with_error_handling():
         result = await account.market_book_add(symbol)
 
         if result.opened_successfully:
-            print(f"[SUCCESS] Subscribed to {symbol} DOM")
+            print(f"[SUCCESS] Оформлена подписка на DOM {symbol}")
             return True
         else:
-            print(f"[WARNING] Subscription returned false")
+            print(f"[WARNING] Подписка вернула false")
             return False
 
     except ApiExceptionMT5 as e:
@@ -255,7 +255,7 @@ async def subscribe_with_error_handling():
         return False
 
     except Exception as e:
-        print(f"[ERROR] Unexpected error: {e}")
+        print(f"[ERROR] Непредвиденная ошибка: {e}")
         return False
 
     finally:
@@ -285,7 +285,7 @@ async def check_dom_support():
     test_symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
 
     try:
-        print("Checking DOM support for symbols:\n")
+        print("Проверка поддержки DOM для символов:\n")
         print(f"{'Symbol':<10} {'DOM Support':<15}")
         print("-" * 30)
 
@@ -340,10 +340,10 @@ async def monitor_dom(symbol: str, duration: int = 10):
         result = await account.market_book_add(symbol)
 
         if not result.opened_successfully:
-            print(f"[FAILED] Could not subscribe to {symbol} DOM")
+            print(f"[FAILED] Не удалось подписаться на DOM {symbol}")
             return
 
-        print(f"[SUBSCRIBED] Monitoring {symbol} DOM for {duration} seconds\n")
+        print(f"[SUBSCRIBED] Мониторинг DOM {symbol} в течение {duration} секунд\n")
 
         start_time = asyncio.get_event_loop().time()
 
@@ -354,8 +354,8 @@ async def monitor_dom(symbol: str, duration: int = 10):
             # Очистить экран
             print("\033[2J\033[H")
 
-            print(f"=== {symbol} Market Depth ===")
-            print(f"Total levels: {len(dom_data.mql_book_infos)}\n")
+            print(f"=== Глубина рынка {symbol} ===")
+            print(f"Всего уровней: {len(dom_data.mql_book_infos)}\n")
 
             print(f"{'Type':<10} {'Price':<15} {'Volume':<15}")
             print("-" * 45)
@@ -368,7 +368,7 @@ async def monitor_dom(symbol: str, duration: int = 10):
 
         # Отписаться по завершении
         await account.market_book_release(symbol)
-        print(f"\n[UNSUBSCRIBED] Stopped monitoring {symbol} DOM")
+        print(f"\n[UNSUBSCRIBED] Мониторинг DOM {symbol} остановлен")
 
     finally:
         await account.channel.close()

@@ -72,15 +72,15 @@ async def track_order_lifecycle():
                     'volume': tx.volume
                 })
 
-                print(f"\n[LIFECYCLE] Order #{tx.order_ticket}:")
+                print(f"\n[LIFECYCLE] Ордер #{tx.order_ticket}:")
                 for i, state in enumerate(order_states[tx.order_ticket], 1):
-                    print(f"   {i}. State: {state['state']}, "
-                          f"Type: {state['type']}, "
-                          f"Price: {state['price']}")
+                    print(f"   {i}. Состояние: {state['state']}, "
+                          f"Тип: {state['type']}, "
+                          f"Цена: {state['price']}")
 
     except KeyboardInterrupt:
-        print("\nStopping lifecycle tracker...")
-        print(f"\nTracked {len(order_states)} orders")
+        print("\nОстановка трекера жизненного цикла...")
+        print(f"\nОтслежено ордеров: {len(order_states)}")
 
     finally:
         await account.channel.close()

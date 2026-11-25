@@ -1,16 +1,16 @@
-## tick_value_with_size — How it works
+## tick_value_with_size — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `tick_value_with_size()` to get **the tick value and tick size of an instrument** and use this data to **calculate the acceptable Stop Loss distance** for a given maximum loss.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `tick_value_with_size()` para obtener **el valor y el tamaño del tick de un instrumento** y usar esos datos para **calcular una distancia de Stop Loss adecuada para una pérdida máxima determinada**.
 
-The method is used as a source of instrument market parameters, while all risk calculations are performed on the user code side.
+El método proporciona parámetros de mercado del instrumento; el código de la aplicación realiza los cálculos de riesgo.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def tick_value_with_size(
@@ -20,16 +20,16 @@ async def tick_value_with_size(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous and called with `await`
-* accepts a list of symbols (even if only one is needed)
-* returns tick value and tick size parameters
-* does not perform any risk or SL calculations
+* El método es asíncrono y se llama con `await`.
+* Acepta una lista de símbolos, aunque solo se necesite uno.
+* Devuelve los parámetros del valor y el tamaño del tick.
+* No calcula el riesgo ni el Stop Loss.
 
 ---
 
-## 🧩 Code Example — Calculating Stop Loss Distance
+## 🧩 Ejemplo de código — Calcular la distancia del Stop Loss
 
 ```python
 async def calculate_sl_distance(
@@ -38,145 +38,120 @@ async def calculate_sl_distance(
     lots: float,
     max_loss: float
 ) -> float:
-    """Calculate maximum SL distance for given max loss"""
+    """Calcular la distancia máxima del SL para una pérdida máxima determinada"""
 
     data = await account.tick_value_with_size(symbols=[symbol])
 
     if not data.symbol_tick_size_infos:
-        raise ValueError(f"Symbol {symbol} not found")
+        raise ValueError(f"No se encontró el símbolo {symbol}")
 
     info = data.symbol_tick_size_infos[0]
 
-    # Calculate pips allowed
+    # Calcular la cantidad de pips permitida
     profit_per_pip = info.TradeTickValue * 10 * lots
     max_pips = max_loss / profit_per_pip if profit_per_pip > 0 else 0
 
-    print(f"\nStop Loss Calculation for {symbol}:")
-    print(f"  Volume: {lots} lots")
-    print(f"  Max Loss: ${max_loss:.2f}")
-    print(f"  Profit per pip: ${profit_per_pip:.2f}")
-    print(f"  Max SL distance: {max_pips:.1f} pips")
+    print(f"\nCálculo del Stop Loss para {symbol}:")
+    print(f"  Volumen: {lots} lotes")
+    print(f"  Pérdida máxima: ${max_loss:.2f}")
+    print(f"  Beneficio por pip: ${profit_per_pip:.2f}")
+    print(f"  Distancia máxima del SL: {max_pips:.1f} pips")
 
     return max_pips
 ```
 
-This example demonstrates a complete user-level Stop Loss parameter calculation based on market data.
+Este ejemplo muestra un cálculo completo del parámetro Stop Loss en la aplicación, basado en datos de mercado.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Getting Instrument Tick Parameters
+### 1️⃣ Obtener los parámetros del tick del instrumento
 
 ```python
 data = await account.tick_value_with_size(symbols=[symbol])
 ```
 
-At this step:
+En este paso se realiza una solicitud asíncrona. El servidor devuelve los parámetros del instrumento en la lista `symbol_tick_size_infos`.
 
-* one asynchronous request is performed
-* the server returns instrument parameters
-* data arrives as a `symbol_tick_size_infos` list
-
-The method does not know how these values will be used.
+El método no sabe para qué se utilizarán esos valores.
 
 ---
 
-### 2️⃣ Checking Symbol Data Availability
+### 2️⃣ Comprobar que haya datos del símbolo
 
 ```python
 if not data.symbol_tick_size_infos:
-    raise ValueError(f"Symbol {symbol} not found")
+    raise ValueError(f"No se encontró el símbolo {symbol}")
 ```
 
-This is user-level protection:
-
-* checks if the server returned data
-* stops calculation if data is missing
+Esta es una comprobación de la aplicación: verifica si el servidor devolvió datos y detiene el cálculo si faltan.
 
 ---
 
-### 3️⃣ Extracting Symbol Data
+### 3️⃣ Extraer los datos del símbolo
 
 ```python
 info = data.symbol_tick_size_infos[0]
 ```
 
-Each element contains:
+Cada elemento contiene:
 
-* `TradeTickValue` — value of one tick
-* tick size and contract parameters
+* `TradeTickValue`: valor de un tick;
+* el tamaño del tick y los parámetros del contrato.
 
-The user chooses which fields to use.
+El código de la aplicación decide qué campos utilizar.
 
 ---
 
-### 4️⃣ Calculating Pip Value
+### 4️⃣ Calcular el valor del pip
 
 ```python
 profit_per_pip = info.TradeTickValue * 10 * lots
 ```
 
-Business logic begins here:
+Aquí comienza la lógica de negocio: se escala el valor del tick, se tiene en cuenta el volumen en lotes y se aplica una suposición sobre el tamaño del pip.
 
-* tick value is scaled
-* position volume in lots is accounted for
-* an assumption about pip size is used
-
-The API does not perform this calculation.
+La API no realiza este cálculo.
 
 ---
 
-### 5️⃣ Calculating Acceptable Stop Loss Distance
+### 5️⃣ Calcular la distancia admisible del Stop Loss
 
 ```python
 max_pips = max_loss / profit_per_pip if profit_per_pip > 0 else 0
 ```
 
-At this step:
+En este paso se convierte la pérdida máxima admisible a pips y se evita dividir entre cero.
 
-* maximum acceptable loss is converted to pips
-* protection against division by zero is added
-
-This is entirely a user-level decision.
+Esta decisión pertenece íntegramente al código de la aplicación.
 
 ---
 
-### 6️⃣ Output and Result Return
+### 6️⃣ Mostrar y devolver el resultado
 
 ```python
 return max_pips
 ```
 
-The function returns an already interpreted value, ready for use in trading decisions.
+La función devuelve un valor ya interpretado, listo para utilizarse al tomar decisiones de trading.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`tick_value_with_size()`** devuelve los parámetros del valor y el tamaño del tick, pero no conoce el volumen de la posición ni el riesgo admisible y tampoco calcula el Stop Loss.
 
-**`tick_value_with_size()`**:
-
-* returns tick value and size parameters
-* does not know the position volume
-* does not know the acceptable risk
-* does not calculate Stop Loss
-
-**User code**:
-
-* sets volume and risk
-* performs all calculations
-* makes trading decisions
+El código de la aplicación establece el volumen y el riesgo, realiza los cálculos y toma las decisiones de trading.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates a basic risk pattern:
+Este ejemplo muestra un patrón básico de gestión del riesgo:
 
-> **get market parameters → calculate risk → determine trading levels**
+> **obtener parámetros de mercado → calcular el riesgo → determinar los niveles de trading**
 
-The `tick_value_with_size()` method provides the source data, while all risk management logic is implemented on the user side.
+`tick_value_with_size()` proporciona los datos de origen; la aplicación implementa la lógica de gestión del riesgo.

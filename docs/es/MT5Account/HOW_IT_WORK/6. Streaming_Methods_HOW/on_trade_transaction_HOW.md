@@ -1,25 +1,25 @@
-## on_trade_transaction — How it works
+## on_trade_transaction — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-`on_trade_transaction()` is a low-level streaming method for receiving **atomic trading transactions** in real-time.
+`on_trade_transaction()` es un método de streaming de bajo nivel que permite recibir **transacciones de trading individuales en tiempo real**.
 
-Each transaction reflects **one specific trading action or state transition**, for example:
+Cada transacción refleja una acción concreta o un cambio de estado, por ejemplo:
 
-* order appearance
-* order state change
-* execution
-* closing
+* la aparición de una orden;
+* un cambio en el estado de una orden;
+* una ejecución;
+* un cierre.
 
-Unlike aggregated trading streams, this method is designed for **auditing, debugging, and restoring complete event history**.
+A diferencia de los flujos de trading agregados, este método está pensado para **auditar, depurar y reconstruir el historial completo de eventos**.
 
-In this example, `on_trade_transaction()` is used to **track order lifecycle**, recording all their states by `order_ticket`.
+En este ejemplo, `on_trade_transaction()` se utiliza para **seguir el ciclo de vida de las órdenes** y registrar sus estados mediante `order_ticket`.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def on_trade_transaction(
@@ -28,17 +28,17 @@ async def on_trade_transaction(
     -> AsyncIterator[OnTradeTransactionData]
 ```
 
-Key features:
+Características principales:
 
-* asynchronous stream (`async for`)
-* returns atomic trading transactions
-* does not aggregate events
-* does not store history
-* designed for detailed analysis of trading processes
+* flujo asíncrono (`async for`);
+* devuelve transacciones de trading individuales;
+* no agrega los eventos;
+* no conserva un historial;
+* está pensado para analizar en detalle los procesos de trading.
 
 ---
 
-## 🧩 Code Example — Order lifecycle tracker
+## 🧩 Ejemplo de código — Seguimiento del ciclo de vida de las órdenes
 
 ```python
 import asyncio
@@ -55,7 +55,7 @@ async def track_order_lifecycle():
         base_chart_symbol="EURUSD"
     )
 
-    order_states = {}  # order_ticket -> list of states
+    order_states = {}  # order_ticket -> lista de estados
 
     try:
         async for tx_data in account.on_trade_transaction():
@@ -72,15 +72,15 @@ async def track_order_lifecycle():
                     'volume': tx.volume
                 })
 
-                print(f"\n[LIFECYCLE] Order #{tx.order_ticket}:")
+                print(f"\n[CICLO DE VIDA] Orden #{tx.order_ticket}:")
                 for i, state in enumerate(order_states[tx.order_ticket], 1):
-                    print(f"   {i}. State: {state['state']}, "
-                          f"Type: {state['type']}, "
-                          f"Price: {state['price']}")
+                    print(f"   {i}. Estado: {state['state']}, "
+                          f"Tipo: {state['type']}, "
+                          f"Precio: {state['price']}")
 
     except KeyboardInterrupt:
-        print("\nStopping lifecycle tracker...")
-        print(f"\nTracked {len(order_states)} orders")
+        print("\nDeteniendo el seguimiento del ciclo de vida...")
+        print(f"\nÓrdenes seguidas: {len(order_states)}")
 
     finally:
         await account.channel.close()
@@ -90,147 +90,103 @@ asyncio.run(track_order_lifecycle())
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Subscribing to Trade Transaction Stream
+### 1️⃣ Suscribirse al flujo de transacciones de trading
 
 ```python
 async for tx_data in account.on_trade_transaction():
 ```
 
-A subscription to the low-level trading stream is created:
+Se crea una suscripción al flujo de trading de bajo nivel. El servidor envía cada transacción a medida que ocurre; el flujo no agrega ni filtra los datos.
 
-* server sends each trading transaction
-* events arrive as they occur
-* stream does not aggregate or filter data
-
-Each loop iteration is **one atomic event**.
+Cada iteración del bucle corresponde a **un evento individual**.
 
 ---
 
-### 2️⃣ Extracting Transaction
+### 2️⃣ Extraer la transacción
 
 ```python
 tx = tx_data.trade_transaction
 ```
 
-`trade_transaction` describes a single trading action and contains:
+`trade_transaction` describe una acción de trading concreta y contiene el identificador de orden (`order_ticket`), el estado actual de la orden (`order_state`), el tipo de operación, el precio y el volumen.
 
-* order identifier (`order_ticket`)
-* current order state (`order_state`)
-* operation type
-* price and volume
-
-This is the minimal unit of trading history.
+Es la unidad mínima del historial de trading.
 
 ---
 
-### 3️⃣ Filtering Order Transactions
+### 3️⃣ Filtrar las transacciones de órdenes
 
 ```python
 if tx.order_ticket > 0:
 ```
 
-Not every trading transaction relates to orders.
-
-Filtering allows to:
-
-* exclude service and irrelevant events
-* focus on order lifecycle
-* not mix different types of trading entities
+No todas las transacciones de trading corresponden a órdenes. Este filtro permite excluir eventos de servicio o irrelevantes, centrarse en el ciclo de vida de las órdenes y no mezclar distintos tipos de entidades de trading.
 
 ---
 
-### 4️⃣ Initializing Order History
+### 4️⃣ Inicializar el historial de la orden
 
 ```python
 if tx.order_ticket not in order_states:
     order_states[tx.order_ticket] = []
 ```
 
-On first appearance of `order_ticket`:
-
-* a new record is created
-* state history collection begins
-* subsequent events are added sequentially
+La primera vez que aparece `order_ticket`, se crea un registro nuevo y comienza la recopilación del historial de estados. Los eventos posteriores se añaden en orden.
 
 ---
 
-### 5️⃣ Recording Order State
+### 5️⃣ Registrar el estado de la orden
 
 ```python
 order_states[tx.order_ticket].append({...})
 ```
 
-Each transaction is saved as a lifecycle step:
+Cada transacción se guarda como una etapa del ciclo de vida: el estado de la orden, el tipo de operación y los parámetros de la operación.
 
-* order state
-* operation type
-* deal parameters
-
-The `on_trade_transaction()` method does not store history — this is the user's responsibility.
+`on_trade_transaction()` no conserva el historial; esa tarea corresponde a la aplicación.
 
 ---
 
-### 6️⃣ Reconstructing Lifecycle
+### 6️⃣ Reconstruir el ciclo de vida
 
 ```python
 for i, state in enumerate(order_states[tx.order_ticket], 1):
 ```
 
-Order history is displayed completely on each new event:
+Con cada evento nuevo se vuelve a mostrar todo el historial de la orden. Así se ve la secuencia de cambios, lo que facilita analizar su comportamiento y resulta útil para el diagnóstico y la auditoría.
 
-* transition sequence is visible
-* convenient for analyzing order behavior
-* useful for diagnostics and auditing
-
-This is a diagnostic technique, not a mandatory pattern.
+Es una técnica de diagnóstico, no un patrón obligatorio.
 
 ---
 
-### 7️⃣ Stream Termination
+### 7️⃣ Detener el flujo
 
-In this example, the stream runs indefinitely:
-
-* termination is manual (`Ctrl+C`)
-* `KeyboardInterrupt` is caught
-* connection is closed properly
+En este ejemplo, el flujo se ejecuta indefinidamente: se detiene manualmente con `Ctrl+C`, se captura `KeyboardInterrupt` y se cierra correctamente la conexión.
 
 ---
 
-## Final Responsibility Model
+## Modelo de responsabilidades
 
-**`on_trade_transaction()`**:
+**`on_trade_transaction()`** entrega transacciones individuales y refleja cada etapa del proceso de trading, pero no agrega ni interpreta eventos ni conserva un historial.
 
-* delivers atomic trading transactions
-* reflects each step of the trading process
-* does not aggregate or interpret events
-* does not store history
-
-**User code**:
-
-* groups transactions
-* reconstructs lifecycles
-* performs auditing and analysis
-* builds diagnostic tools
+El código de la aplicación agrupa las transacciones, reconstruye los ciclos de vida y realiza las auditorías y los análisis.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the transaction-level event sourcing pattern:
+Este ejemplo muestra el patrón de origen de eventos a nivel de transacción:
 
-**subscribe → receive atomic events → group by entity → reconstruct lifecycle**
+**suscribirse → recibir eventos individuales → agruparlos por entidad → reconstruir el ciclo de vida**
 
-Key points:
+Puntos clave:
 
-* `on_trade_transaction()` delivers atomic trade events, not aggregated state
-* each event represents a single step in the trading process
-* user code is responsible for:
-  * grouping events (by `order_ticket`)
-  * preserving their order
-  * reconstructing higher-level meaning (order lifecycle)
+* `on_trade_transaction()` entrega eventos de trading individuales, no un estado agregado;
+* cada evento representa una etapa del proceso de trading;
+* el código de la aplicación agrupa los eventos por `order_ticket`, conserva su orden y reconstruye su significado de nivel superior (el ciclo de vida de la orden).
 
-The API acts purely as a source of facts, while all interpretation, history building, and analysis remain entirely on the user side.
+La API proporciona los hechos sin procesar; la interpretación, la creación del historial y el análisis corresponden a la aplicación.

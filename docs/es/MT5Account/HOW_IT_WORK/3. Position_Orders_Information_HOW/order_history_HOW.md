@@ -1,23 +1,23 @@
-## order_history — How it works
+## order_history — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `order_history()` to retrieve **historical trading data for a given time range** and perform **custom trade analysis** on the client side.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `order_history()` para obtener **datos históricos de trading de un intervalo determinado** y realizar **un análisis personalizado de las operaciones en el cliente**.
 
-In this scenario, the method is used as a raw data source to calculate:
+En este caso, el método sirve como fuente de datos sin procesar para calcular:
 
-* number of winning trades
-* number of losing trades
-* win rate
-* total profit and loss
+* la cantidad de operaciones rentables;
+* la cantidad de operaciones con pérdidas;
+* el porcentaje de operaciones rentables;
+* el beneficio y la pérdida totales.
 
-All analytical logic is implemented in user code.
+Toda la lógica de análisis se implementa en el código de la aplicación.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def order_history(
@@ -31,16 +31,16 @@ async def order_history(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* `from_dt` / `to_dt` define the time range for history retrieval
-* `items_per_page=0` disables pagination and returns all data at once
-* The method returns historical records without any analysis
+* El método es asíncrono y se llama con `await`.
+* `from_dt` y `to_dt` delimitan el intervalo histórico solicitado.
+* `items_per_page=0` desactiva la paginación y devuelve todos los datos de una vez.
+* El método devuelve registros históricos sin analizarlos.
 
 ---
 
-## 🧩 Code Example — Winning vs Losing Trades Analysis
+## 🧩 Ejemplo de código — Analizar operaciones rentables y con pérdidas
 
 ```python
 async def analyze_win_loss(
@@ -48,7 +48,7 @@ async def analyze_win_loss(
     from_dt: datetime,
     to_dt: datetime
 ) -> dict:
-    """Analyze winning vs losing trades"""
+    """Analizar las operaciones rentables y las que tuvieron pérdidas"""
 
     data = await account.order_history(
         from_dt=from_dt,
@@ -84,26 +84,26 @@ async def analyze_win_loss(
         "net_profit": total_win_profit + total_loss_profit
     }
 
-    print("Trading Statistics:")
-    print(f"  Total trades: {total_trades}")
-    print(f"  Wins: {wins} ({win_rate:.1f}%)")
-    print(f"  Losses: {losses}")
-    print(f"  Win profit: ${total_win_profit:.2f}")
-    print(f"  Loss profit: ${total_loss_profit:.2f}")
-    print(f"  Net profit: ${result['net_profit']:+.2f}")
+    print("Estadísticas de trading:")
+    print(f"  Total de operaciones: {total_trades}")
+    print(f"  Rentables: {wins} ({win_rate:.1f}%)")
+    print(f"  Con pérdidas: {losses}")
+    print(f"  Beneficio de las rentables: ${total_win_profit:.2f}")
+    print(f"  Resultado de las operaciones con pérdidas: ${total_loss_profit:.2f}")
+    print(f"  Beneficio neto: ${result['net_profit']:+.2f}")
 
     return result
 ```
 
-This example demonstrates a complete user-level analysis workflow built on top of raw historical data.
+Este ejemplo muestra un flujo completo de análisis en el cliente basado en datos históricos sin procesar.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Calling the order_history Method
+### 1️⃣ Llamar al método order_history
 
 ```python
 data = await account.order_history(
@@ -113,17 +113,13 @@ data = await account.order_history(
 )
 ```
 
-At this step:
+En este paso se realiza una solicitud asíncrona. El servidor devuelve todos los registros históricos del intervalo indicado, sin filtrarlos, agregarlos ni clasificarlos.
 
-* one asynchronous request is performed
-* the server returns all historical records within the given time range
-* no filtering, aggregation, or classification is applied
-
-The result represents **raw historical trading data**.
+El resultado contiene **datos históricos de trading sin procesar**.
 
 ---
 
-### 2️⃣ Initializing Counters and Accumulators
+### 2️⃣ Inicializar los contadores y acumuladores
 
 ```python
 wins = 0
@@ -132,47 +128,37 @@ total_win_profit = 0.0
 total_loss_profit = 0.0
 ```
 
-These variables are part of user logic:
-
-* the API does not track win/loss statistics
-* all counters are initialized manually
+Estas variables forman parte de la lógica de la aplicación: la API no lleva estadísticas de ganancias y pérdidas, así que los contadores se inicializan manualmente.
 
 ---
 
-### 3️⃣ Iterating Through Historical Records
+### 3️⃣ Recorrer los registros históricos
 
 ```python
 for item in data.history_data:
 ```
 
-`history_data` is a list of history records.
-
-Each record may represent different entities (orders, deals, etc.), so user code must decide what to process.
+`history_data` es una lista de registros históricos. Cada registro puede representar una entidad distinta (una orden, una operación, etc.), así que el código de la aplicación decide qué procesar.
 
 ---
 
-### 4️⃣ Filtering Only Executed Deals
+### 4️⃣ Filtrar solo las operaciones ejecutadas
 
 ```python
 if item.history_deal:
 ```
 
-In this example:
-
-* only executed deals are analyzed
-* records without a deal are skipped
-
-This filtering rule is entirely user-defined.
+En este ejemplo solo se analizan las operaciones ejecutadas y se omiten los registros que no contienen una operación. Esta regla de filtrado es propia de la aplicación.
 
 ---
 
-### 5️⃣ Classifying Trades by Profit
+### 5️⃣ Clasificar las operaciones según el resultado
 
 ```python
 profit = item.history_deal.profit
 ```
 
-The profit value is then classified:
+A continuación, el valor del beneficio se clasifica:
 
 ```python
 if profit > 0:
@@ -183,22 +169,22 @@ elif profit < 0:
     total_loss_profit += profit
 ```
 
-The API does not define what constitutes a win or a loss.
+La API no define qué se considera una operación rentable o una operación con pérdidas.
 
 ---
 
-### 6️⃣ Calculating Final Statistics
+### 6️⃣ Calcular las estadísticas finales
 
 ```python
 total_trades = wins + losses
 win_rate = (wins / total_trades * 100) if total_trades > 0 else 0
 ```
 
-All statistical calculations are performed in user code, including edge-case handling.
+Todos los cálculos estadísticos, incluido el tratamiento de casos límite, se realizan en el código de la aplicación.
 
 ---
 
-### 7️⃣ Building the Result Object
+### 7️⃣ Crear el objeto de resultado
 
 ```python
 result = {
@@ -210,34 +196,22 @@ result = {
 }
 ```
 
-The final analytical result is a pure client-side construct.
+El resultado del análisis se construye íntegramente en el cliente.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`order_history()`** obtiene registros históricos, los filtra por intervalo de tiempo y admite ordenación y paginación, pero no analiza ni agrega los datos.
 
-**`order_history()`**:
-
-* retrieves historical trading records
-* filters by time range
-* supports sorting and pagination
-* does not analyze or aggregate data
-
-**User code**:
-
-* selects which records to process
-* defines win/loss logic
-* computes statistics
-* produces analytical output
+El código de la aplicación elige qué registros procesar, define cómo clasificar ganancias y pérdidas, calcula las estadísticas y genera el resultado analítico.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the standard pattern for working with historical data:
+Este ejemplo muestra el patrón habitual para trabajar con datos históricos:
 
-> **retrieve raw history → filter records → analyze results → build statistics**
+> **obtener el historial sin procesar → filtrar registros → analizar resultados → crear estadísticas**
 
-The `order_history()` method provides historical data access, while all analytical and decision-making logic remains on the user side.
+`order_history()` proporciona acceso a los datos históricos; la lógica de análisis y toma de decisiones corresponde al código de la aplicación.

@@ -126,15 +126,15 @@ async def check_min_level():
     min_level = await sugar.get_min_stop_level(symbol)
 
     if min_level == 0:
-        print(f"{symbol}: No minimum stop level restriction")
+        print(f"{symbol}: Нет ограничения минимального уровня стопа")
     else:
-        print(f"{symbol}: Minimum stop level = {min_level} points")
+        print(f"{symbol}: Минимальный уровень стопа = {min_level} points")
 
         # Получить информацию о символе для перевода пунктов в цену
         info = await sugar.get_symbol_info(symbol)
         min_distance = min_level * info.point
 
-        print(f"Minimum SL/TP distance: {min_distance:.{info.digits}f}")
+        print(f"Минимальное расстояние SL/TP: {min_distance:.{info.digits}f}")
 
 # Вывод:
 # EURUSD: Minimum stop level = 20 points
@@ -168,15 +168,15 @@ async def validate_sltp():
 
     # Проверить
     if min_level > 0 and desired_sl_points < min_level:
-        print(f"ERROR: SL too close to price")
-        print(f"Desired: {desired_sl_points} points")
-        print(f"Minimum: {min_level} points")
+        print(f"ОШИБКА: SL слишком близко к цене")
+        print(f"Желаемое: {desired_sl_points} points")
+        print(f"Минимум: {min_level} points")
 
         # Скорректировать до минимума
         adjusted_sl = bid - (min_level * info.point)
-        print(f"Adjusted SL: {adjusted_sl:.{info.digits}f}")
+        print(f"Скорректированный SL: {adjusted_sl:.{info.digits}f}")
     else:
-        print(f"SL validation passed")
+        print(f"Проверка SL пройдена")
 
         # Безопасно размещать ордер
         ticket = await sugar.sell_market_with_sltp(
@@ -221,13 +221,13 @@ async def calculate_safe_sltp():
     actual_points = max(desired_points, min_level)
 
     if actual_points > desired_points:
-        print(f"Adjusted from {desired_pips} to {actual_points/10} pips (broker minimum)")
+        print(f"Скорректировано с {desired_pips} до {actual_points/10} pips (минимум брокера)")
 
     # Рассчитать SL/TP для ордера BUY
     sl_price = ask - (actual_points * info.point)
     tp_price = ask + (actual_points * info.point)
 
-    print(f"Entry: {ask:.{info.digits}f}")
+    print(f"Вход: {ask:.{info.digits}f}")
     print(f"SL: {sl_price:.{info.digits}f} ({actual_points} points)")
     print(f"TP: {tp_price:.{info.digits}f} ({actual_points} points)")
 
@@ -238,7 +238,7 @@ async def calculate_safe_sltp():
         sl=sl_price,
         tp=tp_price
     )
-    print(f"Order placed: {ticket}")
+    print(f"Ордер размещён: {ticket}")
 ```
 
 ---
@@ -273,7 +273,7 @@ min_level = await sugar.get_min_stop_level("EURUSD")
 # Если возвращает 0, минимум не требуется
 # Ваша логика проверки может дать сбой
 if desired_points < min_level:  # Всегда False, если min_level=0
-    print("Too close")
+    print("Слишком близко")
 ```
 
 **Решение:** Проверяйте на ноль явно
@@ -281,7 +281,7 @@ if desired_points < min_level:  # Всегда False, если min_level=0
 min_level = await sugar.get_min_stop_level("EURUSD")
 
 if min_level > 0 and desired_points < min_level:
-    print(f"Too close, minimum is {min_level} points")
+    print(f"Слишком близко, минимум {min_level} points")
 ```
 
 **Ошибка 3: Использование цены открытия вместо текущей цены**
@@ -324,14 +324,14 @@ async def validate_sltp_distance(sugar, symbol, order_type, price, sl, tp):
     if sl is not None:
         sl_distance = abs(price - sl)
         if sl_distance < min_distance:
-            print(f"SL too close: {sl_distance:.{info.digits}f} < {min_distance:.{info.digits}f}")
+            print(f"SL слишком близко: {sl_distance:.{info.digits}f} < {min_distance:.{info.digits}f}")
             return False
 
     # Проверить TP
     if tp is not None:
         tp_distance = abs(price - tp)
         if tp_distance < min_distance:
-            print(f"TP too close: {tp_distance:.{info.digits}f} < {min_distance:.{info.digits}f}")
+            print(f"TP слишком близко: {tp_distance:.{info.digits}f} < {min_distance:.{info.digits}f}")
             return False
 
     return True
@@ -353,7 +353,7 @@ async def adjust_sltp_to_minimum(sugar, symbol, desired_points):
     actual_points = max(desired_points, min_level)
 
     if actual_points > desired_points:
-        print(f"Adjusted from {desired_points} to {actual_points} points (broker minimum)")
+        print(f"Скорректировано с {desired_points} до {actual_points} points (минимум брокера)")
 
     return actual_points
 
@@ -390,7 +390,7 @@ async def calculate_sltp_prices(sugar, symbol, order_type, distance_points):
 
 # Использование
 prices = await calculate_sltp_prices(sugar, "EURUSD", "BUY", distance_points=50)
-print(f"Entry: {prices['entry']}, SL: {prices['sl']}, TP: {prices['tp']}")
+print(f"Вход: {prices['entry']}, SL: {prices['sl']}, TP: {prices['tp']}")
 ```
 
 ---

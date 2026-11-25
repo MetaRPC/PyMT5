@@ -181,7 +181,7 @@ async def calc_buy_profit():
 
     try:
         # Calcular el beneficio de una operación BUY de 0.10 lotes de EURUSD
-        # Entrada: 1.10000, salida: 1.10100 (beneficio de 100 pips)
+        # Entrada: 1.10000, salida: 1.10100 (beneficio de 10 pips)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -227,7 +227,7 @@ async def calc_sell_loss():
 
     try:
         # Calcular la pérdida de una operación SELL de 0.01 lotes de EURUSD
-        # Entrada: 1.10000, salida: 1.10050 (pérdida de 50 pips)
+        # Entrada: 1.10000, salida: 1.10050 (pérdida de 5 pips)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_SELL,
             symbol="EURUSD",
@@ -273,8 +273,8 @@ async def calc_risk_reward():
 
     try:
         entry = 1.10000
-        stop_loss = 1.09950  # SL de 50 pips
-        take_profit = 1.10100  # TP de 100 pips
+        stop_loss = 1.09950  # SL de 5 pips
+        take_profit = 1.10100  # TP de 10 pips
 
         # Calcular la pérdida potencial (si se alcanza el SL)
         loss_req = trade_pb2.OrderCalcProfitRequest(
@@ -299,6 +299,10 @@ async def calc_risk_reward():
 
         profit_result = await account.order_calc_profit(profit_req)
         reward = profit_result.profit
+
+        if risk == 0:
+            print("[ADVERTENCIA] El riesgo calculado es 0; no se puede calcular el ratio R:R.")
+            return
 
         rr_ratio = reward / risk
 
@@ -389,7 +393,7 @@ async def compare_symbols():
 
     try:
         print("[COMPARACIÓN DE RENTABILIDAD]")
-        print("Mismo movimiento de precio (100 pips), mismo tamaño de lote (0.10)")
+        print("Mismo movimiento de precio (10 pips), mismo tamaño de lote (0.10)")
         print()
 
         for symbol, entry, exit in symbols:
@@ -435,9 +439,10 @@ async def calc_position_size():
     try:
         max_risk = 100.00  # Riesgo máximo de 100 $
         entry = 1.10000
-        stop_loss = 1.09950  # SL de 50 pips
+        stop_loss = 1.09950  # SL de 5 pips
 
         # Probar diferentes tamaños de lote para encontrar el adecuado
+        recommended_size = None
         for volume in [0.01, 0.05, 0.10, 0.20]:
             request = trade_pb2.OrderCalcProfitRequest(
                 order_type=trade_pb2.ORDER_TYPE_TF_BUY,
@@ -457,7 +462,10 @@ async def calc_position_size():
             else:
                 break
 
-        print(f"\n[RECOMENDACIÓN] Utiliza {recommended_size} lotes para un riesgo máximo de ${max_risk}")
+        if recommended_size is None:
+            print(f"[ADVERTENCIA] Incluso el volumen mínimo supera el riesgo máximo de ${max_risk}")
+        else:
+            print(f"\n[RECOMENDACIÓN] Utiliza {recommended_size} lotes para un riesgo máximo de ${max_risk}")
 
     finally:
         await account.channel.close()

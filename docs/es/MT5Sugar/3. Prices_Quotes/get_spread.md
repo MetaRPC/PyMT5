@@ -1,16 +1,16 @@
-# Get Spread (`get_spread`)
+# Obtener el spread (`get_spread`)
 
-> **Sugar method:** Returns current spread (ASK - BID) in price units.
+> **Método Sugar:** devuelve el spread actual (ASK − BID) en unidades de precio.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.get_spread(symbol)`
-* **Returns:** Spread as `float` (in price units, not pips)
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.get_spread(symbol)`
+* **Devuelve:** spread como `float` (en unidades de precio, no en pips).
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def get_spread(self, symbol: Optional[str] = None) -> float
@@ -18,42 +18,42 @@ async def get_spread(self, symbol: Optional[str] = None) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ Entrada y salida
 
-| Input | Type | Description |
-|-------|------|-------------|
-| `symbol` | `Optional[str]` | Trading symbol (e.g., "EURUSD"). Uses default_symbol if None |
+| Entrada | Tipo | Descripción |
+|---------|------|-------------|
+| `symbol` | `Optional[str]` | Símbolo de trading (por ejemplo, `"EURUSD"`). Si es `None`, se utiliza `default_symbol`. |
 
-| Output | Type | Description |
+| Salida | Tipo | Descripción |
 |--------|------|-------------|
-| `spread` | `float` | Current spread (ASK - BID) in price units |
+| `spread` | `float` | Spread actual (`ASK - BID`) en unidades de precio. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-* **What it is:** Spread = ASK - BID, the broker's fee per trade.
-* **Why you need it:** Assess trading costs, choose low-spread times.
-* **Formula:** Spread (pips) = (ASK - BID) × 10000 (for EURUSD)
+* **Qué es:** la diferencia entre ASK y BID. Es un coste de operación, no una comisión fija.
+* **Para qué sirve:** evaluar el coste de trading y elegir períodos con spreads más bajos.
+* **Conversión:** para EURUSD, según la convención habitual, spread en pips = (`ASK - BID`) × 10 000.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.get_spread(symbol)
-    ↓ calls
+    ↓ llama a
 MT5Service.get_symbol_tick(symbol)
-    ↓ calls
+    ↓ llama a
 MT5Account.symbol_info_tick(symbol)
-    ↓ gRPC protobuf
+    ↓ protobuf por gRPC
 MarketInfoService.SymbolInfoTick()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**Calculation:** Sugar layer calculates `tick.ask - tick.bid`
+La capa Sugar calcula `tick.ask - tick.bid`.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:516`
 - Service: `src/pymt5/mt5_service.py:680`
@@ -61,36 +61,30 @@ MarketInfoService.SymbolInfoTick()
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Cost analysis** - Understand trading fees
-
-**Timing trades** - Choose low-spread periods
-
-**Broker comparison** - Compare execution costs
-
-**Scalping** - Critical for short-term strategies
-
-**Risk calculation** - Factor spread into P/L
+- **Analizar costes:** consultar el coste variable del spread.
+- **Elegir el momento de operar:** buscar períodos con spreads menores.
+- **Comparar brókeres:** comparar costes de ejecución.
+- **Scalping:** tener en cuenta el spread en estrategias de corto plazo.
+- **Calcular el riesgo:** incorporar el efecto del spread en el P/L.
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 Ejemplos de uso
 
-### 1) Check current spread
+### 1) Consultar el spread actual
 
 ```python
 spread = await sugar.get_spread("EURUSD")
-spread_pips = spread * 10000  # Convert to pips
+spread_pips = spread * 10000  # Convertir a pips para EURUSD
 
-print(f"EURUSD Spread: {spread:.5f}")
-print(f"Spread (pips): {spread_pips:.1f}")
-# Output: Spread (pips): 1.2
+print(f"Spread de EURUSD: {spread:.5f}")
+print(f"Spread en pips: {spread_pips:.1f}")
+# Salida: Spread en pips: 1.2
 ```
 
----
-
-### 2) Wait for low spread before trading
+### 2) Comprobar si el spread está dentro del límite antes de operar
 
 ```python
 max_spread_pips = 2.0
@@ -99,102 +93,90 @@ spread = await sugar.get_spread("EURUSD")
 spread_pips = spread * 10000
 
 if spread_pips <= max_spread_pips:
-    print(f"Good spread: {spread_pips:.1f} pips")
+    print(f"Spread aceptable: {spread_pips:.1f} pips")
     ticket = await sugar.buy_market("EURUSD", 0.1)
 else:
-    print(f"Spread too high: {spread_pips:.1f} pips - waiting")
+    print(f"Spread demasiado alto: {spread_pips:.1f} pips; esperar")
 ```
 
----
-
-### 3) Calculate break-even price
+### 3) Calcular el precio de equilibrio aproximado
 
 ```python
 ask = await sugar.get_ask("EURUSD")
 spread = await sugar.get_spread("EURUSD")
 
-# After buying at ASK, price must rise by spread to break even
+# Al comprar al ASK, el precio debe avanzar para cubrir el spread
 breakeven = ask + spread
 
-print(f"Entry (ASK):  {ask:.5f}")
-print(f"Spread:       {spread:.5f}")
-print(f"Break-even:   {breakeven:.5f}")
-print(f"Must move:    {spread * 10000:.1f} pips to profit")
+print(f"Entrada (ASK): {ask:.5f}")
+print(f"Spread:        {spread:.5f}")
+print(f"Equilibrio aprox.: {breakeven:.5f}")
+print(f"Movimiento del spread: {spread * 10000:.1f} pips")
 ```
 
 ---
 
-## Related Methods
+## Métodos relacionados
 
-**Price methods:**
+**Métodos de precios:**
 
-* `get_bid()` - BID price
-* `get_ask()` - ASK price
-* `get_price_info()` - Complete price data including spread
-* `get_symbol_info()` - Symbol parameters including typical spread
+* `get_bid()`: precio BID.
+* `get_ask()`: precio ASK.
+* `get_price_info()`: datos completos, incluido el spread.
+* `get_symbol_info()`: parámetros del símbolo, incluido el spread habitual.
 
-**Manual calculation:**
+**Cálculo manual:**
 
 ```python
-# Method returns this automatically:
+# El método calcula esta diferencia:
 bid = await sugar.get_bid("EURUSD")
 ask = await sugar.get_ask("EURUSD")
 spread = ask - bid
 
-# Or use get_spread() directly:
+# O bien, consultar directamente el spread:
 spread = await sugar.get_spread("EURUSD")
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-### 1) Confusing price units with pips
+### 1) Confundir unidades de precio con pips
 
 ```python
-# WRONG - spread is in price units, not pips
+# INCORRECTO: el spread está en unidades de precio, no en pips
 spread = await sugar.get_spread("EURUSD")
-print(f"Spread: {spread} pips")  # Wrong! Shows 0.00012, not 1.2
+print(f"Spread: {spread} pips")  # Muestra 0.00012, no 1.2
 
-# CORRECT - convert to pips
+# CORRECTO: convertir a pips para EURUSD
 spread = await sugar.get_spread("EURUSD")
 spread_pips = spread * 10000
 print(f"Spread: {spread_pips:.1f} pips")
 ```
 
-### 2) Not accounting for spread in profit calculations
+### 2) No tener en cuenta el spread al calcular el resultado
 
 ```python
-# WRONG - ignoring spread
-entry = await sugar.get_ask("EURUSD")
-current = await sugar.get_bid("EURUSD")
-profit_pips = (current - entry) * 10000  # Doesn't account for spread!
-
-# CORRECT - spread already factored in
-# When you buy at ASK and sell at BID, spread is automatic cost
+# Al comprar al ASK y vender al BID, el spread ya queda incluido
 entry_ask = await sugar.get_ask("EURUSD")
 current_bid = await sugar.get_bid("EURUSD")
-profit_pips = (current_bid - entry_ask) * 10000  # Includes spread cost
+profit_pips = (current_bid - entry_ask) * 10000  # Incluye el coste del spread
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-1. **Varies by time** - Spread increases during low liquidity (news, market open/close)
-
-2. **Lower is better** - Typical EURUSD spread: 0.5-2 pips
-
-3. **Hidden cost** - Spread is paid on every trade, both entry and exit
-
-4. **Scalping killer** - High spread makes short-term trading unprofitable
-
-5. **Use get_price_info()** - Get BID, ASK, and spread in one call
+1. **Varía según el mercado:** el spread puede ampliarse cuando baja la liquidez, por ejemplo, durante noticias o al abrir y cerrar el mercado.
+2. **Un spread menor reduce el coste:** los valores dependen del bróker y las condiciones del mercado.
+3. **Es un coste variable:** afecta al resultado de la operación; no es una comisión fija.
+4. **Puede afectar al scalping:** un spread amplio dificulta la rentabilidad de estrategias de corto plazo.
+5. **Utiliza `get_price_info()`:** obtén BID, ASK y spread en una sola llamada.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_bid](get_bid.md) - Get BID price
-- [get_ask](get_ask.md) - Get ASK price
-- [get_price_info](get_price_info.md) - Get BID, ASK, and spread together
+- [get_bid](get_bid.md): obtener el precio BID.
+- [get_ask](get_ask.md): obtener el precio ASK.
+- [get_price_info](get_price_info.md): obtener BID, ASK y spread juntos.

@@ -29,9 +29,9 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ) -> market_info_pb2.MarketBookReleaseData:
         """
-        Cierra la profundidad de mercado (DOM) de un símbolo y cancela la suscripción a sus actualizaciones.
+        Cancela la suscripción a la profundidad de mercado (DOM) de un símbolo y deja de recibir sus actualizaciones.
 
-        Returns:
+        Devuelve:
             MarketBookReleaseData: Resultado de la cancelación de la suscripción.
         """
 ```

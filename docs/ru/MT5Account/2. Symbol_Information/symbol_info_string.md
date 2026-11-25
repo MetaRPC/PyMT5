@@ -133,12 +133,12 @@ import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 # Получить описание символа
 desc = await account.symbol_info_string("EURUSD", market_info_pb2.SYMBOL_DESCRIPTION)
-print(f"Description: {desc.value}")
+print(f"Описание: {desc.value}")
 
 # Получить валютную пару
 base = await account.symbol_info_string("EURUSD", market_info_pb2.SYMBOL_CURRENCY_BASE)
 profit = await account.symbol_info_string("EURUSD", market_info_pb2.SYMBOL_CURRENCY_PROFIT)
-print(f"Pair: {base.value}/{profit.value}")
+print(f"Пара: {base.value}/{profit.value}")
 ```
 
 ---
@@ -167,7 +167,7 @@ result = await account.symbol_info_string(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_DESCRIPTION
 )
-print(f"Description: {result.value}")  # Вывод: Description: Euro vs US Dollar
+print(f"Описание: {result.value}")  # Вывод: Description: Euro vs US Dollar
 ```
 
 ### 2) Получить валютную тройку (базовая, прибыли, маржи)
@@ -191,10 +191,10 @@ margin = await account.symbol_info_string(
     property=market_info_pb2.SYMBOL_CURRENCY_MARGIN
 )
 
-print(f"XAUUSD Currencies:")
-print(f"  Base: {base.value}")      # XAU (золото)
-print(f"  Profit: {profit.value}")  # USD
-print(f"  Margin: {margin.value}")  # USD
+print(f"Валюты XAUUSD:")
+print(f"  База: {base.value}")      # XAU (золото)
+print(f"  Прибыль: {profit.value}")  # USD
+print(f"  Маржа: {margin.value}")  # USD
 ```
 
 ### 3) Получить путь символа и разобрать иерархию
@@ -211,8 +211,8 @@ result = await account.symbol_info_string(
 path = result.value
 folders = path.split("\\")
 
-print(f"Symbol Path: {path}")
-print(f"Hierarchy: {' > '.join(folders)}")
+print(f"Путь символа: {path}")
+print(f"Иерархия: {' > '.join(folders)}")
 # Вывод: Hierarchy: Forex > Majors > EURUSD
 ```
 
@@ -227,9 +227,9 @@ result = await account.symbol_info_string(
 )
 
 if result.value:
-    print(f"AAPL ISIN: {result.value}")
+    print(f"ISIN AAPL: {result.value}")
 else:
-    print("ISIN not available")
+    print("ISIN недоступен")
 ```
 
 ### 5) Получить название биржи
@@ -242,7 +242,7 @@ result = await account.symbol_info_string(
     property=market_info_pb2.SYMBOL_EXCHANGE
 )
 
-print(f"Exchange: {result.value}")
+print(f"Биржа: {result.value}")
 ```
 
 ### 6) Отобразить метаданные символа
@@ -276,11 +276,11 @@ async def display_symbol_metadata(account, symbol: str):
         property=market_info_pb2.SYMBOL_CURRENCY_PROFIT
     )
 
-    print(f"Symbol Metadata: {symbol}")
-    print(f"  Description: {desc.value}")
-    print(f"  Path: {path.value}")
-    print(f"  Base Currency: {base_curr.value}")
-    print(f"  Profit Currency: {profit_curr.value}")
+    print(f"Метаданные символа: {symbol}")
+    print(f"  Описание: {desc.value}")
+    print(f"  Путь: {path.value}")
+    print(f"  Базовая валюта: {base_curr.value}")
+    print(f"  Валюта прибыли: {profit_curr.value}")
 
 # Использование
 await display_symbol_metadata(account, "EURUSD")
@@ -300,9 +300,9 @@ try:
         property=market_info_pb2.SYMBOL_DESCRIPTION,
         deadline=deadline
     )
-    print(f"Description: {result.value}")
+    print(f"Описание: {result.value}")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Таймаут или ошибка: {e}")
 ```
 
 ---

@@ -35,7 +35,7 @@ async def main():
     service = MT5Service(account)
 
     summary = await service.get_account_summary()
-    print(f"Balance: {summary.balance}, Equity: {summary.equity}")
+    print(f"Баланс: {summary.balance}, Средства: {summary.equity}")
 
     await account.disconnect()
 
@@ -110,10 +110,10 @@ service = MT5Service(account)
 sugar = MT5Sugar(service, default_symbol=config["test_symbol"])
 
 summary = mt5.run(service.get_account_summary())     # блокирующий вызов
-print(f"Balance: {summary.balance}")
+print(f"Баланс: {summary.balance}")
 
 ticket = mt5.run(sugar.buy_market("EURUSD", 0.01))   # ещё один блокирующий вызов
-print(f"Opened #{ticket}")
+print(f"Открыт #{ticket}")
 
 mt5.run(account.disconnect())
 mt5.close()

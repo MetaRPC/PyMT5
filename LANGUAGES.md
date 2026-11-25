@@ -1,47 +1,52 @@
-# Languages — code ↔ name cheat sheet
+# Languages / Языки
 
-The docs use **folder-per-language** i18n (`mkdocs-static-i18n`, `docs_structure: folder`).
-English originals live at the `docs/` root. Each translation lives in its own folder
-`docs/<code>/…`, mirroring the same tree. Untranslated pages fall back to English
-automatically — you only create the pages you actually translate.
+Translations live in `docs/<code>/` (folder-per-locale, mkdocs-static-i18n).
+Drop a translated file at the SAME relative path as the English one, e.g.
+`docs/fr/MT5Account/5. Trading_Operations/order_send.md`.
+Untranslated pages fall back to English automatically.
 
-**To translate a page:** put the translated file at the same relative path under the
-language folder, e.g. translate `docs/All_Guides/GLOSSARY.md` → `docs/ru/All_Guides/GLOSSARY.md`.
+A locale only appears on the site once it is added to `mkdocs.yml` (`languages:` + its `nav_translations:`). Folders can exist before that.
 
-Folders are named by the **code** below (mkdocs requires codes, not full names).
+| Code | Language | Region | Status |
+|------|----------|--------|--------|
+| en | English | — | built (default) |
+| zh-Hans | 中文 (упрощённый) | Китай | folder ready — not yet in mkdocs.yml |
+| ja | 日本語 | Япония | folder ready — not yet in mkdocs.yml |
+| ko | 한국어 | Корея | folder ready — not yet in mkdocs.yml |
+| vi | Tiếng Việt | Вьетнам | folder ready — not yet in mkdocs.yml |
+| th | ไทย | Таиланд | folder ready — not yet in mkdocs.yml |
+| id | Bahasa Indonesia | Индонезия | folder ready — not yet in mkdocs.yml |
+| zh-Hant | 中文 (традиционный) | Тайвань / Гонконг | folder ready — not yet in mkdocs.yml |
+| hi | हिन्दी | Индия | folder ready — not yet in mkdocs.yml |
+| ar | العربية | Ближний Восток (RTL) | folder ready — not yet in mkdocs.yml |
+| ms | Bahasa Melayu | Малайзия | folder ready — not yet in mkdocs.yml |
+| fil | Filipino | Филиппины | folder ready — not yet in mkdocs.yml |
+| tr | Türkçe | Турция | folder ready — not yet in mkdocs.yml |
+| fa | فارسی | Иран (RTL) | folder ready — not yet in mkdocs.yml |
+| ur | اردو | Пакистан (RTL) | folder ready — not yet in mkdocs.yml |
+| bn | বাংলা | Бангладеш | folder ready — not yet in mkdocs.yml |
+| ta | தமிழ் | Индия / Сингапур / Малайзия | folder ready — not yet in mkdocs.yml |
+| my | မြန်မာ | Мьянма | folder ready — not yet in mkdocs.yml |
+| km | ខ្មែរ | Камбоджа | folder ready — not yet in mkdocs.yml |
+| lo | ລາວ | Лаос | folder ready — not yet in mkdocs.yml |
+| he | עברית | Израиль (RTL) | folder ready — not yet in mkdocs.yml |
+| es | Español | Лат. Америка / Испания | built |
+| pt-BR | Português (Brasil) | Бразилия | folder ready — not yet in mkdocs.yml |
+| ru | Русский | СНГ | built |
+| fr | Français | Франция / Африка | folder ready — not yet in mkdocs.yml |
+| de | Deutsch | Германия | built (in progress) |
+| it | Italiano | Италия | folder ready — not yet in mkdocs.yml |
+| pl | Polski | Польша | folder ready — not yet in mkdocs.yml |
+| nl | Nederlands | Нидерланды / Бельгия | folder ready — not yet in mkdocs.yml |
+| sv | Svenska | Швеция | folder ready — not yet in mkdocs.yml |
+| nb | Norsk bokmål | Норвегия | folder ready — not yet in mkdocs.yml |
+| da | Dansk | Дания | folder ready — not yet in mkdocs.yml |
+| fi | Suomi | Финляндия | folder ready — not yet in mkdocs.yml |
+| cs | Čeština | Чехия | folder ready — not yet in mkdocs.yml |
+| ro | Română | Румыния | folder ready — not yet in mkdocs.yml |
+| hu | Magyar | Венгрия | folder ready — not yet in mkdocs.yml |
+| el | Ελληνικά | Греция | folder ready — not yet in mkdocs.yml |
+| uk | Українська | Украина | folder ready — not yet in mkdocs.yml |
+| yue | 粵語 | Гонконг / Кантон | folder ready — not yet in mkdocs.yml |
 
-| Code | Native name | Language (English) | Folder |
-| --- | --- | --- | --- |
-| `en` | English | English (source) | `docs/` (root) |
-| `zh` | 简体中文 | Chinese (Simplified) | `docs/zh/` |
-| `ja` | 日本語 | Japanese | `docs/ja/` |
-| `ko` | 한국어 | Korean | `docs/ko/` |
-| `vi` | Tiếng Việt | Vietnamese | `docs/vi/` |
-| `th` | ไทย | Thai | `docs/th/` |
-| `id` | Bahasa Indonesia | Indonesian | `docs/id/` |
-| `zh-TW` | 繁體中文 | Chinese (Traditional) | `docs/zh-TW/` |
-| `hi` | हिन्दी | Hindi | `docs/hi/` |
-| `ar` | العربية | Arabic | `docs/ar/` |
-| `ms` | Bahasa Melayu | Malay | `docs/ms/` |
-| `tl` | Filipino | Filipino / Tagalog | `docs/tl/` |
-| `tr` | Türkçe | Turkish | `docs/tr/` |
-| `fa` | فارسی | Persian (Farsi) | `docs/fa/` |
-| `ur` | اردو | Urdu | `docs/ur/` |
-| `bn` | বাংলা | Bengali | `docs/bn/` |
-| `ta` | தமிழ் | Tamil | `docs/ta/` |
-| `my` | မြန်မာ | Burmese | `docs/my/` |
-| `km` | ខ្មែរ | Khmer | `docs/km/` |
-| `lo` | ລາວ | Lao | `docs/lo/` |
-| `he` | עברית | Hebrew | `docs/he/` |
-| `es` | Español | Spanish | `docs/es/` |
-| `pt-BR` | Português (Brasil) | Portuguese (Brazil) | `docs/pt-BR/` |
-| `ru` | Русский | Russian | `docs/ru/` |
-| `fr` | Français | French | `docs/fr/` |
-| `de` | Deutsch | German | `docs/de/` |
-| `it` | Italiano | Italian | `docs/it/` |
-| `pl` | Polski | Polish | `docs/pl/` |
-
-**On-demand setup:** this repo does not pre-copy English into every language folder
-(that would be ~4,300 stale files). When you want to start a language/section, ask and
-the English copies for that section are dropped into `docs/<code>/…` ready to translate;
-everything else keeps falling back to English until translated.
+> Phases (target rollout order): Фаза 1 → Фаза 2 → Фаза 3 → Кандидаты.

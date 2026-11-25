@@ -1,505 +1,293 @@
-# MT5Sugar - Master Overview
+# MT5Sugar: guía general
 
-> High-level convenience methods for MetaTrader 5 trading automation in Python
+> Métodos de alto nivel para automatizar operaciones con MetaTrader 5 desde Python.
 
-**MT5Sugar** wraps an `MT5Service` instance (composition, not inheritance) and adds convenient methods for:
+**MT5Sugar** envuelve una instancia de `MT5Service` mediante composición (no herencia) y ofrece métodos de conveniencia para conectar, consultar datos, operar, gestionar riesgo y analizar resultados.
 
-- Risk-based position sizing (percentage risk, pip-based SL/TP)
-- Automatic volume and price normalization
-- Bulk operations (close all positions, manage multiple trades)
-- Historical analysis and statistics
-- Pre-trade validation and margin checking
-- Real-time P/L monitoring and position tracking
-- Simplified connection management
+## Navegación por categorías
 
----
+### 🔌 [01] Conexión
 
-## Navigation by Category
+| Método | Descripción | Documentación |
+|---|---|---|
+| `quick_connect()` | Conectarse usando el nombre del clúster | [Guía](1.%20Connection/quick_connect.md) |
+| `is_connected()` | Consultar el estado de conexión | [Guía](1.%20Connection/is_connected.md) |
+| `ping()` | Comprobar la respuesta del servidor | [Guía](1.%20Connection/ping.md) |
 
-### 🔌 [01] CONNECTION
+### 💰 [02] Propiedades de la cuenta
 
-**Connect to MT5 terminal and check connection status**
+| Método | Descripción | Documentación |
+|---|---|---|
+| `get_balance()` | Saldo de la cuenta | [Guía](2.%20Account_Properties/get_balance.md) |
+| `get_equity()` | Capital: saldo más P/L flotante | [Guía](2.%20Account_Properties/get_equity.md) |
+| `get_margin()` | Margen utilizado | [Guía](2.%20Account_Properties/get_margin.md) |
+| `get_free_margin()` | Margen libre disponible | [Guía](2.%20Account_Properties/get_free_margin.md) |
+| `get_margin_level()` | Nivel de margen en porcentaje | [Guía](2.%20Account_Properties/get_margin_level.md) |
+| `get_floating_profit()` | P/L flotante de las posiciones abiertas | [Guía](2.%20Account_Properties/get_floating_profit.md) |
+| `get_account_info()` | Resumen de la cuenta | [Guía](2.%20Account_Properties/get_account_info.md) |
 
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `quick_connect()` | Connect using cluster name (RECOMMENDED) | [Docs](1.%20Connection/quick_connect.md) |
-| `is_connected()` | Check if connected to MT5 | [Docs](1.%20Connection/is_connected.md) |
-| `ping()` | Verify connection is alive | [Docs](1.%20Connection/ping.md) |
+La propiedad asíncrona `balance` equivale a `get_balance()`: [documentación](2.%20Account_Properties/balance_property.md). La estructura `AccountInfo` contiene datos como login, balance, equity, profit, margin, leverage, currency, company, permisos de trading, servidor y hora del servidor.
 
----
+### 💹 [03] Precios y cotizaciones
 
-### 💰 [02] ACCOUNT PROPERTIES
+| Método | Descripción | Documentación |
+|---|---|---|
+| `get_bid()` | Precio BID actual | [Guía](3.%20Prices_Quotes/get_bid.md) |
+| `get_ask()` | Precio ASK actual | [Guía](3.%20Prices_Quotes/get_ask.md) |
+| `get_spread()` | Diferencia ASK − BID en unidades de precio | [Guía](3.%20Prices_Quotes/get_spread.md) |
+| `get_price_info()` | Instantánea de bid, ask, spread y hora | [Guía](3.%20Prices_Quotes/get_price_info.md) |
+| `wait_for_price()` | Consultar el precio con un tiempo límite | [Guía](3.%20Prices_Quotes/wait_for_price.md) |
 
-**Quick access to account balance and margin metrics**
+`PriceInfo` incluye símbolo, bid, ask, spread y hora.
 
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `get_balance()` | Account balance (realized profit only) | [Docs](2.%20Account_Properties/get_balance.md) |
-| `get_equity()` | Current equity (balance + floating P/L) | [Docs](2.%20Account_Properties/get_equity.md) |
-| `get_margin()` | Currently used margin | [Docs](2.%20Account_Properties/get_margin.md) |
-| `get_free_margin()` | Available margin for new positions | [Docs](2.%20Account_Properties/get_free_margin.md) |
-| `get_margin_level()` | Margin level percent (Equity / Margin x 100) | [Docs](2.%20Account_Properties/get_margin_level.md) |
-| `get_floating_profit()` | Total floating profit/loss from all open positions | [Docs](2.%20Account_Properties/get_floating_profit.md) |
-| `get_account_info()` | Complete account snapshot in one call | [Docs](2.%20Account_Properties/get_account_info.md) |
+### 📦 [04] Operativa básica
 
-**Property syntax:**
+**Órdenes de mercado**
 
-- `balance` -- async property, equivalent to `get_balance()` | [Docs](2.%20Account_Properties/balance_property.md)
+| Método | Descripción | Documentación |
+|---|---|---|
+| `buy_market()` | BUY al ASK disponible | [Guía](4.%20Simple_Trading/buy_market.md) |
+| `sell_market()` | SELL al BID disponible | [Guía](4.%20Simple_Trading/sell_market.md) |
 
-**Data structures:**
+**Órdenes pendientes**
 
-- `AccountInfo` -- login, balance, equity, profit, margin, free_margin, margin_level, leverage, currency, company, trade_allowed, trade_expert, server_name, server_time
+| Método | Descripción | Documentación |
+|---|---|---|
+| `buy_limit()` | BUY LIMIT por debajo del precio actual | [Guía](4.%20Simple_Trading/buy_limit.md) |
+| `sell_limit()` | SELL LIMIT por encima del precio actual | [Guía](4.%20Simple_Trading/sell_limit.md) |
+| `buy_stop()` | BUY STOP por encima del precio actual | [Guía](4.%20Simple_Trading/buy_stop.md) |
+| `sell_stop()` | SELL STOP por debajo del precio actual | [Guía](4.%20Simple_Trading/sell_stop.md) |
 
----
+### 🎯 [05] Trading con SL/TP
 
-### 💹 [03] PRICES AND QUOTES
+Los métodos aceptan niveles mediante precios absolutos o mediante `sl_pips` / `tp_pips`.
 
-**Working with current market prices**
+| Método | Descripción | Documentación |
+|---|---|---|
+| `buy_market_with_sltp()` | BUY a mercado con SL/TP | [Guía](5.%20Trading_With_SLTP/buy_market_with_sltp.md) |
+| `sell_market_with_sltp()` | SELL a mercado con SL/TP | [Guía](5.%20Trading_With_SLTP/sell_market_with_sltp.md) |
+| `buy_limit_with_sltp()` | BUY LIMIT con SL/TP | [Guía](5.%20Trading_With_SLTP/buy_limit_with_sltp.md) |
+| `sell_limit_with_sltp()` | SELL LIMIT con SL/TP | [Guía](5.%20Trading_With_SLTP/sell_limit_with_sltp.md) |
 
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `get_bid()` | Current BID price for symbol | [Docs](3.%20Prices_Quotes/get_bid.md) |
-| `get_ask()` | Current ASK price for symbol | [Docs](3.%20Prices_Quotes/get_ask.md) |
-| `get_spread()` | Current spread (ASK - BID) in price units | [Docs](3.%20Prices_Quotes/get_spread.md) |
-| `get_price_info()` | Complete price snapshot (bid, ask, spread, time) | [Docs](3.%20Prices_Quotes/get_price_info.md) |
-| `wait_for_price()` | Wait for valid price with timeout | [Docs](3.%20Prices_Quotes/wait_for_price.md) |
+### ⚙️ [06] Gestión de posiciones
 
-**Data structures:**
+| Método | Descripción | Documentación |
+|---|---|---|
+| `close_position()` | Cerrar una posición por ticket | [Guía](6.%20Position_Management/close_position.md) |
+| `close_position_partial()` | Cerrar parte del volumen | [Guía](6.%20Position_Management/close_position_partial.md) |
+| `close_all_positions()` | Cerrar posiciones, opcionalmente por símbolo | [Guía](6.%20Position_Management/close_all_positions.md) |
+| `modify_position_sltp()` | Modificar SL y/o TP; `None` conserva el nivel | [Guía](6.%20Position_Management/modify_position_sltp.md) |
+| `modify_position_sl()` | Modificar solo el Stop Loss | [Guía](6.%20Position_Management/modify_position_sl.md) |
+| `modify_position_tp()` | Modificar solo el Take Profit | [Guía](6.%20Position_Management/modify_position_tp.md) |
 
-- `PriceInfo` -- symbol, bid, ask, spread, time
+### 📋 [07] Información de posiciones
 
----
+| Método | Descripción | Documentación |
+|---|---|---|
+| `get_open_positions()` | Obtener todas las posiciones abiertas | [Guía](7.%20Position_Information/get_open_positions.md) |
+| `get_position_by_ticket()` | Buscar por ticket; devuelve `None` si no existe | [Guía](7.%20Position_Information/get_position_by_ticket.md) |
+| `get_positions_by_symbol()` | Obtener posiciones de un símbolo | [Guía](7.%20Position_Information/get_positions_by_symbol.md) |
+| `has_open_position()` | Comprobar si hay posiciones | [Guía](7.%20Position_Information/has_open_position.md) |
+| `count_open_positions()` | Contar posiciones abiertas | [Guía](7.%20Position_Information/count_open_positions.md) |
+| `get_total_profit()` | P/L flotante de todas las posiciones | [Guía](7.%20Position_Information/get_total_profit.md) |
+| `get_profit_by_symbol()` | P/L flotante por símbolo | [Guía](7.%20Position_Information/get_profit_by_symbol.md) |
 
-### 📦 [04] SIMPLE TRADING
+### 📊 [08] Historial y estadísticas
 
-**Place market and pending orders without SL/TP**
+| Método | Descripción | Documentación |
+|---|---|---|
+| `get_deals()` | Operaciones cerradas de un período | [Guía](8.%20History_Statistics/get_deals.md) |
+| `get_profit()` | P/L realizado de un período | [Guía](8.%20History_Statistics/get_profit.md) |
+| `get_daily_stats()` | Estadísticas detalladas de un día | [Guía](8.%20History_Statistics/get_daily_stats.md) |
 
-#### Market Orders
+### 🏷️ [09] Información de símbolos
 
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `buy_market()` | BUY at current ASK price | [Docs](4.%20Simple_Trading/buy_market.md) |
-| `sell_market()` | SELL at current BID price | [Docs](4.%20Simple_Trading/sell_market.md) |
+| Método | Descripción | Documentación |
+|---|---|---|
+| `get_symbol_info()` | Consultar parámetros del símbolo | [Guía](9.%20Symbol_Information/get_symbol_info.md) |
+| `get_all_symbols()` | Listar los símbolos del bróker | [Guía](9.%20Symbol_Information/get_all_symbols.md) |
+| `is_symbol_available()` | Comprobar si el símbolo existe | [Guía](9.%20Symbol_Information/is_symbol_available.md) |
+| `get_min_stop_level()` | Distancia mínima de SL/TP en puntos | [Guía](9.%20Symbol_Information/get_min_stop_level.md) |
+| `get_symbol_digits()` | Precisión decimal del precio | [Guía](9.%20Symbol_Information/get_symbol_digits.md) |
 
-#### Pending Orders
+### 🛡️ [10] Gestión del riesgo
 
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `buy_limit()` | Buy Limit -- buy below current price | [Docs](4.%20Simple_Trading/buy_limit.md) |
-| `sell_limit()` | Sell Limit -- sell above current price | [Docs](4.%20Simple_Trading/sell_limit.md) |
-| `buy_stop()` | Buy Stop -- buy above current price (breakout) | [Docs](4.%20Simple_Trading/buy_stop.md) |
-| `sell_stop()` | Sell Stop -- sell below current price (breakdown) | [Docs](4.%20Simple_Trading/sell_stop.md) |
+| Método | Descripción | Documentación |
+|---|---|---|
+| `calculate_position_size()` | Estimar el volumen según el riesgo porcentual | [Guía](10.%20Risk_Management/calculate_position_size.md) |
+| `calculate_required_margin()` | Estimar el margen de una posición | [Guía](10.%20Risk_Management/calculate_required_margin.md) |
+| `can_open_position()` | Validar una solicitud mediante `order_check` | [Guía](10.%20Risk_Management/can_open_position.md) |
+| `get_max_lot_size()` | Consultar el volumen máximo del símbolo | [Guía](10.%20Risk_Management/get_max_lot_size.md) |
 
----
+## Casos de uso habituales
 
-### 🎯 [05] TRADING WITH SL/TP
+### 1. Orden de mercado sencilla
 
-**Place orders with Stop Loss and Take Profit in one call**
-
-Supports both absolute price values and pip-based notation via `sl_pips` / `tp_pips` parameters.
-
-#### Market Orders with SL/TP
-
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `buy_market_with_sltp()` | BUY with SL/TP (prices or pips) | [Docs](5.%20Trading_With_SLTP/buy_market_with_sltp.md) |
-| `sell_market_with_sltp()` | SELL with SL/TP (prices or pips) | [Docs](5.%20Trading_With_SLTP/sell_market_with_sltp.md) |
-
-#### Pending Orders with SL/TP
-
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `buy_limit_with_sltp()` | Buy Limit with SL/TP | [Docs](5.%20Trading_With_SLTP/buy_limit_with_sltp.md) |
-| `sell_limit_with_sltp()` | Sell Limit with SL/TP | [Docs](5.%20Trading_With_SLTP/sell_limit_with_sltp.md) |
-
-**Example:**
 ```python
-# BUY EURUSD: 50 pip SL, 100 pip TP (1:2 R:R)
-ticket = await sugar.buy_market_with_sltp("EURUSD", volume=0.1, sl_pips=50, tp_pips=100)
+ticket = await sugar.buy_market("EURUSD", volume=0.1)
+print(f"Ticket de posición: #{ticket}")
 ```
 
----
+### 2. Orden a mercado con SL/TP en pips
 
-### ⚙️ [06] POSITION MANAGEMENT
-
-**Modify and close existing positions**
-
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `close_position()` | Close entire position by ticket | [Docs](6.%20Position_Management/close_position.md) |
-| `close_position_partial()` | Partial close with specified volume | [Docs](6.%20Position_Management/close_position_partial.md) |
-| `close_all_positions()` | Close all open positions (optionally by symbol) | [Docs](6.%20Position_Management/close_all_positions.md) |
-| `modify_position_sltp()` | Modify SL and/or TP (pass None to keep) | [Docs](6.%20Position_Management/modify_position_sltp.md) |
-| `modify_position_sl()` | Modify only Stop Loss | [Docs](6.%20Position_Management/modify_position_sl.md) |
-| `modify_position_tp()` | Modify only Take Profit | [Docs](6.%20Position_Management/modify_position_tp.md) |
-
----
-
-### 📋 [07] POSITION INFORMATION
-
-**Query and analyze open positions**
-
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `get_open_positions()` | Get all open positions | [Docs](7.%20Position_Information/get_open_positions.md) |
-| `get_position_by_ticket()` | Get specific position by ticket (None if not found) | [Docs](7.%20Position_Information/get_position_by_ticket.md) |
-| `get_positions_by_symbol()` | Get all positions for specific symbol | [Docs](7.%20Position_Information/get_positions_by_symbol.md) |
-| `has_open_position()` | Check if positions exist (optionally by symbol) | [Docs](7.%20Position_Information/has_open_position.md) |
-| `count_open_positions()` | Total number of open positions | [Docs](7.%20Position_Information/count_open_positions.md) |
-| `get_total_profit()` | Total floating P/L across all positions | [Docs](7.%20Position_Information/get_total_profit.md) |
-| `get_profit_by_symbol()` | Floating P/L for specific symbol | [Docs](7.%20Position_Information/get_profit_by_symbol.md) |
-
-**Data structures:**
-
-- `PositionInfo` -- ticket, symbol, volume, type, profit, sl, tp, open_price, open_time
-
----
-
-### 📊 [08] HISTORY AND STATISTICS
-
-**Retrieve trading history and performance analytics**
-
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `get_deals()` | Closed positions for specified period | [Docs](8.%20History_Statistics/get_deals.md) |
-| `get_profit()` | Total realized P/L for specified period | [Docs](8.%20History_Statistics/get_profit.md) |
-| `get_daily_stats()` | Comprehensive daily statistics | [Docs](8.%20History_Statistics/get_daily_stats.md) |
-
-**Convenience wrappers for `get_deals()`:**
-
-- `get_deals_today()` -- Period.TODAY
-- `get_deals_yesterday()` -- Period.YESTERDAY
-- `get_deals_this_week()` -- Period.THIS_WEEK (Monday to now)
-- `get_deals_this_month()` -- Period.THIS_MONTH
-- `get_deals_date_range(from_date, to_date)` -- Period.CUSTOM
-
-**Convenience wrappers for `get_profit()`:**
-
-- `get_profit_today()` -- Period.TODAY
-- `get_profit_this_week()` -- Period.THIS_WEEK
-- `get_profit_this_month()` -- Period.THIS_MONTH
-
-**Data structures:**
-
-- `DailyStats` -- date, deals_count, profit, commission, swap, volume
-
----
-
-### 🏷️ [09] SYMBOL INFORMATION
-
-**Symbol properties and trading conditions**
-
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `get_symbol_info()` | Complete symbol parameters in one call | [Docs](9.%20Symbol_Information/get_symbol_info.md) |
-| `get_all_symbols()` | List of all available symbols on broker | [Docs](9.%20Symbol_Information/get_all_symbols.md) |
-| `is_symbol_available()` | Check if symbol exists and is available | [Docs](9.%20Symbol_Information/is_symbol_available.md) |
-| `get_min_stop_level()` | Minimum SL/TP distance in points | [Docs](9.%20Symbol_Information/get_min_stop_level.md) |
-| `get_symbol_digits()` | Decimal precision for symbol price | [Docs](9.%20Symbol_Information/get_symbol_digits.md) |
-
-**Data structures:**
-
-- `SymbolInfo` -- name, bid, ask, spread, digits, point, volume_min, volume_max, volume_step, contract_size
-
----
-
-### 🛡️ [10] RISK MANAGEMENT
-
-**Position sizing, margin calculations, and pre-trade validation**
-
-| Method | Description | Documentation |
-|--------|-------------|---------------|
-| `calculate_position_size()` | Auto-calculate lot size by risk percent | [Docs](10.%20Risk_Management/calculate_position_size.md) |
-| `calculate_required_margin()` | Margin needed for a specific position | [Docs](10.%20Risk_Management/calculate_required_margin.md) |
-| `can_open_position()` | Full pre-trade validation via MT5 order_check | [Docs](10.%20Risk_Management/can_open_position.md) |
-| `get_max_lot_size()` | Maximum tradeable volume for symbol | [Docs](10.%20Risk_Management/get_max_lot_size.md) |
-
-**Example:**
-```python
-# Auto-calculate lot size to risk 2% with 50 pip SL
-volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)
-```
-
----
-
-## Common Use Cases
-
-### 1. Simple market order
-```python
-ticket = await sugar.buy_market("EURUSD", volume=0.10)
-print(f"Position opened: #{ticket}")
-```
-
-### 2. Market order with SL/TP in pips
 ```python
 ticket = await sugar.buy_market_with_sltp(
-    "EURUSD", volume=0.10,
-    sl_pips=50, tp_pips=100
+    "EURUSD", 0.1, sl_pips=50, tp_pips=100
 )
-print(f"BUY #{ticket} opened (1:2 R:R)")
 ```
 
-### 3. Risk-based position sizing
+### 3. Estimar volumen según el riesgo
+
 ```python
-symbol = "EURUSD"
-risk_percent = 2.0      # Risk 2% of balance
-sl_pips = 50            # 50 pip stop loss
-
-# Calculate lot size automatically
-volume = await sugar.calculate_position_size(symbol, risk_percent, sl_pips)
-
-# Validate before trading
-can_open, reason = await sugar.can_open_position(symbol, volume)
-if not can_open:
-    print(f"Cannot trade: {reason}")
-else:
-    ticket = await sugar.buy_market_with_sltp(symbol, volume, sl_pips=50, tp_pips=100)
-    print(f"Position #{ticket} opened (risking {risk_percent}%)")
+volume = await sugar.calculate_position_size("EURUSD", 1.0, 50)
+print(f"Volumen estimado: {volume} lotes")
 ```
 
-### 4. Complete trading workflow
+### 4. Flujo de trading con validación
+
 ```python
-# Step 1: Connect
-await sugar.quick_connect("FxPro-MT5 Demo")
-
-# Step 2: Check symbol
-if not await sugar.is_symbol_available("EURUSD"):
-    raise ValueError("Symbol not available")
-
-# Step 3: Calculate position size (risk 2%)
-volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)
-
-# Step 4: Validate
+volume = await sugar.calculate_position_size("EURUSD", 1.0, 50)
 can_open, reason = await sugar.can_open_position("EURUSD", volume)
-if not can_open:
-    raise RuntimeError(f"Cannot trade: {reason}")
-
-# Step 5: Trade
-ticket = await sugar.buy_market_with_sltp("EURUSD", volume, sl_pips=50, tp_pips=100)
-print(f"Position #{ticket} opened")
-```
-
-### 5. Monitor positions and close on drawdown
-```python
-total_profit = await sugar.get_total_profit()
-print(f"Floating P/L: ${total_profit:.2f}")
-
-if total_profit < -500:
-    print("Drawdown $500 -- closing all positions")
-    closed_count = await sugar.close_all_positions()
-    print(f"Closed {closed_count} positions")
-```
-
-### 6. Daily performance report
-```python
-info = await sugar.get_account_info()
-print(f"Account: #{info.login}, Balance: ${info.balance:.2f}, Equity: ${info.equity:.2f}")
-
-stats = await sugar.get_daily_stats()
-print(f"Today -- Deals: {stats.deals_count}, Profit: ${stats.profit:.2f}")
-```
-
-### 7. Symbol-specific analysis
-```python
-symbol = "EURUSD"
-
-has_pos = await sugar.has_open_position(symbol)
-print(f"{symbol} has open position: {has_pos}")
-
-if has_pos:
-    profit = await sugar.get_profit_by_symbol(symbol)
-    print(f"{symbol} floating P/L: ${profit:.2f}")
-
-    if profit < -100:
-        closed = await sugar.close_all_positions(symbol)
-        print(f"Closed {closed} positions for {symbol}")
-```
-
-### 8. Pending order with validation
-```python
-symbol = "EURUSD"
-volume = 0.1
-limit_price = 1.08500
-
-# Get current price
-price_info = await sugar.get_price_info(symbol)
-print(f"Current bid: {price_info.bid}, ask: {price_info.ask}")
-
-# Validate margin
-margin_needed = await sugar.calculate_required_margin(symbol, volume)
-free_margin = await sugar.get_free_margin()
-
-if margin_needed > free_margin:
-    raise RuntimeError("Insufficient margin")
-
-# Place Buy Limit below current price
-if limit_price < price_info.ask:
-    ticket = await sugar.buy_limit_with_sltp(
-        symbol, volume, price=limit_price,
-        sl=1.08000, tp=1.09000
+if can_open:
+    ticket = await sugar.buy_market_with_sltp(
+        "EURUSD", volume, sl_pips=50, tp_pips=100
     )
-    print(f"Buy Limit placed: #{ticket}")
+else:
+    print(f"La comprobación no pasó: {reason}")
 ```
 
-### 9. Weekly performance tracking
+**Nota:** `can_open_position()` valida una solicitud BUY mediante `order_check`; no envía la orden ni garantiza que las condiciones se mantengan.
+
+### 5. Supervisar posiciones y limitar pérdidas
+
+```python
+positions = await sugar.get_open_positions()
+for pos in positions:
+    if pos.profit <= -100:
+        await sugar.close_position(pos.ticket)
+```
+
+### 6. Informe diario
+
+```python
+stats = await sugar.get_daily_stats()
+net = stats.profit + stats.commission + stats.swap
+print(f"{stats.date}: {stats.deals_count} operaciones; neto calculado {net:.2f}")
+```
+
+### 7. Análisis por símbolo
+
+```python
+positions = await sugar.get_positions_by_symbol("EURUSD")
+profit = await sugar.get_profit_by_symbol("EURUSD")
+print(f"Posiciones: {len(positions)}; P/L flotante: {profit:.2f}")
+```
+
+### 8. Orden pendiente con validación básica
+
+```python
+symbol = "EURUSD"
+if await sugar.is_symbol_available(symbol):
+    ticket = await sugar.buy_limit(symbol, price=1.0800, volume=0.1)
+    print(f"Orden pendiente: #{ticket}")
+```
+
+La comprobación de existencia del símbolo no confirma que se pueda operar ni que el precio de la orden sea válido.
+
+### 9. Seguimiento semanal
+
 ```python
 deals = await sugar.get_deals_this_week()
-print(f"Trades this week: {len(deals)}")
-
-if deals:
-    total_profit = sum(d.profit for d in deals)
-    winners = sum(1 for d in deals if d.profit > 0)
-    win_rate = (winners / len(deals)) * 100
-
-    print(f"Win rate: {win_rate:.1f}%")
-    print(f"Total profit: ${total_profit:.2f}")
+profit = await sugar.get_profit_this_week()
+print(f"Operaciones: {len(deals)}; P/L realizado: {profit:.2f}")
 ```
 
-### 10. Multi-symbol portfolio
-```python
-symbols = ["EURUSD", "GBPUSD", "USDJPY"]
-
-print("PORTFOLIO STATUS")
-print("=" * 40)
-
-total_floating = 0.0
-
-for symbol in symbols:
-    positions = await sugar.get_positions_by_symbol(symbol)
-    count = len(positions)
-    profit = 0.0
-
-    if count > 0:
-        profit = await sugar.get_profit_by_symbol(symbol)
-        total_floating += profit
-
-    print(f"{symbol}: {count} positions, P/L: ${profit:.2f}")
-
-print(f"\nTotal floating P/L: ${total_floating:.2f}")
-```
-
----
-
-## Related Documentation
-
-- **MT5Account** -- Low-level gRPC/Proto methods | [MT5Account Overview](../MT5Account/MT5Account.Master.Overview.md)
-- **MT5Service** -- Mid-level service layer | [MT5Service Overview](../MT5Service/MT5Service.Overview.md)
-- **MT5Sugar** (this document) -- High-level convenience methods
-
----
-
-## Architecture
-
-```
-MT5Sugar (High-level)  <-- You are here
-    |  Simplified trading, risk management, analytics
-    v
-MT5Service (Mid-level)
-    |  Type conversion, timeout management
-    v
-MT5Account (Low-level)
-    |  Direct gRPC/Protobuf calls
-    v
-MetaTrader 5 Terminal
-```
-
-**Layer Comparison:**
-
-| Feature | MT5Account | MT5Service | MT5Sugar |
-|---------|------------|------------|----------|
-| Complexity | Low-level Proto | Mid-level typed | High-level convenience |
-| Learning curve | Steep | Moderate | Gentle |
-| Verbosity | High | Medium | Low |
-| Risk management | Manual | Manual | Built-in |
-| Position sizing | Manual | Manual | Automatic |
-| SL/TP | Prices only | Prices only | Pips or prices |
-| Use case | Custom wrappers | Standard apps | Trading bots |
-
----
-
-## Conventions
-
-- All methods are async -- always use `await`
-- Prices are always absolute (e.g., 1.08500), not relative
-- Volumes are always in lots (e.g., 0.1), not currency units
-- **Points** -- minimum price increment (for 5-digit: 0.00001)
-- **Pips** -- standard trader unit (for 5-digit: 1 pip = 10 points = 0.0001)
-- `sl_pips` / `tp_pips` parameters accept pips
-- `get_min_stop_level()` returns points (not pips)
-- Timeouts are built-in (typically 5 seconds) -- no need to specify
-- All times are MT5 server time (not local time)
-- Symbol names are case-sensitive -- use uppercase (e.g., "EURUSD")
-- `get_profit()` returns gross profit -- does not subtract commission/swap. Use `get_daily_stats()` for net
-- `get_deals()` returns up to 10,000 positions per request -- split large date ranges
-
----
-
-## Best Practices
-
-### Risk Management
+### 10. Consultar varias posiciones de una cuenta
 
 ```python
-# ALWAYS use calculate_position_size for risk-based trading
-volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)  # Good
-
-# Do not use fixed lot sizes -- does not scale with account size
-# volume = 0.1  # Bad
+positions = await sugar.get_open_positions()
+for pos in positions:
+    print(f"{pos.symbol} #{pos.ticket}: {pos.volume} lotes, P/L {pos.profit:.2f}")
 ```
 
-### Pre-Trade Validation
+## Documentación relacionada
 
-```python
-# ALWAYS validate before trading
-can_open, reason = await sugar.can_open_position("EURUSD", volume)
-if not can_open:
-    print(f"Cannot trade: {reason}")
-else:
-    ticket = await sugar.buy_market_with_sltp("EURUSD", volume, sl_pips=50, tp_pips=100)
+- [Mapa del proyecto PyMT5](../../All_Guides/PROJECT_MAP.md)
+- [Guía general de MT5Service](../../MT5Service/MT5Service.Overview.md)
+- [Guía general de MT5Account](../../MT5Account/MT5Account.Master.Overview.md)
+
+## Arquitectura
+
+```
+MT5Sugar (alto nivel): métodos de conveniencia, trading y análisis
+    ↓
+MT5Service (nivel intermedio): conversión de tipos y gestión de tiempos de espera
+    ↓
+MT5Account (bajo nivel): llamadas gRPC/Protobuf
+    ↓
+Terminal MetaTrader 5
 ```
 
-### Error Handling
+| Característica | MT5Account | MT5Service | MT5Sugar |
+|---|---|---|---|
+| Nivel | Protobuf | Tipado | Conveniencia de alto nivel |
+| Complejidad | Baja abstracción | Intermedia | Simplificada |
+| Gestión del riesgo | Manual | Manual | Métodos auxiliares |
+| Tamaño de posición | Manual | Manual | Cálculo auxiliar |
+| SL/TP | Precios | Precios | Precios o pips |
+| Uso habitual | Integración personalizada | Aplicaciones estándar | Automatización de trading |
+
+## Convenciones
+
+- Todos los métodos son asíncronos; normalmente se llaman con `await`.
+- Los precios son valores absolutos, por ejemplo `1.08500`.
+- Los volúmenes se expresan en lotes.
+- Un **punto** es el incremento de precio indicado por el símbolo; un **pip** es una unidad de cotización usada habitualmente. Para un símbolo de cinco dígitos, un pip suele equivaler a diez puntos.
+- `sl_pips` y `tp_pips` usan pips; `get_min_stop_level()` devuelve puntos.
+- Las horas de trading e historial se interpretan según la hora del servidor MT5.
+- Los nombres de símbolos deben coincidir exactamente con los del terminal.
+- `get_profit()` devuelve el beneficio de operaciones cerradas sin restar comisión ni swap; `get_daily_stats()` expone esos campos por separado.
+- `get_deals()` solicita hasta 10 000 registros; divide intervalos grandes si necesitas recuperar más.
+- Los métodos de precio y cuenta consultan datos; no implican por sí mismos una suscripción a streaming.
+
+## Buenas prácticas
+
+### Gestión del riesgo
+
+`calculate_position_size()` es una estimación basada en la fórmula implementada; el valor del pip puede requerir conversión a la divisa de la cuenta y el ajuste al volumen mínimo puede superar el riesgo previsto. Verifica el riesgo monetario antes de operar.
+
+### Validación previa
+
+Usa `can_open_position()` como comprobación preliminar: ejecuta `order_check` para BUY y no abre la operación. Vuelve a validar al enviar la orden.
+
+### Gestión de errores
 
 ```python
-# ALWAYS check errors
 try:
     ticket = await sugar.buy_market("EURUSD", volume=0.1)
-    print(f"Success: #{ticket}")
+    print(f"Orden enviada; ticket #{ticket}")
 except RuntimeError as e:
-    print(f"Trade failed: {e}")
+    print(f"No se pudo ejecutar la operación: {e}")
 ```
 
-### Use Pip-Based Methods
+Comprueba también los métodos que devuelven `False` o listas vacías; no todos los fallos se expresan como excepción.
+
+### Conexión
 
 ```python
-# Prefer pip-based notation (more intuitive)
-await sugar.buy_market_with_sltp("EURUSD", 0.1, sl_pips=50, tp_pips=100)  # Good
-
-# Instead of calculating prices manually (error-prone)
-# ask = await sugar.get_ask("EURUSD")
-# sl = ask - 0.00050  # Bad -- manual calculation
-```
-
-### Connection Management
-
-```python
-# Check connection before trading
-if not sugar.is_connected():  # is_connected() is synchronous (no await)
+if not sugar.is_connected():  # Método síncrono: no lleva await
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-# Verify with ping
 if not await sugar.ping():
-    raise RuntimeError("Connection lost")
+    raise RuntimeError("Se perdió la conexión")
 ```
 
----
-
-## Quick Start
+## Inicio rápido
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
 
 async def main():
-    # 1. Create instances
     account = MT5Account.create(
         user=591129415,
         password="your_password",
@@ -508,26 +296,18 @@ async def main():
     service = MT5Service(account)
     sugar = MT5Sugar(service)
 
-    # 2. Connect
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # 3. Calculate position size (risk 2%)
-    volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)
-
-    # 4. Validate
+    # Estimación preliminar: riesgo del 1 % y SL de 50 pips
+    volume = await sugar.calculate_position_size("EURUSD", 1.0, 50)
     can_open, reason = await sugar.can_open_position("EURUSD", volume)
     if not can_open:
-        raise RuntimeError(f"Cannot trade: {reason}")
+        raise RuntimeError(f"La validación no pasó: {reason}")
 
-    # 5. Trade with pips
     ticket = await sugar.buy_market_with_sltp(
-        "EURUSD", volume,
-        sl_pips=50, tp_pips=100
+        "EURUSD", volume, sl_pips=50, tp_pips=100
     )
-    print(f"Position #{ticket} opened")
-    print(f"Risk: 2% | SL: 50 pips | TP: 100 pips | R:R 1:2")
+    print(f"Posición abierta: #{ticket}; volumen {volume} lotes")
 ```
 
----
-
-Start with `buy_market_with_sltp()`, `calculate_position_size()`, and `can_open_position()` -- these three methods cover 80% of trading needs.
+Para empezar, consulta `buy_market_with_sltp()`, `calculate_position_size()` y `can_open_position()`, teniendo presentes las limitaciones de cálculo y validación indicadas en sus guías.

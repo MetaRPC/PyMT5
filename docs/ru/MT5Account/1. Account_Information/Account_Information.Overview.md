@@ -66,9 +66,9 @@ from datetime import datetime, timedelta, timezone
 # Получить полный снимок счёта
 summary = await account.account_summary()
 
-print(f"Balance: ${summary.account_balance:.2f}, "
-      f"Equity: ${summary.account_equity:.2f}, "
-      f"Leverage: 1:{summary.account_leverage}")
+print(f"Баланс: ${summary.account_balance:.2f}, "
+      f"Эквити: ${summary.account_equity:.2f}, "
+      f"Плечо: 1:{summary.account_leverage}")
 ```
 
 ```python
@@ -80,7 +80,7 @@ balance = await account.account_info_double(
     deadline=deadline
 )
 
-print(f"Balance: ${balance:.2f}")
+print(f"Баланс: ${balance:.2f}")
 ```
 
 ```python
@@ -89,7 +89,7 @@ leverage = await account.account_info_integer(
     property_id=account_info_pb2.ACCOUNT_LEVERAGE
 )
 
-print(f"Leverage: 1:{leverage}")
+print(f"Плечо: 1:{leverage}")
 ```
 
 ```python
@@ -98,7 +98,7 @@ currency = await account.account_info_string(
     property_id=account_info_pb2.ACCOUNT_CURRENCY
 )
 
-print(f"Currency: {currency}")
+print(f"Валюта: {currency}")
 ```
 
 ```python
@@ -111,11 +111,11 @@ margin_level = await account.account_info_double(
 )
 
 if margin_level < 100:
-    print("[WARNING] Margin level critical!")
+    print("[WARNING] Уровень маржи критический!")
 elif margin_level < 200:
-    print("[WARNING] Low margin level")
+    print("[WARNING] Низкий уровень маржи")
 else:
-    print("[OK] Healthy margin level")
+    print("[OK] Здоровый уровень маржи")
 ```
 
 ```python
@@ -134,9 +134,9 @@ if not trade_allowed:
 if summary.account_balance < 100:
     raise ValueError(f"Balance too low: ${summary.account_balance:.2f}")
 
-print(f"[OK] Account ready to trade")
-print(f"   Balance: ${summary.account_balance:.2f} {summary.account_currency}")
-print(f"   Leverage: 1:{summary.account_leverage}")
+print(f"[OK] Счёт готов к торговле")
+print(f"   Баланс: ${summary.account_balance:.2f} {summary.account_currency}")
+print(f"   Плечо: 1:{summary.account_leverage}")
 ```
 
 ```python
@@ -149,8 +149,8 @@ async def monitor_equity(interval: float = 5.0):
         floating_pnl = summary.account_equity - summary.account_balance
 
         print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-              f"Equity: ${summary.account_equity:,.2f} | "
-              f"Floating P/L: ${floating_pnl:+,.2f}")
+              f"Эквити: ${summary.account_equity:,.2f} | "
+              f"Плавающий P/L: ${floating_pnl:+,.2f}")
 
         await asyncio.sleep(interval)
 
@@ -176,20 +176,20 @@ async def log_account_details():
     mode = mode_names.get(summary.account_trade_mode, "UNKNOWN")
 
     print(f"{'='*60}")
-    print(f"ACCOUNT DETAILS")
+    print(f"ДАННЫЕ СЧЁТА")
     print(f"{'='*60}")
-    print(f"Login:          #{summary.account_login}")
-    print(f"Name:           {summary.account_user_name}")
-    print(f"Broker:         {summary.account_company_name}")
-    print(f"Mode:           {mode}")
-    print(f"Currency:       {summary.account_currency}")
-    print(f"Leverage:       1:{summary.account_leverage}")
+    print(f"Логин:          #{summary.account_login}")
+    print(f"Имя:           {summary.account_user_name}")
+    print(f"Брокер:         {summary.account_company_name}")
+    print(f"Режим:           {mode}")
+    print(f"Валюта:       {summary.account_currency}")
+    print(f"Плечо:       1:{summary.account_leverage}")
     print(f"")
-    print(f"Balance:        ${summary.account_balance:,.2f}")
-    print(f"Equity:         ${summary.account_equity:,.2f}")
-    print(f"Credit:         ${summary.account_credit:,.2f}")
-    print(f"Free Margin:    ${free_margin:,.2f}")
-    print(f"Margin Level:   {margin_level:.2f}%")
+    print(f"Баланс:        ${summary.account_balance:,.2f}")
+    print(f"Эквити:         ${summary.account_equity:,.2f}")
+    print(f"Кредит:         ${summary.account_credit:,.2f}")
+    print(f"Свободная маржа:    ${free_margin:,.2f}")
+    print(f"Уровень маржи:   {margin_level:.2f}%")
     print(f"{'='*60}")
 
 # await log_account_details()

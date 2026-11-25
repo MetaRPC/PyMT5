@@ -55,9 +55,11 @@
 | Удалить отложенный ордер                         | `order_close`       | OrderCloseData             | ticket, volume=0                    |
 | Добавить/изменить Stop Loss или Take Profit      | `order_modify`      | OrderModifyData            | ticket, stop_loss, take_profit      |
 | Изменить цену отложенного ордера                 | `order_modify`      | OrderModifyData            | ticket, price                       |
-| Проверить ордер перед отправкой                  | `order_check`       | OrderCheckData             | OrderSendRequest                    |
-| Рассчитать маржу для планируемой сделки          | `order_calc_margin` | OrderCalcMarginData        | symbol, operation, volume           |
-| Рассчитать прибыль/убыток для планируемой сделки | `order_calc_profit` | OrderCalcProfitData        | symbol, operation, volume, open/close price |
+| Проверить ордер перед отправкой                  | `order_check`       | OrderCheckData             | MrpcMqlTradeRequest (в OrderCheckRequest)                    |
+| Рассчитать маржу для планируемой сделки          | `order_calc_margin` | OrderCalcMarginData        | symbol, order_type, volume, open_price           |
+| Рассчитать прибыль/убыток для планируемой сделки | `order_calc_profit` | OrderCalcProfitData        | order_type, symbol, volume, open_price, close_price |
+
+> Примечание: каждый метод принимает объект `request`; значения в последнем столбце — это **поля внутри этого запроса**, а не отдельные аргументы метода.
 
 ---
 
@@ -67,6 +69,7 @@
 * **Async-методы:** Все торговые операции асинхронны - используйте `await`.
 * **Автоматическое переподключение:** У всех методов есть встроенное переподключение через `execute_with_reconnect`.
 * **Volume = 0:** В `order_close` volume=0 означает закрытие всей позиции.
+* **Тикеты:** `order_send` возвращает `deal` (ID сделки) и `order` (тикет ордера); **ни один из них не является автоматически тикетом позиции**. Чтобы изменить или закрыть позицию, возьми её `ticket` из `opened_orders().position_infos`.
 * **Проскальзывание:** Задавайте подходящее проскальзывание для рыночных ордеров (например, 20 пунктов).
 * **SL/TP = 0:** В `order_modify` используйте 0 для удаления SL или TP.
 * **Проверка перед отправкой:** Всегда используйте `order_check` перед `order_send` для крупных ордеров.
@@ -110,7 +113,7 @@ async def market_buy():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Deal: #{result.deal}, Price: {result.price}")
+            print(f"[SUCCESS] Сделка: #{result.deal}, Цена: {result.price}")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -144,7 +147,7 @@ async def close_position(ticket):
         result = await account.order_close(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Position closed")
+            print(f"[SUCCESS] Позиция закрыта")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -172,12 +175,12 @@ async def modify_sl(ticket, new_sl):
         request = trading_pb2.OrderModifyRequest(
             ticket=ticket,
             stop_loss=new_sl,
-            take_profit=0,  # Оставить текущий
+            take_profit=0,  # 0 удаляет TP; чтобы сохранить его, передай текущее значение
             price=0
         )
 
         result = await account.order_modify(request)
-        print(f"[SUCCESS] SL modified to {new_sl}")
+        print(f"[SUCCESS] SL изменён на {new_sl}")
 
     finally:
         await account.channel.close()
@@ -217,8 +220,8 @@ async def check_and_send():
         # Сначала проверить
         check_result = await account.order_check(check_req)
 
-        if check_result.returned_code == 0:
-            print(f"[VALID] Margin: ${check_result.margin:.2f}")
+        if check_result.mql_trade_check_result.returned_code == 0:
+            print(f"[VALID] Маржа: ${check_result.mql_trade_check_result.margin:.2f}")
 
             # Отправить ордер
             send_request = trading_pb2.OrderSendRequest(
@@ -232,9 +235,9 @@ async def check_and_send():
             send_result = await account.order_send(send_request)
 
             if send_result.returned_code == 10009:
-                print(f"[SUCCESS] Deal: #{send_result.deal}")
+                print(f"[SUCCESS] Сделка: #{send_result.deal}")
         else:
-            print(f"[INVALID] {check_result.returned_code_description}")
+            print(f"[INVALID] {check_result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
@@ -269,7 +272,7 @@ async def calc_margin():
         result = await account.order_calc_margin(request)
 
         if result.returned_code == 0:
-            print(f"Required margin: ${result.margin:,.2f}")
+            print(f"Требуемая маржа: ${result.margin:,.2f}")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -305,7 +308,7 @@ async def trading_workflow():
         )
 
         margin_result = await account.order_calc_margin(margin_req)
-        print(f"[1] Margin: ${margin_result.margin:.2f}")
+        print(f"[1] Маржа: ${margin_result.margin:.2f}")
 
         # 2. Проверить ордер
         trade_request = trade_pb2.MrpcMqlTradeRequest(
@@ -319,11 +322,11 @@ async def trading_workflow():
 
         check_req = trade_pb2.OrderCheckRequest(mql_trade_request=trade_request)
         check_result = await account.order_check(check_req)
-        if check_result.returned_code != 0:
-            print(f"[2] Check failed: {check_result.returned_code_description}")
+        if check_result.mql_trade_check_result.returned_code != 0:
+            print(f"[2] Проверка не пройдена: {check_result.mql_trade_check_result.comment}")
             return
 
-        print(f"[2] Order valid, free margin after: ${check_result.margin_free:.2f}")
+        print(f"[2] Ордер действителен, свободная маржа после: ${check_result.mql_trade_check_result.free_margin:.2f}")
 
         # 3. Отправить ордер
         send_req = trading_pb2.OrderSendRequest(
@@ -336,23 +339,25 @@ async def trading_workflow():
 
         send_result = await account.order_send(send_req)
         if send_result.returned_code != 10009:
-            print(f"[3] Send failed: {send_result.returned_code_description}")
+            print(f"[3] Отправка не удалась: {send_result.returned_code_description}")
             return
 
-        print(f"[3] Order sent! Deal: #{send_result.deal}")
-        ticket = send_result.deal
+        print(f"[3] Ордер отправлен! Сделка: #{send_result.deal}")
+        opened = await account.opened_orders()
+        position = next((p for p in opened.position_infos if p.symbol == "EURUSD"), None)
+        if position is None:
+            return
+        ticket = position.ticket
 
         # 4. Изменить, чтобы добавить SL/TP
         await asyncio.sleep(1)  # Подождать немного
 
-        import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick = await account.symbol_info_tick(tick_req)
+        tick = await account.symbol_info_tick("EURUSD")
 
         pip_size = 0.0001
-        sl = tick.tick.bid - (50 * pip_size)
-        tp = tick.tick.bid + (100 * pip_size)
+        sl = tick.bid - (50 * pip_size)
+        tp = tick.bid + (100 * pip_size)
 
         modify_req = trading_pb2.OrderModifyRequest(
             ticket=ticket,
@@ -362,7 +367,7 @@ async def trading_workflow():
         )
 
         await account.order_modify(modify_req)
-        print(f"[4] SL/TP added: SL={sl:.5f}, TP={tp:.5f}")
+        print(f"[4] SL/TP добавлены: SL={sl:.5f}, TP={tp:.5f}")
 
         # 5. Позже... закрыть позицию
         await asyncio.sleep(5)
@@ -375,7 +380,7 @@ async def trading_workflow():
 
         close_result = await account.order_close(close_req)
         if close_result.returned_code == 10009:
-            print(f"[5] Position closed")
+            print(f"[5] Позиция закрыта")
 
     finally:
         await account.channel.close()
@@ -401,7 +406,6 @@ async def batch_operations():
 
     try:
         # Открыть несколько позиций
-        deals = []
 
         for symbol in symbols:
             request = trading_pb2.OrderSendRequest(
@@ -416,16 +420,16 @@ async def batch_operations():
             result = await account.order_send(request)
 
             if result.returned_code == 10009:
-                deals.append(result.deal)
                 print(f"[OPENED] {symbol}: #{result.deal}")
 
         # Подождать...
         await asyncio.sleep(10)
 
         # Закрыть все позиции
-        for deal in deals:
+        opened = await account.opened_orders()
+        for position in opened.position_infos:
             close_req = trading_pb2.OrderCloseRequest(
-                ticket=deal,
+                ticket=position.ticket,
                 volume=0,
                 slippage=20
             )
@@ -433,7 +437,7 @@ async def batch_operations():
             result = await account.order_close(close_req)
 
             if result.returned_code == 10009:
-                print(f"[CLOSED] #{deal}")
+                print(f"[CLOSED] {position.symbol}: #{position.ticket}")
 
     finally:
         await account.channel.close()

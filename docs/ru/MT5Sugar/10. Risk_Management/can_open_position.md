@@ -139,13 +139,13 @@ async def safe_open():
     can_open, reason = await sugar.can_open_position(symbol, volume)
 
     if can_open:
-        print(f"Validation passed: {reason}")
+        print(f"Проверка пройдена: {reason}")
 
         # Безопасно открывать
         ticket = await sugar.buy_market(symbol, volume=volume)
-        print(f"Order opened: {ticket}")
+        print(f"Ордер открыт: {ticket}")
     else:
-        print(f"Cannot open position: {reason}")
+        print(f"Невозможно открыть позицию: {reason}")
 
 # Вывод:
 # Validation passed: OK
@@ -175,19 +175,19 @@ async def check_margin():
     can_open, reason = await sugar.can_open_position(symbol, desired_volume)
 
     if not can_open:
-        print(f"Cannot open {desired_volume} lots: {reason}")
+        print(f"Невозможно открыть {desired_volume} lots: {reason}")
 
         # Попробовать меньший размер
         for volume in [5.0, 2.0, 1.0, 0.5]:
             can_open, reason = await sugar.can_open_position(symbol, volume)
 
             if can_open:
-                print(f"Can open {volume} lots")
+                print(f"Можно открыть {volume} lots")
                 ticket = await sugar.buy_market(symbol, volume=volume)
-                print(f"Opened: {ticket}")
+                print(f"Открыто: {ticket}")
                 break
     else:
-        print(f"Can open full {desired_volume} lots")
+        print(f"Можно открыть полный объём {desired_volume} lots")
 
 # Вывод:
 # Cannot open 10.0 lots: Check failed: code=1
@@ -213,7 +213,7 @@ async def validate_watchlist():
     symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
     volume = 0.1
 
-    print("Checking which symbols can be traded:")
+    print("Проверка, какими символами можно торговать:")
 
     tradable = []
     not_tradable = []
@@ -228,8 +228,8 @@ async def validate_watchlist():
             not_tradable.append(symbol)
             print(f"  {symbol}: {reason}")
 
-    print(f"\nTradable ({len(tradable)}): {tradable}")
-    print(f"Not tradable ({len(not_tradable)}): {not_tradable}")
+    print(f"\nТоргуемые ({len(tradable)}): {tradable}")
+    print(f"Не торгуемые ({len(not_tradable)}): {not_tradable}")
 ```
 
 ---
@@ -252,7 +252,7 @@ margin_needed = await sugar.calculate_required_margin("EURUSD", 100.0)
 free_margin = await sugar.get_free_margin()
 
 if margin_needed > free_margin:
-    print(f"Insufficient margin: need ${margin_needed:.2f}, have ${free_margin:.2f}")
+    print(f"Недостаточно маржи: нужно ${margin_needed:.2f}, есть ${free_margin:.2f}")
 ```
 
 **Ошибка 2: Предположение, что проверка гарантирует успех**
@@ -273,7 +273,7 @@ if can_open:
     try:
         ticket = await sugar.buy_market("EURUSD", volume=1.0)
     except Exception as e:
-        print(f"Order failed despite validation: {e}")
+        print(f"Ордер не удался несмотря на проверку: {e}")
 ```
 
 **Ошибка 3: Проверка только ордеров BUY**
@@ -318,9 +318,9 @@ async def safe_buy_market(sugar, symbol, volume):
 # Использование
 try:
     ticket = await safe_buy_market(sugar, "EURUSD", 1.0)
-    print(f"Opened: {ticket}")
+    print(f"Открыто: {ticket}")
 except ValueError as e:
-    print(f"Error: {e}")
+    print(f"Ошибка: {e}")
 ```
 
 **Совет 2: Найти максимальный торгуемый объём**
@@ -343,7 +343,7 @@ async def find_max_volume(sugar, symbol, start_volume=10.0):
 
 # Использование
 max_vol = await find_max_volume(sugar, "EURUSD", start_volume=10.0)
-print(f"Maximum volume: {max_vol} lots")
+print(f"Максимальный объём: {max_vol} lots")
 ```
 
 **Совет 3: Чек-лист предторговой проверки**
@@ -382,8 +382,8 @@ async def validate_trade(sugar, symbol, volume):
 
 # Использование
 checks, message = await validate_trade(sugar, "EURUSD", 1.0)
-print(f"Validation: {message}")
-print(f"Checks: {checks}")
+print(f"Проверка: {message}")
+print(f"Проверки: {checks}")
 
 if all(checks.values()):
     ticket = await sugar.buy_market("EURUSD", volume=1.0)

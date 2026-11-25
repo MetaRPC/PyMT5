@@ -1,18 +1,18 @@
-## symbol_info_integer — How it works
+## symbol_info_integer — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example demonstrates how to retrieve **integer properties of a trading symbol** using the low-level asynchronous method `symbol_info_integer()`.
+Este ejemplo muestra cómo obtener **propiedades enteras de un símbolo de trading** mediante el método asíncrono de bajo nivel `symbol_info_integer()`.
 
-The method is used to read symbol parameters that are represented in MetaTrader as integers: number of decimal places, spread, trading modes, and other numeric characteristics.
+El método permite leer parámetros que MetaTrader representa como enteros: la cantidad de decimales, el spread, los modos de trading y otras características numéricas.
 
-Each method call requests **one specific integer property of one symbol**.
+Cada llamada solicita **una propiedad entera concreta de un símbolo**.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_info_integer(
@@ -23,43 +23,43 @@ async def symbol_info_integer(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — trading symbol name (e.g., `"EURUSD"`)
-* `property` specifies **which integer property of the symbol** to retrieve
-* `deadline` and `cancellation_event` control execution time
-* The method returns an object with the integer property value
+* El método es asíncrono y debe llamarse con `await`.
+* `symbol`: nombre del símbolo de trading (por ejemplo, `"EURUSD"`).
+* `property` indica **qué propiedad entera del símbolo** se quiere obtener.
+* `deadline` y `cancellation_event` controlan el tiempo de ejecución.
+* El método devuelve un objeto con el valor entero de la propiedad.
 
 ---
 
-## 🧩 Code Example — Getting Digits and Spread
+## 🧩 Ejemplo de código — Obtener la cantidad de decimales y el spread
 
 ```python
-# Get digits (decimal places)
+# Obtener la cantidad de decimales
 result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_DIGITS
 )
-print(f"Digits: {result.value}")
+print(f"Decimales: {result.value}")
 
-# Get spread in points
+# Obtener el spread en puntos
 spread_result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_SPREAD
 )
-print(f"Spread: {spread_result.value} points")
+print(f"Spread: {spread_result.value} puntos")
 ```
 
-In this example, `symbol_info_integer()` is used to retrieve parameters that directly affect price calculations and symbol trading conditions.
+En este ejemplo, `symbol_info_integer()` obtiene parámetros que afectan directamente a los cálculos de precios y a las condiciones de trading del símbolo.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Requesting Number of Decimal Places
+### 1️⃣ Solicitar la cantidad de decimales
 
 ```python
 result = await account.symbol_info_integer(
@@ -68,31 +68,31 @@ result = await account.symbol_info_integer(
 )
 ```
 
-At this step, one asynchronous call is executed.
+En este paso se realiza una llamada asíncrona.
 
-* The symbol name is passed to the method
-* The second argument specifies the integer property type (`SYMBOL_DIGITS`)
-* The terminal returns a response object with the result
+* Se pasa el nombre del símbolo al método.
+* El segundo argumento indica el tipo de propiedad entera (`SYMBOL_DIGITS`).
+* El terminal devuelve un objeto de respuesta con el resultado.
 
-The numeric value itself is located in the `result.value` field.
+El valor numérico se encuentra en el campo `result.value`.
 
 ---
 
-### 2️⃣ Using Retrieved Value
+### 2️⃣ Usar el valor obtenido
 
 ```python
-print(f"Digits: {result.value}")
+print(f"Decimales: {result.value}")
 ```
 
-* `result.value` — number of decimal places
-* Value type — `int`
-* The value can be used directly in price calculations
+* `result.value`: cantidad de decimales.
+* Tipo del valor: `int`.
+* El valor puede utilizarse directamente en los cálculos de precios.
 
-No additional API calls occur at this stage.
+En este paso no se realizan llamadas adicionales a la API.
 
 ---
 
-### 3️⃣ Requesting Spread
+### 3️⃣ Solicitar el spread
 
 ```python
 spread_result = await account.symbol_info_integer(
@@ -101,30 +101,30 @@ spread_result = await account.symbol_info_integer(
 )
 ```
 
-The method is called again for the same symbol, but with a different property.
+Se vuelve a llamar al método para el mismo símbolo, pero con otra propiedad.
 
-Important:
+Ten en cuenta que:
 
-* Each call retrieves **exactly one property**
-* Values are not cached automatically
-* Each property is requested with a separate call
+* cada llamada obtiene **exactamente una propiedad**;
+* los valores no se almacenan automáticamente en caché;
+* cada propiedad se solicita mediante una llamada independiente.
 
 ---
 
-### 4️⃣ Working with Spread Value
+### 4️⃣ Trabajar con el valor del spread
 
 ```python
-print(f"Spread: {spread_result.value} points")
+print(f"Spread: {spread_result.value} puntos")
 ```
 
-* `spread_result.value` — spread in points
-* The value is an integer
-* Used directly, without conversions
+* `spread_result.value`: spread expresado en puntos.
+* El valor es un entero.
+* Se utiliza directamente, sin conversiones.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `symbol_info_integer()` is used as a source of integer trading symbol parameters.
+En este ejemplo, `symbol_info_integer()` se utiliza para obtener parámetros enteros de un símbolo de trading.
 
-The method is called separately for each required property, and all logic for using retrieved values remains on the calling code side.
+El método se llama por separado para cada propiedad necesaria; el código que lo llama se encarga de utilizar los valores obtenidos.

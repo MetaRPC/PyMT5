@@ -1,71 +1,158 @@
-# Getting Started with PyMT5
+# Introducción a PyMT5
 
-> **Quick Setup & Overview** - Start automating your trading with PyMT5 (Python for MetaTrader 5) in minutes.
-
----
-
-## 🎯 What is PyMT5?
-
-**PyMT5** is an industrial-grade, type-safe Python client library for interacting with **MetaTrader 5** terminals via high-performance **gRPC**. It eliminates complex C++ DLL wrappers and provides direct, reliable programmatic trading.
-
-### 🌟 Key Advantages
-
--  **High Throughput**: Native gRPC streaming for sub-millisecond price ticks and trade execution.
--  **Three-Layer Architecture**: Low-level gRPC (`MT5Account`), typed wrapper methods (`MT5Service`), and high-level convenience (`MT5Sugar`).
--  **Resilient Connection**: Auto-reconnect, exponential backoff, and transparent channel healing.
--  **Full Coverage**: The complete MT5 terminal API — account, market data, trading, and real-time streaming — across three layers.
+> **Configuración rápida y descripción general:** empieza a automatizar el trading con PyMT5 (Python para MetaTrader 5) en minutos.
 
 ---
 
-## 📦 Installation
+## 🎯 ¿Qué es PyMT5?
 
-Install PyMT5 via your standard Python package manager:
+**PyMT5** es una biblioteca cliente de Python de nivel industrial y con tipado seguro para interactuar con terminales **MetaTrader 5** mediante **gRPC** de alto rendimiento. Elimina los complejos envoltorios de DLL en C++ y ofrece un trading programático directo y fiable.
+
+Está organizada en **tres capas** que puedes combinar libremente:
+
+* **[MT5Account](../MT5Account/MT5Account.Master.Overview.md)** — gRPC puro, protobuf de entrada/salida, control total.
+* **[MT5Service](../MT5Service/MT5Service.Overview.md)** — objetos tipados, argumentos simples.
+* **[MT5Sugar](../MT5Sugar/MT5Sugar.Master.Overview.md)** — ayudantes de una línea.
+
+Consulta el [Mapa del proyecto](PROJECT_MAP.md) para ver cómo encajan.
+
+### 🌟 Ventajas clave
+
+-  **Alto rendimiento**: streaming gRPC nativo para ticks de precio y ejecución de operaciones en menos de un milisegundo.
+-  **Arquitectura de tres capas**: gRPC de bajo nivel (`MT5Account`), métodos envoltorio tipados (`MT5Service`) y comodidad de alto nivel (`MT5Sugar`).
+-  **Conexión resiliente**: reconexión automática, retroceso exponencial y recuperación transparente del canal.
+-  **Cobertura completa**: toda la API del terminal MT5 — cuenta, datos de mercado, trading y streaming en tiempo real — a través de las tres capas.
+
+---
+
+## 📦 Instalación y descargas
+
+Dos formas de usar PyMT5: toma **nuestro proyecto listo para usar** o toma **solo los stubs de protobuf** y construye tu propio cliente.
+
+### 1 · Toma nuestro proyecto (recomendado)
+
+Todo lo que construimos, completo: las tres capas (`MT5Sugar` / `MT5Service` / `MT5Account`), los envoltorios tipados y los stubs generados — todo conectado entre sí. El SDK de tres capas viene **con el repositorio**, así que clónalo e instala el cliente de bajo nivel desde `package/`:
 
 ```bash
-pip install MetaRpcMT5
+git clone https://github.com/MetaRPC/PyMT5.git
+cd PyMT5
+python -m pip install ./package     # instala MetaRpcMT5 (MT5Account + stubs de protobuf)
+python examples/read_account.py     # primera ejecución de solo lectura
 ```
 
+Esto te da `MT5Account` (bajo nivel) del paquete `MetaRpcMT5` instalado, **además de** `MT5Service` y `MT5Sugar` (las capas media/alta en `src/pymt5/`) y los `examples/` ejecutables.
+
+> 🎓 **¿Nuevo por aquí? Empieza con el repositorio completo (el `git clone` de arriba).** Es la mejor entrada: tienes las **tres capas** una al lado de la otra (`MT5Account` → `MT5Service` → `MT5Sugar`) y **ejemplos escritos sobre cada una** que puedes ejecutar y leer. Aprende el SDK así primero — solo cuando te sientas cómodo deberías plantearte construir el tuyo a partir de los protos en crudo (opción 2 abajo).
+
+> Ambas formas de importación funcionan: `from MetaRpcMT5 import MT5Account` y `from pymt5 import MT5Account, MT5Service, MT5Sugar`.
+
+### 2 · Toma solo los protos y constrúyelo tú mismo (gRPC en crudo)
+
+**Para uso avanzado — después de conocer el SDK.** Sáltate nuestras capas y habla con el gateway directamente desde los stubs generados. Los stubs vienen en la carpeta **`package/MetaRpcMT5/`** (`mt5_term_api_*_pb2.py`, `*_pb2_grpc.py` y los helpers).
+
+**Descarga solo la carpeta `package/`** (no todo el repositorio) — por ejemplo:
+
+```bash
+# A) lo más rápido — obtener solo la subcarpeta (sin historial de git)
+npx degit MetaRPC/PyMT5/package package
+
+# B) git puro — sparse-checkout de solo package/
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/MetaRPC/PyMT5.git
+cd PyMT5 && git sparse-checkout set --no-cone 'package/**' && git checkout
+```
+
+Luego instala el runtime de gRPC + protobuf junto a ella:
+
+```bash
+pip install grpcio grpcio-tools googleapis-common-protos
+```
+
+Las fuentes **`.proto`** en crudo (para regenerar los stubs para otro lenguaje o versión) están en el **[MT5 Client API Explorer](https://mrpc.pro/explorer/mt5-client)** → *Download MT5 Protos*.
+
+> ⚠️ **Los stubs no son autónomos — toma la carpeta `package/MetaRpcMT5/` entera, no archivos sueltos.** Cada `*_pb2.py` importa de forma cruzada a sus vecinos y la subcarpeta `helpers/`. Esta vía te da **gRPC en crudo sin el SDK de tres capas** — consulta el [Inspector de protobuf](PROTOBUF_INSPECTOR_GUIDE.md).
+
 ---
 
-## 🔑 API Key & Authentication
+## 🔑 Clave de API y autenticación
 
-Connecting to MetaRPC production endpoints (`mt5.mrpc.pro:443`) requires an API key:
+Conectarse a los endpoints de producción de MetaRPC (`mt5.mrpc.pro:443`) requiere una clave de API:
 
-1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup).
-2. **Generate API Key**: In your MetaRPC Portal dashboard at [https://mrpc.pro/my](https://mrpc.pro/my), go to **API Keys** to generate and copy your personal API token.
-3. **Configure Connection**: Pass your API key / token along with the server address (`mt5.mrpc.pro:443`) in your connection settings.
+1. **Regístrate**: crea una cuenta gratis en [https://mrpc.pro/signup](https://mrpc.pro/signup).
+2. **Genera la clave de API**: en tu panel de MetaRPC Portal en [https://mrpc.pro/my](https://mrpc.pro/my), ve a **API Keys** para generar y copiar tu token de API personal.
+3. **Configura la conexión**: pasa tu clave / token de API junto con la dirección del servidor (`mt5.mrpc.pro:443`) en los ajustes de conexión — o define la variable de entorno `MRPC_API_KEY` en lugar de incrustarla en el código.
+
+> 💡 **`TRIAL` / sin clave.** ¿Aún no tienes cuenta? Pasa el valor literal `TRIAL` como clave para conectarte y echar un primer vistazo. Tu propia clave — gratis al registrarte — es para el uso normal.
+
+También necesitas una cuenta **demo** de MT5 (login / contraseña / servidor, p. ej. `MetaQuotes-Demo`) — consulta [MT5 para principiantes](MT5_For_Beginners.md) para crear una (en un clic por $1, o gratis vía el terminal MT5).
+
+### 🆔 El ID de sesión es automático
+
+Nunca llamas a `GetId` ni proporcionas una cabecera `id`. En `Connect` / `ConnectEx` el servidor genera un GUID de sesión del terminal (`terminalInstanceGuid`) y el SDK lo adjunta — junto con tu `APIKey` — a cada petición y stream posterior de forma automática.
 
 ---
 
-## 🆔 Automatic Account ID & Authentication
+## 🔌 Conectar y leer la cuenta
 
-MetaRPC endpoints require authentication and session management:
-
-1. **`APIKey`**: Your personal authentication token from [https://mrpc.pro/my](https://mrpc.pro/my) (obtained by registering at [https://mrpc.pro/signup](https://mrpc.pro/signup)). Sent in the `APIKey` header.
-2. **`id`**: A terminal session GUID returned by `Connect` / `ConnectEx` (`terminalInstanceGuid`).
-
-> 💡 **Seamless Automation**: You do not need to call `GetId` or provide an `id` header when connecting. The server automatically generates a session GUID upon connection and returns it to the caller. The SDK automatically captures this session ID and attaches it alongside your `APIKey` to all subsequent requests and streaming subscriptions.
-
-## 🔌 Minimal Connection Example
-
-Here is how easy it is to initialize `MT5Account`, connect to your MetaTrader terminal, and retrieve your account balance:
+El cliente de bajo nivel es todo lo que necesitas para conectar y leer:
 
 ```python
-account = MT5Account(user=user, password=password, grpc_server=grpc_server)
-await account.connect_by_server_name(server_name, base_chart_symbol="EURUSD", timeout_seconds=30)
-summary = await account.account_summary()
-print(f"Balance: {summary.account_balance}, Equity: {summary.account_equity}")
+import asyncio
+from MetaRpcMT5 import MT5Account
+
+async def main():
+    account = MT5Account(user=user, password=password, grpc_server="mt5.mrpc.pro:443")
+    await account.connect_by_server_name("MetaQuotes-Demo", base_chart_symbol="EURUSD", timeout_seconds=30)
+
+    summary = await account.account_summary()
+    print(f"Balance: {summary.account_balance}, Equity: {summary.account_equity}")
+
+    await account.disconnect()
+
+asyncio.run(main())
 ```
 
 ---
 
-## 🗺️ Documentation Road Map
+## 💸 Una primera operación (demo)
 
-To get the most out of PyMT5, follow this suggested reading order:
+Envuelve la cuenta en **Sugar** para operar en una línea sobre tu cuenta demo:
 
-1.  **[Your First Project](Your_First_Project.md)** - Build and run a working project in 10 minutes.
-2.  **[Project Map](PROJECT_MAP.md)** - Understand the 3 architectural layers and interaction flow.
-3.  **[Glossary](GLOSSARY.md)** - Essential MetaTrader 5 and algorithmic trading terminology.
-4.  **[MT5 for Beginners](MT5_For_Beginners.md)** - Step-by-step terminal setup and demo account guide.
-5.  **[gRPC Streaming](GRPC_STREAM_MANAGEMENT.md)** - Subscribe to ticks, trades, DOM, and position updates.
-6.  **[Return Codes](RETURN_CODES_REFERENCE.md)** - Complete reference of broker and gateway return codes.
+```python
+from pymt5 import MT5Service, MT5Sugar
+
+sugar = MT5Sugar(MT5Service(account), default_symbol="EURUSD")
+
+ticket = await sugar.buy_market("EURUSD", 0.01)   # posición demo diminuta
+print("opened #", ticket)
+await sugar.close_position(ticket)
+```
+
+Los ayudantes de trading lanzan una excepción si el bróker rechaza la operación — envuélvelos en `try/except`. Consulta [Códigos de retorno y el modelo de errores](RETURN_CODES_REFERENCE.md).
+
+---
+
+## 🪜 Bajar una capa
+
+Sugar envuelve a Service, y Service envuelve a Account — recurre a una capa inferior cuando necesites algo que la superior no expone:
+
+```python
+service = sugar.service          # MT5Service — objetos tipados
+account = service.get_account()  # MT5Account — protobuf puro
+
+quote = await service.get_symbol_tick("EURUSD")   # tick tipado → .bid / .ask
+tick = await account.symbol_info_tick("EURUSD")   # *Data protobuf puro
+```
+
+---
+
+## 🗺️ Hoja de ruta de la documentación
+
+Para sacar el máximo partido a PyMT5, sigue este orden de lectura sugerido:
+
+1.  **[Tu primer proyecto](Your_First_Project.md)** — construye y ejecuta un proyecto funcional en 10 minutos.
+2.  **[Mapa del proyecto](PROJECT_MAP.md)** — comprende las 3 capas arquitectónicas y el flujo de interacción.
+3.  **[Glosario](GLOSSARY.md)** — terminología esencial de MetaTrader 5 y trading algorítmico.
+4.  **[MT5 para principiantes](MT5_For_Beginners.md)** — configuración paso a paso del terminal y la cuenta demo.
+5.  **[Streaming gRPC](GRPC_STREAM_MANAGEMENT.md)** — suscríbete a ticks, operaciones, profundidad de mercado (DOM) y actualizaciones de posiciones.
+6.  **[Códigos de retorno](RETURN_CODES_REFERENCE.md)** — referencia completa de los códigos de retorno del bróker y el gateway.
+7.  **[Ecosistema del SDK](SDK_Ecosystem.md)** — cómo PyMT5 se combina con el **Trade Copier** ([PyCopier](https://github.com/MetaRPC/PyCopier)) para replicar operaciones entre cuentas.

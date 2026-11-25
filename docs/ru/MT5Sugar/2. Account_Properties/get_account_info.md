@@ -100,14 +100,14 @@ AccountHelperService + AccountInformationService
 ```python
 info = await sugar.get_account_info()
 
-print(f"Account:      {info.login}")
-print(f"Balance:      ${info.balance:.2f}")
-print(f"Equity:       ${info.equity:.2f}")
-print(f"Profit:       ${info.profit:+.2f}")
-print(f"Free Margin:  ${info.free_margin:.2f}")
-print(f"Margin Level: {info.margin_level:.2f}%")
-print(f"Leverage:     1:{info.leverage}")
-print(f"Currency:     {info.currency}")
+print(f"Счёт:      {info.login}")
+print(f"Баланс:      ${info.balance:.2f}")
+print(f"Эквити:       ${info.equity:.2f}")
+print(f"Прибыль:       ${info.profit:+.2f}")
+print(f"Свободная маржа:  ${info.free_margin:.2f}")
+print(f"Уровень маржи: {info.margin_level:.2f}%")
+print(f"Плечо:     1:{info.leverage}")
+print(f"Валюта:     {info.currency}")
 ```
 
 ---
@@ -136,20 +136,20 @@ info = await sugar.get_account_info()
 info = await sugar.get_account_info()
 
 print("=" * 50)
-print("ACCOUNT HEALTH REPORT")
+print("ОТЧЁТ О СОСТОЯНИИ СЧЁТА")
 print("=" * 50)
-print(f"Broker:        {info.company}")
-print(f"Account:       {info.login}")
-print(f"Currency:      {info.currency}")
-print(f"Leverage:      1:{info.leverage}")
+print(f"Брокер:        {info.company}")
+print(f"Счёт:       {info.login}")
+print(f"Валюта:      {info.currency}")
+print(f"Плечо:      1:{info.leverage}")
 print("-" * 50)
-print(f"Balance:       ${info.balance:>12,.2f}")
-print(f"Equity:        ${info.equity:>12,.2f}")
-print(f"Profit/Loss:   ${info.profit:>12,.2f}")
+print(f"Баланс:       ${info.balance:>12,.2f}")
+print(f"Эквити:        ${info.equity:>12,.2f}")
+print(f"Прибыль/убыток:   ${info.profit:>12,.2f}")
 print("-" * 50)
-print(f"Used Margin:   ${info.margin:>12,.2f}")
-print(f"Free Margin:   ${info.free_margin:>12,.2f}")
-print(f"Margin Level:  {info.margin_level:>11.2f}%")
+print(f"Задействованная маржа:   ${info.margin:>12,.2f}")
+print(f"Свободная маржа:   ${info.free_margin:>12,.2f}")
+print(f"Уровень маржи:  {info.margin_level:>11.2f}%")
 print("=" * 50)
 
 # Оценка здоровья
@@ -162,7 +162,7 @@ elif info.free_margin < 100:
 else:
     status = "HEALTHY"
 
-print(f"Status: {status}")
+print(f"Статус: {status}")
 ```
 
 ---
@@ -220,8 +220,8 @@ my_equity = info.equity
 
 # ВЕРНО - используйте dataclass как есть
 info = await sugar.get_account_info()
-print(f"Balance: ${info.balance:.2f}")
-print(f"Equity: ${info.equity:.2f}")
+print(f"Баланс: ${info.balance:.2f}")
+print(f"Эквити: ${info.equity:.2f}")
 ```
 
 ---

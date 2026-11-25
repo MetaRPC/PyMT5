@@ -99,10 +99,10 @@ spread = await sugar.get_spread("EURUSD")
 spread_pips = spread * 10000
 
 if spread_pips <= max_spread_pips:
-    print(f"Good spread: {spread_pips:.1f} pips")
+    print(f"Хороший spread: {spread_pips:.1f} pips")
     ticket = await sugar.buy_market("EURUSD", 0.1)
 else:
-    print(f"Spread too high: {spread_pips:.1f} pips - waiting")
+    print(f"Spread слишком высокий: {spread_pips:.1f} pips - ожидание")
 ```
 
 ---
@@ -116,10 +116,10 @@ spread = await sugar.get_spread("EURUSD")
 # После покупки по ASK цена должна вырасти на спред, чтобы выйти в ноль
 breakeven = ask + spread
 
-print(f"Entry (ASK):  {ask:.5f}")
+print(f"Вход (ASK):  {ask:.5f}")
 print(f"Spread:       {spread:.5f}")
-print(f"Break-even:   {breakeven:.5f}")
-print(f"Must move:    {spread * 10000:.1f} pips to profit")
+print(f"Безубыток:   {breakeven:.5f}")
+print(f"Нужно пройти:    {spread * 10000:.1f} pips до прибыли")
 ```
 
 ---

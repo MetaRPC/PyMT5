@@ -1,5 +1,3 @@
-Готово. Полный перевод документа на испанский. Названия методов, классов, переменных, API-идентификаторы и технические значения сохранены без изменений.
-
 # MT5Account - Operaciones de trading - Descripción general
 
 > Ejecutar, modificar y gestionar operaciones: enviar órdenes, cerrar posiciones, validar solicitudes y calcular el margen.
@@ -24,12 +22,12 @@
 
 **Nota:** Todas las operaciones de trading son métodos asíncronos. Consulta las páginas de cada método para ver ejemplos detallados.
 
-- **[order_send]\(../HOW_IT_WORK/5. Trading_Operations_HOW/order_send_HOW\.md)** - ejemplos de ejecución de órdenes.
-- **[order_close]\(../HOW_IT_WORK/5. Trading_Operations_HOW/order_close_HOW\.md)** - patrones para cerrar posiciones.
-- **[order_modify]\(../HOW_IT_WORK/5. Trading_Operations_HOW/order_modify_HOW\.md)** - ejemplos de modificación de SL/TP.
-- **[order_check]\(../HOW_IT_WORK/5. Trading_Operations_HOW/order_check_HOW\.md)** - patrones de validación de órdenes.
-- **[order_calc_margin]\(../HOW_IT_WORK/5. Trading_Operations_HOW/order_calc_margin_HOW\.md)** - ejemplos de cálculo del margen.
-- **[order_calc_profit]\(../HOW_IT_WORK/5. Trading_Operations_HOW/order_calc_profit_HOW\.md)** - ejemplos de cálculo de beneficios y pérdidas.
+- **[order_send](../HOW_IT_WORK/5. Trading_Operations_HOW/order_send_HOW.md)** - ejemplos de ejecución de órdenes.
+- **[order_close](../HOW_IT_WORK/5. Trading_Operations_HOW/order_close_HOW.md)** - patrones para cerrar posiciones.
+- **[order_modify](../HOW_IT_WORK/5. Trading_Operations_HOW/order_modify_HOW.md)** - ejemplos de modificación de SL/TP.
+- **[order_check](../HOW_IT_WORK/5. Trading_Operations_HOW/order_check_HOW.md)** - patrones de validación de órdenes.
+- **[order_calc_margin](../HOW_IT_WORK/5. Trading_Operations_HOW/order_calc_margin_HOW.md)** - ejemplos de cálculo del margen.
+- **[order_calc_profit](../HOW_IT_WORK/5. Trading_Operations_HOW/order_calc_profit_HOW.md)** - ejemplos de cálculo de beneficios y pérdidas.
 
 ---
 
@@ -57,9 +55,11 @@
 | Eliminar una orden pendiente                                 | `order_close`       | OrderCloseData      | ticket, volume=0                            |
 | Añadir o modificar Stop Loss o Take Profit                   | `order_modify`      | OrderModifyData     | ticket, stop_loss, take_profit              |
 | Cambiar el precio de una orden pendiente                     | `order_modify`      | OrderModifyData     | ticket, price                               |
-| Validar una orden antes de enviarla                          | `order_check`       | OrderCheckData      | OrderSendRequest                            |
-| Calcular el margen de una operación prevista                 | `order_calc_margin` | OrderCalcMarginData | symbol, operation, volume                   |
-| Calcular el beneficio o la pérdida de una operación prevista | `order_calc_profit` | OrderCalcProfitData | symbol, operation, volume, open/close price |
+| Validar una orden antes de enviarla                          | `order_check`       | OrderCheckData      | MrpcMqlTradeRequest (en OrderCheckRequest)  |
+| Calcular el margen de una operación prevista                 | `order_calc_margin` | OrderCalcMarginData | symbol, order_type, volume, open_price      |
+| Calcular el beneficio o la pérdida de una operación prevista | `order_calc_profit` | OrderCalcProfitData | order_type, symbol, volume, open_price, close_price |
+
+> Nota: todos los métodos reciben un objeto `request`; los valores de la columna «Parámetros principales» son **campos dentro de esa solicitud**, no argumentos sueltos del método.
 
 ---
 
@@ -69,6 +69,7 @@
 - **Métodos asíncronos:** todas las operaciones de trading son asíncronas; utiliza `await`.
 - **Reconexión automática:** todos los métodos incorporan reconexión automática mediante `execute_with_reconnect`.
 - **Volume = 0:** en `order_close`, volume=0 significa cerrar toda la posición.
+- **Tickets:** `order_send` devuelve `deal` (ID de la operación) y `order` (ticket de la orden); **ninguno es automáticamente el ticket de una posición**. Para modificar o cerrar una posición, obtén su `ticket` desde `opened_orders().position_infos`.
 - **Slippage:** establece un deslizamiento adecuado para las órdenes de mercado (por ejemplo, 20 puntos).
 - **SL/TP = 0:** en `order_modify`, utiliza 0 para eliminar el SL o el TP.
 - **Comprobar antes de enviar:** utiliza siempre `order_check` antes de `order_send` para las órdenes grandes.
@@ -176,7 +177,7 @@ async def modify_sl(ticket, new_sl):
         request = trading_pb2.OrderModifyRequest(
             ticket=ticket,
             stop_loss=new_sl,
-            take_profit=0,  # Mantener el valor existente
+            take_profit=0,  # 0 elimina el TP; para conservarlo, pasa aquí su valor actual
             price=0
         )
 
@@ -222,8 +223,8 @@ async def check_and_send():
         # Comprobar primero
         check_result = await account.order_check(check_req)
 
-        if check_result.returned_code == 0:
-            print(f"[VÁLIDO] Margen: ${check_result.margin:.2f}")
+        if check_result.mql_trade_check_result.returned_code == 0:
+            print(f"[VÁLIDO] Margen: ${check_result.mql_trade_check_result.margin:.2f}")
 
             # Enviar la orden
             send_request = trading_pb2.OrderSendRequest(
@@ -239,7 +240,7 @@ async def check_and_send():
             if send_result.returned_code == 10009:
                 print(f"[ÉXITO] Deal: #{send_result.deal}")
         else:
-            print(f"[NO VÁLIDO] {check_result.returned_code_description}")
+            print(f"[NO VÁLIDO] {check_result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
@@ -326,11 +327,11 @@ async def trading_workflow():
 
         check_req = trade_pb2.OrderCheckRequest(mql_trade_request=trade_request)
         check_result = await account.order_check(check_req)
-        if check_result.returned_code != 0:
-            print(f"[2] Error en la comprobación: {check_result.returned_code_description}")
+        if check_result.mql_trade_check_result.returned_code != 0:
+            print(f"[2] Error en la comprobación: {check_result.mql_trade_check_result.comment}")
             return
 
-        print(f"[2] Orden válida, margen libre después de la operación: ${check_result.margin_free:.2f}")
+        print(f"[2] Orden válida, margen libre después de la operación: ${check_result.mql_trade_check_result.free_margin:.2f}")
 
         # 3. Enviar la orden
         send_req = trading_pb2.OrderSendRequest(
@@ -346,20 +347,24 @@ async def trading_workflow():
             print(f"[3] Error al enviar la orden: {send_result.returned_code_description}")
             return
 
-        print(f"[3] ¡Orden enviada! Deal: #{send_result.deal}")
-        ticket = send_result.deal
+        print(f"[3] ¡Orden enviada! Deal: #{send_result.deal}, Orden: #{send_result.order}")
 
         # 4. Modificar para añadir SL/TP
         await asyncio.sleep(1)  # Esperar un momento
 
-        import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
+        # Obtener el ticket de la POSICIÓN (no uses 'deal' como ticket de posición)
+        opened = await account.opened_orders()
+        position = next((p for p in opened.position_infos if p.symbol == "EURUSD"), None)
+        if position is None:
+            print("[4] No se encontró la posición para modificar")
+            return
+        ticket = position.ticket
 
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick = await account.symbol_info_tick(tick_req)
+        tick = await account.symbol_info_tick("EURUSD")
 
         pip_size = 0.0001
-        sl = tick.tick.bid - (50 * pip_size)
-        tp = tick.tick.bid + (100 * pip_size)
+        sl = tick.bid - (50 * pip_size)
+        tp = tick.bid + (100 * pip_size)
 
         modify_req = trading_pb2.OrderModifyRequest(
             ticket=ticket,
@@ -409,8 +414,6 @@ async def batch_operations():
 
     try:
         # Abrir varias posiciones
-        deals = []
-
         for symbol in symbols:
             request = trading_pb2.OrderSendRequest(
                 symbol=symbol,
@@ -424,16 +427,17 @@ async def batch_operations():
             result = await account.order_send(request)
 
             if result.returned_code == 10009:
-                deals.append(result.deal)
-                print(f"[ABIERTA] {symbol}: #{result.deal}")
+                print(f"[ABIERTA] {symbol}: deal #{result.deal}")
 
         # Esperar...
         await asyncio.sleep(10)
 
-        # Cerrar todas las posiciones
-        for deal in deals:
+        # Cerrar todas las posiciones por su TICKET de posición
+        # (de opened_orders().position_infos, no del 'deal' de order_send)
+        opened = await account.opened_orders()
+        for position in opened.position_infos:
             close_req = trading_pb2.OrderCloseRequest(
-                ticket=deal,
+                ticket=position.ticket,
                 volume=0,
                 slippage=20
             )
@@ -441,7 +445,7 @@ async def batch_operations():
             result = await account.order_close(close_req)
 
             if result.returned_code == 10009:
-                print(f"[CERRADA] #{deal}")
+                print(f"[CERRADA] {position.symbol}: #{position.ticket}")
 
     finally:
         await account.channel.close()
@@ -458,5 +462,3 @@ asyncio.run(batch_operations())
 - **Historial:** order_history - obtener el historial de órdenes.
 - **Cuenta:** account_summary - obtener el estado de la cuenta.
 - **Precios:** symbol_info_tick - obtener los precios actuales.
-
-Corrige la semántica de \`order_modify\`Aclara tickets de posiciones y órdenes

@@ -1,16 +1,16 @@
-## symbol_info_string — How it works (SYMBOL_PATH)
+## symbol_info_string — Cómo funciona (SYMBOL_PATH)
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `symbol_info_string()` to retrieve a string property of a symbol and parse it at the application code level.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `symbol_info_string()` para obtener una propiedad de tipo cadena de un símbolo y analizarla en el código de la aplicación.
 
-The example uses the `SYMBOL_PATH` property, which describes the symbol's location in the MetaTrader terminal's Market Watch hierarchy.
+El ejemplo utiliza la propiedad `SYMBOL_PATH`, que describe la ubicación del símbolo dentro de la jerarquía de Observación del mercado (Market Watch) del terminal MetaTrader.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_info_string(
@@ -21,16 +21,16 @@ async def symbol_info_string(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* `symbol` — trading symbol name
-* `property` specifies which string property of the symbol to retrieve
-* The method returns an object containing the string property value
+* El método es asíncrono y se llama con `await`.
+* `symbol`: nombre del símbolo de trading.
+* `property` indica qué propiedad de tipo cadena del símbolo se quiere obtener.
+* El método devuelve un objeto que contiene el valor de esa propiedad.
 
 ---
 
-## 🧩 Code Example — Retrieving and parsing symbol path
+## 🧩 Ejemplo de código — Obtener y analizar la ruta del símbolo
 
 ```python
 result = await account.symbol_info_string(
@@ -41,19 +41,19 @@ result = await account.symbol_info_string(
 path = result.value
 folders = path.split("\\")
 
-print(f"Symbol Path: {path}")
-print(f"Hierarchy: {' > '.join(folders)}")
+print(f"Ruta del símbolo: {path}")
+print(f"Jerarquía: {' > '.join(folders)}")
 ```
 
-In this example, the `symbol_info_string()` method is used to retrieve the symbol path, after which the string is parsed into separate levels.
+En este ejemplo, `symbol_info_string()` obtiene la ruta del símbolo y luego divide la cadena en niveles independientes.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Requesting Symbol String Property
+### 1️⃣ Solicitar una propiedad de tipo cadena del símbolo
 
 ```python
 result = await account.symbol_info_string(
@@ -62,101 +62,93 @@ result = await account.symbol_info_string(
 )
 ```
 
-At this step:
+En este paso:
 
-* one asynchronous call is performed
-* the symbol name and string property type are passed to the terminal
-* a response object is returned
+* se realiza una llamada asíncrona;
+* se pasan al terminal el nombre del símbolo y el tipo de propiedad de cadena;
+* se devuelve un objeto de respuesta.
 
-The method itself does not interpret the value — it only returns the string associated with the symbol.
+El método no interpreta el valor: solo devuelve la cadena asociada al símbolo.
 
 ---
 
-### 2️⃣ Extracting Value
+### 2️⃣ Extraer el valor
 
 ```python
 path = result.value
 ```
 
-Here:
+Aquí:
 
-* `result.value` — regular Python string
-* example value:
+* `result.value` es una cadena normal de Python;
+* un ejemplo de valor es:
 
 ```
 Forex\\Majors\\EURUSD
 ```
 
-After this line, the API work is complete, only the local value is used further.
+Después de esta línea, la interacción con la API ha terminado y solo se utiliza el valor local.
 
 ---
 
-### 3️⃣ Parsing String into Levels
+### 3️⃣ Dividir la cadena en niveles
 
 ```python
 folders = path.split("\\")
 ```
 
-The level separator is the `\\` character.
+El separador entre niveles es el carácter `\\`.
 
-The result is a list of strings:
+El resultado es una lista de cadenas:
 
 ```python
 ["Forex", "Majors", "EURUSD"]
 ```
 
-String parsing is performed entirely on the user code side.
+El análisis de la cadena se realiza íntegramente en el código de la aplicación.
 
 ---
 
-### 4️⃣ Human-Readable Representation
+### 4️⃣ Mostrar la jerarquía de forma legible
 
 ```python
-print(f"Hierarchy: {' > '.join(folders)}")
+print(f"Jerarquía: {' > '.join(folders)}")
 ```
 
-This step is not related to the API.
-
-It is only needed for:
-
-* visual display of hierarchy
-* debugging
-* interface output
+Este paso no está relacionado con la API. Solo sirve para mostrar visualmente la jerarquía, depurar o presentar los datos en una interfaz.
 
 ---
 
-## What SYMBOL_PATH Means
+## Qué significa SYMBOL_PATH
 
-`SYMBOL_PATH` is a string description of **where the symbol is located in the Market Watch tree** of the MetaTrader terminal.
+`SYMBOL_PATH` es una cadena que describe **dónde se encuentra el símbolo en el árbol de Observación del mercado (Market Watch)** del terminal MetaTrader.
 
-The last element of the path always corresponds to the symbol itself, while all previous elements are the groups in which it is displayed.
+El último elemento de la ruta siempre corresponde al símbolo. Los elementos anteriores son los grupos en los que aparece.
 
-For example:
+Por ejemplo:
 
 ```
 Forex\\Majors\\EURUSD
 ```
 
-means:
-
-> the symbol `EURUSD` is located in the `Majors` group, which is in the `Forex` group
+significa que el símbolo `EURUSD` está en el grupo `Majors`, que a su vez está dentro del grupo `Forex`.
 
 ---
 
-## Important Note
+## Nota importante
 
-The `SYMBOL_PATH` structure:
+La estructura de `SYMBOL_PATH`:
 
-* is not standardized
-* may differ between brokers
-* may have different depth
+* no está estandarizada;
+* puede variar según el bróker;
+* puede tener distintos niveles de profundidad.
 
-Therefore, the path should be considered as **descriptive metadata**, not as a strict format.
+Por eso, la ruta debe considerarse **metadato descriptivo**, no un formato fijo.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `symbol_info_string()` is used to retrieve a string property of a symbol and parse it in application code.
+En este ejemplo, `symbol_info_string()` obtiene una propiedad de tipo cadena de un símbolo y el código de la aplicación la analiza.
 
-The method returns the string without interpretation, while all logic for analyzing and using the value is entirely on the user side.
+El método devuelve la cadena sin interpretarla; toda la lógica para analizar y utilizar el valor corresponde a la aplicación.

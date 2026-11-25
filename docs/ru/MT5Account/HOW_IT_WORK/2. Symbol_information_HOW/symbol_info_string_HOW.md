@@ -41,8 +41,8 @@ result = await account.symbol_info_string(
 path = result.value
 folders = path.split("\\")
 
-print(f"Symbol Path: {path}")
-print(f"Hierarchy: {' > '.join(folders)}")
+print(f"Путь символа: {path}")
+print(f"Иерархия: {' > '.join(folders)}")
 ```
 
 В этом примере метод `symbol_info_string()` используется для получения пути символа, после чего строка разбирается на отдельные уровни.
@@ -112,7 +112,7 @@ folders = path.split("\\")
 ### 4️⃣ Представление для человека
 
 ```python
-print(f"Hierarchy: {' > '.join(folders)}")
+print(f"Иерархия: {' > '.join(folders)}")
 ```
 
 Этот шаг не связан с API.

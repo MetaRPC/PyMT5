@@ -176,29 +176,29 @@ async def monitor_positions_pnl():
             # Новые позиции
             if update.new_positions:
                 for pos in update.new_positions:
-                    print(f"[NEW] Position #{pos.ticket} ({pos.position_symbol}): "
+                    print(f"[NEW] Позиция #{pos.ticket} ({pos.position_symbol}): "
                           f"P&L={pos.profit:.2f}")
 
             # Обновлённые позиции (прибыль изменилась)
             if update.updated_positions:
                 for pos in update.updated_positions:
-                    print(f"[UPDATE] Position #{pos.ticket} ({pos.position_symbol}): "
+                    print(f"[UPDATE] Позиция #{pos.ticket} ({pos.position_symbol}): "
                           f"P&L={pos.profit:.2f}")
 
             # Закрытые позиции
             if update.deleted_positions:
                 for pos in update.deleted_positions:
-                    print(f"[CLOSED] Position #{pos.ticket} ({pos.position_symbol}): "
-                          f"Final P&L={pos.profit:.2f}")
+                    print(f"[CLOSED] Позиция #{pos.ticket} ({pos.position_symbol}): "
+                          f"Итоговый P&L={pos.profit:.2f}")
 
             # Сводка по счёту
             if update.account_info:
                 acc = update.account_info
-                print(f"[ACCOUNT] Balance={acc.balance:.2f}, "
-                      f"Equity={acc.equity:.2f}, Profit={acc.profit:.2f}\n")
+                print(f"[ACCOUNT] Баланс={acc.balance:.2f}, "
+                      f"Эквити={acc.equity:.2f}, Прибыль={acc.profit:.2f}\n")
 
     except KeyboardInterrupt:
-        print("Stopping stream...")
+        print("Остановка потока...")
 
     finally:
         await account.channel.close()
@@ -251,20 +251,20 @@ async def realtime_pnl_dashboard():
             # Отображаем панель
             print("\033[2J\033[H")  # Очистить экран
             print("=" * 60)
-            print(f"REAL-TIME P&L DASHBOARD")
+            print(f"ПАНЕЛЬ P&L В РЕАЛЬНОМ ВРЕМЕНИ")
             print("=" * 60)
 
             if update.account_info:
                 acc = update.account_info
-                print(f"Balance:  ${acc.balance:,.2f}")
-                print(f"Equity:   ${acc.equity:,.2f}")
-                print(f"Margin:   ${acc.margin:,.2f}")
-                print(f"Free:     ${acc.free_margin:,.2f}")
-                print(f"Profit:   ${acc.profit:,.2f}")
+                print(f"Баланс:  ${acc.balance:,.2f}")
+                print(f"Эквити:   ${acc.equity:,.2f}")
+                print(f"Маржа:   ${acc.margin:,.2f}")
+                print(f"Свободно:     ${acc.free_margin:,.2f}")
+                print(f"Прибыль:   ${acc.profit:,.2f}")
                 print("-" * 60)
 
-            print(f"\nOpen Positions: {len(positions)}")
-            print(f"Total P&L: ${total_profit:,.2f}\n")
+            print(f"\nОткрытые позиции: {len(positions)}")
+            print(f"Общий P&L: ${total_profit:,.2f}\n")
 
             # Показываем отдельные позиции
             for ticket, (symbol, profit) in sorted(positions.items()):
@@ -272,7 +272,7 @@ async def realtime_pnl_dashboard():
                 print(f"{status} #{ticket} {symbol:8s} ${profit:>10,.2f}")
 
     except KeyboardInterrupt:
-        print("\nStopping dashboard...")
+        print("\nОстановка панели...")
 
     finally:
         await account.channel.close()
@@ -307,7 +307,7 @@ async def auto_take_profit(target_profit: float = 100.0):
             # Проверяем обновлённые позиции на достижение целевой прибыли
             for pos in update.updated_positions:
                 if pos.profit >= target_profit:
-                    print(f"\n[TARGET] Profit reached for #{pos.ticket}: "
+                    print(f"\n[TARGET] Достигнута прибыль для #{pos.ticket}: "
                           f"${pos.profit:.2f}")
 
                     # Закрываем позицию
@@ -321,13 +321,13 @@ async def auto_take_profit(target_profit: float = 100.0):
                     result = await account.order_close(close_req)
 
                     if result.error.error_type == 0:  # Успех
-                        print(f"[SUCCESS] Position #{pos.ticket} closed")
+                        print(f"[SUCCESS] Позиция #{pos.ticket} закрыта")
                     else:
-                        print(f"[FAILED] Could not close #{pos.ticket}: "
+                        print(f"[FAILED] Не удалось закрыть #{pos.ticket}: "
                               f"{result.error.description}")
 
     except KeyboardInterrupt:
-        print("\nStopping auto TP...")
+        print("\nОстановка авто-TP...")
 
     finally:
         await account.channel.close()
@@ -363,7 +363,7 @@ async def loss_limit_protection(max_loss: float = -50.0):
             # Проверяем на чрезмерные убытки
             for pos in update.updated_positions:
                 if pos.profit <= max_loss:
-                    print(f"\n[WARNING] Loss limit exceeded for #{pos.ticket}: "
+                    print(f"\n[WARNING] Лимит убытка превышен для #{pos.ticket}: "
                           f"${pos.profit:.2f}")
 
                     # Экстренное закрытие
@@ -377,12 +377,12 @@ async def loss_limit_protection(max_loss: float = -50.0):
                     result = await account.order_close(close_req)
 
                     if result.error.error_type == 0:
-                        print(f"[EMERGENCY] Position #{pos.ticket} closed")
+                        print(f"[EMERGENCY] Позиция #{pos.ticket} закрыта")
                     else:
-                        print(f"[FAILED] Could not close: {result.error.description}")
+                        print(f"[FAILED] Не удалось закрыть: {result.error.description}")
 
     except KeyboardInterrupt:
-        print("\nStopping loss protection...")
+        print("\nОстановка защиты от убытков...")
 
     finally:
         await account.channel.close()
@@ -460,19 +460,19 @@ async def track_pnl_stats(duration_seconds: int = 300):
 
         # Печатаем статистику
         print("\n" + "=" * 70)
-        print("P&L STATISTICS REPORT")
+        print("ОТЧЁТ ПО СТАТИСТИКЕ P&L")
         print("=" * 70)
 
         for ticket, s in stats.items():
             status = "CLOSED" if s.get('closed') else "OPEN"
-            print(f"\nPosition #{ticket} ({s['symbol']}) - {status}")
-            print(f"  Max profit:    ${s['max_profit']:>10,.2f}")
-            print(f"  Max loss:      ${s['max_loss']:>10,.2f}")
-            print(f"  Updates:       {s['updates']:>10,}")
+            print(f"\nПозиция #{ticket} ({s['symbol']}) - {status}")
+            print(f"  Макс. прибыль:    ${s['max_profit']:>10,.2f}")
+            print(f"  Макс. убыток:      ${s['max_loss']:>10,.2f}")
+            print(f"  Обновлений:       {s['updates']:>10,}")
             if s.get('closed'):
-                print(f"  Final P&L:     ${s['final_profit']:>10,.2f}")
+                print(f"  Итоговый P&L:     ${s['final_profit']:>10,.2f}")
             else:
-                print(f"  Current P&L:   ${s['current']:>10,.2f}")
+                print(f"  Текущий P&L:   ${s['current']:>10,.2f}")
 
         print("=" * 70)
 
@@ -514,19 +514,19 @@ async def total_profit_alert(target: float = 500.0):
                 # Проверяем, достигнута ли цель
                 if total_profit >= target and not alerted:
                     print(f"\n[TARGET REACHED]")
-                    print(f"Total account profit: ${total_profit:.2f}")
-                    print(f"Balance: ${update.account_info.balance:.2f}")
-                    print(f"Equity: ${update.account_info.equity:.2f}")
+                    print(f"Общая прибыль счёта: ${total_profit:.2f}")
+                    print(f"Баланс: ${update.account_info.balance:.2f}")
+                    print(f"Эквити: ${update.account_info.equity:.2f}")
                     alerted = True
                     break
 
                 # Показываем прогресс
                 progress = (total_profit / target) * 100
-                print(f"\rProfit: ${total_profit:>8.2f} "
-                      f"({progress:>5.1f}% of target)", end="")
+                print(f"\rПрибыль: ${total_profit:>8.2f} "
+                      f"({progress:>5.1f}% от цели)", end="")
 
     except KeyboardInterrupt:
-        print("\nStopping alert...")
+        print("\nОстановка оповещения...")
 
     finally:
         await account.channel.close()

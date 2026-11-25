@@ -274,10 +274,10 @@ async def get_volume_limits(account: MT5Account, symbol: str):
         market_info_pb2.SYMBOL_VOLUME_STEP
     )
 
-    print(f"Volume limits for {symbol}:")
-    print(f"  Min: {min_vol_data.value:.2f} lots")
-    print(f"  Max: {max_vol_data.value:.2f} lots")
-    print(f"  Step: {step_data.value:.2f} lots")
+    print(f"Пределы объёма для {symbol}:")
+    print(f"  Мин.: {min_vol_data.value:.2f} lots")
+    print(f"  Макс.: {max_vol_data.value:.2f} lots")
+    print(f"  Шаг: {step_data.value:.2f} lots")
 
     return {
         "min": min_vol_data.value,
@@ -307,9 +307,9 @@ async def get_swap_info(account: MT5Account, symbol: str):
         market_info_pb2.SYMBOL_SWAP_SHORT
     )
 
-    print(f"Swap for {symbol}:")
-    print(f"  Long: {long_swap_data.value:.2f}")
-    print(f"  Short: {short_swap_data.value:.2f}")
+    print(f"Своп для {symbol}:")
+    print(f"  Лонг: {long_swap_data.value:.2f}")
+    print(f"  Шорт: {short_swap_data.value:.2f}")
 
     return {
         "long": long_swap_data.value,
@@ -344,10 +344,10 @@ async def get_trading_specs(account: MT5Account, symbol: str):
         market_info_pb2.SYMBOL_POINT
     )
 
-    print(f"Trading specs for {symbol}:")
-    print(f"  Tick size: {tick_size_data.value}")
-    print(f"  Contract size: {contract_size_data.value}")
-    print(f"  Point value: {point_data.value}")
+    print(f"Торговые параметры для {symbol}:")
+    print(f"  Размер тика: {tick_size_data.value}")
+    print(f"  Размер контракта: {contract_size_data.value}")
+    print(f"  Стоимость пункта: {point_data.value}")
 
     return {
         "tick_size": tick_size_data.value,
@@ -380,10 +380,10 @@ async def check_price_limits(account: MT5Account, symbol: str, price: float) -> 
     max_price = max_price_data.value
 
     if min_price <= price <= max_price:
-        print(f"[OK] Price {price} is within limits [{min_price}, {max_price}]")
+        print(f"[OK] Цена {price} в пределах [{min_price}, {max_price}]")
         return True
     else:
-        print(f"[ERROR] Price {price} is outside limits [{min_price}, {max_price}]")
+        print(f"[ERROR] Цена {price} вне пределов [{min_price}, {max_price}]")
         return False
 
 # Использование:
@@ -410,12 +410,12 @@ async def validate_volume(account: MT5Account, symbol: str, volume: float) -> bo
 
     # Проверить диапазон
     if volume < min_vol or volume > max_vol:
-        print(f"[ERROR] Volume {volume} outside range [{min_vol}, {max_vol}]")
+        print(f"[ERROR] Объём {volume} вне диапазона [{min_vol}, {max_vol}]")
         return False
 
     # Проверить шаг
     if (volume - min_vol) % step != 0:
-        print(f"[ERROR] Volume {volume} doesn't match step {step}")
+        print(f"[ERROR] Объём {volume} не соответствует шагу {step}")
         return False
 
     return True

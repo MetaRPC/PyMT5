@@ -118,7 +118,7 @@ result = await account.positions_total()
 ```python
 data = await account.positions_total()
 count = data.total_positions
-print(f"Open positions: {count}")
+print(f"Открытые позиции: {count}")
 ```
 
 ---
@@ -165,7 +165,7 @@ async def main():
         # Получить общее количество позиций
         data = await account.positions_total(deadline=deadline)
 
-        print(f"Total open positions: {data.total_positions}")
+        print(f"Всего открытых позиций: {data.total_positions}")
 
     finally:
         await account.channel.close()
@@ -190,17 +190,17 @@ async def has_open_positions(account: MT5Account) -> bool:
     has_positions = data.total_positions > 0
 
     if has_positions:
-        print(f"[OK] {data.total_positions} position(s) open")
+        print(f"[OK] Открыто {data.total_positions} позиций")
     else:
-        print("[OK] No open positions")
+        print("[OK] Нет открытых позиций")
 
     return has_positions
 
 # Использование:
 if await has_open_positions(account):
-    print("Account has active positions")
+    print("На счёте есть активные позиции")
 else:
-    print("Account is flat")
+    print("Счёт без позиций")
 ```
 
 ### 3) Проверка лимита позиций
@@ -222,11 +222,11 @@ async def check_position_limit(account: MT5Account, max_positions: int = 5) -> b
     current = data.total_positions
 
     if current >= max_positions:
-        print(f"[WARNING] Position limit reached: {current}/{max_positions}")
+        print(f"[WARNING] Достигнут лимит позиций: {current}/{max_positions}")
         return False
 
     remaining = max_positions - current
-    print(f"[OK] Can open {remaining} more position(s)")
+    print(f"[OK] Можно открыть ещё {remaining} позиций")
     return True
 
 # Использование:
@@ -234,7 +234,7 @@ if await check_position_limit(account, max_positions=5):
     # Разместить новый ордер
     pass
 else:
-    print("Cannot open new position - limit reached")
+    print("Невозможно открыть новую позицию - достигнут лимит")
 ```
 
 ### 4) Отслеживать количество позиций
@@ -259,11 +259,11 @@ async def monitor_positions(account: MT5Account, interval: float = 5.0):
 
             if previous_count is not None and count != previous_count:
                 if count > previous_count:
-                    print(f"[+] Position opened: {count} total")
+                    print(f"[+] Позиция открыта: {count} всего")
                 else:
-                    print(f"[-] Position closed: {count} total")
+                    print(f"[-] Позиция закрыта: {count} всего")
             else:
-                print(f"[{datetime.now().strftime('%H:%M:%S')}] Positions: {count}")
+                print(f"[{datetime.now().strftime('%H:%M:%S')}] Позиции: {count}")
 
             previous_count = count
 
@@ -296,10 +296,10 @@ async def validate_can_trade(account: MT5Account, max_positions: int = 10) -> bo
 
     # Проверить лимит позиций
     if count >= max_positions:
-        print(f"[ERROR] Position limit exceeded: {count}/{max_positions}")
+        print(f"[ERROR] Лимит позиций превышен: {count}/{max_positions}")
         return False
 
-    print(f"[OK] Current positions: {count}/{max_positions}")
+    print(f"[OK] Текущие позиции: {count}/{max_positions}")
     return True
 
 # Использование:
@@ -307,7 +307,7 @@ if await validate_can_trade(account, max_positions=10):
     # Разместить ордер
     pass
 else:
-    print("Trading blocked - too many positions")
+    print("Торговля заблокирована - слишком много позиций")
 ```
 
 ### 6) Ожидание закрытия позиций
@@ -332,7 +332,7 @@ async def wait_for_all_closed(
     import time
     start_time = time.time()
 
-    print("Waiting for all positions to close...")
+    print("Ожидание закрытия всех позиций...")
 
     while True:
         # Проверить таймаут
@@ -348,10 +348,10 @@ async def wait_for_all_closed(
         count = data.total_positions
 
         if count == 0:
-            print("[OK] All positions closed")
+            print("[OK] Все позиции закрыты")
             return
 
-        print(f"[INFO] Waiting... {count} position(s) still open")
+        print(f"[INFO] Ожидание... {count} позиций ещё открыто")
         await asyncio.sleep(check_interval)
 
 # Использование:
@@ -385,11 +385,11 @@ async def position_alert_system(
             count = data.total_positions
 
             if count >= critical_threshold:
-                print(f"[CRITICAL] {count} positions - at limit!")
+                print(f"[CRITICAL] {count} позиций - на лимите!")
             elif count >= warning_threshold:
-                print(f"[WARNING] {count} positions - approaching limit")
+                print(f"[WARNING] {count} позиций - приближается к лимиту")
             else:
-                print(f"[OK] {count} positions")
+                print(f"[OK] {count} позиций")
 
         except Exception as e:
             print(f"[ERROR] {e}")
@@ -430,17 +430,17 @@ async def compare_with_target(
     }
 
     if difference == 0:
-        print(f"[OK] Exactly at target: {current} positions")
+        print(f"[OK] Точно на цели: {current} позиций")
     elif difference > 0:
-        print(f"[INFO] {abs(difference)} above target ({current}/{target_positions})")
+        print(f"[INFO] {abs(difference)} выше цели ({current}/{target_positions})")
     else:
-        print(f"[INFO] {abs(difference)} below target ({current}/{target_positions})")
+        print(f"[INFO] {abs(difference)} ниже цели ({current}/{target_positions})")
 
     return result
 
 # Использование:
 result = await compare_with_target(account, target_positions=5)
-print(f"Status: {result['status']}")
+print(f"Статус: {result['status']}")
 ```
 
 ---
@@ -477,10 +477,10 @@ async def pre_trade_risk_check(account: MT5Account) -> bool:
 
     # Не более 10 одновременных позиций
     if data.total_positions >= 10:
-        print("[ERROR] Too many open positions")
+        print("[ERROR] Слишком много открытых позиций")
         return False
 
-    print(f"[OK] Risk check passed ({data.total_positions} positions)")
+    print(f"[OK] Проверка риска пройдена ({data.total_positions} позиций)")
     return True
 ```
 

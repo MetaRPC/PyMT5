@@ -74,27 +74,27 @@ import asyncio
 
 # Получить количество открытых позиций
 data = await account.positions_total()
-print(f"Open positions: {data.total_positions}")
+print(f"Открытые позиции: {data.total_positions}")
 ```
 
 ```python
 # Получить все открытые ордера и позиции
 data = await account.opened_orders()
 
-print(f"Pending orders: {len(data.opened_orders)}")
-print(f"Open positions: {len(data.position_infos)}")
+print(f"Отложенные ордера: {len(data.opened_orders)}")
+print(f"Открытые позиции: {len(data.position_infos)}")
 
 # Показать позиции
 for pos in data.position_infos:
-    print(f"Position #{pos.ticket} {pos.symbol}: ${pos.profit:+.2f}")
+    print(f"Позиция #{pos.ticket} {pos.symbol}: ${pos.profit:+.2f}")
 ```
 
 ```python
 # Получить только ID тикетов (облегчённо)
 data = await account.opened_orders_tickets()
 
-print(f"Order tickets: {data.opened_orders_tickets}")
-print(f"Position tickets: {data.opened_position_tickets}")
+print(f"Тикеты ордеров: {data.opened_orders_tickets}")
+print(f"Тикеты позиций: {data.opened_position_tickets}")
 ```
 
 ```python
@@ -109,10 +109,10 @@ data = await account.order_history(
     items_per_page=100
 )
 
-print(f"Total orders: {data.arrayTotal}")
+print(f"Всего ордеров: {data.arrayTotal}")
 for item in data.history_data:
     if item.history_deal:
-        print(f"Deal: ${item.history_deal.profit:.2f}")
+        print(f"Сделка: ${item.history_deal.profit:.2f}")
 ```
 
 ```python
@@ -127,8 +127,8 @@ data = await account.positions_history(
 )
 
 total_profit = sum(pos.profit for pos in data.history_positions)
-print(f"Closed positions: {len(data.history_positions)}")
-print(f"Total profit: ${total_profit:+.2f}")
+print(f"Закрытые позиции: {len(data.history_positions)}")
+print(f"Общая прибыль: ${total_profit:+.2f}")
 ```
 
 ```python
@@ -137,8 +137,8 @@ symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 data = await account.tick_value_with_size(symbols=symbols)
 
 for info in data.symbol_tick_size_infos:
-    print(f"{info.Name}: Tick Value=${info.TradeTickValue:.2f}, "
-          f"Contract Size={info.TradeContractSize:.0f}")
+    print(f"{info.Name}: Стоимость тика=${info.TradeTickValue:.2f}, "
+          f"Размер контракта={info.TradeContractSize:.0f}")
 ```
 
 ```python
@@ -147,9 +147,9 @@ data = await account.positions_total()
 
 max_positions = 10
 if data.total_positions >= max_positions:
-    print("[WARNING] Position limit reached!")
+    print("[WARNING] Достигнут лимит позиций!")
 else:
-    print(f"[OK] Can open {max_positions - data.total_positions} more position(s)")
+    print(f"[OK] Можно открыть ещё {max_positions - data.total_positions} позиций")
 ```
 
 ```python
@@ -157,10 +157,10 @@ else:
 data = await account.opened_orders()
 
 total_profit = sum(pos.profit for pos in data.position_infos)
-print(f"Total floating P/L: ${total_profit:+.2f}")
+print(f"Общий плавающий P/L: ${total_profit:+.2f}")
 
 if total_profit < 0:
-    print("[WARNING] Account in drawdown")
+    print("[WARNING] Счёт в просадке")
 ```
 
 ```python
@@ -177,9 +177,9 @@ async def monitor_positions(interval: float = 5.0):
         closed = previous_tickets - current_tickets
 
         for ticket in new:
-            print(f"[+] New position: #{ticket}")
+            print(f"[+] Новая позиция: #{ticket}")
         for ticket in closed:
-            print(f"[-] Closed position: #{ticket}")
+            print(f"[-] Закрыта позиция: #{ticket}")
 
         previous_tickets = current_tickets
         await asyncio.sleep(interval)
@@ -207,11 +207,11 @@ async def analyze_performance(days: int = 30):
     win_rate = (wins / total * 100) if total > 0 else 0
     total_profit = sum(pos.profit for pos in data.history_positions)
 
-    print(f"\nPerformance (last {days} days):")
-    print(f"  Total trades: {total}")
-    print(f"  Wins: {wins} ({win_rate:.1f}%)")
-    print(f"  Losses: {losses}")
-    print(f"  Net profit: ${total_profit:+.2f}")
+    print(f"\nРезультаты (последние {days} дней):")
+    print(f"  Всего сделок: {total}")
+    print(f"  Выигрыши: {wins} ({win_rate:.1f}%)")
+    print(f"  Убытки: {losses}")
+    print(f"  Чистая прибыль: ${total_profit:+.2f}")
 
 # await analyze_performance(days=30)
 ```
@@ -237,10 +237,10 @@ async def calculate_position_size(
     # Рассчитать размер лота
     lots = risk_amount / (sl_pips * profit_per_pip)
 
-    print(f"Position sizing for {symbol}:")
-    print(f"  Risk: ${risk_amount:.2f}")
+    print(f"Расчёт размера позиции для {symbol}:")
+    print(f"  Риск: ${risk_amount:.2f}")
     print(f"  SL: {sl_pips} pips")
-    print(f"  Lot size: {lots:.2f}")
+    print(f"  Размер лота: {lots:.2f}")
 
     return lots
 

@@ -104,8 +104,8 @@ data = await account.symbol_params_many(request=request)
 if data.symbol_infos:
     info = data.symbol_infos[0]
     print(f"BID: {info.bid}, ASK: {info.ask}")
-    print(f"Spread: {info.spread}, Digits: {info.digits}")
-    print(f"Contract Size: {info.trade_contract_size}")
+    print(f"Spread: {info.spread}, Знаков: {info.digits}")
+    print(f"Размер контракта: {info.trade_contract_size}")
 ```
 
 ```python
@@ -136,7 +136,7 @@ print(f"BID: {bid_data.value:.{digits_data.value}f}")
 # Проверить существование символа
 data = await account.symbol_exist(symbol="EURUSD")
 if data.exists:
-    print(f"[OK] EURUSD exists ({'custom' if data.is_custom else 'standard'})")
+    print(f"[OK] EURUSD существует ({'custom' if data.is_custom else 'standard'})")
 ```
 
 ```python
@@ -148,14 +148,14 @@ for i in range(count_data.total):
     name_data = await account.symbol_name(index=i, selected=True)
     symbols.append(name_data.name)
 
-print(f"Market Watch symbols: {symbols}")
+print(f"Символы Market Watch: {symbols}")
 ```
 
 ```python
 # Добавить символ в Market Watch
 result = await account.symbol_select(symbol="EURUSD", select=True)
 if result.success:
-    print("[OK] Symbol added to Market Watch")
+    print("[OK] Символ добавлен в Market Watch")
 ```
 
 ```python
@@ -182,7 +182,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 request = account_helper_pb2.SymbolParamsManyRequest(items_per_page=100)
 data = await account.symbol_params_many(request=request)
 
-print(f"Total symbols: {data.symbols_total}")
+print(f"Всего символов: {data.symbols_total}")
 for info in data.symbol_infos:
     print(f"{info.name}: BID={info.bid}, ASK={info.ask}, Spread={info.spread}")
 ```
@@ -196,8 +196,8 @@ rates = await account.symbol_info_margin_rate(
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-print(f"Initial margin: {rates.initial_margin_rate}")
-print(f"Maintenance margin: {rates.maintenance_margin_rate}")
+print(f"Начальная маржа: {rates.initial_margin_rate}")
+print(f"Поддерживающая маржа: {rates.maintenance_margin_rate}")
 ```
 
 ```python
@@ -215,7 +215,7 @@ from_mins = (getattr(session, 'from').seconds % 3600) // 60
 to_hours = session.to.seconds // 3600
 to_mins = (session.to.seconds % 3600) // 60
 
-print(f"Monday trading: {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
+print(f"Торговля в понедельник: {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
 ```
 
 ---

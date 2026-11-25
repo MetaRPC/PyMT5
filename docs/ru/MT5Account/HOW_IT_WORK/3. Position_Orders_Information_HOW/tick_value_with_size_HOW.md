@@ -51,11 +51,11 @@ async def calculate_sl_distance(
     profit_per_pip = info.TradeTickValue * 10 * lots
     max_pips = max_loss / profit_per_pip if profit_per_pip > 0 else 0
 
-    print(f"\nStop Loss Calculation for {symbol}:")
-    print(f"  Volume: {lots} lots")
-    print(f"  Max Loss: ${max_loss:.2f}")
-    print(f"  Profit per pip: ${profit_per_pip:.2f}")
-    print(f"  Max SL distance: {max_pips:.1f} pips")
+    print(f"\nРасчёт стоп-лосса для {symbol}:")
+    print(f"  Объём: {lots} lots")
+    print(f"  Макс. убыток: ${max_loss:.2f}")
+    print(f"  Прибыль на пип: ${profit_per_pip:.2f}")
+    print(f"  Макс. расстояние SL: {max_pips:.1f} pips")
 
     return max_pips
 ```

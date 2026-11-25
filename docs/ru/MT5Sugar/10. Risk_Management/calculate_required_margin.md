@@ -145,17 +145,17 @@ async def check_margin():
     # Получить доступную маржу
     free_margin = await sugar.get_free_margin()
 
-    print(f"Required margin: ${margin_needed:.2f}")
-    print(f"Available margin: ${free_margin:.2f}")
+    print(f"Требуемая маржа: ${margin_needed:.2f}")
+    print(f"Доступная маржа: ${free_margin:.2f}")
 
     if margin_needed <= free_margin:
-        print("Sufficient margin - opening position")
+        print("Маржи достаточно - открытие позиции")
         ticket = await sugar.buy_market(symbol, volume=volume)
-        print(f"Order opened: {ticket}")
+        print(f"Ордер открыт: {ticket}")
     else:
-        print("Insufficient margin")
+        print("Недостаточно маржи")
         shortage = margin_needed - free_margin
-        print(f"Short by: ${shortage:.2f}")
+        print(f"Нехватка: ${shortage:.2f}")
 
 # Вывод:
 # Required margin: $1084.32
@@ -183,7 +183,7 @@ async def max_affordable_volume():
     # Получить доступную маржу
     free_margin = await sugar.get_free_margin()
 
-    print(f"Available margin: ${free_margin:.2f}")
+    print(f"Доступная маржа: ${free_margin:.2f}")
 
     # Двоичный поиск максимального объёма
     min_vol = 0.01
@@ -207,8 +207,8 @@ async def max_affordable_volume():
 
     margin_for_best = await sugar.calculate_required_margin(symbol, best_volume)
 
-    print(f"Maximum affordable volume: {best_volume} lots")
-    print(f"Margin required: ${margin_for_best:.2f}")
+    print(f"Максимально доступный объём: {best_volume} lots")
+    print(f"Требуемая маржа: ${margin_for_best:.2f}")
 
 # Вывод:
 # Available margin: $5000.00
@@ -233,7 +233,7 @@ async def compare_margin_requirements():
     symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
     volume = 1.0
 
-    print(f"Margin required for {volume} lot:")
+    print(f"Требуемая маржа для {volume} lot:")
 
     for symbol in symbols:
         margin = await sugar.calculate_required_margin(symbol, volume)
@@ -241,7 +241,7 @@ async def compare_margin_requirements():
 
     # Получить доступную маржу
     free_margin = await sugar.get_free_margin()
-    print(f"\nAvailable margin: ${free_margin:.2f}")
+    print(f"\nДоступная маржа: ${free_margin:.2f}")
 
     # Найти самый дешёвый символ
     margins = {}
@@ -249,7 +249,7 @@ async def compare_margin_requirements():
         margins[symbol] = await sugar.calculate_required_margin(symbol, volume)
 
     cheapest = min(margins, key=margins.get)
-    print(f"\nCheapest to trade: {cheapest} (${margins[cheapest]:.2f})")
+    print(f"\nДешевле всего торговать: {cheapest} (${margins[cheapest]:.2f})")
 
 # Вывод:
 # Margin required for 1.0 lot:
@@ -354,7 +354,7 @@ try:
     await check_sufficient_margin(sugar, "EURUSD", 10.0)
     ticket = await sugar.buy_market("EURUSD", volume=10.0)
 except ValueError as e:
-    print(f"Cannot open: {e}")
+    print(f"Невозможно открыть: {e}")
 ```
 
 **Совет 2: Расчёт уровня маржи после сделки**
@@ -375,18 +375,18 @@ async def simulate_trade_impact(sugar, symbol, volume):
     new_free_margin = free_margin - additional_margin
     new_margin_level = (equity / new_margin) * 100 if new_margin > 0 else 0
 
-    print("Current state:")
-    print(f"  Margin: ${margin:.2f}")
-    print(f"  Free margin: ${free_margin:.2f}")
-    print(f"  Margin level: {margin_level:.2f}%")
+    print("Текущее состояние:")
+    print(f"  Маржа: ${margin:.2f}")
+    print(f"  Свободная маржа: ${free_margin:.2f}")
+    print(f"  Уровень маржи: {margin_level:.2f}%")
 
-    print(f"\nAfter opening {volume} lots of {symbol}:")
-    print(f"  Margin: ${new_margin:.2f} (+${additional_margin:.2f})")
-    print(f"  Free margin: ${new_free_margin:.2f}")
-    print(f"  Margin level: {new_margin_level:.2f}%")
+    print(f"\nПосле открытия {volume} lots {symbol}:")
+    print(f"  Маржа: ${new_margin:.2f} (+${additional_margin:.2f})")
+    print(f"  Свободная маржа: ${new_free_margin:.2f}")
+    print(f"  Уровень маржи: {new_margin_level:.2f}%")
 
     if new_margin_level < 100:
-        print("\nWARNING: Margin level would drop below 100%!")
+        print("\nВНИМАНИЕ: Уровень маржи упал бы ниже 100%!")
 
 # Использование
 await simulate_trade_impact(sugar, "EURUSD", 5.0)
@@ -404,7 +404,7 @@ async def calculate_volume_for_margin_level(sugar, symbol, target_margin_level=2
     max_additional_margin = max_total_margin - current_margin
 
     if max_additional_margin <= 0:
-        print(f"Already below target margin level")
+        print(f"Уже ниже целевого уровня маржи")
         return 0.0
 
     # Двоичный поиск объёма
@@ -431,7 +431,7 @@ async def calculate_volume_for_margin_level(sugar, symbol, target_margin_level=2
 
 # Использование
 volume = await calculate_volume_for_margin_level(sugar, "EURUSD", target_margin_level=200.0)
-print(f"Safe volume to maintain 200% margin level: {volume} lots")
+print(f"Безопасный объём для поддержания уровня маржи 200%: {volume} lots")
 ```
 
 ---

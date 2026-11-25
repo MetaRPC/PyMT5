@@ -86,10 +86,10 @@ AccountInformationService.AccountInfoDouble(property_id=12)
 
 ```python
 margin_level = await sugar.get_margin_level()
-print(f"Margin Level: {margin_level:.2f}%")
+print(f"Уровень маржи: {margin_level:.2f}%")
 
 if margin_level < 200:
-    print("WARNING: Low margin level")
+    print("ВНИМАНИЕ: Низкий уровень маржи")
 # Вывод: Margin Level: 450.00%
 ```
 
@@ -101,14 +101,14 @@ if margin_level < 200:
 margin_level = await sugar.get_margin_level()
 
 if margin_level < 100:
-    print("CRITICAL: Stop-out imminent!")
+    print("КРИТИЧНО: Стоп-аут неизбежен!")
     # Закрываем убыточные позиции
     await sugar.close_all_positions()
 elif margin_level < 200:
-    print("WARNING: Reduce exposure")
+    print("ВНИМАНИЕ: Сократите экспозицию")
     # Закрываем 50% позиций
 elif margin_level > 500:
-    print("Safe to trade")
+    print("Безопасно торговать")
 ```
 
 ---
@@ -122,12 +122,12 @@ free_margin = await sugar.get_free_margin()
 margin_level = await sugar.get_margin_level()
 
 print("=" * 40)
-print("MARGIN HEALTH DASHBOARD")
+print("ПАНЕЛЬ СОСТОЯНИЯ МАРЖИ")
 print("=" * 40)
-print(f"Equity:        ${equity:>10,.2f}")
-print(f"Used Margin:   ${margin:>10,.2f}")
-print(f"Free Margin:   ${free_margin:>10,.2f}")
-print(f"Margin Level:  {margin_level:>9.2f}%")
+print(f"Эквити:        ${equity:>10,.2f}")
+print(f"Задействованная маржа:   ${margin:>10,.2f}")
+print(f"Свободная маржа:   ${free_margin:>10,.2f}")
+print(f"Уровень маржи:  {margin_level:>9.2f}%")
 print("=" * 40)
 
 if margin_level < 100:
@@ -137,7 +137,7 @@ elif margin_level < 200:
 else:
     status = "HEALTHY"
 
-print(f"Status: {status}")
+print(f"Статус: {status}")
 ```
 
 ---
@@ -175,13 +175,13 @@ margin_level = await sugar.get_margin_level()
 # НЕВЕРНО - незнание лимитов брокера
 margin_level = await sugar.get_margin_level()
 if margin_level < 50:
-    print("Need to close positions")  # Слишком поздно!
+    print("Нужно закрыть позиции")  # Слишком поздно!
 
 # ВЕРНО - действуйте заранее
 if margin_level < 200:
-    print("Reduce exposure now")
+    print("Сократите экспозицию сейчас")
 elif margin_level < 100:
-    print("CRITICAL: Close positions immediately")
+    print("КРИТИЧНО: Немедленно закройте позиции")
 ```
 
 ### 2) Игнорирование случая нулевой маржи

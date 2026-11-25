@@ -132,8 +132,8 @@ rates = await account.symbol_info_margin_rate(
     symbol="EURUSD",
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
-print(f"Initial margin rate: {rates.initial_margin_rate}")
-print(f"Maintenance margin rate: {rates.maintenance_margin_rate}")
+print(f"Ставка начальной маржи: {rates.initial_margin_rate}")
+print(f"Ставка поддерживающей маржи: {rates.maintenance_margin_rate}")
 ```
 
 ---
@@ -167,9 +167,9 @@ rates = await account.symbol_info_margin_rate(
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-print(f"BUY Order Margin Rates:")
-print(f"  Initial: {rates.initial_margin_rate}")
-print(f"  Maintenance: {rates.maintenance_margin_rate}")
+print(f"Ставки маржи ордера BUY:")
+print(f"  Начальная: {rates.initial_margin_rate}")
+print(f"  Поддерживающая: {rates.maintenance_margin_rate}")
 ```
 
 ### 2) Сравнить ставки маржи BUY и SELL
@@ -189,14 +189,14 @@ sell_rates = await account.symbol_info_margin_rate(
     order_type=market_info_pb2.ORDER_TYPE_SELL
 )
 
-print(f"XAUUSD Margin Rates:")
-print(f"  BUY  - Initial: {buy_rates.initial_margin_rate}, Maintenance: {buy_rates.maintenance_margin_rate}")
-print(f"  SELL - Initial: {sell_rates.initial_margin_rate}, Maintenance: {sell_rates.maintenance_margin_rate}")
+print(f"Ставки маржи XAUUSD:")
+print(f"  BUY  - Начальная: {buy_rates.initial_margin_rate}, Поддерживающая: {buy_rates.maintenance_margin_rate}")
+print(f"  SELL - Начальная: {sell_rates.initial_margin_rate}, Поддерживающая: {sell_rates.maintenance_margin_rate}")
 
 if buy_rates.initial_margin_rate == sell_rates.initial_margin_rate:
-    print("  Same margin rates for both directions (hedge account)")
+    print("  Одинаковые ставки маржи для обоих направлений (хедж-счёт)")
 else:
-    print("  Different margin rates (check account type)")
+    print("  Разные ставки маржи (проверьте тип счёта)")
 ```
 
 ### 3) Рассчитать требуемую маржу перед торговлей
@@ -244,7 +244,7 @@ margin = await calculate_required_margin(
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-print(f"Required margin for 1.0 lot EURUSD BUY: ${margin:.2f}")
+print(f"Требуемая маржа для 1.0 lot EURUSD BUY: ${margin:.2f}")
 ```
 
 ### 4) Проверить, достаточно ли доступной маржи
@@ -271,20 +271,20 @@ async def can_open_position(
 
     # Проверить достаточность
     if free_margin >= required_margin:
-        print(f"[OK] Sufficient margin:")
-        print(f"  Required: ${required_margin:.2f}")
-        print(f"  Available: ${free_margin:.2f}")
+        print(f"[OK] Достаточно маржи:")
+        print(f"  Требуется: ${required_margin:.2f}")
+        print(f"  Доступно: ${free_margin:.2f}")
         return True
     else:
-        print(f"[ERROR] Insufficient margin:")
-        print(f"  Required: ${required_margin:.2f}")
-        print(f"  Available: ${free_margin:.2f}")
-        print(f"  Deficit: ${required_margin - free_margin:.2f}")
+        print(f"[ERROR] Недостаточно маржи:")
+        print(f"  Требуется: ${required_margin:.2f}")
+        print(f"  Доступно: ${free_margin:.2f}")
+        print(f"  Дефицит: ${required_margin - free_margin:.2f}")
         return False
 
 # Использование
 if await can_open_position(account, "EURUSD", 2.0):
-    print("The account has enough free margin to open the 2.0 lot position (per this estimate)")
+    print("На счёте достаточно свободной маржи, чтобы открыть позицию 2.0 lot (по этой оценке)")
 ```
 
 ### 5) Получить ставки маржи с таймаутом
@@ -302,9 +302,9 @@ try:
         order_type=market_info_pb2.ORDER_TYPE_BUY,
         deadline=deadline
     )
-    print(f"Margin rates retrieved: {rates.initial_margin_rate}")
+    print(f"Ставки маржи получены: {rates.initial_margin_rate}")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Таймаут или ошибка: {e}")
 ```
 
 ### 6) Сравнить требования к марже по символам
@@ -326,7 +326,7 @@ async def compare_symbol_margins(account, symbols: list[str]):
             )
             print(f"{symbol:<10} {rates.initial_margin_rate:<15.4f} {rates.maintenance_margin_rate:<20.4f}")
         except Exception as e:
-            print(f"{symbol:<10} ERROR: {e}")
+            print(f"{symbol:<10} ОШИБКА: {e}")
 
 # Использование
 await compare_symbol_margins(account, ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"])

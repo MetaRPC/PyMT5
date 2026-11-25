@@ -144,7 +144,7 @@ async def breakdown_sell():
         comment="Breakdown sell at 1.0825"
     )
 
-    print(f"SELL STOP order placed: #{ticket}")
+    print(f"Ордер SELL STOP размещён: #{ticket}")
 
 # Вывод:
 # SELL STOP order placed: #123456794
@@ -179,9 +179,9 @@ async def tiered_breakdown():
             comment=f"Breakdown {support}"
         )
         tickets.append(ticket)
-        print(f"SELL STOP at {stop_price}: #{ticket}")
+        print(f"SELL STOP по {stop_price}: #{ticket}")
 
-    print(f"Total breakdown orders: {len(tickets)}")
+    print(f"Всего ордеров разбивки: {len(tickets)}")
 ```
 
 ### Пример 3: Следование за трендом с SELL STOP
@@ -214,8 +214,8 @@ async def downtrend_following():
         comment="Downtrend confirmation"
     )
 
-    print(f"SELL STOP at {stop_price} (confirms downtrend)")
-    print(f"Order: #{ticket}")
+    print(f"SELL STOP по {stop_price} (подтверждает нисходящий тренд)")
+    print(f"Ордер: #{ticket}")
 ```
 
 ---

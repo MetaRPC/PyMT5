@@ -79,7 +79,7 @@ async def export_positions_to_csv(
                 total
             ])
 
-    print(f"[OK] Exported {len(data.history_positions)} positions to {filename}")
+    print(f"[OK] Экспортировано {len(data.history_positions)} позиций в {filename}")
 ```
 
 Этот пример демонстрирует полный сценарий экспорта данных на уровне пользователя, построенный поверх низкоуровневого метода.

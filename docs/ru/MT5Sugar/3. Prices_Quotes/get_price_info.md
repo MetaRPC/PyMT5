@@ -124,11 +124,11 @@ async def check_current_price():
     # Получаем полную информацию о цене
     price = await sugar.get_price_info()
 
-    print(f"Symbol: {price.symbol}")
+    print(f"Символ: {price.symbol}")
     print(f"BID: {price.bid}")
     print(f"ASK: {price.ask}")
     print(f"Spread: {price.spread}")
-    print(f"Time: {price.time}")
+    print(f"Время: {price.time}")
 
     await sugar.disconnect()
 
@@ -264,7 +264,7 @@ price = await sugar.get_price_info()
 
 # Проверяем, не слишком ли широкий спред
 if price.spread > 0.0005:  # 5 пунктов для EURUSD
-    print(f"Warning: Wide spread detected ({price.spread})")
+    print(f"Предупреждение: Обнаружен широкий spread ({price.spread})")
 ```
 
 **Совет 3: Сочетайте с информацией о символе**

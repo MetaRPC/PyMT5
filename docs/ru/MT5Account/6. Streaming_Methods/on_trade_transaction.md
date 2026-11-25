@@ -359,32 +359,32 @@ async def monitor_transactions():
             tx = tx_data.trade_transaction
 
             print(f"\n[TRANSACTION EVENT]")
-            print(f"   Type: {tx.type}")
-            print(f"   Symbol: {tx.symbol}")
-            print(f"   Order: #{tx.order_ticket}")
-            print(f"   Deal: #{tx.deal_ticket}")
-            print(f"   Position: #{tx.position_ticket}")
-            print(f"   Price: {tx.price}")
-            print(f"   Volume: {tx.volume}")
-            print(f"   Order state: {tx.order_state}")
+            print(f"   Тип: {tx.type}")
+            print(f"   Символ: {tx.symbol}")
+            print(f"   Ордер: #{tx.order_ticket}")
+            print(f"   Сделка: #{tx.deal_ticket}")
+            print(f"   Позиция: #{tx.position_ticket}")
+            print(f"   Цена: {tx.price}")
+            print(f"   Объём: {tx.volume}")
+            print(f"   Состояние ордера: {tx.order_state}")
 
             # Показываем запрос, если доступен
             if tx_data.trade_request and tx_data.trade_request.symbol:
                 req = tx_data.trade_request
-                print(f"\n   Request:")
-                print(f"     Symbol: {req.symbol}")
-                print(f"     Volume: {req.volume}")
-                print(f"     Price: {req.price}")
+                print(f"\n   Запрос:")
+                print(f"     Символ: {req.symbol}")
+                print(f"     Объём: {req.volume}")
+                print(f"     Цена: {req.price}")
 
             # Показываем результат, если доступен
             if tx_data.trade_result and tx_data.trade_result.trade_return_code != 0:
                 res = tx_data.trade_result
-                print(f"\n   Result:")
-                print(f"     Return code: {res.trade_return_code}")
-                print(f"     Comment: {res.broker_comment_to_operation}")
+                print(f"\n   Результат:")
+                print(f"     Код возврата: {res.trade_return_code}")
+                print(f"     Комментарий: {res.broker_comment_to_operation}")
 
     except KeyboardInterrupt:
-        print("\nStopping transaction monitor...")
+        print("\nОстановка монитора транзакций...")
 
     finally:
         await account.channel.close()
@@ -432,11 +432,11 @@ async def audit_log():
                 )
                 logfile.flush()
 
-                print(f"[{timestamp}] Logged transaction: "
-                      f"Order #{tx.order_ticket}, Deal #{tx.deal_ticket}")
+                print(f"[{timestamp}] Записана транзакция: "
+                      f"Ордер #{tx.order_ticket}, Сделка #{tx.deal_ticket}")
 
     except KeyboardInterrupt:
-        print("\nStopping audit log...")
+        print("\nОстановка журнала аудита...")
 
     finally:
         await account.channel.close()
@@ -479,15 +479,15 @@ async def track_order_lifecycle():
                     'volume': tx.volume
                 })
 
-                print(f"\n[LIFECYCLE] Order #{tx.order_ticket}:")
+                print(f"\n[LIFECYCLE] Ордер #{tx.order_ticket}:")
                 for i, state in enumerate(order_states[tx.order_ticket], 1):
-                    print(f"   {i}. State: {state['state']}, "
-                          f"Type: {state['type']}, "
-                          f"Price: {state['price']}")
+                    print(f"   {i}. Состояние: {state['state']}, "
+                          f"Тип: {state['type']}, "
+                          f"Цена: {state['price']}")
 
     except KeyboardInterrupt:
-        print("\nStopping lifecycle tracker...")
-        print(f"\nTracked {len(order_states)} orders")
+        print("\nОстановка трекера жизненного цикла...")
+        print(f"\nОтслежено ордеров: {len(order_states)}")
 
     finally:
         await account.channel.close()
@@ -523,22 +523,22 @@ async def monitor_failed_transactions():
                 tx = tx_data.trade_transaction
 
                 print(f"\n[FAILED TRANSACTION #{failed_count}]")
-                print(f"   Return code: {res.trade_return_code}")
-                print(f"   Comment: {res.broker_comment_to_operation}")
-                print(f"   Symbol: {tx.symbol}")
-                print(f"   Order: #{tx.order_ticket}")
-                print(f"   Requested volume: {tx.volume}")
-                print(f"   Price: {tx.price}")
+                print(f"   Код возврата: {res.trade_return_code}")
+                print(f"   Комментарий: {res.broker_comment_to_operation}")
+                print(f"   Символ: {tx.symbol}")
+                print(f"   Ордер: #{tx.order_ticket}")
+                print(f"   Запрошенный объём: {tx.volume}")
+                print(f"   Цена: {tx.price}")
 
                 if tx_data.trade_request:
                     req = tx_data.trade_request
-                    print(f"\n   Original request:")
-                    print(f"     Action: {req.action}")
-                    print(f"     Symbol: {req.symbol}")
-                    print(f"     Volume: {req.volume}")
+                    print(f"\n   Исходный запрос:")
+                    print(f"     Действие: {req.action}")
+                    print(f"     Символ: {req.symbol}")
+                    print(f"     Объём: {req.volume}")
 
     except KeyboardInterrupt:
-        print(f"\n\nStopping monitor. Total failed: {failed_count}")
+        print(f"\n\nОстановка монитора. Всего неудач: {failed_count}")
 
     finally:
         await account.channel.close()
@@ -604,21 +604,21 @@ async def collect_transaction_stats(duration_seconds=300):
 
         # Печатаем статистику
         print("\n" + "=" * 70)
-        print("TRANSACTION STATISTICS REPORT")
+        print("ОТЧЁТ ПО СТАТИСТИКЕ ТРАНЗАКЦИЙ")
         print("=" * 70)
-        print(f"Total transactions:  {stats['total_transactions']:>6,}")
-        print(f"Successful:          {stats['successful']:>6,}")
-        print(f"Failed:              {stats['failed']:>6,}")
+        print(f"Всего транзакций:  {stats['total_transactions']:>6,}")
+        print(f"Успешно:          {stats['successful']:>6,}")
+        print(f"Не удалось:              {stats['failed']:>6,}")
 
-        print("\nBy Type:")
+        print("\nПо типу:")
         for tx_type, count in sorted(stats['by_type'].items()):
-            print(f"  Type {tx_type}: {count:>6,}")
+            print(f"  Тип {tx_type}: {count:>6,}")
 
-        print("\nBy State:")
+        print("\nПо состоянию:")
         for state, count in sorted(stats['by_state'].items()):
-            print(f"  State {state}: {count:>6,}")
+            print(f"  Состояние {state}: {count:>6,}")
 
-        print("\nBy Symbol:")
+        print("\nПо символу:")
         for symbol, count in sorted(stats['by_symbol'].items(),
                                     key=lambda x: x[1], reverse=True)[:10]:
             print(f"  {symbol}: {count:>6,}")
@@ -685,30 +685,30 @@ async def trade_journal():
 
             # Отображаем запись
             print(f"\n{'=' * 70}")
-            print(f"JOURNAL ENTRY #{len(journal_entries)}")
+            print(f"ЗАПИСЬ ЖУРНАЛА #{len(journal_entries)}")
             print(f"{'=' * 70}")
-            print(f"Time:       {entry['timestamp'].strftime('%Y-%m-%d %H:%M:%S')}")
-            print(f"Symbol:     {entry['symbol']}")
-            print(f"Type:       {entry['type']}")
-            print(f"Order:      #{entry['order_ticket']}")
-            print(f"Deal:       #{entry['deal_ticket']}")
-            print(f"Position:   #{entry['position_ticket']}")
-            print(f"Price:      {entry['price']}")
-            print(f"Volume:     {entry['volume']}")
+            print(f"Время:       {entry['timestamp'].strftime('%Y-%m-%d %H:%M:%S')}")
+            print(f"Символ:     {entry['symbol']}")
+            print(f"Тип:       {entry['type']}")
+            print(f"Ордер:      #{entry['order_ticket']}")
+            print(f"Сделка:       #{entry['deal_ticket']}")
+            print(f"Позиция:   #{entry['position_ticket']}")
+            print(f"Цена:      {entry['price']}")
+            print(f"Объём:     {entry['volume']}")
             print(f"SL:         {entry['sl']}")
             print(f"TP:         {entry['tp']}")
-            print(f"State:      {entry['order_state']}")
+            print(f"Состояние:      {entry['order_state']}")
 
             if 'balance' in entry:
-                print(f"Balance:    ${entry['balance']:.2f}")
-                print(f"Equity:     ${entry['equity']:.2f}")
+                print(f"Баланс:    ${entry['balance']:.2f}")
+                print(f"Эквити:     ${entry['equity']:.2f}")
 
             # Периодически сохраняем журнал
             if len(journal_entries) % 10 == 0:
-                print(f"\n[SAVED] {len(journal_entries)} entries to journal")
+                print(f"\n[SAVED] {len(journal_entries)} записей в журнал")
 
     except KeyboardInterrupt:
-        print(f"\n\nStopping journal. Total entries: {len(journal_entries)}")
+        print(f"\n\nОстановка журнала. Всего записей: {len(journal_entries)}")
 
         # Экспортируем журнал
         with open('trade_journal.txt', 'w') as f:
@@ -722,7 +722,7 @@ async def trade_journal():
                 f.write(f"  Price: {entry['price']}\n")
                 f.write("\n")
 
-        print(f"Journal exported to trade_journal.txt")
+        print(f"Журнал экспортирован в trade_journal.txt")
 
     finally:
         await account.channel.close()

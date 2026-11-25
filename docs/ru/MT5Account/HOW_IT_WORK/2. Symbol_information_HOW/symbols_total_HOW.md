@@ -46,8 +46,8 @@ async def calculate_mw_usage(account: MT5Account) -> dict:
         "usage_percent": usage_pct
     }
 
-    print(f"Market Watch Usage:")
-    print(f"  Using {used} of {total} symbols ({usage_pct:.1f}%)")
+    print(f"Использование Market Watch:")
+    print(f"  Используется {used} из {total} символов ({usage_pct:.1f}%)")
 
     return result
 ```

@@ -115,11 +115,11 @@ async def symbol_profit():
     eurusd_profit = await sugar.get_profit_by_symbol("EURUSD")
 
     if eurusd_profit > 0:
-        print(f"EURUSD profit: ${eurusd_profit:.2f}")
+        print(f"Прибыль EURUSD: ${eurusd_profit:.2f}")
     elif eurusd_profit < 0:
-        print(f"EURUSD loss: ${abs(eurusd_profit):.2f}")
+        print(f"Убыток EURUSD: ${abs(eurusd_profit):.2f}")
     else:
-        print("EURUSD breakeven or no positions")
+        print("EURUSD в безубытке или нет позиций")
 ```
 
 ### Пример 2: Сравнение результативности символов
@@ -138,7 +138,7 @@ async def compare_symbols():
 
     symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
-    print("Symbol Performance:")
+    print("Результаты по символу:")
     for symbol in symbols:
         profit = await sugar.get_profit_by_symbol(symbol)
 
@@ -146,7 +146,7 @@ async def compare_symbols():
             status = "profit" if profit > 0 else "loss"
             print(f"  {symbol}: ${profit:+.2f} ({status})")
         else:
-            print(f"  {symbol}: no positions")
+            print(f"  {symbol}: нет позиций")
 ```
 
 ### Пример 3: Стоп-лосс для конкретного символа
@@ -171,7 +171,7 @@ async def symbol_stop_loss():
     # Открыть позиции EURUSD
     await sugar.buy_market(symbol, volume=0.1)
 
-    print(f"Monitoring {symbol} for max loss ${max_loss}...")
+    print(f"Мониторинг {symbol} до макс. убытка ${max_loss}...")
 
     while True:
         profit = await sugar.get_profit_by_symbol(symbol)
@@ -179,11 +179,11 @@ async def symbol_stop_loss():
         print(f"{symbol} P&L: ${profit:.2f}")
 
         if profit <= max_loss:
-            print(f"Max loss reached, closing all {symbol} positions")
+            print(f"Достигнут макс. убыток, закрытие всех позиций {symbol}")
 
             # Закрыть все позиции по символу
             closed = await sugar.close_all_positions(symbol=symbol)
-            print(f"Closed {closed} {symbol} positions")
+            print(f"Закрыто {closed} позиций {symbol}")
             break
 
         await asyncio.sleep(5)
@@ -211,7 +211,7 @@ profit = await sugar.get_profit_by_symbol("EURUSD")
 profit = await sugar.get_profit_by_symbol("EURUSD")
 
 if profit:  # 0.0 — ложное значение
-    print("Have profit/loss")
+    print("Есть прибыль/убыток")
 ```
 
 **Решение:** Сравнивайте явно
@@ -221,7 +221,7 @@ profit = await sugar.get_profit_by_symbol("EURUSD")
 if profit != 0.0:
     print(f"EURUSD P&L: ${profit:.2f}")
 else:
-    print("EURUSD flat or no positions")
+    print("EURUSD без позиций или нет позиций")
 ```
 
 **Ошибка 3: Непроверка наличия позиций**
@@ -239,9 +239,9 @@ count = await sugar.count_open_positions("XAUUSD")
 
 if count > 0:
     profit = await sugar.get_profit_by_symbol("XAUUSD")
-    print(f"XAUUSD {count} positions: ${profit:.2f}")
+    print(f"XAUUSD {count} позиций: ${profit:.2f}")
 else:
-    print("No XAUUSD positions")
+    print("Нет позиций XAUUSD")
 ```
 
 ---
@@ -262,8 +262,8 @@ for symbol in symbols:
 best_symbol = max(profits, key=profits.get)
 worst_symbol = min(profits, key=profits.get)
 
-print(f"Best: {best_symbol} (${profits[best_symbol]:.2f})")
-print(f"Worst: {worst_symbol} (${profits[worst_symbol]:.2f})")
+print(f"Лучший: {best_symbol} (${profits[best_symbol]:.2f})")
+print(f"Худший: {worst_symbol} (${profits[worst_symbol]:.2f})")
 ```
 
 **Совет 2: Экспозиция по символу вместе с P&L**
@@ -285,7 +285,7 @@ async def symbol_exposure(sugar, symbol):
 
 # Использование
 exposure = await symbol_exposure(sugar, "EURUSD")
-print(f"{exposure['symbol']}: {exposure['count']} pos, "
+print(f"{exposure['symbol']}: {exposure['count']} поз., "
       f"{exposure['volume']} lots, ${exposure['profit']:.2f}")
 ```
 
@@ -301,7 +301,7 @@ async def close_losing_symbols(sugar, max_loss=-20.0):
 
         if profit < max_loss:
             closed = await sugar.close_all_positions(symbol=symbol)
-            print(f"Closed {closed} {symbol} positions (loss: ${profit:.2f})")
+            print(f"Закрыто {closed} позиций {symbol} (убыток: ${profit:.2f})")
 ```
 
 ---

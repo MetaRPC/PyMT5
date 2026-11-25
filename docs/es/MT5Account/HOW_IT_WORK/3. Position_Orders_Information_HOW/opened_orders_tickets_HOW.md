@@ -1,21 +1,21 @@
-## opened_orders_tickets — How it works
+## opened_orders_tickets — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `opened_orders_tickets()` to track **changes in the trading account state by identifiers (ticket IDs)**.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `opened_orders_tickets()` para seguir **los cambios en el estado de la cuenta mediante identificadores (tickets)**.
 
-Unlike `opened_orders()`, which returns detailed information, this method is designed for **lightweight change monitoring**:
+A diferencia de `opened_orders()`, que devuelve información detallada, este método está pensado para una **supervisión ligera de los cambios**:
 
-* appearance of new orders or positions
-* closing of existing ones
+* aparición de órdenes o posiciones nuevas;
+* cierre de las que ya existían.
 
-It is especially useful for background monitoring and reactive logic.
+Es especialmente útil para la supervisión en segundo plano y la lógica reactiva.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def opened_orders_tickets(
@@ -24,16 +24,16 @@ async def opened_orders_tickets(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous and called with `await`
-* does not accept filtering parameters
-* returns only identifiers (tickets)
-* does not contain detailed information about orders or positions
+* El método es asíncrono y se llama con `await`.
+* No acepta parámetros de filtrado.
+* Devuelve solo identificadores (tickets).
+* No incluye información detallada de las órdenes ni de las posiciones.
 
 ---
 
-## 🧩 Code Example — Monitoring Changes by Tickets
+## 🧩 Ejemplo de código — Supervisar los cambios mediante tickets
 
 ```python
 async def monitor_tickets(account: MT5Account, interval: float = 5.0):
@@ -52,9 +52,9 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
                 closed = previous_tickets - current_tickets
 
                 for ticket in new:
-                    print(f"[+] New ticket: #{ticket}")
+                    print(f"[+] Ticket nuevo: #{ticket}")
                 for ticket in closed:
-                    print(f"[-] Closed ticket: #{ticket}")
+                    print(f"[-] Ticket cerrado: #{ticket}")
 
             previous_tickets = current_tickets
 
@@ -64,44 +64,41 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
         await asyncio.sleep(interval)
 ```
 
-This example implements a simple observation loop for tracking trading state changes.
+Este ejemplo implementa un bucle de observación sencillo para seguir los cambios en el estado de trading.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Storing Previous State
+### 1️⃣ Guardar el estado anterior
 
 ```python
 previous_tickets = set()
 ```
 
-* `set` is used for fast comparison
-* it stores tickets from the previous iteration
+* Se utiliza un `set` para comparar los valores rápidamente.
+* Aquí se guardan los tickets de la iteración anterior.
 
 ---
 
-### 2️⃣ Getting the Current Ticket List
+### 2️⃣ Obtener la lista actual de tickets
 
 ```python
 data = await account.opened_orders_tickets()
 ```
 
-At this step:
+En este paso se realiza una llamada asíncrona y el servidor devuelve:
 
-* one asynchronous call is performed
-* the server returns:
+* `opened_orders_tickets`;
+* `opened_position_tickets`.
 
-  * `opened_orders_tickets`
-  * `opened_position_tickets`
-
-These are two independent lists of numeric identifiers.
+Son dos listas independientes de identificadores numéricos.
 
 ---
 
-### 3️⃣ Merging Orders and Positions
+### 3️⃣ Combinar las órdenes y las posiciones
 
 ```python
 current_tickets = set(
@@ -109,77 +106,59 @@ current_tickets = set(
 )
 ```
 
-Here:
-
-* lists are merged
-* converted into a `set`
-* the current state of account tickets is formed
+Las listas se combinan y se convierten en un `set` para formar el estado actual de los tickets de la cuenta.
 
 ---
 
-### 4️⃣ Comparing States
+### 4️⃣ Comparar los estados
 
 ```python
 new = current_tickets - previous_tickets
 closed = previous_tickets - current_tickets
 ```
 
-Standard set operation logic is used:
+Se utilizan operaciones habituales entre conjuntos:
 
-* `new` — tickets that appeared since the last poll
-* `closed` — tickets that have disappeared
+* `new`: tickets que aparecieron desde la última consulta;
+* `closed`: tickets que ya no aparecen.
 
 ---
 
-### 5️⃣ Reacting to Changes
+### 5️⃣ Reaccionar a los cambios
 
 ```python
 for ticket in new:
-    print(f"[+] New ticket: #{ticket}")
+    print(f"[+] Ticket nuevo: #{ticket}")
 ```
 
-User code:
+El código de la aplicación decide cómo reaccionar: puede registrar el cambio, actualizar la interfaz o activar otra lógica.
 
-* decides on its own how to react
-* can log, update UI, trigger logic
-
-The API method does not interpret changes.
+El método de la API no interpreta los cambios.
 
 ---
 
-### 6️⃣ Updating State
+### 6️⃣ Actualizar el estado
 
 ```python
 previous_tickets = current_tickets
 ```
 
-The current state is saved for the next loop iteration.
+El estado actual se guarda para compararlo en la siguiente iteración del bucle.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`opened_orders_tickets()`** devuelve únicamente los identificadores de órdenes y posiciones. No incluye precios, volúmenes ni beneficios, y tampoco sigue los cambios a lo largo del tiempo.
 
-**`opened_orders_tickets()`**:
-
-* returns only order and position identifiers
-* does not contain prices, volumes, or profit
-* does not track changes over time
-
-**`monitor_tickets()`**:
-
-* implements the polling loop
-* compares states
-* determines what appeared and what disappeared
-* makes decisions
+**`monitor_tickets()`** implementa el bucle de consulta, compara los estados, determina qué apareció o desapareció y toma las decisiones correspondientes.
 
 ---
 
-## Summary
+## Resumen
 
-This example demonstrates the pattern of **lightweight state monitoring**:
+Este ejemplo muestra el patrón de **supervisión ligera del estado**:
 
-> **get identifiers → compare states → react to changes**
+> **obtener identificadores → comparar estados → reaccionar a los cambios**
 
-The `opened_orders_tickets()` method provides the minimum set of data for tracking changes, while all monitoring and interpretation logic is implemented on the user code side.
+`opened_orders_tickets()` proporciona los datos mínimos para seguir los cambios; el código de la aplicación implementa la supervisión y la interpretación.

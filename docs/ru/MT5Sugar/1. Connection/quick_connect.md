@@ -134,12 +134,12 @@ async def connect_simple():
     # Подключиться к демо-кластеру FxPro
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    print("Connected successfully")
+    print("Подключение выполнено успешно")
 
     # Проверить подключение
     if sugar.is_connected():
         balance = await sugar.get_balance()
-        print(f"Balance: ${balance}")
+        print(f"Баланс: ${balance}")
 ```
 
 ### Пример 2: Подключение с пользовательским тайм-аутом
@@ -160,7 +160,7 @@ async def connect_custom_timeout():
         timeout_seconds=60
     )
 
-    print("Connected")
+    print("Подключено")
 ```
 
 ### Пример 3: Автоматическое переподключение при сбое
@@ -182,27 +182,27 @@ async def connect_with_retry():
 
     for attempt in range(1, max_retries + 1):
         try:
-            print(f"Connection attempt {attempt}/{max_retries}...")
+            print(f"Попытка подключения {attempt}/{max_retries}...")
 
             await sugar.quick_connect(cluster)
 
-            print("Connected successfully")
+            print("Подключение выполнено успешно")
             break
 
         except Exception as e:
-            print(f"Attempt {attempt} failed: {e}")
+            print(f"Попытка {attempt} не удалась: {e}")
 
             if attempt < max_retries:
                 wait_time = attempt * 2  # 2, 4, 6 секунд
-                print(f"Retrying in {wait_time} seconds...")
+                print(f"Повтор через {wait_time} секунд...")
                 await asyncio.sleep(wait_time)
             else:
-                print("All connection attempts failed")
+                print("Все попытки подключения не удались")
                 raise
 
     # Проверить подключение
     if await sugar.ping():
-        print("Server is responsive")
+        print("Сервер отвечает")
 ```
 
 ---
@@ -258,9 +258,9 @@ await sugar.quick_connect("FxPro-MT5 Demo")
 ```python
 try:
     await sugar.quick_connect("FxPro-MT5 Demo")
-    print("Connected")
+    print("Подключено")
 except Exception as e:
-    print(f"Connection failed: {e}")
+    print(f"Ошибка подключения: {e}")
     # Обработать корректно
 ```
 
@@ -288,14 +288,14 @@ await sugar.quick_connect("FxPro-MT5 Demo")
 assert sugar.is_connected(), "Channel not connected"
 assert await sugar.ping(), "Server not responding"
 
-print("Fully connected and verified")
+print("Полностью подключено и проверено")
 ```
 
 **Совет 3: Переключение между демо и реальным счётом**
 ```python
 # Подключиться к демо
 await sugar.quick_connect("FxPro-MT5 Demo")
-print("Trading on DEMO")
+print("Торговля на DEMO")
 
 # Позже: переключиться на реальный (при использовании другого счёта)
 # Примечание: нужно создать новый MT5Account с реальными учётными данными
@@ -319,11 +319,11 @@ async def trade_session():
 
         # Выполнить торговые операции
         balance = await sugar.get_balance()
-        print(f"Balance: ${balance}")
+        print(f"Баланс: ${balance}")
 
     finally:
         # Очистка при необходимости
-        print("Session ended")
+        print("Сессия завершена")
 ```
 
 ---

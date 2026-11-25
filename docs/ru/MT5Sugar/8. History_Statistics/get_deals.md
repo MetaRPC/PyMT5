@@ -158,11 +158,11 @@ async def todays_deals():
     deals = await sugar.get_deals(Period.TODAY)
     # Или: deals = await sugar.get_deals_today()
 
-    print(f"Today's deals: {len(deals)}")
+    print(f"Сделки за сегодня: {len(deals)}")
 
     for deal in deals:
         print(f"#{deal.ticket}: {deal.symbol} {deal.volume} lots, "
-              f"Profit: ${deal.profit:.2f}")
+              f"Прибыль: ${deal.profit:.2f}")
 
 # Вывод:
 # Today's deals: 5
@@ -198,10 +198,10 @@ async def weekly_performance():
 
         total_profit = sum(d.profit for d in deals)
 
-        print(f"This Week's Performance:")
-        print(f"  Total trades: {total_trades}")
-        print(f"  Win rate: {win_rate:.1f}%")
-        print(f"  Total P&L: ${total_profit:.2f}")
+        print(f"Результаты за эту неделю:")
+        print(f"  Всего сделок: {total_trades}")
+        print(f"  Винрейт: {win_rate:.1f}%")
+        print(f"  Общий P&L: ${total_profit:.2f}")
 ```
 
 ### Пример 3: Анализ произвольного диапазона дат
@@ -235,10 +235,10 @@ async def january_analysis():
     for deal in deals:
         by_symbol[deal.symbol].append(deal)
 
-    print("January 2024 by Symbol:")
+    print("Январь 2024 по символам:")
     for symbol, symbol_deals in by_symbol.items():
         profit = sum(d.profit for d in symbol_deals)
-        print(f"  {symbol}: {len(symbol_deals)} trades, ${profit:.2f}")
+        print(f"  {symbol}: {len(symbol_deals)} сделок, ${profit:.2f}")
 ```
 
 ---
@@ -277,7 +277,7 @@ deals = await sugar.get_deals_today()
 if deals:
     first_deal = deals[0]
 else:
-    print("No deals today")
+    print("Сегодня нет сделок")
 ```
 
 **Ошибка 3: Превышение лимита в 10 000 позиций**
@@ -325,7 +325,7 @@ if deals:
     losers = [d for d in deals if d.profit < 0]
 
     win_rate = (len(winners) / len(deals)) * 100
-    print(f"Win rate: {win_rate:.1f}%")
+    print(f"Винрейт: {win_rate:.1f}%")
 ```
 
 **Совет 2: Найти лучшую/худшую сделку**
@@ -336,8 +336,8 @@ if deals:
     best = max(deals, key=lambda d: d.profit)
     worst = min(deals, key=lambda d: d.profit)
 
-    print(f"Best trade: #{best.ticket} ${best.profit:.2f}")
-    print(f"Worst trade: #{worst.ticket} ${worst.profit:.2f}")
+    print(f"Лучшая сделка: #{best.ticket} ${best.profit:.2f}")
+    print(f"Худшая сделка: #{worst.ticket} ${worst.profit:.2f}")
 ```
 
 **Совет 3: Средняя прибыль на сделку**
@@ -348,7 +348,7 @@ if deals:
     total_profit = sum(d.profit for d in deals)
     avg_profit = total_profit / len(deals)
 
-    print(f"Average per trade: ${avg_profit:.2f}")
+    print(f"В среднем на сделку: ${avg_profit:.2f}")
 ```
 
 ---

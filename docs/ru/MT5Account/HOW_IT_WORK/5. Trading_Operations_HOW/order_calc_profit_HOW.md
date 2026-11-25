@@ -85,10 +85,10 @@ async def calc_risk_reward():
         rr_ratio = reward / risk
 
         print(f"[RISK/REWARD ANALYSIS]")
-        print(f"  Entry: {entry}")
-        print(f"  SL: {stop_loss} (Risk: ${risk:.2f})")
-        print(f"  TP: {take_profit} (Reward: ${reward:.2f})")
-        print(f"  R:R Ratio: 1:{rr_ratio:.2f}")
+        print(f"  Вход: {entry}")
+        print(f"  SL: {stop_loss} (Риск: ${risk:.2f})")
+        print(f"  TP: {take_profit} (Вознаграждение: ${reward:.2f})")
+        print(f"  Соотношение риск/прибыль: 1:{rr_ratio:.2f}")
 
     finally:
         await account.channel.close()
@@ -217,10 +217,10 @@ API не участвует в этом шаге — это чистая биз�
 
 ```python
 print(f"[RISK/REWARD ANALYSIS]")
-print(f"  Entry: {entry}")
-print(f"  SL: {stop_loss} (Risk: ${risk:.2f})")
-print(f"  TP: {take_profit} (Reward: ${reward:.2f})")
-print(f"  R:R Ratio: 1:{rr_ratio:.2f}")
+print(f"  Вход: {entry}")
+print(f"  SL: {stop_loss} (Риск: ${risk:.2f})")
+print(f"  TP: {take_profit} (Вознаграждение: ${reward:.2f})")
+print(f"  Соотношение риск/прибыль: 1:{rr_ratio:.2f}")
 ```
 
 Пример вывода:

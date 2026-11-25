@@ -43,10 +43,10 @@ async def verify_server_connection(account: MT5Account, expected_server: str) ->
     )
 
     if server.lower() != expected_server.lower():
-        print(f"[WARNING] Connected to {server}, expected {expected_server}")
+        print(f"[WARNING] Подключено к {server}, ожидался {expected_server}")
         return False
 
-    print(f"[OK] Confirmed: Connected to {server}")
+    print(f"[OK] Подтверждено: подключено к {server}")
     return True
 ```
 
@@ -103,7 +103,7 @@ if server.lower() != expected_server.lower():
 ### 3️⃣ Реакция на результат проверки
 
 ```python
-print(f"[WARNING] Connected to {server}, expected {expected_server}")
+print(f"[WARNING] Подключено к {server}, ожидался {expected_server}")
 return False
 ```
 
@@ -120,7 +120,7 @@ return False
 ---
 
 ```python
-print(f"[OK] Confirmed: Connected to {server}")
+print(f"[OK] Подтверждено: подключено к {server}")
 return True
 ```
 

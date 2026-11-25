@@ -1,16 +1,16 @@
-# Get Account Info (`get_account_info`)
+# Obtener toda la información de la cuenta (`get_account_info`)
 
-> **Sugar method:** Returns complete account information as structured dataclass.
+> **Método Sugar:** devuelve la información completa de la cuenta en un objeto dataclass estructurado.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.get_account_info()`
-* **Returns:** `AccountInfo` dataclass with 10 fields
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.get_account_info()`
+* **Devuelve:** un dataclass `AccountInfo` con 10 campos.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def get_account_info(self) -> AccountInfo
@@ -18,60 +18,60 @@ async def get_account_info(self) -> AccountInfo
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ Entrada y salida
 
-| Input | Type | Description |
-|-------|------|-------------|
-| *None* | - | No parameters required |
+| Entrada | Tipo | Descripción |
+|---------|------|-------------|
+| *Ninguna* | — | No se requieren parámetros. |
 
-| Output | Type | Description |
+| Salida | Tipo | Descripción |
 |--------|------|-------------|
-| `AccountInfo` | `dataclass` | Complete account information |
+| `AccountInfo` | `dataclass` | Información completa de la cuenta. |
 
-**AccountInfo fields:**
+**Campos de `AccountInfo`:**
 
-- `login` (int) - Account number
-- `balance` (float) - Account balance
-- `equity` (float) - Current equity
-- `profit` (float) - Floating P/L
-- `margin` (float) - Used margin
-- `free_margin` (float) - Free margin
-- `margin_level` (float) - Margin level %
-- `leverage` (int) - Account leverage
-- `currency` (str) - Account currency
-- `company` (str) - Broker name
-
----
-
-## 🏛️ Essentials
-
-* **What it is:** Single method to get ALL account data at once.
-* **Why you need it:** More efficient than calling 10+ separate methods.
-* **Advantage:** One API call instead of multiple requests.
+- `login` (`int`): número de cuenta.
+- `balance` (`float`): balance de la cuenta.
+- `equity` (`float`): capital actual.
+- `profit` (`float`): beneficio o pérdida flotante.
+- `margin` (`float`): margen utilizado.
+- `free_margin` (`float`): margen libre.
+- `margin_level` (`float`): nivel de margen, en porcentaje.
+- `leverage` (`int`): apalancamiento de la cuenta.
+- `currency` (`str`): divisa de la cuenta.
+- `company` (`str`): nombre del bróker.
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ Conceptos básicos
+
+* **Qué es:** un método para obtener de una vez todos los datos de la cuenta.
+* **Para qué sirve:** evita tener que llamar a más de 10 métodos por separado.
+* **Ventaja:** una llamada al método Sugar; internamente se realizan varias solicitudes gRPC.
+
+---
+
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.get_account_info()
-    ↓ calls
+    ↓ llama a
 MT5Service.get_account_summary()
-    ↓ calls multiple
+    ↓ realiza varias solicitudes
 MT5Account.account_summary() + account_info_double() × 4
-    ↓ gRPC protobuf (5 calls internally)
+    ↓ 5 llamadas gRPC protobuf en total
 AccountHelperService + AccountInformationService
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**What happens:**
+**Qué ocurre:**
 
-1. **Sugar Layer:** Calls service, wraps result in AccountInfo dataclass
-2. **Service Layer:** Makes 5 internal gRPC calls, returns AccountSummary
-3. **Account Layer:** Combines account_summary() + 4 account_info_double() calls
-4. **Result:** Complete account snapshot in one dataclass
+1. **Capa Sugar:** llama al servicio y convierte el resultado en un dataclass `AccountInfo`.
+2. **Capa Service:** realiza 5 llamadas gRPC internas y devuelve un `AccountSummary`.
+3. **Capa Account:** combina `account_summary()` con 4 llamadas a `account_info_double()`.
+4. **Resultado:** una instantánea completa de la cuenta en un dataclass.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:2031`
 - Service: `src/pymt5/mt5_service.py:254`
@@ -79,43 +79,37 @@ AccountHelperService + AccountInformationService
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Account dashboard** - Display all account metrics
-
-**Risk checks** - Verify multiple parameters at once
-
-**Logging** - Record complete account state
-
-**Decision making** - Access all data for trading logic
-
-**Efficiency** - Replace multiple individual calls
+- **Panel de cuenta:** mostrar todas las métricas de la cuenta.
+- **Comprobaciones de riesgo:** verificar varios parámetros a la vez.
+- **Registro:** guardar el estado completo de la cuenta.
+- **Toma de decisiones:** acceder a todos los datos necesarios para la lógica de trading.
+- **Eficiencia del código:** sustituir varias llamadas individuales por una llamada al método Sugar.
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 Ejemplos de uso
 
-### 1) Get all account data at once
+### 1) Obtener todos los datos de la cuenta
 
 ```python
 info = await sugar.get_account_info()
 
-print(f"Account:      {info.login}")
-print(f"Balance:      ${info.balance:.2f}")
-print(f"Equity:       ${info.equity:.2f}")
-print(f"Profit:       ${info.profit:+.2f}")
-print(f"Free Margin:  ${info.free_margin:.2f}")
-print(f"Margin Level: {info.margin_level:.2f}%")
-print(f"Leverage:     1:{info.leverage}")
-print(f"Currency:     {info.currency}")
+print(f"Cuenta:            {info.login}")
+print(f"Balance:           ${info.balance:.2f}")
+print(f"Capital:           ${info.equity:.2f}")
+print(f"Beneficio:         ${info.profit:+.2f}")
+print(f"Margen libre:      ${info.free_margin:.2f}")
+print(f"Nivel de margen:   {info.margin_level:.2f}%")
+print(f"Apalancamiento:    1:{info.leverage}")
+print(f"Divisa:            {info.currency}")
 ```
 
----
-
-### 2) Efficient vs inefficient approach
+### 2) Enfoque eficiente frente a uno ineficiente
 
 ```python
-# INEFFICIENT - 6 separate calls
+# INEFICIENTE: 6 llamadas separadas
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 margin = await sugar.get_margin()
@@ -123,125 +117,119 @@ free_margin = await sugar.get_free_margin()
 margin_level = await sugar.get_margin_level()
 profit = await sugar.get_floating_profit()
 
-# EFFICIENT - 1 call gets everything
+# MÁS SENCILLO: una llamada al método Sugar obtiene todos los campos
+# (internamente se realizan varias llamadas gRPC)
 info = await sugar.get_account_info()
-# Access: info.balance, info.equity, info.margin, etc.
+# Acceder a: info.balance, info.equity, info.margin, etc.
 ```
 
----
-
-### 3) Complete account health check
+### 3) Comprobación completa del estado de la cuenta
 
 ```python
 info = await sugar.get_account_info()
 
 print("=" * 50)
-print("ACCOUNT HEALTH REPORT")
+print("INFORME DEL ESTADO DE LA CUENTA")
 print("=" * 50)
-print(f"Broker:        {info.company}")
-print(f"Account:       {info.login}")
-print(f"Currency:      {info.currency}")
-print(f"Leverage:      1:{info.leverage}")
+print(f"Bróker:          {info.company}")
+print(f"Cuenta:          {info.login}")
+print(f"Divisa:          {info.currency}")
+print(f"Apalancamiento:  1:{info.leverage}")
 print("-" * 50)
-print(f"Balance:       ${info.balance:>12,.2f}")
-print(f"Equity:        ${info.equity:>12,.2f}")
-print(f"Profit/Loss:   ${info.profit:>12,.2f}")
+print(f"Balance:         ${info.balance:>12,.2f}")
+print(f"Capital:         ${info.equity:>12,.2f}")
+print(f"Beneficio/Pérdida: ${info.profit:>10,.2f}")
 print("-" * 50)
-print(f"Used Margin:   ${info.margin:>12,.2f}")
-print(f"Free Margin:   ${info.free_margin:>12,.2f}")
-print(f"Margin Level:  {info.margin_level:>11.2f}%")
+print(f"Margen utilizado: ${info.margin:>11,.2f}")
+print(f"Margen libre:     ${info.free_margin:>11,.2f}")
+print(f"Nivel de margen:  {info.margin_level:>10.2f}%")
 print("=" * 50)
 
-# Health assessment
+# Evaluar el estado de la cuenta
 if info.margin_level < 100:
-    status = "CRITICAL"
+    status = "CRÍTICO"
 elif info.margin_level < 200:
-    status = "WARNING"
+    status = "ADVERTENCIA"
 elif info.free_margin < 100:
-    status = "LOW MARGIN"
+    status = "MARGEN BAJO"
 else:
-    status = "HEALTHY"
+    status = "SALUDABLE"
 
-print(f"Status: {status}")
+print(f"Estado: {status}")
 ```
 
 ---
 
-## Related Methods
+## Métodos relacionados
 
-**Individual getters (less efficient):**
+**Métodos para obtener datos individuales (menos eficientes si se necesitan muchos campos):**
 
-* `get_balance()` - Just balance
-* `get_equity()` - Just equity
-* `get_margin()` - Just margin
-* `get_free_margin()` - Just free margin
-* `get_margin_level()` - Just margin level
-* `get_floating_profit()` - Just floating P/L
+* `get_balance()`: solo el balance.
+* `get_equity()`: solo el capital.
+* `get_margin()`: solo el margen utilizado.
+* `get_free_margin()`: solo el margen libre.
+* `get_margin_level()`: solo el nivel de margen.
+* `get_floating_profit()`: solo el beneficio o la pérdida flotante.
 
-**Best practice:**
+**Práctica recomendada:**
 
 ```python
-# If you need 1-2 values:
+# Si necesitas 1 o 2 valores:
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 
-# If you need 3+ values:
+# Si necesitas 3 valores o más:
 info = await sugar.get_account_info()
-# Use info.balance, info.equity, info.margin, etc.
+# Utiliza info.balance, info.equity, info.margin, etc.
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-### 1) Making multiple calls when one is enough
+### 1) Hacer varias llamadas cuando basta con una llamada al método Sugar
 
 ```python
-# WRONG - wasteful
+# INEFICIENTE: se solicitan varios campos por separado
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 margin = await sugar.get_margin()
 free_margin = await sugar.get_free_margin()
-# 4 separate gRPC roundtrips!
+# 4 recorridos gRPC independientes
 
-# CORRECT - efficient
+# MÁS SENCILLO: una llamada al método Sugar devuelve todos los campos
 info = await sugar.get_account_info()
-# 1 call, access all fields
+# Varias solicitudes gRPC se ejecutan internamente
 ```
 
-### 2) Not using dataclass properly
+### 2) No aprovechar el dataclass
 
 ```python
-# WRONG - recreating what's already there
+# INNECESARIO: copiar los campos a variables propias
 info = await sugar.get_account_info()
 my_balance = info.balance
 my_equity = info.equity
-# Just use info directly!
 
-# CORRECT - use dataclass as-is
+# Puedes utilizar directamente el objeto
 info = await sugar.get_account_info()
 print(f"Balance: ${info.balance:.2f}")
-print(f"Equity: ${info.equity:.2f}")
+print(f"Capital: ${info.equity:.2f}")
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-1. **Use for dashboards** - Perfect for displaying complete account state
-
-2. **Cache for efficiency** - If you need multiple fields, call once and reuse
-
-3. **Dataclass benefits** - Type hints, auto-completion in IDE
-
-4. **Check margin health** - Use `margin_level` and `free_margin` for risk monitoring
-
-5. **Single call advantage** - More efficient than multiple individual method calls
+1. **Utilízalo en paneles:** resulta práctico para mostrar el estado completo de la cuenta.
+2. **Reutiliza el resultado:** si necesitas varios campos, llama al método una vez y aprovecha el objeto.
+3. **Ventajas del dataclass:** incluye anotaciones de tipo y facilita el autocompletado del IDE.
+4. **Vigila el margen:** utiliza `margin_level` y `free_margin` para supervisar el riesgo.
+5. **Una llamada de alto nivel:** es más cómoda que varias llamadas a métodos individuales, aunque por debajo se ejecuten varias llamadas gRPC.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_balance](get_balance.md) - Get current account balance
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
-- [get_margin](get_margin.md) - Get used margin
+- [get_balance](get_balance.md): obtener el balance actual.
+- [get_equity](get_equity.md): obtener el capital (balance más P/L flotante).
+- [get_margin](get_margin.md): obtener el margen utilizado.

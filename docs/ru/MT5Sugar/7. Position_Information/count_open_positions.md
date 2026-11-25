@@ -114,7 +114,7 @@ async def check_count():
 
     # Подсчитать все позиции
     total = await sugar.count_open_positions()
-    print(f"Total open positions: {total}")
+    print(f"Всего открытых позиций: {total}")
 
     # Подсчитать по символу
     eurusd_count = await sugar.count_open_positions("EURUSD")
@@ -145,9 +145,9 @@ async def limit_positions():
 
     if current_count < max_positions:
         ticket = await sugar.buy_market(volume=0.1)
-        print(f"Opened position #{ticket} ({current_count + 1}/{max_positions})")
+        print(f"Открыта позиция #{ticket} ({current_count + 1}/{max_positions})")
     else:
-        print(f"Maximum positions reached ({max_positions})")
+        print(f"Достигнут максимум позиций ({max_positions})")
 ```
 
 ### Пример 3: Лимиты по конкретному символу
@@ -172,9 +172,9 @@ async def symbol_limits():
 
     if eurusd_count < max_per_symbol:
         ticket = await sugar.buy_market(symbol, volume=0.1)
-        print(f"Opened {symbol} position ({eurusd_count + 1}/{max_per_symbol})")
+        print(f"Открыта позиция {symbol} ({eurusd_count + 1}/{max_per_symbol})")
     else:
-        print(f"Max {symbol} positions reached")
+        print(f"Достигнут максимум позиций {symbol}")
 ```
 
 ---
@@ -199,17 +199,17 @@ count = await sugar.count_open_positions("EURUSD")
 count = await sugar.count_open_positions()
 
 if count:  # Это работает (0 — ложное значение)
-    print("Have positions")
+    print("Есть позиции")
 ```
 
 **Решение:** Сравнивайте явно или используйте истинность
 ```python
 # Оба варианта работают
 if count > 0:
-    print("Have positions")
+    print("Есть позиции")
 
 if count:
-    print("Have positions")
+    print("Есть позиции")
 ```
 
 **Ошибка 3: Отсутствие кэширования количества**
@@ -246,7 +246,7 @@ async def get_remaining_capacity(sugar, max_positions=10):
 
 # Использование
 remaining = await get_remaining_capacity(sugar)
-print(f"Can open {remaining} more positions")
+print(f"Можно открыть ещё {remaining} позиций")
 ```
 
 **Совет 2: Анализ распределения по символам**
@@ -257,7 +257,7 @@ symbols = set(p.symbol for p in all_positions)
 
 for symbol in symbols:
     count = await sugar.count_open_positions(symbol)
-    print(f"{symbol}: {count} positions")
+    print(f"{symbol}: {count} позиций")
 ```
 
 **Совет 3: Ожидание, пока количество достигнет цели**
@@ -270,10 +270,10 @@ async def wait_for_fills(sugar, expected_count):
         current = await sugar.count_open_positions()
 
         if current >= expected_count:
-            print(f"Reached {current} positions")
+            print(f"Достигнуто {current} позиций")
             break
 
-        print(f"Waiting... {current}/{expected_count}")
+        print(f"Ожидание... {current}/{expected_count}")
         await asyncio.sleep(2)
 ```
 

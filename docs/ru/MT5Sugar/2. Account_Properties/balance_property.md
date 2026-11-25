@@ -80,11 +80,11 @@ MT5 Terminal
 ```python
 # Используем property (чище)
 balance = await sugar.balance
-print(f"Balance: ${balance:.2f}")
+print(f"Баланс: ${balance:.2f}")
 
 # Используем метод (традиционно)
 balance = await sugar.get_balance()
-print(f"Balance: ${balance:.2f}")
+print(f"Баланс: ${balance:.2f}")
 
 # Оба ИДЕНТИЧНЫ
 ```
@@ -96,11 +96,11 @@ print(f"Balance: ${balance:.2f}")
 ```python
 # Синтаксис property выглядит чище
 if await sugar.balance < 1000:
-    print("Low balance")
+    print("Низкий баланс")
 
 # против синтаксиса метода
 if await sugar.get_balance() < 1000:
-    print("Low balance")
+    print("Низкий баланс")
 ```
 
 ---
@@ -113,9 +113,9 @@ balance = await sugar.balance
 equity = await sugar.equity
 profit = await sugar.profit
 
-print(f"Balance: ${balance:.2f}")
-print(f"Equity:  ${equity:.2f}")
-print(f"Profit:  ${profit:+.2f}")
+print(f"Баланс: ${balance:.2f}")
+print(f"Эквити:  ${equity:.2f}")
+print(f"Прибыль:  ${profit:+.2f}")
 ```
 
 ---

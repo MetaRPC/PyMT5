@@ -120,15 +120,15 @@ async def simple_close():
 
     # Открыть позицию
     ticket = await sugar.buy_market(volume=0.1)
-    print(f"Position opened: #{ticket}")
+    print(f"Позиция открыта: #{ticket}")
 
     # Закрыть позицию
     success = await sugar.close_position(ticket)
 
     if success:
-        print(f"Position #{ticket} closed successfully")
+        print(f"Позиция #{ticket} успешно закрыта")
     else:
-        print(f"Failed to close position #{ticket}")
+        print(f"Не удалось закрыть позицию #{ticket}")
 ```
 
 ### Пример 2: Закрытие с проверкой прибыли
@@ -151,17 +151,17 @@ async def close_with_profit_check():
     # Мониторинг прибыли
     while True:
         profit = await sugar.get_floating_profit()
-        print(f"Current profit: ${profit:.2f}")
+        print(f"Текущая прибыль: ${profit:.2f}")
 
         # Закрыть, если прибыль >= $50 или убыток >= $20
         if profit >= 50 or profit <= -20:
             success = await sugar.close_position(ticket)
 
             if success:
-                print(f"Position closed at ${profit:.2f}")
+                print(f"Позиция закрыта на ${profit:.2f}")
                 break
             else:
-                print("Close failed, retrying...")
+                print("Закрытие не удалось, повтор...")
 
         await asyncio.sleep(5)
 ```
@@ -185,16 +185,16 @@ async def close_multiple():
     for i in range(3):
         ticket = await sugar.buy_market(volume=0.01)
         tickets.append(ticket)
-        print(f"Position {i+1}: #{ticket}")
+        print(f"Позиция {i+1}: #{ticket}")
 
     # Закрыть каждую позицию
     for ticket in tickets:
         success = await sugar.close_position(ticket)
 
         if success:
-            print(f"Closed #{ticket}")
+            print(f"Закрыта #{ticket}")
         else:
-            print(f"Failed #{ticket}")
+            print(f"Ошибка #{ticket}")
 ```
 
 ---
@@ -213,7 +213,7 @@ await sugar.close_position(ticket)
 success = await sugar.close_position(ticket)
 
 if not success:
-    print(f"Position {ticket} failed to close")
+    print(f"Позицию {ticket} не удалось закрыть")
     # Обработать неудачу (повтор, оповещение и т.д.)
 ```
 
@@ -250,7 +250,7 @@ success = await sugar.close_position(ticket)
 
 if not success:
     # Может быть закрыт рынок, проблема с соединением и т.д.
-    print("Close failed - check market status")
+    print("Закрытие не удалось - проверьте статус рынка")
 ```
 
 ---
@@ -263,12 +263,12 @@ try:
     success = await sugar.close_position(ticket)
 
     if success:
-        print("Position closed")
+        print("Позиция закрыта")
     else:
-        print("Close returned False")
+        print("Закрытие вернуло False")
 
 except Exception as e:
-    print(f"Exception during close: {e}")
+    print(f"Исключение при закрытии: {e}")
 ```
 
 **Совет 2: Сочетайте с проверкой прибыли позиции**
@@ -279,7 +279,7 @@ profit = await sugar.get_floating_profit()
 success = await sugar.close_position(ticket)
 
 if success:
-    print(f"Closed with profit: ${profit:.2f}")
+    print(f"Закрыто с прибылью: ${profit:.2f}")
 ```
 
 **Совет 3: Закрывайте позиции по magic number**
@@ -293,7 +293,7 @@ magic_to_close = 12345
 for pos in positions_data.position_infos:
     if pos.magic_number == magic_to_close:
         success = await sugar.close_position(pos.ticket)
-        print(f"Closed magic {magic_to_close}: #{pos.ticket}")
+        print(f"Закрыт magic {magic_to_close}: #{pos.ticket}")
 ```
 
 ---

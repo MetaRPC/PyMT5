@@ -137,12 +137,12 @@ async def unsubscribe_dom():
 
         # Выполнить какой-то анализ...
         dom_data = await account.market_book_get(symbol)
-        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} DOM levels")
+        print(f"[ANALYSIS] Уровней DOM: {len(dom_data.mql_book_infos)}")
 
         # Отписаться по завершении
         release_result = await account.market_book_release(symbol)
         if release_result.closed_successfully:
-            print(f"[UNSUBSCRIBED] {symbol} DOM released")
+            print(f"[UNSUBSCRIBED] DOM {symbol} освобождён")
 
     finally:
         await account.channel.close()
@@ -189,7 +189,7 @@ async def main():
         async with dom_subscription(account, "EURUSD"):
             # DOM активен здесь
             dom_data = await account.market_book_get("EURUSD")
-            print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} DOM levels")
+            print(f"[ANALYSIS] Уровней DOM: {len(dom_data.mql_book_infos)}")
         # DOM автоматически освобождается здесь
 
     finally:
@@ -220,21 +220,21 @@ async def release_multiple_symbols():
 
     try:
         # Подписаться на несколько символов
-        print("[SUBSCRIBING] To multiple symbols...")
+        print("[SUBSCRIBING] На несколько символов...")
         for symbol in symbols:
             result = await account.market_book_add(symbol)
             if result.opened_successfully:
-                print(f"  [OK] {symbol} subscribed")
+                print(f"  [OK] {symbol} подписан")
 
         # Выполнить анализ...
         await asyncio.sleep(5)
 
         # Освободить все символы
-        print("\n[RELEASING] All subscriptions...")
+        print("\n[RELEASING] Все подписки...")
         for symbol in symbols:
             result = await account.market_book_release(symbol)
             if result.closed_successfully:
-                print(f"  [OK] {symbol} released")
+                print(f"  [OK] {symbol} освобождён")
 
     finally:
         await account.channel.close()
@@ -267,7 +267,7 @@ async def safe_dom_usage():
         # Подписаться
         add_result = await account.market_book_add(symbol)
         if not add_result.opened_successfully:
-            print(f"[ERROR] Failed to subscribe to {symbol}")
+            print(f"[ERROR] Не удалось подписаться на {symbol}")
             return
 
         subscribed = True
@@ -275,13 +275,13 @@ async def safe_dom_usage():
 
         # Выполнить анализ
         dom_data = await account.market_book_get(symbol)
-        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} levels")
+        print(f"[ANALYSIS] Уровней: {len(dom_data.mql_book_infos)}")
 
     except ApiExceptionMT5 as e:
         print(f"[API ERROR] {e}")
 
     except Exception as e:
-        print(f"[ERROR] Unexpected error: {e}")
+        print(f"[ERROR] Непредвиденная ошибка: {e}")
 
     finally:
         # Всегда выполнять очистку, если была подписка
@@ -289,9 +289,9 @@ async def safe_dom_usage():
             try:
                 release_result = await account.market_book_release(symbol)
                 if release_result.closed_successfully:
-                    print(f"[CLEANUP] {symbol} DOM released successfully")
+                    print(f"[CLEANUP] DOM {symbol} успешно освобождён")
                 else:
-                    print(f"[WARNING] Failed to release {symbol} DOM")
+                    print(f"[WARNING] Не удалось освободить DOM {symbol}")
             except Exception as e:
                 print(f"[CLEANUP ERROR] {e}")
 
@@ -317,36 +317,36 @@ class DOMSubscriptionManager:
 
         if result.opened_successfully:
             self.active_subscriptions.add(symbol)
-            print(f"[SUBSCRIBED] {symbol} (Total: {len(self.active_subscriptions)})")
+            print(f"[SUBSCRIBED] {symbol} (Всего: {len(self.active_subscriptions)})")
             return True
         else:
-            print(f"[FAILED] Could not subscribe to {symbol}")
+            print(f"[FAILED] Не удалось подписаться на {symbol}")
             return False
 
     async def unsubscribe(self, symbol: str):
         """Unsubscribe from DOM"""
         if symbol not in self.active_subscriptions:
-            print(f"[WARNING] {symbol} not in active subscriptions")
+            print(f"[WARNING] {symbol} нет в активных подписках")
             return False
 
         result = await self.account.market_book_release(symbol)
 
         if result.closed_successfully:
             self.active_subscriptions.remove(symbol)
-            print(f"[UNSUBSCRIBED] {symbol} (Remaining: {len(self.active_subscriptions)})")
+            print(f"[UNSUBSCRIBED] {symbol} (Осталось: {len(self.active_subscriptions)})")
             return True
         else:
-            print(f"[FAILED] Could not unsubscribe from {symbol}")
+            print(f"[FAILED] Не удалось отписаться от {symbol}")
             return False
 
     async def release_all(self):
         """Release all active subscriptions"""
-        print(f"[RELEASING] All {len(self.active_subscriptions)} subscriptions...")
+        print(f"[RELEASING] Все {len(self.active_subscriptions)} подписок...")
 
         for symbol in list(self.active_subscriptions):
             await self.unsubscribe(symbol)
 
-        print(f"[DONE] All subscriptions released")
+        print(f"[DONE] Все подписки освобождены")
 
     def list_active(self):
         """List all active subscriptions"""
@@ -372,7 +372,7 @@ async def main():
         await manager.subscribe("GBPUSD")
         await manager.subscribe("USDJPY")
 
-        print(f"\n[ACTIVE] Subscriptions: {manager.list_active()}")
+        print(f"\n[ACTIVE] Подписки: {manager.list_active()}")
 
         # Выполнить анализ...
         await asyncio.sleep(5)
@@ -404,7 +404,7 @@ async def get_dom_snapshot(account, symbol: str):
         # Подписаться
         add_result = await account.market_book_add(symbol)
         if not add_result.opened_successfully:
-            print(f"[ERROR] Failed to subscribe to {symbol}")
+            print(f"[ERROR] Не удалось подписаться на {symbol}")
             return None
 
         # Получить данные DOM
@@ -417,7 +417,7 @@ async def get_dom_snapshot(account, symbol: str):
         try:
             await account.market_book_release(symbol)
         except Exception as e:
-            print(f"[WARNING] Cleanup error: {e}")
+            print(f"[WARNING] Ошибка очистки: {e}")
 
 async def main():
     account = MT5Account(
@@ -435,7 +435,7 @@ async def main():
         symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
         for symbol in symbols:
-            print(f"\n[SNAPSHOT] Getting {symbol} DOM...")
+            print(f"\n[SNAPSHOT] Получение DOM {symbol}...")
 
             dom_data = await get_dom_snapshot(account, symbol)
 
@@ -443,9 +443,9 @@ async def main():
                 sell_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2])
                 buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
-                print(f"  Levels: {len(dom_data.mql_book_infos)}")
-                print(f"  BUY volume: {buy_volume:.2f} lots")
-                print(f"  SELL volume: {sell_volume:.2f} lots")
+                print(f"  Уровней: {len(dom_data.mql_book_infos)}")
+                print(f"  Объём BUY: {buy_volume:.2f} lots")
+                print(f"  Объём SELL: {sell_volume:.2f} lots")
 
             await asyncio.sleep(1)  # Краткая пауза между снимками
 

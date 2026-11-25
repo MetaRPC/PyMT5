@@ -1,173 +1,155 @@
-# MT5 for Beginners: Your First Steps in Trading
+# MT5 para principiantes: primeros pasos en trading
 
-Welcome! This guide is designed for complete beginners who have never worked with MetaTrader 5 or trading. We'll walk you through everything you need to know to get started.
-
----
-
-## What is MetaTrader 5 (MT5)?
-
-**MetaTrader 5** is a powerful trading platform used by millions of traders worldwide. It allows you to:
-
-- Trade forex, stocks, commodities, and cryptocurrencies
-- Analyze markets with charts and indicators
-- Execute automated trading strategies
-- Monitor your positions in real-time
-
-Think of MT5 as your "cockpit" for accessing financial markets. PyMT5 allows you to programmatically control this cockpit using Python.
+¡Te damos la bienvenida! Esta guía está dirigida a quienes nunca han usado MetaTrader 5 ni han operado. Aquí encontrarás los pasos para empezar.
 
 ---
 
-## Demo vs Live Account: Start Safely
+## ¿Qué es MetaTrader 5 (MT5)?
 
-### Why start with a demo account?
+**MetaTrader 5** es una plataforma de trading utilizada por millones de personas. Permite:
 
-A **demo account** is a risk-free practice account with virtual money. We **strongly recommend** starting with demo for several reasons:
+- Operar en forex, acciones, materias primas y criptomonedas.
+- Analizar los mercados con gráficos e indicadores.
+- Ejecutar estrategias de trading automatizadas.
+- Supervisar posiciones en tiempo real.
 
-- ✅ **Zero risk** - practice with virtual funds (typically $10,000 - $100,000)
-- ✅ **Real market conditions** - live prices and market behavior
-- ✅ **Learn the platform** - understand how MT5 works before risking real money
-- ✅ **Test your code** - perfect for developing and testing your PyMT5 applications
-
-### Live Account
-
-A **live account** uses your real money. Only move to live trading when you:
-
-- Understand how MT5 works
-- Have thoroughly tested your strategies on demo
-- Are aware of the risks involved
+Puedes pensar en MT5 como el panel de control para acceder a los mercados financieros. PyMT5 permite controlarlo mediante código Python.
 
 ---
 
-## Quick Start: Creating a Demo Account
+## Cuenta demo o real: empieza con cuidado
 
-The fastest way to get started is to create a demo account directly through the MT5 terminal application.
+### ¿Por qué empezar con una cuenta demo?
 
-### Step 1️⃣: Download and Install MT5 Terminal
+Una **cuenta demo** permite practicar con fondos virtuales. Recomendamos empezar con una para:
 
-1. Visit the official MetaTrader website: [https://www.metatrader5.com/en/download](https://www.metatrader5.com/en/download)
+- ✅ **Practicar sin arriesgar dinero real:** normalmente incluye entre 10 000 y 100 000 unidades virtuales.
+- ✅ **Familiarizarte con el terminal:** aprender cómo funciona MT5 antes de operar con fondos reales.
+- ✅ **Probar el código:** desarrollar y probar aplicaciones PyMT5.
 
-2. Download the version for your operating system (Windows/Mac/Linux)
+La demo puede utilizar precios y condiciones de mercado similares a los reales, pero no garantiza los mismos resultados de ejecución.
 
-3. Install the application
+### Cuenta real
 
----
-
-### Step 2️⃣: Launch MT5 and Locate the Navigator Panel
-
-When you open the MetaTrader 5 application, you'll typically see a popup window offering to:
-
-- Register for the MQL community
-
-- Open a new account or log into an existing one
-
-If this popup doesn't appear automatically, you need to find the **Navigator** panel.
-
-![Navigator Panel Location](../Guide_Images/1.%20NAV.png)
-
-
-**Finding the Navigator Panel:**
-
-The **Navigator** panel is usually located on the **left side** of the screen, below the **Market Watch** panel.
-
-**Inside the Navigator panel** you'll see several sections:
-
-- Accounts
-- Subscriptions
-- Indicators
-- Expert Advisors
-- And others
+Una **cuenta real** opera con dinero real. Considera pasar a ella solo cuando entiendas MT5, hayas probado tus estrategias en demo y comprendas los riesgos.
 
 ---
 
-### Step 3️⃣: Opening a New Demo Account
+## Inicio rápido: crear una cuenta demo
 
-1. In the **Navigator** panel, find the **Accounts** section
-2. **Right-click** on "Accounts"
-3. Select **"Open an account"** from the context menu
+Puedes conseguir una cuenta demo de MT5 de dos formas: **al instante por $1** con el Explorer de MetaRPC, o **gratis** creándola en el terminal MT5 (la ruta paso a paso de abajo).
 
-This will open the broker server search panel.
+### ⚡ Lo más rápido — un clic en mrpc.pro ($1)
 
----
+El **[MT5 Client API Explorer](https://mrpc.pro/explorer/mt5-client)** (un entorno de pruebas de API en vivo) crea una cuenta demo al instante, sin instalar el terminal:
 
-### Step 4️⃣: Select MetaQuotes Demo Server
+1. Abre el **[MT5 Client API Explorer](https://mrpc.pro/explorer/mt5-client)** (inicia sesión primero). Tu **clave de API** ya aparece arriba (*Active* · **Copy key**).
+2. El servidor de la demo **está fijado a `MetaQuotes-Demo`**. Haz clic en **Open demo account ($1)**. El **$1 se cobra a tu saldo de MetaRPC** (la cuenta que posee tu clave de API), *no* a un bróker.
+3. La demo se crea **al instante** con un **login / contraseña / servidor** listos — incluso puedes ejecutar llamadas reales a la API en esa misma página (la clave se adjunta automáticamente).
 
-In the broker search window, you'll see a list of available MT5 servers.
+Copia el **login / contraseña / servidor** de la demo y ve directo a [Introducción](GETTING_STARTED.md) para conectarte desde Python.
 
-**For your first demo account, we'll use the simplest option:**
+### 🖥️ Gratis — crear una demo en el terminal MT5
 
-- Look for **"MetaQuotes-Demo"** or **"MetaQuotes Ltd"** in the list
-- This is the standard demo server provided by MetaTrader developers
-- If you don't see it immediately, use the search field at the top to find it
+La ruta sin coste: crea una cuenta demo de MetaQuotes directamente en la aplicación de terminal MT5. El resto de esta sección te guía paso a paso.
 
-**Select the MetaQuotes server** and click **Next**.
+### Paso 1️⃣: descarga e instala el terminal MT5
 
-![MetaQuotes Server Selection](../Guide_Images/2.%20META.png)
-
----
-
-### Step 5️⃣: Account Type Selection
-
-On the next screen, you'll have options:
-
-- **Open a new demo account** (top option)
-- Log into an existing account (demo or live)
-
-**Select "Open a new demo account"** and click **Next**.
-
-![Open New Demo Account](../Guide_Images/3.%20OPEN.png)
-
+1. Visita el sitio oficial de MetaTrader: [descargar MetaTrader 5](https://www.metatrader5.com/en/download).
+2. Descarga la versión para tu sistema operativo (Windows, Mac o Linux).
+3. Instala la aplicación.
 
 ---
 
-### Step 6️⃣: Fill in Your Personal Information
+### Paso 2️⃣: abre MT5 y localiza el panel Navegador
 
-Now you'll see a form requesting your details:
+Al abrir MetaTrader 5, puede aparecer una ventana que ofrece registrarte en la comunidad MQL, abrir una cuenta o iniciar sesión. Si no aparece, localiza el panel **Navegador**.
 
-- **Name**: Your first name
-- **Last Name**: Your last name
-- **Email**: Your email address
-- **Phone**: Optional (can skip for demo)
-- **Account Type**: Choose your preferred account settings
-- **Deposit**: Virtual amount (e.g., $10,000)
-- **Leverage**: 1:100 is a good starting point
-- **Currency**: USD, EUR, etc.
+![Ubicación del panel Navegador](../../Guide_Images/1.%20NAV.png)
 
-**Check the box** to agree to the terms and conditions, then click **Next**.
+El panel **Navegador** suele estar en el lado izquierdo de la pantalla, debajo de **Observación del mercado**. Puede incluir secciones como:
 
-![Personal Information Form](../Guide_Images/4.%20creator.png)
+- Cuentas
+- Suscripciones
+- Indicadores
+- Asesores expertos
+- Otras secciones
 
 ---
 
-### Step 7️⃣: Save Your Account Credentials
+### Paso 3️⃣: abre una cuenta demo
 
-MT5 will now create your demo account and display your credentials:
+1. En el panel **Navegador**, busca la sección **Cuentas**.
+2. Haz clic con el botón derecho en **Cuentas**.
+3. Selecciona **Abrir una cuenta** en el menú contextual.
 
-**Important credentials displayed:**
-
-- **Login**: Your account number (e.g., 591129415)
-- **Password**: Your master password for trading
-- **Investor Password**: Read-only password (for monitoring)
-- **Server**: Server name (e.g., "MetaQuotes-Demo")
-
-**⚠️ CRITICALLY IMPORTANT**: **Save these credentials immediately!** You'll need them for:
-
-- Logging back into MT5
-- Configuring PyMT5 in `examples/0_common/settings.json`
-
-Click **Finish** to complete account creation.
-
-![Account Credentials](../Guide_Images/5.%20OKK.png)
+Se abrirá el buscador de servidores de brókeres.
 
 ---
 
-### Step 8️⃣: Configure PyMT5 with Your Credentials
+### Paso 4️⃣: selecciona el servidor demo de MetaQuotes
 
-Now that you have an MT5 demo account, you need to configure PyMT5 to connect to it.
+En la ventana de búsqueda aparecerá una lista de servidores MT5 disponibles.
 
-1. Open your PyMT5 project
-2. Navigate to **`examples/0_common/settings.json`**
-3. Fill in the credentials you just saved:
+Para crear tu primera demo, puedes usar el servidor de MetaQuotes:
 
+- Busca **MetaQuotes-Demo** o **MetaQuotes Ltd**.
+- Si no aparece, usa el campo de búsqueda.
+- Selecciona el servidor y haz clic en **Siguiente**.
+
+![Selección del servidor MetaQuotes](../../Guide_Images/2.%20META.png)
+
+---
+
+### Paso 5️⃣: selecciona el tipo de cuenta
+
+En la pantalla siguiente podrás abrir una cuenta demo nueva o iniciar sesión en una cuenta existente.
+
+Selecciona **Abrir una cuenta demo nueva** y haz clic en **Siguiente**.
+
+![Abrir una cuenta demo nueva](../../Guide_Images/3.%20OPEN.png)
+
+---
+
+### Paso 6️⃣: introduce tus datos
+
+Completa el formulario:
+
+- **Nombre** y **apellidos**.
+- **Correo electrónico**.
+- **Teléfono**, si lo solicitan (puede ser opcional para una demo).
+- **Tipo de cuenta** y **divisa**.
+- **Depósito virtual**, por ejemplo, 10 000.
+- **Apalancamiento**, por ejemplo, 1:100.
+
+Acepta los términos y condiciones y haz clic en **Siguiente**.
+
+![Formulario de datos personales](../../Guide_Images/4.%20creator.png)
+
+---
+
+### Paso 7️⃣: guarda las credenciales de la cuenta
+
+MT5 creará la cuenta demo y mostrará sus credenciales:
+
+- **Login:** número de cuenta, por ejemplo, `591129415`.
+- **Contraseña:** contraseña principal para operar.
+- **Contraseña de inversor:** contraseña de solo lectura para supervisión.
+- **Servidor:** nombre del servidor, por ejemplo, `MetaQuotes-Demo`.
+
+**⚠️ Guarda las credenciales en un lugar seguro.** Las necesitarás para volver a iniciar sesión en MT5 y configurar PyMT5 en `examples/0_common/settings.json`.
+
+Haz clic en **Finalizar**.
+
+![Credenciales de la cuenta](../../Guide_Images/5.%20OKK.png)
+
+---
+
+### Paso 8️⃣: configura PyMT5 con tus credenciales
+
+1. Abre tu proyecto PyMT5.
+2. Ve a `examples/0_common/settings.json`.
+3. Introduce los datos que acabas de guardar:
 
 ```json
 {
@@ -183,219 +165,237 @@ Now that you have an MT5 demo account, you need to configure PyMT5 to connect to
 }
 ```
 
-**Important notes:**
+**Notas:**
 
-- **user**: Replace with your login number
-- **password**: Replace with your password
-- **mt_cluster**: Use the exact server name from MT5 (e.g., "MetaQuotes-Demo")
-- **host, port, grpc_server**: Provided by MetaRPC team (leave as is)
-- **api_key**: Your MetaRPC key; `"TRIAL"` works for trying it out (or set `MRPC_API_KEY` instead)
-
----
-
-### Step 9️⃣: Verify MT5 Connection
-
-Back in the MT5 terminal:
-
-1. MT5 should automatically log you into your new demo account
-2. Check the **bottom right corner** of the terminal window - you should see:
-   - **Green connection indicator** (means connected to server)
-   - **Your account balance** (e.g., $10,000)
-
-**You're now ready to test!**
+- Sustituye `user` por tu número de login y `password` por tu contraseña.
+- Usa en `mt_cluster` el nombre exacto del servidor que aparece en MT5.
+- `host`, `port` y `grpc_server` son los valores de la pasarela MetaRPC; déjalos como están salvo que la configuración del proyecto indique otra cosa.
+- `api_key` es tu clave MetaRPC. `TRIAL` sirve para probar el servicio; también puedes configurar `MRPC_API_KEY`.
 
 ---
 
-### Step 🔟: Start Testing PyMT5
+### Paso 9️⃣: comprueba la conexión de MT5
 
-With your MT5 demo account created and `settings.json` configured, you can start running examples:
+Vuelve al terminal MT5:
+
+1. MT5 debería iniciar sesión en la nueva cuenta demo.
+2. En la esquina inferior derecha, comprueba el indicador de conexión y el balance de la cuenta.
+
+Ya puedes probar los ejemplos.
+
+---
+
+### Paso 🔟: empieza a probar PyMT5
+
+Con la cuenta demo y `settings.json` configurados, ejecuta los ejemplos:
 
 ```bash
-# Navigate to the examples folder
+# Ve al directorio de ejemplos
 cd examples
 
-# Run your first example
+# Ejecuta el primer ejemplo
 python main.py 1
 
-# Or run interactively
+# O abre el menú interactivo
 python main.py
 ```
 
-When trading operations occur, your demo account balance will increase or decrease accordingly. **Experiment freely** - it's virtual money, so there's no risk!
-
-All trades executed by PyMT5 will appear in your MT5 terminal in real-time.
+Las operaciones que ejecuten los ejemplos modificarán el balance virtual de la cuenta demo. Las operaciones de PyMT5 aparecerán en el terminal MT5.
 
 ---
 
-## 🧩 Understanding MT5 Password Types
+## 💡 Conceptos básicos de trading
 
-MT5 uses **two types of passwords** for security and flexibility:
+Antes de automatizar nada, estas son las pocas ideas que hacen que el resto de la documentación encaje.
 
-### Master Password (Main Password)
+### Las palabras del dinero
 
-- **Full access** to your trading account
-- Can open/close trades, deposit/withdraw funds, change settings
-- **This is the password you created** during account registration
-- Use this password for:
-  - Trading (including PyMT5 applications)
-  - Changing account settings
-  - Withdrawing funds (live accounts)
+| Término | En una línea |
+| ------- | ------------ |
+| **Balance** | Tu dinero liquidado (sin contar operaciones abiertas). |
+| **Equity (Patrimonio)** | El balance **más** las ganancias/pérdidas de las operaciones que tienes abiertas ahora mismo. |
+| **Margin (Margen)** | Dinero "reservado" mientras una operación está abierta. |
+| **Free margin (Margen libre)** | Lo que queda para abrir nuevas operaciones. |
 
-### Investor Password (Read-Only Password)
+Cuando abres una operación, el patrimonio se mueve tick a tick. Cuando la cierras, el resultado se integra en el balance. En PyMT5 son `sugar.get_balance()`, `sugar.get_equity()`, `sugar.get_margin()` y `sugar.get_free_margin()`.
 
-- **View-only access** to your account
-- Can see trades, balance, history - **but cannot trade**
-- Useful for:
-  - Sharing your trading performance with others (investors, friends)
-  - Monitoring your account without risk
-  - Audit and analytics tools
+### Comprar y vender
 
-**How to get your investor password:**
+* **Buy** (ponerse largo) — ganas si el precio **sube**.
+* **Sell** (ponerse corto) — ganas si el precio **baja**.
 
-1. In MT5, go to **Tools → Options**
-2. Select the **Server** tab
-3. Click **Change** next to "Investor Password"
-4. Set a new investor password
+Operas en **lotes** (volumen). `0.01` es un microlote, el tamaño típico más pequeño, perfecto para aprender.
 
----
+Dos formas de entrar:
 
-## Choosing a Broker (Optional)
+* **Orden a mercado** — se ejecuta **ahora** al precio actual (`sugar.buy_market` / `sugar.sell_market`).
+* **Orden pendiente** — espera a un precio. Un **LIMIT** espera un precio mejor; un **STOP** espera una ruptura (`sugar.buy_limit` / `sugar.sell_stop`, …).
 
-While you can use the MetaQuotes demo server for practice, you may want to choose a specific broker for:
+### Proteger una operación
 
-- Live trading later
-- Better demo conditions (spreads, instruments)
-- Specific regional support
+* **Stop-Loss (SL)** — cierra automáticamente si el precio va en tu contra cierta distancia. Limita la pérdida.
+* **Take-Profit (TP)** — cierra automáticamente al alcanzar tu objetivo.
 
-### Popular MT5 Brokers:
+Defínelos como precios, o deja que el SDK los calcule a partir de distancias en **pips**:
 
-**Note**: This is not financial advice. Always do your own research before choosing a broker.
+```python
+# stop de 20 pips, objetivo de 40 pips, dimensionado automáticamente (riesgo 1% del balance)
+lots = await sugar.calculate_position_size("EURUSD", risk_percent=1.0, sl_pips=20)
+await sugar.buy_market_with_pips("EURUSD", lots, sl_pips=20, tp_pips=40)
+```
 
-- **IC Markets** - Popular for forex and low spreads
-- **Pepperstone** - Well-regulated, beginner-friendly
-- **OANDA** - Strong reputation, accepts US clients
-- **XM** - Easy account opening, many account types
-- **RoboForex** - Good for automated trading
-- **FxPro** - Excellent demo trading conditions (used in PyMT5 examples)
+### Órdenes, posiciones, operaciones (deals)
 
-### What to look for:
+Esto confunde a los principiantes, así que recuerda:
 
-- ✅ **Regulation** - Check if regulated by FCA, ASIC, CySEC, etc.
+* Una **orden (order)** es la *instrucción*.
+* Una **posición (position)** es la *operación abierta* resultante.
+* Un **deal** es cada *ejecución* (fill) que construye una posición.
 
-- ✅ **MT5 Support** - Make sure they offer MT5 (not just MT4).
-
-- ✅ **Demo Account** - Free demo without expiration (though demo accounts typically last 30 days, then become inactive).
-
-- ✅ **Good Spreads** - Lower spreads = lower trading costs.
-
-- ✅ **Customer Support** - Responsive support in your language.
+En MT5 son cosas **separadas** (a diferencia de MT4). Un BUY a mercado ejecutado te da una **posición**, identificada por un **ticket** — el número que devuelve `buy_market()` y que toma `close_position(ticket)`.
 
 ---
 
-## What's Next?
+## 🧩 Tipos de contraseña de MT5
 
-Now that you have a demo account and understand the basics, you're ready for:
+MT5 utiliza dos tipos de contraseña:
 
-### 1. Setting Up PyMT5
+### Contraseña principal
 
-Follow our main getting started guide to connect PyMT5 to your MT5 account:
+- Proporciona acceso completo a la cuenta.
+- Permite abrir y cerrar operaciones y cambiar ajustes.
+- Es la contraseña que creaste al registrar la cuenta.
+- Se usa para operar, incluidas las aplicaciones PyMT5.
 
-👉 **[Getting Started with PyMT5](GETTING_STARTED.md)**
+### Contraseña de inversor (solo lectura)
 
-### 2. Understanding API Architecture
+- Permite consultar operaciones, balance e historial, pero no operar.
+- Sirve para compartir resultados o supervisar la cuenta sin conceder permisos de trading.
 
-PyMT5 is built in **three levels**, from low-level to high-level. You can choose where to start depending on your needs:
+**Para configurar la contraseña de inversor:**
 
-#### Level 1: MT5Account (Low-Level gRPC Foundation)
-👉 **[MT5Account Overview](../MT5Account/MT5Account.Master.Overview.md)**
-
-- **Direct gRPC calls** to MT5 terminal
-- **Foundation of everything** - all other levels use this internally
-- Maximum control and flexibility
-- Best for: Advanced users who need fine-grained control
-
-#### Level 2: MT5Service (Convenient Wrappers)
-👉 **[MT5Service Overview](../MT5Service/MT5Service.Overview.md)**
-
-- **Wrapper methods** over MT5Account gRPC calls
-- Simplified error handling and response parsing
-- Easier to work with than raw gRPC
-- Best for: Most common trading scenarios
-
-#### Level 3: MT5Sugar (High-Level Helpers)
-👉 **[MT5Sugar API Overview](../MT5Sugar/MT5Sugar.Master.Overview.md)**
-
-- **Syntactic sugar** and convenience methods
-- Chainable operations, smart defaults
-- Most intuitive and beginner-friendly
-- Best for: Rapid prototyping and simple strategies
+1. En MT5, abre **Herramientas → Opciones**.
+2. Selecciona la pestaña **Servidor**.
+3. Haz clic en **Cambiar** junto a **Contraseña de inversor**.
+4. Define una contraseña nueva.
 
 ---
 
-## Important Reminders
+## Elegir un bróker (opcional)
 
-### 🛡️ Security
+Puedes practicar con el servidor demo de MetaQuotes o buscar un bróker concreto para condiciones demo, instrumentos o soporte regional. La lista siguiente se conserva del documento original y no constituye una recomendación financiera:
 
-- **Never share your master password** with anyone
-- Use investor password for monitoring/analytics tools
-- Keep your credentials safe (use password managers)
+- **IC Markets**
+- **Pepperstone**
+- **OANDA**
+- **XM**
+- **RoboForex**
+- **FxPro**, utilizado en algunos ejemplos de PyMT5
 
-### 📊 Risk Management
-
-- Demo accounts are **risk-free**, but form good habits:
-  - Always use Stop Loss
-  - Don't risk more than 1-2% per trade
-  - Understand position sizing calculations
-
-### 🧪 Testing
-
-- Test all your PyMT5 code **on demo first**
-- Verify strategies over weeks/months, not days
-- Paper trading (demo) doesn't guarantee live results
-
-### 📚 Education
-
-- Trading has a steep learning curve
-- Focus on learning, not earning
-- Consider courses, books, and communities
+Al evaluar un bróker, comprueba su regulación, compatibilidad con MT5, condiciones y duración de la cuenta demo, spreads y atención al cliente.
 
 ---
 
-## Useful Python Commands
+## ¿Qué sigue?
 
-### Installation
+### 1. Configura PyMT5
+
+Sigue la guía de inicio para conectar PyMT5 a tu cuenta MT5:
+
+👉 **[Introducción a PyMT5](GETTING_STARTED.md)**
+
+### 2. Conoce la arquitectura de la API
+
+PyMT5 tiene tres capas; puedes elegir por cuál empezar según lo que necesites:
+
+#### Capa 1: MT5Account (gRPC de bajo nivel)
+
+👉 **[Descripción de MT5Account](../MT5Account/MT5Account.Master.Overview.md)**
+
+- Llamadas gRPC directas al terminal MT5.
+- Base interna de las demás capas.
+- Mayor control y flexibilidad; apropiada si necesitas control detallado.
+
+#### Capa 2: MT5Service (métodos de conveniencia)
+
+👉 **[Descripción de MT5Service](../MT5Service/MT5Service.Overview.md)**
+
+- Métodos envoltorio sobre las llamadas gRPC de MT5Account.
+- Simplifica la gestión de errores y el análisis de respuestas.
+- Adecuada para los casos habituales de trading.
+
+#### Capa 3: MT5Sugar (ayudantes de alto nivel)
+
+👉 **[Descripción de la API MT5Sugar](../MT5Sugar/MT5Sugar.Master.Overview.md)**
+
+- Métodos abreviados y valores predeterminados útiles.
+- Operaciones encadenables y una interfaz más sencilla.
+- Adecuada para prototipos y estrategias sencillas.
+
+---
+
+## Recordatorios importantes
+
+### 🛡️ Seguridad
+
+- No compartas tu contraseña principal.
+- Usa la contraseña de inversor para herramientas de supervisión y análisis.
+- Guarda las credenciales de forma segura; considera usar un gestor de contraseñas.
+
+### 📊 Gestión del riesgo
+
+- Aunque la cuenta demo no usa fondos reales, practica buenos hábitos: define Stop Loss, comprende el tamaño de las posiciones y evalúa el riesgo de cada operación.
+- Los porcentajes de riesgo son decisiones de estrategia, no garantizan un resultado.
+
+### 🧪 Pruebas
+
+- Prueba primero el código PyMT5 con una cuenta demo.
+- Evalúa las estrategias durante períodos prolongados y en distintas condiciones.
+- Los resultados de la demo no garantizan los resultados de trading real.
+
+### 📚 Formación
+
+- El trading requiere aprendizaje y práctica.
+- Prioriza comprender el funcionamiento y los riesgos.
+- Consulta materiales educativos y comunidades con criterio.
+
+---
+
+## Comandos útiles de Python
+
+### Instalación
 
 ```bash
-# Install PyMT5 package with all dependencies
+# Instala PyMT5 y sus dependencias
 pip install MetaRpcMT5
 ```
 
-### Running Examples
+### Ejecutar ejemplos
 
 ```bash
-# Navigate to examples folder first
+# Primero ve al directorio de ejemplos
 cd examples
 
-# Option 1: Run specific example by number
+# Opción 1: ejecuta un ejemplo por número
 python main.py 1
 
-# Option 2: Interactive menu
+# Opción 2: abre el menú interactivo
 python main.py
 
-# Option 3: Run example file directly
+# Opción 3: ejecuta directamente un archivo de ejemplo
 python 1_lowlevel/01_general_operations.py
 python 3_sugar/06_sugar_basics.py
 ```
 
-### Checking Environment
+### Comprobar el entorno
 
 ```bash
-# Verify Python version (requires 3.8+)
+# Consulta la versión de Python (el proyecto requiere 3.8 o posterior)
 python --version
 ```
 
 ---
 
-**Ready to start coding?** Head over to [Getting Started](GETTING_STARTED.md) to connect PyMT5 to your MT5 account!
+¿Listo para empezar a programar? Ve a [Introducción](GETTING_STARTED.md) para conectar PyMT5 a tu cuenta MT5.
 
-**Good luck with your trading journey! 🚀**
+¡Éxito en tu aprendizaje! 🚀

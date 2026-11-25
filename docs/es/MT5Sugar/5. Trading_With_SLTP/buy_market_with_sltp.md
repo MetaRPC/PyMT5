@@ -1,16 +1,16 @@
-# Open BUY Position with SL/TP (`buy_market_with_sltp`)
+# Abrir una posición BUY con SL/TP (`buy_market_with_sltp`)
 
-> **Sugar method:** Opens BUY position at market with Stop Loss and Take Profit in one call.
+> **Método de Sugar:** abre una posición BUY a mercado y establece Stop Loss y Take Profit en la misma llamada.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.buy_market_with_sltp(symbol, volume, sl, tp, sl_pips, tp_pips, comment, magic)`
-* **Returns:** Position ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.buy_market_with_sltp(symbol, volume, sl, tp, sl_pips, tp_pips, comment, magic)`
+* **Devuelve:** número de ticket de la posición (`int`)
+* **Capa:** HIGH (MT5Sugar)
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def buy_market_with_sltp(
@@ -28,81 +28,74 @@ async def buy_market_with_sltp(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Parámetros de entrada
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Position volume in lots |
-| `sl` | `Optional[float]` | No | `None` | Stop Loss price (absolute price) |
-| `tp` | `Optional[float]` | No | `None` | Take Profit price (absolute price) |
-| `sl_pips` | `Optional[float]` | No | `None` | Stop Loss in pips (alternative to sl) |
-| `tp_pips` | `Optional[float]` | No | `None` | Take Profit in pips (alternative to tp) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| Parámetro | Tipo | Obligatorio | Valor predeterminado | Descripción |
+|-----------|------|-------------|----------------------|-------------|
+| `symbol` | `Optional[str]` | No | `None` | Símbolo de trading (si se omite, se usa el predeterminado) |
+| `volume` | `float` | No | `0.01` | Volumen de la posición en lotes |
+| `sl` | `Optional[float]` | No | `None` | Precio absoluto de Stop Loss |
+| `tp` | `Optional[float]` | No | `None` | Precio absoluto de Take Profit |
+| `sl_pips` | `Optional[float]` | No | `None` | Distancia del Stop Loss en pips (alternativa a `sl`) |
+| `tp_pips` | `Optional[float]` | No | `None` | Distancia del Take Profit en pips (alternativa a `tp`) |
+| `comment` | `str` | No | `""` | Comentario de la orden (visible en el terminal) |
+| `magic` | `int` | No | `0` | Número mágico para identificar la orden |
 
 ---
 
-## Return Value
+## Valor devuelto
 
-| Type | Description |
+| Tipo | Descripción |
 |------|-------------|
-| `int` | Position ticket number (unique identifier) |
+| `int` | Número de ticket de la posición (identificador único) |
 
-**Raises:**
+**Excepciones:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order execution fails (returned_code != 10009)
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Opens BUY position at current ASK price
-- Sets Stop Loss and Take Profit automatically
-- Supports both absolute prices and pips notation
-- Calculates SL/TP from pips using symbol point value
-
-**Key behaviors:**
-
-- BUY: SL below entry, TP above entry
-- Can use absolute prices (sl, tp) OR pips (sl_pips, tp_pips)
-- Pips calculation: `price ± (pips × point × 10)`
-- Fetches symbol info if pips used
-- Default slippage: 10 points
+- `ValueError` si no se especifica el símbolo y tampoco hay uno predeterminado
+- `RuntimeError` si falla la ejecución de la orden (`returned_code != 10009`)
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ Conceptos esenciales
+
+**Qué hace:**
+
+- Abre una posición BUY al precio ASK disponible
+- Envía los niveles de Stop Loss y Take Profit junto con la orden
+- Acepta precios absolutos (`sl`, `tp`) o distancias en pips (`sl_pips`, `tp_pips`)
+- Para convertir pips a precio, usa el valor `point` del símbolo
+
+**Comportamiento:**
+
+- En una BUY, normalmente el SL está por debajo de la entrada y el TP por encima
+- Usa precios absolutos o distancias en pips; no combines ambas formas para el mismo nivel
+- Conversión indicada por el método: `precio ± (pips × point × 10)`
+- Si se indican pips, obtiene la información del símbolo
+- Deslizamiento predeterminado: 10 puntos
+
+---
+
+## ⚡ Qué ocurre internamente
 
 ```
 MT5Sugar.buy_market_with_sltp()
-    ↓ fetches price
+    ↓ obtiene el precio
 MT5Service.get_symbol_tick()
-    ↓ if pips provided, fetches
+    ↓ si se indican pips, obtiene
 MT5Sugar.get_symbol_info()
-    ↓ calculates SL/TP prices
-    ↓ builds OrderSendRequest with SL/TP
+    ↓ calcula SL/TP
+    ↓ crea OrderSendRequest con SL/TP
 MT5Service.place_order()
-    ↓ calls
+    ↓ llama a
 MT5Account.order_send()
     ↓ gRPC protobuf
 TradingHelperService.OrderSend()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**Call chain:**
+**Secuencia de llamadas:** Sugar obtiene el tick, calcula los niveles si se pasaron pips, construye la solicitud con los campos `stop_loss` y `take_profit` y la envía por Service y Account al terminal. Si la operación se ejecuta correctamente, devuelve el ticket.
 
-1. Sugar fetches current tick (ASK price)
-2. If sl_pips or tp_pips provided, fetches symbol info for point value
-3. Calculates SL/TP prices: SL = ask - (pips × point × 10), TP = ask + (pips × point × 10)
-4. Builds OrderSendRequest with stop_loss and take_profit fields
-5. Sends order through Service → Account → gRPC
-6. Returns ticket number on success
-
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:824`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -110,26 +103,26 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## Cuándo usarlo
 
-**Use `buy_market_with_sltp()` when:**
+**Usa `buy_market_with_sltp()` cuando:**
 
-- Need risk management from entry (SL/TP required)
-- Want to set SL/TP in pips (easier than calculating prices)
-- Implementing automated strategies with fixed risk/reward
-- Need position opened with protection immediately
+- Necesitas definir el riesgo desde la entrada
+- Prefieres especificar SL/TP en pips en vez de calcular precios
+- Tu estrategia automatizada usa distancias de riesgo y beneficio predefinidas
+- Quieres enviar los niveles de protección con la orden inicial
 
-**Don't use when:**
+**No lo uses cuando:**
 
-- Want to add SL/TP later (use `buy_market()` then `modify_position_sltp()`)
-- Need complex order modification logic
-- SL/TP not required initially
+- Quieres añadir SL/TP más adelante (usa `buy_market()` y después `modify_position_sltp()`)
+- Necesitas una lógica compleja para modificar la orden
+- No necesitas SL/TP al abrir la posición
 
 ---
 
-## 🔗 Examples
+## 🔗 Ejemplos
 
-### Example 1: Using Pips (Recommended)
+### Ejemplo 1: indicar las distancias en pips
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -145,23 +138,19 @@ async def buy_with_pips():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open BUY with 50 pips SL and 100 pips TP
+    # BUY con SL a 50 pips y TP a 100 pips de la entrada
     ticket = await sugar.buy_market_with_sltp(
         volume=0.1,
-        sl_pips=50,   # Stop Loss 50 pips below entry
-        tp_pips=100,  # Take Profit 100 pips above entry
+        sl_pips=50,
+        tp_pips=100,
         comment="1:2 risk/reward"
     )
 
-    print(f"BUY position opened: #{ticket}")
-    print(f"SL: 50 pips, TP: 100 pips (1:2 R/R)")
-
-# Output:
-# BUY position opened: #123456795
-# SL: 50 pips, TP: 100 pips (1:2 R/R)
+    print(f"Posición BUY abierta: #{ticket}")
+    print("SL: 50 pips; TP: 100 pips (relación riesgo/beneficio 1:2)")
 ```
 
-### Example 2: Using Absolute Prices
+### Ejemplo 2: indicar precios absolutos
 
 ```python
 async def buy_with_prices():
@@ -175,22 +164,22 @@ async def buy_with_prices():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current price
-    ask = await sugar.get_ask()  # 1.0850
+    ask = await sugar.get_ask()  # Ejemplo: 1.0850
 
-    # Open BUY with specific SL/TP prices
     ticket = await sugar.buy_market_with_sltp(
         volume=0.1,
-        sl=1.0800,  # Stop Loss at 1.0800
-        tp=1.0950,  # Take Profit at 1.0950
+        sl=1.0800,
+        tp=1.0950,
         comment="Support/Resistance levels"
     )
 
-    print(f"BUY at {ask}")
-    print(f"SL: 1.0800, TP: 1.0950")
+    print(f"ASK consultado antes de enviar la orden: {ask}")
+    print("SL: 1.0800; TP: 1.0950")
 ```
 
-### Example 3: Risk Management Strategy
+### Ejemplo 3: cálculo de volumen según el riesgo
+
+El cálculo siguiente es solo esquemático: el valor monetario de un pip depende del símbolo, el tamaño del contrato y la divisa de la cuenta. No uses la fórmula simplificada como medida exacta del riesgo.
 
 ```python
 async def fixed_risk_trade():
@@ -204,103 +193,78 @@ async def fixed_risk_trade():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Fixed risk: 1% account balance
     balance = await sugar.get_balance()
-    risk_amount = balance * 0.01  # 1% risk
+    risk_amount = balance * 0.01  # 1 % del saldo
 
-    # Calculate volume based on 50 pip SL
-    # For EURUSD: 1 pip = $1 per 0.1 lot
+    # Estima el volumen con el método incluido (consulta sus limitaciones)
     sl_pips = 50
-    volume = risk_amount / (sl_pips * 10)  # Simplified
+    volume = await sugar.calculate_position_size("EURUSD", 1.0, sl_pips)
 
-    # Open with 1:2 risk/reward
     ticket = await sugar.buy_market_with_sltp(
         volume=round(volume, 2),
-        sl_pips=50,
-        tp_pips=100,  # 2x reward
+        sl_pips=sl_pips,
+        tp_pips=sl_pips * 2,
         comment=f"1% risk = ${risk_amount:.2f}"
     )
 
-    print(f"Position: #{ticket}")
-    print(f"Risk: ${risk_amount:.2f} (1% of ${balance})")
-    print(f"Volume: {volume:.2f} lots")
+    print(f"Posición: #{ticket}; riesgo previsto: ${risk_amount:.2f}")
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-**Pitfall 1: Mixing pips and prices**
+**Error 1: mezclar pips y precios**
 ```python
-# ERROR: Don't mix sl/tp with sl_pips/tp_pips
+# Evita pasar el precio absoluto y la distancia en pips para el mismo nivel
 ticket = await sugar.buy_market_with_sltp(
-    sl=1.0800,      # Absolute price
-    tp_pips=100     # Pips
+    sl=1.0800,
+    tp_pips=100
 )
-# Both will be used, tp_pips overwrites tp
 ```
 
-**Solution:** Use either absolute OR pips, not both
+**Solución:** elige una sola forma de especificar los niveles.
 ```python
-# Option 1: All pips
+# Opción 1: distancias en pips
 ticket = await sugar.buy_market_with_sltp(sl_pips=50, tp_pips=100)
 
-# Option 2: All absolute
+# Opción 2: precios absolutos
 ticket = await sugar.buy_market_with_sltp(sl=1.0800, tp=1.0950)
 ```
 
-**Pitfall 2: Wrong SL/TP direction for BUY**
+**Error 2: dirección incorrecta de SL/TP para BUY**
 ```python
-# ERROR: SL above entry, TP below entry (backwards!)
-ask = await sugar.get_ask()  # 1.0850
-
-ticket = await sugar.buy_market_with_sltp(
-    sl=1.0900,  # WRONG: SL above entry
-    tp=1.0800   # WRONG: TP below entry
-)
-# Order will likely fail or trigger immediately
+# INCORRECTO: SL por encima y TP por debajo de la entrada
+ticket = await sugar.buy_market_with_sltp(sl=1.0900, tp=1.0800)
 ```
 
-**Solution:** Remember BUY: SL below, TP above
+**Solución:** para BUY, coloca normalmente el SL por debajo y el TP por encima de la entrada.
 ```python
-ask = await sugar.get_ask()  # 1.0850
-
 ticket = await sugar.buy_market_with_sltp(
-    sl=1.0800,  # Correct: SL below entry (50 pips)
-    tp=1.0950   # Correct: TP above entry (100 pips)
+    sl=1.0800,
+    tp=1.0950
 )
 ```
 
-**Pitfall 3: SL/TP too close to entry**
+**Error 3: SL/TP demasiado cerca del precio de entrada**
+
+El bróker puede rechazar niveles que no respeten la distancia mínima de stops. Esa distancia varía según el símbolo y las condiciones del bróker; no supongas que el mínimo siempre es de 10 pips.
+
 ```python
-# ERROR: Broker minimum stop level not respected
 try:
-    ticket = await sugar.buy_market_with_sltp(
-        sl_pips=1,   # Too close (broker min is 10 pips)
-        tp_pips=2
-    )
+    ticket = await sugar.buy_market_with_sltp(sl_pips=1, tp_pips=2)
 except RuntimeError as e:
-    print(e)  # "Order failed: Invalid stops"
-```
-
-**Solution:** Check broker's minimum stop level
-```python
-# Use reasonable SL/TP distances
-ticket = await sugar.buy_market_with_sltp(
-    sl_pips=20,   # Above broker minimum
-    tp_pips=40
-)
+    print(e)  # El terminal puede rechazar niveles de stops no válidos
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-**Tip 1: Quick 1:2 risk/reward ratio**
+**Consejo 1: define una relación riesgo/beneficio**
 ```python
-# Set TP to 2x SL for 1:2 R/R
 sl_pips = 50
-tp_pips = sl_pips * 2  # 100 pips
+tp_pips = sl_pips * 2
 
 ticket = await sugar.buy_market_with_sltp(
     volume=0.1,
@@ -310,9 +274,8 @@ ticket = await sugar.buy_market_with_sltp(
 )
 ```
 
-**Tip 2: Use pips for consistent risk across symbols**
+**Consejo 2: los mismos pips no representan el mismo riesgo monetario en todos los símbolos**
 ```python
-# Same pip values work across different symbols
 for symbol in ["EURUSD", "GBPUSD", "USDJPY"]:
     ticket = await sugar.buy_market_with_sltp(
         symbol=symbol,
@@ -320,33 +283,18 @@ for symbol in ["EURUSD", "GBPUSD", "USDJPY"]:
         sl_pips=50,
         tp_pips=100
     )
-    print(f"{symbol} position: #{ticket}")
+    print(f"Posición {symbol}: #{ticket}")
 ```
 
-**Tip 3: Calculate actual risk amount**
-```python
-# Check actual dollar risk before trading
-sl_pips = 50
-volume = 0.1
+**Consejo 3: calcula el riesgo monetario con los datos del contrato**
 
-# For EURUSD: 1 pip ≈ $1 per 0.1 lot
-risk_dollars = sl_pips * (volume / 0.1) * 1
-
-print(f"Risk: ${risk_dollars} for {volume} lots with {sl_pips} pip SL")
-
-if risk_dollars <= 100:  # Max risk check
-    ticket = await sugar.buy_market_with_sltp(
-        volume=volume,
-        sl_pips=sl_pips,
-        tp_pips=sl_pips * 2
-    )
-```
+Antes de enviar una orden, calcula el valor del pip para el símbolo y la divisa de la cuenta. El ejemplo siguiente no trata ese cálculo como un valor fijo.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [sell_market_with_sltp](sell_market_with_sltp.md) - Open SELL with SL/TP
-- [buy_limit_with_sltp](buy_limit_with_sltp.md) - BUY LIMIT with SL/TP
-- [buy_market](../4.%20Simple_Trading/buy_market.md) - Open BUY without SL/TP
-- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) - Modify SL/TP after opening
+- [sell_market_with_sltp](sell_market_with_sltp.md): abrir una posición SELL con SL/TP
+- [buy_limit_with_sltp](buy_limit_with_sltp.md): orden BUY LIMIT con SL/TP
+- [buy_market](../4.%20Simple_Trading/buy_market.md): abrir una posición BUY sin SL/TP
+- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md): modificar SL/TP después de abrir

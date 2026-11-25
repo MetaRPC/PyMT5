@@ -61,13 +61,13 @@ async def main():
                     break
 
         await asyncio.wait_for(process_ticks(), timeout=10.0)
-        print("Stream finished")
+        print("Поток завершён")
 
     finally:
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(main())
 ```
@@ -101,7 +101,7 @@ async def main():
             cancellation_event=cancel_event
         ):
             tick = tick_data.symbol_tick
-            print(f"Price: {tick.bid:.5f}")
+            print(f"Цена: {tick.bid:.5f}")
 
     # Запустить мониторинг в фоне
     monitor_task = asyncio.create_task(monitor_prices())
@@ -116,7 +116,7 @@ async def main():
     try:
         await account.disconnect()
     except Exception as e:
-        print(f"⚠️  Disconnect warning: {e}")
+        print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(main())
 ```
@@ -181,7 +181,7 @@ async def quick_stream_example():
             async for tick_data in account.on_symbol_tick(symbols=["EURUSD"]):
                 tick = tick_data.symbol_tick
                 count += 1
-                print(f"Tick #{count}: {tick.bid:.5f}")
+                print(f"Тик #{count}: {tick.bid:.5f}")
 
                 if count >= 5:
                     break
@@ -192,7 +192,7 @@ async def quick_stream_example():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(quick_stream_example())
 # Останавливается после 5 тиков или 10 секунд автоматически ✅
@@ -228,7 +228,7 @@ async def event_limited_streaming():
             print(f"[{count}] {tick.symbol}: {tick.bid:.5f}")
 
             if count >= max_events:
-                print(f"Max events ({max_events}) reached - stopping")
+                print(f"Достигнут лимит событий ({max_events}) — останавливаемся")
                 cancel_event.set()
                 break
 
@@ -237,7 +237,7 @@ async def event_limited_streaming():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(event_limited_streaming())
 ```
@@ -267,11 +267,11 @@ async def condition_based_stop():
             cancellation_event=cancel_event
         ):
             tick = tick_data.symbol_tick
-            print(f"Price: {tick.bid:.5f}")
+            print(f"Цена: {tick.bid:.5f}")
 
             # Остановить, если цена пересекает порог
             if tick.bid > 1.10000:
-                print("Target price reached!")
+                print("Целевая цена достигнута!")
                 cancel_event.set()
                 break
 
@@ -280,7 +280,7 @@ async def condition_based_stop():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(condition_based_stop())
 ```
@@ -337,14 +337,14 @@ async def main():
     monitor = PriceMonitor(account)
     await monitor.start(["EURUSD", "GBPUSD"])
 
-    print("Monitoring... Press Ctrl+C to stop")
+    print("Мониторинг... Нажмите Ctrl+C для остановки")
     await asyncio.sleep(30)  # Мониторинг в течение 30 секунд
 
     await monitor.stop()
     try:
         await account.disconnect()
     except Exception as e:
-        print(f"⚠️  Disconnect warning: {e}")
+        print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(main())
 ```
@@ -372,7 +372,7 @@ async def bad_example():
     count = 0
     async for tick_data in account.on_symbol_tick(symbols=["EURUSD"]):
         count += 1
-        print(f"Tick: {tick_data.symbol_tick.bid:.5f}")
+        print(f"Тик: {tick_data.symbol_tick.bid:.5f}")
 
         if count >= 10:
             break  # ❌ ПРОБЛЕМА: поток всё ещё работает в фоне!
@@ -413,7 +413,7 @@ async def proper_cancellation():
             cancellation_event=cancel_event  # ✅ Передать в поток
         ):
             tick = tick_data.symbol_tick
-            print(f"Price: {tick.bid:.5f}")
+            print(f"Цена: {tick.bid:.5f}")
 
             if some_condition:
                 cancel_event.set()  # ✅ ПРАВИЛЬНО: сигнал остановиться
@@ -425,7 +425,7 @@ async def proper_cancellation():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(proper_cancellation())
 ```
@@ -445,13 +445,13 @@ async def timeout_pattern():
                 symbols=["EURUSD"],
                 cancellation_event=cancel_event
             ):
-                print(f"Price: {tick_data.symbol_tick.bid:.5f}")
+                print(f"Цена: {tick_data.symbol_tick.bid:.5f}")
 
         # ✅ Автоматически останавливается через 30 секунд
         await asyncio.wait_for(stream_with_limit(), timeout=30.0)
 
     except asyncio.TimeoutError:
-        print("Stream reached timeout")
+        print("Поток достиг тайм-аута")
         cancel_event.set()
 
     finally:
@@ -459,7 +459,7 @@ async def timeout_pattern():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(timeout_pattern())
 ```
@@ -499,7 +499,7 @@ async def proper_cleanup():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(proper_cleanup())
 ```
@@ -578,7 +578,7 @@ async def good():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 ```
 
 ---
@@ -653,7 +653,7 @@ async def filter_trade_events():
     DEAL_ADD = sub_pb2.SUB_TRADE_TRANSACTION_DEAL_ADD
 
     try:
-        print("Monitoring trade transactions (filtered by type)...")
+        print("Мониторинг торговых транзакций (фильтр по типу)...")
 
         async for tx_data in account.on_trade_transaction(cancellation_event=cancel_event):
             if tx_data.trade_transaction:
@@ -661,15 +661,15 @@ async def filter_trade_events():
 
                 # ✅ Фильтрация по типу транзакции с помощью enum
                 if tx.type == ORDER_ADD:
-                    print(f"[NEW ORDER] Ticket={tx.order_ticket}, Symbol={tx.symbol}, "
-                          f"Price={tx.price:.5f}, Volume={tx.volume:.2f}")
+                    print(f"[НОВЫЙ ОРДЕР] Тикет={tx.order_ticket}, Символ={tx.symbol}, "
+                          f"Цена={tx.price:.5f}, Объём={tx.volume:.2f}")
 
                 elif tx.type == ORDER_DELETE:
-                    print(f"[ORDER DELETED] Ticket={tx.order_ticket}")
+                    print(f"[ОРДЕР УДАЛЁН] Тикет={tx.order_ticket}")
 
                 elif tx.type == DEAL_ADD:
-                    print(f"[NEW DEAL] Deal={tx.deal_ticket}, Order={tx.order_ticket}, "
-                          f"Symbol={tx.symbol}, Price={tx.price:.5f}")
+                    print(f"[НОВАЯ СДЕЛКА] Сделка={tx.deal_ticket}, Ордер={tx.order_ticket}, "
+                          f"Символ={tx.symbol}, Цена={tx.price:.5f}")
 
     finally:
         cancel_event.set()
@@ -677,7 +677,7 @@ async def filter_trade_events():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(filter_trade_events())
 ```
@@ -701,7 +701,7 @@ async def sort_positions_by_profit():
     cancel_event = asyncio.Event()
 
     try:
-        print("Monitoring positions (sorted by profit)...")
+        print("Мониторинг позиций (сортировка по прибыли)...")
         print("-" * 60)
 
         async for profit_data in account.on_position_profit(
@@ -718,7 +718,7 @@ async def sort_positions_by_profit():
             # ✅ Сортировка по прибыли (по убыванию — прибыльные первыми)
             positions_sorted = sorted(positions, key=lambda p: p.profit, reverse=True)
 
-            print(f"\n[UPDATE] Total positions: {len(positions_sorted)}")
+            print(f"\n[ОБНОВЛЕНИЕ] Всего позиций: {len(positions_sorted)}")
             print(f"{'Symbol':<10} {'Ticket':<10} {'Profit':<12} {'Status':<10}")
             print("-" * 60)
 
@@ -728,7 +728,7 @@ async def sort_positions_by_profit():
                 print(f"{pos.position_symbol:<10} {pos.ticket:<10} {pos.profit:>10.2f}  {status:<10}")
 
             if len(positions_sorted) > 10:
-                print("   ... middle positions omitted ...")
+                print("   ... средние позиции пропущены ...")
 
             for pos in positions_sorted[-5:]:  # Топ-5 убыточных
                 status = "✅ PROFIT" if pos.profit > 0 else "❌ LOSS"
@@ -740,7 +740,7 @@ async def sort_positions_by_profit():
             losers = sum(1 for p in positions_sorted if p.profit < 0)
 
             print("-" * 60)
-            print(f"Total P&L: {total_profit:+.2f} | Winners: {winners} | Losers: {losers}")
+            print(f"Итого P&L: {total_profit:+.2f} | Прибыльных: {winners} | Убыточных: {losers}")
 
     finally:
         cancel_event.set()
@@ -748,7 +748,7 @@ async def sort_positions_by_profit():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(sort_positions_by_profit())
 ```
@@ -781,7 +781,7 @@ async def filter_orders_by_state():
     ORDER_TYPE_SELL_LIMIT = sub_pb2.SUB_ORDER_TYPE_SELL_LIMIT
 
     try:
-        print("Monitoring pending orders (filtered by state)...")
+        print("Мониторинг отложенных ордеров (фильтр по состоянию)...")
         print("-" * 70)
 
         async for trade_data in account.on_trade(cancellation_event=cancel_event):
@@ -791,9 +791,9 @@ async def filter_orders_by_state():
             for order in event.new_orders:
                 if order.order_type in [ORDER_TYPE_BUY_LIMIT, ORDER_TYPE_SELL_LIMIT]:
                     order_type_str = "BUY LIMIT" if order.order_type == ORDER_TYPE_BUY_LIMIT else "SELL LIMIT"
-                    print(f"[NEW PENDING] {order_type_str} #{order.ticket}: "
+                    print(f"[НОВЫЙ ОТЛОЖЕННЫЙ] {order_type_str} #{order.ticket}: "
                           f"{order.symbol} @ {order.price_open:.5f} "
-                          f"Vol={order.volume_initial:.2f} SL={order.stop_loss:.5f}")
+                          f"Объём={order.volume_initial:.2f} SL={order.stop_loss:.5f}")
 
             # ✅ Обработка ордеров со сменой состояния — показываем только исполненные или отменённые
             for state_change in event.state_changed_orders:
@@ -801,11 +801,11 @@ async def filter_orders_by_state():
                 previous = state_change.previous_order
 
                 if current.state == ORDER_STATE_FILLED:
-                    print(f"[FILLED] Order #{current.ticket} was filled: "
+                    print(f"[ИСПОЛНЕН] Ордер #{current.ticket} исполнен: "
                           f"{current.symbol} @ {current.price_current:.5f}")
 
                 elif current.state == ORDER_STATE_CANCELED:
-                    print(f"[CANCELED] Order #{current.ticket} was cancelled: "
+                    print(f"[ОТМЕНЁН] Ордер #{current.ticket} отменён: "
                           f"{current.symbol}")
 
     finally:
@@ -814,7 +814,7 @@ async def filter_orders_by_state():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(filter_orders_by_state())
 ```
@@ -846,7 +846,7 @@ async def aggregate_and_sort_ticks():
     symbols = ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD"]
 
     try:
-        print(f"Monitoring {len(symbols)} symbols, sorting by spread...")
+        print(f"Мониторинг {len(symbols)} символов, сортировка по спреду...")
         print("-" * 80)
 
         update_interval = 5  # Печатать отсортированные результаты каждые 5 тиков
@@ -865,7 +865,7 @@ async def aggregate_and_sort_ticks():
 
             # ✅ Каждые N тиков показывать отсортированную сводку
             if total_ticks % update_interval == 0:
-                print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Tick Summary (sorted by spread):")
+                print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Сводка по тикам (сортировка по спреду):")
                 print("-" * 80)
                 print(f"{'Rank':<6} {'Symbol':<10} {'Bid':<12} {'Ask':<12} {'Spread':<10} {'Ticks':<8}")
                 print("-" * 80)
@@ -886,7 +886,7 @@ async def aggregate_and_sort_ticks():
                           f"{spread_pips:<10.1f} {tick_counts[symbol]:<8}")
 
                 print("-" * 80)
-                print(f"Total ticks received: {total_ticks}")
+                print(f"Всего получено тиков: {total_ticks}")
 
     finally:
         cancel_event.set()
@@ -894,7 +894,7 @@ async def aggregate_and_sort_ticks():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(aggregate_and_sort_ticks())
 ```
@@ -928,17 +928,17 @@ async def multiple_concurrent_streams():
                 cancellation_event=cancel_event
             ):
                 tick = tick_data.symbol_tick
-                print(f"[TICK] {tick.symbol}: {tick.bid:.5f}")
+                print(f"[ТИК] {tick.symbol}: {tick.bid:.5f}")
         except Exception as e:
-            print(f"[TICK ERROR] {e}")
+            print(f"[ОШИБКА ТИКА] {e}")
 
     async def stream_trades():
         """Мониторинг торговых событий"""
         try:
             async for trade_data in account.on_trade(cancellation_event=cancel_event):
-                print(f"[TRADE] Event received: {trade_data.type}")
+                print(f"[СДЕЛКА] Получено событие: {trade_data.type}")
         except Exception as e:
-            print(f"[TRADE ERROR] {e}")
+            print(f"[ОШИБКА СДЕЛКИ] {e}")
 
     async def stream_profits():
         """Мониторинг прибыли позиций"""
@@ -949,18 +949,18 @@ async def multiple_concurrent_streams():
                 cancellation_event=cancel_event
             ):
                 total_positions = len(profit_data.updated_positions)
-                print(f"[PROFIT] {total_positions} positions updated")
+                print(f"[ПРИБЫЛЬ] Обновлено позиций: {total_positions}")
         except Exception as e:
-            print(f"[PROFIT ERROR] {e}")
+            print(f"[ОШИБКА ПРИБЫЛИ] {e}")
 
     async def auto_stop(duration: float):
         """Автоматическая остановка через заданное время"""
         await asyncio.sleep(duration)
-        print(f"\n[STOP] Auto-stopping after {duration} seconds...")
+        print(f"\n[СТОП] Автоостановка через {duration} сек...")
         cancel_event.set()
 
     try:
-        print("Starting multiple concurrent streams...")
+        print("Запуск нескольких одновременных потоков...")
         print("-" * 60)
 
         # ✅ Запустить все потоки одновременно
@@ -981,9 +981,9 @@ async def multiple_concurrent_streams():
         # ✅ Отключиться (закрывает канал)
         try:
             await account.disconnect()
-            print("[DONE] All streams stopped gracefully")
+            print("[ГОТОВО] Все потоки корректно остановлены")
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
 asyncio.run(multiple_concurrent_streams())
 ```
@@ -1154,7 +1154,7 @@ import asyncio
 async def check_task_leaks():
     # Перед стримингом
     before = len(asyncio.all_tasks())
-    print(f"Tasks before: {before}")
+    print(f"Задач до: {before}")
 
     # Ваш код стриминга здесь...
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
@@ -1178,13 +1178,13 @@ async def check_task_leaks():
         try:
             await account.disconnect()
         except Exception as e:
-            print(f"⚠️  Disconnect warning: {e}")
+            print(f"⚠️  Предупреждение при отключении: {e}")
 
     # После стриминга (немного подождать очистки)
     await asyncio.sleep(1.0)
     after = len(asyncio.all_tasks())
-    print(f"Tasks after: {after}")
-    print(f"Leaked tasks: {after - before}")
+    print(f"Задач после: {after}")
+    print(f"Утекших задач: {after - before}")
     # Должно быть 0-1 при правильной очистке
 
 asyncio.run(check_task_leaks())
@@ -1199,15 +1199,15 @@ async def debug_pending_tasks():
     # Получить все задачи
     tasks = asyncio.all_tasks()
 
-    print(f"Total pending tasks: {len(tasks)}")
+    print(f"Всего ожидающих задач: {len(tasks)}")
     print("-" * 60)
 
     for i, task in enumerate(tasks, 1):
-        print(f"Task {i}: {task.get_name()}")
-        print(f"  Coro: {task.get_coro()}")
-        print(f"  Done: {task.done()}")
+        print(f"Задача {i}: {task.get_name()}")
+        print(f"  Корутина: {task.get_coro()}")
+        print(f"  Завершена: {task.done()}")
         if not task.done():
-            print(f"  ⚠️  STILL RUNNING!")
+            print(f"  ⚠️  ВСЁ ЕЩЁ ВЫПОЛНЯЕТСЯ!")
         print()
 ```
 

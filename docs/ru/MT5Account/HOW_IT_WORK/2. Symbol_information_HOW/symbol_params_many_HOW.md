@@ -45,7 +45,7 @@ async def get_all_symbols(account):
         data = await account.symbol_params_many(request)
 
         all_symbols.extend(data.symbol_infos)
-        print(f"Page {page_number}: Retrieved {len(data.symbol_infos)} symbols")
+        print(f"Страница {page_number}: получено {len(data.symbol_infos)} символов")
 
         if len(all_symbols) >= data.symbols_total:
             break
@@ -55,7 +55,7 @@ async def get_all_symbols(account):
 
         page_number += 1
 
-    print(f"Total symbols retrieved: {len(all_symbols)}")
+    print(f"Всего получено символов: {len(all_symbols)}")
     return all_symbols
 ```
 

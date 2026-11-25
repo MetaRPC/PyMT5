@@ -1,57 +1,53 @@
-# Strategies — Master Overview
+# Estrategias — descripción general
 
-> One page to orient fast: which orchestrators ship with the PyMT5 SDK, how to choose one, how to run it, and links to every strategy spec.
+> Guía rápida de los orquestadores incluidos en el SDK de PyMT5: qué hace cada uno, cómo elegirlo y cómo ejecutarlo.
 
----
+!!! warning "Solo con fines educativos y de demostración"
+    Los orquestadores son **ejemplos de demostración** y plantillas para crear estrategias propias. No son sistemas listos para producción: el análisis de mercado es simplificado, los controles de riesgo son mínimos y la ejecución no contempla deslizamiento ni condiciones adversas.
 
-!!! warning "Educational & demonstration purpose only"
-    Every orchestrator here is a **demonstration example** that showcases the PyMT5 API and serves as a template for building your own strategies. They are **not** production-ready trading systems: market analysis is simplified, risk controls are minimal, and execution logic is basic (no slippage handling, no adverse-condition detection).
-
-    **Use demo accounts only.** Before anything live: understand every line, backtest, forward-test on demo for a long time, add real risk management, and add monitoring/alerting. Trading involves substantial risk of loss; you are responsible for your own decisions.
+    **Utilícelos únicamente en cuentas demo.** Antes de operar en real, comprenda cada línea, realice pruebas retrospectivas y prospectivas prolongadas en demo, incorpore controles de riesgo y configure supervisión y alertas. Operar implica un riesgo considerable de pérdida; cada usuario es responsable de sus decisiones.
 
 ---
 
-## The orchestrators
+## Orquestadores disponibles
 
-All five live in [`examples/4_orchestrators/`](https://github.com/MetaRPC/PyMT5/blob/main/examples/4_orchestrators) and run from the interactive menu (`examples/main.py`).
+Los cinco ejemplos están en [`examples/4_orchestrators/`](https://github.com/MetaRPC/PyMT5/blob/main/examples/4_orchestrators) y se ejecutan desde el menú interactivo (`examples/main.py`).
 
-| # | Strategy | What it does | Best for | Run |
+| N.º | Estrategia | Función | Adecuada para | Comando |
 | --- | --- | --- | --- | --- |
-| 11 | **[Trailing Stop](Orchestrators/TrailingStop.md)** | Trails the stop-loss behind a winner; auto-closes stalled/losing trades. | Letting profit run safely | `python main.py trailing` |
-| 12 | **[Position Scaler](Orchestrators/PositionScaler.md)** | Adds volume at levels — pyramiding or averaging — under a volume cap. | Scaling into a move | `python main.py scaler` |
-| 13 | **[Grid Trader](Orchestrators/GridTrader.md)** | Pending-order grid that re-seeds levels as they fill. | Ranging / oscillating markets | `python main.py grid` |
-| 14 | **[Risk Manager](Orchestrators/RiskManager.md)** | Account-wide guardian; closes everything when a limit is breached. | Protecting the account | `python main.py risk` |
-| 15 | **[Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md)** | Keeps multi-symbol allocations at target weights. | Multi-symbol portfolios | `python main.py rebalancer` |
+| 11 | [Trailing Stop](Orchestrators/TrailingStop.md) | Sigue el precio con el stop-loss y cierra operaciones que se estancan o pierden. | Dejar correr las ganancias con un stop | `python main.py trailing` |
+| 12 | [Position Scaler](Orchestrators/PositionScaler.md) | Añade volumen en niveles, con un límite total. | Aumentar una posición gradualmente | `python main.py scaler` |
+| 13 | [Grid Trader](Orchestrators/GridTrader.md) | Mantiene una cuadrícula de órdenes pendientes y repone los niveles ejecutados. | Mercados laterales u oscilantes | `python main.py grid` |
+| 14 | [Risk Manager](Orchestrators/RiskManager.md) | Supervisa la cuenta y cierra posiciones si se supera un límite de riesgo. | Vigilar el riesgo de toda la cuenta | `python main.py risk` |
+| 15 | [Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md) | Ajusta la cartera de varios símbolos a sus ponderaciones objetivo. | Carteras con varios símbolos | `python main.py rebalancer` |
 
-## Pick one by goal
+## Elegir según el objetivo
 
-- **Protect an open winner** → [Trailing Stop](Orchestrators/TrailingStop.md)
-- **Build a bigger position step by step** → [Position Scaler](Orchestrators/PositionScaler.md)
-- **Trade a sideways range automatically** → [Grid Trader](Orchestrators/GridTrader.md)
-- **Enforce account-level risk limits** → [Risk Manager](Orchestrators/RiskManager.md)
-- **Hold several symbols at fixed weights** → [Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md)
+- **Proteger una posición abierta con ganancias:** [Trailing Stop](Orchestrators/TrailingStop.md).
+- **Aumentar una posición por etapas:** [Position Scaler](Orchestrators/PositionScaler.md).
+- **Operar automáticamente dentro de un rango lateral:** [Grid Trader](Orchestrators/GridTrader.md).
+- **Aplicar límites de riesgo a toda la cuenta:** [Risk Manager](Orchestrators/RiskManager.md).
+- **Mantener varios símbolos con ponderaciones objetivo:** [Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md).
 
----
+## Cómo encajan en el SDK
 
-## How an orchestrator fits the SDK
+Los orquestadores son clases Python asíncronas que utilizan `MT5Service` y `MT5Sugar` sobre la API de tres capas:
 
-Orchestrators sit on top of the three-layer API — they are plain Python classes that drive `MT5Service` and `MT5Sugar`:
-
-```
+```text
 ORCHESTRATORS  (examples/4_orchestrators/)
   Trailing Stop · Position Scaler · Grid Trader · Risk Manager · Portfolio Rebalancer
-        │  async loop, streams position P&L, decides, trades
+        │  bucle asíncrono, seguimiento de P&L, decisiones y operaciones
         ▼
-MT5Sugar      high-level helpers  (buy_market, close_position, get_symbol_info, …)
+MT5Sugar      utilidades de alto nivel (buy_market, close_position, get_symbol_info, …)
         ▼
-MT5Service    typed facade        (stream_position_profits, modify_order, place_order, …)
+MT5Service    fachada tipada (stream_position_profits, modify_order, place_order, …)
         ▼
-MT5Account    low-level gRPC
+MT5Account    gRPC de bajo nivel
 ```
 
-Each orchestrator is **async**, monitors positions through a streaming method (mostly `stream_position_profits()`), and shuts down gracefully on `Ctrl+C` via a cancellation event. See [gRPC Streaming](../All_Guides/GRPC_STREAM_MANAGEMENT.md) for the streaming model.
+Cada orquestador supervisa posiciones mediante una transmisión (normalmente `stream_position_profits()`) y gestiona la interrupción con `Ctrl+C` usando un evento de cancelación. Consulte [Administración de streaming gRPC](../All_Guides/GRPC_STREAM_MANAGEMENT.md).
 
-## Common run pattern
+## Patrón básico de ejecución
 
 ```python
 import asyncio
@@ -60,52 +56,43 @@ from pymt5.mt5_sugar import MT5Sugar
 from demo_helpers import load_settings, create_and_connect_mt5
 
 async def main():
-    # 1) connect
     config = load_settings()
     account = await create_and_connect_mt5(config)
     service = MT5Service(account)
     sugar = MT5Sugar(service, default_symbol=config["test_symbol"])
 
-    # 2) configure + run an orchestrator
     orch = TrailingStopOrchestrator(service, sugar, trail_distance_pips=20.0)
     await orch.start(duration_minutes=3.0)
-
-    # 3) disconnect
     await account.disconnect()
 
 asyncio.run(main())
 ```
 
-The quickest way to try any of them is the menu:
+Para probarlos rápidamente desde el menú:
 
 ```bash
 cd examples
-python main.py              # interactive menu
-python main.py trailing     # or run one directly: trailing / scaler / grid / risk / rebalancer
+python main.py              # menú interactivo
+python main.py trailing     # también: scaler / grid / risk / rebalancer
 ```
 
-## Shared behavior
+## Comportamiento común
 
-- **Demo-safe:** each demo opens its own small test positions and closes **only those** on exit.
-- **Pips vs points:** pip size is derived per symbol (on 3/5-digit symbols 1 pip = 10 points).
-- **Dry run:** most orchestrators accept `dry_run=True` to log intended trades without touching the account.
-- **Graceful stop:** `Ctrl+C` cancels the stream and cleans up pending orders/positions.
+- Las demostraciones abren posiciones de prueba y, al terminar, cierran las posiciones que ellas mismas crearon.
+- El tamaño del pip se calcula por símbolo; en símbolos de 3 o 5 dígitos, normalmente 1 pip = 10 puntos.
+- La mayoría admite `dry_run=True` para registrar las acciones previstas sin enviar órdenes.
+- La parada con `Ctrl+C` cancela la transmisión y limpia las órdenes o posiciones pendientes según el ejemplo.
 
----
+## Documentación relacionada
 
-## Related documentation
+- [MT5Account — descripción general](../MT5Account/MT5Account.Master.Overview.md) — API gRPC de bajo nivel.
+- [MT5Service](../MT5Service/MT5Service.Overview.md) — métodos de la capa tipada.
+- [MT5Sugar — descripción general](../MT5Sugar/MT5Sugar.Master.Overview.md) — utilidades de alto nivel.
+- [Streaming gRPC](../All_Guides/GRPC_STREAM_MANAGEMENT.md) — suscripciones y cancelación.
+- [Síncrono y asíncrono](../All_Guides/SYNC_VS_ASYNC.md) — patrones asíncronos.
+- [Sandbox de UserCode](../All_Guides/USERCODE_SANDBOX_GUIDE.md) — cómo escribir una estrategia propia.
 
-- [MT5Account — Master Overview](../MT5Account/MT5Account.Master.Overview.md) — low-level gRPC API.
-- [MT5Service](../MT5Service/MT5Service.Overview.md) — typed wrapper methods.
-- [MT5Sugar — Master Overview](../MT5Sugar/MT5Sugar.Master.Overview.md) — high-level helpers.
-- [gRPC Streaming](../All_Guides/GRPC_STREAM_MANAGEMENT.md) — subscriptions and cancellation.
-- [Sync vs Async](../All_Guides/SYNC_VS_ASYNC.md) — async patterns.
-- [UserCode Sandbox](../All_Guides/USERCODE_SANDBOX_GUIDE.md) — write your own strategy.
+## Acceso rápido
 
-## Quick jump
-
-- [Trailing Stop](Orchestrators/TrailingStop.md)
-- [Position Scaler](Orchestrators/PositionScaler.md)
-- [Grid Trader](Orchestrators/GridTrader.md)
-- [Risk Manager](Orchestrators/RiskManager.md)
-- [Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md)
+- [Trailing Stop](Orchestrators/TrailingStop.md) · [Position Scaler](Orchestrators/PositionScaler.md) · [Grid Trader](Orchestrators/GridTrader.md)
+- [Risk Manager](Orchestrators/RiskManager.md) · [Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md)

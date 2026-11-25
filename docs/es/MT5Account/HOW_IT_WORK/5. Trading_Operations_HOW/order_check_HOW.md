@@ -1,20 +1,20 @@
-## order_check — How it works
+## order_check — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level method `order_check()` to **verify trade request executability** before actually sending it to the server.
+Este ejemplo muestra cómo utilizar el método de bajo nivel `order_check()` para **verificar si se puede ejecutar una solicitud de trading antes de enviarla realmente al servidor**.
 
-The method is used at the *pre-trade validation* stage and answers a key question:
+El método se utiliza en la etapa de validación previa a la operación y responde a una pregunta clave:
 
-> "Will the server accept such a trade right now under current conditions?"
+> «¿Aceptará el servidor esta operación en las condiciones actuales?»
 
-Important: `order_check()` **does not open a trade** and **does not change account state**. It is used exclusively for verification.
+Importante: `order_check()` **no abre una operación ni modifica el estado de la cuenta**. Se utiliza exclusivamente para validar la solicitud.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def order_check(
@@ -24,22 +24,22 @@ async def order_check(
 ) -> OrderCheckData
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous
-* accepts an almost complete trade request
-* performs server-side validation
-* does not create an order and does not reserve funds
+* el método es asíncrono;
+* acepta una solicitud de trading prácticamente completa;
+* realiza la validación en el servidor;
+* no crea una orden ni reserva fondos.
 
 ---
 
-## 🧩 Code Example — Checking multiple volumes
+## 🧩 Ejemplo de código — Comprobar varios volúmenes
 
 ```python
 async def check_multiple_volumes():
     volumes = [0.01, 0.05, 0.10, 0.50, 1.00]
 
-    print("Checking volumes for EURUSD BUY:")
+    print("Comprobación de volúmenes para una compra de EURUSD:")
     print("-" * 60)
 
     for volume in volumes:
@@ -57,38 +57,34 @@ async def check_multiple_volumes():
 
         if result.mql_trade_check_result.returned_code == 0:
             print(
-                f"[OK] {volume:>6.2f} lots - "
-                f"Margin: ${result.mql_trade_check_result.margin:>10,.2f}, "
-                f"Free: ${result.mql_trade_check_result.free_margin:>10,.2f}"
+                f"[OK] {volume:>6.2f} lotes - "
+                f"Margen: ${result.mql_trade_check_result.margin:>10,.2f}, "
+                f"Libre: ${result.mql_trade_check_result.free_margin:>10,.2f}"
             )
         else:
             print(
-                f"[FAIL] {volume:>6.2f} lots - "
+                f"[NO APROBADA] {volume:>6.2f} lotes - "
                 f"{result.mql_trade_check_result.comment}"
             )
 ```
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Iterating Through Potential Volumes
+### 1️⃣ Recorrer los posibles volúmenes
 
 ```python
 volumes = [0.01, 0.05, 0.10, 0.50, 1.00]
 ```
 
-Here user code:
-
-* defines possible position sizes
-* does not know in advance which are acceptable
-* uses `order_check()` as a verification tool
+El código de la aplicación define los tamaños de posición posibles, aunque no sabe de antemano cuáles serán aceptables. Para comprobarlos, utiliza `order_check()`.
 
 ---
 
-### 2️⃣ Forming Trade Request
+### 2️⃣ Crear la solicitud de trading
 
 ```python
 request.mql_trade_request.action = TRADE_ACTION_DEAL
@@ -97,86 +93,61 @@ request.mql_trade_request.volume = volume
 request.mql_trade_request.order_type = ORDER_TYPE_TF_BUY
 ```
 
-Important:
+Ten en cuenta que:
 
-* the request structure matches a real order
-* all critically important parameters are set
-* this is a *planned*, not an actual trade
+* la estructura de la solicitud corresponde a una orden real;
+* se especifican todos los parámetros esenciales;
+* se trata de una operación prevista, no de una operación real.
 
 ---
 
-### 3️⃣ Server-Side Order Validation
+### 3️⃣ Validación de la orden en el servidor
 
 ```python
 result = await account.order_check(request)
 ```
 
-At this stage the server checks:
+En esta etapa, el servidor comprueba la validez de los parámetros, la suficiencia de los fondos, las restricciones del bróker, las condiciones actuales del mercado y la posibilidad de ejecución (tipo de ejecución y desviación).
 
-* parameter correctness
-* fund sufficiency
-* broker trading restrictions
-* current market conditions
-* execution possibility (filling, deviation)
-
-No account state changes occur.
+El estado de la cuenta no cambia.
 
 ---
 
-### 4️⃣ Analyzing Validation Result
+### 4️⃣ Analizar el resultado de la validación
 
 ```python
 result.mql_trade_check_result.returned_code
 ```
 
-Interpretation:
+Interpretación:
 
-* `0` — order can be executed
-* non-zero value — order will be rejected
+* `0`: la orden se puede ejecutar;
+* cualquier valor distinto de cero: la orden será rechazada.
 
-Additionally returned:
-
-* calculated margin
-* free margin after the trade
-* text comment explaining rejection reason
+También se devuelven el margen calculado, el margen libre después de la operación y un comentario que explica el motivo del rechazo.
 
 ---
 
-### 5️⃣ Identifying Acceptable Volume Range
+### 5️⃣ Determinar el intervalo de volúmenes aceptables
 
-By iterating through volumes, user code:
+Al recorrer los volúmenes, el código de la aplicación encuentra el volumen máximo aceptable, identifica a partir de qué punto empiezan los rechazos y obtiene el motivo concreto de la limitación.
 
-* finds the maximum acceptable volume
-* sees where rejection begins
-* gets the exact reason for the limitation
-
-This is the final stage before actual trading.
+Esta es la última etapa antes de operar realmente.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`order_check()`** valida la solicitud de trading en el servidor y devuelve el resultado técnico, pero no toma decisiones de trading.
 
-**`order_check()`**:
-
-* validates trade request on the server
-* returns technical validation result
-* does not make trading decisions
-
-**User code**:
-
-* forms trade parameters
-* iterates through volumes
-* interprets the result
-* decides whether to send the order
+El código de la aplicación forma los parámetros, recorre los volúmenes, interpreta el resultado y decide si envía la orden.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the last safe step before trading:
+Este ejemplo muestra el último paso seguro antes de operar:
 
-> **check executability → analyze result → make decision**
+> **comprobar la posibilidad de ejecución → analizar el resultado → decidir**
 
-The `order_check()` method is designed for strict pre-trade validation and should be used **before `order_send()`**, especially when dynamically selecting volume and in automated trading.
+`order_check()` está pensado para una validación estricta previa a la operación y debe utilizarse **antes de `order_send()`**, especialmente al elegir el volumen de forma dinámica y en sistemas de trading automatizado.

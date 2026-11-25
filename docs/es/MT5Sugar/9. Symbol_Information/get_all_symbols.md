@@ -1,333 +1,72 @@
-# Get All Symbols (`get_all_symbols`)
+# Obtener todos los símbolos (`get_all_symbols`)
 
-> **Sugar method:** Returns complete list of all available trading symbols.
+> **Método de Sugar:** devuelve la lista completa de símbolos de trading disponibles.
 
-**API Information:**
+**API:** `sugar.get_all_symbols()` devuelve una lista de nombres de símbolo (`List[str]`). Capa: HIGH (MT5Sugar).
 
-* **Method:** `sugar.get_all_symbols()`
-* **Returns:** List of symbol names (strings)
-* **Layer:** HIGH (MT5Sugar)
-
----
-
-## Method Signature
+## Firma y parámetros
 
 ```python
 async def get_all_symbols(self) -> List[str]
 ```
 
----
+No recibe parámetros. Devuelve nombres de símbolo, por ejemplo `EURUSD` y `GBPUSD`; no devuelve la información completa de cada símbolo.
 
-## 🔽 Input Parameters
+## 🏛️ Conceptos esenciales
 
-No parameters required.
+- Obtiene los símbolos disponibles en el bróker, incluidos los que no están visibles en Market Watch.
+- Gestiona la consulta por páginas de 100 elementos.
+- La lista puede contener cientos de nombres.
 
----
+## ⚡ Qué ocurre internamente
 
-## Return Value
+Sugar recorre las páginas y llama a `MT5Service.get_symbol_params_many(name_filter=None)`, que consulta `MT5Account.symbol_params_many()`. Después extrae el nombre de cada `SymbolParams`.
 
-| Type | Description |
-|------|-------------|
-| `List[str]` | List of all available symbol names (e.g., ["EURUSD", "GBPUSD", ...]) |
+**Archivos relacionados:** `src/pymt5/mt5_sugar.py:1642`, `src/pymt5/mt5_service.py:658`, `package/MetaRpcMT5/helpers/mt5_account.py:1221`.
 
----
+## Cuándo usarlo
 
-## 🏛️ Essentials
+Úsalo para explorar los instrumentos disponibles o construir una interfaz de selección. Para información detallada de un símbolo, usa `get_symbol_info()`.
 
-**What it does:**
+## 🔗 Ejemplos
 
-- Fetches complete list of all symbols available on broker
-- Uses optimized batch fetching with pagination
-- Returns 100 symbols per page
-- More efficient than individual symbol queries
+### Mostrar todos los símbolos
 
-**Key behaviors:**
-
-- Automatically handles pagination
-- Returns ALL symbols (not just visible ones)
-- Fetches 100 symbols per request
-- Can return hundreds of symbols
-- Returns symbol names only (not full info)
-
----
-
-## ⚡ Under the Hood
-
-```
-MT5Sugar.get_all_symbols()
-    ↓ loops with pagination (100 per page)
-    ↓ calls
-MT5Service.get_symbol_params_many(name_filter=None)
-    ↓ calls
-MT5Account.symbol_params_many()
-    ↓ gRPC protobuf
-MarketInfoService.SymbolParamsMany()
-    ↓ MT5 Terminal
-    ↓ extracts symbol names from SymbolParams
-```
-
-**Call chain:**
-
-1. Sugar starts pagination loop (page=1, size=100)
-2. Sugar calls Service.get_symbol_params_many() with no filter
-3. Service forwards to Account.symbol_params_many()
-4. Account sends gRPC request to terminal
-5. Sugar extracts name from each SymbolParams
-6. Continues pagination until all symbols fetched
-7. Returns complete list of symbol names
-
-**Related files:**
-
-- Sugar: `src/pymt5/mt5_sugar.py:1642`
-- Service: `src/pymt5/mt5_service.py:658`
-- Account: `package/MetaRpcMT5/helpers/mt5_account.py:1221`
-
----
-
-## When to Use
-
-**Use `get_all_symbols()` when:**
-
-- Building symbol selection UI
-- Scanning all symbols for opportunities
-- Validating symbol lists
-- Discovering available instruments
-- Symbol autocomplete features
-
-**Don't use when:**
-
-- Only need specific symbols (hardcode them)
-- Only need forex pairs (use filtered approach)
-- Need full symbol info (use `get_symbol_info()`)
-- Checking if one symbol exists (use `is_symbol_available()`)
-
----
-
-## 🔗 Examples
-
-### Example 1: List All Available Symbols
-
-```python
-from pymt5 import MT5Sugar, MT5Service, MT5Account
-
-async def list_symbols():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    # Get all symbols
-    symbols = await sugar.get_all_symbols()
-
-    print(f"Total symbols available: {len(symbols)}")
-    print(f"First 10 symbols: {symbols[:10]}")
-
-# Output:
-# Total symbols available: 358
-# First 10 symbols: ['AUDCAD', 'AUDCHF', 'AUDJPY', 'AUDNZD', 'AUDUSD', 'CADCHF', 'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD']
-```
-
-### Example 2: Find Forex Pairs Only
-
-```python
-async def find_forex_pairs():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    # Get all symbols
-    all_symbols = await sugar.get_all_symbols()
-
-    # Common forex currency codes
-    currencies = ['EUR', 'USD', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'NZD']
-
-    # Filter forex pairs (both currencies in common list)
-    forex_pairs = [
-        s for s in all_symbols
-        if len(s) == 6 and s[:3] in currencies and s[3:] in currencies
-    ]
-
-    print(f"Forex pairs: {len(forex_pairs)}")
-    print(forex_pairs)
-
-# Output:
-# Forex pairs: 28
-# ['AUDCAD', 'AUDCHF', 'AUDJPY', 'AUDNZD', 'AUDUSD', ...]
-```
-
-### Example 3: Search for Specific Symbols
-
-```python
-async def search_symbols():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    # Get all symbols
-    all_symbols = await sugar.get_all_symbols()
-
-    # Find gold symbols
-    gold_symbols = [s for s in all_symbols if 'XAU' in s or 'GOLD' in s]
-    print(f"Gold symbols: {gold_symbols}")
-
-    # Find EUR pairs
-    eur_pairs = [s for s in all_symbols if s.startswith('EUR')]
-    print(f"EUR pairs ({len(eur_pairs)}): {eur_pairs}")
-
-    # Find crypto
-    crypto = [s for s in all_symbols if 'BTC' in s or 'ETH' in s]
-    print(f"Crypto: {crypto}")
-```
-
----
-
-## Common Pitfalls
-
-**Pitfall 1: Expecting sorted results**
-```python
-# Symbols may not be in alphabetical order
-symbols = await sugar.get_all_symbols()
-# Order depends on broker's response
-```
-
-**Solution:** Sort manually if needed
 ```python
 symbols = await sugar.get_all_symbols()
-symbols_sorted = sorted(symbols)
-```
-
-**Pitfall 2: Not caching results**
-```python
-# Fetching all symbols repeatedly is slow
-for i in range(10):
-    symbols = await sugar.get_all_symbols()  # Slow!
-    # Do something with symbols
-```
-
-**Solution:** Cache the list
-```python
-# Fetch once
-symbols_cache = await sugar.get_all_symbols()
-
-# Use cached list
-for i in range(10):
-    # Use symbols_cache
-    pass
-```
-
-**Pitfall 3: Assuming all symbols are tradable**
-```python
-# Not all symbols may be currently tradable
-symbols = await sugar.get_all_symbols()
-
-# Some might be disabled or restricted
+print(f"Símbolos disponibles: {len(symbols)}")
 for symbol in symbols:
-    await sugar.buy_market(symbol, volume=0.01)  # May fail!
+    print(symbol)
 ```
 
-**Solution:** Check if symbol is tradable first
+### Buscar símbolos que contengan una cadena
+
 ```python
 symbols = await sugar.get_all_symbols()
-
-for symbol in symbols:
-    # Check availability
-    is_available = await sugar.is_symbol_available(symbol)
-
-    if is_available:
-        # Now safe to trade
-        pass
+matches = [symbol for symbol in symbols if "USD" in symbol]
+print(matches)
 ```
 
----
+### Comprobar si un símbolo está en la lista
 
-## Pro Tips
-
-**Tip 1: Cache symbols with TTL**
 ```python
-from datetime import datetime, timedelta
-
-class SymbolCache:
-    def __init__(self, ttl_minutes=60):
-        self.symbols = None
-        self.last_fetch = None
-        self.ttl = timedelta(minutes=ttl_minutes)
-
-    async def get_symbols(self, sugar):
-        """Get symbols with 1-hour cache."""
-        now = datetime.now()
-
-        if self.symbols is None or (now - self.last_fetch) > self.ttl:
-            self.symbols = await sugar.get_all_symbols()
-            self.last_fetch = now
-
-        return self.symbols
-
-# Usage
-cache = SymbolCache(ttl_minutes=60)
-symbols = await cache.get_symbols(sugar)
+symbols = await sugar.get_all_symbols()
+if "EURUSD" in symbols:
+    print("EURUSD está disponible")
 ```
 
-**Tip 2: Group symbols by type**
-```python
-from collections import defaultdict
+## Errores frecuentes
 
-async def group_symbols_by_type():
-    """Group symbols into categories."""
-    symbols = await sugar.get_all_symbols()
+- **Suponer que devuelve detalles:** solo devuelve nombres; consulta cada instrumento con `get_symbol_info()`.
+- **Suponer que la lista siempre es pequeña:** el bróker puede ofrecer cientos de símbolos.
+- **Usar una grafía distinta:** los nombres deben coincidir con los del terminal.
 
-    groups = defaultdict(list)
+## Consejos
 
-    for symbol in symbols:
-        if 'XAU' in symbol or 'GOLD' in symbol:
-            groups['Metals'].append(symbol)
-        elif 'BTC' in symbol or 'ETH' in symbol:
-            groups['Crypto'].append(symbol)
-        elif len(symbol) == 6:  # Likely forex
-            groups['Forex'].append(symbol)
-        else:
-            groups['Other'].append(symbol)
+Guarda la lista en caché si la consultas repetidamente y actualízala cuando cambie la configuración del bróker.
 
-    for category, syms in groups.items():
-        print(f"{category}: {len(syms)} symbols")
-```
+## 📚 Véase también
 
-**Tip 3: Create symbol autocomplete**
-```python
-async def autocomplete_symbol(prefix: str):
-    """Autocomplete symbol names."""
-    all_symbols = await sugar.get_all_symbols()
-
-    # Find matches
-    matches = [s for s in all_symbols if s.startswith(prefix.upper())]
-
-    return matches[:10]  # Return top 10 matches
-
-# Usage
-matches = await autocomplete_symbol("EUR")
-print(matches)  # ['EURAUD', 'EURCAD', 'EURCHF', ...]
-```
-
----
-
-## 📚 See Also
-
-- [get_symbol_info](get_symbol_info.md) - Get complete symbol parameters
-- [is_symbol_available](is_symbol_available.md) - Check if symbol exists
-- [get_symbol_digits](get_symbol_digits.md) - Get decimal places for symbol
+- [get_symbol_info](get_symbol_info.md): obtener los parámetros de un símbolo
+- [get_symbol_digits](get_symbol_digits.md): consultar la precisión de precio
+- [is_symbol_available](is_symbol_available.md): comprobar la disponibilidad de un símbolo

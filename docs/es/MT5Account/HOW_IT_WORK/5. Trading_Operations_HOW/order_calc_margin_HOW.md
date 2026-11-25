@@ -1,20 +1,20 @@
-## order_calc_margin — How it works
+## order_calc_margin — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level method `order_calc_margin()` to **estimate acceptable position size based on specified risk**.
+Este ejemplo muestra cómo utilizar el método de bajo nivel `order_calc_margin()` para **estimar un tamaño de posición adecuado según el riesgo indicado**.
 
-Important: in this example **no trading operation is performed**. The method is used exclusively for calculation — as a calculator, not as an action.
+Importante: en este ejemplo **no se realiza ninguna operación de trading**. El método se usa únicamente para calcular, como una calculadora y no como una acción.
 
-The main task of the example:
+El objetivo principal es:
 
-> understand what position volume can be opened without exceeding the specified account risk.
+> determinar qué volumen de posición se puede abrir sin superar el riesgo indicado para la cuenta.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def order_calc_margin(
@@ -24,36 +24,36 @@ async def order_calc_margin(
 ) -> OrderCalcMarginData
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous
-* does not open trades
-* does not reserve funds
-* does not change account state
-* returns only the calculated margin value
+* el método es asíncrono;
+* no abre operaciones;
+* no reserva fondos;
+* no modifica el estado de la cuenta;
+* devuelve únicamente el valor del margen calculado.
 
 ---
 
-## 🧩 Code Example — Risk-based position sizing
+## 🧩 Ejemplo de código — Calcular el tamaño de posición según el riesgo
 
 ```python
 async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
-    """Calculate position size based on risk percentage"""
+    """Calcular el tamaño de la posición según el porcentaje de riesgo"""
 
-    # Get account summary information
+    # Obtener el resumen de la cuenta
     summary = await account.account_summary()
 
-    # Maximum acceptable risk in money
+    # Riesgo monetario máximo admisible
     max_risk_amount = summary.account_balance * (risk_percent / 100.0)
 
-    print(f"Risk-based position sizing for {symbol}:")
-    print(f"  Account balance: ${summary.account_balance:,.2f}")
-    print(f"  Risk: {risk_percent}% = ${max_risk_amount:,.2f}\n")
+    print(f"Cálculo del tamaño de posición según el riesgo para {symbol}:")
+    print(f"  Balance de la cuenta: ${summary.account_balance:,.2f}")
+    print(f"  Riesgo: {risk_percent}% = ${max_risk_amount:,.2f}\n")
 
-    # Check several possible volumes
+    # Comprobar varios volúmenes posibles
     volumes = [0.01, 0.05, 0.10, 0.20, 0.50, 1.00]
 
-    print(f"{'Volume':<10} {'Margin':<15} {'% of Balance':<15}")
+    print(f"{'Volumen':<10} {'Margen':<15} {'% del balance':<15}")
     print("-" * 45)
 
     for volume in volumes:
@@ -61,55 +61,52 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
             symbol=symbol,
             order_type=ORDER_TYPE_TF_BUY,
             volume=volume,
-            open_price=1.0  # calculated price
+            open_price=1.0  # precio de cálculo
         )
 
         result = await account.order_calc_margin(request)
 
         margin_percent = (result.margin / summary.account_balance) * 100
-        status = "[OK]" if margin_percent <= risk_percent else "[OVER]"
+        status = "[OK]" if margin_percent <= risk_percent else "[SUPERADO]"
 
         print(f"{volume:<10.2f} ${result.margin:>12,.2f} {margin_percent:>13.2f}% {status}")
 ```
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Getting Account Balance
+### 1️⃣ Obtener el balance de la cuenta
 
 ```python
 summary = await account.account_summary()
 ```
 
-At this step:
+En este paso se obtiene el balance actual de la cuenta y se utiliza como base para calcular el riesgo.
 
-* the current account balance is obtained
-* it is used as the base for risk calculation
-
-This is source data, not related to trading.
+Es un dato de origen y no realiza ninguna operación de trading.
 
 ---
 
-### 2️⃣ Converting Risk from Percentage to Money
+### 2️⃣ Convertir el porcentaje de riesgo a una cantidad monetaria
 
 ```python
 max_risk_amount = summary.account_balance * (risk_percent / 100.0)
 ```
 
-Example:
+Por ejemplo:
 
-* balance = $10,000
-* risk = 2%
-* acceptable risk = $200
+* balance: 10 000 $;
+* riesgo: 2 %;
+* riesgo monetario admisible: 200 $.
 
-This is **pure user business logic**, not part of the API.
+Esto es **lógica de negocio propia de la aplicación**, no una función de la API.
 
 ---
 
-### 3️⃣ Forming Hypothetical Trade
+### 3️⃣ Crear una operación hipotética
 
 ```python
 request = OrderCalcMarginRequest(
@@ -120,72 +117,54 @@ request = OrderCalcMarginRequest(
 )
 ```
 
-Important to understand:
+Ten en cuenta que:
 
-* the trade **is not opened**
-* parameters are used only for calculation
-* `open_price` can be a conditional value
+* **no se abre la operación**;
+* los parámetros se utilizan únicamente para el cálculo;
+* `open_price` puede ser un valor condicional.
 
-The request describes a *planned*, not a real operation.
+La solicitud describe una operación prevista, no una operación real.
 
 ---
 
-### 4️⃣ Calculating Required Margin
+### 4️⃣ Calcular el margen necesario
 
 ```python
 result = await account.order_calc_margin(request)
 ```
 
-At this step:
+En este paso, el servidor calcula el margen teniendo en cuenta la configuración de la cuenta, el símbolo y el tipo de orden. Se devuelve un único número: `result.margin`.
 
-* the server calculates the margin
-* account settings, symbol, and order type are taken into account
-* a single number is returned — `result.margin`
-
-No account state is changed in the process.
+Durante este proceso no cambia el estado de la cuenta.
 
 ---
 
-### 5️⃣ Comparing with Acceptable Risk
+### 5️⃣ Comparar con el riesgo admisible
 
 ```python
 margin_percent = (result.margin / summary.account_balance) * 100
 ```
 
-Here user code:
+Aquí, el código de la aplicación compara el margen calculado con el riesgo admisible y decide si acepta ese volumen.
 
-* compares the calculated margin with acceptable risk
-* makes a decision whether this volume is acceptable
-
-The API does not participate in this step.
+La API no interviene en esta decisión.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`order_calc_margin()`** calcula el margen en el servidor, pero no abre operaciones ni afecta a la cuenta.
 
-**`order_calc_margin()`**:
-
-* performs server-side margin calculation
-* opens nothing
-* does not affect the account
-
-**User code**:
-
-* defines risk
-* selects volumes
-* interprets the result
-* makes trading decisions
+El código de la aplicación define el riesgo, elige los volúmenes, interpreta el resultado y toma las decisiones de trading.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates a safe and correct pattern:
+Este ejemplo muestra un patrón seguro y correcto:
 
-> **plan trade → calculate margin → assess risk → make decision**
+> **planificar la operación → calcular el margen → evaluar el riesgo → decidir**
 
-The `order_calc_margin()` method is intended precisely for the planning stage and should be used **before opening a trade**, not after.
+`order_calc_margin()` está pensado para la etapa de planificación y debe utilizarse **antes de abrir una operación**, no después.
 
-It allows making informed decisions without risking account state.
+Permite tomar decisiones con información sin poner en riesgo el estado de la cuenta.

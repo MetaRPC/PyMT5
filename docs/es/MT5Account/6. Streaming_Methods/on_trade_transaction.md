@@ -735,7 +735,7 @@ async def trade_journal():
 
             if 'balance' in entry:
                 print(f"Saldo:      ${entry['balance']:.2f}")
-                print(f"Equity:     ${entry['equity']:.2f}")
+                print(f"Patrimonio:     ${entry['equity']:.2f}")
 
             # Guardar el diario periódicamente
             if len(journal_entries) % 10 == 0:

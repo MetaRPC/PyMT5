@@ -227,11 +227,15 @@ async def compare_margin():
         print("-" * 30)
 
         for symbol in symbols:
+            # El margen depende del precio real y de la especificación del
+            # símbolo: usa la cotización actual, no un precio fijo.
+            tick = await account.symbol_info_tick(symbol)
+
             request = trade_pb2.OrderCalcMarginRequest(
                 symbol=symbol,
                 order_type=trade_pb2.ORDER_TYPE_TF_BUY,
                 volume=volume,
-                open_price=1.0
+                open_price=tick.ask
             )
 
             result = await account.order_calc_margin(request)
@@ -250,7 +254,6 @@ asyncio.run(compare_margin())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 
 async def calc_max_position(symbol: str, margin_percent: float = 50.0):
@@ -268,13 +271,16 @@ async def calc_max_position(symbol: str, margin_percent: float = 50.0):
 
     try:
         # Obtener el margen disponible
-        summary_req = account_pb2.AccountSummaryRequest()
-        summary = await account.account_summary(summary_req)
-        available_margin = summary.margin_free * (margin_percent / 100.0)
+        summary = await account.account_summary()
+        available_margin = summary.account_margin_free * (margin_percent / 100.0)
 
         print(f"Calculando la posición máxima para {symbol}:")
-        print(f"  Margen libre: ${summary.margin_free:,.2f}")
+        print(f"  Margen libre: ${summary.account_margin_free:,.2f}")
         print(f"  Utilizando {margin_percent}% = ${available_margin:,.2f}\n")
+
+        # El margen depende del precio real del símbolo; usa la cotización actual.
+        tick = await account.symbol_info_tick(symbol)
+        price = tick.ask
 
         # Búsqueda binaria del volumen máximo
         min_vol = 0.01
@@ -288,7 +294,7 @@ async def calc_max_position(symbol: str, margin_percent: float = 50.0):
                 symbol=symbol,
                 order_type=trade_pb2.ORDER_TYPE_TF_BUY,
                 volume=test_volume,
-                open_price=1.0
+                open_price=price
             )
 
             result = await account.order_calc_margin(request)
@@ -306,7 +312,7 @@ async def calc_max_position(symbol: str, margin_percent: float = 50.0):
             symbol=symbol,
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             volume=best_volume,
-            open_price=1.0
+            open_price=price
         )
         final_result = await account.order_calc_margin(final_req)
 
@@ -326,7 +332,6 @@ asyncio.run(calc_max_position("EURUSD", margin_percent=50.0))
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 
 async def portfolio_margin():
@@ -351,13 +356,12 @@ async def portfolio_margin():
 
     try:
         # Obtener el estado actual de la cuenta
-        summary_req = account_pb2.AccountSummaryRequest()
-        summary = await account.account_summary(summary_req)
+        summary = await account.account_summary()
 
         print(f"Análisis del margen de la cartera\n")
         print(f"Estado actual:")
-        print(f"  Balance: ${summary.balance:,.2f}")
-        print(f"  Margen libre: ${summary.margin_free:,.2f}\n")
+        print(f"  Balance: ${summary.account_balance:,.2f}")
+        print(f"  Margen libre: ${summary.account_margin_free:,.2f}\n")
 
         print(f"Operaciones planificadas:")
         print(f"{'Símbolo':<10} {'Volumen':<10} {'Margen':<15}")
@@ -366,11 +370,12 @@ async def portfolio_margin():
         total_margin = 0.0
 
         for symbol, volume in trades:
+            tick = await account.symbol_info_tick(symbol)
             request = trade_pb2.OrderCalcMarginRequest(
                 symbol=symbol,
                 order_type=trade_pb2.ORDER_TYPE_TF_BUY,
                 volume=volume,
-                open_price=1.0
+                open_price=tick.ask
             )
 
             result = await account.order_calc_margin(request)
@@ -382,17 +387,17 @@ async def portfolio_margin():
         print(f"{'TOTAL':<10} {'':<10} ${total_margin:>12,.2f}\n")
 
         # Comprobar si la cartera cabe en el margen disponible
-        if total_margin <= summary.margin_free:
-            remaining = summary.margin_free - total_margin
-            usage_percent = (total_margin / summary.margin_free) * 100
+        if total_margin <= summary.account_margin_free:
+            remaining = summary.account_margin_free - total_margin
+            usage_percent = (total_margin / summary.account_margin_free) * 100
             print(f"[OK] ¡La cartera cabe en el margen disponible!")
             print(f"  Uso del margen: {usage_percent:.1f}%")
             print(f"  Margen libre restante: ${remaining:,.2f}")
         else:
-            shortage = total_margin - summary.margin_free
+            shortage = total_margin - summary.account_margin_free
             print(f"[ADVERTENCIA] ¡Margen insuficiente!")
             print(f"  Requerido: ${total_margin:,.2f}")
-            print(f"  Disponible: ${summary.margin_free:,.2f}")
+            print(f"  Disponible: ${summary.account_margin_free:,.2f}")
             print(f"  Déficit: ${shortage:,.2f}")
 
     finally:
@@ -402,17 +407,18 @@ async def portfolio_margin():
 asyncio.run(portfolio_margin())
 ```
 
-### 5) Dimensionamiento de posiciones basado en el riesgo
+### 5) Dimensionamiento de posiciones por uso de margen
+
+> **Nota:** el margen requerido **no es** la pérdida máxima de la operación. Este ejemplo limita el **uso de margen** como porcentaje del balance; para dimensionar por riesgo real (pérdida potencial hasta el Stop Loss) usa `order_calc_profit` con tu precio de SL.
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 
-async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
-    """Calcula el tamaño de la posición en función del porcentaje de riesgo"""
+async def margin_based_sizing(symbol: str, max_margin_percent: float = 20.0):
+    """Dimensiona la posición limitando el uso de margen al X% del balance"""
     account = MT5Account(
         user=12345,
         password="password",
@@ -426,14 +432,17 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
 
     try:
         # Obtener el balance de la cuenta
-        summary_req = account_pb2.AccountSummaryRequest()
-        summary = await account.account_summary(summary_req)
+        summary = await account.account_summary()
 
-        max_risk_amount = summary.balance * (risk_percent / 100.0)
+        max_margin_amount = summary.account_balance * (max_margin_percent / 100.0)
 
-        print(f"Dimensionamiento de posiciones basado en el riesgo para {symbol}:")
-        print(f"  Balance de la cuenta: ${summary.balance:,.2f}")
-        print(f"  Riesgo: {risk_percent}% = ${max_risk_amount:,.2f}\n")
+        # El margen depende del precio real del símbolo; usa la cotización actual.
+        tick = await account.symbol_info_tick(symbol)
+        price = tick.ask
+
+        print(f"Dimensionamiento por uso de margen para {symbol}:")
+        print(f"  Balance de la cuenta: ${summary.account_balance:,.2f}")
+        print(f"  Uso de margen máximo: {max_margin_percent}% = ${max_margin_amount:,.2f}\n")
 
         # Probar distintos volúmenes
         volumes = [0.01, 0.05, 0.10, 0.20, 0.50, 1.00]
@@ -446,14 +455,14 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
                 symbol=symbol,
                 order_type=trade_pb2.ORDER_TYPE_TF_BUY,
                 volume=volume,
-                open_price=1.0
+                open_price=price
             )
 
             result = await account.order_calc_margin(request)
 
-            margin_percent = (result.margin / summary.balance) * 100
+            margin_percent = (result.margin / summary.account_balance) * 100
 
-            status = "[OK]" if margin_percent <= risk_percent else "[EXCESO]"
+            status = "[OK]" if margin_percent <= max_margin_percent else "[EXCESO]"
 
             print(f"{volume:<10.2f} ${result.margin:>12,.2f} {margin_percent:>13.2f}% {status}")
 
@@ -461,7 +470,7 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
         await account.channel.close()
 
 
-asyncio.run(risk_based_sizing("EURUSD", risk_percent=2.0))
+asyncio.run(margin_based_sizing("EURUSD", max_margin_percent=20.0))
 ```
 
 ### 6) Clase auxiliar para calcular el margen
@@ -484,11 +493,14 @@ class MarginCalculator:
         if cache_key in self.cache:
             return self.cache[cache_key]
 
+        # El margen depende del precio real del símbolo; usa la cotización actual.
+        tick = await self.account.symbol_info_tick(symbol)
+
         request = trade_pb2.OrderCalcMarginRequest(
             symbol=symbol,
             order_type=order_type,
             volume=volume,
-            open_price=1.0
+            open_price=tick.ask
         )
 
         result = await self.account.order_calc_margin(request)
@@ -496,19 +508,22 @@ class MarginCalculator:
         self.cache[cache_key] = result.margin
         return result.margin
 
-    async def get_leverage_ratio(self, symbol: str, volume: float = 1.0):
-        """Calcula el apalancamiento efectivo del símbolo"""
-        import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
+    async def get_leverage_ratio(self, symbol: str, volume: float = 1.0,
+                                 contract_size: float = 100000):
+        """Calcula el apalancamiento efectivo del símbolo.
 
-        # Obtener el tamaño del contrato
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol=symbol)
-        tick_data = await self.account.symbol_info_tick(tick_req)
+        contract_size es el tamaño de contrato del símbolo (100000 solo para
+        pares de divisas estándar); para otros instrumentos pásalo según la
+        especificación real del símbolo.
+        """
+        # Precio actual (symbol_info_tick devuelve el tick directamente)
+        tick = await self.account.symbol_info_tick(symbol)
 
-        # Calcular el margen para 1 lote
+        # Calcular el margen para el volumen indicado
         margin = await self.get_margin(symbol, volume)
 
-        # Valor del contrato = precio * tamaño del contrato
-        contract_value = tick_data.tick.ask * 100000  # Suponiendo un contrato de 100k
+        # Valor del contrato = precio * tamaño del contrato * volumen
+        contract_value = tick.ask * contract_size * volume
 
         leverage = contract_value / margin if margin > 0 else 0
 

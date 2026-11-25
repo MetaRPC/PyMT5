@@ -179,7 +179,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 mode = account_helper_pb2.MRPC_ACCOUNT_TRADE_MODE_DEMO  # = 0
 # Проверить режим счёта
 if summary.account_trade_mode == account_helper_pb2.MRPC_ACCOUNT_TRADE_MODE_REAL:
-    print("Real account - be careful!")
+    print("Реальный счёт - будьте осторожны!")
 ```
 
 ---
@@ -224,20 +224,20 @@ async def main():
         summary = await account.account_summary(deadline=deadline)
 
         # Доступ к полям
-        print(f"Account Summary:")
-        print(f"  Login: {summary.account_login}")
-        print(f"  Name: {summary.account_user_name}")
-        print(f"  Balance: ${summary.account_balance:.2f}")
-        print(f"  Equity: ${summary.account_equity:.2f}")
-        print(f"  Credit: ${summary.account_credit:.2f}")
-        print(f"  Currency: {summary.account_currency}")
-        print(f"  Leverage: 1:{summary.account_leverage}")
-        print(f"  Broker: {summary.account_company_name}")
+        print(f"Сводка по счёту:")
+        print(f"  Логин: {summary.account_login}")
+        print(f"  Имя: {summary.account_user_name}")
+        print(f"  Баланс: ${summary.account_balance:.2f}")
+        print(f"  Эквити: ${summary.account_equity:.2f}")
+        print(f"  Кредит: ${summary.account_credit:.2f}")
+        print(f"  Валюта: {summary.account_currency}")
+        print(f"  Плечо: 1:{summary.account_leverage}")
+        print(f"  Брокер: {summary.account_company_name}")
 
         # Режим торговли
         mode_names = {0: "DEMO", 1: "CONTEST", 2: "REAL"}
         mode = mode_names.get(summary.account_trade_mode, "UNKNOWN")
-        print(f"  Mode: {mode}")
+        print(f"  Режим: {mode}")
 
     finally:
         await account.channel.close()
@@ -264,18 +264,18 @@ async def print_account_info(account: MT5Account):
     floating_pnl = summary.account_equity - summary.account_balance
 
     print(f"\n{'='*60}")
-    print(f"ACCOUNT INFORMATION")
+    print(f"ИНФОРМАЦИЯ О СЧЁТЕ")
     print(f"{'='*60}")
-    print(f"Account:     #{summary.account_login} ({summary.account_user_name})")
-    print(f"Type:        {mode}")
-    print(f"Broker:      {summary.account_company_name}")
-    print(f"Currency:    {summary.account_currency}")
-    print(f"Leverage:    1:{summary.account_leverage}")
+    print(f"Счёт:     #{summary.account_login} ({summary.account_user_name})")
+    print(f"Тип:        {mode}")
+    print(f"Брокер:      {summary.account_company_name}")
+    print(f"Валюта:    {summary.account_currency}")
+    print(f"Плечо:    1:{summary.account_leverage}")
     print(f"")
-    print(f"Balance:     ${summary.account_balance:,.2f}")
-    print(f"Credit:      ${summary.account_credit:,.2f}")
-    print(f"Equity:      ${summary.account_equity:,.2f}")
-    print(f"Floating:    ${floating_pnl:+,.2f}")
+    print(f"Баланс:     ${summary.account_balance:,.2f}")
+    print(f"Кредит:      ${summary.account_credit:,.2f}")
+    print(f"Эквити:      ${summary.account_equity:,.2f}")
+    print(f"Плавающий P/L:    ${floating_pnl:+,.2f}")
     print(f"{'='*60}\n")
 
 # Использование:
@@ -331,9 +331,9 @@ async def check_account_health(account: MT5Account) -> dict:
         "currency": summary.account_currency
     }
 
-    print(f"Account Health: {status}")
-    print(f"  Balance: ${balance:,.2f}")
-    print(f"  Equity: ${equity:,.2f}")
+    print(f"Состояние счёта: {status}")
+    print(f"  Баланс: ${balance:,.2f}")
+    print(f"  Эквити: ${equity:,.2f}")
     print(f"  P/L: ${floating_pnl:+,.2f} ({pnl_percent:+.2f}%)")
 
     return health
@@ -341,7 +341,7 @@ async def check_account_health(account: MT5Account) -> dict:
 # Использование:
 health = await check_account_health(account)
 if "CRITICAL" in health["status"]:
-    print("[WARNING] Account needs attention!")
+    print("[WARNING] Счёту нужно внимание!")
 ```
 
 ### 4) Получить время сервера
@@ -362,9 +362,9 @@ async def get_server_time(account: MT5Account):
     # Локальное время сервера = UTC сервера + смещение
     server_local = server_utc + timedelta(minutes=tz_offset_minutes)
 
-    print(f"Server time (UTC): {server_utc}")
-    print(f"UTC offset: {tz_offset_hours:+.1f} hours")
-    print(f"Server local time: {server_local}")
+    print(f"Время сервера (UTC): {server_utc}")
+    print(f"Смещение UTC: {tz_offset_hours:+.1f} часов")
+    print(f"Локальное время сервера: {server_local}")
 
     return server_utc
 
@@ -387,28 +387,28 @@ async def validate_for_trading(account: MT5Account) -> bool:
     # Проверка 1: Минимальный баланс
     min_balance = 100
     if summary.account_balance < min_balance:
-        print(f"[ERROR] Balance too low: ${summary.account_balance:.2f} < ${min_balance}")
+        print(f"[ERROR] Баланс слишком низкий: ${summary.account_balance:.2f} < ${min_balance}")
         return False
 
     # Проверка 2: Средства (equity) > Баланс (нет значительных убытков)
     if summary.account_equity < summary.account_balance * 0.5:
         pnl = summary.account_equity - summary.account_balance
-        print(f"[ERROR] Heavy losses: ${pnl:.2f}")
+        print(f"[ERROR] Крупные убытки: ${pnl:.2f}")
         return False
 
     # Проверка 3: Разумное кредитное плечо
     if summary.account_leverage < 10 or summary.account_leverage > 500:
-        print(f"[WARNING] Unusual leverage: 1:{summary.account_leverage}")
+        print(f"[WARNING] Необычное плечо: 1:{summary.account_leverage}")
 
     # Проверка 4: Поддерживаемая валюта
     supported_currencies = ["USD", "EUR", "GBP"]
     if summary.account_currency not in supported_currencies:
-        print(f"[WARNING] Unsupported currency: {summary.account_currency}")
+        print(f"[WARNING] Неподдерживаемая валюта: {summary.account_currency}")
 
-    print(f"[OK] Account validation passed:")
-    print(f"   Balance: ${summary.account_balance:.2f}")
-    print(f"   Equity: ${summary.account_equity:.2f}")
-    print(f"   Leverage: 1:{summary.account_leverage}")
+    print(f"[OK] Проверка счёта пройдена:")
+    print(f"   Баланс: ${summary.account_balance:.2f}")
+    print(f"   Эквити: ${summary.account_equity:.2f}")
+    print(f"   Плечо: 1:{summary.account_leverage}")
 
     return True
 
@@ -417,7 +417,7 @@ if await validate_for_trading(account):
     # Начать торговлю
     pass
 else:
-    print("Cannot trade on this account")
+    print("Торговля на этом счёте невозможна")
 ```
 
 ### 6) Логировать начало сессии
@@ -485,18 +485,18 @@ async def monitor_equity(account: MT5Account, interval: float = 10.0):
                 change_pct = (change / previous_equity * 100) if previous_equity > 0 else 0
 
                 print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                      f"Equity: ${equity:,.2f} | "
-                      f"Floating: ${floating:+,.2f} | "
-                      f"Change: ${change:+.2f} ({change_pct:+.2f}%)")
+                      f"Эквити: ${equity:,.2f} | "
+                      f"Плавающий P/L: ${floating:+,.2f} | "
+                      f"Изменение: ${change:+.2f} ({change_pct:+.2f}%)")
             else:
                 print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                      f"Equity: ${equity:,.2f} | "
-                      f"Floating: ${floating:+,.2f}")
+                      f"Эквити: ${equity:,.2f} | "
+                      f"Плавающий P/L: ${floating:+,.2f}")
 
             previous_equity = equity
 
         except Exception as e:
-            print(f"Error: {e}")
+            print(f"Ошибка: {e}")
 
         await asyncio.sleep(interval)
 
@@ -546,7 +546,7 @@ async def compare_accounts(accounts: list[MT5Account]) -> list[AccountSummary]:
         ))
 
     # Вывести сравнение
-    print("\nAccount Comparison:")
+    print("\nСравнение счетов:")
     print("-" * 80)
     for s in summaries:
         pnl = s.equity - s.balance
@@ -577,8 +577,8 @@ async def initialize_account(account: MT5Account):
     # Получить сводку, чтобы проверить подключение
     summary = await account.account_summary()
 
-    print(f"[OK] Connected to account #{summary.account_login}")
-    print(f"   Balance: ${summary.account_balance:.2f} {summary.account_currency}")
+    print(f"[OK] Подключено к счёту #{summary.account_login}")
+    print(f"   Баланс: ${summary.account_balance:.2f} {summary.account_currency}")
 
     # Вернуть сводку для дальнейшего использования
     return summary
@@ -608,10 +608,10 @@ async def assess_trading_risk(account: MT5Account) -> str:
     if equity < balance * 0.9:
         risk = "HIGH"
 
-    print(f"Risk Assessment: {risk}")
-    print(f"  Leverage: 1:{leverage}")
-    print(f"  Balance: ${balance:.2f}")
-    print(f"  Equity: ${equity:.2f}")
+    print(f"Оценка риска: {risk}")
+    print(f"  Плечо: 1:{leverage}")
+    print(f"  Баланс: ${balance:.2f}")
+    print(f"  Эквити: ${equity:.2f}")
 
     return risk
 ```

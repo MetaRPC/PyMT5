@@ -1,22 +1,22 @@
-## symbol_info_session_quote — How it works
+## symbol_info_session_quote — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example demonstrates how to retrieve **quote sessions** for a trading symbol using the low-level asynchronous method `symbol_info_session_quote()`.
+Este ejemplo muestra cómo obtener **las sesiones de cotización** de un símbolo de trading mediante el método asíncrono de bajo nivel `symbol_info_session_quote()`.
 
-The method is used to determine **at what hours the terminal publishes quotes** for a specific symbol on a particular day of the week.
+El método permite determinar **en qué horarios el terminal publica cotizaciones** de un símbolo concreto en un día determinado de la semana.
 
-Important:
+Ten en cuenta que:
 
-* This concerns *quotes*, not trading availability
-* Sessions may differ by day of the week
-* A single day can have multiple sessions
+* esto se refiere a las cotizaciones, no a la disponibilidad para operar;
+* las sesiones pueden variar según el día de la semana;
+* un mismo día puede tener varias sesiones.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_info_session_quote(
@@ -28,30 +28,30 @@ async def symbol_info_session_quote(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — trading symbol name (e.g., `"EURUSD"`)
-* `day_of_week` — specific day of the week
-* `session_index` — session index within the day (numbering starts from `0`)
-* The method returns an object with session start and end time
+* El método es asíncrono y debe llamarse con `await`.
+* `symbol`: nombre del símbolo de trading (por ejemplo, `"EURUSD"`).
+* `day_of_week`: día concreto de la semana.
+* `session_index`: índice de la sesión dentro del día (empieza en `0`).
+* El método devuelve un objeto con las horas de inicio y fin de la sesión.
 
 ---
 
-## 🧩 Code Example — Getting All Weekly Quote Sessions
+## 🧩 Ejemplo de código — Obtener todas las sesiones semanales de cotización
 
 ```python
 days = {
-    market_info_pb2.SUNDAY: "Sunday",
-    market_info_pb2.MONDAY: "Monday",
-    market_info_pb2.TUESDAY: "Tuesday",
-    market_info_pb2.WEDNESDAY: "Wednesday",
-    market_info_pb2.THURSDAY: "Thursday",
-    market_info_pb2.FRIDAY: "Friday",
-    market_info_pb2.SATURDAY: "Saturday"
+    market_info_pb2.SUNDAY: "domingo",
+    market_info_pb2.MONDAY: "lunes",
+    market_info_pb2.TUESDAY: "martes",
+    market_info_pb2.WEDNESDAY: "miércoles",
+    market_info_pb2.THURSDAY: "jueves",
+    market_info_pb2.FRIDAY: "viernes",
+    market_info_pb2.SATURDAY: "sábado"
 }
 
-print("EURUSD Quote Sessions:")
+print("Sesiones de cotización de EURUSD:")
 for day_enum, day_name in days.items():
     try:
         session = await account.symbol_info_session_quote(
@@ -67,33 +67,33 @@ for day_enum, day_name in days.items():
 
         print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
     except Exception:
-        print(f"  {day_name:10s} No session")
+        print(f"  {day_name:10s} Sin sesión")
 ```
 
-In this example, the **first quote session (`session_index = 0`)** is requested for each day of the week.
+En este ejemplo se solicita **la primera sesión de cotización (`session_index = 0`)** para cada día de la semana.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Iterating Through Days of the Week
+### 1️⃣ Recorrer los días de la semana
 
 ```python
 for day_enum, day_name in days.items():
 ```
 
-The code sequentially iterates through all days of the week.
+El código recorre secuencialmente todos los días de la semana.
 
-* `day_enum` is used when calling the API
-* `day_name` is used only for formatted output
+* `day_enum` se utiliza al llamar a la API.
+* `day_name` se utiliza únicamente para dar formato a la salida.
 
-Each day is processed independently.
+Cada día se procesa por separado.
 
 ---
 
-### 2️⃣ Requesting Quote Session
+### 2️⃣ Solicitar una sesión de cotización
 
 ```python
 session = await account.symbol_info_session_quote(
@@ -103,71 +103,66 @@ session = await account.symbol_info_session_quote(
 )
 ```
 
-At this step, one asynchronous call is executed.
+En este paso se realiza una llamada asíncrona.
 
-The method answers the question:
+El método responde a la pregunta:
 
-> *Is there a quote session with index 0 for this symbol on this day?*
+> *¿Existe una sesión de cotización con índice 0 para este símbolo y este día?*
 
-If the session exists:
+Si la sesión existe, se devuelve un objeto con las horas de inicio y fin.
 
-* An object with start and end time is returned
-
-If there is no session:
-
-* The server returns an error
-* Control passes to `except`
+Si no existe, el servidor devuelve un error y la ejecución pasa al bloque `except`.
 
 ---
 
-### 3️⃣ Session Time Format
+### 3️⃣ Formato de la hora de la sesión
 
 ```python
 from_hours = getattr(session, "from").seconds // 3600
 from_mins = (getattr(session, "from").seconds % 3600) // 60
 ```
 
-Session start and end time is returned as **number of seconds from the beginning of the day**.
+La hora de inicio y de fin de la sesión se devuelve como **una cantidad de segundos desde el comienzo del día**.
 
-Conversion to `HH:MM` format is performed entirely on the user code side.
+La conversión al formato `HH:MM` se realiza íntegramente en el código de la aplicación.
 
-The API returns only raw time values.
+La API solo devuelve los valores de hora sin procesar.
 
 ---
 
-### 4️⃣ Displaying Session Information
+### 4️⃣ Mostrar la información de la sesión
 
 ```python
 print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
 ```
 
-If the session exists:
+Si existe la sesión:
 
-* Day of the week is displayed
-* Quote interval is displayed
+* se muestra el día de la semana;
+* se muestra el intervalo de cotización.
 
-This is purely a visual representation of data.
+Esto solo da formato visual a los datos.
 
 ---
 
-### 5️⃣ Handling Missing Session
+### 5️⃣ Gestionar la ausencia de una sesión
 
 ```python
 except Exception:
-    print(f"  {day_name:10s} No session")
+    print(f"  {day_name:10s} Sin sesión")
 ```
 
-If there is no quote session with index `0` for the given day:
+Si no hay una sesión de cotización con índice `0` para ese día:
 
-* The exception is caught
-* Message `No session` is displayed
+* se captura la excepción;
+* se muestra el mensaje `Sin sesión`.
 
-Absence of a session is treated as a normal situation.
+La ausencia de una sesión se considera una situación normal.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `symbol_info_session_quote()` is used to retrieve information about quote sessions for a trading symbol.
+En este ejemplo, `symbol_info_session_quote()` obtiene información sobre las sesiones de cotización de un símbolo de trading.
 
-The method returns start and end time for one session for the specified day of the week and index, and all logic for iterating through days, formatting time, and handling missing sessions remains on the user code side.
+El método devuelve las horas de inicio y fin de una sesión para el día y el índice indicados. El código que lo llama se encarga de recorrer los días, dar formato a las horas y gestionar la ausencia de sesiones.

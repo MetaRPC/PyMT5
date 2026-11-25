@@ -53,10 +53,10 @@ async for update in account.on_position_profit(
             result = await account.order_close(close_req)
 
             if result.returned_code == 10009:
-                print(f"[SUCCESS] Position #{pos.ticket} closed")
+                print(f"[SUCCESS] Позиция #{pos.ticket} закрыта")
             else:
-                print(f"[FAILED] Code: {result.returned_code}")
-                print(f"Description: {result.returned_code_description}")
+                print(f"[FAILED] Код: {result.returned_code}")
+                print(f"Описание: {result.returned_code_description}")
 ```
 
 ---

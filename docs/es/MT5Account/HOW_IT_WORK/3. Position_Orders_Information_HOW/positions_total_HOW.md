@@ -1,22 +1,22 @@
-## positions_total — How it works
+## positions_total — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `positions_total()` to get **the current number of open positions** on the account and compare it with a specified target value.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `positions_total()` para obtener **la cantidad actual de posiciones abiertas** en la cuenta y compararla con un valor objetivo.
 
-This scenario is typical for risk management and trading state control:
+Este escenario es habitual en la gestión del riesgo y el control del estado de trading:
 
-* limiting the maximum number of positions
-* maintaining a specified number of trades
-* controlling account overload
+* limitar la cantidad máxima de posiciones;
+* mantener una cantidad determinada de operaciones;
+* controlar la exposición de la cuenta.
 
-The method is used exclusively as a source of actual state.
+El método se utiliza únicamente como fuente del estado actual.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def positions_total(
@@ -25,16 +25,16 @@ async def positions_total(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous and called with `await`
-* does not accept filters or parameters
-* returns **only the number of open positions**
-* does not perform checks or comparisons
+* El método es asíncrono y se llama con `await`.
+* No acepta filtros ni parámetros.
+* Devuelve **solo la cantidad de posiciones abiertas**.
+* No realiza comprobaciones ni comparaciones.
 
 ---
 
-## 🧩 Code Example — Comparing Position Count with Target Value
+## 🧩 Ejemplo de código — Comparar la cantidad de posiciones con el objetivo
 
 ```python
 async def compare_with_target(
@@ -54,71 +54,67 @@ async def compare_with_target(
     }
 
     if difference == 0:
-        print(f"[OK] Exactly at target: {current} positions")
+        print(f"[OK] Se alcanzó exactamente el objetivo: {current} posiciones")
     elif difference > 0:
-        print(f"[INFO] {abs(difference)} above target ({current}/{target_positions})")
+        print(f"[INFO] Hay {abs(difference)} por encima del objetivo ({current}/{target_positions})")
     else:
-        print(f"[INFO] {abs(difference)} below target ({current}/{target_positions})")
+        print(f"[INFO] Hay {abs(difference)} por debajo del objetivo ({current}/{target_positions})")
 
     return result
 ```
 
-This example demonstrates an applied check of the trading state against a specified limit.
+Este ejemplo muestra una comprobación del estado de trading frente a un límite establecido.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Getting the Current Position Count
+### 1️⃣ Obtener la cantidad actual de posiciones
 
 ```python
 data = await account.positions_total()
 current = data.total_positions
 ```
 
-At this step:
+En este paso se realiza una solicitud asíncrona. El servidor devuelve la cantidad de posiciones **abiertas**, sin enviar información adicional.
 
-* one asynchronous request is performed
-* the server returns the number of **open** positions
-* no additional information is transmitted
-
-The method returns the current state, not history.
+El método devuelve el estado actual, no el historial.
 
 ---
 
-### 2️⃣ Comparing with Target Value
+### 2️⃣ Comparar con el valor objetivo
 
 ```python
 difference = current - target_positions
 ```
 
-User logic begins here:
+Aquí comienza la lógica de la aplicación:
 
-* deviation from the target value is calculated
-* positive value means exceeding the limit
-* negative value means insufficient positions
+* se calcula la diferencia respecto al objetivo;
+* un valor positivo indica que se supera el límite;
+* un valor negativo indica que hay menos posiciones de las previstas.
 
 ---
 
-### 3️⃣ Forming Status
+### 3️⃣ Determinar el estado
 
 ```python
 status = "exact" if difference == 0 else "above" if difference > 0 else "below"
 ```
 
-Status is fully user-defined:
+El estado lo define completamente la aplicación:
 
-* `exact` — current count matches the target
-* `above` — more positions than needed
-* `below` — fewer positions than required
+* `exact`: la cantidad actual coincide con el objetivo;
+* `above`: hay más posiciones de las previstas;
+* `below`: hay menos posiciones de las previstas.
 
-The API does not interpret the result.
+La API no interpreta el resultado.
 
 ---
 
-### 4️⃣ Reacting to Result
+### 4️⃣ Reaccionar al resultado
 
 ```python
 if difference == 0:
@@ -129,47 +125,32 @@ else:
     ...
 ```
 
-At this step:
-
-* a decision is made
-* logging is performed
-* if necessary, trading logic can be here (closing / opening positions)
+En este paso se toma una decisión y se registra el resultado. Si es necesario, aquí también se puede añadir lógica de trading, como cerrar o abrir posiciones.
 
 ---
 
-### 5️⃣ Returning Aggregated Result
+### 5️⃣ Devolver el resultado agregado
 
 ```python
 return result
 ```
 
-The function returns a structure with the already interpreted state.
+La función devuelve una estructura con el estado ya interpretado.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`positions_total()`** devuelve solo la cantidad de posiciones abiertas; no sabe qué significa un objetivo o un límite y no toma decisiones.
 
-**`positions_total()`**:
-
-* returns only the number of open positions
-* does not know what "target" or "limit" means
-* does not make decisions
-
-**User code**:
-
-* sets the target value
-* compares the current state with the target
-* interprets the result
-* takes further actions
+El código de la aplicación establece el objetivo, compara el estado actual con él, interpreta el resultado y decide qué hacer.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates a simple but important state control pattern:
+Este ejemplo muestra un patrón sencillo pero importante para controlar el estado:
 
-> **get current value → compare with target → make decision**
+> **obtener el valor actual → compararlo con el objetivo → decidir**
 
-The `positions_total()` method provides the actual account state, while all control and management logic is implemented on the user side.
+`positions_total()` proporciona el estado actual de la cuenta; toda la lógica de control y gestión se implementa en la aplicación.

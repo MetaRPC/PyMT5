@@ -1,24 +1,24 @@
-## on_trade — How it works
+## on_trade — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-`on_trade()` is a low-level streaming method for subscribing to **all account trading events** in real-time.
+`on_trade()` es un método de streaming de bajo nivel para suscribirse **a todos los eventos de trading de la cuenta en tiempo real**.
 
-It provides a unified stream of changes related to:
+Proporciona un flujo unificado de cambios relacionados con:
 
-* positions
-* orders
-* deals
+* posiciones;
+* órdenes;
+* operaciones.
 
-The method does not separate events into different streams and does not perform business logic. It only **records the fact of trading state changes**, leaving interpretation and reaction entirely on the user side.
+El método no separa los eventos en flujos distintos ni ejecuta lógica de negocio. Solo **registra los cambios en el estado de trading**; la interpretación y la reacción quedan a cargo de la aplicación.
 
-In this example, `on_trade()` is used as a **universal trading logger**, tracking and displaying all types of trading events.
+En este ejemplo, `on_trade()` se utiliza como **registrador general de eventos de trading**, que sigue y muestra distintos tipos de eventos.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def on_trade(
@@ -27,17 +27,17 @@ async def on_trade(
     -> AsyncIterator[OnTradeData]
 ```
 
-Key features:
+Características principales:
 
-* asynchronous streaming method (`async for`)
-* returns stream of account trading events
-* combines positions, orders, and deals
-* has no built-in timeout
-* can be stopped via `cancellation_event` or external interruption
+* método asíncrono de streaming (`async for`);
+* devuelve un flujo de eventos de trading de la cuenta;
+* combina posiciones, órdenes y operaciones;
+* no tiene un tiempo de espera máximo incorporado;
+* se puede detener mediante `cancellation_event` o una interrupción externa.
 
 ---
 
-## 🧩 Code Example — Trade event logger
+## 🧩 Ejemplo de código — Registrar eventos de trading
 
 ```python
 import asyncio
@@ -64,33 +64,33 @@ async def log_trade_events():
 
             for pos in event.new_positions:
                 event_count += 1
-                print(f"[{timestamp}] NEW_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] POSICIÓN_NUEVA | Índice: {pos.index}")
 
             for pos in event.disappeared_positions:
                 event_count += 1
-                print(f"[{timestamp}] CLOSED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] POSICIÓN_CERRADA | Índice: {pos.index}")
 
             for pos in event.updated_positions:
                 event_count += 1
-                print(f"[{timestamp}] UPDATED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] POSICIÓN_ACTUALIZADA | Índice: {pos.index}")
 
             for order in event.new_orders:
                 event_count += 1
-                print(f"[{timestamp}] NEW_ORDER | Index: {order.index}")
+                print(f"[{timestamp}] ORDEN_NUEVA | Índice: {order.index}")
 
             for order in event.state_changed_orders:
                 event_count += 1
-                print(f"[{timestamp}] ORDER_STATE_CHANGE | Index: {order.index}")
+                print(f"[{timestamp}] CAMBIO_ESTADO_ORDEN | Índice: {order.index}")
 
             for deal in event.new_history_deals:
                 event_count += 1
-                print(f"[{timestamp}] NEW_DEAL | Index: {deal.index}")
+                print(f"[{timestamp}] OPERACIÓN_NUEVA | Índice: {deal.index}")
 
             if event_count % 10 == 0:
-                print(f"\n--- Total events logged: {event_count} ---\n")
+                print(f"\n--- Eventos registrados en total: {event_count} ---\n")
 
     except KeyboardInterrupt:
-        print(f"\nStopping logger. Total events: {event_count}")
+        print(f"\nDeteniendo el registrador. Total de eventos: {event_count}")
 
     finally:
         await account.channel.close()
@@ -100,136 +100,101 @@ asyncio.run(log_trade_events())
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Subscribing to Trading Events
+### 1️⃣ Suscribirse a los eventos de trading
 
 ```python
 async for trade_data in account.on_trade():
 ```
 
-A subscription to the trading changes stream is created:
-
-* server sends updates on any trading event
-* stream operates continuously
-* each iteration is a **batch of changes**, not a single event
+Se crea una suscripción al flujo de cambios de trading: el servidor envía actualizaciones cuando se produce algún evento, el flujo permanece activo y cada iteración contiene **un conjunto de cambios**, no un único evento.
 
 ---
 
-### 2️⃣ Event Container `event_data`
+### 2️⃣ Contenedor de eventos `event_data`
 
 ```python
 event = trade_data.event_data
 ```
 
-`event_data` contains lists of changes grouped by types:
+`event_data` contiene listas de cambios agrupadas por tipo:
 
-* `new_positions`
-* `disappeared_positions`
-* `updated_positions`
-* `new_orders`
-* `state_changed_orders`
-* `new_history_deals`
+* `new_positions`;
+* `disappeared_positions`;
+* `updated_positions`;
+* `new_orders`;
+* `state_changed_orders`;
+* `new_history_deals`.
 
-Each list can be empty or contain multiple elements.
+Cada lista puede estar vacía o contener varios elementos.
 
 ---
 
-### 3️⃣ Processing Events as Lists
+### 3️⃣ Procesar los eventos como listas
 
 ```python
 for pos in event.new_positions:
 ```
 
-A single trading update can include **multiple events of the same type**.
-
-Therefore:
-
-* processing is always done through loops
-* cannot assume one object per update
-* code is resilient to high trading activity
+Una sola actualización de trading puede incluir **varios eventos del mismo tipo**. Por eso se utilizan bucles, no se presupone que haya un solo objeto por actualización y el código puede gestionar períodos de actividad intensa.
 
 ---
 
-### 4️⃣ Logging Event Facts
+### 4️⃣ Registrar los eventos
 
-For each detected event:
+Para cada evento detectado, se registra la hora local, se incrementa el contador y se muestran el tipo de evento y su índice.
 
-* local time is recorded
-* event counter is incremented
-* event type and its index are displayed
-
-Log example:
+Ejemplo de registro:
 
 ```
-[2026-02-05 12:01:22] NEW_POSITION | Index: 123456
+[2026-02-05 12:01:22] POSICIÓN_NUEVA | Índice: 123456
 ```
 
 ---
 
-### 5️⃣ Event Counter
+### 5️⃣ Contador de eventos
 
 ```python
 event_count += 1
 ```
 
-Counter is used for:
-
-* monitoring stream activity
-* debugging statistics
-* periodic logger state output
+El contador sirve para supervisar la actividad del flujo, depurar las estadísticas y mostrar periódicamente el estado del registrador.
 
 ```python
 if event_count % 10 == 0:
 ```
 
-Every 10 events, an intermediate summary is displayed.
+Cada 10 eventos se muestra un resumen intermedio.
 
 ---
 
-### 6️⃣ Stream Termination
+### 6️⃣ Detener el flujo
 
-In this example, the stream is considered infinite:
-
-* termination is done manually (`Ctrl+C`)
-* `KeyboardInterrupt` is explicitly caught
-* connection is closed properly
+En este ejemplo, el flujo se considera indefinido: se detiene manualmente con `Ctrl+C`, se captura `KeyboardInterrupt` y se cierra correctamente la conexión.
 
 ---
 
-## Final Responsibility Model
+## Modelo de responsabilidades
 
-**`on_trade()`**:
+**`on_trade()`** entrega eventos de trading y combina posiciones, órdenes y operaciones, pero no interpreta los cambios ni toma decisiones.
 
-* delivers trading events
-* combines positions, orders, and deals
-* does not interpret changes
-* does not make trading decisions
-
-**User code**:
-
-* chooses which events to process
-* implements reaction or logging logic
-* manages stream lifetime
+El código de la aplicación elige los eventos que procesa, implementa la reacción o el registro y gestiona la duración del flujo.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the unified trading event streaming pattern:
+Este ejemplo muestra el patrón de streaming unificado de eventos de trading:
 
-**subscribe → receive trade events → classify by type → process each category**
+**suscribirse → recibir eventos → clasificarlos por tipo → procesar cada categoría**
 
-Key points:
+Puntos clave:
 
-* `on_trade()` delivers unified stream of all trading activity (positions, orders, deals)
-* each update may contain multiple event types simultaneously
-* user code is responsible for:
-  * iterating through event lists (`new_positions`, `disappeared_positions`, etc.)
-  * classifying event types
-  * implementing business logic per event type
-  * logging or reacting to changes
+* `on_trade()` entrega un flujo unificado de la actividad de trading (posiciones, órdenes y operaciones);
+* una actualización puede contener varios tipos de eventos a la vez;
+* el código de la aplicación recorre las listas de eventos, los clasifica, implementa la lógica de negocio y registra los cambios o reacciona a ellos.
 
-The API acts as a comprehensive trading event source, combining positions, orders, and deals into a single stream, while all event handling and business logic remain entirely on the user side.
+La API proporciona una fuente unificada de eventos de trading; la gestión de eventos y la lógica de negocio corresponden a la aplicación.

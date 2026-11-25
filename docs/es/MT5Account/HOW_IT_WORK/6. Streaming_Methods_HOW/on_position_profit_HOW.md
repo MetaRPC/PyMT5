@@ -1,20 +1,20 @@
-## on_position_profit — How it works
+## on_position_profit — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level streaming method `on_position_profit()` for **reacting to profit changes of open positions in real time** and executing automatic trading actions when a specified condition is met.
+Este ejemplo muestra cómo utilizar el método de streaming de bajo nivel `on_position_profit()` para **reaccionar en tiempo real a los cambios en el beneficio de las posiciones abiertas** y ejecutar acciones de trading automáticas cuando se cumple una condición determinada.
 
-In this case, a logical take-profit is implemented:
+En este caso, se implementa un Take Profit lógico:
 
-> if position profit reaches a specified value — the position is automatically closed.
+> si el beneficio de una posición alcanza un valor indicado, la posición se cierra automáticamente.
 
-Important: this is **not a server-side TP**, but user logic built on top of the update stream.
+Importante: **no se trata de un TP configurado en el servidor**, sino de lógica de la aplicación basada en el flujo de actualizaciones.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def on_position_profit(
@@ -25,16 +25,16 @@ async def on_position_profit(
     -> AsyncIterator[OnPositionProfitData]
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous and streaming (`async for`)
-* works over time, not as a one-time call
-* returns **updates**, not a complete state snapshot
-* does not make trading decisions
+* el método es asíncrono y transmite datos mediante `async for`;
+* funciona a lo largo del tiempo, no como una llamada puntual;
+* devuelve **actualizaciones**, no una instantánea completa del estado;
+* no toma decisiones de trading.
 
 ---
 
-## 🧩 Code Example — Auto take-profit on profit target
+## 🧩 Ejemplo de código — Take Profit automático al alcanzar el objetivo
 
 ```python
 async for update in account.on_position_profit(
@@ -47,170 +47,130 @@ async for update in account.on_position_profit(
                 ticket=pos.ticket,
                 volume=0,
                 slippage=20,
-                comment="Auto TP"
+                comment="TP automático"
             )
 
             result = await account.order_close(close_req)
 
             if result.returned_code == 10009:
-                print(f"[SUCCESS] Position #{pos.ticket} closed")
+                print(f"[ÉXITO] Posición #{pos.ticket} cerrada")
             else:
-                print(f"[FAILED] Code: {result.returned_code}")
-                print(f"Description: {result.returned_code_description}")
+                print(f"[ERROR] Código: {result.returned_code}")
+                print(f"Descripción: {result.returned_code_description}")
 ```
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Subscribing to Profit Update Stream
+### 1️⃣ Suscribirse al flujo de actualizaciones de beneficios
 
 ```python
 async for update in account.on_position_profit(...):
 ```
 
-At this stage:
+En esta etapa se crea una suscripción a las actualizaciones de beneficios. El servidor envía datos periódicamente y el bucle continúa hasta que se detiene explícitamente.
 
-* a subscription to profit updates is created
-* the server periodically sends data
-* the loop runs until explicitly stopped
-
-This is a **stream**, not a regular request.
+Se trata de un **flujo de datos**, no de una solicitud normal.
 
 ---
 
-### 2️⃣ Update Interval
+### 2️⃣ Intervalo de actualización
 
 ```python
 interval_ms=500
 ```
 
-The parameter sets:
+Este parámetro establece la frecuencia de consulta del servidor y permite equilibrar la actualidad de los datos con la carga.
 
-* server polling frequency
-* balance between freshness and load
-
-The method does not work "on market event", but at a specified interval.
+El método no se activa con cada evento de mercado, sino en el intervalo indicado.
 
 ---
 
-### 3️⃣ Filtering Empty Updates
+### 3️⃣ Omitir actualizaciones vacías
 
 ```python
 ignore_empty=True
 ```
 
-When enabled:
-
-* frames without changes are skipped
-* user code receives only meaningful events
-
-This simplifies processing and reduces noise.
+Si se habilita esta opción, se omiten las actualizaciones sin cambios. El código de la aplicación recibe solo datos relevantes, lo que simplifica el procesamiento y reduce el ruido.
 
 ---
 
-### 4️⃣ Working Only with Changed Positions
+### 4️⃣ Trabajar solo con posiciones modificadas
 
 ```python
 for pos in update.updated_positions:
 ```
 
-Important:
+Ten en cuenta que:
 
-* not all positions come in every update
-* only those whose profit has changed
-* this is a typical event-driven pattern
+* no se envían todas las posiciones en cada actualización;
+* solo se incluyen las posiciones cuyo beneficio ha cambiado;
+* es un patrón habitual de procesamiento basado en eventos.
 
 ---
 
-### 5️⃣ Checking User Condition
+### 5️⃣ Comprobar una condición de la aplicación
 
 ```python
 if pos.profit >= target_profit:
 ```
 
-Here **user business logic** is executed:
+Aquí se ejecuta **la lógica de negocio de la aplicación**:
 
-* the API does not know what target profit is
-* the API does not compare values
-* the API only reports facts
+* la API no conoce el objetivo de beneficio;
+* la API no compara los valores;
+* la API solo informa de los datos.
 
 ---
 
-### 6️⃣ Initiating Trading Action
+### 6️⃣ Iniciar una acción de trading
 
 ```python
 result = await account.order_close(close_req)
 ```
 
-When condition is met:
-
-* a position close command is sent
-* account state may change
-* a real trading operation is executed
+Cuando se cumple la condición, se envía la instrucción de cierre de la posición. El estado de la cuenta puede cambiar porque se ejecuta una operación de trading real.
 
 ---
 
-### 7️⃣ Checking Close Result
+### 7️⃣ Comprobar el resultado del cierre
 
 ```python
 if result.returned_code == 10009:
 ```
 
-Even automatic closing:
-
-* is not considered successful by default
-* requires result verification (code 10009 = successful execution)
-* may be rejected by the server
+Incluso un cierre automático no se considera correcto por defecto: hay que comprobar el resultado. El código `10009` indica que la ejecución tuvo éxito; el servidor puede rechazar la operación.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad de cada método
 
-Clear boundary of responsibility:
+**`on_position_profit()`** proporciona un flujo de actualizaciones del beneficio, pero no toma decisiones ni cierra posiciones.
 
-**`on_position_profit()`**:
+**`order_close()`** ejecuta la acción de trading, intenta cerrar la posición y devuelve el resultado.
 
-* supplies profit update stream
-* does not make decisions
-* does not close positions
-
-**`order_close()`**:
-
-* executes trading action
-* attempts to close position
-* returns result
-
-**User code**:
-
-* sets target profit
-* makes closing decision
-* connects event and action
+El código de la aplicación establece el objetivo de beneficio, decide cuándo cerrar y conecta el evento con la acción.
 
 ---
 
-## Architectural Pattern
+## Patrón arquitectónico
 
-This example illustrates a fundamental pattern:
+Este ejemplo muestra un patrón fundamental:
 
-> **stream → condition → action**
+> **flujo → condición → acción**
 
-Or in trading strategy terms:
+En términos de una estrategia de trading:
 
-> **observation → trigger → execution**
+> **observación → activador → ejecución**
 
 ---
 
-## Summary
+## Resumen
 
-The `on_position_profit()` method is designed for **reactive position state control**.
+`on_position_profit()` está pensado para **gestionar de forma reactiva el estado de las posiciones**.
 
-It allows building custom management strategies:
-
-* take-profit
-* trailing logic
-* risk-based exits
-
-while remaining strictly a low-level data source, not a decision-making mechanism.
+Permite crear estrategias personalizadas de gestión, como Take Profit, seguimiento dinámico o salidas según el riesgo, manteniendo el método como fuente de datos de bajo nivel y sin atribuirle la toma de decisiones.

@@ -264,7 +264,7 @@ async def realtime_pnl_dashboard():
             if update.account_info:
                 acc = update.account_info
                 print(f"Balance:  ${acc.balance:,.2f}")
-                print(f"Equity:   ${acc.equity:,.2f}")
+                print(f"Patrimonio:   ${acc.equity:,.2f}")
                 print(f"Margen:   ${acc.margin:,.2f}")
                 print(f"Libre:    ${acc.free_margin:,.2f}")
                 print(f"Beneficio: ${acc.profit:,.2f}")

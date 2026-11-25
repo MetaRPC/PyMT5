@@ -54,11 +54,11 @@ async def compare_with_target(
     }
 
     if difference == 0:
-        print(f"[OK] Exactly at target: {current} positions")
+        print(f"[OK] Точно на цели: {current} позиций")
     elif difference > 0:
-        print(f"[INFO] {abs(difference)} above target ({current}/{target_positions})")
+        print(f"[INFO] {abs(difference)} выше цели ({current}/{target_positions})")
     else:
-        print(f"[INFO] {abs(difference)} below target ({current}/{target_positions})")
+        print(f"[INFO] {abs(difference)} ниже цели ({current}/{target_positions})")
 
     return result
 ```

@@ -166,9 +166,9 @@ async def main():
 
         for info in data.symbol_tick_size_infos:
             print(f"\n{info.Name}:")
-            print(f"  Tick Value: ${info.TradeTickValue:.2f}")
-            print(f"  Tick Size: {info.TradeTickSize}")
-            print(f"  Contract Size: {info.TradeContractSize:.0f}")
+            print(f"  Стоимость тика: ${info.TradeTickValue:.2f}")
+            print(f"  Размер тика: {info.TradeTickSize}")
+            print(f"  Размер контракта: {info.TradeContractSize:.0f}")
 
     finally:
         await account.channel.close()
@@ -196,8 +196,8 @@ async def calculate_profit_per_pip(
     profit_per_pip = info.TradeTickValue * 10 * lots
 
     print(f"{symbol}:")
-    print(f"  Volume: {lots} lots")
-    print(f"  Profit per pip: ${profit_per_pip:.2f}")
+    print(f"  Объём: {lots} lots")
+    print(f"  Прибыль на пип: ${profit_per_pip:.2f}")
 
     return profit_per_pip
 
@@ -227,12 +227,12 @@ async def calculate_margin(
     contract_value = info.TradeContractSize * lots * price
     margin = contract_value / leverage
 
-    print(f"Margin calculation for {symbol}:")
-    print(f"  Volume: {lots} lots")
-    print(f"  Price: {price}")
-    print(f"  Leverage: 1:{leverage}")
-    print(f"  Contract Size: {info.TradeContractSize:.0f}")
-    print(f"  Required Margin: ${margin:.2f}")
+    print(f"Расчёт маржи для {symbol}:")
+    print(f"  Объём: {lots} lots")
+    print(f"  Цена: {price}")
+    print(f"  Плечо: 1:{leverage}")
+    print(f"  Размер контракта: {info.TradeContractSize:.0f}")
+    print(f"  Требуемая маржа: ${margin:.2f}")
 
     return margin
 
@@ -252,7 +252,7 @@ async def get_major_pairs_info(account: MT5Account):
 
     data = await account.tick_value_with_size(symbols=major_pairs)
 
-    print("\nMajor Pairs Tick Information:")
+    print("\nИнформация о тиках основных пар:")
     print(f"{'Symbol':<10} {'Tick Value':<12} {'Tick Size':<12} {'Contract Size':<15}")
     print("-" * 60)
 
@@ -296,12 +296,12 @@ async def calculate_position_value(
         "tick_size": info.TradeTickSize
     }
 
-    print(f"\nPosition Value Calculation:")
-    print(f"  Symbol: {symbol}")
-    print(f"  Volume: {lots} lots")
-    print(f"  Price: {price}")
-    print(f"  Contract Size: {info.TradeContractSize:.0f}")
-    print(f"  Position Value: ${position_value:,.2f}")
+    print(f"\nРасчёт стоимости позиции:")
+    print(f"  Символ: {symbol}")
+    print(f"  Объём: {lots} lots")
+    print(f"  Цена: {price}")
+    print(f"  Размер контракта: {info.TradeContractSize:.0f}")
+    print(f"  Стоимость позиции: ${position_value:,.2f}")
 
     return result
 
@@ -323,9 +323,9 @@ async def compare_tick_values(account: MT5Account, symbols: list[str]):
         reverse=True
     )
 
-    print("\nSymbols sorted by tick value:")
+    print("\nСимволы, отсортированные по стоимости тика:")
     for i, info in enumerate(sorted_infos, 1):
-        print(f"{i}. {info.Name}: ${info.TradeTickValue:.2f} per tick")
+        print(f"{i}. {info.Name}: ${info.TradeTickValue:.2f} за тик")
 
     return sorted_infos
 
@@ -355,11 +355,11 @@ async def calculate_sl_distance(
     profit_per_pip = info.TradeTickValue * 10 * lots
     max_pips = max_loss / profit_per_pip if profit_per_pip > 0 else 0
 
-    print(f"\nStop Loss Calculation for {symbol}:")
-    print(f"  Volume: {lots} lots")
-    print(f"  Max Loss: ${max_loss:.2f}")
-    print(f"  Profit per pip: ${profit_per_pip:.2f}")
-    print(f"  Max SL distance: {max_pips:.1f} pips")
+    print(f"\nРасчёт стоп-лосса для {symbol}:")
+    print(f"  Объём: {lots} lots")
+    print(f"  Макс. убыток: ${max_loss:.2f}")
+    print(f"  Прибыль на пип: ${profit_per_pip:.2f}")
+    print(f"  Макс. расстояние SL: {max_pips:.1f} pips")
 
     return max_pips
 
@@ -390,10 +390,10 @@ async def validate_symbols(
         "invalid_count": len(invalid)
     }
 
-    print(f"\nSymbol Validation:")
-    print(f"  Valid symbols: {valid}")
+    print(f"\nПроверка символа:")
+    print(f"  Допустимые символы: {valid}")
     if invalid:
-        print(f"  Invalid symbols: {invalid}")
+        print(f"  Недопустимые символы: {invalid}")
 
     return result
 

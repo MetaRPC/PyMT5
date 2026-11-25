@@ -60,7 +60,7 @@
 
 - **Streaming = generadores asíncronos** - Los métodos devuelven generadores asíncronos; utiliza `async for` para consumir los datos.
 - **Cancelación** - Utiliza `asyncio.Event` y llama a `event.set()` para detener los flujos de forma ordenada.
-- **Se requiere async/await** - Todos los métodos de streaming deben llamarse con `await` dentro de funciones asíncronas.
+- **Generadores asíncronos (no `await`)** - Los métodos de streaming devuelven generadores asíncronos y se consumen con `async for`, no se llaman con un `await` simple.
 - **on_symbol_tick** - Tiene una frecuencia elevada y puede generar muchas actualizaciones por segundo.
 - **on_trade** - Se activa con cada evento de trading (apertura, cierre, modificación o eliminación).
 - **on_trade_transaction** - Es el más detallado e incluye todos los tipos y estados de transacciones.

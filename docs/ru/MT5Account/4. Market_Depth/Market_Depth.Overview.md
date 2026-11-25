@@ -55,7 +55,7 @@
 * **Асинхронные методы:** Все операции с DOM асинхронны - используйте `await`.
 * **Автоматическое переподключение:** Все методы имеют встроенное переподключение через `execute_with_reconnect`.
 * **По отдельным символам:** Подписывайтесь/отписывайтесь для каждого символа отдельно.
-* **Enum типа:** В `MrpcMqlBookInfo` тип 1 = ордера на SELL, тип 2 = ордера на BUY.
+* **Enum типа:** В `MrpcMqlBookInfo` типы 0 и 2 = ордера на SELL, типы 1 и 3 = ордера на BUY.
 * **Поля объёма:** Используйте `volume_real` (double) вместо `volume` (int64).
 * **Данные в реальном времени:** DOM обновляется в реальном времени, вызывайте `market_book_get` повторно для мониторинга.
 
@@ -85,9 +85,9 @@ async def subscribe_dom():
         result = await account.market_book_add("EURUSD")
 
         if result.opened_successfully:
-            print(f"[SUCCESS] Subscribed to EURUSD DOM")
+            print(f"[SUCCESS] Подписка на DOM EURUSD оформлена")
         else:
-            print(f"[FAILED] Could not subscribe")
+            print(f"[FAILED] Не удалось подписаться")
 
     finally:
         await account.channel.close()
@@ -116,11 +116,11 @@ async def get_dom():
         # Получить снимок DOM
         dom_data = await account.market_book_get("EURUSD")
 
-        print(f"[DOM] EURUSD has {len(dom_data.mql_book_infos)} levels")
+        print(f"[DOM] У EURUSD {len(dom_data.mql_book_infos)} уровней")
 
         for entry in dom_data.mql_book_infos[:5]:  # Показать первые 5
             entry_type = "SELL" if entry.type in [0, 2] else "BUY"
-            print(f"{entry_type:<6} {entry.price:.5f} Vol: {entry.volume_real:.2f}")
+            print(f"{entry_type:<6} {entry.price:.5f} Объём: {entry.volume_real:.2f}")
 
     finally:
         await account.channel.close()
@@ -148,13 +148,13 @@ async def unsubscribe_dom():
 
         # Выполнить анализ...
         dom_data = await account.market_book_get("EURUSD")
-        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} levels")
+        print(f"[ANALYSIS] Уровней: {len(dom_data.mql_book_infos)}")
 
         # Отписаться по завершении
         result = await account.market_book_release("EURUSD")
 
         if result.closed_successfully:
-            print(f"[SUCCESS] DOM released")
+            print(f"[SUCCESS] DOM освобождён")
 
     finally:
         await account.channel.close()
@@ -182,13 +182,13 @@ async def dom_workflow():
         # 1. Подписаться на DOM
         add_result = await account.market_book_add(symbol)
         if not add_result.opened_successfully:
-            print(f"[ERROR] Could not subscribe to {symbol}")
+            print(f"[ERROR] Не удалось подписаться на {symbol}")
             return
 
-        print(f"[1] Subscribed to {symbol} DOM")
+        print(f"[1] Оформлена подписка на DOM {symbol}")
 
         # 2. Мониторинг DOM в течение 10 секунд
-        print(f"[2] Monitoring DOM...")
+        print(f"[2] Мониторинг DOM...")
 
         for i in range(10):
             dom_data = await account.market_book_get(symbol)
@@ -197,7 +197,7 @@ async def dom_workflow():
             sell_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2])
             buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
-            print(f"  [{i+1}/10] Levels: {len(dom_data.mql_book_infos)}, "
+            print(f"  [{i+1}/10] Уровней: {len(dom_data.mql_book_infos)}, "
                   f"BUY: {buy_volume:.2f}, SELL: {sell_volume:.2f}")
 
             await asyncio.sleep(1)
@@ -205,7 +205,7 @@ async def dom_workflow():
         # 3. Отписаться
         release_result = await account.market_book_release(symbol)
         if release_result.closed_successfully:
-            print(f"[3] DOM released successfully")
+            print(f"[3] DOM успешно освобождён")
 
     finally:
         await account.channel.close()
@@ -246,8 +246,8 @@ async def analyze_spread():
             spread_pips = spread / 0.0001
 
             print(f"[SPREAD] {symbol}")
-            print(f"  Best Bid: {best_bid.price:.5f}")
-            print(f"  Best Ask: {best_ask.price:.5f}")
+            print(f"  Лучший Bid: {best_bid.price:.5f}")
+            print(f"  Лучший Ask: {best_ask.price:.5f}")
             print(f"  Spread: {spread_pips:.1f} pips")
 
         # Очистка
@@ -283,7 +283,7 @@ async def monitor_multiple_symbols():
                 print(f"[SUBSCRIBED] {symbol}")
 
         # Мониторинг всех символов
-        print("\n[MONITORING] DOM for all symbols:")
+        print("\n[MONITORING] DOM для всех символов:")
 
         for _ in range(5):  # Мониторинг в течение 5 итераций
             print("\n" + "="*50)
@@ -294,13 +294,13 @@ async def monitor_multiple_symbols():
                 sell_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2])
                 buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
-                print(f"{symbol:<8} Levels: {len(dom_data.mql_book_infos):<4} "
+                print(f"{symbol:<8} Уровней: {len(dom_data.mql_book_infos):<4} "
                       f"BUY: {buy_volume:>8.2f}  SELL: {sell_volume:>8.2f}")
 
             await asyncio.sleep(2)
 
         # Отписаться от всех символов
-        print("\n[RELEASING] All subscriptions...")
+        print("\n[RELEASING] Все подписки...")
         for symbol in symbols:
             await account.market_book_release(symbol)
 
@@ -341,7 +341,7 @@ async def main():
         # DOM автоматически освобождается при выходе
         async with dom_subscription(account, "EURUSD"):
             dom_data = await account.market_book_get("EURUSD")
-            print(f"[DOM] {len(dom_data.mql_book_infos)} levels")
+            print(f"[DOM] {len(dom_data.mql_book_infos)} уровней")
 
     finally:
         await account.channel.close()
@@ -374,7 +374,7 @@ async def find_key_levels():
                              key=lambda x: x.volume_real,
                              reverse=True)
 
-        print(f"[KEY LEVELS] {symbol} - Top 5 volume levels:\n")
+        print(f"[KEY LEVELS] {symbol} - Топ-5 уровней по объёму:\n")
 
         for i, entry in enumerate(sorted_levels[:5], 1):
             entry_type = "SELL" if entry.type in [0, 2] else "BUY"

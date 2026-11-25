@@ -439,7 +439,7 @@ async def monitor_trades():
             if trade_data.account_info:
                 acc = trade_data.account_info
                 print(f"[CUENTA] Saldo: ${acc.balance:.2f}, "
-                      f"Equity: ${acc.equity:.2f}\n")
+                      f"Patrimonio: ${acc.equity:.2f}\n")
 
     except KeyboardInterrupt:
         print("Deteniendo el monitor de trading...")

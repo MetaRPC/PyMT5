@@ -64,33 +64,33 @@ async def log_trade_events():
 
             for pos in event.new_positions:
                 event_count += 1
-                print(f"[{timestamp}] NEW_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] NEW_POSITION | Индекс: {pos.index}")
 
             for pos in event.disappeared_positions:
                 event_count += 1
-                print(f"[{timestamp}] CLOSED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] CLOSED_POSITION | Индекс: {pos.index}")
 
             for pos in event.updated_positions:
                 event_count += 1
-                print(f"[{timestamp}] UPDATED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] UPDATED_POSITION | Индекс: {pos.index}")
 
             for order in event.new_orders:
                 event_count += 1
-                print(f"[{timestamp}] NEW_ORDER | Index: {order.index}")
+                print(f"[{timestamp}] NEW_ORDER | Индекс: {order.index}")
 
             for order in event.state_changed_orders:
                 event_count += 1
-                print(f"[{timestamp}] ORDER_STATE_CHANGE | Index: {order.index}")
+                print(f"[{timestamp}] ORDER_STATE_CHANGE | Индекс: {order.index}")
 
             for deal in event.new_history_deals:
                 event_count += 1
-                print(f"[{timestamp}] NEW_DEAL | Index: {deal.index}")
+                print(f"[{timestamp}] NEW_DEAL | Индекс: {deal.index}")
 
             if event_count % 10 == 0:
-                print(f"\n--- Total events logged: {event_count} ---\n")
+                print(f"\n--- Всего зафиксировано событий: {event_count} ---\n")
 
     except KeyboardInterrupt:
-        print(f"\nStopping logger. Total events: {event_count}")
+        print(f"\nОстановка логгера. Всего событий: {event_count}")
 
     finally:
         await account.channel.close()

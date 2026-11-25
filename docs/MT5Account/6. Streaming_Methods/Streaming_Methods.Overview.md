@@ -60,7 +60,7 @@
 
 * **Streaming = async generators** - Methods return async generators, use `async for` to consume data.
 * **Cancellation** - Use `asyncio.Event` and call `event.set()` to stop streams gracefully.
-* **Async/await required** - All streaming methods must be called with `await` in async functions.
+* **Async generators (not `await`)** - Streaming methods return async generators and are consumed with `async for`, not called with a plain `await`.
 * **on_symbol_tick** - High frequency, can generate many updates per second.
 * **on_trade** - Triggered on every trade event (open, close, modify, delete).
 * **on_trade_transaction** - Most detailed, includes all transaction types and states.

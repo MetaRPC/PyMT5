@@ -1,4 +1,4 @@
-# Obtener datos de profundidad de mercado
+# Obtener los datos de profundidad del mercado
 
 > **Solicitud:** Obtener los datos actuales de profundidad de mercado (libro de órdenes) de un símbolo suscrito.
 
@@ -31,7 +31,7 @@ class MT5Account:
         """
         Obtiene los datos actuales de profundidad de mercado (DOM) de un símbolo.
 
-        Returns:
+        Devuelve:
             MarketBookGetData: Una lista de entradas del libro de órdenes del DOM del símbolo.
         """
 ```

@@ -39,7 +39,7 @@ async def order_check(
 async def check_multiple_volumes():
     volumes = [0.01, 0.05, 0.10, 0.50, 1.00]
 
-    print("Checking volumes for EURUSD BUY:")
+    print("Проверка объёмов для EURUSD BUY:")
     print("-" * 60)
 
     for volume in volumes:
@@ -58,8 +58,8 @@ async def check_multiple_volumes():
         if result.mql_trade_check_result.returned_code == 0:
             print(
                 f"[OK] {volume:>6.2f} lots - "
-                f"Margin: ${result.mql_trade_check_result.margin:>10,.2f}, "
-                f"Free: ${result.mql_trade_check_result.free_margin:>10,.2f}"
+                f"Маржа: ${result.mql_trade_check_result.margin:>10,.2f}, "
+                f"Свободно: ${result.mql_trade_check_result.free_margin:>10,.2f}"
             )
         else:
             print(

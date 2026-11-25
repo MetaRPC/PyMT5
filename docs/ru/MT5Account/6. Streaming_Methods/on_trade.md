@@ -413,11 +413,11 @@ async def monitor_trades():
             # Информация о счёте
             if trade_data.account_info:
                 acc = trade_data.account_info
-                print(f"[ACCOUNT] Balance: ${acc.balance:.2f}, "
-                      f"Equity: ${acc.equity:.2f}\n")
+                print(f"[ACCOUNT] Баланс: ${acc.balance:.2f}, "
+                      f"Эквити: ${acc.equity:.2f}\n")
 
     except KeyboardInterrupt:
-        print("Stopping trade monitor...")
+        print("Остановка монитора сделок...")
 
     finally:
         await account.channel.close()
@@ -453,38 +453,38 @@ async def log_trade_events():
             # Логируем новые позиции
             for pos in event.new_positions:
                 event_count += 1
-                print(f"[{timestamp}] NEW_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] NEW_POSITION | Индекс: {pos.index}")
 
             # Логируем закрытые позиции
             for pos in event.disappeared_positions:
                 event_count += 1
-                print(f"[{timestamp}] CLOSED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] CLOSED_POSITION | Индекс: {pos.index}")
 
             # Логируем обновлённые позиции
             for pos in event.updated_positions:
                 event_count += 1
-                print(f"[{timestamp}] UPDATED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] UPDATED_POSITION | Индекс: {pos.index}")
 
             # Логируем новые отложенные ордера
             for order in event.new_orders:
                 event_count += 1
-                print(f"[{timestamp}] NEW_ORDER | Index: {order.index}")
+                print(f"[{timestamp}] NEW_ORDER | Индекс: {order.index}")
 
             # Логируем изменения состояния ордеров
             for order in event.state_changed_orders:
                 event_count += 1
-                print(f"[{timestamp}] ORDER_STATE_CHANGE | Index: {order.index}")
+                print(f"[{timestamp}] ORDER_STATE_CHANGE | Индекс: {order.index}")
 
             # Логируем новые сделки
             for deal in event.new_history_deals:
                 event_count += 1
-                print(f"[{timestamp}] NEW_DEAL | Index: {deal.index}")
+                print(f"[{timestamp}] NEW_DEAL | Индекс: {deal.index}")
 
             if event_count % 10 == 0:
-                print(f"\n--- Total events logged: {event_count} ---\n")
+                print(f"\n--- Всего зафиксировано событий: {event_count} ---\n")
 
     except KeyboardInterrupt:
-        print(f"\nStopping logger. Total events: {event_count}")
+        print(f"\nОстановка логгера. Всего событий: {event_count}")
 
     finally:
         await account.channel.close()
@@ -521,30 +521,30 @@ async def track_position_lifecycle():
             for pos in event.new_positions:
                 active_positions.add(pos.index)
                 total_opened += 1
-                print(f"[OPENED] Position #{pos.index}")
-                print(f"   Active: {len(active_positions)}, "
-                      f"Total opened: {total_opened}")
+                print(f"[OPENED] Позиция #{pos.index}")
+                print(f"   Активных: {len(active_positions)}, "
+                      f"Всего открыто: {total_opened}")
 
             # Отслеживаем закрытые позиции
             for pos in event.disappeared_positions:
                 if pos.index in active_positions:
                     active_positions.remove(pos.index)
                 total_closed += 1
-                print(f"[CLOSED] Position #{pos.index}")
-                print(f"   Active: {len(active_positions)}, "
-                      f"Total closed: {total_closed}")
+                print(f"[CLOSED] Позиция #{pos.index}")
+                print(f"   Активных: {len(active_positions)}, "
+                      f"Всего закрыто: {total_closed}")
 
             # Показываем текущее состояние
             if event.new_positions or event.disappeared_positions:
-                print(f"\n[STATS] Current state:")
-                print(f"   Active positions: {len(active_positions)}")
-                print(f"   Total opened: {total_opened}")
-                print(f"   Total closed: {total_closed}")
-                print(f"   Win rate: "
+                print(f"\n[STATS] Текущее состояние:")
+                print(f"   Активные позиции: {len(active_positions)}")
+                print(f"   Всего открыто: {total_opened}")
+                print(f"   Всего закрыто: {total_closed}")
+                print(f"   Винрейт: "
                       f"{(total_closed / total_opened * 100) if total_opened > 0 else 0:.1f}%\n")
 
     except KeyboardInterrupt:
-        print("\nStopping tracker...")
+        print("\nОстановка трекера...")
 
     finally:
         await account.channel.close()
@@ -576,33 +576,33 @@ async def trade_notifications():
             # Уведомляем о новых позициях
             if event.new_positions:
                 count = len(event.new_positions)
-                print(f"\n[NOTIFICATION] {count} new position(s) opened")
+                print(f"\n[NOTIFICATION] Открыто новых позиций: {count}")
 
                 if trade_data.account_info:
-                    print(f"   Current balance: ${trade_data.account_info.balance:.2f}")
-                    print(f"   Current equity: ${trade_data.account_info.equity:.2f}")
+                    print(f"   Текущий баланс: ${trade_data.account_info.balance:.2f}")
+                    print(f"   Текущий эквити: ${trade_data.account_info.equity:.2f}")
 
             # Уведомляем о закрытых позициях
             if event.disappeared_positions:
                 count = len(event.disappeared_positions)
-                print(f"\n[NOTIFICATION] {count} position(s) closed")
+                print(f"\n[NOTIFICATION] Закрыто позиций: {count}")
 
                 if trade_data.account_info:
-                    print(f"   Current balance: ${trade_data.account_info.balance:.2f}")
-                    print(f"   Total profit: ${trade_data.account_info.profit:.2f}")
+                    print(f"   Текущий баланс: ${trade_data.account_info.balance:.2f}")
+                    print(f"   Общая прибыль: ${trade_data.account_info.profit:.2f}")
 
             # Уведомляем об отложенных ордерах
             if event.new_orders:
                 count = len(event.new_orders)
-                print(f"\n[NOTIFICATION] {count} pending order(s) created")
+                print(f"\n[NOTIFICATION] Создано отложенных ордеров: {count}")
 
             # Уведомляем об исполнении ордеров
             if event.disappeared_orders:
                 count = len(event.disappeared_orders)
-                print(f"\n[NOTIFICATION] {count} pending order(s) executed/cancelled")
+                print(f"\n[NOTIFICATION] Исполнено/отменено отложенных ордеров: {count}")
 
     except KeyboardInterrupt:
-        print("\nStopping notifications...")
+        print("\nОстановка уведомлений...")
 
     finally:
         await account.channel.close()
@@ -661,14 +661,14 @@ async def collect_trade_statistics(duration_seconds=300):
 
         # Печатаем итоговую статистику
         print("\n" + "=" * 60)
-        print("TRADE STATISTICS REPORT")
+        print("ОТЧЁТ ПО СТАТИСТИКЕ СДЕЛОК")
         print("=" * 60)
-        print(f"Positions opened:     {stats['positions_opened']:>6,}")
-        print(f"Positions closed:     {stats['positions_closed']:>6,}")
-        print(f"Positions modified:   {stats['positions_modified']:>6,}")
-        print(f"Orders created:       {stats['orders_created']:>6,}")
-        print(f"Orders removed:       {stats['orders_removed']:>6,}")
-        print(f"Deals executed:       {stats['deals_executed']:>6,}")
+        print(f"Открыто позиций:     {stats['positions_opened']:>6,}")
+        print(f"Закрыто позиций:     {stats['positions_closed']:>6,}")
+        print(f"Изменено позиций:   {stats['positions_modified']:>6,}")
+        print(f"Создано ордеров:       {stats['orders_created']:>6,}")
+        print(f"Удалено ордеров:       {stats['orders_removed']:>6,}")
+        print(f"Исполнено сделок:       {stats['deals_executed']:>6,}")
         print("=" * 60)
 
     finally:
@@ -697,31 +697,31 @@ class TradeSynchronizer:
             # Синхронизируем позиции
             for pos in event.new_positions:
                 self.positions[pos.index] = pos
-                print(f"[SYNC] Added position #{pos.index}")
+                print(f"[SYNC] Добавлена позиция #{pos.index}")
 
             for pos in event.disappeared_positions:
                 if pos.index in self.positions:
                     del self.positions[pos.index]
-                    print(f"[SYNC] Removed position #{pos.index}")
+                    print(f"[SYNC] Удалена позиция #{pos.index}")
 
             for pos in event.updated_positions:
                 if pos.index in self.positions:
                     # Обновляем данные позиции
-                    print(f"[SYNC] Updated position #{pos.index}")
+                    print(f"[SYNC] Обновлена позиция #{pos.index}")
 
             # Синхронизируем ордера
             for order in event.new_orders:
                 self.orders[order.index] = order
-                print(f"[SYNC] Added order #{order.index}")
+                print(f"[SYNC] Добавлен ордер #{order.index}")
 
             for order in event.disappeared_orders:
                 if order.index in self.orders:
                     del self.orders[order.index]
-                    print(f"[SYNC] Removed order #{order.index}")
+                    print(f"[SYNC] Удалён ордер #{order.index}")
 
             # Показываем текущее состояние
-            print(f"\n[STATE] Local state: {len(self.positions)} positions, "
-                  f"{len(self.orders)} orders\n")
+            print(f"\n[STATE] Локальное состояние: {len(self.positions)} позиций, "
+                  f"{len(self.orders)} ордеров\n")
 
 async def main():
     account = MT5Account(
@@ -739,7 +739,7 @@ async def main():
     try:
         await synchronizer.sync_trades(account)
     except KeyboardInterrupt:
-        print("\nStopping synchronizer...")
+        print("\nОстановка синхронизатора...")
     finally:
         await account.channel.close()
 

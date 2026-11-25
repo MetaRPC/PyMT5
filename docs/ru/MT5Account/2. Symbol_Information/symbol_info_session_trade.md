@@ -134,7 +134,7 @@ session = await account.symbol_info_session_trade(
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
-print(f"Trading hours: {getattr(session, 'from').seconds}s - {session.to.seconds}s")
+print(f"Часы торговли: {getattr(session, 'from').seconds}s - {session.to.seconds}s")
 ```
 
 ---
@@ -167,9 +167,9 @@ session = await account.symbol_info_session_trade(
     session_index=0
 )
 
-print(f"Monday Trade Session:")
-print(f"  From: {getattr(session, 'from').seconds}s ({getattr(session, 'from').seconds // 3600}h:{(getattr(session, 'from').seconds % 3600) // 60}m)")
-print(f"  To: {session.to.seconds}s ({session.to.seconds // 3600}h:{(session.to.seconds % 3600) // 60}m)")
+print(f"Торговая сессия понедельника:")
+print(f"  От: {getattr(session, 'from').seconds}s ({getattr(session, 'from').seconds // 3600}h:{(getattr(session, 'from').seconds % 3600) // 60}m)")
+print(f"  До: {session.to.seconds}s ({session.to.seconds // 3600}h:{(session.to.seconds % 3600) // 60}m)")
 ```
 
 ### 2) Получить все недельные торговые сессии
@@ -187,7 +187,7 @@ days = {
     market_info_pb2.SATURDAY: "Saturday"
 }
 
-print("EURUSD Trade Sessions:")
+print("Торговые сессии EURUSD:")
 for day_enum, day_name in days.items():
     try:
         session = await account.symbol_info_session_trade(
@@ -203,7 +203,7 @@ for day_enum, day_name in days.items():
 
         print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
     except Exception as e:
-        print(f"  {day_name:10s} No session")
+        print(f"  {day_name:10s} Нет сессии")
 ```
 
 ### 3) Сравнить торговые и котировочные сессии
@@ -225,12 +225,12 @@ quote_session = await account.symbol_info_session_quote(
     session_index=0
 )
 
-print(f"XAUUSD Monday Sessions:")
-print(f"  Trade: {getattr(trade_session, "from").seconds // 3600:02d}:{(getattr(trade_session, "from").seconds % 3600) // 60:02d} - {trade_session.to.seconds // 3600:02d}:{(trade_session.to.seconds % 3600) // 60:02d}")
-print(f"  Quote: {getattr(quote_session, "from").seconds // 3600:02d}:{(getattr(quote_session, "from").seconds % 3600) // 60:02d} - {quote_session.to.seconds // 3600:02d}:{(quote_session.to.seconds % 3600) // 60:02d}")
+print(f"Сессии XAUUSD в понедельник:")
+print(f"  Сделка: {getattr(trade_session, "from").seconds // 3600:02d}:{(getattr(trade_session, "from").seconds % 3600) // 60:02d} - {trade_session.to.seconds // 3600:02d}:{(trade_session.to.seconds % 3600) // 60:02d}")
+print(f"  Котировка: {getattr(quote_session, "from").seconds // 3600:02d}:{(getattr(quote_session, "from").seconds % 3600) // 60:02d} - {quote_session.to.seconds // 3600:02d}:{(quote_session.to.seconds % 3600) // 60:02d}")
 
 if getattr(trade_session, "from").seconds != getattr(quote_session, "from").seconds:
-    print("  Trade and quote sessions differ!")
+    print("  Торговая и котировочная сессии различаются!")
 ```
 
 ### 4) Проверить, разрешена ли торговля сейчас
@@ -265,9 +265,9 @@ async def is_trading_allowed(account, symbol: str) -> bool:
 
 # Использование
 if await is_trading_allowed(account, "EURUSD"):
-    print("Trading is ALLOWED")
+    print("Торговля РАЗРЕШЕНА")
 else:
-    print("Trading is CLOSED")
+    print("Торговля ЗАКРЫТА")
 ```
 
 ### 5) Получить все сессии для дня (несколько сессий)
@@ -305,13 +305,13 @@ async def get_all_trade_sessions(account, symbol: str, day_of_week: int):
 
 # Использование
 sessions = await get_all_trade_sessions(account, "NIKKEI", market_info_pb2.MONDAY)
-print(f"Found {len(sessions)} trade session(s):")
+print(f"Найдено торговых сессий: {len(sessions)}:")
 for s in sessions:
     from_h = s['from'] // 3600
     from_m = (s['from'] % 3600) // 60
     to_h = s['to'] // 3600
     to_m = (s['to'] % 3600) // 60
-    print(f"  Session {s['index']}: {from_h:02d}:{from_m:02d} - {to_h:02d}:{to_m:02d}")
+    print(f"  Сессия {s['index']}: {from_h:02d}:{from_m:02d} - {to_h:02d}:{to_m:02d}")
 ```
 
 ### 6) Получить сессию с тайм-аутом
@@ -329,9 +329,9 @@ try:
         session_index=0,
         deadline=deadline
     )
-    print(f"Session retrieved successfully")
+    print(f"Сессия успешно получена")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Таймаут или ошибка: {e}")
 ```
 
 ---

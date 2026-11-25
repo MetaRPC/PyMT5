@@ -132,7 +132,7 @@ async def format_prices():
         # Форматировать с корректной точностью
         formatted = f"{bid:.{digits}f}"
 
-        print(f"{symbol}: {formatted} ({digits} digits)")
+        print(f"{symbol}: {formatted} ({digits} знаков)")
 
 # Вывод:
 # EURUSD: 1.08432 (5 digits)
@@ -165,8 +165,8 @@ async def round_price():
     # Округлить до корректной точности
     valid_price = round(calculated_price, digits)
 
-    print(f"Calculated: {calculated_price}")
-    print(f"Rounded ({digits} digits): {valid_price:.{digits}f}")
+    print(f"Рассчитано: {calculated_price}")
+    print(f"Округлено ({digits} знаков): {valid_price:.{digits}f}")
 
     # Теперь безопасно использовать в ордере
     ticket = await sugar.buy_limit(
@@ -216,10 +216,10 @@ async def calculate_pips():
     else:
         pips = 0
 
-    print(f"{symbol} ({digits} digits):")
-    print(f"Price 1: {price1:.{digits}f}")
-    print(f"Price 2: {price2:.{digits}f}")
-    print(f"Difference: {pips:.1f} pips")
+    print(f"{symbol} ({digits} знаков):")
+    print(f"Цена 1: {price1:.{digits}f}")
+    print(f"Цена 2: {price2:.{digits}f}")
+    print(f"Разница: {pips:.1f} pips")
 
 # Вывод:
 # EURUSD (5 digits):
@@ -312,7 +312,7 @@ async def validate_price_precision(sugar, symbol, price):
 
     # Проверить, изменилась ли цена
     if rounded != price:
-        print(f"Warning: Price {price} rounded to {rounded:.{digits}f}")
+        print(f"Предупреждение: Цена {price} округлена до {rounded:.{digits}f}")
         return rounded
 
     return price

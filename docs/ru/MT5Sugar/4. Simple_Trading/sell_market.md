@@ -138,7 +138,7 @@ async def simple_sell():
 
     # Открыть позицию SELL с объёмом по умолчанию (0.01 лота)
     ticket = await sugar.sell_market()
-    print(f"Position opened: #{ticket}")
+    print(f"Позиция открыта: #{ticket}")
 
 # Вывод:
 # Position opened: #123456790
@@ -166,7 +166,7 @@ async def sell_with_params():
         magic=12345
     )
 
-    print(f"GBPUSD SELL: ticket #{ticket}")
+    print(f"GBPUSD SELL: тикет #{ticket}")
 ```
 
 ### Пример 3: Стратегия хеджирования (BUY + SELL)
@@ -188,14 +188,14 @@ async def hedging_positions():
         buy_ticket = await sugar.buy_market(volume=0.1, magic=1000)
         sell_ticket = await sugar.sell_market(volume=0.1, magic=1000)
 
-        print(f"Hedge opened: BUY #{buy_ticket}, SELL #{sell_ticket}")
+        print(f"Хедж открыт: BUY #{buy_ticket}, SELL #{sell_ticket}")
 
         # Отслеживать и позже закрыть прибыльную сторону
         balance = await sugar.get_balance()
-        print(f"Balance: ${balance}")
+        print(f"Баланс: ${balance}")
 
     except RuntimeError as e:
-        print(f"Hedging failed: {e}")
+        print(f"Хеджирование не удалось: {e}")
 ```
 
 ---
@@ -277,7 +277,7 @@ while True:
     pos = await sugar.get_position_by_ticket(ticket)
     if pos is None:
         break  # позиция больше не открыта
-    print(f"Current profit: ${pos.profit:.2f}")
+    print(f"Текущая прибыль: ${pos.profit:.2f}")
 
     # Закрыть, если достигнута цель по прибыли
     if pos.profit >= 50.0:
@@ -295,7 +295,7 @@ spread = await sugar.get_spread()
 if spread < 0.0002:  # 2 пункта для EURUSD
     ticket = await sugar.sell_market()
 else:
-    print(f"Spread too wide for SELL: {spread}")
+    print(f"Spread слишком широкий для SELL: {spread}")
 ```
 
 ---

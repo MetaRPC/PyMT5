@@ -128,10 +128,10 @@ async def connect_and_validate():
     try:
         # Ждём корректную цену до 10 секунд
         price = await sugar.wait_for_price(timeout=10.0)
-        print(f"Connection validated! BID: {price.bid}")
+        print(f"Соединение проверено! BID: {price.bid}")
 
     except TimeoutError as e:
-        print(f"Failed to get price: {e}")
+        print(f"Не удалось получить цену: {e}")
         await sugar.disconnect()
         return
 
@@ -161,7 +161,7 @@ async def validate_symbols():
             print(f"{symbol}: OK (BID: {price.bid})")
 
         except TimeoutError:
-            print(f"{symbol}: No quotes available")
+            print(f"{symbol}: Нет доступных котировок")
 
     await sugar.disconnect()
 ```
@@ -188,16 +188,16 @@ async def get_price_with_retry():
     for attempt in range(max_attempts):
         try:
             price = await sugar.wait_for_price(timeout=timeout)
-            print(f"Success on attempt {attempt + 1}")
+            print(f"Успех с попытки {attempt + 1}")
             print(f"BID: {price.bid}, ASK: {price.ask}")
             break
 
         except TimeoutError:
-            print(f"Attempt {attempt + 1} failed, retrying...")
+            print(f"Попытка {attempt + 1} не удалась, повтор...")
             timeout *= 2  # Экспоненциальная задержка
 
             if attempt == max_attempts - 1:
-                print("All attempts failed")
+                print("Все попытки не удались")
 
     await sugar.disconnect()
 ```
@@ -237,7 +237,7 @@ except TimeoutError:
 try:
     price = await sugar.wait_for_price(timeout=5.0)
 except TimeoutError:
-    print("Market may be closed or symbol unavailable")
+    print("Рынок может быть закрыт или символ недоступен")
 ```
 
 **Ошибка 3: Необработанный TimeoutError**
@@ -266,9 +266,9 @@ await sugar.quick_connect("YourBroker-Demo")
 # Убеждаемся, что соединение полностью работает
 try:
     await sugar.wait_for_price(timeout=10.0)
-    print("Connection ready")
+    print("Соединение готово")
 except TimeoutError:
-    print("Connection established but no market data")
+    print("Соединение установлено, но нет рыночных данных")
 ```
 
 **Совет 2: Используйте для определения часов работы рынка**
@@ -280,7 +280,7 @@ try:
 except TimeoutError:
     market_open = False
 
-print(f"Market {'open' if market_open else 'closed'}")
+print(f"Рынок {'open' if market_open else 'closed'}")
 ```
 
 **Совет 3: Сочетайте с выбором символа**
@@ -292,9 +292,9 @@ await sugar._service.symbol_select(symbol, True)
 # Ждём цену, чтобы подтвердить, что выбор сработал
 try:
     price = await sugar.wait_for_price(symbol, timeout=5.0)
-    print(f"{symbol} selected and receiving quotes")
+    print(f"{symbol} выбран и получает котировки")
 except TimeoutError:
-    print(f"{symbol} selection failed or no quotes")
+    print(f"Выбор {symbol} не удался или нет котировок")
 ```
 
 ---

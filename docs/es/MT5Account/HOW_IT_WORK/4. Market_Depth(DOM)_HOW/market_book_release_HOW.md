@@ -1,35 +1,35 @@
-## market_book_release — How it works
+## market_book_release — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-The `market_book_release()` method is designed for **explicitly terminating work with the Depth of Market (DOM)** for a symbol.
+El método `market_book_release()` sirve para **finalizar explícitamente el trabajo con la profundidad de mercado (DOM)** de un símbolo.
 
-It does not exist for data retrieval or market analysis, but for **correct lifecycle management of DOM as a resource**.
+No se utiliza para obtener datos ni analizar el mercado, sino para **gestionar correctamente el ciclo de vida de la DOM como recurso**.
 
-This method must be called **always** when work with the order book is completed.
-
----
-
-## Why market_book_release exists
-
-DOM is **not a one-time request**, but an active resource:
-
-* it is opened by calling `market_book_add()`
-* maintained by the server and terminal
-* consumes resources
-* exists over time
-
-`market_book_release()` is needed to **explicitly tell the system** that:
-
-> "This order book is no longer needed, resources can be freed"
-
-Without this call, DOM is considered active.
+Este método debe llamarse siempre que se termine de trabajar con el libro de órdenes.
 
 ---
 
-## Method Signature
+## Por qué existe market_book_release
+
+La DOM **no es una solicitud puntual**, sino un recurso activo:
+
+* se abre al llamar a `market_book_add()`;
+* el servidor y el terminal la mantienen;
+* consume recursos;
+* permanece activa durante un período de tiempo.
+
+`market_book_release()` sirve para indicarle explícitamente al sistema:
+
+> «Este libro de órdenes ya no se necesita; se pueden liberar los recursos».
+
+Si no se llama a este método, la DOM se considera activa.
+
+---
+
+## Firma del método
 
 ```python
 async def market_book_release(
@@ -39,16 +39,16 @@ async def market_book_release(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous
-* works within an already established connection
-* does not return market data
-* does not close the connection to the server
+* El método es asíncrono.
+* Se utiliza dentro de una conexión ya establecida.
+* No devuelve datos de mercado.
+* No cierra la conexión con el servidor.
 
 ---
 
-## 🧩 Code Example — Guaranteed Unsubscribe via Context Manager
+## 🧩 Ejemplo de código — Garantizar la cancelación de la suscripción con un administrador de contexto
 
 ```python
 from contextlib import asynccontextmanager
@@ -58,108 +58,88 @@ async def dom_subscription(account, symbol):
     try:
         result = await account.market_book_add(symbol)
         if not result.opened_successfully:
-            raise Exception(f"Failed to subscribe to {symbol} DOM")
+            raise Exception(f"No se pudo suscribir a la DOM de {symbol}")
 
-        print(f"[SUBSCRIBED] {symbol} DOM")
+        print(f"[SUSCRITO] DOM de {symbol}")
         yield
     finally:
         await account.market_book_release(symbol)
-        print(f"[RELEASED] {symbol} DOM")
+        print(f"[LIBERADA] DOM de {symbol}")
 ```
 
-This example demonstrates the correct usage pattern for `market_book_release()`.
+Este ejemplo muestra el patrón de uso recomendado de `market_book_release()`.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Opening DOM
+### 1️⃣ Abrir la DOM
 
 ```python
 await account.market_book_add(symbol)
 ```
 
-DOM is transferred to active state:
-
-* the terminal starts maintaining the order book
-* data becomes available through `market_book_get()`
+La DOM pasa a estar activa: el terminal empieza a mantener el libro de órdenes y los datos quedan disponibles mediante `market_book_get()`.
 
 ---
 
-### 2️⃣ Working with Order Book Inside Context
+### 2️⃣ Trabajar con el libro de órdenes dentro del contexto
 
 ```python
 yield
 ```
 
-In this block:
-
-* DOM is guaranteed to be open
-* you can safely request its state
-* user code can terminate in any way
+En este bloque, la DOM permanece abierta y se puede solicitar su estado. El código de la aplicación puede terminar de distintas maneras.
 
 ---
 
-### 3️⃣ Automatic Unsubscribe
+### 3️⃣ Cancelar la suscripción automáticamente
 
 ```python
 await account.market_book_release(symbol)
 ```
 
-This code is executed **always**:
+Este código se ejecuta siempre: al salir normalmente, al ejecutar `return` o si se produce una excepción.
 
-* on normal exit
-* on `return`
-* on exception
-
-This is a key guarantee of correct resource release.
+Así se garantiza la liberación correcta del recurso.
 
 ---
 
-## What market_book_release does and does NOT do
+## Qué hace y qué no hace market_book_release
 
-**Does:**
+**Sí hace:**
 
-* closes DOM for the symbol
-* releases terminal and server resources
-* terminates order book subscription
+* cierra la DOM del símbolo;
+* libera los recursos del terminal y del servidor;
+* finaliza la suscripción al libro de órdenes.
 
-**Does NOT:**
+**No hace:**
 
-* does not close the connection
-* does not terminate the trading session
-* does not affect other symbols
-* does not return data
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`market_book_release()`**:
-
-* manages DOM lifecycle
-* terminates resource work
-
-**User code**:
-
-* decides when DOM is no longer needed
-* guarantees the release call
-* defines architecture (try/finally, context manager, etc.)
+* no cierra la conexión;
+* no finaliza la sesión de trading;
+* no afecta a otros símbolos;
+* no devuelve datos.
 
 ---
 
-## Summary
+## Responsabilidad del método de bajo nivel
 
-The `market_book_release()` method was created for one specific purpose:
+**`market_book_release()`** gestiona el ciclo de vida de la DOM y pone fin al uso del recurso.
 
-> **explicitly and safely terminate work with the order book**
+El código de la aplicación decide cuándo deja de necesitar la DOM, garantiza que se llame al método y define cómo organizar la limpieza (por ejemplo, con `try/finally` o un administrador de contexto).
 
-It is not optional and should be considered a **mandatory step** in any work with DOM.
+---
 
-Correct usage pattern:
+## Resumen
 
-> **open DOM → work → always release resource**
+`market_book_release()` tiene un propósito concreto:
+
+> **finalizar el trabajo con el libro de órdenes de forma explícita y segura**
+
+No es opcional: debe considerarse un paso obligatorio al trabajar con DOM.
+
+Patrón de uso correcto:
+
+> **abrir la DOM → trabajar → liberar siempre el recurso**

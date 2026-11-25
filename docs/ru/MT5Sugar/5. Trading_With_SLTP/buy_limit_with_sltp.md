@@ -155,8 +155,8 @@ async def buy_dip_protected():
         comment="Buy dip protected"
     )
 
-    print(f"BUY LIMIT order: #{ticket} at 1.0840")
-    print(f"When filled: SL=1.0790, TP=1.0940")
+    print(f"Ордер BUY LIMIT: #{ticket} по 1.0840")
+    print(f"При исполнении: SL=1.0790, TP=1.0940")
 ```
 
 ### Пример 2: Вход на уровне поддержки
@@ -185,7 +185,7 @@ async def buy_at_support():
         comment="Support bounce"
     )
 
-    print(f"Order at support {support}: #{ticket}")
+    print(f"Ордер на поддержке {support}: #{ticket}")
 ```
 
 ### Пример 3: Сеточная торговля с защитой
@@ -219,9 +219,9 @@ async def protected_grid():
             comment=f"Grid {i+1} at {entry_price}"
         )
         tickets.append(ticket)
-        print(f"Grid order #{ticket} at {entry_price}")
+        print(f"Ордер сетки #{ticket} по {entry_price}")
 
-    print(f"Total grid orders: {len(tickets)}")
+    print(f"Всего ордеров сетки: {len(tickets)}")
 ```
 
 ---
@@ -355,11 +355,11 @@ filled = False
 for pos in positions.position_infos:
     if pos.ticket == ticket:
         filled = True
-        print(f"Order #{ticket} filled and now a position")
+        print(f"Ордер #{ticket} исполнен и теперь это позиция")
         break
 
 if not filled:
-    print(f"Order #{ticket} still pending")
+    print(f"Ордер #{ticket} ещё в ожидании")
 ```
 
 ---

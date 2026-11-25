@@ -182,7 +182,7 @@ Used in `MrpcMqlTradeRequest` to specify order filling mode.
 | ----------------------- | ----- | ------------------------------------ |
 | `ORDER_FILLING_FOK`     | 0     | Fill or Kill                         |
 | `ORDER_FILLING_IOC`     | 1     | Immediate or Cancel                  |
-| `ORDER_FILLING_RETURN`  | 2     | Return order                         |
+| `ORDER_FILLING_RETURN`  | 2     | Execute available volume, leave the remainder in the system                         |
 | `ORDER_FILLING_BOC`     | 3     | Book or Cancel                       |
 
 **Usage:**
@@ -202,7 +202,7 @@ Used in `MrpcMqlTradeRequest` to specify order lifetime.
 | -------------------------- | ----- | ------------------------------------ |
 | `ORDER_TIME_GTC`           | 0     | Good till cancelled                  |
 | `ORDER_TIME_DAY`           | 1     | Good till current trading day        |
-| `ORDER_TIME_SPECIFIED`     | 2     | Good till specified date             |
+| `ORDER_TIME_SPECIFIED`     | 2     | Good till specified date and time             |
 | `ORDER_TIME_SPECIFIED_DAY` | 3     | Good till specified day              |
 
 **Usage:**
@@ -231,6 +231,7 @@ For a detailed line-by-line explanation with examples, see:
 * **Margin check:** Returns required margin and free margin after order.
 * **Return code:** Check `returned_code` field (0 = success).
 * **Best practice:** Always check before sending, especially for large volumes.
+* **Not a guarantee of execution:** a successful check does not guarantee the fill; market conditions (price, spread, margin) can change before `order_send`.
 
 ---
 
@@ -461,15 +462,16 @@ async def find_max_volume():
 asyncio.run(find_max_volume())
 ```
 
-### 5) Risk calculator
+### 5) Margin-usage calculator
+
+> **Note:** required margin is not the trade's maximum loss. This measures **margin usage**, not risk; for real risk (loss to the SL) use `order_calc_profit`.
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
-async def calculate_risk_percent(volume: float):
+async def calculate_margin_usage_percent(volume: float):
     account = MT5Account(
         user=12345,
         password="password",
@@ -483,9 +485,8 @@ async def calculate_risk_percent(volume: float):
 
     try:
         # Get current balance
-        summary_req = account_pb2.AccountSummaryRequest()
-        summary = await account.account_summary(summary_req)
-        current_balance = summary.balance
+        summary = await account.account_summary()
+        current_balance = summary.account_balance
 
         # Check order
         request = trade_pb2.OrderCheckRequest()
@@ -502,13 +503,13 @@ async def calculate_risk_percent(volume: float):
 
         if result.mql_trade_check_result.returned_code == 0:
             margin_required = result.mql_trade_check_result.margin
-            risk_percent = (margin_required / current_balance) * 100
+            margin_use_percent = (margin_required / current_balance) * 100
 
-            print(f"[RISK ANALYSIS]")
+            print(f"[MARGIN USAGE]")
             print(f"  Volume: {volume:.2f} lots")
             print(f"  Current balance: ${current_balance:,.2f}")
             print(f"  Margin required: ${margin_required:,.2f}")
-            print(f"  Risk: {risk_percent:.2f}% of balance")
+            print(f"  Margin usage: {margin_use_percent:.2f}% of balance")
             print(f"  Free margin after: ${result.mql_trade_check_result.free_margin:,.2f}")
         else:
             print(f"[ERROR] {result.mql_trade_check_result.comment}")
@@ -516,7 +517,7 @@ async def calculate_risk_percent(volume: float):
     finally:
         await account.channel.close()
 
-asyncio.run(calculate_risk_percent(0.10))
+asyncio.run(calculate_margin_usage_percent(0.10))
 ```
 
 ### 6) Validate order before automated trading

@@ -70,14 +70,14 @@ async def track_spread_stats():
             spread = tick.ask - tick.bid
             spreads[tick.symbol].append(spread)
 
-        print("\n=== Spread Statistics ===")
+        print("\n=== Статистика Spread ===")
         for symbol, values in spreads.items():
             avg_spread = sum(values) / len(values)
             print(f"\n{symbol}:")
-            print(f"  Ticks received: {len(values)}")
-            print(f"  Average spread: {avg_spread * 10000:.1f} pips")
-            print(f"  Min spread: {min(values) * 10000:.1f} pips")
-            print(f"  Max spread: {max(values) * 10000:.1f} pips")
+            print(f"  Получено тиков: {len(values)}")
+            print(f"  Средний spread: {avg_spread * 10000:.1f} pips")
+            print(f"  Мин. spread: {min(values) * 10000:.1f} pips")
+            print(f"  Макс. spread: {max(values) * 10000:.1f} pips")
 
     finally:
         await account.channel.close()
@@ -183,14 +183,14 @@ API выступает в этом процессе исключительно �
 ### 7️⃣ Постобработка и вывод статистики
 
 ```python
-print("\n=== Spread Statistics ===")
+print("\n=== Статистика Spread ===")
 for symbol, values in spreads.items():
     avg_spread = sum(values) / len(values)
     print(f"\n{symbol}:")
-    print(f"  Ticks received: {len(values)}")
-    print(f"  Average spread: {avg_spread * 10000:.1f} pips")
-    print(f"  Min spread: {min(values) * 10000:.1f} pips")
-    print(f"  Max spread: {max(values) * 10000:.1f} pips")
+    print(f"  Получено тиков: {len(values)}")
+    print(f"  Средний spread: {avg_spread * 10000:.1f} pips")
+    print(f"  Мин. spread: {min(values) * 10000:.1f} pips")
+    print(f"  Макс. spread: {max(values) * 10000:.1f} pips")
 ```
 
 На этой стадии поток уже завершён, и код работает **исключительно с накопленными данными**.

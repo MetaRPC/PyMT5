@@ -142,7 +142,7 @@ async def buy_the_dip():
         comment="Buy dip at 1.0840"
     )
 
-    print(f"BUY LIMIT order placed: #{ticket}")
+    print(f"Ордер BUY LIMIT размещён: #{ticket}")
 
 # Вывод:
 # BUY LIMIT order placed: #123456791
@@ -174,9 +174,9 @@ async def buy_grid():
             comment=f"Grid buy at {price}"
         )
         tickets.append(ticket)
-        print(f"Order #{ticket} at {price}")
+        print(f"Ордер #{ticket} по {price}")
 
-    print(f"Total orders placed: {len(tickets)}")
+    print(f"Всего размещено ордеров: {len(tickets)}")
 ```
 
 ### Пример 3: Условный лимитный ордер
@@ -209,9 +209,9 @@ async def smart_limit():
             volume=0.1,
             comment=f"Limit 20 pips below"
         )
-        print(f"BUY LIMIT set at {limit_price}")
+        print(f"BUY LIMIT установлен по {limit_price}")
     else:
-        print("Invalid limit price calculated")
+        print("Рассчитана недопустимая цена лимита")
 ```
 
 ---
@@ -279,10 +279,10 @@ orders = await sugar._service.get_opened_orders()
 
 for order in orders.order_infos:
     if order.ticket == ticket:
-        print(f"Order {ticket} still pending")
+        print(f"Ордер {ticket} ещё в ожидании")
         break
 else:
-    print(f"Order {ticket} filled (became position)")
+    print(f"Ордер {ticket} исполнен (стал позицией)")
 ```
 
 **Совет 3: Сочетайте со Stop Loss**
@@ -298,7 +298,7 @@ try:
         sl=1.0820  # 20 пунктов SL
     )
 except ValueError:
-    print("Order not yet filled")
+    print("Ордер ещё не исполнен")
 ```
 
 ---

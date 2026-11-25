@@ -1,66 +1,64 @@
-# Trailing Stop Orchestrator
+# Orquestador Trailing Stop
 
-> Automated trailing stop-loss management with intelligent auto-close. Opens test positions, watches them in real time, and moves the stop-loss closer to price to lock in profit — while cutting positions that stall or lose.
+> Gestiona automáticamente el stop-loss móvil y el cierre de posiciones. Abre posiciones de prueba, las supervisa en tiempo real y acerca el stop-loss al precio para proteger ganancias, además de cerrar posiciones que se estancan o acumulan pérdidas.
 
-!!! warning "Demonstration only — not production ready"
-    This orchestrator shows the strategy idea and the API calls behind it. A real deployment needs proper position sizing, slippage control, logging, monitoring, and extensive testing. Run it on a **demo account** only.
+!!! warning "Solo demostración; no está listo para producción"
+    Este orquestador ilustra una idea y las llamadas a la API. Un sistema real necesita dimensionamiento adecuado, control del deslizamiento, registros, supervisión y pruebas exhaustivas. Ejecútelo únicamente en una **cuenta demo**.
 
-→ Source: [`examples/4_orchestrators/11_trailing_stop.py`](https://github.com/MetaRPC/PyMT5/blob/main/examples/4_orchestrators/11_trailing_stop.py)
+→ Código fuente: [`examples/4_orchestrators/11_trailing_stop.py`](https://github.com/MetaRPC/PyMT5/blob/main/examples/4_orchestrators/11_trailing_stop.py)
 
 ---
 
-## What it does
+## Qué hace
 
-Keeps a protective stop-loss trailing behind a profitable position so that, once price reverses, you keep most of the gain instead of giving it all back. It also enforces two safety exits: a hard loss cap, and a "didn't work out in time" timeout.
+Mantiene un stop-loss de protección detrás de una posición rentable para conservar parte de la ganancia si el precio se revierte. También aplica dos condiciones de salida: un límite máximo de pérdida y un tiempo máximo de espera para que la operación alcance la ganancia de activación.
 
-It manages **only the positions it opened** (tracked by ticket), so it leaves the rest of your account untouched.
+Administra únicamente las posiciones que abrió y cuyo ticket registró; las posiciones restantes de la cuenta quedan fuera de su seguimiento.
 
-## How it works
+## Cómo funciona
 
-1. Opens 2 test positions automatically (BUY + SELL, `0.01` lot each).
-2. Streams live P&L for them via `stream_position_profits()` every second.
-3. **Auto-close checks** (every update):
-   - loss exceeds `max_loss_pips` → close immediately;
-   - profit hasn't reached `activation_profit_pips` within `max_wait_minutes` → close.
-4. **Trailing activation** (profit ≥ `activation_profit_pips`):
-   - the stop starts following price at `trail_distance_pips` behind it;
-   - the stop only ever moves in the favorable direction (it never loosens).
-5. Prints a detailed status with countdown timers every 30 seconds.
-6. Runs for `duration_minutes`, then prints a summary with total P&L.
+1. Abre automáticamente dos posiciones pequeñas de prueba (compra y venta, `0.01` lotes cada una).
+2. Recibe su P&L en tiempo real mediante `stream_position_profits()` cada segundo.
+3. En cada actualización comprueba las salidas automáticas:
+   - si la pérdida supera `max_loss_pips`, intenta cerrar la posición;
+   - si no alcanza `activation_profit_pips` antes de `max_wait_minutes`, intenta cerrarla.
+4. Cuando la ganancia llega a `activation_profit_pips`, empieza a seguir el precio a una distancia de `trail_distance_pips`. El stop solo se mueve a favor de la operación; nunca se aleja para ampliar el riesgo.
+5. Muestra el estado y los temporizadores aproximadamente cada 30 segundos.
+6. Se ejecuta durante `duration_minutes` y después presenta un resumen del P&L.
 
-## Parameters
+## Parámetros
 
-| Parameter | Type | Default | Meaning |
+| Parámetro | Tipo | Predeterminado | Descripción |
 | --- | --- | --- | --- |
-| `service` | `MT5Service` | — | Typed facade used for streaming, quotes and `modify_order`. |
-| `sugar` | `MT5Sugar` | — | High-level helpers (`buy_market`, `close_position`, `get_symbol_info`). |
-| `trail_distance_pips` | `float` | `20.0` | Distance kept between price and the stop once trailing is active. |
-| `activation_profit_pips` | `float` | `30.0` | Minimum profit before trailing switches on. |
-| `update_interval_ms` | `int` | `1000` | How often the position stream reports (ms). |
-| `symbols` | `list \| None` | `None` | Restrict to these symbols (`None` = all). |
-| `dry_run` | `bool` | `False` | Log intended actions without modifying orders. |
-| `max_wait_minutes` | `float` | `2.0` | Auto-close if trailing never activates within this time. |
-| `max_loss_pips` | `float` | `50.0` | Auto-close once loss exceeds this. |
-| `managed_tickets` | `list \| None` | `None` | Only manage these tickets (`None` = every position). |
+| `service` | `MT5Service` | — | Fachada tipada para transmisiones, cotizaciones y `modify_order`. |
+| `sugar` | `MT5Sugar` | — | Utilidades de alto nivel: `buy_market`, `close_position`, `get_symbol_info`. |
+| `trail_distance_pips` | `float` | `20.0` | Distancia entre el precio y el stop cuando el trailing está activo. |
+| `activation_profit_pips` | `float` | `30.0` | Ganancia mínima para activar el trailing. |
+| `update_interval_ms` | `int` | `1000` | Intervalo de actualización de la transmisión, en milisegundos. |
+| `symbols` | `list \| None` | `None` | Limita la supervisión a estos símbolos; `None` significa todos. |
+| `dry_run` | `bool` | `False` | Registra las acciones previstas sin modificar órdenes. |
+| `max_wait_minutes` | `float` | `2.0` | Cierra si el trailing no se activa dentro de este plazo. |
+| `max_loss_pips` | `float` | `50.0` | Umbral de pérdida que activa el cierre. |
+| `managed_tickets` | `list \| None` | `None` | Limita la gestión a estos tickets; `None` significa todas las posiciones supervisadas. |
 
-`await start(duration_minutes=3.0, cancellation_event=None)` runs the loop.
+`await start(duration_minutes=3.0, cancellation_event=None)` inicia el bucle.
 
-## Example scenario
+## Ejemplo
 
-BUY EURUSD at 1.2000 — trail 20 pips, activation 30 pips, max loss 50 pips, max wait 2 min.
+Compra de EURUSD en 1.2000; trailing a 20 pips, activación a 30 pips, pérdida máxima de 50 pips y espera máxima de 2 minutos:
 
-- **Profitable:** price → 1.2040 (+40p) activates trailing, SL set to 1.2020. Price → 1.2060 (+60p), SL → 1.2040. Price reverses to 1.2038 → SL at 1.2040 triggers = **+40 pips locked**.
-- **No activation:** price oscillates ±10p for 2 minutes (never reaches +30p) → auto-close around break-even.
-- **Big loss:** price drops to 1.1950 (−50p) → auto-close at the loss cap.
+- **Operación rentable:** a 1.2040 (+40 pips) se activa el trailing y el stop se fija en 1.2020. A 1.2060 (+60 pips), el stop avanza a 1.2040. Una reversión puede activar el stop; la ejecución real puede diferir del nivel previsto.
+- **Sin activación:** si el precio oscila ±10 pips durante 2 minutos sin alcanzar +30, se intenta cerrar la posición.
+- **Pérdida elevada:** una caída a 1.1950 (−50 pips) activa el cierre según el límite configurado.
 
-## Run it
+## Ejecución
 
 ```bash
 cd examples
-python main.py trailing      # or: trailingstop, or menu item [11]
+python main.py trailing      # también: trailingstop o la opción [11] del menú
 ```
 
-## Minimal usage
+## Uso mínimo
 
 ```python
 import asyncio
@@ -73,35 +71,31 @@ async def main():
     account = await create_and_connect_mt5(config)
     service = MT5Service(account)
     sugar = MT5Sugar(service, default_symbol=config["test_symbol"])
-
     orch = TrailingStopOrchestrator(
-        service, sugar,
-        trail_distance_pips=20.0,
-        activation_profit_pips=30.0,
-        max_loss_pips=50.0,
+        service, sugar, trail_distance_pips=20.0,
+        activation_profit_pips=30.0, max_loss_pips=50.0,
         max_wait_minutes=2.0,
     )
     await orch.start(duration_minutes=3.0)
-
     await account.disconnect()
 
 asyncio.run(main())
 ```
 
-## API methods used
+## Métodos de la API utilizados
 
-- **MT5Service:** `stream_position_profits()` (core), `get_opened_orders()`, `modify_order()`, `get_symbol_tick()`.
+- **MT5Service:** `stream_position_profits()` (principal), `get_opened_orders()`, `modify_order()`, `get_symbol_tick()`.
 - **MT5Sugar:** `buy_market()`, `sell_market()`, `close_position()`, `get_symbol_info()`.
 
-## Notes
+## Notas
 
-- Moves the stop **only** in the favorable direction — it locks profit, never widens risk.
-- Pip size is derived per symbol: on 3/5-digit symbols 1 pip = 10 points.
-- Streaming (1 s) keeps latency low; `Ctrl+C` triggers a graceful shutdown via the cancellation event.
-- `dry_run=True` logs every intended modify/close without touching the account — use it to watch the logic safely.
+- El stop solo avanza en la dirección favorable y no amplía el riesgo de forma intencional; la ejecución y el deslizamiento pueden afectar al resultado.
+- El tamaño del pip se calcula por símbolo; en símbolos de 3 o 5 dígitos, normalmente 1 pip = 10 puntos.
+- La transmisión (1 s) busca reducir la latencia. `Ctrl+C` inicia una parada ordenada mediante el evento de cancelación.
+- `dry_run=True` registra las modificaciones y cierres previstos sin tocar la cuenta; sirve para observar la lógica.
 
-## See also
+## Véase también
 
-- [Strategies — Master Overview](../Strategies.Master.Overview.md)
+- [Estrategias — descripción general](../Strategies.Master.Overview.md)
 - [Position Scaler](PositionScaler.md) · [Risk Manager](RiskManager.md)
-- [gRPC Streaming](../../All_Guides/GRPC_STREAM_MANAGEMENT.md) · [MT5Service](../../MT5Service/MT5Service.Overview.md) · [MT5Sugar](../../MT5Sugar/MT5Sugar.Master.Overview.md)
+- [Streaming gRPC](../../All_Guides/GRPC_STREAM_MANAGEMENT.md) · [MT5Service](../../MT5Service/MT5Service.Overview.md) · [MT5Sugar](../../MT5Sugar/MT5Sugar.Master.Overview.md)

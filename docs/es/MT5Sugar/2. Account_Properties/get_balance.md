@@ -1,16 +1,16 @@
-# Get Account Balance (`get_balance`)
+# Obtener el balance de la cuenta (`get_balance`)
 
-> **Sugar method:** Returns current account balance in one line.
+> **Método Sugar:** obtiene el balance actual de la cuenta con una sola llamada.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.get_balance()`
-* **Returns:** Current balance as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.get_balance()`
+* **Devuelve:** el balance actual como `float`.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def get_balance(self) -> float
@@ -18,49 +18,49 @@ async def get_balance(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ Entrada y salida
 
-| Input | Type | Description |
-|-------|------|-------------|
-| *None* | - | No parameters required |
+| Entrada | Tipo | Descripción |
+|---------|------|-------------|
+| *Ninguna* | — | No se requieren parámetros. |
 
-| Output | Type | Description |
+| Salida | Tipo | Descripción |
 |--------|------|-------------|
-| `balance` | `float` | Current account balance |
+| `balance` | `float` | Balance actual de la cuenta. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-* **What it is:** Gets your account balance - the money you have before considering open positions.
-* **Why you need it:** Check available funds, calculate risk amounts, validate before trading.
-* **Sanity check:** Balance <= Equity (equity includes floating P/L).
+* **Qué es:** obtiene el balance de la cuenta, sin incluir el resultado flotante de las posiciones abiertas.
+* **Para qué sirve:** consultar el balance, calcular cantidades de riesgo y validar datos antes de operar.
+* **Comprobación general:** normalmente el balance no supera al capital cuando hay pérdidas flotantes; con beneficios flotantes, el capital puede ser superior.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
-This method demonstrates the three-tier architecture in action:
+Este método muestra la arquitectura de tres capas:
 
 ```
 MT5Sugar.get_balance()
-    ↓ calls
+    ↓ llama a
 MT5Service.get_account_summary()
-    ↓ calls
+    ↓ llama a
 MT5Account.account_summary()
-    ↓ gRPC protobuf
+    ↓ protobuf por gRPC
 AccountHelperService.AccountSummary()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**What happens:**
+**Qué ocurre:**
 
-1. **Sugar Layer:** Simple async method with no parameters
-2. **Service Layer:** Calls `account_summary()` and extracts `balance` field from AccountSummary dataclass
-3. **Account Layer:** Makes gRPC call to MT5 terminal, returns protobuf Data object
-4. **Result:** Clean float value ready to use
+1. **Capa Sugar:** método asíncrono sencillo, sin parámetros.
+2. **Capa Service:** llama a `account_summary()` y extrae el campo `balance` del dataclass `AccountSummary`.
+3. **Capa Account:** realiza una llamada gRPC al terminal MT5 y recibe datos protobuf.
+4. **Resultado:** un valor `float` listo para usar.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:386`
 - Service: `src/pymt5/mt5_service.py:254`
@@ -68,47 +68,39 @@ AccountHelperService.AccountSummary()
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Before trading** - Check if you have enough funds
-
-**Risk calculation** - Calculate position size based on balance
-
-**Monitoring** - Track account value
-
-**Reporting** - Generate account reports
-
-**Validation** - Ensure sufficient funds for trading
+- **Antes de operar:** comprobar el balance de la cuenta.
+- **Cálculo del riesgo:** calcular el tamaño de una posición según el balance.
+- **Supervisión:** seguir el valor del balance.
+- **Informes:** generar informes de la cuenta.
+- **Validación:** comprobar los fondos disponibles para operar.
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 Ejemplos de uso
 
-### 1) Basic usage
+### 1) Uso básico
 
 ```python
 balance = await sugar.get_balance()
 print(f"Balance: ${balance:.2f}")
-# Output: Balance: $10000.00
+# Salida: Balance: $10000.00
 ```
 
----
-
-### 2) Check before trading
+### 2) Comprobar el balance antes de operar
 
 ```python
 balance = await sugar.get_balance()
 
 if balance < 1000:
-    print("Insufficient balance for trading")
+    print("Balance insuficiente para operar")
     return
 
-print("Balance sufficient - proceeding with trade")
+print("Balance suficiente; se continúa con la operación")
 ```
 
----
-
-### 3) Calculate risk amount
+### 3) Calcular una cantidad de riesgo
 
 ```python
 balance = await sugar.get_balance()
@@ -116,75 +108,71 @@ risk_percent = 2.0
 
 risk_amount = balance * risk_percent / 100.0
 
-print(f"Balance:     ${balance:.2f}")
-print(f"Risk (2%):   ${risk_amount:.2f}")
+print(f"Balance:       ${balance:.2f}")
+print(f"Riesgo (2 %):  ${risk_amount:.2f}")
 
-# Better: use calculate_position_size()
+# Alternativa recomendada: utilizar calculate_position_size()
 lot_size = await sugar.calculate_position_size("EURUSD", risk_percent, 50)
-print(f"Lot size:    {lot_size:.2f}")
+print(f"Tamaño del lote: {lot_size:.2f}")
 ```
 
 ---
 
-## Related Methods
+## Métodos relacionados
 
-**Other balance methods:**
+**Otros métodos para consultar valores de la cuenta:**
 
-* `get_equity()` - Balance + floating P/L
-* `get_margin()` - Used margin
-* `get_free_margin()` - Available margin for trading
-* `get_floating_profit()` - Current floating profit/loss
-* `get_account_info()` - Get all account data at once
+* `get_equity()`: balance más P/L flotante.
+* `get_margin()`: margen utilizado.
+* `get_free_margin()`: margen libre.
+* `get_floating_profit()`: beneficio o pérdida flotante actual.
+* `get_account_info()`: obtener todos los datos de la cuenta de una vez.
 
-**Recommended pattern:**
+**Patrón recomendado:**
 
 ```python
-# Instead of calling get_balance, get_equity, etc separately:
+# En lugar de llamar a get_balance(), get_equity(), etc. por separado:
 account_info = await sugar.get_account_info()
-# Now you have: balance, equity, margin, free_margin, profit, etc.
+# Ya tienes balance, equity, margin, free_margin, profit, etc.
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-### 1) Confusing Balance vs Equity
+### 1) Confundir balance y capital (equity)
 
 ```python
-# WRONG - using Balance when you need Equity
-balance = await sugar.get_balance()  # Doesn't include open positions!
+# INCORRECTO: utilizar el balance cuando necesitas el capital
+balance = await sugar.get_balance()  # No incluye las posiciones abiertas
 
-# CORRECT - use Equity for total account value
-equity = await sugar.get_equity()  # Includes floating P/L
+# CORRECTO: utilizar el capital para conocer el valor actual de la cuenta
+equity = await sugar.get_equity()  # Incluye el P/L flotante
 ```
 
-### 2) Not using await
+### 2) Olvidar await
 
 ```python
-# WRONG - forgetting await
-balance = sugar.get_balance()  # Returns coroutine, not float!
+# INCORRECTO: falta await
+balance = sugar.get_balance()  # Devuelve una corrutina, no un float
 
-# CORRECT - always await async methods
+# CORRECTO: utiliza await con los métodos asíncronos
 balance = await sugar.get_balance()
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-1. **Use get_account_info()** - More efficient than calling multiple methods
-
-2. **Balance for risk calculation** - Use balance (not equity) for position sizing
-
-3. **Check before trading** - Always verify sufficient balance
-
-4. **Track changes** - Monitor balance to measure performance
-
-5. **Equity is reality** - Balance is historical, Equity is current
+1. **Utiliza `get_account_info()`:** es más práctico si necesitas varios valores.
+2. **Balance para calcular el riesgo:** utiliza el balance, no el capital, para calcular el tamaño de la posición cuando corresponda a tu estrategia.
+3. **Comprueba la cuenta antes de operar:** valida sus datos y restricciones.
+4. **Sigue los cambios:** el balance permite medir el rendimiento realizado.
+5. **Distingue balance y capital:** el balance refleja resultados realizados; el capital incluye el P/L flotante actual.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
-- [get_account_info](get_account_info.md) - Get all account data at once
+- [get_equity](get_equity.md): obtener el capital (balance más P/L flotante).
+- [get_account_info](get_account_info.md): obtener todos los datos de la cuenta.

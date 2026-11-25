@@ -1,23 +1,23 @@
-## order_modify — How it works
+## order_modify — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level method `order_modify()` to **modify parameters of an already existing order**, specifically — **changing the entry price of a pending order**.
+Este ejemplo muestra cómo utilizar el método de bajo nivel `order_modify()` para **modificar los parámetros de una orden existente**, concretamente, para cambiar el precio de entrada de una orden pendiente.
 
-Important to understand:
+Ten en cuenta que:
 
-* the order **already exists**
-* it has a `ticket`
-* the method **does not create a new order**
-* the method **does not open a position**
+* la orden **ya existe**;
+* tiene un `ticket`;
+* el método **no crea una orden nueva**;
+* el método **no abre una posición**.
 
-It is used when you need to adapt a previously placed order to the current market situation.
+Se utiliza cuando es necesario adaptar una orden ya colocada a las condiciones actuales del mercado.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def order_modify(
@@ -27,32 +27,32 @@ async def order_modify(
 ) -> OrderModifyData
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous
-* executes a real trading action
-* works with an existing order by `ticket`
-* modifies **only explicitly specified parameters**
+* el método es asíncrono;
+* ejecuta una acción real de trading;
+* trabaja con una orden existente identificada por `ticket`;
+* modifica **solo los parámetros especificados explícitamente**.
 
 ---
 
-## 🧩 Code Example — Modify pending order price
+## 🧩 Ejemplo de código — Modificar el precio de una orden pendiente
 
 ```python
-# Get current instrument price
+# Obtener el precio actual del instrumento
 tick_data = await account.symbol_info_tick("EURUSD")
 current_bid = tick_data.bid
 
-# Calculate new price (15 pips below market)
+# Calcular el nuevo precio (15 pips por debajo del mercado)
 pip_size = 0.0001
 new_price = current_bid - (15 * pip_size)
 
-# Form order modification request
+# Crear la solicitud de modificación de la orden
 request = OrderModifyRequest(
-    ticket=789012,      # ticket of existing pending order
-    stop_loss=0,        # SL is not changed
-    take_profit=0,      # TP is not changed
-    price=new_price     # new entry price
+    ticket=789012,      # ticket de la orden pendiente existente
+    stop_loss=0,        # no modificar el SL
+    take_profit=0,      # no modificar el TP
+    price=new_price     # nuevo precio de entrada
 )
 
 result = await account.order_modify(request)
@@ -60,44 +60,40 @@ result = await account.order_modify(request)
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Getting Current Market Price
+### 1️⃣ Obtener el precio actual del mercado
 
 ```python
 tick_data = await account.symbol_info_tick("EURUSD")
 current_bid = tick_data.bid
 ```
 
-At this step:
+En este paso se solicita el último tick del símbolo y se utiliza el precio Bid actual. La API devuelve datos de mercado, sin aplicar lógica de trading.
 
-* the last tick for the symbol is requested
-* current Bid price is used
-* the API returns only market data, without trading logic
-
-The price is used as the basis for calculating the new order price.
+El precio sirve de base para calcular el nuevo precio de la orden.
 
 ---
 
-### 2️⃣ Calculating New Price for Pending Order
+### 2️⃣ Calcular el nuevo precio de la orden pendiente
 
 ```python
 new_price = current_bid - (15 * pip_size)
 ```
 
-This is user trading logic:
+Esta es lógica de trading de la aplicación:
 
-* the order is shifted below the current price
-* typical scenario for BUY LIMIT
-* the shift amount (15 pips) is set by the strategy
+* la orden se desplaza por debajo del precio actual;
+* es un escenario habitual para una orden BUY LIMIT;
+* la estrategia determina el desplazamiento (15 pips).
 
-The API does not participate in this step.
+La API no interviene en este cálculo.
 
 ---
 
-### 3️⃣ Forming OrderModifyRequest
+### 3️⃣ Crear OrderModifyRequest
 
 ```python
 request = OrderModifyRequest(
@@ -108,70 +104,50 @@ request = OrderModifyRequest(
 )
 ```
 
-Key points:
+Puntos clave:
 
-* `ticket` — identifier of the order being modified
-* **only the `price` parameter is being changed**
-* SL and TP parameters are explicitly indicated as unchanged
+* `ticket` identifica la orden que se va a modificar;
+* **solo se cambia el parámetro `price`**;
+* los parámetros de SL y TP se indican explícitamente como no modificados.
 
-The `order_modify()` method does not make assumptions and does not change parameters that were not passed.
+El método `order_modify()` no hace suposiciones ni cambia los parámetros que no se hayan enviado.
 
 ---
 
-### 4️⃣ Sending Modification Command
+### 4️⃣ Enviar la instrucción de modificación
 
 ```python
 result = await account.order_modify(request)
 ```
 
-At this stage:
+En esta etapa se envía una instrucción de trading al servidor. El servidor comprueba que el nuevo precio sea válido y tiene en cuenta las restricciones del bróker y las reglas de trading.
 
-* a trading command is sent to the server
-* the server checks the validity of the new price
-* broker restrictions and trading rules are taken into account
-
-The order is either modified or the operation is rejected.
+La orden se modifica o la operación se rechaza.
 
 ---
 
-### 5️⃣ Operation Result
+### 5️⃣ Resultado de la operación
 
-The response contains:
+La respuesta contiene el código de ejecución, una descripción del resultado y la información actualizada de la orden.
 
-* operation execution code
-* result description
-* updated order information
-
-The result **must be checked** by user code.
+El código de la aplicación **debe comprobar el resultado**.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`order_modify()`** recibe la solicitud de modificación, intenta aplicar los cambios en el servidor y devuelve el resultado técnico; no calcula la lógica de trading.
 
-**`order_modify()`**:
-
-* accepts order modification request
-* attempts to apply changes on the server
-* returns the technical result
-* does not calculate trading logic
-
-**User code**:
-
-* decides when and why to change the order
-* calculates the new price
-* selects parameters to modify
-* analyzes the operation result
+El código de la aplicación decide cuándo y por qué cambiar la orden, calcula el nuevo precio, elige los parámetros que se modificarán y analiza el resultado.
 
 ---
 
-## Summary
+## Resumen
 
-The `order_modify()` method is used for **precise modification of existing order parameters**.
+`order_modify()` permite **modificar de forma precisa los parámetros de una orden existente**.
 
-Correct usage pattern:
+Patrón de uso:
 
-> **get market data → calculate new parameters → send modification → check result**
+> **obtener datos del mercado → calcular los parámetros nuevos → enviar la modificación → comprobar el resultado**
 
-It is a key tool for dynamic management of pending orders in automated trading strategies.
+Es una herramienta importante para gestionar dinámicamente órdenes pendientes en estrategias automatizadas.

@@ -142,32 +142,32 @@ async def monitor_tickets():
             # Обнаруживаем новые позиции
             new_positions = current_positions - prev_positions
             if new_positions:
-                print(f"[NEW] Positions: {new_positions}")
+                print(f"[NEW] Позиции: {new_positions}")
 
             # Обнаруживаем закрытые позиции
             closed_positions = prev_positions - current_positions
             if closed_positions:
-                print(f"[CLOSED] Positions: {closed_positions}")
+                print(f"[CLOSED] Позиции: {closed_positions}")
 
             # Обнаруживаем новые отложенные ордера
             new_orders = current_orders - prev_orders
             if new_orders:
-                print(f"[NEW] Orders: {new_orders}")
+                print(f"[NEW] Ордера: {new_orders}")
 
             # Обнаруживаем удалённые отложенные ордера
             removed_orders = prev_orders - current_orders
             if removed_orders:
-                print(f"[REMOVED] Orders: {removed_orders}")
+                print(f"[REMOVED] Ордера: {removed_orders}")
 
             # Показываем текущее состояние
-            print(f"[STATUS] Positions: {len(current_positions)}, "
-                  f"Orders: {len(current_orders)}\n")
+            print(f"[STATUS] Позиции: {len(current_positions)}, "
+                  f"Ордера: {len(current_orders)}\n")
 
             prev_positions = current_positions
             prev_orders = current_orders
 
     except KeyboardInterrupt:
-        print("Stopping monitor...")
+        print("Остановка монитора...")
 
     finally:
         await account.channel.close()
@@ -202,19 +202,19 @@ async def alert_on_position_changes():
 
             # Оповещаем об изменениях
             if current_count > prev_count:
-                print(f"\n[ALERT] {current_count - prev_count} position(s) OPENED")
-                print(f"   Total positions: {current_count}")
-                print(f"   Tickets: {list(update.position_tickets)}")
+                print(f"\n[ALERT] Открыто позиций: {current_count - prev_count}")
+                print(f"   Всего позиций: {current_count}")
+                print(f"   Тикеты: {list(update.position_tickets)}")
 
             elif current_count < prev_count:
-                print(f"\n[ALERT] {prev_count - current_count} position(s) CLOSED")
-                print(f"   Remaining positions: {current_count}")
-                print(f"   Tickets: {list(update.position_tickets)}")
+                print(f"\n[ALERT] Закрыто позиций: {prev_count - current_count}")
+                print(f"   Осталось позиций: {current_count}")
+                print(f"   Тикеты: {list(update.position_tickets)}")
 
             prev_count = current_count
 
     except KeyboardInterrupt:
-        print("\nStopping alerts...")
+        print("\nОстановка оповещений...")
 
     finally:
         await account.channel.close()
@@ -279,14 +279,14 @@ async def track_ticket_statistics(duration_seconds=300):
 
         # Печатаем статистику
         print("\n" + "=" * 60)
-        print("TICKET STATISTICS REPORT")
+        print("ОТЧЁТ ПО СТАТИСТИКЕ ТИКЕТОВ")
         print("=" * 60)
-        print(f"Duration:          {duration_seconds} seconds")
-        print(f"Updates received:  {stats['updates']}")
-        print(f"Max positions:     {stats['max_positions']}")
-        print(f"Max orders:        {stats['max_orders']}")
-        print(f"Total opened:      {stats['total_opened']}")
-        print(f"Total closed:      {stats['total_closed']}")
+        print(f"Длительность:          {duration_seconds} секунд")
+        print(f"Получено обновлений:  {stats['updates']}")
+        print(f"Макс. позиций:     {stats['max_positions']}")
+        print(f"Макс. ордеров:        {stats['max_orders']}")
+        print(f"Всего открыто:      {stats['total_opened']}")
+        print(f"Всего закрыто:      {stats['total_closed']}")
         print("=" * 60)
 
     finally:
@@ -320,17 +320,17 @@ async def position_count_limiter(max_positions=5):
             position_count = len(update.position_tickets)
 
             if position_count >= max_positions:
-                print(f"\n[WARNING] Position limit reached!")
-                print(f"   Current positions: {position_count}/{max_positions}")
-                print(f"   Tickets: {list(update.position_tickets)}")
-                print(f"   [BLOCK] New positions should be blocked\n")
+                print(f"\n[WARNING] Достигнут лимит позиций!")
+                print(f"   Текущие позиции: {position_count}/{max_positions}")
+                print(f"   Тикеты: {list(update.position_tickets)}")
+                print(f"   [BLOCK] Новые позиции должны быть заблокированы\n")
             else:
                 available = max_positions - position_count
-                print(f"[OK] Positions: {position_count}/{max_positions} "
-                      f"({available} slots available)")
+                print(f"[OK] Позиции: {position_count}/{max_positions} "
+                      f"({available} слотов доступно)")
 
     except KeyboardInterrupt:
-        print("\nStopping limiter...")
+        print("\nОстановка ограничителя...")
 
     finally:
         await account.channel.close()
@@ -375,31 +375,31 @@ async def log_ticket_changes():
                 for ticket in current_positions - prev_positions:
                     logfile.write(f"{timestamp},POSITION_OPENED,{ticket}\n")
                     logfile.flush()
-                    print(f"[{timestamp}] Position opened: {ticket}")
+                    print(f"[{timestamp}] Позиция открыта: {ticket}")
 
                 # Логируем закрытые позиции
                 for ticket in prev_positions - current_positions:
                     logfile.write(f"{timestamp},POSITION_CLOSED,{ticket}\n")
                     logfile.flush()
-                    print(f"[{timestamp}] Position closed: {ticket}")
+                    print(f"[{timestamp}] Позиция закрыта: {ticket}")
 
                 # Логируем новые ордера
                 for ticket in current_orders - prev_orders:
                     logfile.write(f"{timestamp},ORDER_CREATED,{ticket}\n")
                     logfile.flush()
-                    print(f"[{timestamp}] Order created: {ticket}")
+                    print(f"[{timestamp}] Ордер создан: {ticket}")
 
                 # Логируем удалённые ордера
                 for ticket in prev_orders - current_orders:
                     logfile.write(f"{timestamp},ORDER_REMOVED,{ticket}\n")
                     logfile.flush()
-                    print(f"[{timestamp}] Order removed: {ticket}")
+                    print(f"[{timestamp}] Ордер удалён: {ticket}")
 
                 prev_positions = current_positions
                 prev_orders = current_orders
 
     except KeyboardInterrupt:
-        print("\nStopping logger...")
+        print("\nОстановка логгера...")
 
     finally:
         await account.channel.close()
@@ -438,32 +438,32 @@ async def position_dashboard():
             server_time = datetime.fromtimestamp(update.server_time.seconds)
 
             print("=" * 70)
-            print(f"POSITION MONITOR DASHBOARD")
+            print(f"ПАНЕЛЬ МОНИТОРИНГА ПОЗИЦИЙ")
             print("=" * 70)
-            print(f"Runtime:     {runtime}")
-            print(f"Server time: {server_time}")
-            print(f"Last update: {datetime.now().strftime('%H:%M:%S')}")
+            print(f"Время работы:     {runtime}")
+            print(f"Время сервера: {server_time}")
+            print(f"Последнее обновление: {datetime.now().strftime('%H:%M:%S')}")
             print("-" * 70)
 
-            print(f"\nOpen Positions: {len(update.position_tickets)}")
+            print(f"\nОткрытые позиции: {len(update.position_tickets)}")
             if update.position_tickets:
                 for i, ticket in enumerate(update.position_tickets, 1):
-                    print(f"  {i}. Ticket #{ticket}")
+                    print(f"  {i}. Тикет #{ticket}")
             else:
-                print("  (none)")
+                print("  (нет)")
 
-            print(f"\nPending Orders: {len(update.pending_order_tickets)}")
+            print(f"\nОтложенные ордера: {len(update.pending_order_tickets)}")
             if update.pending_order_tickets:
                 for i, ticket in enumerate(update.pending_order_tickets, 1):
-                    print(f"  {i}. Ticket #{ticket}")
+                    print(f"  {i}. Тикет #{ticket}")
             else:
-                print("  (none)")
+                print("  (нет)")
 
             print("\n" + "=" * 70)
-            print("Press Ctrl+C to stop")
+            print("Нажмите Ctrl+C для остановки")
 
     except KeyboardInterrupt:
-        print("\n\nStopping dashboard...")
+        print("\n\nОстановка панели...")
 
     finally:
         await account.channel.close()

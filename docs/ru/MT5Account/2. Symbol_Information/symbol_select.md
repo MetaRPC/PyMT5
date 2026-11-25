@@ -134,10 +134,10 @@ async def add_to_market_watch(account: MT5Account, symbol: str):
     data = await account.symbol_select(symbol=symbol, select=True)
 
     if data.success:
-        print(f"{symbol} added to Market Watch")
+        print(f"{symbol} добавлен в Market Watch")
         return True
     else:
-        print(f"Failed to add {symbol} to Market Watch")
+        print(f"Не удалось добавить {symbol} в Market Watch")
         return False
 
 # Использование
@@ -154,10 +154,10 @@ async def remove_from_market_watch(account: MT5Account, symbol: str):
     data = await account.symbol_select(symbol=symbol, select=False)
 
     if data.success:
-        print(f"{symbol} removed from Market Watch")
+        print(f"{symbol} удалён из Market Watch")
         return True
     else:
-        print(f"Failed to remove {symbol}")
+        print(f"Не удалось удалить {symbol}")
         return False
 
 # Использование
@@ -182,7 +182,7 @@ async def add_symbols_batch(account: MT5Account, symbols: list[str]):
             results['failed'].append(symbol)
             print(f"{symbol}")
 
-    print(f"\nAdded: {len(results['added'])}, Failed: {len(results['failed'])}")
+    print(f"\nДобавлено: {len(results['added'])}, Не удалось: {len(results['failed'])}")
     return results
 
 # Использование
@@ -202,23 +202,23 @@ async def setup_trading_symbols(account: MT5Account):
         "AUDUSD", "USDCAD", "NZDUSD"
     ]
 
-    print("Setting up trading environment...")
+    print("Настройка торгового окружения...")
 
     for symbol in required_symbols:
         data = await account.symbol_select(symbol=symbol, select=True)
 
         if data.success:
-            print(f"  {symbol} ready")
+            print(f"  {symbol} готов")
         else:
-            print(f"  {symbol} FAILED - check symbol name")
+            print(f"  {symbol} ОШИБКА - проверьте имя символа")
             return False
 
-    print("All symbols ready for trading!")
+    print("Все символы готовы к торговле!")
     return True
 
 # Использование
 if await setup_trading_symbols(account):
-    print("Starting trading strategy...")
+    print("Запуск торговой стратегии...")
 ```
 
 ### 5) Очистить неиспользуемые символы
@@ -247,9 +247,9 @@ async def cleanup_market_watch(account: MT5Account, keep_symbols: list[str]):
             data = await account.symbol_select(symbol=symbol, select=False)
             if data.success:
                 removed.append(symbol)
-                print(f"Removed: {symbol}")
+                print(f"Удалён: {symbol}")
 
-    print(f"\nRemoved {len(removed)} symbols from Market Watch")
+    print(f"\nУдалено {len(removed)} символов из Market Watch")
     return removed
 
 # Использование
@@ -285,12 +285,12 @@ async def select_symbol_with_timeout(
         if data.success:
             print(f"{symbol} {action} Market Watch")
         else:
-            print(f"Failed to {verb} {symbol}")
+            print(f"Не удалось {verb} {symbol}")
 
         return data.success
 
     except Exception as e:
-        print(f"Timeout or error selecting {symbol}: {e}")
+        print(f"Таймаут или ошибка при выборе {symbol}: {e}")
         return False
 
 # Использование
@@ -311,7 +311,7 @@ async def prepare_symbols_for_strategy(
         strategy_symbols: Dict of {symbol: should_select}
     """
 
-    print("Configuring Market Watch for strategy...")
+    print("Настройка Market Watch для стратегии...")
 
     success_count = 0
     fail_count = 0
@@ -334,10 +334,10 @@ async def prepare_symbols_for_strategy(
         action_word = "to" if should_select else "from"
         print(f"{status} {action} {symbol} {action_word} Market Watch")
 
-    print(f"\nResults: {success_count} succeeded, {fail_count} failed")
+    print(f"\nРезультаты: {success_count} успешно, {fail_count} не удалось")
 
     if fail_count > 0:
-        print("WARNING: Some symbols failed - check symbol names")
+        print("ВНИМАНИЕ: Некоторые символы не удалось обработать - проверьте имена символов")
         return False
 
     return True
@@ -352,7 +352,7 @@ strategy_config = {
 }
 
 if await prepare_symbols_for_strategy(account, strategy_config):
-    print("Market Watch configured successfully!")
+    print("Market Watch успешно настроен!")
 ```
 
 ---

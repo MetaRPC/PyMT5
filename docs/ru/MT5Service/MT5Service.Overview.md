@@ -213,7 +213,7 @@ async def main():
 
     # 4. Используем методы ВЫСОКОЙ ценности
     summary = await service.get_account_summary()
-    print(f"Balance: ${summary.balance:.2f}, Equity: ${summary.equity:.2f}")
+    print(f"Баланс: ${summary.balance:.2f}, Эквити: ${summary.equity:.2f}")
 
     # 5. Для методов БЕЗ ценности рассмотрите прямой вызов Account
     # Вместо: balance = await service.get_account_double(account_info_pb2.ACCOUNT_BALANCE)
@@ -342,7 +342,7 @@ check = await service.check_order(request)
 if check.returned_code == 0:
     result = await service.place_order(request)
     if result.returned_code == 10009:
-        print(f"Success! Order: {result.order}")
+        print(f"Успех! Ордер: {result.order}")
 ```
 
 ### 3. Обрабатывайте ошибки
@@ -351,7 +351,7 @@ if check.returned_code == 0:
 try:
     summary = await service.get_account_summary()
 except Exception as e:
-    print(f"Error: {e}")
+    print(f"Ошибка: {e}")
 ```
 
 ### 4. Используйте события отмены для стримов

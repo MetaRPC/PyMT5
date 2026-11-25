@@ -1,16 +1,16 @@
-# Balance Property (`balance`)
+# Propiedad balance (`balance`)
 
-> **Async Property:** Alternative syntax for `get_balance()`.
+> **Propiedad asíncrona:** sintaxis alternativa para `get_balance()`.
 
-**API Information:**
+**Información de la API:**
 
-* **Property:** `await sugar.balance`
-* **Returns:** Current balance as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **Propiedad:** `await sugar.balance`
+* **Devuelve:** balance actual como `float`.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Property Signature
+## Firma de la propiedad
 
 ```python
 @property
@@ -19,163 +19,154 @@ async def balance(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ Entrada y salida
 
-| Input | Type | Description |
-|-------|------|-------------|
-| *None* | - | No parameters required |
+| Entrada | Tipo | Descripción |
+|---------|------|-------------|
+| *Ninguna* | — | No se requieren parámetros. |
 
-| Output | Type | Description |
+| Salida | Tipo | Descripción |
 |--------|------|-------------|
-| `balance` | `float` | Current account balance |
+| `balance` | `float` | Balance actual de la cuenta. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-* **What it is:** Python property syntax for getting balance.
-* **Why use it:** Cleaner, more Pythonic syntax than `get_balance()`.
-* **Difference:** `await sugar.balance` vs `await sugar.get_balance()` - both are identical.
+* **Qué es:** sintaxis de propiedad de Python para obtener el balance.
+* **Para qué sirve:** ofrece una sintaxis más concisa y propia de Python que `get_balance()`.
+* **Diferencia:** `await sugar.balance` y `await sugar.get_balance()` devuelven el mismo resultado.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 await sugar.balance
-    ↓ internally calls
+    ↓ llama internamente a
 sugar.get_balance()
-    ↓ calls
+    ↓ llama a
 MT5Service.get_account_summary()
-    ↓ calls
+    ↓ llama a
 MT5Account.account_summary()
-    ↓ gRPC protobuf
-MT5 Terminal
+    ↓ protobuf por gRPC
+Terminal MT5
 ```
 
-**What happens:**
+**Qué ocurre:**
 
-1. **Property:** Forwards to `get_balance()` method
-2. **Same chain:** Identical to calling `get_balance()` directly
+1. La propiedad reenvía la llamada a `get_balance()`.
+2. La secuencia es la misma que al llamar directamente al método.
 
-**Related files:**
+**Archivos relacionados:**
+
 - Sugar: `src/pymt5/mt5_sugar.py:451`
 
 ---
 
-## When to Use
+## Cuándo utilizarla
 
-**Cleaner syntax** - When you prefer property style
-
-**Quick access** - Shorter code for balance checks
-
-**Pythonic code** - More natural Python syntax
+- **Sintaxis más concisa:** si prefieres acceder al valor como propiedad.
+- **Acceso rápido:** para escribir menos al comprobar el balance.
+- **Estilo Python:** cuando te resulte más natural la sintaxis de propiedades.
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 Ejemplos de uso
 
-### 1) Property vs method syntax
+### 1) Sintaxis de propiedad y de método
 
 ```python
-# Using property (cleaner)
+# Con la propiedad (más conciso)
 balance = await sugar.balance
 print(f"Balance: ${balance:.2f}")
 
-# Using method (traditional)
+# Con el método (forma tradicional)
 balance = await sugar.get_balance()
 print(f"Balance: ${balance:.2f}")
 
-# Both are IDENTICAL
+# Ambas formas son equivalentes
 ```
 
----
-
-### 2) Use in expressions
+### 2) Utilizarla en expresiones
 
 ```python
-# Property syntax looks cleaner
+# La sintaxis de propiedad es más concisa
 if await sugar.balance < 1000:
-    print("Low balance")
+    print("Balance bajo")
 
-# vs method syntax
+# Equivalente con la sintaxis de método
 if await sugar.get_balance() < 1000:
-    print("Low balance")
+    print("Balance bajo")
 ```
 
----
-
-### 3) Multiple properties together
+### 3) Consultar varias propiedades
 
 ```python
-# Very clean with properties
+# Sintaxis concisa con propiedades
 balance = await sugar.balance
 equity = await sugar.equity
 profit = await sugar.profit
 
 print(f"Balance: ${balance:.2f}")
-print(f"Equity:  ${equity:.2f}")
-print(f"Profit:  ${profit:+.2f}")
+print(f"Capital: ${equity:.2f}")
+print(f"Beneficio: ${profit:+.2f}")
 ```
 
 ---
 
-## Related Properties
+## Propiedades relacionadas
 
-**Other async properties:**
+**Otras propiedades asíncronas:**
 
-* `equity` - Current equity
-* `margin` - Used margin
-* `free_margin` - Free margin
-* `margin_level` - Margin level %
-* `profit` - Floating profit/loss
+* `equity`: capital actual.
+* `margin`: margen utilizado.
+* `free_margin`: margen libre.
+* `margin_level`: nivel de margen, en porcentaje.
+* `profit`: beneficio o pérdida flotante.
 
-**Equivalent methods:**
+**Métodos equivalentes:**
 
-* `get_balance()` - Same result, different syntax
-* `get_account_info()` - Get all account data at once
+* `get_balance()`: mismo resultado, sintaxis de método.
+* `get_account_info()`: obtener todos los datos de la cuenta de una vez.
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-### 1) Forgetting await
+### 1) Olvidar await
 
 ```python
-# WRONG - missing await
-balance = sugar.balance  # Returns coroutine!
+# INCORRECTO: falta await
+balance = sugar.balance  # Devuelve una corrutina
 
-# CORRECT - always await properties
+# CORRECTO: utiliza await con la propiedad asíncrona
 balance = await sugar.balance
 ```
 
-### 2) Trying to set property
+### 2) Intentar asignar un valor a la propiedad
 
 ```python
-# WRONG - properties are read-only
-sugar.balance = 10000  # Not allowed!
+# INCORRECTO: la propiedad es de solo lectura
+sugar.balance = 10000  # No está permitido
 
-# Properties are for READING only
-balance = await sugar.balance  # Correct
+# Las propiedades sirven para LEER valores
+balance = await sugar.balance  # Correcto
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-1. **Choose your style** - Properties vs methods - both work identically
-
-2. **Still async** - Must await properties just like methods
-
-3. **Read-only** - Cannot set values via properties
-
-4. **IDE support** - Properties show up in auto-completion
-
-5. **Use get_account_info()** - More efficient for multiple values
+1. **Elige el estilo que prefieras:** propiedades y métodos ofrecen el mismo resultado.
+2. **Sigue siendo asíncrona:** debes utilizar `await`, igual que con los métodos.
+3. **Solo lectura:** no puedes asignar valores mediante estas propiedades.
+4. **Compatibilidad con el IDE:** aparecen en el autocompletado.
+5. **Utiliza `get_account_info()`:** es más práctico si necesitas varios valores.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_balance](get_balance.md) - Method-style access to balance
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
+- [get_balance](get_balance.md): acceder al balance mediante un método.
+- [get_equity](get_equity.md): obtener el capital (balance más P/L flotante).

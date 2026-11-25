@@ -209,7 +209,7 @@ async def main():
             deadline=deadline
         )
 
-        print(f"Account Leverage: 1:{leverage}")
+        print(f"Плечо счёта: 1:{leverage}")
 
     finally:
         await account.channel.close()
@@ -233,7 +233,7 @@ async def get_account_login(account: MT5Account) -> int:
 
 # Использование:
 login = await get_account_login(account)
-print(f"Account Login: {login}")
+print(f"Логин счёта: {login}")
 ```
 
 ### 3) Проверить, разрешена ли торговля
@@ -257,9 +257,9 @@ async def is_trading_allowed(account: MT5Account) -> bool:
     is_allowed = bool(trade_allowed)
 
     if is_allowed:
-        print("[OK] Trading is allowed")
+        print("[OK] Торговля разрешена")
     else:
-        print("[ERROR] Trading is disabled")
+        print("[ERROR] Торговля отключена")
 
     return is_allowed
 
@@ -268,7 +268,7 @@ if await is_trading_allowed(account):
     # Разместить ордера
     pass
 else:
-    print("Cannot trade on this account")
+    print("Торговля на этом счёте невозможна")
 ```
 
 ### 4) Проверить разрешения для советника (Expert Advisor)
@@ -287,9 +287,9 @@ async def is_ea_allowed(account: MT5Account) -> bool:
 
 # Использование:
 if await is_ea_allowed(account):
-    print("[OK] Expert Advisors can trade")
+    print("[OK] Советники могут торговать")
 else:
-    print("[ERROR] Expert Advisors are disabled")
+    print("[ERROR] Советники отключены")
 ```
 
 ### 5) Получить лимит максимального количества отложенных ордеров
@@ -308,10 +308,10 @@ async def get_max_pending_orders(account: MT5Account) -> int:
 
 # Использование:
 max_orders = await get_max_pending_orders(account)
-print(f"Maximum pending orders: {max_orders}")
+print(f"Максимум отложенных ордеров: {max_orders}")
 
 if max_orders == 0:
-    print("[WARNING] No limit on pending orders (or unlimited)")
+    print("[WARNING] Нет лимита на отложенные ордера (или без ограничений)")
 ```
 
 ### 6) Проверить тип счёта (demo/real/contest)
@@ -339,7 +339,7 @@ async def get_account_type(account: MT5Account) -> str:
     }
 
     mode_name = mode_map.get(trade_mode, f"UNKNOWN ({trade_mode})")
-    print(f"Account Type: {mode_name}")
+    print(f"Тип счёта: {mode_name}")
 
     return mode_name
 
@@ -347,9 +347,9 @@ async def get_account_type(account: MT5Account) -> str:
 account_type = await get_account_type(account)
 
 if account_type == "DEMO":
-    print("[WARNING] Running on demo account")
+    print("[WARNING] Запуск на демо-счёте")
 elif account_type == "REAL":
-    print("[CRITICAL] Running on real account - be careful!")
+    print("[CRITICAL] Запуск на реальном счёте - будьте осторожны!")
 ```
 
 ### 7) Проверить настройки хеджирования
@@ -371,9 +371,9 @@ async def check_hedging_settings(account: MT5Account):
         deadline=deadline
     )
 
-    print(f"Hedging Settings:")
-    print(f"  Hedging allowed: {'Yes' if hedge_allowed else 'No'}")
-    print(f"  FIFO close: {'Enabled' if fifo_close else 'Disabled'}")
+    print(f"Настройки хеджирования:")
+    print(f"  Хеджирование разрешено: {'Yes' if hedge_allowed else 'No'}")
+    print(f"  Закрытие FIFO: {'Enabled' if fifo_close else 'Disabled'}")
 
     return {
         "hedge_allowed": bool(hedge_allowed),
@@ -384,9 +384,9 @@ async def check_hedging_settings(account: MT5Account):
 settings = await check_hedging_settings(account)
 
 if settings["hedge_allowed"]:
-    print("[OK] Can open opposite positions on same symbol")
+    print("[OK] Можно открывать противоположные позиции по тому же символу")
 else:
-    print("[INFO] Cannot hedge - only netting mode")
+    print("[INFO] Хеджирование невозможно - только режим неттинга")
 ```
 
 ---
@@ -412,7 +412,7 @@ async def validate_account_for_trading(account: MT5Account) -> bool:
     )
 
     if not trade_allowed:
-        print("[ERROR] Trading is disabled on this account")
+        print("[ERROR] Торговля отключена на этом счёте")
         return False
 
     # Проверить, что кредитное плечо разумное
@@ -422,10 +422,10 @@ async def validate_account_for_trading(account: MT5Account) -> bool:
     )
 
     if leverage < 1:
-        print("[ERROR] Invalid leverage setting")
+        print("[ERROR] Недопустимая настройка плеча")
         return False
 
-    print(f"[OK] Account ready to trade (Leverage: 1:{leverage})")
+    print(f"[OK] Счёт готов к торговле (Плечо: 1:{leverage})")
     return True
 ```
 
@@ -443,7 +443,7 @@ async def require_demo_account(account: MT5Account):
             f"[CRITICAL] This script requires DEMO account! Current mode: {trade_mode}"
         )
 
-    print("[OK] Confirmed: Running on DEMO account")
+    print("[OK] Подтверждено: запуск на счёте DEMO")
 ```
 
 ---

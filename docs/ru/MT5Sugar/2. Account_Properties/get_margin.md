@@ -86,7 +86,7 @@ AccountInformationService.AccountInfoDouble(property_id=10)
 
 ```python
 margin = await sugar.get_margin()
-print(f"Used Margin: ${margin:.2f}")
+print(f"Задействованная маржа: ${margin:.2f}")
 # Вывод: Used Margin: $500.00
 ```
 
@@ -99,12 +99,12 @@ equity = await sugar.get_equity()
 margin = await sugar.get_margin()
 free_margin = equity - margin
 
-print(f"Equity:        ${equity:.2f}")
-print(f"Used Margin:   ${margin:.2f}")
-print(f"Free Margin:   ${free_margin:.2f}")
+print(f"Эквити:        ${equity:.2f}")
+print(f"Задействованная маржа:   ${margin:.2f}")
+print(f"Свободная маржа:   ${free_margin:.2f}")
 
 if free_margin < 100:
-    print("Not enough free margin to trade")
+    print("Недостаточно свободной маржи для торговли")
 ```
 
 ---
@@ -117,14 +117,14 @@ margin = await sugar.get_margin()
 
 if margin > 0:
     margin_level = (equity / margin) * 100
-    print(f"Margin Level: {margin_level:.2f}%")
+    print(f"Уровень маржи: {margin_level:.2f}%")
 
     if margin_level < 200:
-        print("WARNING: Low margin level")
+        print("ВНИМАНИЕ: Низкий уровень маржи")
     elif margin_level < 100:
-        print("DANGER: Stop-out risk!")
+        print("ОПАСНОСТЬ: Риск стоп-аута!")
 else:
-    print("No open positions")
+    print("Нет открытых позиций")
 ```
 
 ---
@@ -162,11 +162,11 @@ margin_level = await sugar.get_margin_level()
 ```python
 # НЕВЕРНО - маржа это не баланс
 margin = await sugar.get_margin()
-print(f"I have ${margin:.2f}")  # Это заблокировано, а не доступно!
+print(f"У меня ${margin:.2f}")  # Это заблокировано, а не доступно!
 
 # ВЕРНО - используйте баланс или средства (equity)
 balance = await sugar.get_balance()
-print(f"Balance: ${balance:.2f}")
+print(f"Баланс: ${balance:.2f}")
 ```
 
 ### 2) Отсутствие проверки маржи перед торговлей
@@ -182,7 +182,7 @@ required_margin = await sugar.calculate_required_margin("EURUSD", 1.0)
 if free_margin >= required_margin:
     ticket = await sugar.buy_market("EURUSD", 1.0)
 else:
-    print("Insufficient margin")
+    print("Недостаточно маржи")
 ```
 
 ---

@@ -136,7 +136,7 @@ async def breakeven_sl():
             success = await sugar.modify_position_sl(ticket, sl=entry_price)
 
             if success:
-                print(f"SL moved to breakeven: {entry_price}")
+                print(f"SL перенесён в безубыток: {entry_price}")
                 break
 
         await asyncio.sleep(5)
@@ -167,7 +167,7 @@ async def tighten_sl():
     entry = await sugar.get_ask()
     initial_sl = entry - 0.0050  # 50 пунктов
 
-    print(f"Initial SL: {initial_sl}")
+    print(f"Начальный SL: {initial_sl}")
 
     # Через некоторое время ужесточить до 30 пунктов
     await asyncio.sleep(300)
@@ -176,7 +176,7 @@ async def tighten_sl():
     success = await sugar.modify_position_sl(ticket, sl=new_sl)
 
     if success:
-        print(f"SL tightened to: {new_sl}")
+        print(f"SL подтянут до: {new_sl}")
 
 ```
 
@@ -219,7 +219,7 @@ async def simple_trailing():
 
                 if success:
                     current_sl = new_sl
-                    print(f"SL trailed to: {new_sl:.5f}")
+                    print(f"SL подтянут до: {new_sl:.5f}")
 
         await asyncio.sleep(5)
 
@@ -269,7 +269,7 @@ await sugar.modify_position_sl(ticket, sl=1.0800)
 success = await sugar.modify_position_sl(ticket, sl=1.0800)
 
 if not success:
-    print("SL modification failed")
+    print("Изменение SL не удалось")
 ```
 
 ---
@@ -291,7 +291,7 @@ for pos in positions_data.position_infos:
     if pos.profit > 0:
         # Перенести SL на цену входа
         await sugar.modify_position_sl(pos.ticket, sl=pos.price_open)
-        print(f"Position #{pos.ticket} moved to breakeven")
+        print(f"Позиция #{pos.ticket} переведена в безубыток")
 ```
 
 **Совет 3: Постепенное ужесточение SL**
@@ -306,7 +306,7 @@ for new_sl in stops:
         await asyncio.sleep(10)
 
     await sugar.modify_position_sl(ticket, sl=new_sl)
-    print(f"SL tightened to {new_sl}")
+    print(f"SL подтянут до {new_sl}")
 ```
 
 ---

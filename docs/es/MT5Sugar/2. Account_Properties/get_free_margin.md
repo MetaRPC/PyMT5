@@ -1,16 +1,16 @@
-# Get Free Margin (`get_free_margin`)
+# Obtener el margen libre (`get_free_margin`)
 
-> **Sugar method:** Returns available margin for new positions in one line.
+> **Método Sugar:** devuelve en una sola llamada el margen disponible para abrir posiciones.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.get_free_margin()`
-* **Returns:** Free margin as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.get_free_margin()`
+* **Devuelve:** margen libre como `float`.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def get_free_margin(self) -> float
@@ -18,47 +18,47 @@ async def get_free_margin(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ Entrada y salida
 
-| Input | Type | Description |
-|-------|------|-------------|
-| *None* | - | No parameters required |
+| Entrada | Tipo | Descripción |
+|---------|------|-------------|
+| *Ninguna* | — | No se requieren parámetros. |
 
-| Output | Type | Description |
+| Salida | Tipo | Descripción |
 |--------|------|-------------|
-| `free_margin` | `float` | Available margin for trading |
+| `free_margin` | `float` | Margen disponible para operar. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-* **What it is:** Equity minus used margin - the funds available for opening new positions.
-* **Why you need it:** Verify you have enough margin before opening trades.
-* **Formula:** Free Margin = Equity - Used Margin
+* **Qué es:** capital menos margen utilizado; son los fondos disponibles para abrir nuevas posiciones.
+* **Para qué sirve:** comprobar si hay margen suficiente antes de abrir operaciones.
+* **Fórmula:** margen libre = capital − margen utilizado.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.get_free_margin()
-    ↓ calls
+    ↓ llama a
 MT5Service.get_account_double(ACCOUNT_MARGIN_FREE)
-    ↓ calls
+    ↓ llama a
 MT5Account.account_info_double(property_id=ACCOUNT_MARGIN_FREE)
-    ↓ gRPC protobuf
+    ↓ protobuf por gRPC
 AccountInformationService.AccountInfoDouble(property_id=11)
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**What happens:**
+**Qué ocurre:**
 
-1. **Sugar Layer:** Calls service with ACCOUNT_MARGIN_FREE constant
-2. **Service Layer:** Requests specific property from account
-3. **Account Layer:** gRPC call with property enum
-4. **Result:** Available margin calculated by MT5
+1. **Capa Sugar:** llama al servicio con la constante `ACCOUNT_MARGIN_FREE`.
+2. **Capa Service:** solicita a la cuenta una propiedad concreta.
+3. **Capa Account:** realiza una llamada gRPC con el enum de la propiedad.
+4. **Resultado:** MT5 devuelve el margen disponible.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:417`
 - Service: `src/pymt5/mt5_service.py:298`
@@ -66,54 +66,46 @@ AccountInformationService.AccountInfoDouble(property_id=11)
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Before trading** - Always check before opening new positions
-
-**Position sizing** - Calculate maximum safe volume
-
-**Risk management** - Ensure sufficient margin buffer
-
-**Multiple orders** - Verify margin for planned trades
-
-**Prevent failures** - Avoid "not enough money" errors
+- **Antes de operar:** comprobarlo antes de abrir posiciones.
+- **Tamaño de la posición:** calcular un volumen máximo prudente.
+- **Gestión del riesgo:** mantener un colchón de margen suficiente.
+- **Varias órdenes:** comprobar el margen de las operaciones previstas.
+- **Prevención de errores:** evitar rechazos por fondos insuficientes.
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 Ejemplos de uso
 
-### 1) Check before opening position
+### 1) Comprobar antes de abrir una posición
 
 ```python
 free_margin = await sugar.get_free_margin()
 
 if free_margin < 100:
-    print("Insufficient margin to trade")
+    print("Margen insuficiente para operar")
     return
 
-# Safe to proceed
+# Se puede continuar
 ticket = await sugar.buy_market("EURUSD", 0.1)
 ```
 
----
-
-### 2) Calculate maximum position size
+### 2) Calcular el tamaño máximo de posición
 
 ```python
 free_margin = await sugar.get_free_margin()
-# Assume 1 lot requires ~1000 margin
+# Supongamos que un lote requiere aproximadamente 1000 unidades de margen
 max_lots = free_margin / 1000
 
-print(f"Free Margin:  ${free_margin:.2f}")
-print(f"Max Lots:     {max_lots:.2f}")
+print(f"Margen libre:       ${free_margin:.2f}")
+print(f"Lotes máximos:      {max_lots:.2f}")
 
-# Better: use calculate_position_size()
+# Alternativa recomendada: utilizar calculate_position_size()
 lot_size = await sugar.calculate_position_size("EURUSD", 2.0, 50)
 ```
 
----
-
-### 3) Monitor margin health
+### 3) Supervisar el estado del margen
 
 ```python
 equity = await sugar.get_equity()
@@ -122,89 +114,87 @@ free_margin = await sugar.get_free_margin()
 
 margin_level = (equity / margin * 100) if margin > 0 else 0
 
-print(f"Equity:       ${equity:.2f}")
-print(f"Used Margin:  ${margin:.2f}")
-print(f"Free Margin:  ${free_margin:.2f}")
-print(f"Margin Level: {margin_level:.0f}%")
+print(f"Capital:           ${equity:.2f}")
+print(f"Margen utilizado:  ${margin:.2f}")
+print(f"Margen libre:      ${free_margin:.2f}")
+print(f"Nivel de margen:   {margin_level:.0f}%")
 
 if free_margin < 500:
-    print("WARNING: Low free margin!")
+    print("ADVERTENCIA: el margen libre es bajo")
 ```
 
 ---
 
-## Related Methods
+## Métodos relacionados
 
-**Margin-related methods:**
+**Métodos relacionados con el margen:**
 
-* `get_margin()` - Currently used margin
-* `get_equity()` - Total account value
-* `get_margin_level()` - Margin level percentage
-* `calculate_required_margin()` - Calculate margin for planned trade
-* `can_open_position()` - Validate if trade is possible
+* `get_margin()`: margen utilizado actualmente.
+* `get_equity()`: valor total actual de la cuenta.
+* `get_margin_level()`: nivel de margen en porcentaje.
+* `calculate_required_margin()`: calcular el margen de una operación prevista.
+* `can_open_position()`: comprobar si se puede abrir una operación.
 
-**Margin check pattern:**
+**Patrón de comprobación del margen:**
+
 ```python
-# Manual check
+# Comprobación manual
 free_margin = await sugar.get_free_margin()
 required_margin = await sugar.calculate_required_margin("EURUSD", 1.0)
 
 if free_margin >= required_margin:
-    # Safe to trade
+    # Hay margen suficiente para continuar
     pass
 
-# Or use helper
+# O utilizar el método auxiliar
 can_trade = await sugar.can_open_position("EURUSD", 1.0)
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-### 1) Not checking margin before trading
+### 1) No comprobar el margen antes de operar
 
 ```python
-# WRONG - trading without margin check
-ticket = await sugar.buy_market("EURUSD", 1.0)  # Might fail!
+# INCORRECTO: operar sin comprobar el margen
+ticket = await sugar.buy_market("EURUSD", 1.0)  # Puede fallar
 
-# CORRECT - verify free margin first
+# CORRECTO: comprobar primero el margen libre
 free_margin = await sugar.get_free_margin()
-if free_margin >= 1000:  # Rough estimate
+if free_margin >= 1000:  # Estimación aproximada
     ticket = await sugar.buy_market("EURUSD", 1.0)
 ```
 
-### 2) Using outdated margin value
+### 2) Utilizar un valor de margen desactualizado
 
 ```python
-# WRONG - checking once and reusing
+# INCORRECTO: comprobar una vez y reutilizar el valor
 free_margin = await sugar.get_free_margin()
-# ... later ...
-ticket = await sugar.buy_market("EURUSD", 0.1)  # Margin might have changed!
+# ... más adelante ...
+ticket = await sugar.buy_market("EURUSD", 0.1)  # El margen podría haber cambiado
 
-# CORRECT - check before each trade
+# CORRECTO: volver a comprobar antes de operar
 free_margin = await sugar.get_free_margin()
 if free_margin >= 100:
-    ticket = await sugar.buy_market("EURUSD", 0.1)
+   ticket = await sugar.buy_market("EURUSD", 0.1)
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-1. **Always check** - Never trade without verifying free margin
-
-2. **Use calculate_required_margin()** - More accurate than rough estimates
-
-3. **Keep buffer** - Don't use 100% of free margin (keep 20-30% safety)
-
-4. **Margin changes** - Free margin updates with every price tick
-
-5. **Use can_open_position()** - Combines margin check with other validations
+1. **Compruébalo siempre:** verifica que haya margen libre antes de operar.
+2. **Utiliza `calculate_required_margin()`:** ofrece un cálculo más preciso que una estimación general.
+3. **Conserva un colchón:** no utilices todo el margen libre; mantén un 20-30 % de reserva.
+4. **El margen cambia:** el margen libre se actualiza con los precios del mercado.
+5. **Utiliza `can_open_position()`:** combina la comprobación del margen con otras validaciones.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_margin](get_margin.md) - Get used margin
-- [get_margin_level](get_margin_level.md) - Get margin level percentage
-- [calculate_required_margin](../10.%20Risk_Management/calculate_required_margin.md) - Calculate required margin for a trade
+- [get_margin](get_margin.md): obtener el margen utilizado.
+- [get_margin_level](get_margin_level.md): obtener el nivel de margen.
+- [calculate_required_margin](../10.%20Risk_Management/calculate_required_margin.md): calcular el margen necesario para una operación.
+

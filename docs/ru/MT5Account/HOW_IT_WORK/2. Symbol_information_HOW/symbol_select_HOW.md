@@ -47,9 +47,9 @@ async def cleanup_market_watch(account: MT5Account, keep_symbols: list[str]):
             data = await account.symbol_select(symbol=symbol, select=False)
             if data.success:
                 removed.append(symbol)
-                print(f"Removed: {symbol}")
+                print(f"Удалён: {symbol}")
 
-    print(f"Removed {len(removed)} symbols from Market Watch")
+    print(f"Удалено {len(removed)} символов из Market Watch")
     return removed
 ```
 

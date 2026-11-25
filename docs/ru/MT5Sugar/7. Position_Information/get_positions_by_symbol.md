@@ -116,9 +116,9 @@ async def eurusd_positions():
     eurusd_positions = await sugar.get_positions_by_symbol("EURUSD")
 
     if not eurusd_positions:
-        print("No EURUSD positions")
+        print("Нет позиций EURUSD")
     else:
-        print(f"EURUSD positions: {len(eurusd_positions)}")
+        print(f"Позиции EURUSD: {len(eurusd_positions)}")
 
         for pos in eurusd_positions:
             direction = "BUY" if pos.type == 0 else "SELL"
@@ -150,7 +150,7 @@ async def close_symbol_positions():
     # Получить все позиции GBPUSD
     positions = await sugar.get_positions_by_symbol(symbol)
 
-    print(f"Closing {len(positions)} {symbol} positions...")
+    print(f"Закрытие {len(positions)} позиций {symbol}...")
 
     closed = 0
     for pos in positions:
@@ -158,9 +158,9 @@ async def close_symbol_positions():
 
         if success:
             closed += 1
-            print(f"Closed #{pos.ticket}")
+            print(f"Закрыта #{pos.ticket}")
 
-    print(f"Closed {closed}/{len(positions)} positions")
+    print(f"Закрыто {closed}/{len(positions)} позиций")
 ```
 
 ### Пример 3: Анализ экспозиции по символу
@@ -189,10 +189,10 @@ async def symbol_exposure():
         # Рассчитать P&L
         total_profit = sum(p.profit for p in positions)
 
-        print(f"{symbol} Exposure:")
+        print(f"{symbol} Экспозиция:")
         print(f"  BUY: {buy_volume} lots")
         print(f"  SELL: {sell_volume} lots")
-        print(f"  NET: {net_volume:+.2f} lots")
+        print(f"  Нетто: {net_volume:+.2f} lots")
         print(f"  P&L: ${total_profit:.2f}")
 ```
 
@@ -229,7 +229,7 @@ positions = await sugar.get_positions_by_symbol("EURUSD")
 if positions:
     first = positions[0]
 else:
-    print("No EURUSD positions")
+    print("Нет позиций EURUSD")
 ```
 
 **Ошибка 3: Изменение во время итерации**
@@ -266,11 +266,11 @@ net = sum(
 )
 
 if net > 0:
-    print(f"Net LONG: {net} lots")
+    print(f"Чистый LONG: {net} lots")
 elif net < 0:
-    print(f"Net SHORT: {abs(net)} lots")
+    print(f"Чистый SHORT: {abs(net)} lots")
 else:
-    print("Flat (hedged)")
+    print("Без позиций (хеджировано)")
 ```
 
 **Совет 2: Найти крупнейшую позицию**
@@ -279,7 +279,7 @@ positions = await sugar.get_positions_by_symbol("EURUSD")
 
 if positions:
     largest = max(positions, key=lambda p: p.volume)
-    print(f"Largest position: #{largest.ticket} ({largest.volume} lots)")
+    print(f"Крупнейшая позиция: #{largest.ticket} ({largest.volume} lots)")
 ```
 
 **Совет 3: Проверить все символы сразу**
@@ -297,7 +297,7 @@ async def analyze_all_symbols(sugar):
         total_volume = sum(p.volume for p in symbol_positions)
         total_profit = sum(p.profit for p in symbol_positions)
 
-        print(f"{symbol}: {len(symbol_positions)} pos, "
+        print(f"{symbol}: {len(symbol_positions)} поз., "
               f"{total_volume} lots, ${total_profit:.2f}")
 ```
 

@@ -115,9 +115,9 @@ async def safe_open():
     # Открыть только при отсутствии позиций
     if not await sugar.has_open_position():
         ticket = await sugar.buy_market(volume=0.1)
-        print(f"Opened position #{ticket}")
+        print(f"Открыта позиция #{ticket}")
     else:
-        print("Already have open positions, skipping")
+        print("Уже есть открытые позиции, пропуск")
 ```
 
 ### Пример 2: Проверка по конкретному символу
@@ -138,8 +138,8 @@ async def symbol_check():
     has_eurusd = await sugar.has_open_position("EURUSD")
     has_gbpusd = await sugar.has_open_position("GBPUSD")
 
-    print(f"EURUSD positions: {'Yes' if has_eurusd else 'No'}")
-    print(f"GBPUSD positions: {'Yes' if has_gbpusd else 'No'}")
+    print(f"Позиции EURUSD: {'Yes' if has_eurusd else 'No'}")
+    print(f"Позиции GBPUSD: {'Yes' if has_gbpusd else 'No'}")
 
     # Открыть, только если нет EURUSD
     if not has_eurusd:
@@ -165,14 +165,14 @@ async def wait_until_flat():
     # Закрыть все позиции
     await sugar.close_all_positions()
 
-    print("Waiting for all positions to close...")
+    print("Ожидание закрытия всех позиций...")
 
     # Ждать, пока не останется позиций
     while await sugar.has_open_position():
-        print("Still have open positions...")
+        print("Ещё есть открытые позиции...")
         await asyncio.sleep(2)
 
-    print("All positions closed")
+    print("Все позиции закрыты")
 ```
 
 ---
@@ -202,7 +202,7 @@ if await sugar.has_open_position():
 **Решение:** Используйте count, если нужно число
 ```python
 count = await sugar.count_open_positions()
-print(f"Have {count} positions")
+print(f"Есть {count} позиций")
 ```
 
 **Ошибка 3: Отсутствие await (асинхронный метод)**
@@ -226,7 +226,7 @@ if await sugar.has_open_position():
 ```python
 # Распространённый шаблон: проверка перед действием
 if await sugar.has_open_position("EURUSD"):
-    print("Already trading EURUSD")
+    print("Уже идёт торговля EURUSD")
 else:
     # Безопасно открыть новую позицию
     await sugar.buy_market("EURUSD", volume=0.1)
@@ -239,9 +239,9 @@ symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
 for symbol in symbols:
     if await sugar.has_open_position(symbol):
-        print(f"{symbol}: trading")
+        print(f"{symbol}: торговля")
     else:
-        print(f"{symbol}: flat")
+        print(f"{symbol}: без позиций")
 ```
 
 **Совет 3: Использование как утверждения (assert)**

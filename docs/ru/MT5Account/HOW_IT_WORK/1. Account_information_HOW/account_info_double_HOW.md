@@ -49,7 +49,7 @@ async def check_margin_level(account: MT5Account, min_level: float = 200.0) -> b
         deadline=deadline
     )
 
-    print(f"Margin Level: {margin_level:.2f}%")
+    print(f"Уровень маржи: {margin_level:.2f}%")
 
     if margin_level < min_level:
         raise ValueError(
@@ -93,7 +93,7 @@ margin_level = await account.account_info_double(
 ### 2️⃣ Работа с возвращаемым значением
 
 ```python
-print(f"Margin Level: {margin_level:.2f}%")
+print(f"Уровень маржи: {margin_level:.2f}%")
 ```
 
 Возвращаемое значение — **обычное число Python**.

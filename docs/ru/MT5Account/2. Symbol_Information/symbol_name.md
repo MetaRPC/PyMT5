@@ -128,7 +128,7 @@ async def get_all_market_watch_symbols(account) -> list[str]:
     count_data = await account.symbols_total(selected_only=True)
     total = count_data.total
 
-    print(f"Found {total} symbols in Market Watch")
+    print(f"Найдено {total} символов в Market Watch")
 
     # Перебрать и собрать все имена символов
     symbols = []
@@ -140,7 +140,7 @@ async def get_all_market_watch_symbols(account) -> list[str]:
 
 # Использование
 mw_symbols = await get_all_market_watch_symbols(account)
-print(f"Market Watch symbols: {mw_symbols}")
+print(f"Символы Market Watch: {mw_symbols}")
 ```
 
 ### 2) Получить все доступные символы от брокера
@@ -155,7 +155,7 @@ async def get_all_broker_symbols(account) -> list[str]:
     count_data = await account.symbols_total(selected_only=False)
     total = count_data.total
 
-    print(f"Found {total} total symbols from broker")
+    print(f"Найдено всего {total} символов у брокера")
 
     # Перебрать и собрать все имена символов
     symbols = []
@@ -167,7 +167,7 @@ async def get_all_broker_symbols(account) -> list[str]:
 
 # Использование
 all_symbols = await get_all_broker_symbols(account)
-print(f"Total symbols available: {len(all_symbols)}")
+print(f"Всего доступно символов: {len(all_symbols)}")
 ```
 
 ### 3) Вывести первые 10 символов Market Watch
@@ -178,7 +178,7 @@ import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 async def print_first_symbols(account, count: int = 10):
     """Display first N symbols from Market Watch"""
 
-    print(f"First {count} Market Watch symbols:")
+    print(f"Первые {count} символов Market Watch:")
     print("=" * 40)
 
     for i in range(count):
@@ -186,7 +186,7 @@ async def print_first_symbols(account, count: int = 10):
             symbol_data = await account.symbol_name(index=i, selected=True)
             print(f"{i+1:3d}. {symbol_data.name}")
         except Exception as e:
-            print(f"[ERROR] Index {i}: {e}")
+            print(f"[ERROR] Индекс {i}: {e}")
             break
 
 # Использование
@@ -217,7 +217,7 @@ async def find_symbols_by_pattern(account, pattern: str, selected_only: bool = T
 
 # Использование
 usd_symbols = await find_symbols_by_pattern(account, "USD")
-print(f"Found {len(usd_symbols)} symbols containing 'USD': {usd_symbols}")
+print(f"Найдено {len(usd_symbols)} символов, содержащих 'USD': {usd_symbols}")
 ```
 
 ### 5) Сравнить Market Watch со всеми доступными символами
@@ -236,10 +236,10 @@ async def compare_symbol_lists(account):
     all_count = await account.symbols_total(selected_only=False)
     all_total = all_count.total
 
-    print(f"Symbol Statistics:")
-    print(f"  Market Watch: {mw_total} symbols")
-    print(f"  Available from broker: {all_total} symbols")
-    print(f"  Not in Market Watch: {all_total - mw_total} symbols")
+    print(f"Статистика по символу:")
+    print(f"  Market Watch: {mw_total} символов")
+    print(f"  Доступно у брокера: {all_total} символов")
+    print(f"  Не в Market Watch: {all_total - mw_total} символов")
 
 # Использование
 await compare_symbol_lists(account)
@@ -266,14 +266,14 @@ async def get_symbols_safe(account, selected_only: bool = True) -> list[str]:
                 symbol_data = await account.symbol_name(index=i, selected=selected_only)
                 symbols.append(symbol_data.name)
             except Exception as e:
-                print(f"Error getting symbol at index {i}: {e}")
+                print(f"Ошибка получения символа с индексом {i}: {e}")
                 # Продолжить со следующим символом
                 continue
 
-        print(f"Successfully retrieved {len(symbols)} out of {total} symbols")
+        print(f"Успешно получено {len(symbols)} из {total} символов")
 
     except Exception as e:
-        print(f"Error getting symbol count: {e}")
+        print(f"Ошибка получения количества символов: {e}")
 
     return symbols
 
@@ -296,9 +296,9 @@ try:
         selected=True,
         deadline=deadline
     )
-    print(f"First symbol: {symbol_data.name}")
+    print(f"Первый символ: {symbol_data.name}")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Таймаут или ошибка: {e}")
 ```
 
 ### 8) Построить словарь символов с метаданными
@@ -335,7 +335,7 @@ async def build_symbol_dict(account) -> dict:
 # Использование
 symbols_info = await build_symbol_dict(account)
 for idx, info in symbols_info.items():
-    print(f"{idx}: {info['name']} (digits={info['digits']})")
+    print(f"{idx}: {info['name']} (знаков={info['digits']})")
 ```
 
 ---

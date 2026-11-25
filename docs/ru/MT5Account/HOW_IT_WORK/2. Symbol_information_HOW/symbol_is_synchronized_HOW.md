@@ -40,10 +40,10 @@ async def symbol_is_synchronized(
 async def ensure_symbol_synchronized(account, symbol: str, max_retries: int = 5) -> bool:
     result = await account.symbol_is_synchronized(symbol)
     if result.synchronized:
-        print(f"{symbol} already synchronized")
+        print(f"{symbol} уже синхронизирован")
         return True
 
-    print(f"Selecting {symbol}...")
+    print(f"Выбор {symbol}...")
     await account.symbol_select(symbol, True)
 
     for attempt in range(max_retries):
@@ -51,12 +51,12 @@ async def ensure_symbol_synchronized(account, symbol: str, max_retries: int = 5)
 
         result = await account.symbol_is_synchronized(symbol)
         if result.synchronized:
-            print(f"{symbol} synchronized after {attempt + 1} attempt(s)")
+            print(f"{symbol} синхронизирован после {attempt + 1} попыток")
             return True
 
-        print(f"Attempt {attempt + 1}/{max_retries}: still waiting...")
+        print(f"Попытка {attempt + 1}/{max_retries}: всё ещё ожидание...")
 
-    print(f"Failed to synchronize {symbol} after {max_retries} attempts")
+    print(f"Не удалось синхронизировать {symbol} после {max_retries} попыток")
     return False
 ```
 
@@ -132,7 +132,7 @@ if result.synchronized:
 ### 5️⃣ Обработка неудачной синхронизации
 
 ```python
-print(f"Failed to synchronize {symbol} after {max_retries} attempts")
+print(f"Не удалось синхронизировать {symbol} после {max_retries} попыток")
 return False
 ```
 

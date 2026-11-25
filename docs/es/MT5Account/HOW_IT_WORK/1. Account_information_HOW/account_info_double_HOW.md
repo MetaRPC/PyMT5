@@ -1,25 +1,25 @@
-## account_info_double — How it works
+## account_info_double — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to retrieve **a specific numeric account property** using the low-level asynchronous method `account_info_double()`.
+Este ejemplo muestra cómo obtener **una propiedad numérica concreta de la cuenta** mediante el método asíncrono de bajo nivel `account_info_double()`.
 
-The method is designed to request **exactly one account value** stored as a floating-point number (e.g., balance, equity, margin level).
+El método solicita **un único valor de la cuenta** almacenado como número de coma flotante (por ejemplo, el balance, el capital o el nivel de margen).
 
-It performs **one request** and returns **one value of type `float`**.
+Realiza **una solicitud** y devuelve **un valor de tipo `float`**.
 
-The method performs no aggregation, validation, or trading logic.
+El método no agrega ni valida datos, ni ejecuta lógica de trading.
 
-Simply put:
+En pocas palabras:
 
-> The method simply requests *"give me this numeric account property"*
-> and returns the result as a regular Python `float`.
+> El método solicita *«dame esta propiedad numérica de la cuenta»*
+> y devuelve el resultado como un `float` normal de Python.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def account_info_double(
@@ -29,16 +29,16 @@ async def account_info_double(
 ) -> float
 ```
 
-**Key Points:**
+**Puntos clave:**
 
-* The method is **asynchronous** and must be called with `await`.
-* `property_id` specifies **which account property** to request.
-* `deadline` and `cancellation_event` control **call execution time**.
-* Return value is a **regular Python `float`**.
+* El método es **asíncrono** y debe llamarse con `await`.
+* `property_id` indica **qué propiedad de la cuenta** se solicita.
+* `deadline` y `cancellation_event` controlan **el tiempo de ejecución de la llamada**.
+* El valor devuelto es un **`float` normal de Python**.
 
 ---
 
-## 🧩 Code Example — Checking Margin Level Before Trading
+## 🧩 Ejemplo de código — Comprobar el nivel de margen antes de operar
 
 ```python
 async def check_margin_level(account: MT5Account, min_level: float = 200.0) -> bool:
@@ -49,25 +49,25 @@ async def check_margin_level(account: MT5Account, min_level: float = 200.0) -> b
         deadline=deadline
     )
 
-    print(f"Margin Level: {margin_level:.2f}%")
+    print(f"Nivel de margen: {margin_level:.2f}%")
 
     if margin_level < min_level:
         raise ValueError(
-            f"Margin level {margin_level:.2f}% is below minimum {min_level:.2f}%"
+            f"El nivel de margen {margin_level:.2f}% está por debajo del mínimo de {min_level:.2f}%"
         )
 
     return True
 ```
 
-In this example, `account_info_double()` is used as a **building block** for a simple safety check before opening trades.
+En este ejemplo, `account_info_double()` se utiliza como **componente básico** de una comprobación de seguridad sencilla antes de abrir operaciones.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Method Call
+### 1️⃣ Llamada al método
 
 ```python
 margin_level = await account.account_info_double(
@@ -76,83 +76,82 @@ margin_level = await account.account_info_double(
 )
 ```
 
-This line performs **one request** for a single numeric account property.
+Esta línea realiza **una solicitud** para obtener una única propiedad numérica de la cuenta.
 
-* `ACCOUNT_MARGIN_LEVEL` specifies **which value to retrieve**
-* the method asynchronously awaits the terminal's response
-* upon successful execution, a `float` is returned
+* `ACCOUNT_MARGIN_LEVEL` especifica **qué valor se quiere obtener**.
+* El método espera de forma asíncrona la respuesta del terminal.
+* Si la llamada se completa correctamente, devuelve un `float`.
 
-At this stage:
+En este punto:
 
-* no validation is performed
-* no value interpretation occurs
-* the number is returned exactly as provided by the terminal
+* no se valida el valor;
+* no se interpreta el valor;
+* el número se devuelve tal como lo proporciona el terminal.
 
 ---
 
-### 2️⃣ Working with Return Value
+### 2️⃣ Uso del valor devuelto
 
 ```python
-print(f"Margin Level: {margin_level:.2f}%")
+print(f"Nivel de margen: {margin_level:.2f}%")
 ```
 
-The return value is a **regular Python number**.
+El valor devuelto es un **número normal de Python**.
 
-* no protobuf objects
-* no nested structures
-* no additional data parsing required
+* No es un objeto protobuf.
+* No contiene estructuras anidadas.
+* No requiere procesamiento adicional para extraer los datos.
 
-The value can be immediately used in calculations, logs, or conditions.
+Puedes utilizarlo directamente en cálculos, registros o condiciones.
 
 ---
 
-### 3️⃣ Applying Business Logic
+### 3️⃣ Aplicación de la lógica de negocio
 
 ```python
 if margin_level < min_level:
     raise ValueError(...)
 ```
 
-After receiving the numeric value, **regular user application logic** begins.
+Después de recibir el valor numérico, comienza la **lógica propia de la aplicación**.
 
-In this example:
+En este ejemplo:
 
-* `margin_level` is the value returned from `account_info_double()`
-* `min_level` is a threshold defined by strategy logic or risk management
+* `margin_level` es el valor devuelto por `account_info_double()`.
+* `min_level` es un umbral definido por la estrategia o la gestión del riesgo.
 
-The code simply compares two numbers and makes a decision:
+El código compara dos números y toma una decisión:
 
-* if margin level is below acceptable — execution is interrupted
-* if condition is met — function completes successfully
+* si el nivel de margen está por debajo del mínimo aceptable, se interrumpe la ejecución;
+* si se cumple la condición, la función termina correctamente.
 
-It's important to understand the boundary of responsibility:
+Es importante delimitar las responsabilidades:
 
-* `account_info_double()` **only returns a number**
-* comparison, interpretation, and reaction to the value **are not part of the API**
+* `account_info_double()` **solo devuelve un número**;
+* comparar, interpretar y reaccionar al valor **no forma parte de la API**.
 
-This is exactly how low-level methods are intended to be used — as a data source on top of which your own strategy logic is built.
-
----
-
-## What This Method Does
-
-* Requests **one numeric account property**
-* Performs **one asynchronous call**
-* Returns **one value of type `float`**
-
-Typical use cases:
-
-* balance checking
-* equity monitoring
-* margin and free margin control
-* risk management conditions
-
+Así se utilizan los métodos de bajo nivel: como fuente de datos sobre la que se construye la lógica propia de la estrategia.
 
 ---
 
-## Summary
+## Qué hace este método
 
-* `account_info_double()` is a **low-level getter** for numeric account properties.
-* It retrieves **exactly one property** per call.
-* The method returns a **clean Python `float`**, ready to use.
-* All decision-making logic remains on the calling code side.
+* Solicita **una propiedad numérica de la cuenta**.
+* Realiza **una llamada asíncrona**.
+* Devuelve **un valor de tipo `float`**.
+
+Usos habituales:
+
+* comprobar el balance;
+* supervisar el capital;
+* controlar el margen y el margen libre;
+* aplicar condiciones de gestión del riesgo.
+
+---
+
+## Resumen
+
+* `account_info_double()` es un **método de bajo nivel para obtener propiedades numéricas de la cuenta**.
+* Recupera **exactamente una propiedad por llamada**.
+* Devuelve un **`float` de Python**, listo para usar.
+* La lógica de decisión queda a cargo del código que llama al método.

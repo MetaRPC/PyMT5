@@ -1,23 +1,23 @@
-## market_book_add / market_book_get / market_book_release — How it works
+## market_book_add / market_book_get / market_book_release — Cómo funcionan
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows **the complete lifecycle of working with Depth of Market (DOM)**:
+Este ejemplo muestra **el ciclo completo de trabajo con la profundidad de mercado (DOM)**:
 
-1. subscribing to DOM for a symbol
-2. periodically retrieving the current order book state
-3. displaying order levels
-4. properly closing the subscription
+1. suscribirse a la DOM de un símbolo;
+2. obtener periódicamente el estado actual del libro de órdenes;
+3. mostrar los niveles de órdenes;
+4. cerrar correctamente la suscripción.
 
-Here DOM is used as **a live market state** that updates over time, while low-level methods serve as data sources and control operations.
+Aquí, la DOM representa **el estado del mercado en tiempo real**, que cambia con el tiempo. Los métodos de bajo nivel sirven como fuentes de datos y operaciones de control.
 
 ---
 
-## Methods Used
+## Métodos utilizados
 
-This example uses three low-level methods:
+Este ejemplo utiliza tres métodos de bajo nivel:
 
 ```python
 market_book_add(symbol)
@@ -25,22 +25,22 @@ market_book_get(symbol)
 market_book_release(symbol)
 ```
 
-Their roles:
+Sus funciones son:
 
-* `market_book_add` — opens DOM and registers subscription
-* `market_book_get` — returns current order book snapshot
-* `market_book_release` — closes DOM and releases resources
+* `market_book_add`: abre la DOM y registra la suscripción;
+* `market_book_get`: devuelve una instantánea actual del libro de órdenes;
+* `market_book_release`: cierra la DOM y libera los recursos.
 
 ---
 
-## 🧩 Code Example — Subscribe and Monitor DOM
+## 🧩 Ejemplo de código — Suscribirse a la DOM y supervisarla
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 
 async def monitor_dom(symbol: str, duration: int = 10):
-    """Subscribe and monitor DOM for specified duration"""
+    """Suscribirse a la DOM del símbolo y supervisarla durante el tiempo indicado"""
 
     account = MT5Account(
         user=12345,
@@ -54,27 +54,27 @@ async def monitor_dom(symbol: str, duration: int = 10):
     )
 
     try:
-        # 1. Subscribe to DOM
+        # 1. Suscribirse a la DOM
         result = await account.market_book_add(symbol)
 
         if not result.opened_successfully:
-            print(f"[FAILED] Could not subscribe to {symbol} DOM")
+            print(f"[ERROR] No se pudo suscribir a la DOM de {symbol}")
             return
 
-        print(f"[SUBSCRIBED] Monitoring {symbol} DOM for {duration} seconds\n")
+        print(f"[SUSCRITO] Supervisando la DOM de {symbol} durante {duration} segundos\n")
 
         start_time = asyncio.get_event_loop().time()
 
-        # 2. Periodically read DOM snapshot
+        # 2. Leer periódicamente una instantánea de la DOM
         while (asyncio.get_event_loop().time() - start_time) < duration:
             dom_data = await account.market_book_get(symbol)
 
-            print("\033[2J\033[H")  # clear screen
+            print("\033[2J\033[H")  # Limpiar la pantalla
 
-            print(f"=== {symbol} Market Depth ===")
-            print(f"Total levels: {len(dom_data.mql_book_infos)}\n")
+            print(f"=== Profundidad de mercado de {symbol} ===")
+            print(f"Niveles totales: {len(dom_data.mql_book_infos)}\n")
 
-            print(f"{'Type':<10} {'Price':<15} {'Volume':<15}")
+            print(f"{'Tipo':<10} {'Precio':<15} {'Volumen':<15}")
             print("-" * 45)
 
             for book_entry in dom_data.mql_book_infos[:10]:
@@ -87,9 +87,9 @@ async def monitor_dom(symbol: str, duration: int = 10):
 
             await asyncio.sleep(1)
 
-        # 3. Unsubscribe from DOM
+        # 3. Cancelar la suscripción a la DOM
         await account.market_book_release(symbol)
-        print(f"\n[UNSUBSCRIBED] Stopped monitoring {symbol} DOM")
+        print(f"\n[CANCELADA LA SUSCRIPCIÓN] Se dejó de supervisar la DOM de {symbol}")
 
     finally:
         await account.channel.close()
@@ -99,116 +99,82 @@ asyncio.run(monitor_dom("EURUSD", duration=10))
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Subscribing to DOM
+### 1️⃣ Suscribirse a la DOM
 
 ```python
 result = await account.market_book_add(symbol)
 ```
 
-At this step:
+En este paso, el terminal abre el libro de órdenes del símbolo, el servidor empieza a mantener el estado de la DOM y se devuelve un indicador de éxito.
 
-* the terminal opens the order book for the symbol
-* the server starts maintaining DOM state
-* an operation success flag is returned
-
-Without this step, `market_book_get` will not work.
+Sin este paso, `market_book_get` no funcionará.
 
 ---
 
-### 2️⃣ Monitoring Loop
+### 2️⃣ Bucle de supervisión
 
 ```python
 while (asyncio.get_event_loop().time() - start_time) < duration:
 ```
 
-The loop:
-
-* runs for the specified time
-* regularly requests the current DOM state
-* does not store history — only the current snapshot
+El bucle se ejecuta durante el tiempo especificado, solicita periódicamente el estado actual de la DOM y no conserva un historial: solo obtiene la instantánea actual.
 
 ---
 
-### 3️⃣ Getting Current Order Book State
+### 3️⃣ Obtener el estado actual del libro de órdenes
 
 ```python
 dom_data = await account.market_book_get(symbol)
 ```
 
-The method returns:
+El método devuelve una lista de niveles de órdenes. Cada nivel contiene el precio, el volumen y el tipo.
 
-* a list of order levels
-* each level contains price, volume, and type
-
-This is **a snapshot of the market state at the current moment in time**.
+Se trata de **una instantánea del estado del mercado en ese momento**.
 
 ---
 
-### 4️⃣ Displaying Levels
+### 4️⃣ Mostrar los niveles
 
 ```python
 for book_entry in dom_data.mql_book_infos[:10]:
 ```
 
-User code:
+El código de la aplicación elige cuántos niveles mostrar, interpreta el tipo de orden (BUY / SELL) y da formato a la salida.
 
-* chooses how many levels to display
-* interprets the order type (BUY / SELL)
-* formats the output
-
-The API does not participate in visualization.
+La API no se encarga de la visualización.
 
 ---
 
-### 5️⃣ Closing Subscription
+### 5️⃣ Cerrar la suscripción
 
 ```python
 await account.market_book_release(symbol)
 ```
 
-Important:
-
-* DOM must be explicitly closed
-* this releases resources on the server and terminal
-* without this, the subscription will remain active
+La DOM debe cerrarse explícitamente. Esto libera los recursos del servidor y del terminal. Si no se hace, la suscripción seguirá activa.
 
 ---
 
-## The Role of Low-Level Methods
+## Responsabilidad de los métodos de bajo nivel
 
-Clear boundary of responsibility:
+**`market_book_add`** abre la DOM y registra la suscripción.
 
-**`market_book_add`**:
+**`market_book_get`** devuelve una instantánea actual del libro de órdenes; no transmite los datos como un flujo.
 
-* opens DOM
-* registers subscription
+**`market_book_release`** cierra la DOM y libera los recursos.
 
-**`market_book_get`**:
-
-* returns current order book snapshot
-* does not stream data
-
-**`market_book_release`**:
-
-* closes DOM
-* releases resources
-
-**User code**:
-
-* determines polling frequency
-* formats data
-* decides how long to monitor the market
+El código de la aplicación determina la frecuencia de consulta, da formato a los datos y decide durante cuánto tiempo supervisar el mercado.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the standard DOM pattern:
+Este ejemplo muestra el patrón habitual para trabajar con DOM:
 
-> **subscribe → regularly retrieve state → process → properly unsubscribe**
+> **suscribirse → obtener el estado periódicamente → procesar → cancelar la suscripción correctamente**
 
-Low-level methods control DOM access, while all monitoring and data usage logic remains on the user side.
+Los métodos de bajo nivel controlan el acceso a la DOM; la aplicación implementa la supervisión y el uso de los datos.

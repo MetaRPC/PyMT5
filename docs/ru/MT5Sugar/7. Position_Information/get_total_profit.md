@@ -114,11 +114,11 @@ async def check_profit():
     total = await sugar.get_total_profit()
 
     if total > 0:
-        print(f"Total profit: ${total:.2f}")
+        print(f"Общая прибыль: ${total:.2f}")
     elif total < 0:
-        print(f"Total loss: ${abs(total):.2f}")
+        print(f"Общий убыток: ${abs(total):.2f}")
     else:
-        print("Breakeven or no positions")
+        print("Безубыток или нет позиций")
 ```
 
 ### Пример 2: Стоп-лосс для всех позиций
@@ -142,12 +142,12 @@ async def stop_loss_monitor():
     while True:
         total_profit = await sugar.get_total_profit()
 
-        print(f"Current P&L: ${total_profit:.2f}")
+        print(f"Текущий P&L: ${total_profit:.2f}")
 
         if total_profit <= max_loss:
-            print(f"Max loss reached (${total_profit:.2f}), closing all positions")
+            print(f"Достигнут макс. убыток (${total_profit:.2f}), закрытие всех позиций")
             closed = await sugar.close_all_positions()
-            print(f"Closed {closed} positions")
+            print(f"Закрыто {closed} позиций")
             break
 
         await asyncio.sleep(5)
@@ -173,19 +173,19 @@ async def profit_target():
 
     target_profit = 50.0
 
-    print(f"Monitoring for ${target_profit} total profit...")
+    print(f"Мониторинг до общей прибыли ${target_profit}...")
 
     while True:
         total = await sugar.get_total_profit()
 
         if total >= target_profit:
-            print(f"Target reached: ${total:.2f}")
+            print(f"Цель достигнута: ${total:.2f}")
 
             # Закрыть всё и зафиксировать прибыль
             await sugar.close_all_positions()
             break
 
-        print(f"Current: ${total:.2f} / ${target_profit:.2f}")
+        print(f"Текущая: ${total:.2f} / ${target_profit:.2f}")
         await asyncio.sleep(5)
 ```
 
@@ -208,7 +208,7 @@ total2 = await sugar.get_floating_profit()   # Тоже метод (Account_Prop
 profit = await sugar.get_total_profit()
 
 if profit:  # 0.0 — ложное значение, но корректное
-    print("Have profit/loss")
+    print("Есть прибыль/убыток")
 ```
 
 **Решение:** Сравнивайте явно
@@ -218,7 +218,7 @@ profit = await sugar.get_total_profit()
 if profit != 0.0:
     print(f"P&L: ${profit:.2f}")
 else:
-    print("No P&L or no positions")
+    print("Нет P&L или нет позиций")
 ```
 
 **Ошибка 3: Использование для реализованной прибыли**
@@ -237,8 +237,8 @@ floating = await sugar.get_total_profit()
 # Реализованная прибыль (закрытые сегодня)
 # realized = await sugar.get_profit_today()
 
-print(f"Floating: ${floating:.2f}")
-# print(f"Realized: ${realized:.2f}")
+print(f"Плавающий P/L: ${floating:.2f}")
+# print(f"Реализовано: ${realized:.2f}")
 ```
 
 ---
@@ -253,7 +253,7 @@ profit = await sugar.get_total_profit()
 
 profit_pct = (profit / balance) * 100
 
-print(f"Floating P&L: ${profit:.2f} ({profit_pct:+.2f}%)")
+print(f"Плавающий P&L: ${profit:.2f} ({profit_pct:+.2f}%)")
 ```
 
 **Совет 2: Сравнение с использованной маржей**
@@ -263,7 +263,7 @@ profit = await sugar.get_total_profit()
 
 if margin > 0:
     return_on_margin = (profit / margin) * 100
-    print(f"Return on margin: {return_on_margin:+.2f}%")
+    print(f"Доходность на маржу: {return_on_margin:+.2f}%")
 ```
 
 **Совет 3: Логирование изменений прибыли**
@@ -280,7 +280,7 @@ async def log_profit_changes():
         change = current - previous
 
         if abs(change) >= 1.0:  # Логировать, если изменение >= $1
-            print(f"P&L changed: ${previous:.2f} → ${current:.2f} "
+            print(f"P&L изменился: ${previous:.2f} → ${current:.2f} "
                   f"({change:+.2f})")
             previous = current
 ```

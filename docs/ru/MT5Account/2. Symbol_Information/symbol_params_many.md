@@ -607,19 +607,19 @@ data = await account.symbol_params_many(request)
 if data.symbol_infos:
     info = data.symbol_infos[0]
 
-    print(f"Symbol: {info.name}")
-    print(f"Description: {info.sym_description}")
+    print(f"Символ: {info.name}")
+    print(f"Описание: {info.sym_description}")
     print(f"BID: {info.bid}")
     print(f"ASK: {info.ask}")
     print(f"Spread: {info.spread} points")
-    print(f"Digits: {info.digits}")
-    print(f"Contract Size: {info.trade_contract_size}")
-    print(f"Tick Value: {info.trade_tick_value}")
-    print(f"Min Volume: {info.volume_min}")
-    print(f"Max Volume: {info.volume_max}")
-    print(f"Volume Step: {info.volume_step}")
-    print(f"Swap Long: {info.swap_long}")
-    print(f"Swap Short: {info.swap_short}")
+    print(f"Знаков: {info.digits}")
+    print(f"Размер контракта: {info.trade_contract_size}")
+    print(f"Стоимость тика: {info.trade_tick_value}")
+    print(f"Мин. объём: {info.volume_min}")
+    print(f"Макс. объём: {info.volume_max}")
+    print(f"Шаг объёма: {info.volume_step}")
+    print(f"Своп Лонг: {info.swap_long}")
+    print(f"Своп Шорт: {info.swap_short}")
 ```
 
 ### 2) Получить все символы с пагинацией
@@ -636,9 +636,9 @@ request.sort_type = account_helper_pb2.AH_PARAMS_MANY_SORT_TYPE_SYMBOL_NAME_ASC
 # Получить первую страницу
 data = await account.symbol_params_many(request)
 
-print(f"Total symbols: {data.symbols_total}")
-print(f"Retrieved: {len(data.symbol_infos)} symbols on page {data.page_number}")
-print(f"Items per page: {data.items_per_page}")
+print(f"Всего символов: {data.symbols_total}")
+print(f"Получено: {len(data.symbol_infos)} символов на странице {data.page_number}")
+print(f"Элементов на странице: {data.items_per_page}")
 
 # Показать первые 10 символов
 for info in data.symbol_infos[:10]:
@@ -669,7 +669,7 @@ async def get_all_symbols(account):
         # Добавить символы в список
         all_symbols.extend(data.symbol_infos)
 
-        print(f"Page {page_number}: Retrieved {len(data.symbol_infos)} symbols")
+        print(f"Страница {page_number}: получено {len(data.symbol_infos)} символов")
 
         # Проверить, получили ли мы все символы
         if len(all_symbols) >= data.symbols_total:
@@ -681,7 +681,7 @@ async def get_all_symbols(account):
 
         page_number += 1
 
-    print(f"Total symbols retrieved: {len(all_symbols)}")
+    print(f"Всего получено символов: {len(all_symbols)}")
     return all_symbols
 
 # Использование
@@ -700,7 +700,7 @@ data = await account.symbol_params_many(request)
 # Отсортировать по спреду (сначала наименьший)
 sorted_symbols = sorted(data.symbol_infos, key=lambda x: x.spread)
 
-print("Symbols with lowest spreads:")
+print("Символы с наименьшими спредами:")
 print(f"{'Symbol':<10} {'Spread':<8} {'Bid':<10} {'Ask':<10}")
 print("=" * 40)
 
@@ -734,7 +734,7 @@ for info in data.symbol_infos:
             'contract_size': info.trade_contract_size
         })
 
-print(f"Found {len(tradeable)} tradeable symbols:")
+print(f"Найдено {len(tradeable)} торгуемых символов:")
 for symbol in tradeable[:10]:
     print(f"{symbol['name']}: Spread={symbol['spread']}, "
           f"MinVol={symbol['min_volume']}, MaxVol={symbol['max_volume']}")
@@ -759,11 +759,11 @@ for symbol in symbols_to_compare:
 
         print(f"\n{info.name} - {info.sym_description}")
         print(f"  Spread: {info.spread} points")
-        print(f"  Tick Value: {info.trade_tick_value}")
-        print(f"  Contract Size: {info.trade_contract_size}")
-        print(f"  Min/Max Volume: {info.volume_min} / {info.volume_max}")
-        print(f"  Swap Long/Short: {info.swap_long} / {info.swap_short}")
-        print(f"  Margin Initial: {info.margin_initial}")
+        print(f"  Стоимость тика: {info.trade_tick_value}")
+        print(f"  Размер контракта: {info.trade_contract_size}")
+        print(f"  Мин./макс. объём: {info.volume_min} / {info.volume_max}")
+        print(f"  Своп Лонг/Шорт: {info.swap_long} / {info.swap_short}")
+        print(f"  Начальная маржа: {info.margin_initial}")
 ```
 
 ### 7) Получить символы с тайм-аутом
@@ -790,7 +790,7 @@ try:
         print(f"{info.name}: Bid={info.bid}, Ask={info.ask}")
 
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Таймаут или ошибка: {e}")
 ```
 
 ### 8) Рассчитать торговые издержки из параметров символа
@@ -808,7 +808,7 @@ async def calculate_trading_costs(account, symbol: str, volume: float):
     data = await account.symbol_params_many(request)
 
     if not data.symbol_infos:
-        print(f"Symbol {symbol} not found")
+        print(f"Символ {symbol} не найден")
         return
 
     info = data.symbol_infos[0]
@@ -821,13 +821,13 @@ async def calculate_trading_costs(account, symbol: str, volume: float):
     # Требование к марже
     margin_initial = info.margin_initial
 
-    print(f"\n{symbol} Trading Costs (Volume: {volume}):")
+    print(f"\n{symbol} Торговые издержки (Объём: {volume}):")
     print(f"  Spread: {spread_points} points")
-    print(f"  Spread Cost: ${spread_cost:.2f}")
-    print(f"  Initial Margin: ${margin_initial:.2f}")
-    print(f"  Tick Value: ${tick_value:.2f}")
-    print(f"  Contract Size: {info.trade_contract_size}")
-    print(f"  Currency: {info.currency_base}/{info.currency_profit}")
+    print(f"  Стоимость spread: ${spread_cost:.2f}")
+    print(f"  Начальная маржа: ${margin_initial:.2f}")
+    print(f"  Стоимость тика: ${tick_value:.2f}")
+    print(f"  Размер контракта: {info.trade_contract_size}")
+    print(f"  Валюта: {info.currency_base}/{info.currency_profit}")
 
     return {
         'spread_cost': spread_cost,

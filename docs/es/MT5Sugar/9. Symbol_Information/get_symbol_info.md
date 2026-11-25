@@ -1,340 +1,96 @@
-# Get Symbol Information (`get_symbol_info`)
+# Obtener información de un símbolo (`get_symbol_info`)
 
-> **Sugar method:** Returns complete trading parameters for symbol.
+> **Método de Sugar:** devuelve los parámetros de trading de un símbolo.
 
-**API Information:**
+**API:** `sugar.get_symbol_info(symbol)` devuelve un objeto `SymbolInfo`. Capa: HIGH (MT5Sugar). Genera `ValueError` si no encuentra el símbolo.
 
-* **Method:** `sugar.get_symbol_info(symbol)`
-* **Returns:** `SymbolInfo` dataclass with trading parameters
-* **Layer:** HIGH (MT5Sugar)
-
----
-
-## Method Signature
+## Firma y parámetro
 
 ```python
 async def get_symbol_info(self, symbol: str) -> SymbolInfo
 ```
 
----
+| Parámetro | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `symbol` | `str` | Sí | Símbolo de trading, por ejemplo `"EURUSD"` |
 
-## 🔽 Input Parameters
+## Valor devuelto
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
+`SymbolInfo` reúne estos campos:
 
----
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `name` | `str` | Nombre del símbolo |
+| `bid` | `float` | Precio BID actual |
+| `ask` | `float` | Precio ASK actual |
+| `spread` | `int` | Spread actual en puntos |
+| `digits` | `int` | Decimales del precio |
+| `point` | `float` | Tamaño de un punto de precio |
+| `volume_min` | `float` | Volumen mínimo en lotes |
+| `volume_max` | `float` | Volumen máximo en lotes |
+| `volume_step` | `float` | Incremento permitido del volumen |
+| `contract_size` | `float` | Tamaño del contrato |
 
-## Return Value
+## 🏛️ Conceptos esenciales
 
-`SymbolInfo` dataclass with the following fields:
+Obtiene en una llamada los precios actuales y varias restricciones de trading, como el rango y el incremento de volumen. Es útil para validar parámetros y formatear precios; el valor concreto de cada campo depende del símbolo y del bróker.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `name` | `str` | Symbol name |
-| `bid` | `float` | Current BID price |
-| `ask` | `float` | Current ASK price |
-| `spread` | `int` | Current spread in points |
-| `digits` | `int` | Decimal places in price |
-| `point` | `float` | Minimum price change (0.00001 for EURUSD) |
-| `volume_min` | `float` | Minimum volume in lots |
-| `volume_max` | `float` | Maximum volume in lots |
-| `volume_step` | `float` | Volume step (e.g., 0.01) |
-| `contract_size` | `float` | Contract size (100,000 for standard forex) |
+## ⚡ Qué ocurre internamente
 
-**Raises:**
+Consulta `MT5Service.get_symbol_params_many(name_filter=symbol)`, que llama a `MT5Account.symbol_params_many()`. Sugar extrae los campos y crea `SymbolInfo`.
 
-- `ValueError` if symbol not found
+**Archivos relacionados:** `src/pymt5/mt5_sugar.py:1615`, definición de `SymbolInfo` en `src/pymt5/mt5_sugar.py:179`, `src/pymt5/mt5_service.py:658`, `package/MetaRpcMT5/helpers/mt5_account.py:1221`.
 
----
+## Cuándo usarlo
 
-## 🏛️ Essentials
+Úsalo si necesitas varios parámetros del instrumento, validar volumen o dar formato a precios. Para consultar solo BID o ASK, usa `get_bid()` o `get_ask()`; para listar instrumentos, `get_all_symbols()`.
 
-**What it does:**
+## 🔗 Ejemplos
 
-- Fetches complete symbol parameters in one call
-- Returns structured SymbolInfo object
-- More efficient than multiple separate calls
-- Includes current prices and trading constraints
+### Consultar los datos del símbolo
 
-**Key behaviors:**
-
-- Raises ValueError if symbol doesn't exist
-- Returns current prices (bid/ask)
-- Includes volume constraints for validation
-- Contract size for margin/pip calculations
-
----
-
-## ⚡ Under the Hood
-
-```
-MT5Sugar.get_symbol_info()
-    ↓ calls
-MT5Service.get_symbol_params_many(name_filter=symbol)
-    ↓ calls
-MT5Account.symbol_params_many()
-    ↓ gRPC protobuf
-MarketInfoService.SymbolParamsMany()
-    ↓ MT5 Terminal
-    ↓ extracts 10 key fields into SymbolInfo
-```
-
-**Call chain:**
-
-1. Sugar calls Service.get_symbol_params_many() with symbol filter
-2. Service forwards to Account.symbol_params_many()
-3. Account sends gRPC request to terminal
-4. Sugar extracts 10 key fields from SymbolParams
-5. Returns SymbolInfo dataclass
-
-**Related files:**
-
-- Sugar: `src/pymt5/mt5_sugar.py:1615`
-- SymbolInfo dataclass: `src/pymt5/mt5_sugar.py:179`
-- Service: `src/pymt5/mt5_service.py:658`
-- Account: `package/MetaRpcMT5/helpers/mt5_account.py:1221`
-
----
-
-## When to Use
-
-**Use `get_symbol_info()` when:**
-
-- Need multiple symbol parameters
-- Validating volume before trading
-- Calculating pip values
-- Price formatting with correct digits
-- Checking trading constraints
-
-**Don't use when:**
-
-- Only need current price (use `get_bid()`/`get_ask()`)
-- Only need one parameter (use specific methods)
-- Need all symbols (use `get_all_symbols()`)
-
----
-
-## 🔗 Examples
-
-### Example 1: Basic Symbol Information
-
-```python
-from pymt5 import MT5Sugar, MT5Service, MT5Account
-
-async def symbol_details():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    # Get EURUSD information
-    info = await sugar.get_symbol_info("EURUSD")
-
-    print(f"Symbol: {info.name}")
-    print(f"BID: {info.bid:.{info.digits}f}")
-    print(f"ASK: {info.ask:.{info.digits}f}")
-    print(f"Spread: {info.spread} points")
-    print(f"Digits: {info.digits}")
-    print(f"Point: {info.point}")
-    print(f"Volume limits: {info.volume_min} - {info.volume_max}")
-    print(f"Volume step: {info.volume_step}")
-    print(f"Contract size: {info.contract_size}")
-
-# Output:
-# Symbol: EURUSD
-# BID: 1.08432
-# ASK: 1.08445
-# Spread: 13 points
-# Digits: 5
-# Point: 0.00001
-# Volume limits: 0.01 - 100.0
-# Volume step: 0.01
-# Contract size: 100000.0
-```
-
-### Example 2: Volume Validation
-
-```python
-async def validate_volume():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    symbol = "EURUSD"
-    desired_volume = 0.15
-
-    # Get symbol info
-    info = await sugar.get_symbol_info(symbol)
-
-    # Validate volume
-    if desired_volume < info.volume_min:
-        print(f"Volume too small (min: {info.volume_min})")
-    elif desired_volume > info.volume_max:
-        print(f"Volume too large (max: {info.volume_max})")
-    elif (desired_volume % info.volume_step) != 0:
-        # Round to nearest step
-        adjusted = round(desired_volume / info.volume_step) * info.volume_step
-        print(f"Volume adjusted: {desired_volume} → {adjusted}")
-        desired_volume = adjusted
-
-    # Now safe to trade
-    ticket = await sugar.buy_market(symbol, volume=desired_volume)
-```
-
-### Example 3: Calculate Pip Value
-
-```python
-async def calculate_pip_value():
-    account = MT5Account.create(
-        user=591129415,
-        password="your_password",
-        grpc_server="mt5.mrpc.pro:443"
-    )
-    service = MT5Service(account)
-    sugar = MT5Sugar(service)
-
-    await sugar.quick_connect("FxPro-MT5 Demo")
-
-    symbol = "EURUSD"
-    info = await sugar.get_symbol_info(symbol)
-
-    # Calculate pip value for 1 lot
-    # For forex: pip_value = point * 10 * contract_size
-    pip_value = info.point * 10 * info.contract_size
-
-    print(f"{symbol} Pip Value (1 lot):")
-    print(f"  Point: {info.point}")
-    print(f"  Contract size: {info.contract_size}")
-    print(f"  1 pip = ${pip_value:.2f}")
-
-    # For 0.1 lot
-    pip_value_mini = pip_value * 0.1
-    print(f"  0.1 lot: ${pip_value_mini:.2f} per pip")
-
-# Output:
-# EURUSD Pip Value (1 lot):
-#   Point: 1e-05
-#   Contract size: 100000.0
-#   1 pip = $10.00
-#   0.1 lot: $1.00 per pip
-```
-
----
-
-## Common Pitfalls
-
-**Pitfall 1: Not handling ValueError**
-```python
-# ERROR: Symbol doesn't exist
-try:
-    info = await sugar.get_symbol_info("FAKEUSD")
-except ValueError as e:
-    print(e)  # "Symbol FAKEUSD not found"
-```
-
-**Solution:** Wrap in try-except or check first
-```python
-# Check if exists first
-exists = await sugar.is_symbol_available("EURUSD")
-
-if exists:
-    info = await sugar.get_symbol_info("EURUSD")
-```
-
-**Pitfall 2: Using stale prices**
-```python
-# Prices in SymbolInfo are snapshot
-info = await sugar.get_symbol_info("EURUSD")
-await asyncio.sleep(60)
-
-# info.bid and info.ask are 60 seconds old now!
-```
-
-**Solution:** Refresh info or use get_bid()/get_ask()
-```python
-# For current price, use dedicated methods
-current_bid = await sugar.get_bid("EURUSD")
-
-# Or refresh symbol info
-info = await sugar.get_symbol_info("EURUSD")
-```
-
-**Pitfall 3: Confusing point and pip**
-```python
-# Point != Pip
-info = await sugar.get_symbol_info("EURUSD")
-
-# Point = minimum price change (0.00001)
-# Pip = 10 points (0.0001)
-
-# Calculate pips from points
-spread_pips = info.spread / 10  # Convert points to pips
-```
-
----
-
-## Pro Tips
-
-**Tip 1: Format prices correctly**
 ```python
 info = await sugar.get_symbol_info("EURUSD")
-
-# Use digits for formatting
-price = info.bid
-formatted = f"{price:.{info.digits}f}"
-print(f"Price: {formatted}")  # 1.08432 (5 decimals)
+print(f"Símbolo: {info.name}")
+print(f"BID: {info.bid}; ASK: {info.ask}; spread: {info.spread} puntos")
+print(f"Volumen permitido: {info.volume_min}–{info.volume_max}, paso {info.volume_step}")
+print(f"Dígitos: {info.digits}; tamaño del contrato: {info.contract_size}")
 ```
 
-**Tip 2: Validate and adjust volume**
+### Validar volumen
+
 ```python
-def adjust_volume(desired, info):
-    """Adjust volume to symbol constraints."""
-    # Clamp to min/max
-    volume = max(info.volume_min, min(desired, info.volume_max))
-
-    # Round to step
-    volume = round(volume / info.volume_step) * info.volume_step
-
-    return volume
-
 info = await sugar.get_symbol_info("EURUSD")
-safe_volume = adjust_volume(0.15, info)
+volume = 0.1
+if info.volume_min <= volume <= info.volume_max:
+    steps = round((volume - info.volume_min) / info.volume_step)
+    normalized = info.volume_min + steps * info.volume_step
+    print(f"Volumen permitido; valor alineado al paso: {normalized}")
+else:
+    print("El volumen está fuera de los límites del símbolo")
 ```
 
-**Tip 3: Cache symbol info**
+### Redondear un precio
+
 ```python
-# Cache frequently used symbols
-symbol_cache = {}
-
-async def get_cached_symbol_info(sugar, symbol):
-    """Get symbol info with caching."""
-    if symbol not in symbol_cache:
-        symbol_cache[symbol] = await sugar.get_symbol_info(symbol)
-
-    return symbol_cache[symbol]
-
-# Use cached info
-info = await get_cached_symbol_info(sugar, "EURUSD")
+info = await sugar.get_symbol_info("EURUSD")
+price = 1.084327
+price = round(price, info.digits)
+print(f"Precio con la precisión del símbolo: {price:.{info.digits}f}")
 ```
 
----
+## Errores frecuentes
 
-## 📚 See Also
+- **Símbolo inexistente o mal escrito:** el método genera `ValueError`.
+- **Suponer que `digits` basta para validar el precio:** comprueba también el tamaño de tick cuando esté disponible.
+- **Confundir puntos con pips:** usa `point` para conversiones y verifica las convenciones del instrumento.
 
-- [get_all_symbols](get_all_symbols.md) - List all available symbols
-- [is_symbol_available](is_symbol_available.md) - Check if symbol exists
-- [get_symbol_digits](get_symbol_digits.md) - Get decimal places only
-- [get_min_stop_level](get_min_stop_level.md) - Get minimum SL/TP distance
+## Consejos
+
+Comprueba las restricciones de volumen antes de enviar una orden y vuelve a consultar los datos si pueden haber cambiado.
+
+## 📚 Véase también
+
+- [get_all_symbols](get_all_symbols.md): listar símbolos disponibles
+- [get_symbol_digits](get_symbol_digits.md): obtener la precisión decimal
+- [get_min_stop_level](get_min_stop_level.md): consultar distancia mínima de stops

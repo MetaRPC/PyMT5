@@ -188,6 +188,7 @@ trading_pb2.TMT5_ORDER_TIME_SPECIFIED_DAY  # = 3
 - **Volumen:** El volumen se especifica en lotes (por ejemplo, 0.01 = 1 microlote).
 - **SL/TP:** Se pueden establecer al enviar la orden o modificarse posteriormente.
 - **Número mágico:** Utiliza `expert_id` para identificar las órdenes de tu EA.
+- **Resultado (deal/order):** `order_send` devuelve `deal` (ID de la operación) y `order` (ticket de la orden pendiente). Para modificar o cerrar la **posición** resultante, no uses `deal` como ticket de posición: obtén el ticket con `opened_orders().position_infos`.
 - **Validación:** Utiliza `order_check` antes del envío para validar la orden.
 
 ---
@@ -272,13 +273,10 @@ async def market_order_with_sl_tp():
 
     try:
         # Primero, obtener el precio actual
-        import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
+        tick = await account.symbol_info_tick("EURUSD")
 
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
-
-        current_ask = tick_data.tick.ask
-        current_bid = tick_data.tick.bid
+        current_ask = tick.ask
+        current_bid = tick.bid
 
         # Calcular los niveles de SL/TP (50 pips)
         pip_size = 0.0001
@@ -321,7 +319,6 @@ asyncio.run(market_order_with_sl_tp())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 
 async def buy_limit_order():
@@ -338,10 +335,9 @@ async def buy_limit_order():
 
     try:
         # Obtener el precio actual
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
+        tick = await account.symbol_info_tick("EURUSD")
 
-        current_bid = tick_data.tick.bid
+        current_bid = tick.bid
 
         # Colocar BUY LIMIT 20 pips por debajo del precio actual
         pip_size = 0.0001
@@ -381,10 +377,9 @@ asyncio.run(buy_limit_order())
 
 ```python
 import asyncio
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 
 async def buy_stop_with_expiration():
@@ -401,10 +396,9 @@ async def buy_stop_with_expiration():
 
     try:
         # Obtener el precio actual
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
+        tick = await account.symbol_info_tick("EURUSD")
 
-        current_ask = tick_data.tick.ask
+        current_ask = tick.ask
 
         # Colocar BUY STOP 20 pips por encima del precio actual
         pip_size = 0.0001
@@ -412,7 +406,7 @@ async def buy_stop_with_expiration():
 
         # Establecer el vencimiento dentro de 1 hora
         from google.protobuf.timestamp_pb2 import Timestamp
-        expiration = datetime.now() + timedelta(hours=1)
+        expiration = datetime.now(timezone.utc) + timedelta(hours=1)
         expiration_timestamp = Timestamp()
         expiration_timestamp.FromDatetime(expiration)
 

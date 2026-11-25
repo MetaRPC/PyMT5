@@ -82,8 +82,8 @@ asyncio.run(main())
 
 Every method follows the same shape:
 
-* **Async/Await:** All methods are `async` - use `await` to call them
-* **Automatic reconnection:** Built-in `execute_with_reconnect` wrapper for resilience
+* **Async/Await:** Request-response methods are `async` - call them with `await`. Streaming methods return async generators and are consumed with `async for` (not `await`)
+* **Automatic reconnection:** Regular RPC calls use the `execute_with_reconnect` wrapper; streaming methods use `execute_stream_with_reconnect`
 * **Protobuf messages:** Request/Response use protobuf structures under the hood
 * **Return codes:** Trading operations return status codes (10009 = success)
 * **Streaming methods:** Use `async for` to consume real-time data streams
@@ -279,7 +279,7 @@ Always check `returned_code` field in trading operation results.
 * **Handle exceptions:** Network/protocol errors can occur
 * **Async context:** All methods must be called within async context
 * **Stream cleanup:** Cancel streams properly using `cancellation_event`
-* **UTC timestamps:** All times are in UTC, not local time
+* **Timestamps:** Not all times are UTC. The `*_utc` fields (e.g. `time_utc`, `time_msc_utc`) are UTC; `time`/`time_msc` use the broker server's time zone, and trading-session times are per session. Check each field's type.
 * **Broker limitations:** Not all brokers support all features (DOM, hedging, etc.)
 * **Automatic reconnection:** All methods have built-in reconnection logic
 

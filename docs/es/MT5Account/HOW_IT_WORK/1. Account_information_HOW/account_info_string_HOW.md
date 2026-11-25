@@ -1,18 +1,18 @@
-## account_info_string — How it works
+## account_info_string — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example demonstrates how to retrieve a **string property of a trading account** using the low-level asynchronous method `account_info_string()`.
+Este ejemplo muestra cómo obtener **una propiedad de tipo cadena de la cuenta de trading** mediante el método asíncrono de bajo nivel `account_info_string()`.
 
-The method is used to request values that are represented as strings in MetaTrader: server name, account name, deposit currency, and other text parameters.
+El método solicita valores que MetaTrader representa como cadenas: el nombre del servidor, el nombre de la cuenta, la divisa del depósito y otros parámetros de texto.
 
-The method executes **one request** and returns **one string value (`str`)**.
+El método realiza **una solicitud** y devuelve **un valor de tipo cadena (`str`)**.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def account_info_string(
@@ -22,16 +22,16 @@ async def account_info_string(
 ) -> str
 ```
 
-Key points:
+**Puntos clave:**
 
-* The method is asynchronous and must be called with `await`
-* `property_id` specifies **which string property** to request
-* `deadline` and `cancellation_event` control the execution time
-* The result is returned as a regular Python string (`str`)
+* El método es asíncrono y debe llamarse con `await`.
+* `property_id` indica **qué propiedad de tipo cadena** se solicita.
+* `deadline` y `cancellation_event` controlan el tiempo de ejecución de la llamada.
+* El resultado se devuelve como una cadena normal de Python (`str`).
 
 ---
 
-## 🧩 Code Example — Verifying Server Connection
+## 🧩 Ejemplo de código — Verificar la conexión al servidor
 
 ```python
 async def verify_server_connection(account: MT5Account, expected_server: str) -> bool:
@@ -43,22 +43,22 @@ async def verify_server_connection(account: MT5Account, expected_server: str) ->
     )
 
     if server.lower() != expected_server.lower():
-        print(f"[WARNING] Connected to {server}, expected {expected_server}")
+        print(f"[ADVERTENCIA] Conectado a {server}; se esperaba {expected_server}")
         return False
 
-    print(f"[OK] Confirmed: Connected to {server}")
+    print(f"[OK] Conexión confirmada: {server}")
     return True
 ```
 
-In this example, `account_info_string()` is used to retrieve the server name and subsequently verify that the account is connected to the expected trading environment.
+En este ejemplo, `account_info_string()` obtiene el nombre del servidor, que luego se compara con el entorno de trading esperado.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Requesting a String Property
+### 1️⃣ Solicitar una propiedad de tipo cadena
 
 ```python
 server = await account.account_info_string(
@@ -67,72 +67,72 @@ server = await account.account_info_string(
 )
 ```
 
-At this step, a single string property of the account is requested.
+En este paso se solicita una única propiedad de tipo cadena de la cuenta.
 
-* `ACCOUNT_SERVER` specifies **which value to retrieve**
-* The method asynchronously awaits the response
-* The result is a regular Python string
+* `ACCOUNT_SERVER` indica **qué valor se quiere obtener**.
+* El método espera de forma asíncrona la respuesta.
+* El resultado es una cadena normal de Python.
 
-What does NOT happen here:
+Lo que **no** ocurre aquí:
 
-* No validation of string content
-* No case normalization
-* No value interpretation
+* no se valida el contenido de la cadena;
+* no se normaliza el uso de mayúsculas y minúsculas;
+* no se interpreta el valor.
 
-The method simply returns the text value received from the terminal.
+El método simplemente devuelve el texto recibido del terminal.
 
 ---
 
-### 2️⃣ Working with the Retrieved String
+### 2️⃣ Trabajar con la cadena obtenida
 
 ```python
 if server.lower() != expected_server.lower():
 ```
 
-After receiving the value, user application logic begins.
+Después de recibir el valor, comienza la lógica propia de la aplicación.
 
-In this example:
+En este ejemplo:
 
-* `server` — the actual server name received from the terminal
-* `expected_server` — the server name expected by the user or strategy
+* `server` es el nombre del servidor recibido del terminal;
+* `expected_server` es el nombre de servidor esperado por el usuario o la estrategia.
 
-Both values are converted to lowercase so the comparison is case-insensitive.
+Ambos valores se convierten a minúsculas para que la comparación no distinga entre mayúsculas y minúsculas.
 
 ---
 
-### 3️⃣ Reacting to Verification Result
+### 3️⃣ Reaccionar al resultado de la comprobación
 
 ```python
-print(f"[WARNING] Connected to {server}, expected {expected_server}")
+print(f"[ADVERTENCIA] Conectado a {server}; se esperaba {expected_server}")
 return False
 ```
 
-If the server doesn't match:
+Si el servidor no coincide:
 
-* A warning is printed
-* The function returns `False`
+* se muestra una advertencia;
+* la función devuelve `False`.
 
-This is a deliberate decision in the application code. The `account_info_string()` method itself:
+Esta decisión pertenece al código de la aplicación. El propio método `account_info_string()`:
 
-* Does not know which server is considered correct
-* Makes no decisions about connection validity
+* no sabe qué servidor se considera correcto;
+* no determina si la conexión es válida.
 
 ---
 
 ```python
-print(f"[OK] Confirmed: Connected to {server}")
+print(f"[OK] Conexión confirmada: {server}")
 return True
 ```
 
-If the server matches:
+Si el servidor coincide:
 
-* A confirmation is printed
-* The function returns `True`
+* se muestra un mensaje de confirmación;
+* la función devuelve `True`.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `account_info_string()` is used as a simple source of string account parameters.
+En este ejemplo, `account_info_string()` se utiliza como fuente de propiedades de texto de la cuenta.
 
-The method returns one string value, while all verification logic and reaction to the result is completely within the calling code.
+El método devuelve una cadena, mientras que la lógica de verificación y la reacción al resultado corresponden al código que lo llama.

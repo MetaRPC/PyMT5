@@ -154,10 +154,10 @@ async def risk_based_trading():
     # Получить информацию о счёте
     balance = await sugar.get_balance()
 
-    print(f"Account balance: ${balance:.2f}")
-    print(f"Risk per trade: {risk_percent}% = ${balance * 0.02:.2f}")
-    print(f"Stop loss: {sl_pips} pips")
-    print(f"Position size: {volume} lots")
+    print(f"Баланс счёта: ${balance:.2f}")
+    print(f"Риск на сделку: {risk_percent}% = ${balance * 0.02:.2f}")
+    print(f"Стоп-лосс: {sl_pips} pips")
+    print(f"Размер позиции: {volume} lots")
 
     # Разместить ордер с рассчитанным размером
     current_ask = await sugar.get_ask(symbol)
@@ -168,7 +168,7 @@ async def risk_based_trading():
         volume=volume,
         sl=sl_price
     )
-    print(f"Order placed: {ticket}")
+    print(f"Ордер размещён: {ticket}")
 
 # Вывод:
 # Account balance: $10000.00
@@ -198,7 +198,7 @@ async def compare_risk_levels():
     # Попробовать разные уровни риска
     risk_levels = [0.5, 1.0, 2.0, 5.0]
 
-    print(f"Position sizes for {symbol} with {sl_pips} pip SL:")
+    print(f"Размеры позиций для {symbol} с SL {sl_pips} pip:")
 
     for risk_pct in risk_levels:
         volume = await sugar.calculate_position_size(
@@ -207,7 +207,7 @@ async def compare_risk_levels():
             sl_pips
         )
 
-        print(f"  {risk_pct}% risk: {volume} lots")
+        print(f"  Риск {risk_pct}%: {volume} lots")
 
 # Вывод:
 # Position sizes for EURUSD with 30 pip SL:
@@ -237,7 +237,7 @@ async def compare_stop_losses():
     # Разные размеры стоп-лосса
     stop_losses = [20, 50, 100, 200]
 
-    print(f"Position sizes at {risk_percent}% risk:")
+    print(f"Размеры позиций при риске {risk_percent}%:")
 
     for sl_pips in stop_losses:
         volume = await sugar.calculate_position_size(
@@ -246,7 +246,7 @@ async def compare_stop_losses():
             sl_pips
         )
 
-        print(f"  {sl_pips} pip SL: {volume} lots")
+        print(f"  SL {sl_pips} pip: {volume} lots")
 
 # Вывод:
 # Position sizes at 2.0% risk:
@@ -290,8 +290,8 @@ volume = await sugar.calculate_position_size("EURUSD", 0.1, 5)
 
 info = await sugar.get_symbol_info("EURUSD")
 if volume == info.volume_min:
-    print(f"Warning: Using minimum volume {volume}")
-    print("Consider increasing risk% or widening stop loss")
+    print(f"Предупреждение: Используется минимальный объём {volume}")
+    print("Рассмотрите увеличение risk% или расширение стоп-лосса")
 ```
 
 **Ошибка 3: Изменение баланса во время торговли**
@@ -329,13 +329,13 @@ async def safe_position_size(sugar, symbol, risk_pct, sl_pips):
 
     # Проверить, не на минимуме ли
     if volume == info.volume_min:
-        print(f"WARNING: At minimum volume {volume}")
-        print(f"Actual risk may be higher than {risk_pct}%")
+        print(f"ВНИМАНИЕ: На минимальном объёме {volume}")
+        print(f"Фактический риск может быть выше {risk_pct}%")
 
     # Проверить, не на максимуме ли
     if volume == info.volume_max:
-        print(f"WARNING: At maximum volume {volume}")
-        print(f"Risk exceeds {risk_pct}% - reduce risk or widen SL")
+        print(f"ВНИМАНИЕ: На максимальном объёме {volume}")
+        print(f"Риск превышает {risk_pct}% - уменьшите риск или расширьте SL")
 
     return volume
 
@@ -359,11 +359,11 @@ async def show_dollar_risk(sugar, symbol, risk_pct, sl_pips):
     # Рассчитать риск в долларах
     dollar_risk = sl_pips * pip_value * volume
 
-    print(f"Balance: ${balance:.2f}")
-    print(f"Risk: {risk_pct}% = ${balance * (risk_pct/100):.2f}")
-    print(f"Volume: {volume} lots")
+    print(f"Баланс: ${balance:.2f}")
+    print(f"Риск: {risk_pct}% = ${balance * (risk_pct/100):.2f}")
+    print(f"Объём: {volume} lots")
     print(f"SL: {sl_pips} pips")
-    print(f"Actual risk: ${dollar_risk:.2f}")
+    print(f"Фактический риск: ${dollar_risk:.2f}")
 
 # Использование
 await show_dollar_risk(sugar, "EURUSD", 2.0, 50)

@@ -80,10 +80,88 @@ plugins:
           default: true
           name: English
           build: true
-        - { locale: ru, name: Русский, build: true }
-        - { locale: es, name: Español, build: true }
+        - locale: ru
+          name: Русский
+          build: true
+          nav_translations:
+            Home: Главная
+            Guides: Руководства
+            API Reference: Справочник API
+            Strategies: Стратегии
+            Getting Started: Начало работы
+            Your First Project: Ваш первый проект
+            Project Map: Карта проекта
+            Glossary: Глоссарий
+            MT5 for Beginners: MT5 для начинающих
+            gRPC Streaming: gRPC-стриминг
+            Return Codes: Коды возврата
+            ENUMs Reference: Справочник ENUM
+            Protobuf Inspector: Инспектор Protobuf
+            UserCode Sandbox: Песочница UserCode
+            SDK Ecosystem: Экосистема SDK
+            Master Overview: Общий обзор
+        - locale: es
+          name: Español
+          build: true
+          nav_translations:
+            Home: Inicio
+            Guides: Guías
+            API Reference: Referencia de API
+            Strategies: Estrategias
+            Getting Started: Primeros pasos
+            Your First Project: Tu primer proyecto
+            Project Map: Mapa del proyecto
+            Glossary: Glosario
+            MT5 for Beginners: MT5 para principiantes
+            gRPC Streaming: Streaming gRPC
+            Return Codes: Códigos de retorno
+            ENUMs Reference: Referencia de ENUMs
+            Protobuf Inspector: Inspector de Protobuf
+            UserCode Sandbox: Sandbox de UserCode
+            SDK Ecosystem: Ecosistema del SDK
+            Master Overview: Descripción general
+        - locale: de
+          name: Deutsch
+          build: true
+          nav_translations:
+            Home: Startseite
+            Guides: Anleitungen
+            API Reference: API-Referenz
+            Strategies: Strategien
+            Getting Started: Erste Schritte
+            Your First Project: Dein erstes Projekt
+            Project Map: Projektübersicht
+            Glossary: Glossar
+            MT5 for Beginners: MT5 für Einsteiger
+            gRPC Streaming: gRPC-Streaming
+            Return Codes: Rückgabecodes
+            ENUMs Reference: ENUM-Referenz
+            Protobuf Inspector: Protobuf-Inspektor
+            UserCode Sandbox: UserCode-Sandbox
+            SDK Ecosystem: SDK-Ökosystem
+            Master Overview: Gesamtübersicht
+        - locale: ar
+          name: العربية
+          build: true
+          nav_translations:
+            Home: الرئيسية
+            Guides: الأدلة
+            API Reference: مرجع API
+            Strategies: الاستراتيجيات
+            Getting Started: البدء
+            Your First Project: مشروعك الأول
+            Project Map: خريطة المشروع
+            Glossary: مسرد المصطلحات
+            MT5 for Beginners: MT5 للمبتدئين
+            gRPC Streaming: بث gRPC
+            Return Codes: رموز الإرجاع
+            ENUMs Reference: مرجع ENUMs
+            Protobuf Inspector: مستكشف Protobuf
+            UserCode Sandbox: بيئة UserCode المعزولة
+            SDK Ecosystem: منظومة SDK
+            Master Overview: نظرة عامة شاملة
         # ── Remaining target markets (enable as each is started; see LANGUAGES.md) ──
-        # zh ja ko vi th id zh-TW hi ar ms tl tr fa ur bn ta my km lo he pt-BR fr de it pl
+        # zh ja ko vi th id zh-TW hi ar ms tl tr fa ur bn ta my km lo he pt-BR fr it pl
 
 copyright: >
   Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp.

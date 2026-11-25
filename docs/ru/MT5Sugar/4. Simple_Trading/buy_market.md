@@ -138,7 +138,7 @@ async def simple_buy():
 
     # Открыть позицию BUY с объёмом по умолчанию (0.01 лота)
     ticket = await sugar.buy_market()
-    print(f"Position opened: #{ticket}")
+    print(f"Позиция открыта: #{ticket}")
 
 # Вывод:
 # Position opened: #123456789
@@ -166,7 +166,7 @@ async def buy_with_params():
         magic=12345
     )
 
-    print(f"GBPUSD BUY: ticket #{ticket}")
+    print(f"GBPUSD BUY: тикет #{ticket}")
 ```
 
 ### Пример 3: Обработка ошибок
@@ -185,14 +185,14 @@ async def safe_buy():
 
     try:
         ticket = await sugar.buy_market(volume=0.1)
-        print(f"Success! Ticket: {ticket}")
+        print(f"Успех! Тикет: {ticket}")
 
         # Получить текущий баланс после сделки
         balance = await sugar.get_balance()
-        print(f"New balance: ${balance}")
+        print(f"Новый баланс: ${balance}")
 
     except RuntimeError as e:
-        print(f"Order failed: {e}")
+        print(f"Ордер не удался: {e}")
         # Обработать ошибку (например, недостаточно маржи, рынок закрыт)
 ```
 
@@ -256,7 +256,7 @@ try:
     ticket = await sugar.buy_market()
 except RuntimeError as e:
     if "Market is closed" in str(e):
-        print("Market closed, will retry later")
+        print("Рынок закрыт, повтор позже")
     else:
         raise
 ```
@@ -296,7 +296,7 @@ spread = ask - bid
 if spread < 0.0005:  # 5 пунктов для EURUSD
     ticket = await sugar.buy_market()
 else:
-    print(f"Spread too wide: {spread}")
+    print(f"Spread слишком широкий: {spread}")
 ```
 
 ---

@@ -204,7 +204,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Отфильтровать позиции на покупку
 for pos in data.history_positions:
     if pos.order_type == pb2.AH_ORDER_TYPE_BUY:
-        print(f"Buy position: {pos.position_ticket}")
+        print(f"Позиция на покупку: {pos.position_ticket}")
 ```
 
 ---
@@ -254,7 +254,7 @@ async def main():
             size=100
         )
 
-        print(f"Closed positions: {len(data.history_positions)}")
+        print(f"Закрытые позиции: {len(data.history_positions)}")
 
         for pos in data.history_positions:
             open_time = pos.open_time.ToDatetime()
@@ -291,12 +291,12 @@ async def calculate_closed_profit(
 
     net_profit = total_profit - total_commission + total_swap
 
-    print(f"Closed positions statistics:")
-    print(f"  Total positions: {len(data.history_positions)}")
-    print(f"  Gross profit: ${total_profit:+.2f}")
-    print(f"  Commission: ${total_commission:.2f}")
-    print(f"  Swap: ${total_swap:+.2f}")
-    print(f"  Net profit: ${net_profit:+.2f}")
+    print(f"Статистика закрытых позиций:")
+    print(f"  Всего позиций: {len(data.history_positions)}")
+    print(f"  Валовая прибыль: ${total_profit:+.2f}")
+    print(f"  Комиссия: ${total_commission:.2f}")
+    print(f"  Своп: ${total_swap:+.2f}")
+    print(f"  Чистая прибыль: ${net_profit:+.2f}")
 
     return net_profit
 
@@ -349,13 +349,13 @@ async def analyze_closed_positions(
         "profit_factor": abs(total_win_profit / total_loss_profit) if total_loss_profit != 0 else 0
     }
 
-    print(f"\nPosition Analysis:")
-    print(f"  Total: {total}")
-    print(f"  Wins: {wins} ({win_rate:.1f}%)")
-    print(f"  Losses: {losses}")
-    print(f"  Avg Win: ${avg_win:.2f}")
-    print(f"  Avg Loss: ${avg_loss:.2f}")
-    print(f"  Profit Factor: {result['profit_factor']:.2f}")
+    print(f"\nАнализ позиции:")
+    print(f"  Всего: {total}")
+    print(f"  Выигрыши: {wins} ({win_rate:.1f}%)")
+    print(f"  Убытки: {losses}")
+    print(f"  Средний выигрыш: ${avg_win:.2f}")
+    print(f"  Средний убыток: ${avg_loss:.2f}")
+    print(f"  Профит-фактор: {result['profit_factor']:.2f}")
 
     return result
 
@@ -387,11 +387,11 @@ async def get_best_worst_positions(
     best = sorted_positions[:limit]
     worst = sorted_positions[-limit:]
 
-    print(f"\nBest {limit} positions:")
+    print(f"\nЛучшие {limit} позиций:")
     for i, pos in enumerate(best, 1):
         print(f"  {i}. #{pos.position_ticket} {pos.symbol}: ${pos.profit:+.2f}")
 
-    print(f"\nWorst {limit} positions:")
+    print(f"\nХудшие {limit} позиций:")
     for i, pos in enumerate(worst, 1):
         print(f"  {i}. #{pos.position_ticket} {pos.symbol}: ${pos.profit:+.2f}")
 
@@ -426,8 +426,8 @@ async def get_symbol_closed_positions(
 
     total_profit = sum(pos.profit for pos in symbol_positions)
 
-    print(f"\n{symbol} closed positions: {len(symbol_positions)}")
-    print(f"Total profit: ${total_profit:+.2f}")
+    print(f"\n{symbol} закрытые позиции: {len(symbol_positions)}")
+    print(f"Общая прибыль: ${total_profit:+.2f}")
 
     return symbol_positions
 
@@ -482,7 +482,7 @@ async def export_positions_to_csv(
                 total
             ])
 
-    print(f"[OK] Exported {len(data.history_positions)} positions to {filename}")
+    print(f"[OK] Экспортировано {len(data.history_positions)} позиций в {filename}")
 
 # Использование:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)

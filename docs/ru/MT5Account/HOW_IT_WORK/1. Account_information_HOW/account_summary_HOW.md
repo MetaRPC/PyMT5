@@ -52,10 +52,10 @@ async def assess_trading_risk(account: MT5Account) -> str:
     if equity < balance * 0.9:
         risk = "HIGH"
 
-    print(f"Risk Assessment: {risk}")
-    print(f"  Leverage: 1:{leverage}")
-    print(f"  Balance: ${balance:.2f}")
-    print(f"  Equity: ${equity:.2f}")
+    print(f"Оценка риска: {risk}")
+    print(f"  Плечо: 1:{leverage}")
+    print(f"  Баланс: ${balance:.2f}")
+    print(f"  Эквити: ${equity:.2f}")
 
     return risk
 ```
@@ -142,7 +142,7 @@ if equity < balance * 0.9:
 ### 5️⃣ Вывод и возврат результата
 
 ```python
-print(f"Risk Assessment: {risk}")
+print(f"Оценка риска: {risk}")
 ...
 return risk
 ```

@@ -133,7 +133,7 @@ trading_pb2.MRPC_PENDING_ORDER_REMOVE        # = 2
 * **Частичное закрытие:** Задайте `volume` в конкретном размере для частичного закрытия.
 * **Проскальзывание:** Задавайте подходящее проскальзывание для рыночных позиций, чтобы допустить движение цены.
 * **Отложенные ордера:** Проскальзывание игнорируется при закрытии отложенных ордеров.
-* **Номер тикета:** Получите тикет из `opened_orders` или отслеживайте его при открытии позиций.
+* **Номер тикета:** Чтобы закрыть **позицию**, используй тикет позиции (`opened_orders().position_infos`); чтобы удалить **отложенный ордер** — тикет ордера (`opened_orders().opened_orders`). Это не `deal` из `order_send`.
   
 ---
 
@@ -169,11 +169,11 @@ async def close_position():
         result = await account.order_close(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Position closed!")
-            print(f"  Mode: {result.close_mode}")
+            print(f"[SUCCESS] Позиция закрыта!")
+            print(f"  Режим: {result.close_mode}")
         else:
-            print(f"[FAILED] Code: {result.returned_code}")
-            print(f"  Description: {result.returned_code_description}")
+            print(f"[FAILED] Код: {result.returned_code}")
+            print(f"  Описание: {result.returned_code_description}")
 
     finally:
         await account.channel.close()
@@ -187,7 +187,6 @@ asyncio.run(close_position())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 async def close_all_positions():
     account = MT5Account(
@@ -203,14 +202,13 @@ async def close_all_positions():
 
     try:
         # Получить все открытые позиции
-        request = account_pb2.OpenedOrdersRequest()
-        positions_data = await account.opened_orders(request)
+        positions_data = await account.opened_orders()
 
         closed_count = 0
         failed_count = 0
 
         # Закрыть каждую позицию
-        for position in positions_data.positions:
+        for position in positions_data.position_infos:
             close_req = trading_pb2.OrderCloseRequest(
                 ticket=position.ticket,
                 volume=0,  # Закрыть всё
@@ -221,13 +219,13 @@ async def close_all_positions():
 
             if result.returned_code == 10009:
                 closed_count += 1
-                print(f"[CLOSED] Position #{position.ticket}")
+                print(f"[CLOSED] Позиция #{position.ticket}")
             else:
                 failed_count += 1
-                print(f"[FAILED] Position #{position.ticket}: "
+                print(f"[FAILED] Позиция #{position.ticket}: "
                       f"{result.returned_code_description}")
 
-        print(f"\n[SUMMARY] Closed: {closed_count}, Failed: {failed_count}")
+        print(f"\n[SUMMARY] Закрыто: {closed_count}, Не удалось: {failed_count}")
 
     finally:
         await account.channel.close()
@@ -265,9 +263,9 @@ async def partial_close():
         result = await account.order_close(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Partial close executed!")
-            print(f"  Closed volume: 0.05 lots")
-            print(f"  Remaining: 0.05 lots")
+            print(f"[SUCCESS] Частичное закрытие выполнено!")
+            print(f"  Закрытый объём: 0.05 lots")
+            print(f"  Осталось: 0.05 lots")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -307,7 +305,7 @@ async def delete_pending_order():
         result = await account.order_close(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Pending order deleted!")
+            print(f"[SUCCESS] Отложенный ордер удалён!")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -323,7 +321,6 @@ asyncio.run(delete_pending_order())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 async def close_by_symbol(symbol: str):
     account = MT5Account(
@@ -339,14 +336,13 @@ async def close_by_symbol(symbol: str):
 
     try:
         # Получить все открытые позиции
-        request = account_pb2.OpenedOrdersRequest()
-        positions_data = await account.opened_orders(request)
+        positions_data = await account.opened_orders()
 
         closed = []
         failed = []
 
         # Закрыть позиции по конкретному символу
-        for position in positions_data.positions:
+        for position in positions_data.position_infos:
             if position.symbol == symbol:
                 close_req = trading_pb2.OrderCloseRequest(
                     ticket=position.ticket,
@@ -358,13 +354,13 @@ async def close_by_symbol(symbol: str):
 
                 if result.returned_code == 10009:
                     closed.append(position.ticket)
-                    print(f"[CLOSED] {symbol} position #{position.ticket}")
+                    print(f"[CLOSED] Позиция {symbol} #{position.ticket}")
                 else:
                     failed.append(position.ticket)
                     print(f"[FAILED] #{position.ticket}: "
                           f"{result.returned_code_description}")
 
-        print(f"\n[{symbol}] Closed: {len(closed)}, Failed: {len(failed)}")
+        print(f"\n[{symbol}] Закрыто: {len(closed)}, Не удалось: {len(failed)}")
 
     finally:
         await account.channel.close()
@@ -395,6 +391,13 @@ async def close_with_retry(ticket: int, max_retries=3):
     try:
         for attempt in range(1, max_retries + 1):
             print(f"[ATTEMPT {attempt}/{max_retries}]")
+            # Перед (повторной) отправкой закрытия убедись, что позиция ещё открыта
+            # (защита от уже закрытого или устаревшего тикета).
+            opened = await account.opened_orders()
+            if not any(p.ticket == ticket for p in opened.position_infos):
+                print(f"[INFO] Позиция #{ticket} больше не открыта; закрывать нечего.")
+                return True
+
 
             request = trading_pb2.OrderCloseRequest(
                 ticket=ticket,
@@ -406,14 +409,14 @@ async def close_with_retry(ticket: int, max_retries=3):
                 result = await account.order_close(request)
 
                 if result.returned_code == 10009:
-                    print(f"[SUCCESS] Position closed on attempt {attempt}!")
+                    print(f"[SUCCESS] Позиция закрыта с попытки {attempt}!")
                     return True
                 else:
-                    print(f"[FAILED] Code: {result.returned_code}")
-                    print(f"  Description: {result.returned_code_description}")
+                    print(f"[FAILED] Код: {result.returned_code}")
+                    print(f"  Описание: {result.returned_code_description}")
 
                     if attempt < max_retries:
-                        print(f"  Retrying in 1 second...")
+                        print(f"  Повтор через 1 секунду...")
                         await asyncio.sleep(1)
 
             except Exception as e:
@@ -421,7 +424,7 @@ async def close_with_retry(ticket: int, max_retries=3):
                 if attempt < max_retries:
                     await asyncio.sleep(1)
 
-        print(f"[GIVING UP] Failed to close position after {max_retries} attempts")
+        print(f"[GIVING UP] Не удалось закрыть позицию после {max_retries} попыток")
         return False
 
     finally:

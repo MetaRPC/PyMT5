@@ -246,7 +246,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить состояние ордера в истории
 for item in data.history_data:
     if item.history_order.state == pb2.BMT5_ORDER_STATE_FILLED:
-        print(f"Order {item.history_order.ticket} was filled")
+        print(f"Ордер {item.history_order.ticket} исполнен")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE`
@@ -273,7 +273,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Отфильтровать ордера на покупку
 for item in data.history_data:
     if item.history_order.type == pb2.BMT5_ORDER_TYPE_BUY:
-        print(f"Buy order: {item.history_order.ticket}")
+        print(f"Ордер на покупку: {item.history_order.ticket}")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE_FILLING`
@@ -295,7 +295,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить тип исполнения
 for item in data.history_data:
     if item.history_order.type_filling == pb2.BMT5_ORDER_FILLING_FOK:
-        print(f"FOK order: {item.history_order.ticket}")
+        print(f"Ордер FOK: {item.history_order.ticket}")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE_TIME`
@@ -317,7 +317,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить тип срока действия
 for item in data.history_data:
     if item.history_order.type_time == pb2.BMT5_ORDER_TIME_GTC:
-        print(f"GTC order: {item.history_order.ticket}")
+        print(f"Ордер GTC: {item.history_order.ticket}")
 ```
 
 ### `BMT5_ENUM_DEAL_ENTRY_TYPE`
@@ -339,7 +339,7 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить тип входа сделки
 for item in data.history_data:
     if item.history_deal.entry_type == pb2.BMT5_DEAL_ENTRY_IN:
-        print(f"Entry in deal: {item.history_deal.ticket}")
+        print(f"Вход в сделке: {item.history_deal.ticket}")
 ```
 
 ### `BMT5_ENUM_DEAL_TYPE`
@@ -375,9 +375,9 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Отфильтровать сделки покупки/продажи
 for item in data.history_data:
     if item.history_deal.type == pb2.BMT5_DEAL_TYPE_BUY:
-        print(f"Buy deal: {item.history_deal.ticket}")
+        print(f"Сделка на покупку: {item.history_deal.ticket}")
     elif item.history_deal.type == pb2.BMT5_DEAL_TYPE_BALANCE:
-        print(f"Balance operation: {item.history_deal.ticket}")
+        print(f"Балансовая операция: {item.history_deal.ticket}")
 ```
 
 ### `BMT5_ENUM_DEAL_REASON`
@@ -406,9 +406,9 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # Проверить причину сделки
 for item in data.history_data:
     if item.history_deal.reason == pb2.BMT5_DEAL_REASON_SL:
-        print(f"Stop Loss deal: {item.history_deal.ticket}")
+        print(f"Сделка по стоп-лоссу: {item.history_deal.ticket}")
     elif item.history_deal.reason == pb2.BMT5_DEAL_REASON_EXPERT:
-        print(f"EA deal: {item.history_deal.ticket}")
+        print(f"Сделка EA: {item.history_deal.ticket}")
 ```
 
 ---
@@ -460,13 +460,13 @@ async def main():
             items_per_page=100
         )
 
-        print(f"Total records: {data.arrayTotal}")
-        print(f"Returned: {len(data.history_data)} records")
+        print(f"Всего записей: {data.arrayTotal}")
+        print(f"Возвращено: {len(data.history_data)} записей")
 
         for item in data.history_data:
             if item.history_deal:
                 deal = item.history_deal
-                print(f"Deal #{deal.ticket}: ${deal.profit:.2f}")
+                print(f"Сделка #{deal.ticket}: ${deal.profit:.2f}")
 
     finally:
         await account.channel.close()
@@ -496,7 +496,7 @@ async def get_all_history_paginated(
             items_per_page=page_size
         )
 
-        print(f"[OK] Page {page + 1}: {len(data.history_data)} records")
+        print(f"[OK] Страница {page + 1}: {len(data.history_data)} записей")
 
         all_records.extend(data.history_data)
 
@@ -506,7 +506,7 @@ async def get_all_history_paginated(
 
         page += 1
 
-    print(f"[OK] Total records retrieved: {len(all_records)}")
+    print(f"[OK] Всего получено записей: {len(all_records)}")
     return all_records
 
 # Использование:
@@ -535,7 +535,7 @@ async def calculate_period_profit(
         if item.history_deal:
             total_profit += item.history_deal.profit
 
-    print(f"Total profit ({from_dt.date()} to {to_dt.date()}): ${total_profit:+.2f}")
+    print(f"Общая прибыль ({from_dt.date()} - {to_dt.date()}): ${total_profit:+.2f}")
     return total_profit
 
 # Использование:
@@ -558,8 +558,8 @@ async def get_today_history(account: MT5Account):
         sort_mode=account_helper_pb2.BMT5_SORT_BY_CLOSE_TIME_DESC
     )
 
-    print(f"\nToday's trading activity:")
-    print(f"Total records: {data.arrayTotal}")
+    print(f"\nТорговая активность за сегодня:")
+    print(f"Всего записей: {data.arrayTotal}")
 
     for item in data.history_data:
         if item.history_deal:
@@ -615,7 +615,7 @@ async def export_history_to_csv(
                     deal.swap
                 ])
 
-    print(f"[OK] Exported {data.arrayTotal} records to {filename}")
+    print(f"[OK] Экспортировано {data.arrayTotal} записей в {filename}")
 
 # Использование:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
@@ -666,13 +666,13 @@ async def analyze_win_loss(
         "net_profit": total_win_profit + total_loss_profit
     }
 
-    print(f"\nTrading Statistics:")
-    print(f"  Total trades: {total_trades}")
-    print(f"  Wins: {wins} ({win_rate:.1f}%)")
-    print(f"  Losses: {losses}")
-    print(f"  Win profit: ${total_win_profit:.2f}")
-    print(f"  Loss profit: ${total_loss_profit:.2f}")
-    print(f"  Net profit: ${result['net_profit']:+.2f}")
+    print(f"\nТорговая статистика:")
+    print(f"  Всего сделок: {total_trades}")
+    print(f"  Выигрыши: {wins} ({win_rate:.1f}%)")
+    print(f"  Убытки: {losses}")
+    print(f"  Сумма прибыльных сделок: ${total_win_profit:.2f}")
+    print(f"  Сумма убыточных сделок: ${total_loss_profit:.2f}")
+    print(f"  Чистая прибыль: ${result['net_profit']:+.2f}")
 
     return result
 

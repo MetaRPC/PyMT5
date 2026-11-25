@@ -1,16 +1,16 @@
-# Close All Positions (`close_all_positions`)
+# Cerrar todas las posiciones (`close_all_positions`)
 
-> **Sugar method:** Closes all open positions, optionally filtered by symbol.
+> **Método de Sugar:** cierra todas las posiciones abiertas, con la opción de filtrar por símbolo.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.close_all_positions(symbol: Optional[str] = None)`
-* **Returns:** Number of positions closed (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.close_all_positions(symbol: Optional[str] = None)`
+* **Devuelve:** número de posiciones cerradas correctamente (`int`)
+* **Capa:** HIGH (MT5Sugar)
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def close_all_positions(self, symbol: Optional[str] = None) -> int
@@ -18,93 +18,85 @@ async def close_all_positions(self, symbol: Optional[str] = None) -> int
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Parámetros de entrada
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | If specified, close only positions for this symbol |
+| Parámetro | Tipo | Obligatorio | Valor predeterminado | Descripción |
+|-----------|------|-------------|----------------------|-------------|
+| `symbol` | `Optional[str]` | No | `None` | Si se indica, cierra solo las posiciones de ese símbolo |
 
 ---
 
-## Return Value
+## Valor devuelto
 
-| Type | Description |
+| Tipo | Descripción |
 |------|-------------|
-| `int` | Number of positions successfully closed |
+| `int` | Número de posiciones cerradas correctamente |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos esenciales
 
-**What it does:**
+**Qué hace:**
 
-- Fetches all open positions from terminal
-- Closes each position one by one
-- Optionally filters by symbol
-- Continues closing even if some fail
+- Obtiene del terminal todas las posiciones abiertas
+- Intenta cerrar cada posición por separado
+- Si se indica `symbol`, limita el cierre a ese símbolo
+- Continúa aunque falle el cierre de alguna posición
 
-**Key behaviors:**
+**Comportamiento:**
 
-- Returns count of successfully closed positions
-- Filters by symbol if provided
-- Continues on individual failures (error logged)
-- Safe for empty position list (returns 0)
+- Devuelve el número de posiciones cerradas correctamente
+- Si no hay posiciones abiertas, devuelve `0`
+- Los errores individuales se registran y no detienen los demás intentos
+- Solo afecta a posiciones abiertas; no cancela órdenes pendientes
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Qué ocurre internamente
 
 ```
 MT5Sugar.close_all_positions()
-    ↓ fetches all positions
+    ↓ obtiene las posiciones
 MT5Service.get_opened_orders()
-    ↓ iterates and closes each
-MT5Sugar.close_position() (for each)
-    ↓ calls
+    ↓ recorre y cierra cada una
+MT5Sugar.close_position()
+    ↓ llama a
 MT5Service.close_order()
     ↓ gRPC protobuf
 TradingHelperService.OrderClose()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**Call chain:**
+Sugar obtiene las posiciones con `Service.get_opened_orders()`, filtra por símbolo si corresponde y llama a `close_position()` para cada posición. Cuenta los cierres correctos y devuelve el total.
 
-1. Sugar calls Service.get_opened_orders() to fetch all positions
-2. Sugar iterates through position_infos list
-3. If symbol filter provided, skips positions not matching symbol
-4. For each position, calls close_position() internally
-5. Counts successful closes (where close_position returned True)
-6. Continues even if individual closes fail (logs error)
-7. Returns total count of successful closes
-
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1165`
 - Service: `src/pymt5/mt5_service.py:742`
-- Internal close: `src/pymt5/mt5_sugar.py:1141`
+- Cierre interno: `src/pymt5/mt5_sugar.py:1141`
 
 ---
 
-## When to Use
+## Cuándo usarlo
 
-**Use `close_all_positions()` when:**
+**Usa `close_all_positions()` cuando:**
 
-- End of trading day/session cleanup
-- Emergency exit all positions
-- Strategy reset or restart
-- Account-wide risk management
+- Quieres cerrar posiciones al final del día o de la sesión
+- Necesitas salir de todas las posiciones abiertas
+- Vas a reiniciar una estrategia
+- Gestionas el riesgo de toda la cuenta
 
-**Don't use when:**
+**No lo uses cuando:**
 
-- Want to close specific position (use `close_position()`)
-- Need partial closes (use `close_position_partial()`)
-- Want to keep some positions open
+- Quieres cerrar una posición concreta (usa `close_position()`)
+- Quieres cerrar solo una parte de una posición (usa `close_position_partial()`)
+- Quieres mantener algunas posiciones abiertas
 
 ---
 
-## 🔗 Examples
+## 🔗 Ejemplos
 
-### Example 1: Close All Positions (No Filter)
+### Ejemplo 1: cerrar todas las posiciones sin filtrar
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -120,24 +112,16 @@ async def close_everything():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open several positions
     ticket1 = await sugar.buy_market("EURUSD", volume=0.1)
     ticket2 = await sugar.sell_market("GBPUSD", volume=0.1)
     ticket3 = await sugar.buy_market("USDJPY", volume=0.1)
+    print(f"Posiciones abiertas: #{ticket1}, #{ticket2}, #{ticket3}")
 
-    print(f"Opened positions: #{ticket1}, #{ticket2}, #{ticket3}")
-
-    # Close all positions
     closed_count = await sugar.close_all_positions()
-
-    print(f"Closed {closed_count} positions")
-
-# Output:
-# Opened positions: #123456, #123457, #123458
-# Closed 3 positions
+    print(f"Posiciones cerradas: {closed_count}")
 ```
 
-### Example 2: Close Positions for Specific Symbol
+### Ejemplo 2: cerrar posiciones de un símbolo concreto
 
 ```python
 async def close_symbol_positions():
@@ -151,23 +135,16 @@ async def close_symbol_positions():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open positions on different symbols
     await sugar.buy_market("EURUSD", volume=0.1)
     await sugar.buy_market("EURUSD", volume=0.1)
     await sugar.sell_market("GBPUSD", volume=0.1)
 
-    # Close only EURUSD positions
     eurusd_closed = await sugar.close_all_positions(symbol="EURUSD")
-
-    print(f"Closed {eurusd_closed} EURUSD positions")
-    print("GBPUSD position still open")
-
-# Output:
-# Closed 2 EURUSD positions
-# GBPUSD position still open
+    print(f"Posiciones EURUSD cerradas: {eurusd_closed}")
+    print("La posición GBPUSD no se incluyó en el filtro")
 ```
 
-### Example 3: End of Day Cleanup
+### Ejemplo 3: cierre al final del día
 
 ```python
 import asyncio
@@ -184,156 +161,113 @@ async def end_of_day_close():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Trading logic during the day...
-    # (open positions, monitor, etc.)
-
-    # At 5 PM, close all positions
+    # Aquí iría la lógica de trading del día
     while True:
         now = datetime.now().time()
-        close_time = time(17, 0)  # 5:00 PM
+        close_time = time(17, 0)
 
         if now >= close_time:
-            print("End of day - closing all positions")
-
+            print("Fin del día: se intentarán cerrar todas las posiciones")
             closed_count = await sugar.close_all_positions()
-            print(f"Closed {closed_count} positions")
+            print(f"Posiciones cerradas: {closed_count}")
 
-            # Show final balance
             balance = await sugar.get_balance()
-            print(f"Final balance: ${balance}")
-
+            print(f"Saldo final: ${balance}")
             break
 
-        await asyncio.sleep(60)  # Check every minute
+        await asyncio.sleep(60)  # Comprueba cada minuto
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-**Pitfall 1: Expecting all positions to close**
+**Error 1: dar por hecho que se cerrarán todas las posiciones**
+
+Algunos cierres pueden fallar por las condiciones del mercado u otros errores.
+
 ```python
-# Some positions may fail to close
 closed = await sugar.close_all_positions()
-
-# If you had 5 positions, closed might be 4 or 3
-# (some may fail due to market conditions, etc.)
+# Si había 5 posiciones, el resultado podría ser 4 o 3
 ```
 
-**Solution:** Check return value and verify
+**Solución:** compara el número inicial con el total cerrado.
 ```python
-# Get count before closing
 positions_data = await sugar._service.get_opened_orders()
 initial_count = len(positions_data.position_infos)
 
-# Close all
 closed_count = await sugar.close_all_positions()
-
 if closed_count < initial_count:
-    print(f"Warning: Only {closed_count}/{initial_count} closed")
-    # Retry or investigate
+    print(f"Aviso: se cerraron {closed_count} de {initial_count}")
 ```
 
-**Pitfall 2: Closing positions with pending orders**
+**Error 2: creer que también cancela las órdenes pendientes**
 ```python
-# close_all_positions() only closes POSITIONS, not PENDING ORDERS
-await sugar.buy_limit(price=1.0840)  # Pending order
-await sugar.buy_market()              # Open position
+await sugar.buy_limit(price=1.0840)  # Orden pendiente
+await sugar.buy_market()             # Posición abierta
 
-closed = await sugar.close_all_positions()  # Only closes position
-# Pending order still active!
+closed = await sugar.close_all_positions()  # Cierra solo la posición
+# La orden pendiente continúa activa
 ```
 
-**Solution:** Cancel pending orders separately
-```python
-# Close positions
-await sugar.close_all_positions()
+**Solución:** cancela las órdenes pendientes por separado mediante la capa Service/Account.
 
-# Note: close_all_positions() closes open positions only; pending orders
-# are not affected and must be cancelled through the service/account layer.
-```
-
-**Pitfall 3: Not handling partial failures**
-```python
-# If 1 out of 5 fails, you might not notice
-closed = await sugar.close_all_positions()
-# Silently continues, returns 4 instead of 5
-```
-
-**Solution:** Log and check
+**Error 3: no revisar los cierres parciales**
 ```python
 positions_before = await sugar._service.get_opened_orders()
 initial = len(positions_before.position_infos)
-
 closed = await sugar.close_all_positions()
 
 if closed < initial:
-    print(f"Failed to close {initial - closed} positions")
-
-    # Check which positions remain
+    print(f"No se pudieron cerrar {initial - closed} posiciones")
     positions_after = await sugar._service.get_opened_orders()
     for pos in positions_after.position_infos:
-        print(f"Position #{pos.ticket} still open")
+        print(f"Sigue abierta la posición #{pos.ticket}")
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-**Tip 1: Get total profit before closing**
+**Consejo 1: consulta el beneficio flotante antes del cierre**
 ```python
-# Check total profit/loss before closing all
 total_profit = await sugar.get_floating_profit()
+print(f"Pérdidas y ganancias flotantes: ${total_profit:.2f}")
 
-print(f"Total P&L: ${total_profit:.2f}")
-
-# Close all positions
 closed = await sugar.close_all_positions()
-
-print(f"Closed {closed} positions with ${total_profit:.2f} P&L")
+print(f"Posiciones cerradas: {closed}; beneficio flotante previo: ${total_profit:.2f}")
 ```
 
-**Tip 2: Close by symbol in sequence**
+**Consejo 2: cierra por símbolo para controlar el proceso**
 ```python
-# Close positions symbol by symbol for better control
 symbols = ["EURUSD", "GBPUSD", "USDJPY"]
-
 total_closed = 0
 for symbol in symbols:
     count = await sugar.close_all_positions(symbol=symbol)
-    print(f"{symbol}: closed {count} positions")
+    print(f"{symbol}: posiciones cerradas: {count}")
     total_closed += count
-
-print(f"Total closed: {total_closed}")
+print(f"Total cerrado: {total_closed}")
 ```
 
-**Tip 3: Retry on partial failure**
+**Consejo 3: vuelve a consultar las posiciones tras un cierre parcial**
 ```python
-# Retry closing remaining positions
 max_retries = 3
-
 for attempt in range(max_retries):
     positions_data = await sugar._service.get_opened_orders()
     remaining = len(positions_data.position_infos)
-
     if remaining == 0:
-        print("All positions closed")
+        print("Todas las posiciones están cerradas")
         break
 
-    print(f"Attempt {attempt + 1}: Closing {remaining} positions")
-    closed = await sugar.close_all_positions()
-
-    if closed == remaining:
-        print("All positions closed")
-        break
-
-    await asyncio.sleep(2)  # Wait before retry
+    print(f"Intento {attempt + 1}: quedan {remaining} posiciones")
+    await sugar.close_all_positions()
+    await asyncio.sleep(2)
 ```
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [close_position](close_position.md) - Close specific position by ticket
-- [close_position_partial](close_position_partial.md) - Close position partially
-- [get_floating_profit](../2.%20Account_Properties/get_floating_profit.md) - Get total unrealized profit
+- [close_position](close_position.md): cerrar una posición por ticket
+- [close_position_partial](close_position_partial.md): cerrar parcialmente una posición
+- [get_floating_profit](../2.%20Account_Properties/get_floating_profit.md): consultar el beneficio flotante total

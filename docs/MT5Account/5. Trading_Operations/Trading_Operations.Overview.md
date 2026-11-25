@@ -55,9 +55,11 @@
 | Delete pending order                             | `order_close`       | OrderCloseData             | ticket, volume=0                    |
 | Add/modify Stop Loss or Take Profit              | `order_modify`      | OrderModifyData            | ticket, stop_loss, take_profit      |
 | Change pending order price                       | `order_modify`      | OrderModifyData            | ticket, price                       |
-| Validate order before sending                    | `order_check`       | OrderCheckData             | OrderSendRequest                    |
-| Calculate margin for planned trade               | `order_calc_margin` | OrderCalcMarginData        | symbol, operation, volume           |
-| Calculate profit/loss for planned trade          | `order_calc_profit` | OrderCalcProfitData        | symbol, operation, volume, open/close price |
+| Validate order before sending                    | `order_check`       | OrderCheckData             | MrpcMqlTradeRequest (in OrderCheckRequest)                    |
+| Calculate margin for planned trade               | `order_calc_margin` | OrderCalcMarginData        | symbol, order_type, volume, open_price           |
+| Calculate profit/loss for planned trade          | `order_calc_profit` | OrderCalcProfitData        | order_type, symbol, volume, open_price, close_price |
+
+> Note: every method receives a `request` object; the values in the last column are **fields inside that request**, not loose method arguments.
 
 ---
 
@@ -67,6 +69,7 @@
 * **Async methods:** All trading operations are async - use `await`.
 * **Automatic reconnection:** All methods have built-in reconnection via `execute_with_reconnect`.
 * **Volume = 0:** In `order_close`, volume=0 means close entire position.
+* **Tickets:** `order_send` returns `deal` (deal ID) and `order` (order ticket); **neither is automatically a position ticket**. To modify or close a position, get its `ticket` from `opened_orders().position_infos`.
 * **Slippage:** Set appropriate slippage for market orders (e.g., 20 points).
 * **SL/TP = 0:** In `order_modify`, use 0 to remove SL or TP.
 * **Check before send:** Always use `order_check` before `order_send` for large orders.
@@ -172,7 +175,7 @@ async def modify_sl(ticket, new_sl):
         request = trading_pb2.OrderModifyRequest(
             ticket=ticket,
             stop_loss=new_sl,
-            take_profit=0,  # Keep existing
+            take_profit=0,  # 0 removes the TP; to keep it, pass its current value
             price=0
         )
 
@@ -217,8 +220,8 @@ async def check_and_send():
         # Check first
         check_result = await account.order_check(check_req)
 
-        if check_result.returned_code == 0:
-            print(f"[VALID] Margin: ${check_result.margin:.2f}")
+        if check_result.mql_trade_check_result.returned_code == 0:
+            print(f"[VALID] Margin: ${check_result.mql_trade_check_result.margin:.2f}")
 
             # Send order
             send_request = trading_pb2.OrderSendRequest(
@@ -234,7 +237,7 @@ async def check_and_send():
             if send_result.returned_code == 10009:
                 print(f"[SUCCESS] Deal: #{send_result.deal}")
         else:
-            print(f"[INVALID] {check_result.returned_code_description}")
+            print(f"[INVALID] {check_result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
@@ -319,11 +322,11 @@ async def trading_workflow():
 
         check_req = trade_pb2.OrderCheckRequest(mql_trade_request=trade_request)
         check_result = await account.order_check(check_req)
-        if check_result.returned_code != 0:
-            print(f"[2] Check failed: {check_result.returned_code_description}")
+        if check_result.mql_trade_check_result.returned_code != 0:
+            print(f"[2] Check failed: {check_result.mql_trade_check_result.comment}")
             return
 
-        print(f"[2] Order valid, free margin after: ${check_result.margin_free:.2f}")
+        print(f"[2] Order valid, free margin after: ${check_result.mql_trade_check_result.free_margin:.2f}")
 
         # 3. Send order
         send_req = trading_pb2.OrderSendRequest(
@@ -340,19 +343,21 @@ async def trading_workflow():
             return
 
         print(f"[3] Order sent! Deal: #{send_result.deal}")
-        ticket = send_result.deal
+        opened = await account.opened_orders()
+        position = next((p for p in opened.position_infos if p.symbol == "EURUSD"), None)
+        if position is None:
+            return
+        ticket = position.ticket
 
         # 4. Modify to add SL/TP
         await asyncio.sleep(1)  # Wait a moment
 
-        import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick = await account.symbol_info_tick(tick_req)
+        tick = await account.symbol_info_tick("EURUSD")
 
         pip_size = 0.0001
-        sl = tick.tick.bid - (50 * pip_size)
-        tp = tick.tick.bid + (100 * pip_size)
+        sl = tick.bid - (50 * pip_size)
+        tp = tick.bid + (100 * pip_size)
 
         modify_req = trading_pb2.OrderModifyRequest(
             ticket=ticket,
@@ -401,7 +406,6 @@ async def batch_operations():
 
     try:
         # Open multiple positions
-        deals = []
 
         for symbol in symbols:
             request = trading_pb2.OrderSendRequest(
@@ -416,16 +420,16 @@ async def batch_operations():
             result = await account.order_send(request)
 
             if result.returned_code == 10009:
-                deals.append(result.deal)
                 print(f"[OPENED] {symbol}: #{result.deal}")
 
         # Wait...
         await asyncio.sleep(10)
 
         # Close all positions
-        for deal in deals:
+        opened = await account.opened_orders()
+        for position in opened.position_infos:
             close_req = trading_pb2.OrderCloseRequest(
-                ticket=deal,
+                ticket=position.ticket,
                 volume=0,
                 slippage=20
             )
@@ -433,7 +437,7 @@ async def batch_operations():
             result = await account.order_close(close_req)
 
             if result.returned_code == 10009:
-                print(f"[CLOSED] #{deal}")
+                print(f"[CLOSED] {position.symbol}: #{position.ticket}")
 
     finally:
         await account.channel.close()

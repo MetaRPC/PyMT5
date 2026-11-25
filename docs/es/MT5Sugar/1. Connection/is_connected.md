@@ -1,17 +1,17 @@
-# Check Connection Status (`is_connected`)
+# Comprobar el estado de conexión (`is_connected`)
 
-> **Sugar method:** Checks if gRPC connection to MT5 server is active.
+> **Método Sugar:** comprueba si el canal gRPC está en un estado en el que se pueden iniciar llamadas.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.is_connected()`
-* **Returns:** `True` if connected, `False` otherwise
-* **Layer:** HIGH (MT5Sugar)
-* **Type:** Synchronous method (no async/await)
+* **Método:** `sugar.is_connected()`
+* **Devuelve:** `True` si el canal está en estado READY o IDLE; `False` en caso contrario. Esto no confirma por sí solo que el servidor responda.
+* **Capa:** alta (`MT5Sugar`).
+* **Tipo:** método síncrono (no requiere `async` ni `await`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 def is_connected(self) -> bool
@@ -19,108 +19,112 @@ def is_connected(self) -> bool
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Parámetros de entrada
 
-None
+Ninguno.
 
 ---
 
-## Return Value
+## Valor devuelto
 
-| Type | Description |
+| Tipo | Descripción |
 |------|-------------|
-| `bool` | `True` if gRPC channel is READY or IDLE, `False` otherwise |
+| `bool` | `True` si el canal gRPC está en estado READY o IDLE; `False` en caso contrario. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-**What it does:**
+**Qué hace:**
 
-- Checks gRPC channel connectivity state
-- Returns True for READY or IDLE states
-- Returns False if channel unavailable or in error state
-- Does not attempt to connect (non-blocking check)
+- Comprueba el estado del canal gRPC, no la disponibilidad del servidor.
+- Devuelve `True` para los estados READY o IDLE.
+- Devuelve `False` si el canal no está disponible o se encuentra en estado de error.
+- No intenta conectarse; es una comprobación no bloqueante.
 
-**Key behaviors:**
+**Comportamiento:**
 
-- Synchronous method (no await needed)
-- Safe to call anytime (catches exceptions)
-- Does not modify connection state
-- Returns False on any exception
+- Es síncrono; no requiere `await`.
+- Se puede llamar en cualquier momento y captura las excepciones.
+- No modifica el estado de conexión.
+- Devuelve `False` si se produce una excepción.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.is_connected()
-    ↓ accesses
+    ↓ accede a
 MT5Service.get_account()
-    ↓ checks channel state
-grpc.Channel.get_state(try_to_connect=False)
-    ↓ returns
+    ↓ comprueba el estado del canal
+ grpc.Channel.get_state(try_to_connect=False)
+    ↓ devuelve
 ChannelConnectivity enum (READY/IDLE/...)
 ```
 
-**Call chain:**
+**Secuencia de llamadas:**
 
-1. Sugar accesses underlying MT5Account from service
-2. Checks if account has channel attribute
-3. Calls channel.get_state() with try_to_connect=False
-4. Compares state against READY or IDLE
-5. Returns True if connected, False otherwise
-6. Catches all exceptions and returns False
+1. Sugar accede al objeto `MT5Account` subyacente del servicio.
+2. Comprueba si la cuenta tiene el atributo `channel`.
+3. Llama a `channel.get_state()` con `try_to_connect=False`.
+4. Compara el estado con READY o IDLE.
+5. Devuelve `True` si está conectado y `False` en caso contrario.
+6. Captura todas las excepciones y devuelve `False`.
 
-**Related files:**
+**Archivos relacionados:**
+
 - Sugar: `src/pymt5/mt5_sugar.py:291`
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Use `is_connected()` when:**
+**Utiliza `is_connected()` para:**
 
-- Checking connection before operations
-- Implementing connection health monitoring
-- Validating state before critical operations
-- Building connection retry logic
+- comprobar la conexión antes de realizar operaciones;
+- supervisar el estado de la conexión;
+- validar el estado antes de operaciones críticas;
+- implementar lógica de reintento de conexión.
 
-**Don't use when:**
+**No lo utilices si:**
 
-- You want to ping server (use `ping()`)
-- Need to test actual server responsiveness
-- Want to establish connection (use quick_connect())
+- quieres hacer ping al servidor (utiliza `ping()`);
+- necesitas comprobar que el servidor responde realmente;
+- quieres establecer una conexión (utiliza `quick_connect()`).
 
 ---
 
-## 🔗 Examples
+## 🔗 Ejemplos
 
-### Example 1: Basic Connection Check
+### Ejemplo 1: Comprobación básica de conexión
 
 ```python
+import asyncio
 from pymt5 import MT5Sugar, MT5Service, MT5Account
 
-# Create MT5Sugar instance
-account = MT5Account.create(
-    user=591129415,
-    password="your_password",
-    grpc_server="mt5.mrpc.pro:443"
-)
-service = MT5Service(account)
-sugar = MT5Sugar(service)
+async def main():
+    account = MT5Account.create(
+        user=591129415,
+        password="your_password",
+        grpc_server="mt5.mrpc.pro:443"
+    )
+    service = MT5Service(account)
+    sugar = MT5Sugar(service)
 
-# Check connection (no await needed - synchronous)
-if sugar.is_connected():
-    print("Connected to MT5 server")
-else:
-    print("Not connected")
+    # Establecer conexión antes de comprobar el canal
+    await sugar.quick_connect("FxPro-MT5 Demo")
 
-# Output:
-# Connected to MT5 server
+    # No hace falta await: is_connected() es síncrono
+    if sugar.is_connected():
+        print("El canal está listo para realizar llamadas")
+    else:
+        print("El canal no está listo")
+
+asyncio.run(main())
 ```
 
-### Example 2: Conditional Operations
+### Ejemplo 2: Operaciones condicionales
 
 ```python
 async def safe_get_balance():
@@ -132,18 +136,18 @@ async def safe_get_balance():
     service = MT5Service(account)
     sugar = MT5Sugar(service)
 
-    # Connect first
+    # Conectarse primero
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Check before operation
+    # Comprobar antes de realizar la operación
     if sugar.is_connected():
         balance = await sugar.get_balance()
         print(f"Balance: ${balance}")
     else:
-        print("Cannot get balance - not connected")
+        print("No se puede obtener el balance: no hay conexión")
 ```
 
-### Example 3: Connection Monitoring Loop
+### Ejemplo 3: Supervisar la conexión en un bucle
 
 ```python
 import asyncio
@@ -159,12 +163,12 @@ async def monitor_connection():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Monitor connection every 10 seconds
+    # Comprobar la conexión cada 10 segundos
     while True:
         if sugar.is_connected():
-            print("Connection OK")
+            print("Conexión correcta")
         else:
-            print("Connection lost - reconnecting...")
+            print("Se perdió la conexión; intentando reconectar...")
             await sugar.quick_connect("FxPro-MT5 Demo")
 
         await asyncio.sleep(10)
@@ -172,78 +176,78 @@ async def monitor_connection():
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-**Pitfall 1: Confusing with ping**
+**Error 1: Confundirlo con ping**
 ```python
-# is_connected() only checks channel state, not server health
+# is_connected() solo comprueba el estado del canal, no la disponibilidad del servidor
 if sugar.is_connected():
-    # Channel is open, but server might not respond
+    # El canal está abierto, pero es posible que el servidor no responda
     pass
 ```
 
-**Solution:** Use ping() for actual server health check
+**Solución:** utiliza `ping()` para comprobar que el servidor responde.
 ```python
-# Check channel state
+# Comprobar el estado del canal
 channel_ok = sugar.is_connected()
 
-# Check server responsiveness
+# Comprobar si responde el servidor
 server_ok = await sugar.ping()
 
 if channel_ok and server_ok:
-    print("Fully connected and responsive")
+    print("Conexión activa y servidor disponible")
 ```
 
-**Pitfall 2: Using await (it's synchronous)**
+**Error 2: Utilizar await (el método es síncrono)**
 ```python
-# ERROR: is_connected() is NOT async
+# ERROR: is_connected() no es asíncrono
 connected = await sugar.is_connected()  # SyntaxError
 ```
 
-**Solution:** Call without await
+**Solución:** llama al método sin `await`.
 ```python
-# Correct: synchronous call
+# Correcto: llamada síncrona
 connected = sugar.is_connected()
 ```
 
-**Pitfall 3: Assuming False means permanent failure**
+**Error 3: Suponer que False significa un fallo permanente**
 ```python
 if not sugar.is_connected():
-    print("Connection permanently lost")
-    # Not necessarily true - might just be initializing
+    print("La conexión se perdió definitivamente")
+    # No necesariamente: quizá todavía se está inicializando
 ```
 
-**Solution:** Combine with retry logic
+**Solución:** combínalo con una lógica de reintento.
 ```python
 if not sugar.is_connected():
-    print("Not connected - attempting to connect")
+    print("Sin conexión; intentando conectar")
     await sugar.quick_connect("FxPro-MT5 Demo")
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-**Tip 1: Quick pre-flight check**
+**Consejo 1: Comprobación rápida antes de empezar**
 ```python
-# Check before critical operations
+# Comprobar antes de operaciones críticas
 if not sugar.is_connected():
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-# Proceed with operations
+# Continuar con las operaciones
 balance = await sugar.get_balance()
 ```
 
-**Tip 2: Use in assertion for debugging**
+**Consejo 2: Utilizar una aserción para depurar**
 ```python
-# Ensure connection in tests
-assert sugar.is_connected(), "Must be connected before test"
+# Asegurarse de que hay conexión durante las pruebas
+assert sugar.is_connected(), "Debe haber conexión antes de la prueba"
 
-# Run test operations
+# Ejecutar las operaciones de prueba
 await sugar.buy_market(volume=0.01)
 ```
 
-**Tip 3: Log connection state changes**
+**Consejo 3: Registrar los cambios en el estado de conexión**
 ```python
 previous_state = sugar.is_connected()
 
@@ -252,9 +256,9 @@ while True:
 
     if current_state != previous_state:
         if current_state:
-            print("Connection restored")
+            print("Se restableció la conexión")
         else:
-            print("Connection lost")
+            print("Se perdió la conexión")
 
         previous_state = current_state
 
@@ -263,7 +267,8 @@ while True:
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [ping](ping.md) - Test server responsiveness
-- [quick_connect](quick_connect.md) - Connect to MT5 cluster
+- [ping](ping.md): comprobar si responde el servidor.
+- [quick_connect](quick_connect.md): conectarse al clúster MT5.
+

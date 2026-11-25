@@ -49,9 +49,9 @@ async def get_swap_info(account: MT5Account, symbol: str):
         market_info_pb2.SYMBOL_SWAP_SHORT
     )
 
-    print(f"Swap for {symbol}:")
-    print(f"  Long: {long_swap_data.value:.2f}")
-    print(f"  Short: {short_swap_data.value:.2f}")
+    print(f"Своп для {symbol}:")
+    print(f"  Лонг: {long_swap_data.value:.2f}")
+    print(f"  Шорт: {short_swap_data.value:.2f}")
 
     return {
         "long": long_swap_data.value,

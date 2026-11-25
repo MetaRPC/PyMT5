@@ -153,7 +153,7 @@ async def buy_with_pips():
         comment="1:2 risk/reward"
     )
 
-    print(f"BUY position opened: #{ticket}")
+    print(f"Позиция BUY открыта: #{ticket}")
     print(f"SL: 50 pips, TP: 100 pips (1:2 R/R)")
 
 # Вывод:
@@ -186,7 +186,7 @@ async def buy_with_prices():
         comment="Support/Resistance levels"
     )
 
-    print(f"BUY at {ask}")
+    print(f"BUY по {ask}")
     print(f"SL: 1.0800, TP: 1.0950")
 ```
 
@@ -221,9 +221,9 @@ async def fixed_risk_trade():
         comment=f"1% risk = ${risk_amount:.2f}"
     )
 
-    print(f"Position: #{ticket}")
-    print(f"Risk: ${risk_amount:.2f} (1% of ${balance})")
-    print(f"Volume: {volume:.2f} lots")
+    print(f"Позиция: #{ticket}")
+    print(f"Риск: ${risk_amount:.2f} (1% от ${balance})")
+    print(f"Объём: {volume:.2f} lots")
 ```
 
 ---
@@ -320,7 +320,7 @@ for symbol in ["EURUSD", "GBPUSD", "USDJPY"]:
         sl_pips=50,
         tp_pips=100
     )
-    print(f"{symbol} position: #{ticket}")
+    print(f"Позиция {symbol}: #{ticket}")
 ```
 
 **Совет 3: Рассчитывайте фактическую сумму риска**
@@ -332,7 +332,7 @@ volume = 0.1
 # Для EURUSD: 1 пункт ≈ $1 на 0.1 лота
 risk_dollars = sl_pips * (volume / 0.1) * 1
 
-print(f"Risk: ${risk_dollars} for {volume} lots with {sl_pips} pip SL")
+print(f"Риск: ${risk_dollars} для {volume} lots с SL {sl_pips} pip")
 
 if risk_dollars <= 100:  # проверка максимального риска
     ticket = await sugar.buy_market_with_sltp(

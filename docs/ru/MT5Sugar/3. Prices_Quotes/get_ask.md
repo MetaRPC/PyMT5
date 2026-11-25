@@ -79,7 +79,7 @@ MarketInfoService.SymbolInfoTick()
 
 ```python
 ask = await sugar.get_ask("EURUSD")
-print(f"Opening long at ASK: {ask:.5f}")
+print(f"Открытие длинной позиции по ASK: {ask:.5f}")
 
 ticket = await sugar.buy_market("EURUSD", 0.1)
 # Позиция открывается по цене ASK
@@ -97,7 +97,7 @@ spread = ask - bid
 print(f"BID:    {bid:.5f}")
 print(f"ASK:    {ask:.5f}")
 print(f"Spread: {spread:.5f}")
-print(f"Cost:   ASK + spread = {ask:.5f}")
+print(f"Стоимость:   ASK + spread = {ask:.5f}")
 ```
 
 ---
@@ -110,7 +110,7 @@ max_ask = 1.09000
 while True:
     ask = await sugar.get_ask("EURUSD")
     if ask <= max_ask:
-        print(f"Good price! ASK: {ask:.5f}")
+        print(f"Хорошая цена! ASK: {ask:.5f}")
         ticket = await sugar.buy_market("EURUSD", 0.1)
         break
     await asyncio.sleep(1)
@@ -166,7 +166,7 @@ ask = await sugar.get_ask("EURUSD")
 ask = await sugar.get_ask("EURUSD")
 bid = await sugar.get_bid("EURUSD")
 spread_pips = (ask - bid) * 10000
-print(f"Need {spread_pips:.1f} pips just to break even")
+print(f"Нужно {spread_pips:.1f} pips только чтобы выйти в безубыток")
 ```
 
 ---

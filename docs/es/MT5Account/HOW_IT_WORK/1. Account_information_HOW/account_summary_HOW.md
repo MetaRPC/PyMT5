@@ -1,18 +1,18 @@
-## account_summary — How it works
+## account_summary — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example demonstrates how to retrieve a **trading account summary** using the low-level asynchronous method `account_summary()`.
+Este ejemplo muestra cómo obtener **un resumen de la cuenta de trading** mediante el método asíncrono de bajo nivel `account_summary()`.
 
-Unlike `account_info_*` methods that return one specific value, `account_summary()` is used when you need **multiple related account parameters at once**.
+A diferencia de los métodos `account_info_*`, que devuelven un valor concreto, `account_summary()` se utiliza cuando se necesitan **varios parámetros relacionados de la cuenta a la vez**.
 
-The method executes **one request** and returns an object with pre-collected account state data.
+El método realiza **una solicitud** y devuelve un objeto con los datos recopilados del estado de la cuenta.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def account_summary(
@@ -21,70 +21,70 @@ async def account_summary(
 ):
 ```
 
-Key points:
+**Puntos clave:**
 
-* The method is asynchronous and must be called with `await`
-* Parameters `deadline` and `cancellation_event` control execution time
-* The method does not accept `property_id` because it returns **a set of values**, not a single field
+* El método es asíncrono y debe llamarse con `await`.
+* Los parámetros `deadline` y `cancellation_event` controlan el tiempo de ejecución de la llamada.
+* El método no acepta `property_id`, porque devuelve **un conjunto de valores**, no un solo campo.
 
 ---
 
-## 🧩 Code Example — Assessing Trading Risk
+## 🧩 Ejemplo de código — Evaluar el riesgo de trading
 
 ```python
 async def assess_trading_risk(account: MT5Account) -> str:
     summary = await account.account_summary()
 
-    # Calculate risk factors
+    # Calcular los factores de riesgo
     balance = summary.account_balance
     equity = summary.account_equity
     leverage = summary.account_leverage
 
-    # Risk score
+    # Calcular el nivel de riesgo
     if leverage > 200:
-        risk = "HIGH"
+        risk = "ALTO"
     elif leverage > 100:
-        risk = "MEDIUM"
+        risk = "MEDIO"
     else:
-        risk = "LOW"
+        risk = "BAJO"
 
-    # Check current losses
+    # Comprobar las pérdidas actuales
     if equity < balance * 0.9:
-        risk = "HIGH"
+        risk = "ALTO"
 
-    print(f"Risk Assessment: {risk}")
-    print(f"  Leverage: 1:{leverage}")
+    print(f"Evaluación del riesgo: {risk}")
+    print(f"  Apalancamiento: 1:{leverage}")
     print(f"  Balance: ${balance:.2f}")
-    print(f"  Equity: ${equity:.2f}")
+    print(f"  Capital: ${equity:.2f}")
 
     return risk
 ```
 
-In this example, `account_summary()` is used to retrieve the current account state and subsequently assess the trading risk level.
+En este ejemplo, `account_summary()` obtiene el estado actual de la cuenta, que luego se utiliza para evaluar el nivel de riesgo de trading.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Retrieving Account Summary Data
+### 1️⃣ Obtener el resumen de la cuenta
 
 ```python
 summary = await account.account_summary()
 ```
 
-At this step, one asynchronous call is executed.
+En este paso se realiza una llamada asíncrona.
 
-* The method requests the entire account state
-* The result is a `summary` object
-* No repeated API calls are required to read individual fields
+* El método solicita el estado completo de la cuenta.
+* El resultado es un objeto `summary`.
+* No hacen falta llamadas adicionales a la API para leer los distintos campos.
 
-After this line, all necessary data is already available locally.
+Después de esta línea, todos los datos necesarios están disponibles localmente.
 
 ---
 
-### 2️⃣ Extracting Values from Summary
+### 2️⃣ Extraer valores del resumen
 
 ```python
 balance = summary.account_balance
@@ -92,72 +92,73 @@ equity = summary.account_equity
 leverage = summary.account_leverage
 ```
 
-No server communication occurs here.
+En este punto no hay comunicación con el servidor.
 
-* `summary` is a regular Python object
-* Values are accessible as attributes
-* Reading fields is a local operation
+* `summary` es un objeto de Python.
+* Se accede a los valores mediante sus atributos.
+* La lectura de los campos se realiza localmente.
 
-Each line simply extracts the needed parameter from the already-retrieved account state snapshot.
+Cada línea extrae el parámetro necesario de la instantánea del estado de la cuenta ya obtenida.
 
 ---
 
-### 3️⃣ Initial Risk Assessment by Leverage
+### 3️⃣ Evaluación inicial del riesgo según el apalancamiento
 
 ```python
 if leverage > 200:
-    risk = "HIGH"
+    risk = "ALTO"
 elif leverage > 100:
-    risk = "MEDIUM"
+    risk = "MEDIO"
 else:
-    risk = "LOW"
+    risk = "BAJO"
 ```
 
-Application logic for risk assessment begins.
+Aquí comienza la lógica de la aplicación para evaluar el riesgo.
 
-* Only the leverage value is used
-* Threshold values are defined
-* A base risk level is selected
+* Solo se utiliza el valor del apalancamiento.
+* Se definen los umbrales.
+* Se asigna un nivel de riesgo inicial.
 
-These thresholds are part of user logic and are not related to API operation.
+Estos umbrales pertenecen a la lógica de la aplicación y no están relacionados con el funcionamiento de la API.
 
 ---
 
-### 4️⃣ Additional Check for Current Losses
+### 4️⃣ Comprobación adicional de las pérdidas actuales
 
 ```python
 if equity < balance * 0.9:
-    risk = "HIGH"
+    risk = "ALTO"
 ```
 
-A second check complements the initial assessment.
+Una segunda comprobación complementa la evaluación inicial.
 
-* Current equity is compared with balance
-* If losses exceed the specified threshold, risk is elevated
+* Se compara el capital actual con el balance.
+* Si las pérdidas superan el umbral indicado, se eleva el nivel de riesgo.
 
-Regular arithmetic comparison is used here without any special rules.
+Aquí se utiliza una comparación aritmética normal, sin reglas especiales.
 
 ---
 
-### 5️⃣ Output and Result Return
+### 5️⃣ Mostrar y devolver el resultado
 
 ```python
-print(f"Risk Assessment: {risk}")
+print(f"Evaluación del riesgo: {risk}")
 ...
 return risk
 ```
 
-At the end of the function:
+Al final de la función:
 
-* The final risk assessment is printed
-* A string value of the risk level is returned
+* se muestra la evaluación de riesgo final;
+* se devuelve una cadena con el nivel de riesgo.
 
-What to do with this result next is up to the calling code.
+El código que llama a esta función decide qué hacer después con el resultado.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `account_summary()` is used as a source of an **account state snapshot**.
+En este ejemplo, `account_summary()` se utiliza para obtener **una instantánea del estado de la cuenta**.
 
-One API call returns a set of related parameters, after which all analysis and decision-making logic executes locally, without additional server requests.
+Una llamada a la API devuelve un conjunto de parámetros relacionados. Después, el análisis y la toma de decisiones se realizan localmente, sin solicitudes adicionales al servidor.
+

@@ -1,16 +1,16 @@
-# Wait for Price Update (`wait_for_price`)
+# Consultar un precio con tiempo límite (`wait_for_price`)
 
-> **Sugar method:** Waits for valid price update with configurable timeout.
+> **Método Sugar:** solicita información de precio con un tiempo de espera configurable.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.wait_for_price(symbol: Optional[str] = None, timeout: float = 5.0)`
-* **Returns:** `PriceInfo` dataclass when price is received
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.wait_for_price(symbol: Optional[str] = None, timeout: float = 5.0)`
+* **Devuelve:** un dataclass `PriceInfo` si la solicitud responde dentro del tiempo límite.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def wait_for_price(
@@ -22,94 +22,91 @@ async def wait_for_price(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Parámetros de entrada
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Symbol name (uses default if not specified) |
-| `timeout` | `float` | No | `5.0` | Maximum wait time in seconds |
+| Parámetro | Tipo | Obligatorio | Valor predeterminado | Descripción |
+|-----------|------|-------------|----------------------|-------------|
+| `symbol` | `Optional[str]` | No | `None` | Nombre del símbolo; si se omite, se utiliza el valor predeterminado. |
+| `timeout` | `float` | No | `5.0` | Tiempo máximo de espera, en segundos. |
 
 ---
 
-## Return Value
+## Valor devuelto
 
-| Field | Type | Description |
+| Campo | Tipo | Descripción |
 |-------|------|-------------|
-| `symbol` | `str` | Symbol name |
-| `bid` | `float` | Current BID price (sell price) |
-| `ask` | `float` | Current ASK price (buy price) |
-| `spread` | `float` | Current spread (ask - bid) |
-| `time` | `datetime` | Price timestamp |
+| `symbol` | `str` | Nombre del símbolo. |
+| `bid` | `float` | Precio BID actual (precio de venta). |
+| `ask` | `float` | Precio ASK actual (precio de compra). |
+| `spread` | `float` | Spread actual (`ask - bid`). |
+| `time` | `datetime` | Marca de tiempo del precio. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-**What it does:**
+**Qué hace:**
 
-- Attempts to fetch price within timeout period
-- Uses asyncio.timeout for time-limited operation
-- Raises TimeoutError if no price received in time
-- Returns PriceInfo on success
+- Llama a `get_price_info()` dentro de un límite de tiempo `asyncio.timeout`.
+- Devuelve un `PriceInfo` si la llamada responde a tiempo.
+- Lanza `TimeoutError` si la llamada tarda más que el límite.
 
-**Key behaviors:**
+**Comportamiento:**
 
-- Raises `ValueError` if no symbol specified and no default set
-- Raises `TimeoutError` if timeout expires before price received
-- Default timeout is 5 seconds
-- Internally calls `get_price_info()`
+- Lanza `ValueError` si no se indica un símbolo ni hay uno predeterminado.
+- El tiempo límite predeterminado es de 5 segundos.
+- Es una consulta puntual; **no espera a que llegue un tick nuevo ni inicia un flujo de actualizaciones**.
+- Un timeout indica que la llamada no respondió a tiempo; no demuestra por sí solo que el mercado esté cerrado.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.wait_for_price()
-    ↓ wraps with timeout
+    ↓ aplica un tiempo límite
 MT5Sugar.get_price_info()
-    ↓ calls
+    ↓ llama a
 MT5Service.get_symbol_tick()
-    ↓ calls
+    ↓ llama a
 MT5Account.symbol_info_tick()
-    ↓ gRPC protobuf
+    ↓ protobuf por gRPC
 MarketInfoService.SymbolInfoTick()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**Call chain:**
+**Secuencia de llamadas:**
 
-1. Sugar wraps get_price_info() with asyncio.timeout context
-2. If price received within timeout, returns PriceInfo
-3. If timeout expires, raises TimeoutError with descriptive message
-4. Timeout mechanism prevents indefinite hanging
+1. Sugar ejecuta `get_price_info()` dentro de un contexto `asyncio.timeout`.
+2. Si la consulta responde dentro del tiempo límite, devuelve `PriceInfo`.
+3. Si se agota el tiempo, lanza `TimeoutError` con un mensaje descriptivo.
+4. El tiempo límite evita que la llamada espere indefinidamente.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:545`
-- Internal call to get_price_info: `src/pymt5/mt5_sugar.py:530`
+- Llamada interna a `get_price_info()`: `src/pymt5/mt5_sugar.py:530`
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Use `wait_for_price()` when:**
+**Utiliza `wait_for_price()` para:**
 
-- Starting up and need to ensure market connection
-- Validating symbol has live quotes
-- Need price with timeout guarantee
-- Building robust startup sequences
+- limitar el tiempo de espera de una consulta al precio;
+- comprobar que se puede obtener información de precio del símbolo;
+- controlar el tiempo de espera en la lógica de inicio de la aplicación.
 
-**Don't use when:**
+**Utiliza otro enfoque si:**
 
-- You know market is open (use `get_price_info()`)
-- Need streaming updates (use position profit streaming)
-- Timeout isn't important (use `get_price_info()`)
+- solo quieres consultar una instantánea y no necesitas un timeout: `get_price_info()`;
+- necesitas actualizaciones continuas: este método no es un flujo de ticks.
 
 ---
 
-## 🔗 Examples
+## 🔗 Ejemplos
 
-### Example 1: Safe Connection Startup
+### Ejemplo 1: Conectarse y consultar un precio con límite de tiempo
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -126,20 +123,17 @@ async def connect_and_validate():
     await sugar.quick_connect("YourBroker-Demo")
 
     try:
-        # Wait up to 10 seconds for valid price
+        # Esperar como máximo 10 segundos a que responda la consulta
         price = await sugar.wait_for_price(timeout=10.0)
-        print(f"Connection validated! BID: {price.bid}")
+        print(f"Consulta de precio correcta. BID: {price.bid}")
 
     except TimeoutError as e:
-        print(f"Failed to get price: {e}")
+        print(f"La consulta de precio superó el tiempo límite: {e}")
+    finally:
         await sugar.disconnect()
-        return
-
-    # Continue with trading logic
-    await sugar.disconnect()
 ```
 
-### Example 2: Multiple Symbol Validation
+### Ejemplo 2: Consultar varios símbolos
 
 ```python
 async def validate_symbols():
@@ -158,15 +152,15 @@ async def validate_symbols():
     for symbol in symbols:
         try:
             price = await sugar.wait_for_price(symbol, timeout=3.0)
-            print(f"{symbol}: OK (BID: {price.bid})")
+            print(f"{symbol}: consulta correcta (BID: {price.bid})")
 
         except TimeoutError:
-            print(f"{symbol}: No quotes available")
+            print(f"{symbol}: no se recibió respuesta a tiempo")
 
     await sugar.disconnect()
 ```
 
-### Example 3: Retry with Exponential Backoff
+### Ejemplo 3: Reintentar con espera progresiva
 
 ```python
 import asyncio
@@ -188,120 +182,114 @@ async def get_price_with_retry():
     for attempt in range(max_attempts):
         try:
             price = await sugar.wait_for_price(timeout=timeout)
-            print(f"Success on attempt {attempt + 1}")
+            print(f"Consulta correcta en el intento {attempt + 1}")
             print(f"BID: {price.bid}, ASK: {price.ask}")
             break
 
         except TimeoutError:
-            print(f"Attempt {attempt + 1} failed, retrying...")
-            timeout *= 2  # Exponential backoff
+            print(f"Falló el intento {attempt + 1}; se volverá a intentar...")
+            timeout *= 2  # Aumentar progresivamente el tiempo límite
 
             if attempt == max_attempts - 1:
-                print("All attempts failed")
+                print("Fallaron todos los intentos")
 
     await sugar.disconnect()
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-**Pitfall 1: Too short timeout**
+**Error 1: Tiempo límite demasiado corto**
 ```python
-# ERROR: Timeout too short for slow connections
+# ERROR: el tiempo límite puede ser demasiado corto en una conexión lenta
 try:
     price = await sugar.wait_for_price(timeout=0.1)
 except TimeoutError:
-    # Fails even with valid connection
+    # La llamada puede tardar más de 0,1 segundos
     pass
 ```
 
-**Solution:** Use reasonable timeout (5-10 seconds)
+**Solución:** utiliza un tiempo razonable (por ejemplo, 5-10 segundos).
 ```python
-# Give enough time for network and terminal
 price = await sugar.wait_for_price(timeout=10.0)
 ```
 
-**Pitfall 2: Using during market close**
+**Error 2: Interpretar el timeout como prueba de que el mercado está cerrado**
 ```python
-# Market closed, will always timeout
 try:
     price = await sugar.wait_for_price("EURUSD", timeout=5.0)
 except TimeoutError:
-    # Expected during weekends/holidays
+    # El timeout por sí solo no demuestra que el mercado esté cerrado
     pass
 ```
 
-**Solution:** Check market hours first or handle timeout gracefully
+**Solución:** gestiona el timeout como un fallo de respuesta y comprueba por separado el horario del mercado si es necesario.
 ```python
 try:
     price = await sugar.wait_for_price(timeout=5.0)
 except TimeoutError:
-    print("Market may be closed or symbol unavailable")
+    print("No se recibió respuesta de precio dentro del tiempo límite")
 ```
 
-**Pitfall 3: Not handling TimeoutError**
+**Error 3: No gestionar TimeoutError**
 ```python
-# ERROR: Unhandled exception crashes program
-price = await sugar.wait_for_price(timeout=3.0)  # May raise!
+# INCORRECTO: una excepción no gestionada puede detener el programa
+price = await sugar.wait_for_price(timeout=3.0)
 ```
 
-**Solution:** Always wrap in try-except
+**Solución:** envuelve la llamada en `try/except`.
 ```python
 try:
     price = await sugar.wait_for_price(timeout=3.0)
 except TimeoutError as e:
-    # Handle timeout gracefully
-    logger.error(f"Price timeout: {e}")
+    logger.error(f"Se agotó el tiempo de espera del precio: {e}")
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-**Tip 1: Validate connection after connect**
+**Consejo 1: Comprobar que la consulta funciona después de conectarse**
 ```python
 await sugar.quick_connect("YourBroker-Demo")
 
-# Ensure connection is fully operational
 try:
     await sugar.wait_for_price(timeout=10.0)
-    print("Connection ready")
+    print("La consulta de precio respondió")
 except TimeoutError:
-    print("Connection established but no market data")
+    print("La conexión se estableció, pero la consulta de precio no respondió a tiempo")
 ```
 
-**Tip 2: Use for market hours detection**
+**Consejo 2: Interpretar correctamente el resultado**
 ```python
-# Quick market availability check
 try:
     await sugar.wait_for_price(timeout=2.0)
-    market_open = True
+    request_responded = True
 except TimeoutError:
-    market_open = False
+    request_responded = False
 
-print(f"Market {'open' if market_open else 'closed'}")
+print(f"¿Respondió la consulta?: {request_responded}")
 ```
 
-**Tip 3: Combine with symbol selection**
+**Consejo 3: Combinarlo con la selección del símbolo**
 ```python
-# Ensure symbol is selected and has quotes
+# Seleccionar el símbolo antes de consultar su precio
 symbol = "EURUSD"
 await sugar._service.symbol_select(symbol, True)
 
-# Wait for price to confirm selection worked
 try:
     price = await sugar.wait_for_price(symbol, timeout=5.0)
-    print(f"{symbol} selected and receiving quotes")
+    print(f"La consulta de {symbol} respondió; BID: {price.bid}")
 except TimeoutError:
-    print(f"{symbol} selection failed or no quotes")
+    print(f"No se recibió respuesta de precio para {symbol} a tiempo")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_price_info](get_price_info.md) - Get price without timeout
-- [get_bid](get_bid.md) - Get only BID price
-- [get_ask](get_ask.md) - Get only ASK price
-- [get_spread](get_spread.md) - Get only spread
+- [get_price_info](get_price_info.md): obtener una instantánea de precio sin tiempo límite.
+- [get_bid](get_bid.md): obtener solo el precio BID.
+- [get_ask](get_ask.md): obtener solo el precio ASK.
+- [get_spread](get_spread.md): obtener solo el spread.

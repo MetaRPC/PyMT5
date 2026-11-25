@@ -121,9 +121,9 @@ async def test_connection():
     responsive = await sugar.ping()
 
     if responsive:
-        print("Server is responsive")
+        print("Сервер отвечает")
     else:
-        print("Server not responding")
+        print("Сервер не отвечает")
 
 # Вывод:
 # Server is responsive
@@ -147,9 +147,9 @@ async def quick_ping():
     responsive = await sugar.ping(timeout=2.0)
 
     if responsive:
-        print("Server responded within 2 seconds")
+        print("Сервер ответил в течение 2 секунд")
     else:
-        print("Server slow or unresponsive")
+        print("Сервер медленный или не отвечает")
 ```
 
 ### Пример 3: Монитор работоспособности подключения
@@ -177,14 +177,14 @@ async def health_monitor():
         server_ok = await sugar.ping(timeout=3.0)
 
         if channel_ok and server_ok:
-            print("Health: OK")
+            print("Состояние: OK")
             consecutive_failures = 0
         else:
             consecutive_failures += 1
-            print(f"Health: FAIL ({consecutive_failures}/{max_failures})")
+            print(f"Состояние: СБОЙ ({consecutive_failures}/{max_failures})")
 
             if consecutive_failures >= max_failures:
-                print("Reconnecting...")
+                print("Переподключение...")
                 await sugar.quick_connect("FxPro-MT5 Demo")
                 consecutive_failures = 0
 
@@ -238,11 +238,11 @@ if not await sugar.ping():
 **Решение:** Реализуйте логику восстановления
 ```python
 if not await sugar.ping():
-    print("Ping failed - attempting reconnect")
+    print("Пинг не удался - попытка переподключения")
     try:
         await sugar.quick_connect("FxPro-MT5 Demo")
     except Exception as e:
-        print(f"Reconnect failed: {e}")
+        print(f"Переподключение не удалось: {e}")
 ```
 
 ---
@@ -289,9 +289,9 @@ async def ping_with_latency(sugar):
     latency = (time.time() - start) * 1000  # ms
 
     if responsive:
-        print(f"Ping: {latency:.1f}ms")
+        print(f"Пинг: {latency:.1f}ms")
     else:
-        print("Ping: timeout")
+        print("Пинг: таймаут")
 
     return responsive
 ```

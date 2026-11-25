@@ -199,7 +199,7 @@ import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 # Получить количество знаков символа
 digits_data = await account.symbol_info_integer("EURUSD", market_info_pb2.SYMBOL_DIGITS)
-print(f"Digits: {digits_data.value}")
+print(f"Знаков: {digits_data.value}")
 
 # Проверить спред
 spread_data = await account.symbol_info_integer("EURUSD", market_info_pb2.SYMBOL_SPREAD)
@@ -232,7 +232,7 @@ result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_DIGITS
 )
-print(f"Digits: {result.value}")  # Вывод: Digits: 5
+print(f"Знаков: {result.value}")  # Вывод: Digits: 5
 
 # Получить спред в пунктах
 spread_result = await account.symbol_info_integer(
@@ -253,9 +253,9 @@ result = await account.symbol_info_integer(
 )
 
 if result.value:
-    print("Symbol is in MarketWatch")
+    print("Символ есть в MarketWatch")
 else:
-    print("Symbol is NOT in MarketWatch")
+    print("Символа НЕТ в MarketWatch")
 ```
 
 ### 3) Получить торговый режим
@@ -278,7 +278,7 @@ trade_modes = {
 }
 
 mode_name = trade_modes.get(result.value, "UNKNOWN")
-print(f"Trade mode: {mode_name} (value: {result.value})")
+print(f"Режим торговли: {mode_name} (значение: {result.value})")
 ```
 
 ### 4) Получить временную метку последней котировки
@@ -295,7 +295,7 @@ result = await account.symbol_info_integer(
 
 # Преобразовать в datetime
 quote_time = datetime.utcfromtimestamp(result.value)
-print(f"Last quote time: {quote_time}")
+print(f"Время последней котировки: {quote_time}")
 
 # Или получить временную метку в миллисекундах
 result_msc = await account.symbol_info_integer(
@@ -303,7 +303,7 @@ result_msc = await account.symbol_info_integer(
     property=market_info_pb2.SYMBOL_TIME_MSC
 )
 quote_time_msc = datetime.utcfromtimestamp(result_msc.value / 1000)
-print(f"Last quote time (ms precision): {quote_time_msc}")
+print(f"Время последней котировки (точность до мс): {quote_time_msc}")
 ```
 
 ### 5) Проверить уровень стопов перед размещением ордера
@@ -317,8 +317,8 @@ result = await account.symbol_info_integer(
 )
 
 stops_level = result.value
-print(f"Minimum stops level: {stops_level} points")
-print(f"SL/TP must be at least {stops_level} points away from current price")
+print(f"Минимальный уровень стопов: {stops_level} points")
+print(f"SL/TP должны быть не менее {stops_level} points от текущей цены")
 ```
 
 ### 6) Получить уровень заморозки
@@ -333,10 +333,10 @@ result = await account.symbol_info_integer(
 
 freeze_level = result.value
 if freeze_level > 0:
-    print(f"Freeze level: {freeze_level} points")
-    print(f"Orders cannot be modified when price is within {freeze_level} points")
+    print(f"Уровень заморозки: {freeze_level} points")
+    print(f"Ордера нельзя изменять, когда цена в пределах {freeze_level} points")
 else:
-    print("No freeze level set")
+    print("Уровень заморозки не задан")
 ```
 
 ### 7) Проверить разрешённые типы ордеров
@@ -354,13 +354,13 @@ order_flags = result.value
 
 # Проверить конкретные типы ордеров (пример значений флагов)
 if order_flags & 1:
-    print("Market orders allowed")
+    print("Рыночные ордера разрешены")
 if order_flags & 2:
-    print("Limit orders allowed")
+    print("Лимитные ордера разрешены")
 if order_flags & 4:
-    print("Stop orders allowed")
+    print("Стоп-ордера разрешены")
 if order_flags & 8:
-    print("Stop Limit orders allowed")
+    print("Стоп-лимитные ордера разрешены")
 ```
 
 ---

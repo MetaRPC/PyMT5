@@ -117,9 +117,9 @@ async def main():
 
     if data.exists:
         symbol_type = "custom" if data.is_custom else "standard"
-        print(f"[OK] EURUSD exists ({symbol_type})")
+        print(f"[OK] EURUSD существует ({symbol_type})")
     else:
-        print("[ERROR] EURUSD does not exist")
+        print("[ERROR] EURUSD не существует")
 ```
 
 ### 2) Проверить символ перед торговлей
@@ -130,10 +130,10 @@ async def validate_symbol(account: MT5Account, symbol: str) -> bool:
     data = await account.symbol_exist(symbol=symbol)
 
     if not data.exists:
-        print(f"[ERROR] Symbol {symbol} does not exist")
+        print(f"[ERROR] Символ {symbol} не существует")
         return False
 
-    print(f"[OK] Symbol {symbol} validated")
+    print(f"[OK] Символ {symbol} проверен")
     return True
 
 # Использование:
@@ -180,7 +180,7 @@ async def filter_valid_symbols(
         if data.exists:
             valid_symbols.append(symbol)
 
-    print(f"[OK] {len(valid_symbols)} of {len(symbols)} symbols are valid")
+    print(f"[OK] Допустимо {len(valid_symbols)} из {len(symbols)} символов")
     return valid_symbols
 
 # Использование:
@@ -201,7 +201,7 @@ async def get_symbol_type(account: MT5Account, symbol: str) -> str:
 
 # Использование:
 symbol_type = await get_symbol_type(account, "EURUSD")
-print(f"EURUSD type: {symbol_type}")
+print(f"Тип EURUSD: {symbol_type}")
 ```
 
 ---

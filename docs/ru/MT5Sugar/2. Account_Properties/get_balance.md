@@ -88,7 +88,7 @@ AccountHelperService.AccountSummary()
 
 ```python
 balance = await sugar.get_balance()
-print(f"Balance: ${balance:.2f}")
+print(f"Баланс: ${balance:.2f}")
 # Вывод: Balance: $10000.00
 ```
 
@@ -100,10 +100,10 @@ print(f"Balance: ${balance:.2f}")
 balance = await sugar.get_balance()
 
 if balance < 1000:
-    print("Insufficient balance for trading")
+    print("Недостаточно средств для торговли")
     return
 
-print("Balance sufficient - proceeding with trade")
+print("Баланса достаточно - продолжаем сделку")
 ```
 
 ---
@@ -116,12 +116,12 @@ risk_percent = 2.0
 
 risk_amount = balance * risk_percent / 100.0
 
-print(f"Balance:     ${balance:.2f}")
-print(f"Risk (2%):   ${risk_amount:.2f}")
+print(f"Баланс:     ${balance:.2f}")
+print(f"Риск (2%):   ${risk_amount:.2f}")
 
 # Лучше: используйте calculate_position_size()
 lot_size = await sugar.calculate_position_size("EURUSD", risk_percent, 50)
-print(f"Lot size:    {lot_size:.2f}")
+print(f"Размер лота:    {lot_size:.2f}")
 ```
 
 ---

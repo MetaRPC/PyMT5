@@ -51,7 +51,7 @@ days = {
     market_info_pb2.SATURDAY: "Saturday"
 }
 
-print("EURUSD Quote Sessions:")
+print("Котировочные сессии EURUSD:")
 for day_enum, day_name in days.items():
     try:
         session = await account.symbol_info_session_quote(
@@ -67,7 +67,7 @@ for day_enum, day_name in days.items():
 
         print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
     except Exception:
-        print(f"  {day_name:10s} No session")
+        print(f"  {day_name:10s} Нет сессии")
 ```
 
 В этом примере для каждого дня недели запрашивается **первая сессия котировок (`session_index = 0`)**.
@@ -154,7 +154,7 @@ print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_m
 
 ```python
 except Exception:
-    print(f"  {day_name:10s} No session")
+    print(f"  {day_name:10s} Нет сессии")
 ```
 
 Если у данного дня нет сессии котировок с индексом `0`:

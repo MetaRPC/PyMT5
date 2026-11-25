@@ -44,7 +44,7 @@ async def validate_account_for_trading(account: MT5Account) -> bool:
     )
 
     if not trade_allowed:
-        print("[ERROR] Trading is disabled on this account")
+        print("[ERROR] Торговля отключена на этом счёте")
         return False
 
     # Проверка: корректно ли настроено кредитное плечо
@@ -54,10 +54,10 @@ async def validate_account_for_trading(account: MT5Account) -> bool:
     )
 
     if leverage < 1:
-        print("[ERROR] Invalid leverage setting")
+        print("[ERROR] Недопустимая настройка плеча")
         return False
 
-    print(f"[OK] Account ready to trade (Leverage: 1:{leverage})")
+    print(f"[OK] Счёт готов к торговле (Плечо: 1:{leverage})")
     return True
 ```
 
@@ -96,7 +96,7 @@ trade_allowed = await account.account_info_integer(
 
 ```python
 if not trade_allowed:
-    print("[ERROR] Trading is disabled on this account")
+    print("[ERROR] Торговля отключена на этом счёте")
     return False
 ```
 
@@ -132,7 +132,7 @@ leverage = await account.account_info_integer(
 
 ```python
 if leverage < 1:
-    print("[ERROR] Invalid leverage setting")
+    print("[ERROR] Недопустимая настройка плеча")
     return False
 ```
 

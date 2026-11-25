@@ -1,307 +1,211 @@
-# User Code Sandbox Guide
+# Guía del sandbox UserCode
 
-## What is this?
+## ¿Qué es?
 
-This is **your sandbox** for writing custom MT5 trading code in Python. Connection setup is already done - you only need to add your trading logic!
+Es el espacio para escribir código personalizado de trading MT5 en Python. La conexión se configura de antemano; aquí puedes añadir tu lógica.
 
-## 🏁 Quick Start
+## 🏁 Inicio rápido
 
-1. **Case already active in main.py**
-   - Open `examples/main.py`
-   - Case "17" for user code sandbox is ready to use
+1. Abre `examples/main.py`; el caso **17** corresponde al sandbox de código de usuario.
+2. Edita `examples/5_usercode/17_usercode.py` y escribe tu código o activa ejemplos quitando el carácter `#`.
+3. Ejecuta:
 
-2. **Open `examples/5_usercode/17_usercode.py`**
-   - Write your code or uncomment examples
+```bash
+cd examples
+python main.py usercode
+```
 
-3. **Run:**
-   ```bash
-   cd examples
-   python main.py usercode
-   ```
+## Cómo usarlo
 
-That's it! Your code will execute with full MT5 connection.
+### Opción 1: activar un ejemplo
 
-## How to use
-
-### Option 1: Uncomment examples
-
-The file contains 5 ready-to-use examples:
+El archivo incluye ejemplos. Para activar uno, elimina `#` al principio de sus líneas:
 
 ```python
-# Example 1: Get account balance (Sugar - easiest)
+# Saldo de la cuenta con Sugar
 # balance = await sugar.get_balance()
 # print(f"Balance: {balance:.2f}")
 ```
 
-Just remove `#` to activate!
+### Opción 2: escribir tu propio código
 
-### Option 2: Write your own code
-
-Add your logic between the markers:
+Añade la lógica entre los marcadores del archivo:
 
 ```python
 # =================================================================
-# YOUR CODE HERE
+# TU CÓDIGO VA AQUÍ
 # =================================================================
 
-# Your trading strategy here...
-
-# TODO: Write your trading logic here
+# Escribe aquí la estrategia de trading.
 ```
 
-## Available commands
-
-Run your code with:
+## Comandos disponibles
 
 ```bash
-# From examples directory
+# Desde el directorio examples
 python main.py usercode
 python main.py 17
 python main.py user
 python main.py sandbox
 ```
 
-## What's already configured
+## Qué está configurado
 
-+ **Connection** - MT5 terminal connected via gRPC
+- **Conexión:** terminal MT5 conectado mediante gRPC.
+- **Configuración:** cargada desde `examples/0_common/settings.json`.
+- **`account`:** cliente gRPC de bajo nivel (`MT5Account`).
+- **`service`:** envoltura de nivel intermedio (`MT5Service`).
+- **`sugar`:** API de alto nivel (`MT5Sugar`).
+- **`async/await`:** todos los métodos son asíncronos.
 
-+ **Configuration** - Loaded from `examples/0_common/settings.json`
+## 🧩 ¿Puedo combinar niveles de API?
 
-+ **account** - Low-level gRPC client (MT5Account)
-
-+ **service** - Mid-level wrapper (MT5Service)
-
-+ **sugar** - High-level Sugar API (MT5Sugar)
-
-+ **async/await** - All methods are asynchronous
-
-## 🧩 Can I mix API levels?
-
-**Yes!** You can use all three levels in the same file:
+Sí. Puedes usar los tres niveles en el mismo archivo:
 
 ```python
-# Low-level (direct gRPC protobuf)
+# Bajo nivel: cliente gRPC
 summary = await account.account_summary()
-balance_pb = summary.account_balance
+balance_account = summary.account_balance
 
-# Mid-level (MT5Service)
+# Nivel intermedio: MT5Service
 account_info = await service.get_account_summary()
-balance_svc = account_info.balance
+balance_service = account_info.balance
 
-# High-level (MT5Sugar)
+# Alto nivel: MT5Sugar
 balance_sugar = await sugar.get_balance()
 ```
 
-All three variables are available simultaneously:
+Las variables están disponibles al mismo tiempo:
 
-- `account` - for full control (gRPC protobuf)
-- `service` - for convenient methods (Service layer)
-- `sugar` - for simplest usage (Sugar API)
+- `account`: control directo mediante gRPC/protobuf.
+- `service`: métodos de conveniencia de MT5Service.
+- `sugar`: métodos simplificados de MT5Sugar.
 
-## Quick reference
+## Referencia rápida
 
-### Get account information
+### Consultar datos de la cuenta
 
 ```python
-# Sugar API (easiest)
+# Sugar
 balance = await sugar.get_balance()
-print(f"Balance: {balance:.2f}")
 
-# Service API (more details)
+# Service
 account_info = await service.get_account_summary()
 print(f"Balance: {account_info.balance:.2f} {account_info.currency}")
-print(f"Equity:  {account_info.equity:.2f}")
+print(f"Equity: {account_info.equity:.2f}")
 
-# Account API (full control)
+# Account
 summary = await account.account_summary()
 print(f"Balance: {summary.account_balance:.2f}")
 ```
 
-### Get current price
+### Consultar el precio actual
 
 ```python
-# Sugar API
 bid = await sugar.get_bid("EURUSD")
 ask = await sugar.get_ask("EURUSD")
-print(f"EURUSD: Bid={bid:.5f}, Ask={ask:.5f}")
+print(f"EURUSD: BID={bid:.5f}, ASK={ask:.5f}")
 
-# Service API
 tick = await service.get_symbol_tick("EURUSD")
-print(f"EURUSD Bid: {tick.bid:.5f}, Ask: {tick.ask:.5f}")
+print(f"EURUSD BID: {tick.bid:.5f}, ASK: {tick.ask:.5f}")
 ```
 
-### Open market order
+### Abrir una orden de mercado
 
 ```python
-# Sugar API (easiest)
 try:
     ticket = await sugar.buy_market("EURUSD", 0.01)
-    print(f"Order opened: #{ticket}")
+    print(f"Orden abierta: #{ticket}")
 except Exception as e:
-    print(f"Order failed: {e}")
+    print(f"Falló la orden: {e}")
 
-# With SL/TP in pips
-ticket = await sugar.buy_market_with_pips("EURUSD", 0.01, sl_pips=20, tp_pips=30)
-
-# Calculate position size based on risk (2% with 50 pip SL)
-lot_size = await sugar.calculate_position_size("EURUSD", risk_percent=2.0, sl_pips=50)
-ticket = await sugar.buy_market_with_pips("EURUSD", lot_size, sl_pips=50, tp_pips=100)
+# BUY con SL/TP en pips
+ticket = await sugar.buy_market_with_sltp(
+    "EURUSD", 0.01, sl_pips=20, tp_pips=30
+)
 ```
 
-### Place pending order
+### Estimar volumen según riesgo
 
 ```python
-# Buy Limit with absolute price and SL/TP in pips
-ticket = await sugar.buy_limit_with_sltp("EURUSD", 0.01, price=1.0850,
-                                          sl_pips=20, tp_pips=30)
+volume = await sugar.calculate_position_size(
+    "EURUSD", risk_percent=1.0, sl_pips=50
+)
+print(f"Volumen estimado: {volume:.2f} lotes")
+```
 
-# Buy Stop with absolute price
+El método de cálculo es una estimación; valida el riesgo monetario para el símbolo y la divisa de la cuenta antes de operar.
+
+### Colocar órdenes pendientes
+
+```python
+ticket = await sugar.buy_limit_with_sltp(
+    "EURUSD", 0.01, price=1.0850, sl_pips=20, tp_pips=30
+)
+
 ticket = await sugar.buy_stop("EURUSD", 0.01, price=1.0950)
 
-# Sell Limit with absolute price and SL/TP
-ticket = await sugar.sell_limit_with_sltp("EURUSD", 0.01, price=1.1050,
-                                           sl=1.1070, tp=1.1030)
+ticket = await sugar.sell_limit_with_sltp(
+    "EURUSD", 0.01, price=1.1050, sl=1.1070, tp=1.1030
+)
 ```
 
-### Get open positions
+### Consultar posiciones abiertas
 
 ```python
-# Sugar API
 positions = await sugar.get_open_positions()
-print(f"Open positions: {len(positions)}")
+print(f"Posiciones abiertas: {len(positions)}")
 for pos in positions:
-    print(f"  #{pos.ticket} {pos.symbol} {pos.volume:.2f} lot, "
-          f"Profit: {pos.profit:.2f}")
+    print(f"#{pos.ticket} {pos.symbol} {pos.volume:.2f} lotes, P/L: {pos.profit:.2f}")
 
-# Service API with filters
 opened_data = await service.get_opened_orders()
-positions = opened_data.position_infos
+positions_from_service = opened_data.position_infos
 ```
 
-### Close positions
+### Cerrar posiciones
 
 ```python
-# Close specific position
-await sugar.close_position(ticket)
-
-# Close all positions for symbol
-await sugar.close_all_positions("EURUSD")
-
-# Close all positions (all symbols)
-await sugar.close_all_positions()
+await sugar.close_position(ticket)                  # Cierra por ticket
+await sugar.close_all_positions("EURUSD")          # Cierra por símbolo
+await sugar.close_all_positions()                   # Cierra todas
 ```
 
-### Modify position
+### Modificar una posición
 
 ```python
-# Modify SL/TP
 await sugar.modify_position_sltp(ticket, sl=1.0850, tp=1.0950)
-
-# Modify only Stop Loss
 await sugar.modify_position_sl(ticket, sl=1.0850)
-
-# Modify only Take Profit
 await sugar.modify_position_tp(ticket, tp=1.0950)
 ```
 
-### Calculate position size
+---
+
+## Códigos de retorno (`RetCodes`)
+
+Comprueba siempre el resultado de las operaciones de trading. En MT5Service puedes revisar `returned_code`; los métodos Sugar pueden devolver un ticket, `False` o una excepción, según el método.
 
 ```python
-# Calculate position size based on risk
-volume = await sugar.calculate_position_size("EURUSD", risk_percent=2.0, sl_pips=20)
-print(f"Volume for 2% risk with 20 pip SL: {volume:.2f} lot")
-
-# Then use calculated volume
-ticket = await sugar.buy_market("EURUSD", volume)
-```
-
-## Return Codes (RetCodes)
-
-**Always check returned_code after trading operations!**
-
-```python
-from MetaRpcMT5.mt5_term_api_trading_helper_pb2 import OrderSendRequest
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as pb_trading
+from MetaRpcMT5.mt5_term_api_trading_helper_pb2 import OrderSendRequest
 
-# Build request
 request = OrderSendRequest(
     symbol="EURUSD",
     volume=0.01,
-    operation=pb_trading.TMT5_ORDER_TYPE_BUY,
-    price=0.0,  # Market order (price will be filled by broker)
-    # ... other fields
+    operation=pb_trading.TMT5_ENUM_ORDER_TYPE.TMT5_ORDER_TYPE_BUY,
 )
-
 result = await service.place_order(request)
 
-# Check RetCode
-if result.returned_code == 10009:  # Success for market orders
-    print(f"[OK] Order opened: #{result.order}")
-elif result.returned_code == 10008:  # Success for pending orders
-    print(f"[OK] Pending order placed: #{result.order}")
+if result.returned_code == 10009:
+    print(f"Orden completada: #{result.order}")
 else:
-    print(f"[X] Order failed: {result.comment} (code {result.returned_code})")
+    print(f"La orden no se completó: {result.comment} ({result.returned_code})")
 ```
 
-**Common RetCodes:**
+Comprueba la firma de `OrderSendRequest` y los nombres de campos en la versión instalada. Consulta [la referencia de códigos de retorno](RETURN_CODES_REFERENCE.md).
 
-- `10009` - Market order executed successfully
-- `10008` - Pending order placed successfully
-- `10019` - Insufficient money (insufficient margin)
-- `10016` - Invalid stops (SL/TP too close to price)
-- `10018` - Market closed
+## 🔑 Configuración
 
-Full list: [RETURN_CODES_REFERENCE.md](RETURN_CODES_REFERENCE.md)
-
-## ℹ️ Error handling
-
-PyMT5 uses Python exceptions for error handling:
-
-### 1. Connection/Network errors
-
-```python
-try:
-    result = await service.place_order(request)
-except Exception as e:
-    print(f"Connection or network error: {e}")
-    return
-```
-
-### 2. Trading operation errors (RetCode)
-
-```python
-result = await service.place_order(request)
-if result.returned_code != 10009:
-    print(f"Trade rejected: {result.comment}")
-```
-
-**Always check BOTH!**
-
-### Recommended pattern:
-
-```python
-try:
-    result = await service.place_order(request)
-
-    if result.returned_code == 10009:
-        print(f"[OK] Success: Order #{result.order}")
-    else:
-        print(f"[X] Failed: {result.comment} (code: {result.returned_code})")
-
-except Exception as e:
-    print(f"[X] Error: {e}")
-```
-
-## 📝 Documentation
-
-- [MT5Account Master Overview](../MT5Account/MT5Account.Master.Overview.md) - Complete API reference (43 methods)
-- [MT5Service Overview](../MT5Service/MT5Service.Overview.md) - Mid-level wrapper (37 methods)
-- [MT5Sugar Master Overview](../MT5Sugar/MT5Sugar.Master.Overview.md) - High-level Sugar API (62 methods + 7 properties)
-- [ENUMS Usage Reference](ENUMS_USAGE_REFERENCE.md) - All ENUMs in one place
-
-## 🔑 Configuration
-
-Configuration is read from `examples/0_common/settings.json` by `load_settings()` — that is the only config the examples use (there is no `.env` layer).
+Los ejemplos leen `examples/0_common/settings.json` mediante `load_settings()`; no usan una capa `.env` propia.
 
 ```json
 {
@@ -315,133 +219,102 @@ Configuration is read from `examples/0_common/settings.json` by `load_settings()
 }
 ```
 
-Required: `user`, `password`, `grpc_server`, `mt_cluster`, `test_symbol`. `api_key` is optional — it falls back to the `MRPC_API_KEY` environment variable, then to `"TRIAL"`.
+Campos obligatorios: `user`, `password`, `grpc_server`, `mt_cluster` y `test_symbol`. `api_key` es opcional: se toma de la variable de entorno `MRPC_API_KEY` y, si no está definida, usa `TRIAL`.
 
-See [`demo_helpers.py`](https://github.com/MetaRPC/PyMT5/blob/main/examples/0_common/demo_helpers.py) for the loader.
+Consulta [`demo_helpers.py`](https://github.com/MetaRPC/PyMT5/blob/main/examples/0_common/demo_helpers.py) para ver cómo se carga la configuración.
 
-## Tips
+## Consejos
 
-1. **Start simple** - Uncomment one example at a time
+1. Activa un ejemplo cada vez para entender qué hace.
+2. Empieza con métodos Sugar; verifica que existan en la versión instalada.
+3. Comprueba el resultado de trading (`returned_code`, booleano o excepción, según la capa).
+4. Prueba con una cuenta demo.
+5. Consulta [la referencia de RetCodes](RETURN_CODES_REFERENCE.md).
+6. Usa `await`: la API es asíncrona.
+7. Aprovecha las anotaciones de tipo y el autocompletado del IDE.
+8. Explora `examples/` para ver demos funcionales.
 
-2. **Use Sugar API** - Methods like `buy_market_with_pips()` and 
-`calculate_position_size()` are easier than low-level
+## Errores frecuentes
 
-3. **Check returned_code** - Always validate trading operations (10009 = success)
+### Olvidar `await`
 
-4. **Test on demo** - Make sure you're using demo account first!
-
-5. **Read documentation** - [RETURN_CODES_REFERENCE.md](RETURN_CODES_REFERENCE.md) explains all error codes
-
-6. **Use async/await** - All methods are asynchronous
-
-7. **Type hints** - Use IDE autocomplete for better development experience
-
-8. **Check examples** - See `examples/` folder for 15+ working examples
-
-## Common mistakes
-
-[X] **Forgot to use await**
-```python
-balance = sugar.get_balance()  # DON'T forget await!
-```
-
-[+] **Always use await**
 ```python
 balance = await sugar.get_balance()
 ```
 
-[X] **Not checking exceptions**
-```python
-ticket = await sugar.buy_market("EURUSD", 0.01)  # No try/except!
-```
+### No gestionar errores
 
-[+] **Always handle exceptions**
 ```python
 try:
     ticket = await sugar.buy_market("EURUSD", 0.01)
-    print(f"Order opened: #{ticket}")
+    print(f"Orden abierta: #{ticket}")
 except Exception as e:
     print(f"Error: {e}")
 ```
 
-[X] **Not checking returned_code**
-```python
-result = await service.place_order(request)
-# Assuming it's success!
-```
+### No comprobar `returned_code`
 
-[+] **Check returned_code for trading operations**
 ```python
 result = await service.place_order(request)
 if result.returned_code != 10009:
-    print(f"Trade failed: {result.comment}")
+    print(f"La operación falló: {result.comment}")
     return
 ```
 
-## Getting help
+## Obtener ayuda
 
-- **Protobuf types**: Check `package/MetaRpcMT5/` folder for all protobuf definitions
-- **Error codes**: See [RETURN_CODES_REFERENCE.md](RETURN_CODES_REFERENCE.md)
-- **Examples**: Check `examples/` folder for working code
-- **API documentation**: See docs folder for complete reference
+- **Tipos protobuf:** consulta `package/MetaRpcMT5/`.
+- **Códigos de error:** [RETURN_CODES_REFERENCE.md](RETURN_CODES_REFERENCE.md).
+- **Ejemplos:** directorio `examples/`.
+- **Documentación de API:** resto de la carpeta `docs/`.
 
-## Example: Complete trading strategy
-
-Here's a complete example demonstrating proper error handling:
+## Ejemplo: estrategia completa
 
 ```python
 async def run_user_code():
-    """Your sandbox function - write your code here!"""
-
+    """Función del sandbox: escribe aquí tu código."""
     try:
-        # Load configuration
         config = load_settings()
     except Exception as e:
-        print(f"Config error: {e}")
+        print(f"Error de configuración: {e}")
         return
 
     try:
-        # Connect to MT5
         account = await create_and_connect_mt5(config)
     except Exception as e:
-        print(f"Connection error: {e}")
+        print(f"Error de conexión: {e}")
         return
 
-    # Create service and sugar wrappers
     service = MT5Service(account)
-    sugar = MT5Sugar(service, default_symbol=config.get('test_symbol', 'EURUSD'))
+    sugar = MT5Sugar(service, default_symbol=config.get("test_symbol", "EURUSD"))
 
-    # Get account information
     try:
         balance = await sugar.get_balance()
         print(f"Balance: {balance:.2f}")
     except Exception as e:
-        print(f"Balance error: {e}")
+        print(f"Error al consultar el balance: {e}")
         return
 
-    # Calculate position size based on risk (1% with 50 pip SL)
     try:
-        volume = await sugar.calculate_position_size("EURUSD",
-                                                      risk_percent=1.0,
-                                                      sl_pips=50)
+        volume = await sugar.calculate_position_size(
+            "EURUSD", risk_percent=1.0, sl_pips=50
+        )
     except Exception as e:
-        print(f"Position size error: {e}")
+        print(f"Error al estimar el volumen: {e}")
         return
 
-    # Open position with calculated volume
     try:
-        ticket = await sugar.buy_market_with_pips("EURUSD", volume,
-                                                   sl_pips=50, tp_pips=100)
-        print(f"[OK] Position opened: #{ticket} with {volume:.2f} lot")
+        ticket = await sugar.buy_market_with_sltp(
+            "EURUSD", volume, sl_pips=50, tp_pips=100
+        )
+        print(f"Posición abierta: #{ticket}, volumen {volume:.2f} lotes")
     except Exception as e:
-        print(f"Order error: {e}")
+        print(f"Error al enviar la orden: {e}")
         return
 
-    print("Strategy execution completed!")
+    print("Ejecución de la estrategia finalizada")
 
 
 if __name__ == "__main__":
     asyncio.run(run_user_code())
 ```
-
-**Happy trading!**

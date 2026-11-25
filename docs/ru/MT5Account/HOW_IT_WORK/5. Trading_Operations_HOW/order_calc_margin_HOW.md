@@ -46,9 +46,9 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
     # Максимально допустимый риск в деньгах
     max_risk_amount = summary.account_balance * (risk_percent / 100.0)
 
-    print(f"Risk-based position sizing for {symbol}:")
-    print(f"  Account balance: ${summary.account_balance:,.2f}")
-    print(f"  Risk: {risk_percent}% = ${max_risk_amount:,.2f}\n")
+    print(f"Расчёт размера позиции по риску для {symbol}:")
+    print(f"  Баланс счёта: ${summary.account_balance:,.2f}")
+    print(f"  Риск: {risk_percent}% = ${max_risk_amount:,.2f}\n")
 
     # Проверить несколько возможных объёмов
     volumes = [0.01, 0.05, 0.10, 0.20, 0.50, 1.00]

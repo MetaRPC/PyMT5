@@ -134,13 +134,13 @@ async def daily_report():
     # Рассчитать чистую прибыль
     net_profit = stats.profit + stats.commission + stats.swap
 
-    print(f"Daily Report for {stats.date}:")
-    print(f"  Trades: {stats.deals_count}")
-    print(f"  Volume: {stats.volume} lots")
-    print(f"  Gross Profit: ${stats.profit:.2f}")
-    print(f"  Commission: ${stats.commission:.2f}")
-    print(f"  Swap: ${stats.swap:.2f}")
-    print(f"  Net Profit: ${net_profit:.2f}")
+    print(f"Ежедневный отчёт за {stats.date}:")
+    print(f"  Сделок: {stats.deals_count}")
+    print(f"  Объём: {stats.volume} lots")
+    print(f"  Валовая прибыль: ${stats.profit:.2f}")
+    print(f"  Комиссия: ${stats.commission:.2f}")
+    print(f"  Своп: ${stats.swap:.2f}")
+    print(f"  Чистая прибыль: ${net_profit:.2f}")
 
 # Вывод:
 # Daily Report for 2026-02-03:
@@ -169,7 +169,7 @@ async def compare_days():
     await sugar.quick_connect("FxPro-MT5 Demo")
 
     # Получить последние 5 дней
-    print("Last 5 Days Performance:")
+    print("Результаты за последние 5 дней:")
 
     for i in range(5):
         target = date.today() - timedelta(days=i)
@@ -177,8 +177,8 @@ async def compare_days():
 
         net = stats.profit + stats.commission + stats.swap
 
-        print(f"{target}: {stats.deals_count} trades, "
-              f"${net:+.2f} net P&L")
+        print(f"{target}: {stats.deals_count} сделок, "
+              f"${net:+.2f} чистый P&L")
 
 # Вывод:
 # Last 5 Days Performance:
@@ -209,10 +209,10 @@ async def cost_analysis():
         total_costs = abs(stats.commission) + abs(stats.swap)
         costs_pct = (total_costs / abs(stats.profit)) * 100 if stats.profit != 0 else 0
 
-        print(f"Cost Analysis:")
-        print(f"  Average commission per trade: ${avg_commission:.2f}")
-        print(f"  Total trading costs: ${total_costs:.2f}")
-        print(f"  Costs as % of gross profit: {costs_pct:.1f}%")
+        print(f"Анализ издержек:")
+        print(f"  Средняя комиссия на сделку: ${avg_commission:.2f}")
+        print(f"  Всего торговых издержек: ${total_costs:.2f}")
+        print(f"  Издержки как % от валовой прибыли: {costs_pct:.1f}%")
 ```
 
 ---
@@ -260,7 +260,7 @@ stats = await sugar.get_daily_stats(date(2020, 1, 1))
 stats = await sugar.get_daily_stats(date(2020, 1, 1))
 
 if stats.deals_count == 0:
-    print("No trades on this date")
+    print("Нет сделок на эту дату")
 ```
 
 ---
@@ -275,7 +275,7 @@ def calculate_net(stats):
 
 stats = await sugar.get_daily_stats()
 net = calculate_net(stats)
-print(f"Net profit: ${net:.2f}")
+print(f"Чистая прибыль: ${net:.2f}")
 ```
 
 **Совет 2: Недельная сводка**
@@ -303,10 +303,10 @@ async def weekly_summary():
 
     net_profit = total_profit + total_commission + total_swap
 
-    print(f"Weekly Summary:")
-    print(f"  Total trades: {total_deals}")
-    print(f"  Total volume: {total_volume} lots")
-    print(f"  Net profit: ${net_profit:.2f}")
+    print(f"Недельная сводка:")
+    print(f"  Всего сделок: {total_deals}")
+    print(f"  Общий объём: {total_volume} lots")
+    print(f"  Чистая прибыль: ${net_profit:.2f}")
 ```
 
 **Совет 3: Расчёт профит-фактора**
@@ -331,9 +331,9 @@ async def profit_factor():
 
     if gross_loss > 0:
         pf = gross_profit / gross_loss
-        print(f"Profit Factor: {pf:.2f}")
+        print(f"Профит-фактор: {pf:.2f}")
     else:
-        print("No losing trades")
+        print("Нет убыточных сделок")
 ```
 
 ---

@@ -144,6 +144,8 @@ For a detailed line-by-line explanation with examples, see:
 
 * **Automatic reconnection:** All `MT5Account` methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
 * **Zero to remove:** Set `stop_loss=0` or `take_profit=0` to remove them.
+* **Keep a level:** Since 0 removes the level, to change one and keep the other, resend the current value of the one you want to keep (read it from `opened_orders().position_infos`).
+* **Tickets:** For a position use the position ticket; for a pending order, the order ticket. The `deal` from `order_send` is not, by itself, a position ticket.
 * **Pending orders:** Can modify price and expiration of pending orders.
 * **Market positions:** Can only modify SL/TP for market positions.
 * **Min distance:** Broker enforces minimum distance from current price for SL/TP.
@@ -159,7 +161,6 @@ For a detailed line-by-line explanation with examples, see:
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def add_stop_loss():
     account = MT5Account(
@@ -175,9 +176,8 @@ async def add_stop_loss():
 
     try:
         # Get current price
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
-        current_bid = tick_data.tick.bid
+        tick = await account.symbol_info_tick("EURUSD")
+        current_bid = tick.bid
 
         # Set SL 50 pips below current price
         pip_size = 0.0001
@@ -187,7 +187,7 @@ async def add_stop_loss():
         request = trading_pb2.OrderModifyRequest(
             ticket=123456,
             stop_loss=sl_price,
-            take_profit=0,  # Keep existing TP or no TP
+            take_profit=0,  # 0 removes the TP (to keep it, pass its current value)
             price=0         # Not used for market positions
         )
 
@@ -206,7 +206,6 @@ asyncio.run(add_stop_loss())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def modify_sl_tp():
     account = MT5Account(
@@ -222,9 +221,8 @@ async def modify_sl_tp():
 
     try:
         # Get current price
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
-        current_bid = tick_data.tick.bid
+        tick = await account.symbol_info_tick("EURUSD")
+        current_bid = tick.bid
 
         pip_size = 0.0001
         new_sl = current_bid - (30 * pip_size)  # 30 pips SL
@@ -272,7 +270,7 @@ async def remove_stop_loss():
         request = trading_pb2.OrderModifyRequest(
             ticket=123456,
             stop_loss=0,     # Remove SL
-            take_profit=0,   # Keep existing TP
+            take_profit=0,   # 0 removes the TP (to keep it, pass its current value)
             price=0
         )
 
@@ -291,7 +289,6 @@ asyncio.run(remove_stop_loss())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def modify_pending_order_price():
     account = MT5Account(
@@ -307,9 +304,8 @@ async def modify_pending_order_price():
 
     try:
         # Get current price
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
-        current_bid = tick_data.tick.bid
+        tick = await account.symbol_info_tick("EURUSD")
+        current_bid = tick.bid
 
         # New BUY LIMIT price (15 pips below current)
         pip_size = 0.0001
@@ -337,7 +333,6 @@ asyncio.run(modify_pending_order_price())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def trailing_stop(ticket: int, trail_distance_pips: int):
     account = MT5Account(
@@ -357,9 +352,8 @@ async def trailing_stop(ticket: int, trail_distance_pips: int):
     try:
         while True:
             # Get current price
-            tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-            tick_data = await account.symbol_info_tick(tick_req)
-            current_bid = tick_data.tick.bid
+            tick = await account.symbol_info_tick("EURUSD")
+            current_bid = tick.bid
 
             # Calculate new SL
             new_sl = current_bid - (trail_distance_pips * pip_size)
@@ -395,7 +389,6 @@ asyncio.run(trailing_stop(123456, 30))
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 async def move_to_breakeven(ticket: int, breakeven_trigger_pips: int):
     account = MT5Account(
@@ -411,10 +404,9 @@ async def move_to_breakeven(ticket: int, breakeven_trigger_pips: int):
 
     try:
         # Get position details
-        positions_req = account_pb2.OpenedOrdersRequest()
-        positions_data = await account.opened_orders(positions_req)
+        positions_data = await account.opened_orders()
 
-        position = next((p for p in positions_data.positions if p.ticket == ticket), None)
+        position = next((p for p in positions_data.position_infos if p.ticket == ticket), None)
 
         if not position:
             print(f"[ERROR] Position #{ticket} not found")
@@ -422,9 +414,13 @@ async def move_to_breakeven(ticket: int, breakeven_trigger_pips: int):
 
         entry_price = position.price_open
         pip_size = 0.0001
+        is_buy = position.type == 0  # 0 = BUY, 1 = SELL
 
-        # Check if profit reached trigger level
-        profit_pips = (position.price_current - entry_price) / pip_size
+        # Profit in pips depends on the position direction
+        if is_buy:
+            profit_pips = (position.price_current - entry_price) / pip_size
+        else:
+            profit_pips = (entry_price - position.price_current) / pip_size
 
         if profit_pips >= breakeven_trigger_pips:
             # Move SL to breakeven

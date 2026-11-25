@@ -184,6 +184,7 @@ trading_pb2.TMT5_ORDER_TIME_SPECIFIED_DAY  # = 3
 * **Объём:** Объём указывается в лотах (например, 0.01 = 1 микролот).
 * **SL/TP:** Можно задать при размещении ордера или изменить позже.
 * **Magic-номер:** Используйте `expert_id` для идентификации ордеров вашего советника (EA).
+* **Результат (deal/order):** `order_send` возвращает `deal` (ID сделки) и `order` (тикет отложенного ордера). Чтобы изменить или закрыть получившуюся **позицию**, не используй `deal` как тикет позиции: возьми тикет из `opened_orders().position_infos`.
 * **Проверка:** Используйте `order_check` перед отправкой для проверки ордера.
 
 ---
@@ -228,15 +229,15 @@ async def market_buy():
 
         # Проверить результат
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Order executed!")
-            print(f"  Deal: #{result.deal}")
-            print(f"  Volume: {result.volume}")
-            print(f"  Price: {result.price}")
+            print(f"[SUCCESS] Ордер исполнен!")
+            print(f"  Сделка: #{result.deal}")
+            print(f"  Объём: {result.volume}")
+            print(f"  Цена: {result.price}")
             print(f"  Bid: {result.bid}, Ask: {result.ask}")
         else:
-            print(f"[FAILED] Code: {result.returned_code}")
-            print(f"  Description: {result.returned_code_description}")
-            print(f"  Comment: {result.comment}")
+            print(f"[FAILED] Код: {result.returned_code}")
+            print(f"  Описание: {result.returned_code_description}")
+            print(f"  Комментарий: {result.comment}")
 
     finally:
         await account.channel.close()
@@ -265,13 +266,10 @@ async def market_order_with_sl_tp():
 
     try:
         # Сначала получить текущую цену
-        import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
+        tick = await account.symbol_info_tick("EURUSD")
 
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
-
-        current_ask = tick_data.tick.ask
-        current_bid = tick_data.tick.bid
+        current_ask = tick.ask
+        current_bid = tick.bid
 
         # Рассчитать уровни SL/TP (50 пипсов)
         pip_size = 0.0001
@@ -294,8 +292,8 @@ async def market_order_with_sl_tp():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Order with SL/TP executed!")
-            print(f"  Entry: {result.price:.5f}")
+            print(f"[SUCCESS] Ордер с SL/TP исполнен!")
+            print(f"  Вход: {result.price:.5f}")
             print(f"  SL: {sl_price:.5f}")
             print(f"  TP: {tp_price:.5f}")
         else:
@@ -313,7 +311,6 @@ asyncio.run(market_order_with_sl_tp())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def buy_limit_order():
     account = MT5Account(
@@ -329,10 +326,9 @@ async def buy_limit_order():
 
     try:
         # Получить текущую цену
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
+        tick = await account.symbol_info_tick("EURUSD")
 
-        current_bid = tick_data.tick.bid
+        current_bid = tick.bid
 
         # Разместить BUY LIMIT на 20 пипсов ниже текущей цены
         pip_size = 0.0001
@@ -354,10 +350,10 @@ async def buy_limit_order():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] BUY LIMIT order placed!")
-            print(f"  Order: #{result.order}")
-            print(f"  Price: {limit_price:.5f}")
-            print(f"  Current: {current_bid:.5f}")
+            print(f"[SUCCESS] Ордер BUY LIMIT размещён!")
+            print(f"  Ордер: #{result.order}")
+            print(f"  Цена: {limit_price:.5f}")
+            print(f"  Текущий: {current_bid:.5f}")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -371,10 +367,9 @@ asyncio.run(buy_limit_order())
 
 ```python
 import asyncio
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def buy_stop_with_expiration():
     account = MT5Account(
@@ -390,10 +385,9 @@ async def buy_stop_with_expiration():
 
     try:
         # Получить текущую цену
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
+        tick = await account.symbol_info_tick("EURUSD")
 
-        current_ask = tick_data.tick.ask
+        current_ask = tick.ask
 
         # Разместить BUY STOP на 20 пипсов выше текущей цены
         pip_size = 0.0001
@@ -401,7 +395,7 @@ async def buy_stop_with_expiration():
 
         # Установить срок действия 1 час от текущего момента
         from google.protobuf.timestamp_pb2 import Timestamp
-        expiration = datetime.now() + timedelta(hours=1)
+        expiration = datetime.now(timezone.utc) + timedelta(hours=1)
         expiration_timestamp = Timestamp()
         expiration_timestamp.FromDatetime(expiration)
 
@@ -423,10 +417,10 @@ async def buy_stop_with_expiration():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] BUY STOP order placed!")
-            print(f"  Order: #{result.order}")
-            print(f"  Price: {stop_price:.5f}")
-            print(f"  Expires: {expiration.strftime('%Y-%m-%d %H:%M:%S')}")
+            print(f"[SUCCESS] Ордер BUY STOP размещён!")
+            print(f"  Ордер: #{result.order}")
+            print(f"  Цена: {stop_price:.5f}")
+            print(f"  Истекает: {expiration.strftime('%Y-%m-%d %H:%M:%S')}")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -481,7 +475,7 @@ async def multiple_orders():
 
                 if result.returned_code == 10009:
                     successful += 1
-                    print(f"[OK] {symbol}: Deal #{result.deal} @ {result.price}")
+                    print(f"[OK] {symbol}: Сделка #{result.deal} @ {result.price}")
                 else:
                     failed += 1
                     print(f"[FAIL] {symbol}: {result.returned_code_description}")
@@ -490,7 +484,7 @@ async def multiple_orders():
                 failed += 1
                 print(f"[ERROR] {symbol}: {e}")
 
-        print(f"\n[SUMMARY] Successful: {successful}, Failed: {failed}")
+        print(f"\n[SUMMARY] Успешно: {successful}, Не удалось: {failed}")
 
     finally:
         await account.channel.close()
@@ -537,19 +531,19 @@ async def order_with_retry():
             result = await account.order_send(request)
 
             if result.returned_code == 10009:
-                print(f"[SUCCESS] Order executed on attempt {attempt}!")
-                print(f"  Deal: #{result.deal}")
-                print(f"  Price: {result.price}")
+                print(f"[SUCCESS] Ордер исполнен с попытки {attempt}!")
+                print(f"  Сделка: #{result.deal}")
+                print(f"  Цена: {result.price}")
                 break
             else:
-                print(f"[FAILED] Code: {result.returned_code}")
-                print(f"  Description: {result.returned_code_description}")
+                print(f"[FAILED] Код: {result.returned_code}")
+                print(f"  Описание: {result.returned_code_description}")
 
                 if attempt < max_retries:
-                    print(f"  Retrying in {retry_delay} seconds...")
+                    print(f"  Повтор через {retry_delay} секунд...")
                     await asyncio.sleep(retry_delay)
                 else:
-                    print(f"  Max retries reached. Giving up.")
+                    print(f"  Достигнут лимит попыток. Прекращаем.")
 
     finally:
         await account.channel.close()

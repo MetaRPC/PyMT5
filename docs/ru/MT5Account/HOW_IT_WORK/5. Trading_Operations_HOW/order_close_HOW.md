@@ -47,10 +47,10 @@ request = OrderCloseRequest(
 result = await account.order_close(request)
 
 if result.returned_code == 10009:
-    print("[SUCCESS] Position closed")
+    print("[SUCCESS] Позиция закрыта")
 else:
-    print(f"[FAILED] Code: {result.returned_code}")
-    print(f"Description: {result.returned_code_description}")
+    print(f"[FAILED] Код: {result.returned_code}")
+    print(f"Описание: {result.returned_code_description}")
 ```
 
 ---

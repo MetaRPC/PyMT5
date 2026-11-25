@@ -48,13 +48,13 @@ async def get_symbols_safe(account, selected_only: bool = True) -> list[str]:
                 symbol_data = await account.symbol_name(index=i, selected=selected_only)
                 symbols.append(symbol_data.name)
             except Exception as e:
-                print(f"Error getting symbol at index {i}: {e}")
+                print(f"Ошибка получения символа с индексом {i}: {e}")
                 continue
 
-        print(f"Successfully retrieved {len(symbols)} out of {total} symbols")
+        print(f"Успешно получено {len(symbols)} из {total} символов")
 
     except Exception as e:
-        print(f"Error getting symbol count: {e}")
+        print(f"Ошибка получения количества символов: {e}")
 
     return symbols
 ```
@@ -119,7 +119,7 @@ symbol_data = await account.symbol_name(index=i, selected=selected_only)
 
 ```python
 except Exception as e:
-    print(f"Error getting symbol at index {i}: {e}")
+    print(f"Ошибка получения символа с индексом {i}: {e}")
     continue
 ```
 
@@ -137,7 +137,7 @@ except Exception as e:
 
 ```python
 except Exception as e:
-    print(f"Error getting symbol count: {e}")
+    print(f"Ошибка получения количества символов: {e}")
 ```
 
 Если общее количество символов получить не удалось:

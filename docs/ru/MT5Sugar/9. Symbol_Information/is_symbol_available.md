@@ -125,13 +125,13 @@ async def safe_trade():
 
     # Проверить, существует ли символ
     if await sugar.is_symbol_available(symbol):
-        print(f"{symbol} is available")
+        print(f"{symbol} доступен")
 
         # Безопасно торговать
         ticket = await sugar.buy_market(symbol, volume=0.1)
-        print(f"Order placed: {ticket}")
+        print(f"Ордер размещён: {ticket}")
     else:
-        print(f"{symbol} not available on this broker")
+        print(f"{symbol} недоступен у этого брокера")
 
 # Вывод:
 # EURUSD is available
@@ -157,8 +157,8 @@ async def validate_user_symbol():
 
     # Проверить
     if not await sugar.is_symbol_available(user_symbol):
-        print(f"Error: '{user_symbol}' is not available")
-        print("Please check the symbol name and try again")
+        print(f"Ошибка: '{user_symbol}' недоступен")
+        print("Проверьте имя символа и повторите попытку")
         return
 
     # Продолжить с валидным символом
@@ -198,8 +198,8 @@ async def validate_watchlist():
         else:
             invalid_symbols.append(symbol)
 
-    print(f"Valid symbols ({len(valid_symbols)}): {valid_symbols}")
-    print(f"Invalid symbols ({len(invalid_symbols)}): {invalid_symbols}")
+    print(f"Допустимые символы ({len(valid_symbols)}): {valid_symbols}")
+    print(f"Недопустимые символы ({len(invalid_symbols)}): {invalid_symbols}")
 
 # Вывод:
 # Valid symbols (4): ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD']
@@ -240,7 +240,7 @@ if await sugar.is_symbol_available("EURUSD"):
     try:
         ticket = await sugar.buy_market("EURUSD", volume=0.1)
     except Exception as e:
-        print(f"Trade failed: {e}")
+        print(f"Сделка не удалась: {e}")
 ```
 
 **Ошибка 3: Проверка перед каждой операцией**
@@ -273,7 +273,7 @@ async def get_symbol_with_fallback(primary, fallback):
     if await sugar.is_symbol_available(primary):
         return primary
     elif await sugar.is_symbol_available(fallback):
-        print(f"{primary} not available, using {fallback}")
+        print(f"{primary} недоступен, используется {fallback}")
         return fallback
     else:
         raise ValueError(f"Neither {primary} nor {fallback} available")
@@ -300,8 +300,8 @@ results = await validate_symbols(symbols)
 valid = [s for s, exists in results.items() if exists]
 invalid = [s for s, exists in results.items() if not exists]
 
-print(f"Valid: {valid}")
-print(f"Invalid: {invalid}")
+print(f"Допустимо: {valid}")
+print(f"Недопустимо: {invalid}")
 ```
 
 **Совет 3: Безопасный получатель символа**
@@ -316,9 +316,9 @@ async def get_symbol_info_safe(symbol: str):
 # Использование
 try:
     info = await get_symbol_info_safe("EURUSD")
-    print(f"Got info: {info.name}")
+    print(f"Получена информация: {info.name}")
 except ValueError as e:
-    print(f"Error: {e}")
+    print(f"Ошибка: {e}")
 ```
 
 ---

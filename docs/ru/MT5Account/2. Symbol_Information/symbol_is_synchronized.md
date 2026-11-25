@@ -121,9 +121,9 @@ message SymbolIsSynchronizedData {
 result = await account.symbol_is_synchronized(symbol="EURUSD")
 
 if result.synchronized:
-    print("Symbol is synchronized")
+    print("Символ синхронизирован")
 else:
-    print("Symbol is NOT synchronized")
+    print("Символ НЕ синхронизирован")
 ```
 
 ### 2) Убедиться, что символ синхронизирован, перед получением тика
@@ -137,7 +137,7 @@ async def get_synchronized_tick(account, symbol: str):
     sync_status = await account.symbol_is_synchronized(symbol)
 
     if not sync_status.synchronized:
-        print(f"Symbol {symbol} not synchronized, selecting...")
+        print(f"Символ {symbol} не синхронизирован, выбираем...")
 
         # Выбрать символ
         await account.symbol_select(symbol, True)
@@ -181,13 +181,13 @@ async def wait_for_synchronization(
         result = await account.symbol_is_synchronized(symbol)
 
         if result.synchronized:
-            print(f"{symbol} synchronized")
+            print(f"{symbol} синхронизирован")
             return True
 
         # Проверить таймаут
         elapsed = asyncio.get_event_loop().time() - start_time
         if elapsed >= timeout:
-            print(f"Timeout waiting for {symbol} synchronization")
+            print(f"Таймаут ожидания синхронизации {symbol}")
             return False
 
         # Подождать перед следующей проверкой
@@ -195,9 +195,9 @@ async def wait_for_synchronization(
 
 # Использование
 if await wait_for_synchronization(account, "BTCUSD", timeout=10):
-    print("Ready to trade")
+    print("Готов к торговле")
 else:
-    print("Symbol not available")
+    print("Символ недоступен")
 ```
 
 ### 4) Пакетная проверка нескольких символов
@@ -214,7 +214,7 @@ async def check_symbols_sync(account, symbols: list[str]):
             sync_status = await account.symbol_is_synchronized(symbol)
             results[symbol] = sync_status.synchronized
         except Exception as e:
-            print(f"Error checking {symbol}: {e}")
+            print(f"Ошибка при проверке {symbol}: {e}")
             results[symbol] = False
 
     # Отобразить результаты
@@ -246,11 +246,11 @@ async def ensure_symbol_synchronized(
     # Сначала проверить, не синхронизирован ли уже
     result = await account.symbol_is_synchronized(symbol)
     if result.synchronized:
-        print(f"{symbol} already synchronized")
+        print(f"{symbol} уже синхронизирован")
         return True
 
     # Выбрать символ
-    print(f"Selecting {symbol}...")
+    print(f"Выбор {symbol}...")
     await account.symbol_select(symbol, True)
 
     # Повторять с экспоненциальной задержкой
@@ -259,18 +259,18 @@ async def ensure_symbol_synchronized(
 
         result = await account.symbol_is_synchronized(symbol)
         if result.synchronized:
-            print(f"{symbol} synchronized after {attempt + 1} attempt(s)")
+            print(f"{symbol} синхронизирован после {attempt + 1} попыток")
             return True
 
-        print(f"Attempt {attempt + 1}/{max_retries}: still waiting...")
+        print(f"Попытка {attempt + 1}/{max_retries}: всё ещё ожидание...")
 
-    print(f"Failed to synchronize {symbol} after {max_retries} attempts")
+    print(f"Не удалось синхронизировать {symbol} после {max_retries} попыток")
     return False
 
 # Использование
 if await ensure_symbol_synchronized(account, "EURUSD"):
     tick = await account.symbol_info_tick("EURUSD")
-    print(f"Tick: {tick.bid}/{tick.ask}")
+    print(f"Тик: {tick.bid}/{tick.ask}")
 ```
 
 ### 6) Проверить синхронизацию с параметром таймаута
@@ -288,11 +288,11 @@ try:
     )
 
     if result.synchronized:
-        print("Symbol is synchronized")
+        print("Символ синхронизирован")
     else:
-        print("Symbol needs synchronization")
+        print("Символу нужна синхронизация")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Таймаут или ошибка: {e}")
 ```
 
 ### 7) Проверить перед торговой операцией
@@ -310,9 +310,9 @@ async def validate_symbol_ready(account, symbol: str) -> bool:
     # Шаг 1: Проверить, существует ли символ
     exists = await account.symbol_exist(symbol)
     if not exists.exists:
-        print(f"Symbol {symbol} does not exist")
+        print(f"Символ {symbol} не существует")
         return False
-    print(f"Symbol exists")
+    print(f"Символ существует")
 
     # Шаг 2: Проверить, выбран ли он
     select_status = await account.symbol_info_integer(
@@ -321,14 +321,14 @@ async def validate_symbol_ready(account, symbol: str) -> bool:
     )
 
     if not select_status.value:
-        print(f"Symbol not selected, adding to Market Watch...")
+        print(f"Символ не выбран, добавление в Market Watch...")
         await account.symbol_select(symbol, True)
         await asyncio.sleep(1)
 
     # Шаг 3: Проверить синхронизацию
     sync_status = await account.symbol_is_synchronized(symbol)
     if not sync_status.synchronized:
-        print(f"Waiting for synchronization...")
+        print(f"Ожидание синхронизации...")
 
         # Ждать до 5 секунд
         for i in range(10):
@@ -338,18 +338,18 @@ async def validate_symbol_ready(account, symbol: str) -> bool:
                 break
 
         if not sync_status.synchronized:
-            print(f"Symbol {symbol} failed to synchronize")
+            print(f"Символ {symbol} не удалось синхронизировать")
             return False
 
-    print(f"Symbol {symbol} is ready for trading")
+    print(f"Символ {symbol} готов к торговле")
     return True
 
 # Использование
 if await validate_symbol_ready(account, "EURUSD"):
     # Безопасно размещать ордера
-    print("Proceeding with trade...")
+    print("Продолжаем сделку...")
 else:
-    print("Cannot trade - symbol not ready")
+    print("Торговля невозможна - символ не готов")
 ```
 
 ---

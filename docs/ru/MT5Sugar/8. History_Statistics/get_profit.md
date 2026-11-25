@@ -146,11 +146,11 @@ async def daily_profit():
     # Или: profit = await sugar.get_profit_today()
 
     if profit > 0:
-        print(f"Today's profit: ${profit:.2f}")
+        print(f"Прибыль за сегодня: ${profit:.2f}")
     elif profit < 0:
-        print(f"Today's loss: ${abs(profit):.2f}")
+        print(f"Убыток за сегодня: ${abs(profit):.2f}")
     else:
-        print("Breakeven or no trades today")
+        print("Безубыток или сегодня нет сделок")
 
 # Вывод:
 # Today's profit: $125.50
@@ -177,9 +177,9 @@ async def weekly_progress():
     balance = await sugar.get_balance()
     weekly_pct = (weekly / balance) * 100
 
-    print(f"This Week's Performance:")
-    print(f"  Profit: ${weekly:.2f}")
-    print(f"  Return: {weekly_pct:+.2f}%")
+    print(f"Результаты за эту неделю:")
+    print(f"  Прибыль: ${weekly:.2f}")
+    print(f"  Доходность: {weekly_pct:+.2f}%")
 ```
 
 ### Пример 3: Сравнение месяцев
@@ -205,7 +205,7 @@ async def compare_months():
         ("March", date(2024, 3, 1), date(2024, 3, 31))
     ]
 
-    print("Monthly Performance:")
+    print("Месячные результаты:")
     for name, start, end in months:
         profit = await sugar.get_profit(Period.CUSTOM, start, end)
         print(f"  {name}: ${profit:+.2f}")
@@ -230,8 +230,8 @@ realized = await sugar.get_profit_today()
 floating = await sugar.get_total_profit()
 
 # Это разные вещи!
-print(f"Realized: ${realized:.2f}")
-print(f"Floating: ${floating:.2f}")
+print(f"Реализовано: ${realized:.2f}")
+print(f"Плавающий P/L: ${floating:.2f}")
 ```
 
 **Ошибка 2: Ожидание None вместо 0**
@@ -240,7 +240,7 @@ print(f"Floating: ${floating:.2f}")
 profit = await sugar.get_profit_today()
 
 if profit:  # 0.0 — ложное значение, но корректное
-    print("Made profit/loss")
+    print("Получена прибыль/убыток")
 ```
 
 **Решение:** Сравнивайте явно
@@ -248,11 +248,11 @@ if profit:  # 0.0 — ложное значение, но корректное
 profit = await sugar.get_profit_today()
 
 if profit > 0:
-    print(f"Profit: ${profit:.2f}")
+    print(f"Прибыль: ${profit:.2f}")
 elif profit < 0:
-    print(f"Loss: ${abs(profit):.2f}")
+    print(f"Убыток: ${abs(profit):.2f}")
 else:
-    print("No trades or breakeven")
+    print("Нет сделок или безубыток")
 ```
 
 **Ошибка 3: Неучёт комиссии/свопа**
@@ -266,10 +266,10 @@ profit = await sugar.get_profit_today()
 **Решение:** Используйте get_daily_stats для разбивки
 ```python
 stats = await sugar.get_daily_stats()
-print(f"Gross profit: ${stats.total_profit:.2f}")
-print(f"Commission: ${stats.total_commission:.2f}")
-print(f"Swap: ${stats.total_swap:.2f}")
-print(f"Net profit: ${stats.net_profit:.2f}")
+print(f"Валовая прибыль: ${stats.total_profit:.2f}")
+print(f"Комиссия: ${stats.total_commission:.2f}")
+print(f"Своп: ${stats.total_swap:.2f}")
+print(f"Чистая прибыль: ${stats.net_profit:.2f}")
 ```
 
 ---
@@ -284,7 +284,7 @@ daily_target = 100.0
 profit = await sugar.get_profit_today()
 
 if profit >= daily_target:
-    print(f"Target reached: ${profit:.2f}")
+    print(f"Цель достигнута: ${profit:.2f}")
 
     # Прекратить торговлю на сегодня
     await sugar.close_all_positions()
@@ -296,9 +296,9 @@ today = await sugar.get_profit_today()
 yesterday = await sugar.get_profit(Period.YESTERDAY)
 
 change = today - yesterday
-print(f"Today: ${today:.2f}")
-print(f"Yesterday: ${yesterday:.2f}")
-print(f"Change: ${change:+.2f}")
+print(f"Сегодня: ${today:.2f}")
+print(f"Вчера: ${yesterday:.2f}")
+print(f"Изменение: ${change:+.2f}")
 ```
 
 **Совет 3: Прибыль по дням недели**
@@ -324,7 +324,7 @@ async def profit_by_weekday():
     for i, day in enumerate(days):
         if by_weekday[i]:
             avg = sum(by_weekday[i]) / len(by_weekday[i])
-            print(f"{day}: ${avg:.2f} avg")
+            print(f"{day}: ${avg:.2f} средн.")
 ```
 
 ---

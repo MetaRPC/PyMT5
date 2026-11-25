@@ -103,10 +103,10 @@ bid = await sugar.get_bid("EURUSD")
 profit_pips = (bid - entry_price) * 10000
 
 if profit_pips >= target_profit:
-    print(f"Target reached! Profit: {profit_pips:.1f} pips")
+    print(f"Цель достигнута! Прибыль: {profit_pips:.1f} pips")
     ticket = await sugar.close_position(position_ticket)
 else:
-    print(f"Waiting... Current profit: {profit_pips:.1f} pips")
+    print(f"Ожидание... Текущая прибыль: {profit_pips:.1f} pips")
 ```
 
 ---

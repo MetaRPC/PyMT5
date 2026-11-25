@@ -1,19 +1,19 @@
-## on_positions_and_pending_orders_tickets — How it works
+## on_positions_and_pending_orders_tickets — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example demonstrates a **complete usage scenario** of the streaming low-level method `on_positions_and_pending_orders_tickets()` for tracking changes in account trading state and transforming these changes into user-defined events.
+Este ejemplo muestra un **escenario completo de uso** del método de streaming de bajo nivel `on_positions_and_pending_orders_tickets()` para seguir los cambios en el estado de trading de la cuenta y convertirlos en eventos definidos por el usuario.
 
-Key idea of the example:
+Idea principal:
 
-> The server **does not report what exactly happened** — it only returns the current state.
-> All interpretation is performed on the client side.
+> El servidor **no indica qué ha ocurrido exactamente**: solo devuelve el estado actual.
+> La interpretación se realiza en el cliente.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def on_positions_and_pending_orders_tickets(
@@ -25,7 +25,7 @@ async def on_positions_and_pending_orders_tickets(
 
 ---
 
-## 🧩 Code Example — Ticket change logger to file
+## 🧩 Ejemplo de código — Registrar los cambios de tickets en un archivo
 
 ```python
 import asyncio
@@ -71,86 +71,75 @@ asyncio.run(log_ticket_changes())
 
 ---
 
-## 🟢 Detailed Step-by-Step Explanation
+## 🟢 Explicación detallada paso a paso
 
 ---
 
-### 1️⃣ User state initialization
+### 1️⃣ Inicializar el estado local
 
 ```python
 prev_positions = set()
 prev_orders = set()
 ```
 
-User code creates **local state** upfront, which will be used for comparison.
+El código crea **un estado local** que utilizará para realizar comparaciones.
 
-The API method **does not store history** and has no knowledge of previous calls.
+El método de la API no conserva un historial ni conoce las llamadas anteriores.
 
 ---
 
-### 2️⃣ Opening log file
+### 2️⃣ Abrir el archivo de registro
 
 ```python
 with open('ticket_changes.log', 'w') as logfile:
 ```
 
-This is purely user responsibility:
+Esto es responsabilidad de la aplicación: elegir el formato del archivo, el método de almacenamiento y la política de escritura.
 
-* file format
-* storage method
-* write policy
-
-The API does not participate in this.
+La API no interviene en ello.
 
 ---
 
-### 3️⃣ Subscribing to streaming updates
+### 3️⃣ Suscribirse al flujo de actualizaciones
 
 ```python
 async for update in account.on_positions_and_pending_orders_tickets(...):
 ```
 
-At this stage:
-
-* a long-lived stream is created
-* server periodically sends **full snapshot**
-* loop continues until cancellation
+En esta etapa se crea un flujo de larga duración. El servidor envía periódicamente **instantáneas completas** y el bucle continúa hasta que se cancela el flujo.
 
 ---
 
-### 4️⃣ Receiving current snapshot
+### 4️⃣ Recibir la instantánea actual
 
 ```python
 current_positions = set(update.position_tickets)
 current_orders = set(update.pending_order_tickets)
 ```
 
-Each update contains:
+Cada actualización contiene la lista completa de tickets de posiciones y la lista completa de tickets de órdenes pendientes.
 
-* full list of position ticket IDs
-* full list of pending order ticket IDs
-
-This is **state**, not an event.
+Esto es **estado**, no un evento.
 
 ---
 
-### 5️⃣ User diff logic
+### 5️⃣ Calcular las diferencias en la aplicación
 
 ```python
 current_positions - prev_positions
 prev_positions - current_positions
 ```
 
-This is where key user work happens:
+Aquí se realiza el trabajo principal en el cliente:
 
-* determine what appeared
-* determine what disappeared
+* determinar qué elementos aparecieron;
+* determinar cuáles desaparecieron.
 
-The API **intentionally** does not do this for the user.
+La API **deliberadamente** no hace este trabajo por el usuario.
 
 ---
 
-### 6️⃣ Interpreting diff as events
+### 6️⃣ Interpretar las diferencias como eventos
 
 ```python
 POSITION_OPENED
@@ -159,64 +148,42 @@ ORDER_CREATED
 ORDER_REMOVED
 ```
 
-At this stage the user:
-
-* gives meaning to changes
-* introduces custom event types
-* decides what is considered important
+En esta etapa, la aplicación asigna significado a los cambios, define sus propios tipos de eventos y decide cuáles son importantes.
 
 ---
 
-### 7️⃣ Recording result
+### 7️⃣ Registrar el resultado
 
 ```python
 logfile.write(...)
 logfile.flush()
 ```
 
-Processing result:
-
-* is saved
-* can be passed further
-* can be used for auditing
+El resultado del procesamiento se guarda, se puede enviar a otro sistema y puede utilizarse para auditorías.
 
 ---
 
-### 8️⃣ Updating base state
+### 8️⃣ Actualizar el estado de referencia
 
 ```python
 prev_positions = current_positions
 prev_orders = current_orders
 ```
 
-This closes the processing loop and prepares the code for the next snapshot.
+Así se completa el ciclo de procesamiento y el código queda listo para la siguiente instantánea.
 
 ---
 
-## Role of low-level method
+## Responsabilidad del método de bajo nivel
 
-**`on_positions_and_pending_orders_tickets()`**:
+**`on_positions_and_pending_orders_tickets()`** devuelve el estado actual de los identificadores de tickets, pero no analiza los cambios ni clasifica los eventos.
 
-* returns current state of ticket IDs
-* does not analyze changes
-* does not classify events
-
-**User logic**:
-
-* stores state
-* calculates diff
-* interprets events
-* decides what to do with them
+La lógica de la aplicación conserva el estado, calcula las diferencias, interpreta los eventos y decide qué hacer con ellos.
 
 ---
 
-## Summary
+## Resumen
 
-This method is the foundation for building **state-based logic**:
+Este método sirve de base para crear **lógica basada en el estado**, como registradores, auditorías, alertas y sincronización con sistemas externos.
 
-* loggers
-* audit
-* alerts
-* external systems synchronization
-
-It deliberately remains low-level and delegates all semantics to the user.
+Se mantiene deliberadamente en un nivel bajo y deja toda la interpretación a cargo de la aplicación.

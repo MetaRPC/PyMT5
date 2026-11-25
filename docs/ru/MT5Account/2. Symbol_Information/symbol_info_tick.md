@@ -138,11 +138,11 @@ import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 # Получить текущий тик
 tick = await account.symbol_info_tick(symbol="EURUSD")
 
-print(f"Symbol: EURUSD")
+print(f"Символ: EURUSD")
 print(f"  Bid: {tick.bid}")
 print(f"  Ask: {tick.ask}")
 print(f"  Spread: {tick.ask - tick.bid}")
-print(f"  Mid: {(tick.bid + tick.ask) / 2}")
+print(f"  Средняя: {(tick.bid + tick.ask) / 2}")
 ```
 
 ### 2) Проверить актуальность тика
@@ -158,14 +158,14 @@ if tick.time_utc > 0:
     current_time = datetime.now(timezone.utc).timestamp()
     age_seconds = int(current_time - tick.time_utc)
 
-    print(f"Tick age: {age_seconds} seconds")
+    print(f"Возраст тика: {age_seconds} секунд")
 
     if age_seconds > 5:
-        print("Warning: Tick data may be stale!")
+        print("Предупреждение: Данные тика могут быть устаревшими!")
     else:
-        print("Tick data is fresh")
+        print("Данные тика актуальны")
 else:
-    print("No tick time available")
+    print("Время тика недоступно")
 ```
 
 ### 3) Убедиться, что символ синхронизирован перед получением тика
@@ -179,14 +179,14 @@ symbol = "BTCUSD"
 sync_status = await account.symbol_is_synchronized(symbol)
 
 if not sync_status.is_synchronized:
-    print(f"Symbol {symbol} not synchronized, selecting...")
+    print(f"Символ {symbol} не синхронизирован, выбираем...")
 
     # Выбрать символ
     await account.symbol_select(symbol, True)
 
     # Дождаться синхронизации
     sync_status = await account.symbol_is_synchronized(symbol)
-    print(f"Synchronized: {sync_status.is_synchronized}")
+    print(f"Синхронизировано: {sync_status.is_synchronized}")
 
 # Теперь получить тик
 tick = await account.symbol_info_tick(symbol)
@@ -201,10 +201,10 @@ import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 # Получить тик с данными об объёме
 tick = await account.symbol_info_tick(symbol="EURUSD")
 
-print(f"Volume Information:")
-print(f"  Tick volume (count): {tick.volume}")
-print(f"  Real volume: {tick.volume_real}")
-print(f"  Last trade price: {tick.last}")
+print(f"Информация об объёме:")
+print(f"  Тиковый объём (количество): {tick.volume}")
+print(f"  Реальный объём: {tick.volume_real}")
+print(f"  Цена последней сделки: {tick.last}")
 ```
 
 ### 5) Преобразовать метки времени в читаемый формат
@@ -219,12 +219,12 @@ tick = await account.symbol_info_tick(symbol="GBPUSD")
 # Преобразовать метки времени
 if tick.time_utc > 0:
     time_dt = datetime.fromtimestamp(tick.time_utc, tz=timezone.utc)
-    print(f"Tick time: {time_dt.isoformat()}")
+    print(f"Время тика: {time_dt.isoformat()}")
 
 if tick.time_msc_utc > 0:
     time_msc_dt = datetime.fromtimestamp(tick.time_msc_utc / 1000, tz=timezone.utc)
-    print(f"Tick time (ms): {time_msc_dt.isoformat()}")
-    print(f"Milliseconds precision: {tick.time_msc_utc % 1000}ms")
+    print(f"Время тика (мс): {time_msc_dt.isoformat()}")
+    print(f"Точность до миллисекунд: {tick.time_msc_utc % 1000}ms")
 ```
 
 ### 6) Получить тик с тайм-аутом
@@ -246,9 +246,9 @@ try:
         deadline=deadline,
         cancellation_event=cancel_event
     )
-    print(f"Tick retrieved: Bid={tick.bid}, Ask={tick.ask}")
+    print(f"Тик получен: Bid={tick.bid}, Ask={tick.ask}")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Таймаут или ошибка: {e}")
 ```
 
 ### 7) Проверить данные тика перед торговлей
@@ -264,13 +264,13 @@ async def validate_tick(account, symbol: str) -> bool:
 
         # Проверить, что bid/ask не равны нулю
         if tick.bid <= 0 or tick.ask <= 0:
-            print(f"Invalid prices: bid={tick.bid}, ask={tick.ask}")
+            print(f"Недопустимые цены: bid={tick.bid}, ask={tick.ask}")
             return False
 
         # Проверить, что спред разумный (не ноль, не слишком широкий)
         spread = tick.ask - tick.bid
         if spread <= 0:
-            print(f"Invalid spread: {spread}")
+            print(f"Недопустимый spread: {spread}")
             return False
 
         # Проверить актуальность тика (менее 10 секунд)
@@ -279,21 +279,21 @@ async def validate_tick(account, symbol: str) -> bool:
             age = current_time - tick.time_utc
 
             if age > 10:
-                print(f"Tick too old: {age} seconds")
+                print(f"Тик слишком старый: {age} секунд")
                 return False
 
-        print(f"Tick validation passed")
+        print(f"Проверка тика пройдена")
         return True
 
     except Exception as e:
-        print(f"Validation error: {e}")
+        print(f"Ошибка проверки: {e}")
         return False
 
 # Использование
 if await validate_tick(account, "EURUSD"):
-    print("Ready to place order")
+    print("Готов разместить ордер")
 else:
-    print("Tick validation failed, cannot trade")
+    print("Проверка тика не пройдена, торговля невозможна")
 ```
 
 ---

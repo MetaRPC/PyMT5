@@ -168,8 +168,8 @@ async def get_dom():
         # Получить данные DOM
         dom_data = await account.market_book_get("EURUSD")
 
-        print(f"[DOM] EURUSD Market Depth:")
-        print(f"Total levels: {len(dom_data.mql_book_infos)}\n")
+        print(f"[DOM] Глубина рынка EURUSD:")
+        print(f"Всего уровней: {len(dom_data.mql_book_infos)}\n")
 
         print(f"{'Type':<10} {'Price':<15} {'Volume':<15}")
         print("-" * 45)
@@ -210,7 +210,7 @@ async def analyze_spread():
         dom_data = await account.market_book_get(symbol)
 
         if not dom_data.mql_book_infos:
-            print(f"[WARNING] No DOM data available for {symbol}")
+            print(f"[WARNING] Нет данных DOM для {symbol}")
             return
 
         # Разделить ордера на покупку и продажу
@@ -225,8 +225,8 @@ async def analyze_spread():
             spread_pips = spread / 0.0001
 
             print(f"[SPREAD ANALYSIS] {symbol}")
-            print(f"  Best Bid: {best_bid.price:.5f} (Volume: {best_bid.volume_real:.2f})")
-            print(f"  Best Ask: {best_ask.price:.5f} (Volume: {best_ask.volume_real:.2f})")
+            print(f"  Лучший Bid: {best_bid.price:.5f} (Объём: {best_bid.volume_real:.2f})")
+            print(f"  Лучший Ask: {best_ask.price:.5f} (Объём: {best_ask.volume_real:.2f})")
             print(f"  Spread: {spread:.5f} ({spread_pips:.1f} pips)")
 
     finally:
@@ -265,10 +265,10 @@ async def calculate_liquidity():
         total_volume = sell_volume + buy_volume
 
         print(f"[LIQUIDITY] {symbol}")
-        print(f"  Total DOM levels: {len(dom_data.mql_book_infos)}")
-        print(f"  BUY side volume: {buy_volume:.2f} lots")
-        print(f"  SELL side volume: {sell_volume:.2f} lots")
-        print(f"  Total volume: {total_volume:.2f} lots")
+        print(f"  Всего уровней DOM: {len(dom_data.mql_book_infos)}")
+        print(f"  Объём на стороне BUY: {buy_volume:.2f} lots")
+        print(f"  Объём на стороне SELL: {sell_volume:.2f} lots")
+        print(f"  Общий объём: {total_volume:.2f} lots")
 
         if total_volume > 0:
             buy_percent = (buy_volume / total_volume) * 100
@@ -276,11 +276,11 @@ async def calculate_liquidity():
             print(f"\n  BUY: {buy_percent:.1f}% | SELL: {sell_percent:.1f}%")
 
             if buy_percent > 60:
-                print("  [SIGNAL] Strong BUY side liquidity")
+                print("  [SIGNAL] Сильная ликвидность на стороне BUY")
             elif sell_percent > 60:
-                print("  [SIGNAL] Strong SELL side liquidity")
+                print("  [SIGNAL] Сильная ликвидность на стороне SELL")
             else:
-                print("  [SIGNAL] Balanced liquidity")
+                print("  [SIGNAL] Сбалансированная ликвидность")
 
     finally:
         await account.channel.close()
@@ -315,7 +315,7 @@ async def find_key_levels():
         # Найти топ-5 уровней по объёму
         sorted_levels = sorted(dom_data.mql_book_infos, key=lambda x: x.volume_real, reverse=True)
 
-        print(f"[KEY LEVELS] {symbol} - Highest Volume Levels:\n")
+        print(f"[KEY LEVELS] {symbol} - Уровни наибольшего объёма:\n")
         print(f"{'Rank':<6} {'Type':<10} {'Price':<15} {'Volume':<15}")
         print("-" * 50)
 
@@ -323,7 +323,7 @@ async def find_key_levels():
             entry_type = "SELL" if entry.type in [0, 2] else "BUY"
             print(f"{i:<6} {entry_type:<10} {entry.price:<15.5f} {entry.volume_real:<15.2f}")
 
-        print("\n[NOTE] Large volume clusters may act as support/resistance")
+        print("\n[NOTE] Крупные кластеры объёма могут действовать как поддержка/сопротивление")
 
     finally:
         await account.channel.close()
@@ -354,7 +354,7 @@ async def monitor_imbalance(duration: int = 30):
         symbol = "EURUSD"
 
         await account.market_book_add(symbol)
-        print(f"[MONITORING] {symbol} DOM imbalance for {duration} seconds\n")
+        print(f"[MONITORING] Дисбаланс DOM {symbol} в течение {duration} секунд\n")
 
         start_time = asyncio.get_event_loop().time()
 
@@ -371,22 +371,22 @@ async def monitor_imbalance(duration: int = 30):
                 # Очистить экран
                 print("\033[2J\033[H")
 
-                print(f"=== {symbol} DOM Imbalance ===\n")
+                print(f"=== Дисбаланс DOM {symbol} ===\n")
                 print(f"BUY:  {buy_volume:>8.2f} lots")
                 print(f"SELL: {sell_volume:>8.2f} lots")
-                print(f"\nImbalance: {imbalance:+.2f}%")
+                print(f"\nДисбаланс: {imbalance:+.2f}%")
 
                 if imbalance > 20:
-                    print("\n[SIGNAL] Strong BUY pressure")
+                    print("\n[SIGNAL] Сильное давление BUY")
                 elif imbalance < -20:
-                    print("\n[SIGNAL] Strong SELL pressure")
+                    print("\n[SIGNAL] Сильное давление SELL")
                 else:
-                    print("\n[SIGNAL] Balanced market")
+                    print("\n[SIGNAL] Сбалансированный рынок")
 
             await asyncio.sleep(1)
 
         await account.market_book_release(symbol)
-        print(f"\n[STOPPED] Monitoring ended")
+        print(f"\n[STOPPED] Мониторинг завершён")
 
     finally:
         await account.channel.close()
@@ -434,7 +434,7 @@ async def volume_at_price():
         # Отсортировать по цене
         sorted_bins = sorted(volume_bins.items(), key=lambda x: x[0])
 
-        print(f"[VOLUME AT PRICE] {symbol} ({pip_range} pip bins)\n")
+        print(f"[VOLUME AT PRICE] {symbol} (корзины по {pip_range} pip)\n")
         print(f"{'Price Range':<20} {'Volume':<15} {'Bar':<30}")
         print("-" * 70)
 

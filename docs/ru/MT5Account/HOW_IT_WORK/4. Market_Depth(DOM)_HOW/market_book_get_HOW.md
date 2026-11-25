@@ -66,10 +66,10 @@ async def calculate_liquidity():
         total_volume = sell_volume + buy_volume
 
         print(f"[LIQUIDITY] {symbol}")
-        print(f"  Total DOM levels: {len(dom_data.mql_book_infos)}")
-        print(f"  BUY side volume: {buy_volume:.2f} lots")
-        print(f"  SELL side volume: {sell_volume:.2f} lots")
-        print(f"  Total volume: {total_volume:.2f} lots")
+        print(f"  Всего уровней DOM: {len(dom_data.mql_book_infos)}")
+        print(f"  Объём на стороне BUY: {buy_volume:.2f} lots")
+        print(f"  Объём на стороне SELL: {sell_volume:.2f} lots")
+        print(f"  Общий объём: {total_volume:.2f} lots")
 
         if total_volume > 0:
             buy_percent = (buy_volume / total_volume) * 100
@@ -78,11 +78,11 @@ async def calculate_liquidity():
             print(f"\n  BUY: {buy_percent:.1f}% | SELL: {sell_percent:.1f}%")
 
             if buy_percent > 60:
-                print("  [SIGNAL] Strong BUY side liquidity")
+                print("  [SIGNAL] Сильная ликвидность на стороне BUY")
             elif sell_percent > 60:
-                print("  [SIGNAL] Strong SELL side liquidity")
+                print("  [SIGNAL] Сильная ликвидность на стороне SELL")
             else:
-                print("  [SIGNAL] Balanced liquidity")
+                print("  [SIGNAL] Сбалансированная ликвидность")
 
     finally:
         await account.channel.close()

@@ -134,7 +134,7 @@ async def add_stops():
 
     # Открыть позицию без SL/TP
     ticket = await sugar.buy_market(volume=0.1)
-    print(f"Position opened: #{ticket}")
+    print(f"Позиция открыта: #{ticket}")
 
     # Добавить SL/TP после открытия
     success = await sugar.modify_position_sltp(
@@ -144,9 +144,9 @@ async def add_stops():
     )
 
     if success:
-        print("SL/TP added successfully")
+        print("SL/TP успешно добавлены")
     else:
-        print("Failed to add SL/TP")
+        print("Не удалось добавить SL/TP")
 
 ```
 
@@ -186,7 +186,7 @@ async def breakeven_stop():
             )
 
             if success:
-                print("Stop Loss moved to breakeven")
+                print("Стоп-лосс перенесён в безубыток")
                 break
 
         await asyncio.sleep(5)
@@ -240,7 +240,7 @@ async def trailing_stop():
 
                 if success:
                     current_sl = new_sl
-                    print(f"SL trailed to {new_sl:.5f}")
+                    print(f"SL подтянут до {new_sl:.5f}")
 
         await asyncio.sleep(5)
 
@@ -292,7 +292,7 @@ position_exists = any(pos.ticket == ticket for pos in positions_data.position_in
 if position_exists:
     await sugar.modify_position_sltp(ticket, sl=1.0800)
 else:
-    print(f"Position {ticket} not found")
+    print(f"Позиция {ticket} не найдена")
 ```
 
 **Ошибка 3: SL/TP слишком близко к текущей цене**
@@ -354,7 +354,7 @@ for pos in positions_data.position_infos:
             sl=pos.price_open,  # Цена входа
             tp=None
         )
-        print(f"Position #{pos.ticket} moved to breakeven")
+        print(f"Позиция #{pos.ticket} переведена в безубыток")
 ```
 
 ---

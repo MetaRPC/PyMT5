@@ -1,16 +1,16 @@
-## positions_history — How it works
+## positions_history — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `positions_history()` to retrieve **the history of closed positions for a given period** and use it for **exporting data to an external format (CSV)**.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `positions_history()` para obtener **el historial de posiciones cerradas de un período** y exportar los datos a un archivo CSV.
 
-In this scenario, the method serves as a source of historical data, while all formatting, calculation, and result saving logic is implemented on the user code side.
+En este caso, el método proporciona los datos históricos. El código de la aplicación se encarga del formato, los cálculos y el guardado del resultado.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def positions_history(
@@ -24,16 +24,16 @@ async def positions_history(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous and called with `await`
-* `open_from` / `open_to` define the position opening time range
-* `size=0` means all records are returned in one response
-* the method returns only historical data without any aggregation
+* El método es asíncrono y se llama con `await`.
+* `open_from` y `open_to` delimitan el intervalo de apertura de las posiciones.
+* `size=0` significa que todos los registros se devuelven en una sola respuesta.
+* El método devuelve datos históricos sin agregarlos.
 
 ---
 
-## 🧩 Code Example — Exporting Position History to CSV
+## 🧩 Ejemplo de código — Exportar el historial de posiciones a CSV
 
 ```python
 import csv
@@ -44,7 +44,7 @@ async def export_positions_to_csv(
     to_dt: datetime,
     filename: str = "positions_history.csv"
 ):
-    """Export closed positions to CSV"""
+    """Exportar las posiciones cerradas a CSV"""
 
     data = await account.positions_history(
         sort_type=account_helper_pb2.AH_POSITION_OPEN_TIME_ASC,
@@ -55,9 +55,9 @@ async def export_positions_to_csv(
     with open(filename, 'w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f)
         writer.writerow([
-            'Ticket', 'Symbol', 'Open Time', 'Close Time',
-            'Volume', 'Open Price', 'Close Price',
-            'Profit', 'Commission', 'Swap', 'Total'
+            'Ticket', 'Símbolo', 'Hora de apertura', 'Hora de cierre',
+            'Volumen', 'Precio de apertura', 'Precio de cierre',
+            'Beneficio', 'Comisión', 'Swap', 'Total'
         ])
 
         for pos in data.history_positions:
@@ -79,18 +79,18 @@ async def export_positions_to_csv(
                 total
             ])
 
-    print(f"[OK] Exported {len(data.history_positions)} positions to {filename}")
+    print(f"[OK] Se exportaron {len(data.history_positions)} posiciones a {filename}")
 ```
 
-This example demonstrates a complete user-level data export scenario built on top of a low-level method.
+Este ejemplo muestra un flujo completo de exportación de datos en el cliente basado en un método de bajo nivel.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Calling the positions_history Method
+### 1️⃣ Llamar al método positions_history
 
 ```python
 data = await account.positions_history(
@@ -100,127 +100,90 @@ data = await account.positions_history(
 )
 ```
 
-At this step:
+En este paso se realiza una solicitud asíncrona al servidor, que filtra las posiciones históricas por hora de apertura y devuelve los datos en la lista `history_positions`.
 
-* one asynchronous request is made to the server
-* the server filters historical positions by opening time
-* data is returned as a `history_positions` list
-
-The method does not perform any calculations or modify data.
+El método no realiza cálculos ni modifica los datos.
 
 ---
 
-### 2️⃣ Preparing the CSV File
+### 2️⃣ Preparar el archivo CSV
 
 ```python
 with open(filename, 'w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f)
 ```
 
-This is entirely user logic:
-
-* format selection (CSV)
-* encoding
-* data writing method
-
-The API does not participate in this process.
+Esto forma parte de la lógica de la aplicación: elegir el formato CSV, la codificación y la forma de escribir los datos. La API no interviene en este proceso.
 
 ---
 
-### 3️⃣ Writing the Header
+### 3️⃣ Escribir la fila de encabezados
 
 ```python
 writer.writerow([
-    'Ticket', 'Symbol', 'Open Time', 'Close Time',
-    'Volume', 'Open Price', 'Close Price',
-    'Profit', 'Commission', 'Swap', 'Total'
+    'Ticket', 'Símbolo', 'Hora de apertura', 'Hora de cierre',
+    'Volumen', 'Precio de apertura', 'Precio de cierre',
+    'Beneficio', 'Comisión', 'Swap', 'Total'
 ])
 ```
 
-Column headers:
-
-* are user-defined
-* reflect the selected set of fields
+Los encabezados de columna los define la aplicación y reflejan el conjunto de campos elegido.
 
 ---
 
-### 4️⃣ Iterating Through Historical Positions
+### 4️⃣ Recorrer las posiciones históricas
 
 ```python
 for pos in data.history_positions:
 ```
 
-Each `pos` element represents one closed position and contains:
-
-* identifiers
-* opening and closing prices
-* financial metrics
+Cada elemento `pos` representa una posición cerrada y contiene identificadores, precios de apertura y cierre, y métricas financieras.
 
 ---
 
-### 5️⃣ Time Conversion
+### 5️⃣ Convertir las horas
 
 ```python
 open_time = pos.open_time.ToDatetime()
 close_time = pos.close_time.ToDatetime()
 ```
 
-Time values:
-
-* arrive in protobuf format
-* are converted to `datetime` for convenient formatting
+Las horas llegan en formato protobuf y se convierten a `datetime` para poder darles formato cómodamente.
 
 ---
 
-### 6️⃣ User Calculations
+### 6️⃣ Realizar cálculos en la aplicación
 
 ```python
 total = pos.profit - pos.commission + pos.swap
 ```
 
-Calculating the final position result:
-
-* performed on the client side
-* the API does not calculate aggregated values
+El cálculo del resultado total de la posición se realiza en el cliente; la API no calcula valores agregados.
 
 ---
 
-### 7️⃣ Writing a Row to CSV
+### 7️⃣ Escribir una fila en el CSV
 
 ```python
 writer.writerow([...])
 ```
 
-At this step:
-
-* the required position fields are selected
-* data is converted to string format
-* one CSV file row is formed
+En este paso se seleccionan los campos necesarios de la posición, se convierten a formato de texto y se escribe una fila en el archivo CSV.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`positions_history()`** devuelve el historial de posiciones según los filtros indicados y permite ordenar y filtrar por tiempo, pero no analiza ni da formato a los datos.
 
-**`positions_history()`**:
-
-* returns position history based on specified filters
-* performs sorting and time filtering
-* does not analyze or format data
-
-**User code**:
-
-* defines the export format
-* performs calculations
-* manages data output
+El código de la aplicación define el formato de exportación, realiza cálculos y gestiona la salida de los datos.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the standard pattern for working with historical data:
+Este ejemplo muestra el patrón habitual para trabajar con datos históricos:
 
-> **retrieve history → transform data → save to external format**
+> **obtener el historial → transformar los datos → guardarlos en un formato externo**
 
-The `positions_history()` method provides access to historical positions, while all export and data processing logic is fully implemented on the user side.
+`positions_history()` proporciona acceso a las posiciones históricas; el código de la aplicación implementa la exportación y el procesamiento de los datos.

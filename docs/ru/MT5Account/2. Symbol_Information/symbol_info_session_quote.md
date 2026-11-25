@@ -134,7 +134,7 @@ session = await account.symbol_info_session_quote(
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
-print(f"From: {getattr(session, 'from').seconds}s, To: {session.to.seconds}s")
+print(f"От: {getattr(session, 'from').seconds}s, До: {session.to.seconds}s")
 ```
 
 ---
@@ -166,9 +166,9 @@ session = await account.symbol_info_session_quote(
     session_index=0
 )
 
-print(f"Monday Quote Session:")
-print(f"  From: {getattr(session, 'from').seconds}s ({getattr(session, 'from').seconds // 3600}h:{(getattr(session, 'from').seconds % 3600) // 60}m)")
-print(f"  To: {session.to.seconds}s ({session.to.seconds // 3600}h:{(session.to.seconds % 3600) // 60}m)")
+print(f"Котировочная сессия понедельника:")
+print(f"  От: {getattr(session, 'from').seconds}s ({getattr(session, 'from').seconds // 3600}h:{(getattr(session, 'from').seconds % 3600) // 60}m)")
+print(f"  До: {session.to.seconds}s ({session.to.seconds // 3600}h:{(session.to.seconds % 3600) // 60}m)")
 ```
 
 ### 2) Получить все недельные котировочные сессии
@@ -186,7 +186,7 @@ days = {
     market_info_pb2.SATURDAY: "Saturday"
 }
 
-print("EURUSD Quote Sessions:")
+print("Котировочные сессии EURUSD:")
 for day_enum, day_name in days.items():
     try:
         session = await account.symbol_info_session_quote(
@@ -202,7 +202,7 @@ for day_enum, day_name in days.items():
 
         print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
     except Exception as e:
-        print(f"  {day_name:10s} No session")
+        print(f"  {day_name:10s} Нет сессии")
 ```
 
 ### 3) Преобразовать метку времени в читаемое время
@@ -230,7 +230,7 @@ session = await account.symbol_info_session_quote(
 from_time = timestamp_to_time(getattr(session, 'from'))
 to_time = timestamp_to_time(session.to)
 
-print(f"Quote session: {from_time} - {to_time}")
+print(f"Котировочная сессия: {from_time} - {to_time}")
 # Вывод: Quote session: 00:00:00 - 23:59:59
 ```
 
@@ -257,9 +257,9 @@ async def has_quote_session(account, symbol: str, day_of_week: int) -> bool:
 
 # Использование
 if await has_quote_session(account, "EURUSD", market_info_pb2.SATURDAY):
-    print("EURUSD has quotes on Saturday")
+    print("EURUSD имеет котировки в субботу")
 else:
-    print("EURUSD has NO quotes on Saturday")
+    print("EURUSD НЕ имеет котировок в субботу")
 ```
 
 ### 5) Получить сессию с тайм-аутом
@@ -277,9 +277,9 @@ try:
         session_index=0,
         deadline=deadline
     )
-    print(f"Session retrieved successfully")
+    print(f"Сессия успешно получена")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Таймаут или ошибка: {e}")
 ```
 
 ### 6) Проверить наличие нескольких сессий (обеденные перерывы)
@@ -317,13 +317,13 @@ async def get_all_sessions(account, symbol: str, day_of_week: int):
 
 # Использование
 sessions = await get_all_sessions(account, "NIKKEI", market_info_pb2.MONDAY)
-print(f"Found {len(sessions)} quote session(s):")
+print(f"Найдено котировочных сессий: {len(sessions)}:")
 for s in sessions:
     from_h = s['from'] // 3600
     from_m = (s['from'] % 3600) // 60
     to_h = s['to'] // 3600
     to_m = (s['to'] % 3600) // 60
-    print(f"  Session {s['index']}: {from_h:02d}:{from_m:02d} - {to_h:02d}:{to_m:02d}")
+    print(f"  Сессия {s['index']}: {from_h:02d}:{from_m:02d} - {to_h:02d}:{to_m:02d}")
 ```
 
 ---

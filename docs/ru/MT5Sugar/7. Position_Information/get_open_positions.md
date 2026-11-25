@@ -120,13 +120,13 @@ async def list_positions():
     positions = await sugar.get_open_positions()
 
     if not positions:
-        print("No open positions")
+        print("Нет открытых позиций")
     else:
-        print(f"Open positions: {len(positions)}")
+        print(f"Открытые позиции: {len(positions)}")
 
         for pos in positions:
             print(f"#{pos.ticket}: {pos.symbol} {pos.volume} lots, "
-                  f"Profit: ${pos.profit:.2f}")
+                  f"Прибыль: ${pos.profit:.2f}")
 
 # Вывод:
 # Open positions: 3
@@ -158,10 +158,10 @@ async def position_statistics():
         profitable = sum(1 for pos in positions if pos.profit > 0)
         losing = sum(1 for pos in positions if pos.profit < 0)
 
-        print(f"Total positions: {len(positions)}")
-        print(f"Total volume: {total_volume} lots")
-        print(f"Total profit: ${total_profit:.2f}")
-        print(f"Profitable: {profitable}, Losing: {losing}")
+        print(f"Всего позиций: {len(positions)}")
+        print(f"Общий объём: {total_volume} lots")
+        print(f"Общая прибыль: ${total_profit:.2f}")
+        print(f"Прибыльных: {profitable}, Убыточных: {losing}")
 ```
 
 ### Пример 3: Закрыть все прибыльные позиции
@@ -187,9 +187,9 @@ async def close_profitable():
 
             if success:
                 closed_count += 1
-                print(f"Closed #{pos.ticket} with ${pos.profit:.2f} profit")
+                print(f"Закрыта #{pos.ticket} с прибылью ${pos.profit:.2f}")
 
-    print(f"Closed {closed_count} profitable positions")
+    print(f"Закрыто {closed_count} прибыльных позиций")
 ```
 
 ---
@@ -210,7 +210,7 @@ positions = await sugar.get_open_positions()
 if positions:
     first_position = positions[0]
 else:
-    print("No positions open")
+    print("Нет открытых позиций")
 ```
 
 **Ошибка 2: Изменение во время итерации**
@@ -244,9 +244,9 @@ for pos in positions:
 ```python
 for pos in positions:
     if pos.type == 0:  # BUY
-        print(f"BUY position: {pos.symbol}")
+        print(f"Позиция BUY: {pos.symbol}")
     else:  # SELL
-        print(f"SELL position: {pos.symbol}")
+        print(f"Позиция SELL: {pos.symbol}")
 ```
 
 ---
@@ -265,7 +265,7 @@ eur_profitable = [
     and pos.volume >= 0.1
 ]
 
-print(f"Found {len(eur_profitable)} large profitable EUR positions")
+print(f"Найдено {len(eur_profitable)} крупных прибыльных позиций EUR")
 ```
 
 **Совет 2: Группировка по символу**
@@ -282,7 +282,7 @@ for pos in positions:
 for symbol, symbol_positions in by_symbol.items():
     total_volume = sum(p.volume for p in symbol_positions)
     total_profit = sum(p.profit for p in symbol_positions)
-    print(f"{symbol}: {len(symbol_positions)} pos, "
+    print(f"{symbol}: {len(symbol_positions)} поз., "
           f"{total_volume} lots, ${total_profit:.2f}")
 ```
 
@@ -294,7 +294,7 @@ positions = await sugar.get_open_positions()
 # Сортировка по прибыли (по убыванию)
 sorted_positions = sorted(positions, key=lambda p: p.profit, reverse=True)
 
-print("Best performers:")
+print("Лучшие результаты:")
 for pos in sorted_positions[:3]:
     print(f"#{pos.ticket}: ${pos.profit:.2f}")
 ```

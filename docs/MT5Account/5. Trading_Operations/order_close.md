@@ -133,7 +133,7 @@ For a detailed line-by-line explanation with examples, see:
 * **Partial close:** Set `volume` to specific amount to close partially.
 * **Slippage:** Set appropriate slippage for market positions to allow price movement.
 * **Pending orders:** Slippage is ignored when closing pending orders.
-* **Ticket number:** Get ticket from `opened_orders` or track it when opening positions.
+* **Ticket number:** To close a **position**, use the position ticket (`opened_orders().position_infos`); to delete a **pending order**, the order ticket (`opened_orders().opened_orders`). It is not the `deal` from `order_send`.
   
 ---
 
@@ -187,7 +187,6 @@ asyncio.run(close_position())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 async def close_all_positions():
     account = MT5Account(
@@ -203,14 +202,13 @@ async def close_all_positions():
 
     try:
         # Get all open positions
-        request = account_pb2.OpenedOrdersRequest()
-        positions_data = await account.opened_orders(request)
+        positions_data = await account.opened_orders()
 
         closed_count = 0
         failed_count = 0
 
         # Close each position
-        for position in positions_data.positions:
+        for position in positions_data.position_infos:
             close_req = trading_pb2.OrderCloseRequest(
                 ticket=position.ticket,
                 volume=0,  # Close all
@@ -323,7 +321,6 @@ asyncio.run(delete_pending_order())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 async def close_by_symbol(symbol: str):
     account = MT5Account(
@@ -339,14 +336,13 @@ async def close_by_symbol(symbol: str):
 
     try:
         # Get all open positions
-        request = account_pb2.OpenedOrdersRequest()
-        positions_data = await account.opened_orders(request)
+        positions_data = await account.opened_orders()
 
         closed = []
         failed = []
 
         # Close positions for specific symbol
-        for position in positions_data.positions:
+        for position in positions_data.position_infos:
             if position.symbol == symbol:
                 close_req = trading_pb2.OrderCloseRequest(
                     ticket=position.ticket,
@@ -395,6 +391,13 @@ async def close_with_retry(ticket: int, max_retries=3):
     try:
         for attempt in range(1, max_retries + 1):
             print(f"[ATTEMPT {attempt}/{max_retries}]")
+            # Before (re)sending the close, confirm the position is still open
+            # (guards against an already-closed or stale ticket).
+            opened = await account.opened_orders()
+            if not any(p.ticket == ticket for p in opened.position_infos):
+                print(f"[INFO] Position #{ticket} is no longer open; nothing to close.")
+                return True
+
 
             request = trading_pb2.OrderCloseRequest(
                 ticket=ticket,

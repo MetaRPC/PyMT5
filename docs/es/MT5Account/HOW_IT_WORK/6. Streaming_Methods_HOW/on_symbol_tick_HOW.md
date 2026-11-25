@@ -1,18 +1,18 @@
-## on_symbol_tick — How it works
+## on_symbol_tick — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-`on_symbol_tick()` is a low-level streaming method designed to receive **raw tick data in real-time** for one or multiple symbols.
+`on_symbol_tick()` es un método de streaming de bajo nivel que permite recibir **datos de ticks sin procesar y en tiempo real** para uno o varios símbolos.
 
-The method provides access to each market tick (bid / ask), but **does not perform any calculations or maintain state**. All derived metrics, analytics, and trading logic are implemented exclusively on the user side.
+El método da acceso a cada tick del mercado (bid / ask), pero **no realiza cálculos ni conserva el estado**. Todas las métricas derivadas, los análisis y la lógica de trading se implementan en la aplicación.
 
-In this example, the tick stream is used to **collect bid-ask spread statistics** over a fixed time period.
+En este ejemplo, el flujo de ticks se utiliza para **recopilar estadísticas del spread Bid-Ask** durante un período determinado.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def on_symbol_tick(
@@ -22,16 +22,16 @@ async def on_symbol_tick(
     -> AsyncIterator[OnSymbolTickData]
 ```
 
-Key features:
+Características principales:
 
-* asynchronous streaming method (`async for`)
-* returns stream of tick updates
-* has no built-in stop mechanism
-* lifetime is fully controlled by the user
+* método asíncrono de streaming (`async for`);
+* devuelve un flujo de actualizaciones de ticks;
+* no incorpora un mecanismo de detención propio;
+* el usuario controla por completo cuánto dura el flujo.
 
 ---
 
-## 🧩 Code Example — Track bid-ask spread statistics
+## 🧩 Ejemplo de código — Recopilar estadísticas del spread Bid-Ask
 
 ```python
 import asyncio
@@ -70,14 +70,14 @@ async def track_spread_stats():
             spread = tick.ask - tick.bid
             spreads[tick.symbol].append(spread)
 
-        print("\n=== Spread Statistics ===")
+        print("\n=== Estadísticas del spread ===")
         for symbol, values in spreads.items():
             avg_spread = sum(values) / len(values)
             print(f"\n{symbol}:")
-            print(f"  Ticks received: {len(values)}")
-            print(f"  Average spread: {avg_spread * 10000:.1f} pips")
-            print(f"  Min spread: {min(values) * 10000:.1f} pips")
-            print(f"  Max spread: {max(values) * 10000:.1f} pips")
+            print(f"  Ticks recibidos: {len(values)}")
+            print(f"  Spread promedio: {avg_spread * 10000:.1f} pips")
+            print(f"  Spread mínimo: {min(values) * 10000:.1f} pips")
+            print(f"  Spread máximo: {max(values) * 10000:.1f} pips")
 
     finally:
         await account.channel.close()
@@ -87,38 +87,36 @@ asyncio.run(track_spread_stats())
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Data Storage Preparation
+### 1️⃣ Preparar el almacenamiento de datos
 
 ```python
 spreads = defaultdict(list)
 ```
 
-A structure is created to accumulate user data:
+Se crea una estructura para acumular datos en la aplicación:
 
-* key — trading symbol name
-* value — list of recorded spread values
+* la clave es el nombre del símbolo de trading;
+* el valor es la lista de spreads registrados.
 
-The `on_symbol_tick()` method **does not aggregate or store history**, so all statistics are collected manually.
+`on_symbol_tick()` **no agrega los datos ni conserva un historial**, por lo que las estadísticas se recopilan manualmente.
 
 ---
 
-### 2️⃣ Stream Lifetime Management
+### 2️⃣ Gestionar la duración del flujo
 
 ```python
 cancel_event = asyncio.Event()
 ```
 
-The stream has no built-in termination mechanism.
-
-The stream lifetime is fully controlled by the user via `cancellation_event`.
+El flujo no tiene un mecanismo de finalización propio. El usuario controla su duración mediante `cancellation_event`.
 
 ---
 
-### 3️⃣ Asynchronous Timer-Based Termination
+### 3️⃣ Detener el flujo con un temporizador asíncrono
 
 ```python
 async def stop_after(seconds: int):
@@ -126,15 +124,11 @@ async def stop_after(seconds: int):
     cancel_event.set()
 ```
 
-Helper coroutine:
-
-* runs in parallel with tick processing
-* waits for the specified time interval
-* properly terminates the stream without exceptions
+Esta corrutina auxiliar se ejecuta en paralelo al procesamiento de ticks, espera el intervalo indicado y detiene el flujo de forma controlada, sin generar una excepción.
 
 ---
 
-### 4️⃣ Subscribing to Tick Stream
+### 4️⃣ Suscribirse al flujo de ticks
 
 ```python
 async for tick_data in account.on_symbol_tick(
@@ -143,149 +137,93 @@ async for tick_data in account.on_symbol_tick(
 ):
 ```
 
-At this stage:
+En esta etapa se crea una suscripción para los símbolos indicados y el servidor comienza a enviar actualizaciones. Cada iteración del bucle corresponde a un tick del mercado.
 
-* subscription is created for the specified symbols
-* server starts sending tick updates
-* each loop iteration corresponds to one market tick
-
-The method returns an **event stream**, not market state.
+El método devuelve un **flujo de eventos**, no el estado del mercado.
 
 ---
 
-### 5️⃣ User-Side Tick Processing
+### 5️⃣ Procesar los ticks en la aplicación
 
 ```python
 spread = tick.ask - tick.bid
 spreads[tick.symbol].append(spread)
 ```
 
-This is where all business logic is executed:
+Aquí se ejecuta toda la lógica de la aplicación: se calculan valores derivados, se agregan los datos y se preparan los análisis.
 
-* calculation of derived values
-* data aggregation
-* analytics preparation
-
-The API acts exclusively as a data source in this process.
+La API actúa únicamente como fuente de datos.
 
 ---
 
-### 6️⃣ Stream Termination and Post-Processing
+### 6️⃣ Detener el flujo y procesar los datos
 
-After `cancel_event` is set:
-
-* data stream terminates properly
-* user code proceeds to analysis
-* any necessary calculations are performed
+Cuando se activa `cancel_event`, el flujo termina correctamente y el código de la aplicación continúa con el análisis y los cálculos necesarios.
 
 ---
 
-### 7️⃣ Post-Processing and Statistics Output
+### 7️⃣ Calcular y mostrar las estadísticas
 
 ```python
-print("\n=== Spread Statistics ===")
+print("\n=== Estadísticas del spread ===")
 for symbol, values in spreads.items():
     avg_spread = sum(values) / len(values)
     print(f"\n{symbol}:")
-    print(f"  Ticks received: {len(values)}")
-    print(f"  Average spread: {avg_spread * 10000:.1f} pips")
-    print(f"  Min spread: {min(values) * 10000:.1f} pips")
-    print(f"  Max spread: {max(values) * 10000:.1f} pips")
+    print(f"  Ticks recibidos: {len(values)}")
+    print(f"  Spread promedio: {avg_spread * 10000:.1f} pips")
+    print(f"  Spread mínimo: {min(values) * 10000:.1f} pips")
+    print(f"  Spread máximo: {max(values) * 10000:.1f} pips")
 ```
 
-At this stage, the stream is already completed, and the code works **exclusively with accumulated data**.
+En esta etapa, el flujo ya ha terminado y el código trabaja **solo con los datos acumulados**. Se recorren los símbolos con ticks recibidos, se analizan los spreads y se calculan métricas agregadas.
 
-The following is performed here:
-
-* iteration through all symbols for which ticks were received
-* analysis of collected spread values
-* calculation of aggregated metrics
-
----
-
-#### Number of Received Ticks
+#### Cantidad de ticks recibidos
 
 ```python
 len(values)
 ```
 
-Shows:
+Indica cuántos eventos de mercado se recibieron, la densidad efectiva del flujo y ofrece una valoración indirecta de la liquidez del símbolo durante el período seleccionado.
 
-* how many market events were received
-* actual stream density
-* indirect assessment of symbol liquidity for the selected period
-
----
-
-#### Average Spread
+#### Spread promedio
 
 ```python
 avg_spread = sum(values) / len(values)
 ```
 
-The average value is calculated **after stream completion**:
+El promedio se calcula **después de terminar el flujo**. La API no proporciona agregados preparados; el cálculo se realiza en la aplicación y la fórmula se puede adaptar a cada necesidad.
 
-* API does not provide ready-made aggregates
-* calculations are performed on the user side
-* formula can be modified for any requirements
+La conversión a pips mediante `avg_spread * 10000` es una convención de la aplicación, no una función de la API.
 
-Conversion to pips:
-
-```python
-avg_spread * 10000
-```
-
-— this is a user convention, not part of the API.
-
----
-
-#### Minimum and Maximum Spread
+#### Spread mínimo y máximo
 
 ```python
 min(values)
 max(values)
 ```
 
-Allows to:
-
-* assess the range of spread fluctuations
-* identify extreme values
-* compare behavior of different symbols
+Estos valores permiten evaluar el rango de variación del spread, identificar extremos y comparar el comportamiento de distintos símbolos.
 
 ---
 
-## Final Responsibility Model
+## Modelo de responsabilidades
 
-**`on_symbol_tick()`**:
+**`on_symbol_tick()`** entrega eventos de mercado sin procesar, pero no los interpreta, no gestiona la duración del flujo ni conserva un historial.
 
-* delivers raw market events
-* does not interpret data
-* does not manage lifetime
-* does not store history
-
-**User code**:
-
-* manages subscription
-* determines processing duration
-* calculates metrics
-* builds analytics or strategies
+El código de la aplicación gestiona la suscripción y su duración, calcula las métricas y crea los análisis o las estrategias.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the raw data streaming pattern:
+Este ejemplo muestra el patrón de streaming de datos sin procesar:
 
-**subscribe → receive raw ticks → accumulate data → calculate statistics**
+**suscribirse → recibir ticks sin procesar → acumular datos → calcular estadísticas**
 
-Key points:
+Puntos clave:
 
-* `on_symbol_tick()` delivers raw market ticks (bid/ask), not derived metrics
-* each tick is an atomic market event
-* user code is responsible for:
-  * storing tick history
-  * calculating derived values (spread, averages, min/max)
-  * determining stream lifetime
-  * post-processing accumulated data
+* `on_symbol_tick()` entrega ticks de mercado sin procesar (bid/ask), no métricas derivadas;
+* cada tick es un evento de mercado individual;
+* el código de la aplicación se encarga de guardar el historial de ticks, calcular valores derivados (spread, promedios, mínimos y máximos), determinar la duración del flujo y procesar los datos acumulados.
 
-The API acts purely as a data source, while all analytics, aggregation, and interpretation remain entirely on the user side.
+La API actúa únicamente como fuente de datos; el análisis, la agregación y la interpretación corresponden a la aplicación.

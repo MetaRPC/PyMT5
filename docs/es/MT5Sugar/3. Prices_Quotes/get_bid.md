@@ -1,16 +1,16 @@
-# Get BID Price (`get_bid`)
+# Obtener el precio BID (`get_bid`)
 
-> **Sugar method:** Returns current BID price for a symbol.
+> **Método Sugar:** devuelve el precio BID actual de un símbolo.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.get_bid(symbol)`
-* **Returns:** BID price as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.get_bid(symbol)`
+* **Devuelve:** precio BID como `float`.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def get_bid(self, symbol: Optional[str] = None) -> float
@@ -18,47 +18,47 @@ async def get_bid(self, symbol: Optional[str] = None) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ Entrada y salida
 
-| Input | Type | Description |
-|-------|------|-------------|
-| `symbol` | `Optional[str]` | Trading symbol (e.g., "EURUSD"). Uses default_symbol if None |
+| Entrada | Tipo | Descripción |
+|---------|------|-------------|
+| `symbol` | `Optional[str]` | Símbolo de trading (por ejemplo, `"EURUSD"`). Si es `None`, se utiliza `default_symbol`. |
 
-| Output | Type | Description |
+| Salida | Tipo | Descripción |
 |--------|------|-------------|
-| `bid` | `float` | Current BID price |
+| `bid` | `float` | Precio BID actual. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-* **What it is:** BID price - the price at which you can SELL (close long / open short).
-* **Why you need it:** Check current market price, calculate entry/exit points.
-* **Remember:** BID < ASK always (spread = ASK - BID)
+* **Qué es:** precio al que se puede vender (cerrar una posición larga o abrir una corta).
+* **Para qué sirve:** consultar el precio de mercado y calcular puntos de entrada y salida.
+* **Recuerda:** BID suele ser inferior a ASK; spread = ASK − BID.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.get_bid(symbol)
-    ↓ calls
+    ↓ llama a
 MT5Service.get_symbol_tick(symbol)
-    ↓ calls
+    ↓ llama a
 MT5Account.symbol_info_tick(symbol)
-    ↓ gRPC protobuf
+    ↓ protobuf por gRPC
 MarketInfoService.SymbolInfoTick()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**What happens:**
+**Qué ocurre:**
 
-1. **Sugar Layer:** Validates symbol, extracts bid field from tick
-2. **Service Layer:** Returns SymbolTick dataclass
-3. **Account Layer:** gRPC call to get last tick
-4. **Result:** Current BID price
+1. **Capa Sugar:** valida el símbolo y extrae el campo `bid` del tick.
+2. **Capa Service:** devuelve un dataclass `SymbolTick`.
+3. **Capa Account:** realiza una llamada gRPC para obtener el último tick.
+4. **Resultado:** devuelve el precio BID actual.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:488`
 - Service: `src/pymt5/mt5_service.py:680`
@@ -66,36 +66,30 @@ MarketInfoService.SymbolInfoTick()
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Close long positions** - Sell at BID price
-
-**Open short positions** - Entry price for shorts
-
-**Price monitoring** - Track current market price
-
-**Spread calculation** - Compare BID vs ASK
-
-**Order validation** - Check if price is favorable
+- **Cerrar posiciones largas:** se venden al precio BID.
+- **Abrir posiciones cortas:** el precio BID es el de entrada.
+- **Supervisar precios:** seguir el precio de mercado actual.
+- **Calcular el spread:** comparar BID y ASK.
+- **Validar órdenes:** comprobar el precio antes de operar.
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 Ejemplos de uso
 
-### 1) Get current BID price
+### 1) Obtener el precio BID actual
 
 ```python
 bid = await sugar.get_bid("EURUSD")
-print(f"EURUSD BID: {bid:.5f}")
-# Output: EURUSD BID: 1.08530
+print(f"BID de EURUSD: {bid:.5f}")
+# Salida: BID de EURUSD: 1.08530
 ```
 
----
-
-### 2) Check if price is favorable before closing long
+### 2) Comprobar si el precio es favorable antes de cerrar una posición larga
 
 ```python
-# You have a long position at 1.08000
+# La posición larga se abrió a 1.08000
 entry_price = 1.08000
 target_profit = 50  # pips
 
@@ -103,20 +97,18 @@ bid = await sugar.get_bid("EURUSD")
 profit_pips = (bid - entry_price) * 10000
 
 if profit_pips >= target_profit:
-    print(f"Target reached! Profit: {profit_pips:.1f} pips")
+    print(f"¡Objetivo alcanzado! Beneficio: {profit_pips:.1f} pips")
     ticket = await sugar.close_position(position_ticket)
 else:
-    print(f"Waiting... Current profit: {profit_pips:.1f} pips")
+    print(f"En espera... Beneficio actual: {profit_pips:.1f} pips")
 ```
 
----
-
-### 3) Calculate spread
+### 3) Calcular el spread
 
 ```python
 bid = await sugar.get_bid("EURUSD")
 ask = await sugar.get_ask("EURUSD")
-spread = (ask - bid) * 10000  # Convert to pips
+spread = (ask - bid) * 10000  # Convertir a pips para este par
 
 print(f"BID:    {bid:.5f}")
 print(f"ASK:    {ask:.5f}")
@@ -125,76 +117,72 @@ print(f"Spread: {spread:.1f} pips")
 
 ---
 
-## Related Methods
+## Métodos relacionados
 
-**Price methods:**
+**Métodos de precios:**
 
-* `get_ask()` - ASK price (buy price)
-* `get_spread()` - Spread in points
-* `get_price_info()` - Complete price data (BID, ASK, spread, time)
-* `wait_for_price()` - Wait for price update
+* `get_ask()`: precio ASK (precio de compra).
+* `get_spread()`: spread en unidades de precio.
+* `get_price_info()`: datos completos (BID, ASK, spread y hora).
+* `wait_for_price()`: obtener información de precio con un tiempo de espera.
 
-**BID vs ASK:**
+**BID frente a ASK:**
 
 ```python
-# BID = price you SELL at (close long, open short)
+# BID: precio de venta (cerrar una posición larga o abrir una corta)
 bid = await sugar.get_bid("EURUSD")
 
-# ASK = price you BUY at (open long, close short)
+# ASK: precio de compra (abrir una posición larga o cerrar una corta)
 ask = await sugar.get_ask("EURUSD")
 
-# Spread = broker's commission
+# El spread es una parte del coste de operar, no la comisión
 spread = ask - bid
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-### 1) Using BID when you need ASK
+### 1) Utilizar BID cuando hace falta ASK
 
 ```python
-# WRONG - using BID to open long position
+# INCORRECTO: utilizar BID para abrir una posición larga
 bid = await sugar.get_bid("EURUSD")
-# Long positions open at ASK, not BID!
+# Las posiciones largas se abren al ASK
 
-# CORRECT - use ASK for opening longs
+# CORRECTO: consultar ASK al abrir una posición larga
 ask = await sugar.get_ask("EURUSD")
 ticket = await sugar.buy_market("EURUSD", 0.1)
 ```
 
-### 2) Not specifying symbol
+### 2) No indicar el símbolo
 
 ```python
-# WRONG - no default symbol set
-sugar = MT5Sugar(service)  # No default_symbol
-bid = await sugar.get_bid()  # ValueError!
+# INCORRECTO: no se ha definido un símbolo predeterminado
+sugar = MT5Sugar(service)  # Sin default_symbol
+bid = await sugar.get_bid()  # ValueError
 
-# CORRECT - specify symbol or set default
+# CORRECTO: indicar el símbolo o configurar un valor predeterminado
 sugar = MT5Sugar(service, default_symbol="EURUSD")
-bid = await sugar.get_bid()  # Works
-# OR
-bid = await sugar.get_bid("EURUSD")  # Always works
+bid = await sugar.get_bid()  # Funciona
+# O bien:
+bid = await sugar.get_bid("EURUSD")  # También funciona
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-1. **BID for closing longs** - You sell at BID price
-
-2. **BID for opening shorts** - Short entry at BID
-
-3. **Always lower than ASK** - BID + spread = ASK
-
-4. **Use get_price_info()** - Get BID, ASK, spread at once
-
-5. **Updates in real-time** - Price changes every tick
+1. **BID para cerrar posiciones largas:** se vende al precio BID.
+2. **BID para abrir posiciones cortas:** la entrada se realiza al BID.
+3. **BID suele ser inferior a ASK:** BID más el spread da ASK.
+4. **Utiliza `get_price_info()`:** obtén BID, ASK y spread juntos.
+5. **Los precios cambian con el mercado:** consulta un valor actualizado antes de usarlo.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_ask](get_ask.md) - Get ASK price
-- [get_spread](get_spread.md) - Get bid-ask spread
-- [get_price_info](get_price_info.md) - Get BID, ASK, and spread together
+- [get_ask](get_ask.md): obtener el precio ASK.
+- [get_spread](get_spread.md): obtener el spread entre BID y ASK.
+- [get_price_info](get_price_info.md): obtener BID, ASK y spread juntos.

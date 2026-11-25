@@ -132,7 +132,7 @@ async def take_half_profit():
 
     # Открыть позицию 0.1 лота
     ticket = await sugar.buy_market(volume=0.10)
-    print(f"Position opened: #{ticket}, 0.10 lots")
+    print(f"Позиция открыта: #{ticket}, 0.10 lots")
 
     # Ждать прибыли (упрощённо)
     profit = await sugar.get_floating_profit()
@@ -144,9 +144,9 @@ async def take_half_profit():
     success = await sugar.close_position_partial(ticket, volume=0.05)
 
     if success:
-        print("Closed 0.05 lots, 0.05 lots remaining")
+        print("Закрыто 0.05 lots, осталось 0.05 lots")
     else:
-        print("Partial close failed")
+        print("Частичное закрытие не удалось")
 
 ```
 
@@ -168,7 +168,7 @@ async def tiered_exit():
     ticket = await sugar.buy_market(volume=0.30)
     entry_price = await sugar.get_ask()
 
-    print(f"Position: #{ticket}, 0.30 lots at {entry_price}")
+    print(f"Позиция: #{ticket}, 0.30 lots по {entry_price}")
 
     # Выход в 3 этапа
     targets = [
@@ -189,12 +189,12 @@ async def tiered_exit():
                 )
 
                 if success:
-                    print(f"{label} - Closed {close_volume} lots")
+                    print(f"{label} - Закрыто {close_volume} lots")
                     break
 
             await asyncio.sleep(5)
 
-    print("All targets hit, position fully closed")
+    print("Все цели достигнуты, позиция полностью закрыта")
 
 ```
 
@@ -229,7 +229,7 @@ async def reduce_risk_on_profit():
             )
 
             if success:
-                print("Closed 75%, letting 25% run with trailing stop")
+                print("Закрыто 75%, оставшиеся 25% идут с трейлинг-стопом")
 
                 # Перенести оставшиеся 0.05 лота в безубыток
                 await sugar.modify_position_sltp(
@@ -286,7 +286,7 @@ positions_data = await sugar._service.get_opened_orders()
 for pos in positions_data.position_infos:
     if pos.ticket == ticket:
         remaining = pos.volume
-        print(f"Remaining volume: {remaining}")
+        print(f"Оставшийся объём: {remaining}")
 
         # Закрыть только то, что осталось
         close_vol = min(0.05, remaining)
@@ -318,7 +318,7 @@ if success:
     still_open = any(p.ticket == ticket for p in positions_data.position_infos)
 
     if not still_open:
-        print("Position fully closed")
+        print("Позиция полностью закрыта")
 ```
 
 ---
@@ -336,7 +336,7 @@ for pos in positions_data.position_infos:
         close_volume = pos.volume * 0.5
 
         await sugar.close_position_partial(ticket, close_volume)
-        print(f"Closed 50%: {close_volume} lots")
+        print(f"Закрыто 50%: {close_volume} lots")
 ```
 
 **Совет 2: Сочетайте с корректировкой SL**
@@ -366,7 +366,7 @@ for volume, label in exits:
     success = await sugar.close_position_partial(ticket, volume)
 
     if success:
-        print(f"Closed {label}: {volume} lots")
+        print(f"Закрыто {label}: {volume} lots")
 
     await asyncio.sleep(60)  # Подождать между выходами
 ```

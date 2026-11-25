@@ -52,14 +52,14 @@ sell_rates = await account.symbol_info_margin_rate(
     order_type=market_info_pb2.ORDER_TYPE_SELL
 )
 
-print(f"XAUUSD Margin Rates:")
-print(f"  BUY  - Initial: {buy_rates.initial_margin_rate}, Maintenance: {buy_rates.maintenance_margin_rate}")
-print(f"  SELL - Initial: {sell_rates.initial_margin_rate}, Maintenance: {sell_rates.maintenance_margin_rate}")
+print(f"Ставки маржи XAUUSD:")
+print(f"  BUY  - Начальная: {buy_rates.initial_margin_rate}, Поддерживающая: {buy_rates.maintenance_margin_rate}")
+print(f"  SELL - Начальная: {sell_rates.initial_margin_rate}, Поддерживающая: {sell_rates.maintenance_margin_rate}")
 
 if buy_rates.initial_margin_rate == sell_rates.initial_margin_rate:
-    print("  Same margin rates for both directions (hedge account)")
+    print("  Одинаковые ставки маржи для обоих направлений (хедж-счёт)")
 else:
-    print("  Different margin rates (check account type)")
+    print("  Разные ставки маржи (проверьте тип счёта)")
 ```
 
 В этом примере метод вызывается дважды для одного и того же символа, но с разными направлениями сделки.
@@ -154,7 +154,7 @@ if buy_rates.initial_margin_rate == sell_rates.initial_margin_rate:
 ### 5️⃣ Интерпретация результатов
 
 ```python
-print("Same margin rates for both directions (hedge account)")
+print("Одинаковые ставки маржи для обоих направлений (хедж-счёт)")
 ```
 
 Когда значения совпадают, обычно можно сделать вывод, что:
@@ -165,7 +165,7 @@ print("Same margin rates for both directions (hedge account)")
 ---
 
 ```python
-print("Different margin rates (check account type)")
+print("Разные ставки маржи (проверьте тип счёта)")
 ```
 
 Если значения различаются:

@@ -1,16 +1,16 @@
-# Place SELL STOP Order (`sell_stop`)
+# Colocar una orden SELL STOP (`sell_stop`)
 
-> **Sugar method:** Places SELL STOP pending order to sell below current price (breakdown entry).
+> **Método de Sugar:** coloca una orden pendiente SELL STOP para vender por debajo del precio actual (entrada por ruptura bajista).
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.sell_stop(symbol, volume, price, comment, magic)`
-* **Returns:** Order ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.sell_stop(symbol, volume, price, comment, magic)`
+* **Devuelve:** número de ticket de la orden (`int`)
+* **Capa:** HIGH (MT5Sugar)
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def sell_stop(
@@ -25,73 +25,73 @@ async def sell_stop(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Parámetros de entrada
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Order volume in lots |
-| `price` | `float` | Yes | `0.0` | Stop price (must be BELOW current BID) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| Parámetro | Tipo | Obligatorio | Valor predeterminado | Descripción |
+|-----------|------|-------------|----------------------|-------------|
+| `symbol` | `Optional[str]` | No | `None` | Símbolo de trading (si se omite, se usa el predeterminado) |
+| `volume` | `float` | No | `0.01` | Volumen de la orden en lotes |
+| `price` | `float` | Sí | `0.0` | Precio de activación (debe estar POR DEBAJO del BID actual) |
+| `comment` | `str` | No | `""` | Comentario de la orden (visible en el terminal) |
+| `magic` | `int` | No | `0` | Número mágico para identificar la orden |
 
 ---
 
-## Return Value
+## Valor devuelto
 
-| Type | Description |
+| Tipo | Descripción |
 |------|-------------|
-| `int` | Order ticket number (unique identifier) |
+| `int` | Número de ticket de la orden (identificador único) |
 
-**Raises:**
+**Excepciones:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order placement fails (returned_code != 10009)
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Creates pending SELL STOP order
-- Order triggers when BID price falls to specified level
-- Automatically converts to SELL position when triggered
-- Order remains pending until triggered or cancelled
-
-**Key behaviors:**
-
-- SELL STOP price must be BELOW current BID
-- Used for breakdown trading (sell when price breaks support)
-- Executes at market once stop price reached (not at exact price)
-- Useful for trend following and support breakdown strategies
+- `ValueError` si no se especifica el símbolo y tampoco hay uno predeterminado
+- `RuntimeError` si falla la colocación de la orden (`returned_code != 10009`)
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ Conceptos esenciales
+
+**Qué hace:**
+
+- Crea una orden pendiente SELL STOP
+- La orden se activa cuando el precio BID baja hasta el nivel indicado
+- Al activarse, se convierte en una posición SELL
+- Permanece pendiente hasta que se active o se cancele
+
+**Comportamiento:**
+
+- El precio SELL STOP debe estar por debajo del BID actual
+- Se usa para operar rupturas bajistas (vender cuando el precio perfora un soporte)
+- Al alcanzar el nivel stop, se envía como orden de mercado; el precio de ejecución puede variar
+- Puede servir para seguir tendencias y operar rupturas de soporte
+
+---
+
+## ⚡ Qué ocurre internamente
 
 ```
 MT5Sugar.sell_stop()
-    ↓ builds OrderSendRequest
+    ↓ construye OrderSendRequest
 MT5Service.place_order()
-    ↓ calls
+    ↓ llama a
 MT5Account.order_send()
     ↓ gRPC protobuf
 TradingHelperService.OrderSend()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**Call chain:**
+**Secuencia de llamadas:**
 
-1. Sugar builds OrderSendRequest with TMT5_ORDER_TYPE_SELL_STOP
-2. Sugar calls Service.place_order() with request
-3. Service forwards to Account.order_send()
-4. Account sends gRPC request to terminal
-5. Sugar validates returned_code == 10009 (TRADE_RETCODE_DONE)
-6. Returns order ticket from result.order
-7. Order stays pending until price reaches stop level
+1. Sugar crea `OrderSendRequest` con `TMT5_ORDER_TYPE_SELL_STOP`.
+2. Sugar llama a `Service.place_order()` y le pasa la solicitud.
+3. Service reenvía la solicitud a `Account.order_send()`.
+4. Account envía una solicitud gRPC al terminal.
+5. Sugar comprueba que `returned_code == 10009` (`TRADE_RETCODE_DONE`).
+6. Devuelve el ticket de la orden de `result.order`.
+7. La orden permanece pendiente hasta que el precio alcance el nivel stop.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:778`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -99,27 +99,27 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## Cuándo usarlo
 
-**Use `sell_stop()` when:**
+**Usa `sell_stop()` cuando:**
 
-- Trading breakdowns below support
-- Following downward trend (sell momentum)
-- Want to enter only if price confirms direction
-- Implementing breakdown strategies
+- Operas rupturas bajistas por debajo de un soporte
+- Sigues una tendencia bajista y quieres entrar si continúa el impulso
+- Quieres entrar solo si el precio confirma la dirección
+- Estás implementando una estrategia de ruptura bajista
 
-**Don't use when:**
+**No lo uses cuando:**
 
-- Need immediate position (use `sell_market()`)
-- Want to sell at higher price (use `sell_limit()`)
-- Price may reverse before reaching stop
-- In ranging market (false breakdowns)
+- Necesitas abrir una posición de inmediato (usa `sell_market()`)
+- Quieres vender a un precio superior (usa `sell_limit()`)
+- El precio podría darse la vuelta antes de alcanzar el nivel stop
+- El mercado se mueve en un rango y hay riesgo de rupturas falsas
 
 ---
 
-## 🔗 Examples
+## 🔗 Ejemplos
 
-### Example 1: Basic Breakdown Entry
+### Ejemplo 1: entrada básica por ruptura bajista
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -135,22 +135,22 @@ async def breakdown_sell():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current BID: 1.0850
-    # Support at 1.0830
-    # Place SELL STOP below support
+    # BID actual: 1.0850
+    # Soporte: 1.0830
+    # Coloca SELL STOP por debajo del soporte
     ticket = await sugar.sell_stop(
         price=1.0825,
         volume=0.1,
         comment="Breakdown sell at 1.0825"
     )
 
-    print(f"SELL STOP order placed: #{ticket}")
+    print(f"Orden SELL STOP colocada: #{ticket}")
 
-# Output:
-# SELL STOP order placed: #123456794
+# Salida:
+# Orden SELL STOP colocada: #123456794
 ```
 
-### Example 2: Multiple Support Levels
+### Ejemplo 2: varios niveles de soporte
 
 ```python
 async def tiered_breakdown():
@@ -164,14 +164,13 @@ async def tiered_breakdown():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current price: 1.0850
-    # Key support levels
+    # Precio actual: 1.0850
     supports = [1.0830, 1.0800, 1.0770]
 
     tickets = []
     for support in supports:
-        # Place SELL STOP slightly below each support
-        stop_price = support - 0.0005  # 5 pips below
+        # Coloca SELL STOP ligeramente por debajo de cada soporte
+        stop_price = support - 0.0005  # 5 pips por debajo
 
         ticket = await sugar.sell_stop(
             price=stop_price,
@@ -179,12 +178,12 @@ async def tiered_breakdown():
             comment=f"Breakdown {support}"
         )
         tickets.append(ticket)
-        print(f"SELL STOP at {stop_price}: #{ticket}")
+        print(f"SELL STOP en {stop_price}: #{ticket}")
 
-    print(f"Total breakdown orders: {len(tickets)}")
+    print(f"Total de órdenes de ruptura bajista: {len(tickets)}")
 ```
 
-### Example 3: Trend Following with SELL STOP
+### Ejemplo 3: seguimiento de tendencia con SELL STOP
 
 ```python
 async def downtrend_following():
@@ -198,15 +197,13 @@ async def downtrend_following():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current low
     bid = await sugar.get_bid()
 
-    # Place SELL STOP 20 pips below current price
-    # (enters only if downtrend continues)
-    symbol_info = await sugar.get_symbol_info()
+    # Coloca SELL STOP 20 pips por debajo del precio actual
+    # (solo entra si continúa la tendencia bajista)
+    symbol_info = await sugar.get_symbol_info("EURUSD")
     point = symbol_info.point
-
-    stop_price = bid - (20 * point * 10)  # 20 pips below
+    stop_price = bid - (20 * point * 10)  # 20 pips por debajo
 
     ticket = await sugar.sell_stop(
         price=stop_price,
@@ -214,62 +211,54 @@ async def downtrend_following():
         comment="Downtrend confirmation"
     )
 
-    print(f"SELL STOP at {stop_price} (confirms downtrend)")
-    print(f"Order: #{ticket}")
+    print(f"SELL STOP en {stop_price} (confirma la tendencia bajista)")
+    print(f"Orden: #{ticket}")
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-**Pitfall 1: Price above current BID**
+**Error 1: precio por encima del BID actual**
 ```python
-# ERROR: SELL STOP must be BELOW current price
-# Current BID: 1.0850
+# ERROR: SELL STOP debe estar POR DEBAJO del precio actual
+# BID actual: 1.0850
 try:
-    ticket = await sugar.sell_stop(price=1.0860)  # Above current price
+    ticket = await sugar.sell_stop(price=1.0860)  # Por encima del precio actual
 except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for SELL STOP"
 ```
 
-**Solution:** Ensure stop price is below current BID
+**Solución:** comprueba que el precio stop esté por debajo del BID actual.
 ```python
 bid = await sugar.get_bid()  # 1.0850
-stop_price = bid - 0.0020    # 1.0830 (below current)
+stop_price = bid - 0.0020    # 1.0830 (por debajo del precio actual)
 ticket = await sugar.sell_stop(price=stop_price)
 ```
 
-**Pitfall 2: Confusing SELL STOP with SELL LIMIT**
+**Error 2: confundir SELL STOP con SELL LIMIT**
 ```python
-# SELL LIMIT: Sell ABOVE current price (better price)
-# SELL STOP: Sell BELOW current price (breakdown)
+# SELL LIMIT: vende por ENCIMA del precio actual
+# SELL STOP: vende por DEBAJO del precio actual
 
-# Current price: 1.0850
-
-# LIMIT: Sell if price rises to 1.0870
-sell_limit = await sugar.sell_limit(price=1.0870)
-
-# STOP: Sell if price falls to 1.0830
-sell_stop = await sugar.sell_stop(price=1.0830)
+# Precio actual: 1.0850
+sell_limit = await sugar.sell_limit(price=1.0870)  # Si sube a 1.0870
+sell_stop = await sugar.sell_stop(price=1.0830)    # Si baja a 1.0830
 ```
 
-**Pitfall 3: False breakdowns**
+**Error 3: rupturas falsas**
 ```python
-# Price touches stop level then reverses
-# Order gets triggered at 1.0830, then price rises to 1.0850
-# Result: Immediate loss
+# El precio alcanza el nivel stop y luego se da la vuelta
+# La orden se activa cerca de 1.0830 y después el precio vuelve a 1.0850
+# Resultado: pérdida
 
-# Stop order placed at 1.0830
 ticket = await sugar.sell_stop(price=1.0830)
-# Price spikes to 1.0829 (triggers order)
-# Price rises back to 1.0850 (loss)
 ```
 
-**Solution:** Place stop beyond significant level with buffer
+**Solución:** coloca el nivel stop más allá de una zona relevante y considera un margen adicional.
 ```python
-# Add buffer beyond support
 support = 1.0830
-buffer = 0.0005  # 5 pips buffer
+buffer = 0.0005  # 5 pips
 
 stop_price = support - buffer  # 1.0825
 ticket = await sugar.sell_stop(price=stop_price)
@@ -277,15 +266,12 @@ ticket = await sugar.sell_stop(price=stop_price)
 
 ---
 
-## Pro Tips
+## Consejos
 
-**Tip 1: Use with daily low**
+**Consejo 1: usa el mínimo del día anterior como referencia**
 ```python
-# Breakdown strategy: sell below yesterday's low
 yesterday_low = 1.0835
-
-# Place SELL STOP 5 pips below
-stop_price = yesterday_low - 0.0005
+stop_price = yesterday_low - 0.0005  # 5 pips por debajo
 
 ticket = await sugar.sell_stop(
     price=stop_price,
@@ -294,17 +280,14 @@ ticket = await sugar.sell_stop(
 )
 ```
 
-**Tip 2: Combine with multiple timeframes**
+**Consejo 2: compara varios marcos temporales**
 ```python
-# Place SELL STOP below support on multiple timeframes
 h4_support = 1.0830
 h1_support = 1.0840
 m15_support = 1.0845
 
-# Use the strongest (lowest) support
+# Usa el soporte situado más abajo
 main_support = min(h4_support, h1_support, m15_support)
-
-# Place below strongest support
 stop_price = main_support - 0.0005
 
 ticket = await sugar.sell_stop(
@@ -315,9 +298,8 @@ ticket = await sugar.sell_stop(
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [buy_stop](buy_stop.md) - Place BUY STOP pending order
-- [sell_limit](sell_limit.md) - Place SELL LIMIT pending order
-- [sell_market](sell_market.md) - Open SELL position immediately
-
+- [buy_stop](buy_stop.md): colocar una orden pendiente BUY STOP
+- [sell_limit](sell_limit.md): colocar una orden pendiente SELL LIMIT
+- [sell_market](sell_market.md): abrir una posición SELL de inmediato

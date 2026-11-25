@@ -174,8 +174,8 @@ class AccountSummary:
 
 # Использование
 summary = await service.get_account_summary()
-print(f"Balance: {summary.balance}")  # Чистый доступ к атрибутам
-print(f"Time: {summary.server_time}")  # Уже объект datetime
+print(f"Баланс: {summary.balance}")  # Чистый доступ к атрибутам
+print(f"Время: {summary.server_time}")  # Уже объект datetime
 ```
 
 **Преимущества:**
@@ -196,7 +196,7 @@ print(f"Time: {summary.server_time}")  # Уже объект datetime
 async for tick_data in account.on_symbol_tick(["EURUSD"]):
     tick = tick_data.symbol_tick
     print(f"Bid: {tick.bid}, Ask: {tick.ask}")
-    print(f"Time: {tick.time}")
+    print(f"Время: {tick.time}")
 
     # Можно прервать в любой момент
     if some_condition:
@@ -221,7 +221,7 @@ try:
         tick = tick_data.symbol_tick
         await asyncio.wait_for(process_tick(tick), timeout=5.0)
 except asyncio.TimeoutError:
-    print("Processing timeout")
+    print("Тайм-аут обработки")
 ```
 
 ---
@@ -661,11 +661,11 @@ balance = await service.get_account_double(
 result = await account.order_send(request)
 
 if result.returned_code == 10009:  # TRADE_RETCODE_DONE
-    print(f"Trade successful! Ticket: {result.order}")
+    print(f"Сделка успешна! Тикет: {result.order}")
 elif result.returned_code == 10019:
-    print("Not enough money")
+    print("Недостаточно средств")
 else:
-    print(f"Trade failed: code {result.returned_code}")
+    print(f"Сделка не удалась: код {result.returned_code}")
 ```
 
 **Документация:** [Справочник кодов возврата](RETURN_CODES_REFERENCE.md)
@@ -687,14 +687,14 @@ async for tick_data in account.on_symbol_tick(["EURUSD"]):
 
 # Стрим торговых событий
 async for trade_data in account.on_trade():
-    print(f"Type: {trade_data.type}")
+    print(f"Тип: {trade_data.type}")
     if trade_data.event_data:
-        print(f"New orders: {len(trade_data.event_data.new_orders)}")
+        print(f"Новые ордера: {len(trade_data.event_data.new_orders)}")
 
 # Стрим прибыли позиций (опрос каждые 500 мс)
 async for profit_data in account.on_position_profit(interval_ms=500):
     for pos in profit_data.updated_positions:
-        print(f"Ticket {pos.ticket}: ${pos.profit}")
+        print(f"Тикет {pos.ticket}: ${pos.profit}")
 ```
 
 **Критические правила:**
@@ -1089,21 +1089,21 @@ try:
         base_chart_symbol="EURUSD"
     )
 except ConnectExceptionMT5 as e:
-    print(f"Connection failed: {e}")
+    print(f"Не удалось подключиться: {e}")
 except ApiExceptionMT5 as e:
-    print(f"API error: {e}")
+    print(f"Ошибка API: {e}")
 ```
 
 **Ошибки торговых операций:**
 ```python
 try:
     ticket = await sugar.buy_market("EURUSD", 0.01)
-    print(f"Position opened: ticket {ticket}")
+    print(f"Позиция открыта: тикет {ticket}")
 except RuntimeError as e:
     # MT5Sugar вызывает RuntimeError, если returned_code != 10009
-    print(f"Trade failed: {e}")
+    print(f"Сделка не удалась: {e}")
 except Exception as e:
-    print(f"Unexpected error: {e}")
+    print(f"Непредвиденная ошибка: {e}")
 ```
 
 ---

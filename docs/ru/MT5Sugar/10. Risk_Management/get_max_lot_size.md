@@ -122,7 +122,7 @@ async def check_max_lots():
 
     symbols = ["EURUSD", "XAUUSD", "BTCUSD"]
 
-    print("Maximum lot sizes:")
+    print("Максимальные размеры лота:")
 
     for symbol in symbols:
         max_lots = await sugar.get_max_lot_size(symbol)
@@ -156,13 +156,13 @@ async def safe_trade():
     max_volume = await sugar.get_max_lot_size(symbol)
 
     if desired_volume > max_volume:
-        print(f"ERROR: {desired_volume} lots exceeds maximum of {max_volume}")
-        print(f"Reducing to maximum: {max_volume}")
+        print(f"ОШИБКА: {desired_volume} lots превышает максимум {max_volume}")
+        print(f"Снижение до максимума: {max_volume}")
         desired_volume = max_volume
 
     # Теперь безопасно торговать
     ticket = await sugar.buy_market(symbol, volume=desired_volume)
-    print(f"Order placed: {ticket} ({desired_volume} lots)")
+    print(f"Ордер размещён: {ticket} ({desired_volume} lots)")
 
 # Вывод:
 # ERROR: 150.0 lots exceeds maximum of 100.0
@@ -193,7 +193,7 @@ async def calculate_and_clamp():
         sl_pips=10  # Тесный SL
     )
 
-    print(f"Calculated volume: {calculated_volume} lots")
+    print(f"Рассчитанный объём: {calculated_volume} lots")
 
     # Получить лимиты
     info = await sugar.get_symbol_info(symbol)
@@ -203,11 +203,11 @@ async def calculate_and_clamp():
     final_volume = max(info.volume_min, min(calculated_volume, max_volume))
 
     if final_volume != calculated_volume:
-        print(f"Volume clamped to: {final_volume} lots")
+        print(f"Объём ограничен до: {final_volume} lots")
 
     # Торговать с безопасным объёмом
     ticket = await sugar.buy_market(symbol, volume=final_volume)
-    print(f"Order placed: {ticket}")
+    print(f"Ордер размещён: {ticket}")
 
 # Вывод:
 # Calculated volume: 200.0 lots
@@ -297,7 +297,7 @@ async def validate_volume(sugar, symbol, volume):
 # Использование
 desired = 150.0
 safe_volume = await validate_volume(sugar, "EURUSD", desired)
-print(f"Adjusted from {desired} to {safe_volume}")
+print(f"Скорректировано с {desired} до {safe_volume}")
 ```
 
 **Совет 2: Получить все ограничения по объёму**
@@ -316,9 +316,9 @@ async def get_volume_constraints(sugar, symbol):
 
 # Использование
 constraints = await get_volume_constraints(sugar, "EURUSD")
-print(f"Volume range: {constraints['range']}")
-print(f"Step: {constraints['step']}")
-print(f"Possible values: {constraints['step_count']}")
+print(f"Диапазон объёма: {constraints['range']}")
+print(f"Шаг: {constraints['step']}")
+print(f"Возможные значения: {constraints['step_count']}")
 
 # Вывод:
 # Volume range: 0.01 - 100.0
@@ -337,15 +337,15 @@ async def calculate_safe_volume(sugar, symbol, desired_volume):
 
     # Ограничить диапазоном
     if volume < info.volume_min:
-        print(f"Volume {desired_volume} below minimum {info.volume_min}, using minimum")
+        print(f"Объём {desired_volume} ниже минимума {info.volume_min}, используется минимум")
         volume = info.volume_min
     elif volume > info.volume_max:
-        print(f"Volume {desired_volume} above maximum {info.volume_max}, using maximum")
+        print(f"Объём {desired_volume} выше максимума {info.volume_max}, используется максимум")
         volume = info.volume_max
 
     # Итоговая проверка
     if volume != desired_volume:
-        print(f"Adjusted volume: {desired_volume} → {volume}")
+        print(f"Скорректированный объём: {desired_volume} → {volume}")
 
     return volume
 

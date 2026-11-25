@@ -1,20 +1,20 @@
-## order_calc_profit — How it works
+## order_calc_profit — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level method `order_calc_profit()` to **calculate potential profit or loss before executing a trade**.
+Este ejemplo muestra cómo utilizar el método de bajo nivel `order_calc_profit()` para **calcular el beneficio o la pérdida potencial antes de ejecutar una operación**.
 
-Important: in this example **no trading operation is performed**. The method is used exclusively for calculation — as a calculator, not as an action.
+Importante: en este ejemplo **no se realiza ninguna operación de trading**. El método se usa únicamente para calcular, como una calculadora y no como una acción.
 
-The main task of the example:
+El objetivo principal es:
 
-> calculate risk/reward ratio to assess trade viability before opening a position.
+> calcular la relación riesgo/recompensa para evaluar la viabilidad de una operación antes de abrir una posición.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def order_calc_profit(
@@ -24,17 +24,17 @@ async def order_calc_profit(
 ) -> OrderCalcProfitData
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous
-* does not open trades
-* does not reserve funds
-* does not change account state
-* returns only the calculated profit/loss value
+* el método es asíncrono;
+* no abre operaciones;
+* no reserva fondos;
+* no modifica el estado de la cuenta;
+* devuelve únicamente el valor calculado de beneficio o pérdida.
 
 ---
 
-## 🧩 Code Example — Risk/Reward calculation
+## 🧩 Ejemplo de código — Calcular la relación riesgo/recompensa
 
 ```python
 import asyncio
@@ -55,10 +55,10 @@ async def calc_risk_reward():
 
     try:
         entry = 1.10000
-        stop_loss = 1.09950  # 50 pips SL
-        take_profit = 1.10100  # 100 pips TP
+        stop_loss = 1.09950  # SL a 50 pips
+        take_profit = 1.10100  # TP a 100 pips
 
-        # Calculate potential loss (hitting SL)
+        # Calcular la pérdida potencial si se alcanza el SL
         loss_req = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -70,7 +70,7 @@ async def calc_risk_reward():
         loss_result = await account.order_calc_profit(loss_req)
         risk = abs(loss_result.profit)
 
-        # Calculate potential profit (hitting TP)
+        # Calcular el beneficio potencial si se alcanza el TP
         profit_req = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -84,11 +84,11 @@ async def calc_risk_reward():
 
         rr_ratio = reward / risk
 
-        print(f"[RISK/REWARD ANALYSIS]")
-        print(f"  Entry: {entry}")
-        print(f"  SL: {stop_loss} (Risk: ${risk:.2f})")
-        print(f"  TP: {take_profit} (Reward: ${reward:.2f})")
-        print(f"  R:R Ratio: 1:{rr_ratio:.2f}")
+        print("[ANÁLISIS DE RIESGO/RECOMPENSA]")
+        print(f"  Entrada: {entry}")
+        print(f"  SL: {stop_loss} (riesgo: ${risk:.2f})")
+        print(f"  TP: {take_profit} (recompensa: ${reward:.2f})")
+        print(f"  Relación R:R: 1:{rr_ratio:.2f}")
 
     finally:
         await account.channel.close()
@@ -98,11 +98,11 @@ asyncio.run(calc_risk_reward())
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Connection and Setup
+### 1️⃣ Conexión y configuración
 
 ```python
 account = MT5Account(
@@ -117,35 +117,27 @@ await account.connect_by_server_name(
 )
 ```
 
-At this step:
+En este paso se crea una instancia de `MT5Account` con los datos de conexión, se establece mediante gRPC la conexión con el terminal MetaTrader 5 y se indica el símbolo base del gráfico para la inicialización.
 
-* MT5Account instance is created with connection credentials
-* connection to MetaTrader 5 terminal is established via gRPC
-* base chart symbol is specified for initialization
-
-This is standard connection procedure required before any operations.
+Este es el procedimiento de conexión habitual, necesario antes de realizar operaciones.
 
 ---
 
-### 2️⃣ Defining Trade Parameters
+### 2️⃣ Definir los parámetros de la operación
 
 ```python
 entry = 1.10000
-stop_loss = 1.09950  # 50 pips SL
-take_profit = 1.10100  # 100 pips TP
+stop_loss = 1.09950  # SL a 50 pips
+take_profit = 1.10100  # TP a 100 pips
 ```
 
-Here:
+Aquí se define el precio de entrada previsto, se establece el Stop Loss 50 pips por debajo de la entrada y el Take Profit 100 pips por encima.
 
-* entry price is defined (planned opening price)
-* stop loss level is set 50 pips below entry
-* take profit level is set 100 pips above entry
-
-These are **hypothetical values** for planning purposes. No trade is opened yet.
+Son **valores hipotéticos para planificar**. Todavía no se abre ninguna operación.
 
 ---
 
-### 3️⃣ Calculating Potential Loss (Risk)
+### 3️⃣ Calcular la pérdida potencial (riesgo)
 
 ```python
 loss_req = trade_pb2.OrderCalcProfitRequest(
@@ -160,18 +152,18 @@ loss_result = await account.order_calc_profit(loss_req)
 risk = abs(loss_result.profit)
 ```
 
-Important to understand:
+Ten en cuenta que:
 
-* the trade **is not opened**
-* we calculate what would happen if stop loss is hit
-* `open_price=entry` and `close_price=stop_loss` simulate worst-case scenario
-* `abs()` is used because loss returns negative value
+* **no se abre la operación**;
+* se calcula qué ocurriría si se alcanzara el Stop Loss;
+* `open_price=entry` y `close_price=stop_loss` simulan ese escenario;
+* se utiliza `abs()` porque la pérdida se devuelve como un valor negativo.
 
-The request describes a *planned*, not a real operation.
+La solicitud describe una operación prevista, no una operación real.
 
 ---
 
-### 4️⃣ Calculating Potential Profit (Reward)
+### 4️⃣ Calcular el beneficio potencial (recompensa)
 
 ```python
 profit_req = trade_pb2.OrderCalcProfitRequest(
@@ -186,91 +178,70 @@ profit_result = await account.order_calc_profit(profit_req)
 reward = profit_result.profit
 ```
 
-At this step:
+En este paso, el servidor calcula el beneficio si se alcanza el Take Profit. Se mantienen los mismos parámetros de operación (símbolo, volumen y tipo de orden); solo cambia `close_price`, que ahora corresponde al nivel de Take Profit.
 
-* the server calculates profit if take profit is hit
-* same trade parameters (symbol, volume, order type)
-* only `close_price` differs — now it's the take profit level
-* result is positive value representing potential gain
-
-No account state is changed in the process.
+El resultado es positivo y representa la ganancia potencial. El estado de la cuenta no cambia.
 
 ---
 
-### 5️⃣ Calculating Risk/Reward Ratio
+### 5️⃣ Calcular la relación riesgo/recompensa
 
 ```python
 rr_ratio = reward / risk
 ```
 
-Here user code:
+El código de la aplicación divide la recompensa potencial por el riesgo potencial para obtener la relación riesgo/recompensa.
 
-* divides potential reward by potential risk
-* produces the Risk/Reward ratio
-* example: if reward=$100 and risk=$50, R:R = 2.0 (or 1:2)
+Por ejemplo, si la recompensa es de 100 $ y el riesgo de 50 $, la relación R:R es 2, es decir, 1:2.
 
-The API does not participate in this step — it's pure business logic.
+La API no interviene en este paso: es lógica de negocio.
 
 ---
 
-### 6️⃣ Displaying Results
+### 6️⃣ Mostrar los resultados
 
 ```python
-print(f"[RISK/REWARD ANALYSIS]")
-print(f"  Entry: {entry}")
-print(f"  SL: {stop_loss} (Risk: ${risk:.2f})")
-print(f"  TP: {take_profit} (Reward: ${reward:.2f})")
-print(f"  R:R Ratio: 1:{rr_ratio:.2f}")
+print("[ANÁLISIS DE RIESGO/RECOMPENSA]")
+print(f"  Entrada: {entry}")
+print(f"  SL: {stop_loss} (riesgo: ${risk:.2f})")
+print(f"  TP: {take_profit} (recompensa: ${reward:.2f})")
+print(f"  Relación R:R: 1:{rr_ratio:.2f}")
 ```
 
-Output example:
+Ejemplo de salida:
 
 ```
-[RISK/REWARD ANALYSIS]
-  Entry: 1.1
-  SL: 1.0995 (Risk: $50.00)
-  TP: 1.101 (Reward: $100.00)
-  R:R Ratio: 1:2.00
+[ANÁLISIS DE RIESGO/RECOMPENSA]
+  Entrada: 1.1
+  SL: 1.0995 (riesgo: $50.00)
+  TP: 1.101 (recompensa: $100.00)
+  Relación R:R: 1:2.00
 ```
 
-This shows the trader that for every $1 risked, they could gain $2 — a favorable 1:2 risk/reward ratio.
+Esto indica que por cada dólar arriesgado se podrían ganar dos: una relación riesgo/recompensa favorable de 1:2.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`order_calc_profit()`** calcula el beneficio en el servidor teniendo en cuenta las propiedades del símbolo, el tamaño del lote y el movimiento del precio. No abre operaciones ni afecta a la cuenta.
 
-**`order_calc_profit()`**:
-
-* performs server-side profit calculation
-* takes into account symbol properties, lot size, and price movement
-* opens nothing
-* does not affect the account
-
-**User code**:
-
-* defines entry, stop loss, and take profit levels
-* makes two calculations (risk and reward)
-* interprets the result
-* makes trading decisions based on R:R ratio
+El código de la aplicación define la entrada, el Stop Loss y el Take Profit, calcula el riesgo y la recompensa, interpreta el resultado y toma decisiones según la relación R:R.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates a professional trading pattern:
+Este ejemplo muestra un patrón de trading:
 
-> **plan trade → calculate risk → calculate reward → assess ratio → make decision**
+> **planificar la operación → calcular el riesgo → calcular la recompensa → evaluar la relación → decidir**
 
-The `order_calc_profit()` method is intended precisely for the planning stage and should be used **before opening a trade**, not after.
+`order_calc_profit()` está pensado para la etapa de planificación y debe utilizarse **antes de abrir una operación**, no después. Permite tomar decisiones con información sin poner en riesgo el estado de la cuenta.
 
-It allows making informed decisions without risking account state.
+Usos habituales:
 
-**Typical use cases:**
-
-* Calculate risk/reward ratio before entering trade
-* Determine if trade setup meets your trading rules (e.g., minimum 1:2 R:R)
-* Calculate pip value for different lot sizes
-* Compare profitability across different symbols
-* Plan exit strategies based on expected profit/loss
+* calcular la relación riesgo/recompensa antes de entrar en una operación;
+* determinar si la configuración cumple las reglas de trading (por ejemplo, una R:R mínima de 1:2);
+* calcular el valor del pip para distintos tamaños de lote;
+* comparar la rentabilidad potencial de distintos símbolos;
+* planificar estrategias de salida según el beneficio o la pérdida previstos.

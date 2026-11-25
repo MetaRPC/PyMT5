@@ -1,19 +1,19 @@
-## opened_orders — How it works
+## opened_orders — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `opened_orders()` to get **a current snapshot of the trading account state**:
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `opened_orders()` para obtener **una instantánea del estado actual de la cuenta de trading**:
 
-* list of pending orders
-* list of open positions
+* la lista de órdenes pendientes;
+* la lista de posiciones abiertas.
 
-The method is used for account monitoring, displaying trading state, and making subsequent decisions.
+El método sirve para supervisar la cuenta, mostrar el estado de trading y tomar decisiones posteriores.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def opened_orders(
@@ -23,16 +23,16 @@ async def opened_orders(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* `sort_mode` affects **only the order of pending orders**
-* positions are returned without sorting
-* The method returns one aggregated state object
+* El método es asíncrono y se llama con `await`.
+* `sort_mode` afecta **solo al orden de las órdenes pendientes**.
+* Las posiciones se devuelven sin ordenar.
+* El método devuelve un único objeto con el estado agregado.
 
 ---
 
-## 🧩 Code Example — Getting Opened Orders and Positions
+## 🧩 Ejemplo de código — Obtener las órdenes pendientes y las posiciones abiertas
 
 ```python
 data = await account.opened_orders(
@@ -40,33 +40,33 @@ data = await account.opened_orders(
     deadline=deadline
 )
 
-print(f"Pending orders: {len(data.opened_orders)}")
-print(f"Open positions: {len(data.position_infos)}")
+print(f"Órdenes pendientes: {len(data.opened_orders)}")
+print(f"Posiciones abiertas: {len(data.position_infos)}")
 
-# Show positions
+# Mostrar las posiciones
 for pos in data.position_infos:
     print(
-        f"Position #{pos.ticket} {pos.symbol}: "
-        f"{pos.volume} lots @ {pos.price_open}, P/L: ${pos.profit:.2f}"
+        f"Posición #{pos.ticket} {pos.symbol}: "
+        f"{pos.volume} lotes @ {pos.price_open}, P/L: ${pos.profit:.2f}"
     )
 
-# Show orders
+# Mostrar las órdenes
 for order in data.opened_orders:
     print(
-        f"Order #{order.ticket} {order.symbol}: "
-        f"{order.volume_initial} lots @ {order.price_open}"
+        f"Orden #{order.ticket} {order.symbol}: "
+        f"{order.volume_initial} lotes @ {order.price_open}"
     )
 ```
 
-This example demonstrates working with the result without additional filtering or transformations.
+Este ejemplo muestra cómo trabajar con el resultado sin aplicar filtros ni transformaciones adicionales.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Calling the opened_orders Method
+### 1️⃣ Llamar al método opened_orders
 
 ```python
 data = await account.opened_orders(
@@ -75,127 +75,107 @@ data = await account.opened_orders(
 )
 ```
 
-At this step:
+En este paso:
 
-* one asynchronous request is performed
-* the server forms the current trading state of the account
-* data is returned as one object
+* se realiza una solicitud asíncrona;
+* el servidor forma el estado actual de trading de la cuenta;
+* los datos se devuelven en un único objeto.
 
-This object represents **a snapshot of the state at a specific moment in time**.
+Este objeto representa **una instantánea del estado en un momento concreto**.
 
 ---
 
-### 2️⃣ Result Structure
+### 2️⃣ Estructura del resultado
 
-The response contains two independent lists:
+La respuesta contiene dos listas independientes:
 
 ```python
-data.opened_orders     # pending orders
-data.position_infos    # open positions
+data.opened_orders     # órdenes pendientes
+data.position_infos    # posiciones abiertas
 ```
 
-These are fundamentally different entities:
+Son entidades distintas:
 
-* positions — already opened trades
-* orders — instructions waiting for execution
+* las posiciones son operaciones que ya se han abierto;
+* las órdenes son instrucciones pendientes de ejecución.
 
-They are returned together because they reflect the same account state.
+Se devuelven juntas porque reflejan el estado de la cuenta en el mismo momento.
 
 ---
 
-### 3️⃣ Counting Orders and Positions
+### 3️⃣ Contar las órdenes y las posiciones
 
 ```python
 len(data.opened_orders)
 len(data.position_infos)
 ```
 
-Here:
-
-* lists are already formed by the server
-* the client simply counts elements
-
-The method does not filter or hide data.
+Las listas ya las prepara el servidor; el cliente solo cuenta sus elementos. El método no filtra ni oculta datos.
 
 ---
 
-### 4️⃣ Iterating Through Open Positions
+### 4️⃣ Recorrer las posiciones abiertas
 
 ```python
 for pos in data.position_infos:
 ```
 
-Each element in the positions list contains a set of fields, such as:
+Cada elemento de la lista de posiciones contiene campos como:
 
-* `ticket` — position identifier
-* `symbol` — trading instrument
-* `volume` — position volume
-* `price_open` — opening price
-* `profit` — current profit or loss
+* `ticket`: identificador de la posición;
+* `symbol`: instrumento de trading;
+* `volume`: volumen de la posición;
+* `price_open`: precio de apertura;
+* `profit`: beneficio o pérdida actual.
 
-User code:
-
-* selects needed fields
-* formats output
-* decides what to consider important
+El código de la aplicación elige qué campos necesita, cómo mostrarlos y cuáles son importantes.
 
 ---
 
-### 5️⃣ Iterating Through Pending Orders
+### 5️⃣ Recorrer las órdenes pendientes
 
 ```python
 for order in data.opened_orders:
 ```
 
-Pending orders:
+Las órdenes pendientes:
 
-* do not have current profit
-* use `volume_initial` instead of `volume`
-* exist separately from positions
+* no tienen beneficio actual;
+* utilizan `volume_initial` en lugar de `volume`;
+* son entidades distintas de las posiciones.
 
-This emphasizes why the method returns two different lists.
+Por eso el método devuelve dos listas diferentes.
 
 ---
 
-### 6️⃣ The Role of sort_mode Parameter
+### 6️⃣ Función del parámetro sort_mode
 
 ```python
 sort_mode=BMT5_OPENED_ORDER_SORT_BY_OPEN_TIME_ASC
 ```
 
-Important:
+Ten en cuenta que:
 
-* sorting applies **only to pending orders**
-* positions are not sorted
-* sorting is performed on the server side
+* la ordenación se aplica **solo a las órdenes pendientes**;
+* las posiciones no se ordenan;
+* la ordenación se realiza en el servidor.
 
-The client receives an already ordered list of orders.
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`opened_orders()`**:
-
-* returns the current state of orders and positions
-* aggregates data on the server side
-* does not filter or analyze them
-* does not make trading decisions
-
-**User code**:
-
-* decides which fields to use
-* how to display data
-* what actions to perform next
+El cliente recibe la lista de órdenes ya ordenada.
 
 ---
 
-## Summary
+## Responsabilidad del método de bajo nivel
 
-This example illustrates the basic pattern of working with aggregating low-level methods:
+**`opened_orders()`** devuelve el estado actual de las órdenes y posiciones y agrega los datos en el servidor, pero no los filtra ni analiza ni toma decisiones de trading.
 
-> **get state snapshot → parse data → make decision**
+El código de la aplicación decide qué campos utilizar, cómo mostrar los datos y qué acciones realizar después.
 
-The `opened_orders()` method provides the current trading state, while all analysis logic and subsequent actions remain on the user code side.
+---
+
+## Resumen
+
+Este ejemplo muestra el patrón básico para trabajar con métodos agregados de bajo nivel:
+
+> **obtener una instantánea del estado → analizar los datos → decidir**
+
+`opened_orders()` proporciona el estado actual de trading. El análisis y las acciones posteriores corresponden al código de la aplicación.

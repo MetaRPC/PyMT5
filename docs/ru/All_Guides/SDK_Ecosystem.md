@@ -115,7 +115,7 @@ async def main():
     rep = await svc.start(req)
     if not rep.ok:
         raise SystemExit(f"copier start failed: {rep.error}")
-    print(f"copier #{rep.copier_id} running")
+    print(f"копировщик #{rep.copier_id} запущен")
 
     # 3 · Управляем им
     await svc.pause(rep.copier_id, True)    # пауза

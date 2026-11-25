@@ -155,8 +155,8 @@ async def sell_rally_protected():
         comment="Sell rally protected"
     )
 
-    print(f"SELL LIMIT order: #{ticket} at 1.0870")
-    print(f"When filled: SL=1.0920, TP=1.0770")
+    print(f"Ордер SELL LIMIT: #{ticket} по 1.0870")
+    print(f"При исполнении: SL=1.0920, TP=1.0770")
 ```
 
 ### Пример 2: Вход на уровне сопротивления
@@ -185,7 +185,7 @@ async def sell_at_resistance():
         comment="Resistance rejection"
     )
 
-    print(f"Order at resistance {resistance}: #{ticket}")
+    print(f"Ордер на сопротивлении {resistance}: #{ticket}")
 ```
 
 ### Пример 3: Лестница целей по прибыли
@@ -224,7 +224,7 @@ async def profit_ladder():
             comment=f"Target at {entry}"
         )
         tickets.append(ticket)
-        print(f"Profit target #{ticket} at {entry}")
+        print(f"Цель по прибыли #{ticket} по {entry}")
 ```
 
 ---
@@ -332,7 +332,7 @@ for resistance in resistances:
     )
     tickets.append(ticket)
 
-print(f"Placed {len(tickets)} resistance orders")
+print(f"Размещено {len(tickets)} ордеров на сопротивлении")
 ```
 
 **Совет 2: Динамический SL в зависимости от расстояния до входа**
@@ -375,7 +375,7 @@ add_on = await sugar.sell_limit_with_sltp(
     comment="Add-on position"
 )
 
-print(f"Initial: #{initial}, Add-on: #{add_on}")
+print(f"Начальная: #{initial}, Добавление: #{add_on}")
 ```
 
 ---

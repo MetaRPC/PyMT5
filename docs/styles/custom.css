@@ -1647,3 +1647,10 @@ code, pre, kbd, .md-typeset code,
 .md-select--lang .md-lang-globe svg { width: .95rem; height: .95rem; fill: currentColor; }
 .md-select--lang .md-lang-current { font-size: .72rem; font-weight: 700; letter-spacing: .04em; }
 .md-select--lang .md-lang-caret { font-size: .7rem; opacity: .8; }
+
+/* Arabic documentation: RTL prose with LTR code samples. */
+html[lang="ar"] .md-content__inner,
+html[lang="ar"] .md-typeset { direction: rtl; text-align: start; }
+html[lang="ar"] .md-typeset pre,
+html[lang="ar"] .md-typeset pre code { direction: ltr; text-align: left; }
+html[lang="ar"] .md-typeset :not(pre) > code { direction: ltr; unicode-bidi: isolate; }

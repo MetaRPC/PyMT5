@@ -153,7 +153,7 @@ async def sell_with_pips():
         comment="1:2 risk/reward"
     )
 
-    print(f"SELL position opened: #{ticket}")
+    print(f"Позиция SELL открыта: #{ticket}")
     print(f"SL: 50 pips, TP: 100 pips (1:2 R/R)")
 
 # Вывод:
@@ -186,7 +186,7 @@ async def sell_with_prices():
         comment="Resistance/Support levels"
     )
 
-    print(f"SELL at {bid}")
+    print(f"SELL по {bid}")
     print(f"SL: 1.0900, TP: 1.0750")
 ```
 
@@ -215,12 +215,12 @@ async def downtrend_trade():
         comment="Downtrend continuation"
     )
 
-    print(f"SELL position: #{ticket}")
-    print(f"Risk/Reward: 1:3")
+    print(f"Позиция SELL: #{ticket}")
+    print(f"Риск/вознаграждение: 1:3")
 
     # Отслеживать позицию
     floating_profit = await sugar.get_floating_profit()
-    print(f"Current P&L: ${floating_profit:.2f}")
+    print(f"Текущий P&L: ${floating_profit:.2f}")
 ```
 
 ---
@@ -346,7 +346,7 @@ for i in range(3):
     )
     tickets.append(ticket)
 
-print(f"Opened {len(tickets)} scaled positions")
+print(f"Открыто {len(tickets)} масштабированных позиций")
 ```
 
 ---

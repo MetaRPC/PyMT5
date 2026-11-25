@@ -1,16 +1,16 @@
-## symbols_total — How it works
+## symbols_total — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `symbols_total()` to get **the number of trading symbols** and calculate Market Watch usage based on it.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `symbols_total()` para obtener **la cantidad de símbolos de trading** y calcular el uso de Observación del mercado a partir de ese dato.
 
-The `symbols_total()` method returns only a numeric value — the total number of symbols. All analytics and interpretation are performed on the user code side.
+`symbols_total()` devuelve únicamente un valor numérico: la cantidad total de símbolos. El análisis y la interpretación se realizan en el código de la aplicación.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbols_total(
@@ -20,16 +20,16 @@ async def symbols_total(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* `selected_only=True` — count only symbols from Market Watch
-* `selected_only=False` — count all available symbols on the server
-* The method returns an object with numeric value `total`
+* El método es asíncrono y se llama con `await`.
+* `selected_only=True`: cuenta solo los símbolos de Observación del mercado.
+* `selected_only=False`: cuenta todos los símbolos disponibles en el servidor.
+* El método devuelve un objeto cuyo valor numérico está en `total`.
 
 ---
 
-## 🧩 Code Example — Market Watch Usage Calculation
+## 🧩 Ejemplo de código — Calcular el uso de Observación del mercado
 
 ```python
 async def calculate_mw_usage(account: MT5Account) -> dict:
@@ -46,75 +46,62 @@ async def calculate_mw_usage(account: MT5Account) -> dict:
         "usage_percent": usage_pct
     }
 
-    print(f"Market Watch Usage:")
-    print(f"  Using {used} of {total} symbols ({usage_pct:.1f}%)")
+    print("Uso de Observación del mercado:")
+    print(f"  Se utilizan {used} de {total} símbolos ({usage_pct:.1f}%)")
 
     return result
 ```
 
-In this example, the method is called twice with different parameters to compare the total number of symbols and the number of symbols added to Market Watch.
+En este ejemplo, el método se llama dos veces con distintos parámetros para comparar la cantidad total de símbolos con la cantidad añadida a Observación del mercado.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Getting Total Symbol Count
+### 1️⃣ Obtener la cantidad total de símbolos
 
 ```python
 all_data = await account.symbols_total(selected_only=False)
 ```
 
-At this step:
-
-* one asynchronous call is performed
-* the server returns the count of all symbols available on the platform
-* the value is available in the `all_data.total` field
+En este paso se realiza una llamada asíncrona. El servidor devuelve la cantidad de todos los símbolos disponibles en la plataforma, que se encuentra en `all_data.total`.
 
 ---
 
-### 2️⃣ Getting Market Watch Symbol Count
+### 2️⃣ Obtener la cantidad de símbolos en Observación del mercado
 
 ```python
 mw_data = await account.symbols_total(selected_only=True)
 ```
 
-Here the method is used again, but for a different data slice:
-
-* only symbols added to Market Watch are counted
-* the result is also returned in the `mw_data.total` field
+Aquí se vuelve a utilizar el método, pero para obtener otro subconjunto: solo se cuentan los símbolos añadidos a Observación del mercado. El resultado también está en el campo `mw_data.total`.
 
 ---
 
-### 3️⃣ Extracting Numeric Values
+### 3️⃣ Extraer los valores numéricos
 
 ```python
 total = all_data.total
 used = mw_data.total
 ```
 
-At this stage:
-
-* the API is no longer used
-* regular work with numbers in Python follows
+En este punto ya no se utiliza la API; se trabaja localmente con números de Python.
 
 ---
 
-### 4️⃣ Calculating Usage Percentage
+### 4️⃣ Calcular el porcentaje de uso
 
 ```python
 usage_pct = (used / total * 100) if total > 0 else 0
 ```
 
-User code:
-
-* protects against division by zero
-* calculates the percentage of symbols added to Market Watch
+El código de la aplicación evita dividir entre cero y calcula el porcentaje de símbolos añadidos a Observación del mercado.
 
 ---
 
-### 5️⃣ Forming the Result
+### 5️⃣ Construir el resultado
 
 ```python
 result = {
@@ -124,34 +111,22 @@ result = {
 }
 ```
 
-The `symbols_total()` method returns only a number, while the result structure is entirely formed on the user side.
+`symbols_total()` devuelve solo la cantidad; la estructura del resultado se construye en el código de la aplicación.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`symbols_total()`** devuelve la cantidad de símbolos, pero no compara valores, calcula porcentajes ni extrae conclusiones.
 
-**`symbols_total()`**:
-
-* returns the symbol count
-* does not compare values
-* does not calculate percentages
-* does not draw conclusions
-
-**`calculate_mw_usage()`**:
-
-* calls the method with different parameters
-* compares results
-* performs calculations
-* forms statistics
+**`calculate_mw_usage()`** llama al método con distintos parámetros, compara los resultados, realiza los cálculos y construye las estadísticas.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates a simple but important pattern of working with low-level API:
+Este ejemplo muestra un patrón sencillo pero importante para trabajar con una API de bajo nivel:
 
-> **get numeric values → perform calculation → interpret result**
+> **obtener valores numéricos → realizar cálculos → interpretar el resultado**
 
-The `symbols_total()` method provides basic data, while all analytics and conclusions remain on the user code side.
+`symbols_total()` proporciona los datos básicos; el análisis y las conclusiones corresponden al código de la aplicación.

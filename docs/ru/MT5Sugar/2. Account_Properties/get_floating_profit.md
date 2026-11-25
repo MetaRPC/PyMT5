@@ -88,9 +88,9 @@ AccountInformationService.AccountInfoDouble(property_id=13)
 profit = await sugar.get_floating_profit()
 
 if profit > 0:
-    print(f"Profit: +${profit:.2f}")
+    print(f"Прибыль: +${profit:.2f}")
 else:
-    print(f"Loss: ${profit:.2f}")
+    print(f"Убыток: ${profit:.2f}")
 
 # Вывод: Profit: +$125.50
 ```
@@ -107,12 +107,12 @@ floating_pl = await sugar.get_floating_profit()
 # Проверка: equity должно равняться balance + floating_pl
 assert abs(equity - (balance + floating_pl)) < 0.01
 
-print(f"Starting Balance: ${balance:.2f}")
-print(f"Floating P/L:     ${floating_pl:+.2f}")
-print(f"Current Equity:   ${equity:.2f}")
+print(f"Начальный баланс: ${balance:.2f}")
+print(f"Плавающий P/L:     ${floating_pl:+.2f}")
+print(f"Текущий эквити:   ${equity:.2f}")
 
 profit_percent = (floating_pl / balance) * 100
-print(f"Return:           {profit_percent:+.2f}%")
+print(f"Доходность:           {profit_percent:+.2f}%")
 ```
 
 ---
@@ -126,12 +126,12 @@ floating_pl = await sugar.get_floating_profit()
 max_loss_percent = 5.0
 max_loss = balance * max_loss_percent / 100
 
-print(f"Balance:      ${balance:.2f}")
-print(f"Floating P/L: ${floating_pl:+.2f}")
-print(f"Max Loss:     -${max_loss:.2f}")
+print(f"Баланс:      ${balance:.2f}")
+print(f"Плавающий P/L: ${floating_pl:+.2f}")
+print(f"Макс. убыток:     -${max_loss:.2f}")
 
 if floating_pl < -max_loss:
-    print("Loss limit exceeded - closing all positions")
+    print("Лимит убытка превышен - закрытие всех позиций")
     await sugar.close_all_positions()
 ```
 
@@ -166,14 +166,14 @@ assert abs(equity - (balance + floating_pl)) < 0.01
 ```python
 # НЕВЕРНО - плавающая прибыль НЕ реализована
 floating_pl = await sugar.get_floating_profit()
-print(f"I made ${floating_pl:.2f}")  # Ещё нет!
+print(f"Я заработал ${floating_pl:.2f}")  # Ещё нет!
 
 # ВЕРНО - только когда позиции закрыты
 balance_before = await sugar.get_balance()
 # ... закрываем позиции ...
 balance_after = await sugar.get_balance()
 realized_profit = balance_after - balance_before
-print(f"Realized profit: ${realized_profit:.2f}")
+print(f"Реализованная прибыль: ${realized_profit:.2f}")
 ```
 
 ### 2) Необработанные отрицательные значения
@@ -181,14 +181,14 @@ print(f"Realized profit: ${realized_profit:.2f}")
 ```python
 # НЕВЕРНО - предполагаем, что прибыль всегда положительна
 profit = await sugar.get_floating_profit()
-print(f"Profit: ${profit:.2f}")  # Сбивает с толку, если отрицательна!
+print(f"Прибыль: ${profit:.2f}")  # Сбивает с толку, если отрицательна!
 
 # ВЕРНО - показывайте знак явно
 profit = await sugar.get_floating_profit()
 if profit >= 0:
-    print(f"Profit: +${profit:.2f}")
+    print(f"Прибыль: +${profit:.2f}")
 else:
-    print(f"Loss: ${profit:.2f}")
+    print(f"Убыток: ${profit:.2f}")
 ```
 
 ---

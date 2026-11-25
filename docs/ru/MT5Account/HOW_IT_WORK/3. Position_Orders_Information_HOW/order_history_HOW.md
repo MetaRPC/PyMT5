@@ -84,13 +84,13 @@ async def analyze_win_loss(
         "net_profit": total_win_profit + total_loss_profit
     }
 
-    print("Trading Statistics:")
-    print(f"  Total trades: {total_trades}")
-    print(f"  Wins: {wins} ({win_rate:.1f}%)")
-    print(f"  Losses: {losses}")
-    print(f"  Win profit: ${total_win_profit:.2f}")
-    print(f"  Loss profit: ${total_loss_profit:.2f}")
-    print(f"  Net profit: ${result['net_profit']:+.2f}")
+    print("Торговая статистика:")
+    print(f"  Всего сделок: {total_trades}")
+    print(f"  Выигрыши: {wins} ({win_rate:.1f}%)")
+    print(f"  Убытки: {losses}")
+    print(f"  Сумма прибыльных сделок: ${total_win_profit:.2f}")
+    print(f"  Сумма убыточных сделок: ${total_loss_profit:.2f}")
+    print(f"  Чистая прибыль: ${result['net_profit']:+.2f}")
 
     return result
 ```

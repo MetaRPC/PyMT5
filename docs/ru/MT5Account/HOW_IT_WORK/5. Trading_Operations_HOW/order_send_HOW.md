@@ -56,12 +56,12 @@ for attempt in range(1, max_retries + 1):
     result = await account.order_send(request)
 
     if result.returned_code == 10009:
-        print(f"[SUCCESS] Order executed on attempt {attempt}")
-        print(f"Deal: #{result.deal}, Price: {result.price}")
+        print(f"[SUCCESS] Ордер исполнен с попытки {attempt}")
+        print(f"Сделка: #{result.deal}, Цена: {result.price}")
         break
     else:
-        print(f"[FAILED] Code: {result.returned_code}")
-        print(f"Reason: {result.returned_code_description}")
+        print(f"[FAILED] Код: {result.returned_code}")
+        print(f"Причина: {result.returned_code_description}")
 
         if attempt < max_retries:
             await asyncio.sleep(retry_delay)

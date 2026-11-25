@@ -1,16 +1,16 @@
-# Ping MT5 Server (`ping`)
+# Hacer ping al servidor MT5 (`ping`)
 
-> **Sugar method:** Tests server responsiveness with lightweight request.
+> **Método Sugar:** comprueba si el servidor responde mediante una solicitud ligera.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.ping(timeout: float = 5.0)`
-* **Returns:** `True` if server responds, `False` otherwise
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.ping(timeout: float = 5.0)`
+* **Devuelve:** `True` si responde el servidor; `False` en caso contrario.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def ping(self, timeout: float = 5.0) -> bool
@@ -18,63 +18,63 @@ async def ping(self, timeout: float = 5.0) -> bool
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Parámetros de entrada
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `timeout` | `float` | No | `5.0` | Timeout in seconds for ping attempt |
+| Parámetro | Tipo | Obligatorio | Valor predeterminado | Descripción |
+|-----------|------|-------------|----------------------|-------------|
+| `timeout` | `float` | No | `5.0` | Tiempo máximo, en segundos, para intentar hacer ping. |
 
 ---
 
-## Return Value
+## Valor devuelto
 
-| Type | Description |
+| Tipo | Descripción |
 |------|-------------|
-| `bool` | `True` if server responds within timeout, `False` otherwise |
+| `bool` | `True` si el servidor responde dentro del tiempo límite; `False` en caso contrario. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-**What it does:**
+**Qué hace:**
 
-- Sends lightweight request to MT5 server
-- Waits for response within timeout period
-- Tests actual server health (not just channel state)
-- Returns False on timeout or any error
+- Envía una solicitud ligera al servidor MT5.
+- Espera una respuesta durante el intervalo indicado.
+- Comprueba que el servidor responda realmente, no solo el estado del canal.
+- Devuelve `False` si se agota el tiempo o se produce un error.
 
-**Key behaviors:**
+**Comportamiento:**
 
-- Uses get_symbols_total() as ping request
-- Default 5 second timeout
-- Catches TimeoutError and all exceptions
-- Does not modify any state
+- Utiliza `get_symbols_total()` como solicitud de ping.
+- El tiempo de espera predeterminado es de 5 segundos.
+- Captura `TimeoutError` y otras excepciones.
+- No modifica ningún estado.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.ping()
-    ↓ wraps with asyncio.timeout
+    ↓ ejecuta dentro de asyncio.timeout
 MT5Service.get_symbols_total(selected_only=True)
-    ↓ calls
+    ↓ llama a
 MT5Account.symbols_total()
-    ↓ gRPC protobuf
+    ↓ solicitud protobuf por gRPC
 MarketInfoService.SymbolsTotal()
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**Call chain:**
+**Secuencia de llamadas:**
 
-1. Sugar wraps request with asyncio.timeout context
-2. Calls Service.get_symbols_total() with selected_only=True
-3. Service forwards to Account.symbols_total()
-4. Account sends gRPC request to terminal
-5. If response within timeout, returns True
-6. If timeout or exception, returns False
+1. Sugar envuelve la solicitud en un contexto `asyncio.timeout`.
+2. Llama a `Service.get_symbols_total()` con `selected_only=True`.
+3. El servicio reenvía la llamada a `Account.symbols_total()`.
+4. La cuenta envía una solicitud gRPC al terminal.
+5. Si llega una respuesta dentro del tiempo límite, devuelve `True`.
+6. Si se agota el tiempo o se produce una excepción, devuelve `False`.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:318`
 - Service: `src/pymt5/mt5_service.py:377`
@@ -82,26 +82,26 @@ MarketInfoService.SymbolsTotal()
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Use `ping()` when:**
+**Utiliza `ping()` para:**
 
-- Testing actual server responsiveness
-- Validating connection after timeout
-- Health checks in monitoring systems
-- Before critical operations
+- comprobar si el servidor responde realmente;
+- validar la conexión después de un tiempo de espera;
+- realizar comprobaciones de estado en sistemas de supervisión;
+- comprobar la conexión antes de operaciones críticas.
 
-**Don't use when:**
+**No lo utilices si:**
 
-- Only need channel state (use `is_connected()`)
-- Performing actual operations (no need to ping first)
-- High-frequency checks (too much overhead)
+- solo necesitas conocer el estado del canal (utiliza `is_connected()`);
+- vas a realizar una operación normal, que no requiere un ping previo;
+- necesitas hacer comprobaciones muy frecuentes, porque añaden carga.
 
 ---
 
-## 🔗 Examples
+## 🔗 Ejemplos
 
-### Example 1: Basic Server Ping
+### Ejemplo 1: Ping básico al servidor
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -117,19 +117,19 @@ async def test_connection():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Ping server
+    # Hacer ping al servidor
     responsive = await sugar.ping()
 
     if responsive:
-        print("Server is responsive")
+        print("El servidor responde")
     else:
-        print("Server not responding")
+        print("El servidor no responde")
 
-# Output:
-# Server is responsive
+# Salida:
+# El servidor responde
 ```
 
-### Example 2: Ping with Custom Timeout
+### Ejemplo 2: Ping con un tiempo de espera personalizado
 
 ```python
 async def quick_ping():
@@ -143,16 +143,16 @@ async def quick_ping():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Quick ping with 2 second timeout
+    # Ping rápido con un tiempo límite de 2 segundos
     responsive = await sugar.ping(timeout=2.0)
 
     if responsive:
-        print("Server responded within 2 seconds")
+        print("El servidor respondió en menos de 2 segundos")
     else:
-        print("Server slow or unresponsive")
+        print("El servidor tarda demasiado o no responde")
 ```
 
-### Example 3: Connection Health Monitor
+### Ejemplo 3: Supervisar el estado de la conexión
 
 ```python
 import asyncio
@@ -172,19 +172,19 @@ async def health_monitor():
     max_failures = 3
 
     while True:
-        # Check both channel and server
+        # Comprobar tanto el canal como el servidor
         channel_ok = sugar.is_connected()
         server_ok = await sugar.ping(timeout=3.0)
 
         if channel_ok and server_ok:
-            print("Health: OK")
+            print("Estado: correcto")
             consecutive_failures = 0
         else:
             consecutive_failures += 1
-            print(f"Health: FAIL ({consecutive_failures}/{max_failures})")
+            print(f"Estado: ERROR ({consecutive_failures}/{max_failures})")
 
             if consecutive_failures >= max_failures:
-                print("Reconnecting...")
+                print("Reconectando...")
                 await sugar.quick_connect("FxPro-MT5 Demo")
                 consecutive_failures = 0
 
@@ -193,93 +193,93 @@ async def health_monitor():
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-**Pitfall 1: Using for every operation**
+**Error 1: Hacer ping antes de cada operación**
 ```python
-# BAD: Pinging before every operation
+# MAL: hacer ping antes de cada operación
 for _ in range(100):
     if await sugar.ping():
         await sugar.get_balance()
-    # Too much overhead!
+    # ¡Demasiada carga!
 ```
 
-**Solution:** Ping periodically, not before each operation
+**Solución:** haz ping periódicamente, no antes de cada operación.
 ```python
-# Ping once at start
+# Hacer ping una vez al inicio
 if not await sugar.ping():
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-# Then perform operations without pinging
+# Después, realizar las operaciones sin hacer ping cada vez
 for _ in range(100):
     balance = await sugar.get_balance()
 ```
 
-**Pitfall 2: Too short timeout**
+**Error 2: Usar un tiempo de espera demasiado corto**
 ```python
-# ERROR: 0.1 second timeout too short
+# ERROR: un tiempo límite de 0,1 segundos es demasiado corto
 responsive = await sugar.ping(timeout=0.1)
-# May fail even with good connection
+# Puede fallar aunque la conexión funcione bien
 ```
 
-**Solution:** Use reasonable timeout (2-5 seconds)
+**Solución:** usa un intervalo razonable (2-5 segundos).
 ```python
-# Give enough time for network round-trip
+# Dar tiempo suficiente al viaje de ida y vuelta por la red
 responsive = await sugar.ping(timeout=3.0)
 ```
 
-**Pitfall 3: Not handling False result**
+**Error 3: No gestionar el resultado False**
 ```python
-# No action when ping fails
+# No se hace nada si falla el ping
 if not await sugar.ping():
-    pass  # What now?
+    pass  # ¿Y ahora qué?
 ```
 
-**Solution:** Implement recovery logic
+**Solución:** implementar lógica de recuperación.
 ```python
 if not await sugar.ping():
-    print("Ping failed - attempting reconnect")
+    print("Falló el ping; intentando reconectar")
     try:
         await sugar.quick_connect("FxPro-MT5 Demo")
     except Exception as e:
-        print(f"Reconnect failed: {e}")
+        print(f"Falló la reconexión: {e}")
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-**Tip 1: Combine with is_connected for full check**
+**Consejo 1: Combinarlo con is_connected para una comprobación completa**
 
 ```python
-# Complete connection check
+# Comprobación completa de la conexión
 async def is_fully_connected(sugar):
-    channel_ok = sugar.is_connected()  # Fast channel check
-    server_ok = await sugar.ping()     # Actual server test
+    channel_ok = sugar.is_connected()  # Comprobación rápida del canal
+    server_ok = await sugar.ping()     # Comprobación real del servidor
 
     return channel_ok and server_ok
 
-# Use before critical operations
+# Utilizar antes de operaciones críticas
 if await is_fully_connected(sugar):
     await sugar.buy_market(volume=1.0)
 ```
 
-**Tip 2: Use progressive timeouts**
+**Consejo 2: Utilizar tiempos de espera progresivos**
 ```python
-# Try quick ping first, then longer
+# Probar primero un ping rápido y luego uno más largo
 async def smart_ping(sugar):
-    # Quick attempt (1 second)
+    # Primer intento rápido (1 segundo)
     if await sugar.ping(timeout=1.0):
         return True
 
-    # Slower attempt (5 seconds)
+    # Segundo intento, más largo (5 segundos)
     if await sugar.ping(timeout=5.0):
         return True
 
     return False
 ```
 
-**Tip 3: Log ping latency**
+**Consejo 3: Registrar la latencia del ping**
 ```python
 import time
 
@@ -289,16 +289,16 @@ async def ping_with_latency(sugar):
     latency = (time.time() - start) * 1000  # ms
 
     if responsive:
-        print(f"Ping: {latency:.1f}ms")
+        print(f"Ping: {latency:.1f} ms")
     else:
-        print("Ping: timeout")
+        print("Ping: tiempo de espera agotado")
 
     return responsive
 ```
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [is_connected](is_connected.md) - Check channel state
-- [quick_connect](quick_connect.md) - Connect to MT5 cluster
+- [is_connected](is_connected.md): comprobar el estado del canal.
+- [quick_connect](quick_connect.md): conectarse al clúster MT5.

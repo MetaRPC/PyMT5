@@ -1,21 +1,21 @@
-## symbol_is_synchronized — How it works
+## symbol_is_synchronized — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `symbol_is_synchronized()` to determine **whether a symbol is ready for use**, and how to implement waiting for symbol synchronization with the server based on it.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `symbol_is_synchronized()` para determinar **si un símbolo está listo para usarse** y cómo esperar a que se sincronice con el servidor.
 
-Symbol synchronization means that:
+La sincronización de un símbolo significa que:
 
-* the terminal has loaded data for the instrument
-* the symbol is available for retrieving quotes, sessions, and ticks
+* el terminal ha cargado los datos del instrumento;
+* el símbolo está disponible para consultar cotizaciones, sesiones y ticks.
 
-Before synchronization is complete, many market methods may return empty or incorrect data.
+Antes de que termine la sincronización, muchos métodos de mercado pueden devolver datos vacíos o incorrectos.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_is_synchronized(
@@ -25,25 +25,25 @@ async def symbol_is_synchronized(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* `symbol` — trading symbol name
-* The method returns an object with synchronization flag
-* The method does not initiate synchronization, it only reports the current state
+* El método es asíncrono y se llama con `await`.
+* `symbol`: nombre del símbolo de trading.
+* El método devuelve un objeto con el indicador de sincronización.
+* El método no inicia la sincronización; solo informa del estado actual.
 
 ---
 
-## 🧩 Code Example — Waiting for symbol synchronization
+## 🧩 Ejemplo de código — Esperar a que se sincronice el símbolo
 
 ```python
 async def ensure_symbol_synchronized(account, symbol: str, max_retries: int = 5) -> bool:
     result = await account.symbol_is_synchronized(symbol)
     if result.synchronized:
-        print(f"{symbol} already synchronized")
+        print(f"{symbol} ya está sincronizado")
         return True
 
-    print(f"Selecting {symbol}...")
+    print(f"Añadiendo {symbol} a Observación del mercado...")
     await account.symbol_select(symbol, True)
 
     for attempt in range(max_retries):
@@ -51,121 +51,110 @@ async def ensure_symbol_synchronized(account, symbol: str, max_retries: int = 5)
 
         result = await account.symbol_is_synchronized(symbol)
         if result.synchronized:
-            print(f"{symbol} synchronized after {attempt + 1} attempt(s)")
+            print(f"{symbol} se sincronizó tras {attempt + 1} intento(s)")
             return True
 
-        print(f"Attempt {attempt + 1}/{max_retries}: still waiting...")
+        print(f"Intento {attempt + 1}/{max_retries}: esperando...")
 
-    print(f"Failed to synchronize {symbol} after {max_retries} attempts")
+    print(f"No se pudo sincronizar {symbol} tras {max_retries} intentos")
     return False
 ```
 
-This example demonstrates a typical pattern: **check → initiate → wait → recheck**.
+Este ejemplo muestra un patrón habitual: **comprobar → iniciar → esperar → volver a comprobar**.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Checking Current Synchronization State
+### 1️⃣ Comprobar el estado actual de sincronización
 
 ```python
 result = await account.symbol_is_synchronized(symbol)
 ```
 
-At this step:
+En este paso:
 
-* one asynchronous call is performed
-* the server reports whether the symbol is synchronized
-* the result is available in the `result.synchronized` field
+* se realiza una llamada asíncrona;
+* el servidor informa de si el símbolo está sincronizado;
+* el resultado está disponible en el campo `result.synchronized`.
 
-If the value is `True`, no additional work is required.
+Si el valor es `True`, no hace falta hacer nada más.
 
 ---
 
-### 2️⃣ Selecting Symbol in Terminal
+### 2️⃣ Seleccionar el símbolo en el terminal
 
 ```python
 await account.symbol_select(symbol, True)
 ```
 
-If the symbol is not yet synchronized:
+Si el símbolo aún no está sincronizado, se añade a Observación del mercado (Market Watch), lo que inicia la carga de sus datos.
 
-* it is forcibly selected (added) to Market Watch
-* this starts the data loading process for the symbol
-
-Important: synchronization does not happen instantly.
+Ten en cuenta que la sincronización no es instantánea.
 
 ---
 
-### 3️⃣ Repeated Checks with Waiting
+### 3️⃣ Volver a comprobar tras una espera
 
 ```python
 for attempt in range(max_retries):
     await asyncio.sleep(0.5 * (attempt + 1))
 ```
 
-Waiting with increasing delay is implemented:
+Se aplica una espera con una demora creciente:
 
-* first attempt — after 0.5 seconds
-* delay gradually increases thereafter
+* el primer intento se realiza tras 0,5 segundos;
+* después, la demora aumenta gradualmente.
 
-This allows the server to complete data loading.
+Esto da tiempo al servidor para cargar los datos.
 
 ---
 
-### 4️⃣ Checking Result After Waiting
+### 4️⃣ Comprobar el resultado después de esperar
 
 ```python
 result = await account.symbol_is_synchronized(symbol)
 if result.synchronized:
 ```
 
-After each pause:
-
-* a recheck is performed
-* if synchronization is complete, the function returns `True`
+Después de cada pausa se vuelve a comprobar el estado. Si la sincronización ha terminado, la función devuelve `True`.
 
 ---
 
-### 5️⃣ Handling Failed Synchronization
+### 5️⃣ Gestionar una sincronización fallida
 
 ```python
-print(f"Failed to synchronize {symbol} after {max_retries} attempts")
+print(f"No se pudo sincronizar {symbol} tras {max_retries} intentos")
 return False
 ```
 
-If after all attempts the symbol is not synchronized:
-
-* it is considered unavailable
-* no further work with it is performed
+Si el símbolo no se sincroniza después de todos los intentos, se considera que no está disponible y no se continúa trabajando con él.
 
 ---
 
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
+## Responsabilidad del método de bajo nivel
 
 **`symbol_is_synchronized()`**:
 
-* reports the current synchronization state of the symbol
-* does not initiate data loading
-* does not wait for synchronization to complete
+* informa del estado de sincronización actual del símbolo;
+* no inicia la carga de datos;
+* no espera a que termine la sincronización.
 
 **`ensure_symbol_synchronized()`**:
 
-* decides what to do when synchronization is absent
-* initiates symbol selection
-* implements waiting and retries
-* makes the final decision
+* decide qué hacer si el símbolo no está sincronizado;
+* inicia la selección del símbolo;
+* implementa las esperas y los reintentos;
+* toma la decisión final.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates a typical pattern of working with states in low-level API:
+Este ejemplo muestra un patrón habitual para gestionar estados mediante una API de bajo nivel:
 
-> **check state → initiate action → recheck → decision**
+> **comprobar el estado → iniciar una acción → volver a comprobar → decidir**
 
-The `symbol_is_synchronized()` method provides only information about the current state, while all logic for waiting and managing the synchronization process is implemented on the user code side.
+`symbol_is_synchronized()` solo informa del estado actual; el código de la aplicación implementa la espera y la gestión de la sincronización.

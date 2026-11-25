@@ -125,12 +125,12 @@ async def close_everything():
     ticket2 = await sugar.sell_market("GBPUSD", volume=0.1)
     ticket3 = await sugar.buy_market("USDJPY", volume=0.1)
 
-    print(f"Opened positions: #{ticket1}, #{ticket2}, #{ticket3}")
+    print(f"Открыты позиции: #{ticket1}, #{ticket2}, #{ticket3}")
 
     # Закрыть все позиции
     closed_count = await sugar.close_all_positions()
 
-    print(f"Closed {closed_count} positions")
+    print(f"Закрыто {closed_count} позиций")
 
 # Вывод:
 # Opened positions: #123456, #123457, #123458
@@ -159,8 +159,8 @@ async def close_symbol_positions():
     # Закрыть только позиции EURUSD
     eurusd_closed = await sugar.close_all_positions(symbol="EURUSD")
 
-    print(f"Closed {eurusd_closed} EURUSD positions")
-    print("GBPUSD position still open")
+    print(f"Закрыто {eurusd_closed} позиций EURUSD")
+    print("Позиция GBPUSD ещё открыта")
 
 # Вывод:
 # Closed 2 EURUSD positions
@@ -193,14 +193,14 @@ async def end_of_day_close():
         close_time = time(17, 0)  # 17:00
 
         if now >= close_time:
-            print("End of day - closing all positions")
+            print("Конец дня - закрытие всех позиций")
 
             closed_count = await sugar.close_all_positions()
-            print(f"Closed {closed_count} positions")
+            print(f"Закрыто {closed_count} позиций")
 
             # Показать итоговый баланс
             balance = await sugar.get_balance()
-            print(f"Final balance: ${balance}")
+            print(f"Итоговый баланс: ${balance}")
 
             break
 
@@ -230,7 +230,7 @@ initial_count = len(positions_data.position_infos)
 closed_count = await sugar.close_all_positions()
 
 if closed_count < initial_count:
-    print(f"Warning: Only {closed_count}/{initial_count} closed")
+    print(f"Предупреждение: Закрыто только {closed_count}/{initial_count}")
     # Повторить или разобраться
 ```
 
@@ -268,12 +268,12 @@ initial = len(positions_before.position_infos)
 closed = await sugar.close_all_positions()
 
 if closed < initial:
-    print(f"Failed to close {initial - closed} positions")
+    print(f"Не удалось закрыть {initial - closed} позиций")
 
     # Проверить, какие позиции остались
     positions_after = await sugar._service.get_opened_orders()
     for pos in positions_after.position_infos:
-        print(f"Position #{pos.ticket} still open")
+        print(f"Позиция #{pos.ticket} ещё открыта")
 ```
 
 ---
@@ -285,12 +285,12 @@ if closed < initial:
 # Проверить общую прибыль/убыток перед закрытием всех
 total_profit = await sugar.get_floating_profit()
 
-print(f"Total P&L: ${total_profit:.2f}")
+print(f"Общий P&L: ${total_profit:.2f}")
 
 # Закрыть все позиции
 closed = await sugar.close_all_positions()
 
-print(f"Closed {closed} positions with ${total_profit:.2f} P&L")
+print(f"Закрыто {closed} позиций с P&L ${total_profit:.2f}")
 ```
 
 **Совет 2: Закрывайте по символу последовательно**
@@ -301,10 +301,10 @@ symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 total_closed = 0
 for symbol in symbols:
     count = await sugar.close_all_positions(symbol=symbol)
-    print(f"{symbol}: closed {count} positions")
+    print(f"{symbol}: закрыто {count} позиций")
     total_closed += count
 
-print(f"Total closed: {total_closed}")
+print(f"Всего закрыто: {total_closed}")
 ```
 
 **Совет 3: Повтор при частичной неудаче**
@@ -317,14 +317,14 @@ for attempt in range(max_retries):
     remaining = len(positions_data.position_infos)
 
     if remaining == 0:
-        print("All positions closed")
+        print("Все позиции закрыты")
         break
 
-    print(f"Attempt {attempt + 1}: Closing {remaining} positions")
+    print(f"Попытка {attempt + 1}: закрытие {remaining} позиций")
     closed = await sugar.close_all_positions()
 
     if closed == remaining:
-        print("All positions closed")
+        print("Все позиции закрыты")
         break
 
     await asyncio.sleep(2)  # Подождать перед повтором

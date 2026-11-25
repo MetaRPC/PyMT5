@@ -1,20 +1,20 @@
-## symbol_info_session_trade — How it works
+## symbol_info_session_trade — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to determine **whether trading is allowed for a symbol at the current moment** using the low-level asynchronous method `symbol_info_session_trade()`.
+Este ejemplo muestra cómo determinar **si se permite operar con un símbolo en ese momento** mediante el método asíncrono de bajo nivel `symbol_info_session_trade()`.
 
-Unlike quote sessions, trading sessions answer a different question:
+A diferencia de las sesiones de cotización, las sesiones de trading responden a otra pregunta:
 
-> *Can you **open and close trades** for this symbol right now?*
+> *¿Se pueden **abrir y cerrar operaciones** con este símbolo ahora mismo?*
 
-This is a typical safety check used before sending orders.
+Es una comprobación de seguridad habitual antes de enviar órdenes.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_info_session_trade(
@@ -26,24 +26,24 @@ async def symbol_info_session_trade(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* `symbol` — trading symbol name
-* `day_of_week` — day of week for which to check the trading session
-* `session_index` — trading session index within the day (numbered from `0`)
-* The method returns an object with trading session start and end times
+* El método es asíncrono y se llama con `await`.
+* `symbol`: nombre del símbolo de trading.
+* `day_of_week`: día para el que se comprueba la sesión de trading.
+* `session_index`: índice de la sesión dentro del día (empieza en `0`).
+* El método devuelve un objeto con las horas de inicio y fin de la sesión de trading.
 
 ---
 
-## 🧩 Code Example — Checking if trading is allowed now
+## 🧩 Ejemplo de código — Comprobar si se permite operar ahora
 
 ```python
 async def is_trading_allowed(account, symbol: str) -> bool:
     now = datetime.now(timezone.utc)
 
     day_of_week = now.weekday() + 1
-    if day_of_week == 7:  # Sunday
+    if day_of_week == 7:  # domingo
         day_of_week = 0
 
     try:
@@ -62,15 +62,15 @@ async def is_trading_allowed(account, symbol: str) -> bool:
         return False
 ```
 
-In this example, the method is used to check **a single trading session** at the current moment.
+En este ejemplo, el método se utiliza para comprobar **una única sesión de trading** en el momento actual.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Determining Current Day of Week
+### 1️⃣ Determinar el día actual de la semana
 
 ```python
 now = datetime.now(timezone.utc)
@@ -79,20 +79,19 @@ if day_of_week == 7:
     day_of_week = 0
 ```
 
-Here, data is prepared for the API call.
+Aquí se preparan los datos para la llamada a la API.
 
-* `datetime.weekday()` returns a number from `0` (Monday) to `6` (Sunday)
-* The `DayOfWeek` enum in MT5 uses:
+* `datetime.weekday()` devuelve un número del `0` (lunes) al `6` (domingo).
+* El enum `DayOfWeek` de MT5 utiliza:
+  * `0`: domingo;
+  * `1`: lunes;
+  * y así sucesivamente.
 
-  * `0` — Sunday
-  * `1` — Monday
-  * …
-
-The code converts the value to the format expected by the `symbol_info_session_trade()` method.
+El código convierte el valor al formato que espera `symbol_info_session_trade()`.
 
 ---
 
-### 2️⃣ Requesting Trading Session
+### 2️⃣ Solicitar la sesión de trading
 
 ```python
 session = await account.symbol_info_session_trade(
@@ -102,72 +101,59 @@ session = await account.symbol_info_session_trade(
 )
 ```
 
-At this step, one asynchronous call is performed.
+En este paso se realiza una llamada asíncrona.
 
-The method answers the question:
+El método responde a la pregunta:
 
-> *Is there a trading session with index 0 for this symbol on this day?*
+> *¿Existe una sesión de trading con índice 0 para este símbolo y este día?*
 
-If the session exists:
+Si existe, se devuelve un objeto con las horas de inicio y fin de la sesión.
 
-* an object with trading start and end times is returned
-
-If the session does not exist:
-
-* the server returns an error
-* control passes to the `except` block
+Si no existe, el servidor devuelve un error y la ejecución pasa al bloque `except`.
 
 ---
 
-### 3️⃣ Converting Current Time to API Format
+### 3️⃣ Convertir la hora actual al formato de la API
 
 ```python
 current_seconds = now.hour * 3600 + now.minute * 60 + now.second
 ```
 
-Trading session time is returned as **number of seconds from the beginning of the day**.
+La hora de la sesión de trading se devuelve como **una cantidad de segundos desde el comienzo del día**.
 
-To correctly compare current time with session boundaries, it is converted to the same format.
+Para comparar correctamente la hora actual con los límites de la sesión, se convierte al mismo formato.
 
 ---
 
-### 4️⃣ Checking Time Interval Match
+### 4️⃣ Comprobar si la hora está dentro del intervalo
 
 ```python
 if getattr(session, "from").seconds <= current_seconds <= session.to.seconds:
     return True
 ```
 
-This is the key check in the example.
+Esta es la comprobación principal del ejemplo:
 
-* if current time is within the trading session
-* trading is considered allowed
-
-If current time falls outside the interval — trading is closed.
+* si la hora actual está dentro de la sesión, se considera que se permite operar;
+* si está fuera del intervalo, el mercado está cerrado.
 
 ---
 
-### 5️⃣ Handling Absence of Trading Session
+### 5️⃣ Gestionar la ausencia de una sesión de trading
 
 ```python
 except Exception:
     return False
 ```
 
-If:
+Si la sesión no existe, el día no es hábil o no está disponible el índice indicado, la función devuelve `False`.
 
-* the trading session does not exist
-* the day is non-trading
-* the session index is absent
-
-The function returns `False`.
-
-The absence of a trading session is treated as a normal situation.
+La ausencia de una sesión de trading se considera una situación normal.
 
 ---
 
-## Summary
+## Resumen
 
-In this example, `symbol_info_session_trade()` is used to check whether trading is allowed for the symbol at the current moment.
+En este ejemplo, `symbol_info_session_trade()` comprueba si se permite operar con el símbolo en el momento actual.
 
-The method returns the time boundaries of a single trading session, while all logic for determining current time, comparison, and result interpretation is performed on the user code side.
+El método devuelve los límites horarios de una sesión de trading. El código que lo llama se encarga de determinar la hora actual, compararla con esos límites e interpretar el resultado.

@@ -790,3 +790,23 @@ TRADE_RETCODE_POSITION_CLOSED = 10036   # Position with specified ID already clo
 TRADE_RETCODE_CLOSE_ORDER_EXIST = 10039 # A close order already exists for position
 TRADE_RETCODE_REJECT_CANCEL = 10041     # Pending order activation rejected and canceled
 ```
+
+
+## Unknown trade outcome (transport failure)
+
+A trade call — `order_send`, `order_modify`, `order_close` — can fail at the **transport** level (gRPC `UNAVAILABLE`, `DEADLINE_EXCEEDED`, `UNKNOWN` or `INTERNAL`) **after the request may already have reached the terminal**. Re-sending it could place a **duplicate** trade, so the SDK does **not** retry it automatically — it raises `TradeOutcomeUnknownError` instead. Non-trade (read-only) calls are still retried/reconnected transparently.
+
+`TradeOutcomeUnknownError` is at once an `ApiError` (its `error_code` is `"TRADE_OUTCOME_UNKNOWN"`) and a `grpc.aio.AioRpcError` whose `code()` / `details()` carry the original transport status, so both `except ApiError` and `except grpc.RpcError` catch it. Its `operation` attribute names the failed call.
+
+**Do not blindly resend.** The order may or may not have executed. Reconcile against the real state first (`order_history`, `opened_orders`) and resend only if you confirm the trade did not go through.
+
+```python
+from MetaRpcMT5 import TradeOutcomeUnknownError
+
+try:
+    result = await account.order_send(request)
+except TradeOutcomeUnknownError as e:
+    # Transport failed AFTER the request may have reached the terminal - do NOT resend.
+    # Reconcile with order_history / opened_orders before any retry.
+    print(f"Unknown outcome for {e.operation}: {e.code()} {e.details()}")
+```

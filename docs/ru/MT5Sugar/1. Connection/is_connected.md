@@ -112,9 +112,9 @@ sugar = MT5Sugar(service)
 
 # Проверить подключение (await не нужен - синхронно)
 if sugar.is_connected():
-    print("Connected to MT5 server")
+    print("Подключено к серверу MT5")
 else:
-    print("Not connected")
+    print("Не подключено")
 
 # Вывод:
 # Connected to MT5 server
@@ -138,9 +138,9 @@ async def safe_get_balance():
     # Проверить перед операцией
     if sugar.is_connected():
         balance = await sugar.get_balance()
-        print(f"Balance: ${balance}")
+        print(f"Баланс: ${balance}")
     else:
-        print("Cannot get balance - not connected")
+        print("Невозможно получить баланс - нет подключения")
 ```
 
 ### Пример 3: Цикл мониторинга подключения
@@ -162,9 +162,9 @@ async def monitor_connection():
     # Проверять подключение каждые 10 секунд
     while True:
         if sugar.is_connected():
-            print("Connection OK")
+            print("Соединение в порядке")
         else:
-            print("Connection lost - reconnecting...")
+            print("Соединение потеряно - переподключение...")
             await sugar.quick_connect("FxPro-MT5 Demo")
 
         await asyncio.sleep(10)
@@ -191,7 +191,7 @@ channel_ok = sugar.is_connected()
 server_ok = await sugar.ping()
 
 if channel_ok and server_ok:
-    print("Fully connected and responsive")
+    print("Полностью подключено и отвечает")
 ```
 
 **Ошибка 2: Использование await (метод синхронный)**
@@ -209,14 +209,14 @@ connected = sugar.is_connected()
 **Ошибка 3: Предположение, что False означает постоянный сбой**
 ```python
 if not sugar.is_connected():
-    print("Connection permanently lost")
+    print("Соединение потеряно окончательно")
     # Не обязательно верно - возможно, идёт инициализация
 ```
 
 **Решение:** Сочетайте с логикой повтора
 ```python
 if not sugar.is_connected():
-    print("Not connected - attempting to connect")
+    print("Не подключено - попытка подключения")
     await sugar.quick_connect("FxPro-MT5 Demo")
 ```
 
@@ -252,9 +252,9 @@ while True:
 
     if current_state != previous_state:
         if current_state:
-            print("Connection restored")
+            print("Соединение восстановлено")
         else:
-            print("Connection lost")
+            print("Соединение потеряно")
 
         previous_state = current_state
 

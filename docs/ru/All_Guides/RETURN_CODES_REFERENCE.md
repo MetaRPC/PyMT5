@@ -16,9 +16,9 @@ result = await service.place_order(request)
 
 # ✅ ВСЕГДА явно проверяйте returned_code
 if result.returned_code == TRADE_RETCODE_DONE:
-    print(f"✓ Trade successful! Order #{result.order}")
+    print(f"✓ Сделка успешна! Ордер #{result.order}")
 else:
-    print(f"✗ Trade failed: {get_retcode_message(result.returned_code)}")
+    print(f"✗ Сделка не удалась: {get_retcode_message(result.returned_code)}")
     # Например: "Insufficient funds" (10019) или "Market closed" (10018)
 ```
 
@@ -58,19 +58,19 @@ from MetaRpcMT5.helpers.errors import (
 # Используя Sugar API
 try:
     ticket = await sugar.buy_market("EURUSD", 0.01)
-    print(f"[OK] Order opened: #{ticket}")
+    print(f"[OK] Ордер открыт: #{ticket}")
 except ApiError as e:
     # Проверяем, является ли это торговой ошибкой с RetCode
     retcode = e.mql_error_trade_int_code()
     print(f"RetCode: {retcode}")
-    print(f"Description: {e.mql_error_trade_description()}")
+    print(f"Описание: {e.mql_error_trade_description()}")
 
 # Используя Service API (средний уровень)
 result = await service.place_order(request)
 if result.returned_code == TRADE_RETCODE_DONE:
-    print(f"[OK] Order opened! Ticket: {result.order}")
+    print(f"[OK] Ордер открыт! Тикет: {result.order}")
 else:
-    print(f"[X] Order failed: {get_retcode_message(result.returned_code)}")
+    print(f"[X] Ордер не удался: {get_retcode_message(result.returned_code)}")
 ```
 
 ### 2. OrderModify (Изменение SL/TP)
@@ -81,16 +81,16 @@ from MetaRpcMT5.helpers.errors import TRADE_RETCODE_DONE, is_retcode_success, ge
 # Используя Sugar API
 try:
     await sugar.modify_position_sltp(ticket, sl=1.0850, tp=1.0950)
-    print("[OK] SL/TP modified successfully")
+    print("[OK] SL/TP успешно изменены")
 except ApiError as e:
-    print(f"[X] Modification failed: {e.mql_error_trade_description()}")
+    print(f"[X] Изменение не удалось: {e.mql_error_trade_description()}")
 
 # Используя Service API
 result = await service.modify_order(request)
 if is_retcode_success(result.returned_code):
-    print("[OK] SL/TP modified successfully")
+    print("[OK] SL/TP успешно изменены")
 else:
-    print(f"[X] Modification failed: {get_retcode_message(result.returned_code)}")
+    print(f"[X] Изменение не удалось: {get_retcode_message(result.returned_code)}")
 ```
 
 ### 3. PositionClose (Закрытие позиций)
@@ -101,17 +101,17 @@ from MetaRpcMT5.helpers.errors import ApiError, TRADE_RETCODE_DONE, TRADE_RETCOD
 # Используя Sugar API
 try:
     await sugar.close_position(ticket)
-    print("[OK] Position closed")
+    print("[OK] Позиция закрыта")
 except ApiError as e:
     if e.mql_error_trade_int_code() == TRADE_RETCODE_POSITION_CLOSED:
-        print("[WARN] Position already closed")
+        print("[ВНИМАНИЕ] Позиция уже закрыта")
     else:
-        print(f"[X] Close failed: {e}")
+        print(f"[X] Закрытие не удалось: {e}")
 
 # Используя Service API
 result = await service.close_order(request)
 if result.returned_code == TRADE_RETCODE_DONE:
-    print("[OK] Position closed")
+    print("[OK] Позиция закрыта")
 ```
 
 ---
@@ -274,9 +274,9 @@ if is_retcode_retryable(retcode):
 # ❌ НЕВЕРНО — Перехвата только исключений НЕДОСТАТОЧНО!
 try:
     result = await service.place_order(request)
-    print(f"Order placed: {result.order}")  # ← Это не означает успех!
+    print(f"Ордер размещён: {result.order}")  # ← Это не означает успех!
 except ApiError as e:
-    print(f"Error: {e}")
+    print(f"Ошибка: {e}")
 
 # ✅ ВЕРНО — Всегда проверяйте returned_code
 try:
@@ -284,12 +284,12 @@ try:
 
     # ОБЯЗАТЕЛЬНО явно проверяйте RetCode
     if result.returned_code == TRADE_RETCODE_DONE:
-        print(f"✓ Order placed: {result.order}")
+        print(f"✓ Ордер размещён: {result.order}")
     else:
-        print(f"✗ Order failed: {get_retcode_message(result.returned_code)}")
+        print(f"✗ Ордер не удался: {get_retcode_message(result.returned_code)}")
 
 except ApiError as e:
-    print(f"API Error: {e}")
+    print(f"Ошибка API: {e}")
 ```
 
 **Почему?** Потому что:
@@ -315,7 +315,7 @@ from MetaRpcMT5.helpers.errors import is_retcode_success, TRADE_RETCODE_DONE
 
 # Использование
 if is_retcode_success(result.returned_code):
-    print("Trade successful!")
+    print("Сделка успешна!")
 
 # Возвращает True только для retcode == 10009 (TRADE_RETCODE_DONE)
 ```
@@ -329,7 +329,7 @@ from MetaRpcMT5.helpers.errors import is_retcode_requote, TRADE_RETCODE_REQUOTE,
 
 # Использование
 if is_retcode_requote(result.returned_code):
-    print("Price changed, retrying...")
+    print("Цена изменилась, повтор...")
     # Повторить с обновлённой ценой
 
 # Возвращает True для 10004 или 10020
@@ -366,7 +366,7 @@ from MetaRpcMT5.helpers.errors import get_retcode_message, TRADE_RETCODE_DONE
 
 # Использование
 if result.returned_code != TRADE_RETCODE_DONE:
-    print(f"Error: {get_retcode_message(result.returned_code)}")
+    print(f"Ошибка: {get_retcode_message(result.returned_code)}")
 
 # Возвращает понятное человеку описание для любого RetCode
 ```
@@ -381,7 +381,7 @@ from MetaRpcMT5.helpers.errors import check_retcode, TRADE_RETCODE_DONE
 # Использование
 result = await service.place_order(request)
 if check_retcode(result.returned_code, "Order placement"):
-    print(f"Order ticket: {result.order}")
+    print(f"Тикет ордера: {result.order}")
 
 # Выводит отформатированное сообщение и полезные подсказки для частых ошибок
 ```
@@ -435,14 +435,14 @@ async def main():
 
         # Проверяем RetCode
         if result.returned_code == TRADE_RETCODE_DONE:
-            print(f"[OK] Order opened successfully!")
-            print(f"   Ticket: #{result.order}")
-            print(f"   Volume: {result.volume:.2f} lots")
-            print(f"   Price: {result.price:.5f}")
+            print(f"[OK] Ордер успешно открыт!")
+            print(f"   Тикет: #{result.order}")
+            print(f"   Объём: {result.volume:.2f} lots")
+            print(f"   Цена: {result.price:.5f}")
         else:
-            print(f"[X] Order failed!")
+            print(f"[X] Ордер не удался!")
             print(f"   RetCode: {result.returned_code}")
-            print(f"   Description: {get_retcode_message(result.returned_code)}")
+            print(f"   Описание: {get_retcode_message(result.returned_code)}")
 
     finally:
         await account.disconnect()
@@ -467,38 +467,38 @@ import asyncio
 
 try:
     ticket = await sugar.buy_market("GBPUSD", 0.5)
-    print(f"[OK] Order #{ticket} opened")
+    print(f"[OK] Ордер #{ticket} открыт")
 
 except ApiError as e:
     retcode = e.mql_error_trade_int_code()
 
     if retcode == TRADE_RETCODE_NO_MONEY:
-        print("[WARN] Insufficient funds!")
-        print("   Solution: Reduce volume or add margin")
+        print("[ВНИМАНИЕ] Недостаточно средств!")
+        print("   Решение: уменьшите объём или добавьте маржу")
 
     elif retcode == TRADE_RETCODE_MARKET_CLOSED:
-        print("[WARN] Market closed")
-        print("   Solution: Try during trading hours")
+        print("[ВНИМАНИЕ] Рынок закрыт")
+        print("   Решение: попробуйте в торговые часы")
 
     elif retcode == TRADE_RETCODE_INVALID_STOPS:
-        print("[WARN] SL/TP too close to market price")
-        print("   Solution: Increase distance (check StopLevel)")
+        print("[ВНИМАНИЕ] SL/TP слишком близко к рыночной цене")
+        print("   Решение: увеличьте расстояние (проверьте StopLevel)")
 
     elif retcode == TRADE_RETCODE_INVALID_VOLUME:
-        print("[WARN] Invalid volume")
+        print("[ВНИМАНИЕ] Недопустимый объём")
         # Получаем лимиты символа
         symbol_info = await sugar.get_symbol_info("GBPUSD")
-        print(f"   Min: {symbol_info.volume_min:.2f}, "
+        print(f"   Мин: {symbol_info.volume_min:.2f}, "
               f"Max: {symbol_info.volume_max:.2f}, "
               f"Step: {symbol_info.volume_step:.2f}")
 
     elif retcode in (TRADE_RETCODE_REQUOTE, TRADE_RETCODE_PRICE_CHANGED):
-        print("[WARN] Price changed, retrying...")
+        print("[ВНИМАНИЕ] Цена изменилась, повтор...")
         await asyncio.sleep(0.1)
         # Повторить ордер
 
     else:
-        print(f"[X] Error: {e.mql_error_trade_description()}")
+        print(f"[X] Ошибка: {e.mql_error_trade_description()}")
 ```
 
 ### Пример 3: Логика повтора для временных ошибок
@@ -530,14 +530,14 @@ async def place_order_with_retry(
 
             # Реквота — повторить немедленно
             if is_retcode_requote(retcode):
-                print(f"Requote on attempt {attempt}, retrying...")
+                print(f"Реквота на попытке {attempt}, повтор...")
                 await asyncio.sleep(0.1)
                 continue
 
             # Повторяемая ошибка — экспоненциальная задержка
             if is_retcode_retryable(retcode):
                 wait_time = attempt  # 1с, 2с, 3с
-                print(f"Temporary error on attempt {attempt}, "
+                print(f"Временная ошибка на попытке {attempt}, "
                       f"waiting {wait_time}s...")
                 await asyncio.sleep(wait_time)
                 continue
@@ -556,9 +556,9 @@ async def place_order_with_retry(
 # Использование
 try:
     ticket = await place_order_with_retry(sugar, "EURUSD", 0.01, max_retries=3)
-    print(f"Order placed: #{ticket}")
+    print(f"Ордер размещён: #{ticket}")
 except Exception as e:
-    print(f"Failed to place order: {e}")
+    print(f"Не удалось разместить ордер: {e}")
 ```
 
 ### Пример 4: Использование check_retcode()
@@ -570,7 +570,7 @@ result = await service.place_order(request)
 
 # check_retcode выводит отформатированное сообщение и возвращает True при успехе
 if check_retcode(result.returned_code, "Order placement"):
-    print(f"Order ticket: {result.order}")
+    print(f"Тикет ордера: {result.order}")
 
 # Вывод при успехе:
 #   [OK] Order placement successful (RetCode: 10009)
@@ -594,25 +594,25 @@ from MetaRpcMT5.helpers.errors import (
 
 try:
     await sugar.modify_position_sltp(123456, sl=1.0850, tp=1.0950)
-    print("[OK] SL/TP updated successfully")
+    print("[OK] SL/TP успешно обновлены")
 
 except ApiError as e:
     retcode = e.mql_error_trade_int_code()
 
     if retcode == TRADE_RETCODE_NO_CHANGES:
-        print("[WARN] New SL/TP same as current - no action taken")
+        print("[ВНИМАНИЕ] Новые SL/TP совпадают с текущими — действие не выполнено")
 
     elif retcode == TRADE_RETCODE_POSITION_CLOSED:
-        print("[WARN] Position already closed by SL/TP or manually")
+        print("[ВНИМАНИЕ] Позиция уже закрыта по SL/TP или вручную")
 
     elif retcode == TRADE_RETCODE_INVALID_STOPS:
-        print("[X] Invalid SL/TP distance")
+        print("[X] Недопустимое расстояние SL/TP")
         # Получаем уровень стопа символа
         symbol_info = await sugar.get_symbol_info("EURUSD")
-        print(f"   Minimum distance: {symbol_info.spread} points")
+        print(f"   Минимальное расстояние: {symbol_info.spread} points")
 
     else:
-        print(f"[X] Modification failed: {get_retcode_message(retcode)}")
+        print(f"[X] Изменение не удалось: {get_retcode_message(retcode)}")
 ```
 
 ---
@@ -646,7 +646,7 @@ except ApiError as e:
    free_margin = await sugar.get_free_margin()
    required_margin = await sugar.calculate_required_margin("EURUSD", 0.01)
    if free_margin < required_margin:
-       print("Insufficient margin!")
+       print("Недостаточно маржи!")
    ```
 
 ### ❌ НЕ ДЕЛАЙТЕ:
@@ -656,7 +656,7 @@ except ApiError as e:
    # ❌ НЕВЕРНО — Опасно! Выглядит как успех, но сделка могла не состояться!
    try:
        result = await service.place_order(request)
-       print(f"Order: {result.order}")  # ← НЕТ! Может быть 0, если сделка не удалась
+       print(f"Ордер: {result.order}")  # ← НЕТ! Может быть 0, если сделка не удалась
        # Отсутствие проверки RetCode = тихие сбои!
    except ApiError:
        pass
@@ -666,13 +666,13 @@ except ApiError as e:
        result = await service.place_order(request)
        if result.returned_code == TRADE_RETCODE_DONE:
            # Теперь мы ЗНАЕМ, что сделка успешна
-           print(f"Order: {result.order}")
+           print(f"Ордер: {result.order}")
        else:
            # Сделка не удалась — обрабатываем ошибку
-           print(f"Failed: {get_retcode_message(result.returned_code)}")
+           print(f"Не удалось: {get_retcode_message(result.returned_code)}")
    except ApiError as e:
        # Обрабатываем ошибку API/соединения
-       print(f"API Error: {e}")
+       print(f"Ошибка API: {e}")
    ```
 
 2. **Не используйте «магические» числа** — используйте константы
@@ -789,4 +789,24 @@ TRADE_RETCODE_NO_CHANGES = 10025        # Нет изменений в запр�
 TRADE_RETCODE_POSITION_CLOSED = 10036   # Позиция с указанным ID уже закрыта
 TRADE_RETCODE_CLOSE_ORDER_EXIST = 10039 # Для позиции уже существует ордер на закрытие
 TRADE_RETCODE_REJECT_CANCEL = 10041     # Активация отложенного ордера отклонена и отменена
+```
+
+
+## Неизвестный исход торговой операции (сбой транспорта)
+
+Торговый вызов — `order_send`, `order_modify`, `order_close` — может завершиться ошибкой на уровне **транспорта** (gRPC `UNAVAILABLE`, `DEADLINE_EXCEEDED`, `UNKNOWN` или `INTERNAL`) **после того, как запрос, возможно, уже дошёл до терминала**. Повторная отправка могла бы создать **дублирующую** сделку, поэтому SDK **не** повторяет такой вызов автоматически — вместо этого бросается `TradeOutcomeUnknownError`. Нетрейдинговые (read-only) вызовы по-прежнему прозрачно переподключаются/повторяются.
+
+`TradeOutcomeUnknownError` одновременно является и `ApiError` (его `error_code` — `"TRADE_OUTCOME_UNKNOWN"`), и `grpc.aio.AioRpcError`, у которого `code()` / `details()` несут исходный транспортный статус, поэтому его перехватывают и `except ApiError`, и `except grpc.RpcError`. Атрибут `operation` указывает, какой вызов не удался.
+
+**Не переотправляйте вслепую.** Ордер мог как исполниться, так и нет. Сначала сверьтесь с реальным состоянием (`order_history`, `opened_orders`) и переотправляйте только если убедились, что сделка не прошла.
+
+```python
+from MetaRpcMT5 import TradeOutcomeUnknownError
+
+try:
+    result = await account.order_send(request)
+except TradeOutcomeUnknownError as e:
+    # Транспорт упал ПОСЛЕ того, как запрос мог дойти до терминала - НЕ переотправлять.
+    # Сверьтесь с order_history / opened_orders перед любым повтором.
+    print(f"Неизвестный исход {e.operation}: {e.code()} {e.details()}")
 ```

@@ -1,16 +1,16 @@
-## market_book_get — How it works
+## market_book_get — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `market_book_get()` to get **the current Depth of Market (DOM) snapshot** and perform **custom liquidity calculations** by BUY and SELL sides.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `market_book_get()` para obtener **una instantánea actual de la profundidad de mercado (DOM)** y calcular la liquidez de los lados BUY y SELL.
 
-In this scenario, DOM is used as a source of instantaneous market state, while all analytics and interpretation are performed on the client side.
+En este caso, la DOM sirve como fuente del estado instantáneo del mercado; el cliente realiza todo el análisis y la interpretación.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def market_book_get(
@@ -20,16 +20,16 @@ async def market_book_get(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* the method is asynchronous and called with `await`
-* returns **the current DOM snapshot**, not a stream of updates
-* does not aggregate or analyze data
-* assumes that DOM subscription is already open
+* El método es asíncrono y se llama con `await`.
+* Devuelve **la instantánea actual de la DOM**, no un flujo de actualizaciones.
+* No agrega ni analiza los datos.
+* Presupone que la suscripción a la DOM ya está abierta.
 
 ---
 
-## 🧩 Code Example — Calculating Total Liquidity
+## 🧩 Ejemplo de código — Calcular la liquidez total
 
 ```python
 import asyncio
@@ -50,13 +50,13 @@ async def calculate_liquidity():
     try:
         symbol = "EURUSD"
 
-        # 1. Open DOM
+        # 1. Abrir la DOM
         await account.market_book_add(symbol)
 
-        # 2. Get current DOM snapshot
+        # 2. Obtener una instantánea actual de la DOM
         dom_data = await account.market_book_get(symbol)
 
-        # 3. Calculate total volume by side
+        # 3. Calcular el volumen total de cada lado
         sell_volume = sum(
             e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2]
         )
@@ -65,11 +65,11 @@ async def calculate_liquidity():
         )
         total_volume = sell_volume + buy_volume
 
-        print(f"[LIQUIDITY] {symbol}")
-        print(f"  Total DOM levels: {len(dom_data.mql_book_infos)}")
-        print(f"  BUY side volume: {buy_volume:.2f} lots")
-        print(f"  SELL side volume: {sell_volume:.2f} lots")
-        print(f"  Total volume: {total_volume:.2f} lots")
+        print(f"[LIQUIDEZ] {symbol}")
+        print(f"  Niveles totales de la DOM: {len(dom_data.mql_book_infos)}")
+        print(f"  Volumen del lado BUY: {buy_volume:.2f} lotes")
+        print(f"  Volumen del lado SELL: {sell_volume:.2f} lotes")
+        print(f"  Volumen total: {total_volume:.2f} lotes")
 
         if total_volume > 0:
             buy_percent = (buy_volume / total_volume) * 100
@@ -78,11 +78,11 @@ async def calculate_liquidity():
             print(f"\n  BUY: {buy_percent:.1f}% | SELL: {sell_percent:.1f}%")
 
             if buy_percent > 60:
-                print("  [SIGNAL] Strong BUY side liquidity")
+                print("  [SEÑAL] Liquidez claramente superior en el lado BUY")
             elif sell_percent > 60:
-                print("  [SIGNAL] Strong SELL side liquidity")
+                print("  [SEÑAL] Liquidez claramente superior en el lado SELL")
             else:
-                print("  [SIGNAL] Balanced liquidity")
+                print("  [SEÑAL] Liquidez equilibrada")
 
     finally:
         await account.channel.close()
@@ -90,73 +90,64 @@ async def calculate_liquidity():
 asyncio.run(calculate_liquidity())
 ```
 
-This example demonstrates a complete user-level liquidity calculation based on DOM data.
+Este ejemplo muestra un cálculo de liquidez completo en la aplicación a partir de los datos de la DOM.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Opening DOM
+### 1️⃣ Abrir la DOM
 
 ```python
 await account.market_book_add(symbol)
 ```
 
-At this step:
-
-* the terminal starts maintaining the order book for the symbol
-* without this call, `market_book_get` may return empty data
+En este paso, el terminal empieza a mantener el libro de órdenes del símbolo. Sin esta llamada, `market_book_get` puede devolver datos vacíos.
 
 ---
 
-### 2️⃣ Getting DOM Snapshot
+### 2️⃣ Obtener una instantánea de la DOM
 
 ```python
 dom_data = await account.market_book_get(symbol)
 ```
 
-The method returns:
+El método devuelve una lista de niveles de órdenes, `mql_book_infos`. Cada elemento representa un nivel del libro de órdenes.
 
-* a list of order levels `mql_book_infos`
-* each element represents one order book level
-
-This is **an instantaneous snapshot**, not a stream.
+Es **una instantánea**, no un flujo de datos.
 
 ---
 
-### 3️⃣ Separating Orders by Sides
+### 3️⃣ Separar las órdenes por lado
 
 ```python
 e.type in [0, 2]  # SELL
 e.type in [1, 3]  # BUY
 ```
 
-Order type determines the market side:
+El tipo de orden determina el lado del mercado:
 
-* SELL — liquidity offers
-* BUY — liquidity demand
+* SELL: oferta de liquidez;
+* BUY: demanda de liquidez.
 
-Type interpretation is performed by the user.
+La interpretación del tipo corresponde a la aplicación.
 
 ---
 
-### 4️⃣ Volume Aggregation
+### 4️⃣ Sumar los volúmenes
 
 ```python
 sell_volume = sum(...)
 buy_volume = sum(...)
 ```
 
-At this step:
-
-* volumes are summed by sides
-* the API does not perform aggregation
+En este paso se suman los volúmenes de cada lado. La API no realiza esta agregación.
 
 ---
 
-### 5️⃣ User-Level Analytics
+### 5️⃣ Análisis en la aplicación
 
 ```python
 if buy_percent > 60:
@@ -165,36 +156,22 @@ elif sell_percent > 60:
     ...
 ```
 
-Threshold values:
-
-* are chosen by the user
-* do not have fixed values in the API
+Los umbrales los elige el usuario; la API no establece valores fijos.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+**`market_book_get()`** devuelve el estado actual del libro de órdenes, pero no guarda un historial, calcula la liquidez ni genera señales.
 
-**`market_book_get()`**:
-
-* returns the current order book state
-* does not store history
-* does not calculate liquidity
-* does not generate signals
-
-**User code**:
-
-* aggregates volumes
-* calculates percentages
-* interprets the balance of supply and demand
+El código de la aplicación suma los volúmenes, calcula porcentajes e interpreta el equilibrio entre oferta y demanda.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the DOM analysis pattern:
+Este ejemplo muestra el patrón de análisis de DOM:
 
-> **get order book snapshot → aggregate levels → evaluate liquidity → make conclusions**
+> **obtener una instantánea del libro de órdenes → sumar los niveles → evaluar la liquidez → sacar conclusiones**
 
-The `market_book_get()` method provides raw DOM data, while all analytics and signals are fully formed on the user side.
+`market_book_get()` proporciona datos de DOM sin procesar; el análisis y las señales se construyen en la aplicación.

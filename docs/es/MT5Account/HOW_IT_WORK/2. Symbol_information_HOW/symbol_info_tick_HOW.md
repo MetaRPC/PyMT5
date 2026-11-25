@@ -1,16 +1,16 @@
-## symbol_info_tick — How it works
+## symbol_info_tick — Cómo funciona
 
 ---
 
-## 📌 Overview
+## 📌 Descripción general
 
-This example shows how to use the low-level asynchronous method `symbol_info_tick()` to retrieve the current tick for a symbol and perform **custom validation of market data before trading**.
+Este ejemplo muestra cómo utilizar el método asíncrono de bajo nivel `symbol_info_tick()` para obtener el tick actual de un símbolo y realizar **una validación personalizada de los datos de mercado antes de operar**.
 
-A tick is the latest available market information (Bid, Ask, time, etc.). By itself, it does not guarantee that the data is suitable for trading, so the example immediately demonstrates how this data is validated on the user side.
+Un tick es la información de mercado más reciente disponible (Bid, Ask, hora, etc.). Por sí solo, no garantiza que los datos sean adecuados para operar; por eso, el ejemplo muestra cómo validarlos en el código de la aplicación.
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def symbol_info_tick(
@@ -20,16 +20,16 @@ async def symbol_info_tick(
 ):
 ```
 
-Key points:
+Puntos clave:
 
-* The method is asynchronous and called with `await`
-* `symbol` — trading symbol name
-* The method returns an object with the last known tick
-* The method does not perform data correctness checks
+* El método es asíncrono y se llama con `await`.
+* `symbol`: nombre del símbolo de trading.
+* El método devuelve un objeto con el último tick conocido.
+* El método no comprueba si los datos son correctos.
 
 ---
 
-## 🧩 Code Example — Tick validation before trading
+## 🧩 Ejemplo de código — Validar el tick antes de operar
 
 ```python
 async def validate_tick(account, symbol: str) -> bool:
@@ -37,12 +37,12 @@ async def validate_tick(account, symbol: str) -> bool:
         tick = await account.symbol_info_tick(symbol)
 
         if tick.bid <= 0 or tick.ask <= 0:
-            print(f"Invalid prices: bid={tick.bid}, ask={tick.ask}")
+            print(f"Precios no válidos: bid={tick.bid}, ask={tick.ask}")
             return False
 
         spread = tick.ask - tick.bid
         if spread <= 0:
-            print(f"Invalid spread: {spread}")
+            print(f"Spread no válido: {spread}")
             return False
 
         if tick.time_utc > 0:
@@ -50,69 +50,69 @@ async def validate_tick(account, symbol: str) -> bool:
             age = current_time - tick.time_utc
 
             if age > 10:
-                print(f"Tick too old: {age} seconds")
+                print(f"El tick es demasiado antiguo: {age} segundos")
                 return False
 
-        print("Tick validation passed")
+        print("Validación del tick correcta")
         return True
 
     except Exception as e:
-        print(f"Validation error: {e}")
+        print(f"Error de validación: {e}")
         return False
 ```
 
-This example demonstrates a typical safety check that is performed **before sending trading operations**.
+Este ejemplo muestra una comprobación de seguridad habitual que se realiza **antes de enviar operaciones de trading**.
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 Explicación detallada
 
 ---
 
-### 1️⃣ Retrieving Last Tick
+### 1️⃣ Obtener el último tick
 
 ```python
 tick = await account.symbol_info_tick(symbol)
 ```
 
-At this step:
+En este paso:
 
-* one asynchronous call is performed
-* the terminal returns the last known tick for the symbol
-* the `tick` object contains prices and time
+* se realiza una llamada asíncrona;
+* el terminal devuelve el último tick conocido del símbolo;
+* el objeto `tick` contiene los precios y la hora.
 
-The method returns data "as is", without interpretation.
+El método devuelve los datos tal como están, sin interpretarlos.
 
 ---
 
-### 2️⃣ Checking Bid and Ask Prices
+### 2️⃣ Comprobar los precios Bid y Ask
 
 ```python
 if tick.bid <= 0 or tick.ask <= 0:
 ```
 
-The presence of valid prices is checked:
+Se comprueba que haya precios válidos:
 
-* values `<= 0` indicate absence of valid quotes
-* such data cannot be used for trading
+* los valores menores o iguales a `0` indican que no hay cotizaciones válidas;
+* esos datos no se pueden utilizar para operar.
 
 ---
 
-### 3️⃣ Checking Spread
+### 3️⃣ Comprobar el spread
 
 ```python
 spread = tick.ask - tick.bid
 if spread <= 0:
 ```
 
-Here, the logical correctness of prices is checked:
+Aquí se comprueba que los precios sean coherentes:
 
-* Ask must be greater than Bid
-* spread must be positive
+* Ask debe ser mayor que Bid;
+* el spread debe ser positivo.
 
 ---
 
-### 4️⃣ Checking Tick Freshness
+### 4️⃣ Comprobar la antigüedad del tick
 
 ```python
 if tick.time_utc > 0:
@@ -120,70 +120,66 @@ if tick.time_utc > 0:
     age = current_time - tick.time_utc
 ```
 
-Tick time is compared with current time:
+Se compara la hora del tick con la hora actual:
 
-* `tick.time_utc` — Unix timestamp
-* tick age is calculated in seconds
-
----
+* `tick.time_utc` es una marca de tiempo Unix;
+* la antigüedad del tick se calcula en segundos.
 
 ```python
 if age > 10:
 ```
 
-The example uses a custom rule:
+El ejemplo aplica una regla propia: un tick de más de 10 segundos se considera demasiado antiguo para operar.
 
-* a tick older than 10 seconds is considered unsuitable for trading
-
-This is not an API rule, but a decision of the application code.
+Esta no es una regla de la API, sino una decisión del código de la aplicación.
 
 ---
 
-### 5️⃣ Successful Validation
+### 5️⃣ Validación correcta
 
 ```python
-print("Tick validation passed")
+print("Validación del tick correcta")
 return True
 ```
 
-If all checks pass, the tick is considered valid.
+Si se superan todas las comprobaciones, el tick se considera válido.
 
 ---
 
-### 6️⃣ Error Handling
+### 6️⃣ Gestión de errores
 
 ```python
 except Exception:
     return False
 ```
 
-Any error when retrieving or checking the tick leads to trading prohibition.
+Cualquier error al obtener o comprobar el tick impide operar según la lógica de este ejemplo.
 
 ---
 
-## The Role of Low-Level Method
+## Responsabilidad del método de bajo nivel
 
-Clear boundary of responsibility:
+La división de responsabilidades es clara:
 
 **`symbol_info_tick()`**:
 
-* returns the last tick
-* does not check its correctness
-* does not assess data freshness
+* devuelve el último tick;
+* no comprueba si es válido;
+* no evalúa la antigüedad de los datos.
 
 **`validate_tick()`**:
 
-* checks prices
-* checks spread
-* checks tick age
-* makes the decision whether trading is allowed
+* comprueba los precios;
+* comprueba el spread;
+* comprueba la antigüedad del tick;
+* decide si se permite operar.
 
 ---
 
-## Summary
+## Resumen
 
-This example illustrates the basic pattern of working with low-level API:
+Este ejemplo ilustra el patrón básico para trabajar con una API de bajo nivel:
 
-> **low-level data → custom validation → trading decision**
+> **datos de bajo nivel → validación personalizada → decisión de trading**
 
-The `symbol_info_tick()` method provides raw market data, while all logic for their interpretation and validation remains on the user side.
+`symbol_info_tick()` proporciona datos de mercado sin procesar. El código de la aplicación se encarga de interpretarlos y validarlos.

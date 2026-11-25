@@ -37,12 +37,12 @@ async def validate_tick(account, symbol: str) -> bool:
         tick = await account.symbol_info_tick(symbol)
 
         if tick.bid <= 0 or tick.ask <= 0:
-            print(f"Invalid prices: bid={tick.bid}, ask={tick.ask}")
+            print(f"Недопустимые цены: bid={tick.bid}, ask={tick.ask}")
             return False
 
         spread = tick.ask - tick.bid
         if spread <= 0:
-            print(f"Invalid spread: {spread}")
+            print(f"Недопустимый spread: {spread}")
             return False
 
         if tick.time_utc > 0:
@@ -50,14 +50,14 @@ async def validate_tick(account, symbol: str) -> bool:
             age = current_time - tick.time_utc
 
             if age > 10:
-                print(f"Tick too old: {age} seconds")
+                print(f"Тик слишком старый: {age} секунд")
                 return False
 
-        print("Tick validation passed")
+        print("Проверка тика пройдена")
         return True
 
     except Exception as e:
-        print(f"Validation error: {e}")
+        print(f"Ошибка проверки: {e}")
         return False
 ```
 
@@ -142,7 +142,7 @@ if age > 10:
 ### 5️⃣ Успешная валидация
 
 ```python
-print("Tick validation passed")
+print("Проверка тика пройдена")
 return True
 ```
 

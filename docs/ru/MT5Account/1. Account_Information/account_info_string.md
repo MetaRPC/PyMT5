@@ -196,7 +196,7 @@ async def main():
             deadline=deadline
         )
 
-        print(f"Account Currency: {currency}")
+        print(f"Валюта счёта: {currency}")
 
     finally:
         await account.channel.close()
@@ -220,7 +220,7 @@ async def get_account_name(account: MT5Account) -> str:
 
 # Использование:
 name = await get_account_name(account)
-print(f"Account Name: {name}")
+print(f"Имя счёта: {name}")
 ```
 
 ### 3) Получить имя торгового сервера
@@ -239,7 +239,7 @@ async def get_server_name(account: MT5Account) -> str:
 
 # Использование:
 server = await get_server_name(account)
-print(f"Trading Server: {server}")
+print(f"Торговый сервер: {server}")
 ```
 
 ### 4) Получить имя компании-брокера
@@ -258,7 +258,7 @@ async def get_broker_name(account: MT5Account) -> str:
 
 # Использование:
 broker = await get_broker_name(account)
-print(f"Broker: {broker}")
+print(f"Брокер: {broker}")
 ```
 
 ### 5) Логировать детали счёта
@@ -291,11 +291,11 @@ async def log_account_details(account: MT5Account):
 
     # Логировать детали
     print(f"=" * 50)
-    print(f"Account Details:")
-    print(f"  Owner: {name}")
-    print(f"  Server: {server}")
-    print(f"  Currency: {currency}")
-    print(f"  Broker: {company}")
+    print(f"Данные счёта:")
+    print(f"  Владелец: {name}")
+    print(f"  Сервер: {server}")
+    print(f"  Валюта: {currency}")
+    print(f"  Брокер: {company}")
     print(f"=" * 50)
 
 # Использование:
@@ -324,10 +324,10 @@ async def verify_server_connection(account: MT5Account, expected_server: str) ->
     )
 
     if server.lower() != expected_server.lower():
-        print(f"[WARNING] Connected to {server}, expected {expected_server}")
+        print(f"[WARNING] Подключено к {server}, ожидался {expected_server}")
         return False
 
-    print(f"[OK] Confirmed: Connected to {server}")
+    print(f"[OK] Подтверждено: подключено к {server}")
     return True
 
 # Использование:
@@ -379,7 +379,7 @@ async def format_balance(account: MT5Account, balance: float) -> str:
 # Использование:
 balance = 10000.50
 formatted = await format_balance(account, balance)
-print(f"Balance: {formatted}")  # Вывод: Balance: $10000.50
+print(f"Баланс: {formatted}")  # Вывод: Balance: $10000.50
 ```
 
 ### 8) Сформировать заголовок сессии
@@ -431,10 +431,10 @@ async def get_session_info(account: MT5Account) -> SessionInfo:
 
 # Использование:
 session = await get_session_info(account)
-print(f"Session started: {session.timestamp}")
-print(f"Account: {session.account_name}")
-print(f"Broker: {session.broker} ({session.server})")
-print(f"Currency: {session.currency}")
+print(f"Сессия начата: {session.timestamp}")
+print(f"Счёт: {session.account_name}")
+print(f"Брокер: {session.broker} ({session.server})")
+print(f"Валюта: {session.currency}")
 ```
 
 ---
@@ -473,7 +473,7 @@ async def get_account_identifier(account: MT5Account) -> str:
 
 # Использование:
 account_id = await get_account_identifier(account)
-print(f"Trading as: {account_id}")
+print(f"Торговля от имени: {account_id}")
 # Вывод: Trading as: John Doe@MetaQuotes-Demo (MetaQuotes Software Corp.)
 ```
 
@@ -499,10 +499,10 @@ async def validate_account_currency(
     )
 
     if currency not in allowed_currencies:
-        print(f"[ERROR] Currency {currency} not allowed. Allowed: {allowed_currencies}")
+        print(f"[ERROR] Валюта {currency} не разрешена. Разрешены: {allowed_currencies}")
         return False
 
-    print(f"[OK] Currency {currency} is valid")
+    print(f"[OK] Валюта {currency} допустима")
     return True
 
 # Использование:
@@ -535,10 +535,10 @@ async def get_environment(account: MT5Account) -> str:
 
 # Использование:
 env = await get_environment(account)
-print(f"Environment: {env}")
+print(f"Окружение: {env}")
 
 if env == "PRODUCTION":
-    print("[WARNING] Trading on PRODUCTION server!")
+    print("[WARNING] Торговля на PRODUCTION-сервере!")
 ```
 
 ---

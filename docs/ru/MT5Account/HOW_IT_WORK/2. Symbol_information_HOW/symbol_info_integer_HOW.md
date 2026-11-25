@@ -41,7 +41,7 @@ result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_DIGITS
 )
-print(f"Digits: {result.value}")
+print(f"Знаков: {result.value}")
 
 # Получить спред в пунктах
 spread_result = await account.symbol_info_integer(
@@ -81,7 +81,7 @@ result = await account.symbol_info_integer(
 ### 2️⃣ Использование полученного значения
 
 ```python
-print(f"Digits: {result.value}")
+print(f"Знаков: {result.value}")
 ```
 
 * `result.value` — количество знаков после запятой

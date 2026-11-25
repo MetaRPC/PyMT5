@@ -137,15 +137,15 @@ async def symbol_details():
     # Получить информацию по EURUSD
     info = await sugar.get_symbol_info("EURUSD")
 
-    print(f"Symbol: {info.name}")
+    print(f"Символ: {info.name}")
     print(f"BID: {info.bid:.{info.digits}f}")
     print(f"ASK: {info.ask:.{info.digits}f}")
     print(f"Spread: {info.spread} points")
-    print(f"Digits: {info.digits}")
-    print(f"Point: {info.point}")
-    print(f"Volume limits: {info.volume_min} - {info.volume_max}")
-    print(f"Volume step: {info.volume_step}")
-    print(f"Contract size: {info.contract_size}")
+    print(f"Знаков: {info.digits}")
+    print(f"Пункт: {info.point}")
+    print(f"Пределы объёма: {info.volume_min} - {info.volume_max}")
+    print(f"Шаг объёма: {info.volume_step}")
+    print(f"Размер контракта: {info.contract_size}")
 
 # Вывод:
 # Symbol: EURUSD
@@ -181,13 +181,13 @@ async def validate_volume():
 
     # Проверить объём
     if desired_volume < info.volume_min:
-        print(f"Volume too small (min: {info.volume_min})")
+        print(f"Объём слишком маленький (мин: {info.volume_min})")
     elif desired_volume > info.volume_max:
-        print(f"Volume too large (max: {info.volume_max})")
+        print(f"Объём слишком большой (макс: {info.volume_max})")
     elif (desired_volume % info.volume_step) != 0:
         # Округлить до ближайшего шага
         adjusted = round(desired_volume / info.volume_step) * info.volume_step
-        print(f"Volume adjusted: {desired_volume} → {adjusted}")
+        print(f"Объём скорректирован: {desired_volume} → {adjusted}")
         desired_volume = adjusted
 
     # Теперь безопасно торговать
@@ -215,14 +215,14 @@ async def calculate_pip_value():
     # Для форекс: pip_value = point * 10 * contract_size
     pip_value = info.point * 10 * info.contract_size
 
-    print(f"{symbol} Pip Value (1 lot):")
-    print(f"  Point: {info.point}")
-    print(f"  Contract size: {info.contract_size}")
+    print(f"{symbol} Стоимость пипа (1 lot):")
+    print(f"  Пункт: {info.point}")
+    print(f"  Размер контракта: {info.contract_size}")
     print(f"  1 pip = ${pip_value:.2f}")
 
     # Для 0.1 лота
     pip_value_mini = pip_value * 0.1
-    print(f"  0.1 lot: ${pip_value_mini:.2f} per pip")
+    print(f"  0.1 lot: ${pip_value_mini:.2f} за пип")
 
 # Вывод:
 # EURUSD Pip Value (1 lot):
@@ -295,7 +295,7 @@ info = await sugar.get_symbol_info("EURUSD")
 # Использовать digits для форматирования
 price = info.bid
 formatted = f"{price:.{info.digits}f}"
-print(f"Price: {formatted}")  # 1.08432 (5 знаков)
+print(f"Цена: {formatted}")  # 1.08432 (5 знаков)
 ```
 
 **Совет 2: Проверка и корректировка объёма**

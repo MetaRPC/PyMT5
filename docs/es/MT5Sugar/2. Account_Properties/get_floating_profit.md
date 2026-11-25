@@ -1,16 +1,16 @@
-# Get Floating Profit (`get_floating_profit`)
+# Obtener el beneficio o la pérdida flotante (`get_floating_profit`)
 
-> **Sugar method:** Returns total unrealized P/L from all open positions.
+> **Método Sugar:** devuelve el P/L no realizado total de todas las posiciones abiertas.
 
-**API Information:**
+**Información de la API:**
 
-* **Method:** `sugar.get_floating_profit()`
-* **Returns:** Floating profit/loss as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **Método:** `sugar.get_floating_profit()`
+* **Devuelve:** beneficio o pérdida flotante como `float`.
+* **Capa:** alta (`MT5Sugar`).
 
 ---
 
-## Method Signature
+## Firma del método
 
 ```python
 async def get_floating_profit(self) -> float
@@ -18,47 +18,47 @@ async def get_floating_profit(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ Entrada y salida
 
-| Input | Type | Description |
-|-------|------|-------------|
-| *None* | - | No parameters required |
+| Entrada | Tipo | Descripción |
+|---------|------|-------------|
+| *Ninguna* | — | No se requieren parámetros. |
 
-| Output | Type | Description |
+| Salida | Tipo | Descripción |
 |--------|------|-------------|
-| `profit` | `float` | Total floating profit (positive) or loss (negative) |
+| `profit` | `float` | P/L flotante total; positivo si es beneficio y negativo si es pérdida. |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ Conceptos básicos
 
-* **What it is:** Sum of unrealized profit/loss from all open positions.
-* **Why you need it:** Track real-time performance without closing positions.
-* **Formula:** Floating P/L = Equity - Balance
+* **Qué es:** suma del beneficio o la pérdida no realizados de todas las posiciones abiertas.
+* **Para qué sirve:** seguir el rendimiento en tiempo real sin cerrar posiciones.
+* **Fórmula orientativa:** P/L flotante = capital − balance.
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ Funcionamiento interno
 
 ```
 MT5Sugar.get_floating_profit()
-    ↓ calls
+    ↓ llama a
 MT5Service.get_account_double(ACCOUNT_PROFIT)
-    ↓ calls
+    ↓ llama a
 MT5Account.account_info_double(property_id=ACCOUNT_PROFIT)
-    ↓ gRPC protobuf
+    ↓ protobuf por gRPC
 AccountInformationService.AccountInfoDouble(property_id=13)
-    ↓ MT5 Terminal
+    ↓ terminal MT5
 ```
 
-**What happens:**
+**Qué ocurre:**
 
-1. **Sugar Layer:** Calls service with ACCOUNT_PROFIT constant
-2. **Service Layer:** Requests profit property from account
-3. **Account Layer:** gRPC call to terminal
-4. **Result:** Sum of all open positions P/L, updates with every tick
+1. **Capa Sugar:** llama al servicio con la constante `ACCOUNT_PROFIT`.
+2. **Capa Service:** solicita a la cuenta la propiedad de beneficio.
+3. **Capa Account:** realiza una llamada gRPC al terminal.
+4. **Resultado:** suma del P/L de las posiciones abiertas, que cambia con cada tick.
 
-**Related files:**
+**Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:439`
 - Service: `src/pymt5/mt5_service.py:298`
@@ -66,58 +66,51 @@ AccountInformationService.AccountInfoDouble(property_id=13)
 
 ---
 
-## When to Use
+## Cuándo utilizarlo
 
-**Performance tracking** - Monitor profits without closing
-
-**Risk management** - Check if losses exceed limits
-
-**Take profit decisions** - Decide when to close profitable positions
-
-**Stop loss monitoring** - Track if losses are acceptable
-
-**Dashboard display** - Show real-time account P/L
+- **Seguimiento del rendimiento:** supervisar los resultados sin cerrar posiciones.
+- **Gestión del riesgo:** comprobar si las pérdidas superan los límites establecidos.
+- **Decisiones de Take Profit:** determinar cuándo cerrar posiciones rentables.
+- **Supervisión del Stop Loss:** seguir si las pérdidas se mantienen dentro de lo aceptable.
+- **Panel de control:** mostrar el P/L actual de la cuenta.
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 Ejemplos de uso
 
-### 1) Basic floating P/L check
+### 1) Comprobar el P/L flotante
 
 ```python
 profit = await sugar.get_floating_profit()
 
 if profit > 0:
-    print(f"Profit: +${profit:.2f}")
+    print(f"Beneficio: +${profit:.2f}")
 else:
-    print(f"Loss: ${profit:.2f}")
+    print(f"Pérdida: ${profit:.2f}")
 
-# Output: Profit: +$125.50
+# Salida: Beneficio: +$125.50
 ```
 
----
-
-### 2) Track performance vs balance
+### 2) Comparar el rendimiento con el balance
 
 ```python
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 floating_pl = await sugar.get_floating_profit()
 
-# Verify: equity should equal balance + floating_pl
+# Comprobar: capital = balance + P/L flotante
 assert abs(equity - (balance + floating_pl)) < 0.01
 
-print(f"Starting Balance: ${balance:.2f}")
-print(f"Floating P/L:     ${floating_pl:+.2f}")
-print(f"Current Equity:   ${equity:.2f}")
+print(f"Balance inicial: ${balance:.2f}")
+print(f"P/L flotante:   ${floating_pl:+.2f}")
+print(f"Capital actual: ${equity:.2f}")
 
-profit_percent = (floating_pl / balance) * 100
-print(f"Return:           {profit_percent:+.2f}%")
+if balance > 0:
+    profit_percent = (floating_pl / balance) * 100
+    print(f"Rendimiento:    {profit_percent:+.2f}%")
 ```
 
----
-
-### 3) Risk management - close if loss limit exceeded
+### 3) Gestión del riesgo: cerrar posiciones al superar el límite de pérdida
 
 ```python
 balance = await sugar.get_balance()
@@ -126,89 +119,86 @@ floating_pl = await sugar.get_floating_profit()
 max_loss_percent = 5.0
 max_loss = balance * max_loss_percent / 100
 
-print(f"Balance:      ${balance:.2f}")
-print(f"Floating P/L: ${floating_pl:+.2f}")
-print(f"Max Loss:     -${max_loss:.2f}")
+print(f"Balance:        ${balance:.2f}")
+print(f"P/L flotante:   ${floating_pl:+.2f}")
+print(f"Pérdida máxima: -${max_loss:.2f}")
 
 if floating_pl < -max_loss:
-    print("Loss limit exceeded - closing all positions")
+    print("Se superó el límite de pérdidas; cerrando todas las posiciones")
     await sugar.close_all_positions()
 ```
 
 ---
 
-## Related Methods
+## Métodos relacionados
 
-**P/L tracking methods:**
+**Métodos para seguir el P/L:**
 
-* `get_balance()` - Starting capital + closed trades
-* `get_equity()` - Balance + floating P/L
-* `get_total_profit()` - Alias for get_floating_profit()
-* `get_profit_by_symbol()` - P/L for specific symbol
-* `get_profit()` - Historical profit for period
+* `get_balance()`: capital inicial más los resultados de operaciones cerradas.
+* `get_equity()`: balance más P/L flotante.
+* `get_total_profit()`: alias de `get_floating_profit()`.
+* `get_profit_by_symbol()`: P/L de un símbolo concreto.
+* `get_profit()`: beneficio histórico de un período.
 
-**P/L relationships:**
+**Relación entre P/L y capital:**
+
 ```python
 balance = await sugar.get_balance()
 floating_pl = await sugar.get_floating_profit()
 equity = await sugar.get_equity()
 
-# These are equivalent:
+# Deben cumplirse estas relaciones:
 assert abs(equity - (balance + floating_pl)) < 0.01
 ```
 
 ---
 
-## Common Pitfalls
+## Errores frecuentes
 
-### 1) Confusing floating vs realized profit
+### 1) Confundir el beneficio flotante con el realizado
 
 ```python
-# WRONG - floating profit is NOT realized
+# INCORRECTO: el beneficio flotante todavía no está realizado
 floating_pl = await sugar.get_floating_profit()
-print(f"I made ${floating_pl:.2f}")  # Not yet!
+print(f"He ganado ${floating_pl:.2f}")  # Aún no necesariamente
 
-# CORRECT - only when positions are closed
+# CORRECTO: comparar el balance antes y después de cerrar posiciones
 balance_before = await sugar.get_balance()
-# ... close positions ...
+# ... cerrar posiciones ...
 balance_after = await sugar.get_balance()
 realized_profit = balance_after - balance_before
-print(f"Realized profit: ${realized_profit:.2f}")
+print(f"Beneficio realizado: ${realized_profit:.2f}")
 ```
 
-### 2) Not handling negative values
+### 2) No tener en cuenta los valores negativos
 
 ```python
-# WRONG - assuming profit is always positive
+# INCORRECTO: suponer que el beneficio siempre es positivo
 profit = await sugar.get_floating_profit()
-print(f"Profit: ${profit:.2f}")  # Confusing if negative!
+print(f"Beneficio: ${profit:.2f}")  # Puede resultar confuso si es negativo
 
-# CORRECT - show sign explicitly
+# CORRECTO: mostrar el signo de forma explícita
 profit = await sugar.get_floating_profit()
 if profit >= 0:
-    print(f"Profit: +${profit:.2f}")
+    print(f"Beneficio: +${profit:.2f}")
 else:
-    print(f"Loss: ${profit:.2f}")
+    print(f"Pérdida: ${profit:.2f}")
 ```
 
 ---
 
-## Pro Tips
+## Consejos
 
-1. **Updates in real-time** - Floating P/L changes with every price tick
-
-2. **Not realized until closed** - Floating profit can disappear before closing
-
-3. **Use for monitoring** - Track but don't rely on it for decisions
-
-4. **Equity formula** - Equity = Balance + Floating P/L (always)
-
-5. **Symbol-specific tracking** - Use `get_profit_by_symbol()` for individual symbols
+1. **Se actualiza en tiempo real:** el P/L flotante cambia con cada tick.
+2. **No se realiza hasta cerrar:** el beneficio flotante puede desaparecer antes del cierre.
+3. **Utilízalo para supervisar:** sigue el dato, pero no bases decisiones únicamente en él.
+4. **Fórmula del capital:** capital = balance + P/L flotante.
+5. **Seguimiento por símbolo:** utiliza `get_profit_by_symbol()` para consultar símbolos concretos.
 
 ---
 
-## 📚 See Also
+## 📚 Véase también
 
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
-- [get_balance](get_balance.md) - Get current account balance
-- [get_profit_by_symbol](../7.%20Position_Information/get_profit_by_symbol.md) - Get profit for specific symbol
+- [get_equity](get_equity.md): obtener el capital (balance más P/L flotante).
+- [get_balance](get_balance.md): obtener el balance actual.
+- [get_profit_by_symbol](../7.%20Position_Information/get_profit_by_symbol.md): consultar el beneficio de un símbolo.

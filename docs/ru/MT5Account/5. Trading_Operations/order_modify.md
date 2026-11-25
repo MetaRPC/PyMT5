@@ -144,6 +144,8 @@ trading_pb2.TMT5_ORDER_TIME_SPECIFIED_DAY  # = 3
 
 * **Автоматическое переподключение:** Все методы `MT5Account` имеют встроенную защиту от временных gRPC-ошибок с автоматическим переподключением через `execute_with_reconnect`.
 * **Ноль для удаления:** Задайте `stop_loss=0` или `take_profit=0`, чтобы удалить их.
+* **Сохранить уровень:** Поскольку 0 удаляет уровень, чтобы изменить один и сохранить другой, повторно отправь текущее значение сохраняемого (прочитай его из `opened_orders().position_infos`).
+* **Тикеты:** Для позиции используй тикет позиции; для отложенного ордера — тикет ордера. `deal` из `order_send` сам по себе не является тикетом позиции.
 * **Отложенные ордера:** Можно изменять цену и срок действия отложенных ордеров.
 * **Рыночные позиции:** Для рыночных позиций можно изменять только SL/TP.
 * **Минимальная дистанция:** Брокер требует минимальную дистанцию от текущей цены для SL/TP.
@@ -159,7 +161,6 @@ trading_pb2.TMT5_ORDER_TIME_SPECIFIED_DAY  # = 3
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def add_stop_loss():
     account = MT5Account(
@@ -175,9 +176,8 @@ async def add_stop_loss():
 
     try:
         # Получить текущую цену
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
-        current_bid = tick_data.tick.bid
+        tick = await account.symbol_info_tick("EURUSD")
+        current_bid = tick.bid
 
         # Установить SL на 50 пипсов ниже текущей цены
         pip_size = 0.0001
@@ -187,12 +187,12 @@ async def add_stop_loss():
         request = trading_pb2.OrderModifyRequest(
             ticket=123456,
             stop_loss=sl_price,
-            take_profit=0,  # Оставить текущий TP или без TP
+            take_profit=0,  # 0 удаляет TP (чтобы сохранить, передай текущее значение)
             price=0         # Не используется для рыночных позиций
         )
 
         result = await account.order_modify(request)
-        print(f"[SUCCESS] Stop Loss added at {sl_price:.5f}")
+        print(f"[SUCCESS] Стоп-лосс добавлен по {sl_price:.5f}")
 
     finally:
         await account.channel.close()
@@ -206,7 +206,6 @@ asyncio.run(add_stop_loss())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def modify_sl_tp():
     account = MT5Account(
@@ -222,9 +221,8 @@ async def modify_sl_tp():
 
     try:
         # Получить текущую цену
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
-        current_bid = tick_data.tick.bid
+        tick = await account.symbol_info_tick("EURUSD")
+        current_bid = tick.bid
 
         pip_size = 0.0001
         new_sl = current_bid - (30 * pip_size)  # SL 30 пипсов
@@ -238,9 +236,9 @@ async def modify_sl_tp():
         )
 
         result = await account.order_modify(request)
-        print(f"[SUCCESS] Modified SL/TP!")
-        print(f"  New SL: {new_sl:.5f}")
-        print(f"  New TP: {new_tp:.5f}")
+        print(f"[SUCCESS] SL/TP изменены!")
+        print(f"  Новый SL: {new_sl:.5f}")
+        print(f"  Новый TP: {new_tp:.5f}")
 
     finally:
         await account.channel.close()
@@ -272,12 +270,12 @@ async def remove_stop_loss():
         request = trading_pb2.OrderModifyRequest(
             ticket=123456,
             stop_loss=0,     # Удалить SL
-            take_profit=0,   # Оставить текущий TP
+            take_profit=0,   # 0 удаляет TP (чтобы сохранить, передай текущее значение)
             price=0
         )
 
         result = await account.order_modify(request)
-        print(f"[SUCCESS] Stop Loss removed!")
+        print(f"[SUCCESS] Стоп-лосс удалён!")
 
     finally:
         await account.channel.close()
@@ -291,7 +289,6 @@ asyncio.run(remove_stop_loss())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def modify_pending_order_price():
     account = MT5Account(
@@ -307,9 +304,8 @@ async def modify_pending_order_price():
 
     try:
         # Получить текущую цену
-        tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-        tick_data = await account.symbol_info_tick(tick_req)
-        current_bid = tick_data.tick.bid
+        tick = await account.symbol_info_tick("EURUSD")
+        current_bid = tick.bid
 
         # Новая цена BUY LIMIT (на 15 пипсов ниже текущей)
         pip_size = 0.0001
@@ -323,7 +319,7 @@ async def modify_pending_order_price():
         )
 
         result = await account.order_modify(request)
-        print(f"[SUCCESS] Pending order price updated to {new_price:.5f}")
+        print(f"[SUCCESS] Цена отложенного ордера обновлена до {new_price:.5f}")
 
     finally:
         await account.channel.close()
@@ -337,7 +333,6 @@ asyncio.run(modify_pending_order_price())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_pb2
 
 async def trailing_stop(ticket: int, trail_distance_pips: int):
     account = MT5Account(
@@ -357,9 +352,8 @@ async def trailing_stop(ticket: int, trail_distance_pips: int):
     try:
         while True:
             # Получить текущую цену
-            tick_req = market_pb2.SymbolInfoTickRequest(symbol="EURUSD")
-            tick_data = await account.symbol_info_tick(tick_req)
-            current_bid = tick_data.tick.bid
+            tick = await account.symbol_info_tick("EURUSD")
+            current_bid = tick.bid
 
             # Рассчитать новый SL
             new_sl = current_bid - (trail_distance_pips * pip_size)
@@ -374,13 +368,13 @@ async def trailing_stop(ticket: int, trail_distance_pips: int):
                 )
 
                 result = await account.order_modify(request)
-                print(f"[TRAIL] SL updated to {new_sl:.5f}")
+                print(f"[TRAIL] SL обновлён до {new_sl:.5f}")
                 last_sl = new_sl
 
             await asyncio.sleep(1)  # Проверять каждую секунду
 
     except KeyboardInterrupt:
-        print("\nTrailing stop stopped")
+        print("\nТрейлинг-стоп остановлен")
 
     finally:
         await account.channel.close()
@@ -395,7 +389,6 @@ asyncio.run(trailing_stop(123456, 30))
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_pb2
 
 async def move_to_breakeven(ticket: int, breakeven_trigger_pips: int):
     account = MT5Account(
@@ -411,20 +404,23 @@ async def move_to_breakeven(ticket: int, breakeven_trigger_pips: int):
 
     try:
         # Получить сведения о позиции
-        positions_req = account_pb2.OpenedOrdersRequest()
-        positions_data = await account.opened_orders(positions_req)
+        positions_data = await account.opened_orders()
 
-        position = next((p for p in positions_data.positions if p.ticket == ticket), None)
+        position = next((p for p in positions_data.position_infos if p.ticket == ticket), None)
 
         if not position:
-            print(f"[ERROR] Position #{ticket} not found")
+            print(f"[ERROR] Позиция #{ticket} не найдена")
             return
 
         entry_price = position.price_open
         pip_size = 0.0001
+        is_buy = position.type == 0  # 0 = BUY, 1 = SELL
 
-        # Проверить, достигла ли прибыль уровня срабатывания
-        profit_pips = (position.price_current - entry_price) / pip_size
+        # Прибыль в пипсах зависит от направления позиции
+        if is_buy:
+            profit_pips = (position.price_current - entry_price) / pip_size
+        else:
+            profit_pips = (entry_price - position.price_current) / pip_size
 
         if profit_pips >= breakeven_trigger_pips:
             # Перевести SL в безубыток
@@ -436,10 +432,10 @@ async def move_to_breakeven(ticket: int, breakeven_trigger_pips: int):
             )
 
             result = await account.order_modify(request)
-            print(f"[BREAKEVEN] SL moved to entry price {entry_price:.5f}")
-            print(f"  Current profit: {profit_pips:.1f} pips")
+            print(f"[BREAKEVEN] SL перенесён на цену входа {entry_price:.5f}")
+            print(f"  Текущая прибыль: {profit_pips:.1f} pips")
         else:
-            print(f"[WAITING] Profit {profit_pips:.1f} pips < trigger {breakeven_trigger_pips} pips")
+            print(f"[WAITING] Прибыль {profit_pips:.1f} pips < триггер {breakeven_trigger_pips} pips")
 
     finally:
         await account.channel.close()
