@@ -40,6 +40,8 @@ The example displays amounts in the account currency, not necessarily USD. A net
 
 ## Choose your next example
 
+**Zero pending orders, two positions.** The [offline migration notebook in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration) shows how a dashboard can miss both positions when porting an MT4 order table to MT5. Compare the two REST replies before mapping fields into your own model. No terminal or credentials are required.
+
 - [Read-only account example](examples/read_account.py): the starting point above.
 - [Account dashboard](examples/account_dashboard.py): `python examples/account_dashboard.py --samples 6 --interval 5` prints a bounded balance/equity/free-margin view. No web server or trades.
 - [Bounded gRPC quotes](examples/stream_quotes.py): `python examples/stream_quotes.py --symbol EURUSD --seconds 30 --events 20` stops at the first limit, including when no ticks arrive. Use the broker's exact symbol. This SDK stream is gRPC; the WebSocket tutorial below uses the REST service's streaming interface.
