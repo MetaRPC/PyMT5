@@ -21,6 +21,7 @@ async def quick_connect(
 ) -> None
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -78,6 +79,7 @@ AccountHelperService.ConnectEx()
     ↓ espera a que el terminal esté listo (límite de 30 s)
     ↓ actualiza el GUID de sesión
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -139,8 +141,9 @@ async def connect_simple():
     # Comprobar la conexión
     if sugar.is_connected():
         balance = await sugar.get_balance()
-        print(f"Balance: ${balance}")
+        print(f"Saldo: ${balance}")
 ```
+
 
 ### Ejemplo 2: Conectarse con un tiempo de espera personalizado
 
@@ -162,6 +165,7 @@ async def connect_custom_timeout():
 
     print("Conexión establecida")
 ```
+
 
 ### Ejemplo 3: Reconectarse automáticamente si falla la conexión
 
@@ -205,6 +209,7 @@ async def connect_with_retry():
         print("El servidor responde")
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -218,11 +223,13 @@ except Exception as e:
     print(e)  # Falló la conexión
 ```
 
+
 **Solución:** utiliza el nombre exacto del clúster indicado por el bróker.
 ```python
 # Consultar el nombre del clúster en la documentación del bróker
 await sugar.quick_connect("FxPro-MT5 Demo")  # Correcto
 ```
+
 
 **Error 2: No se configuraron las credenciales**
 ```python
@@ -237,6 +244,7 @@ except RuntimeError as e:
     print(e)  # "Cannot connect: credentials not accessible"
 ```
 
+
 **Solución:** utiliza siempre `create()` con las credenciales.
 ```python
 account = MT5Account.create(
@@ -246,6 +254,7 @@ account = MT5Account.create(
 )
 ```
 
+
 **Error 3: No gestionar los fallos de conexión**
 
 ```python
@@ -253,6 +262,7 @@ account = MT5Account.create(
 await sugar.quick_connect("FxPro-MT5 Demo")
 # Si falla, el programa termina con una excepción
 ```
+
 
 **Solución:** envuelve la llamada en un bloque `try/except`.
 ```python
@@ -263,6 +273,7 @@ except Exception as e:
     print(f"Falló la conexión: {e}")
     # Gestionar el error de forma controlada
 ```
+
 
 ---
 
@@ -280,6 +291,7 @@ from config import CLUSTER_NAME, CONNECT_TIMEOUT
 await sugar.quick_connect(CLUSTER_NAME, CONNECT_TIMEOUT)
 ```
 
+
 **Consejo 2: Verificar la conexión después de conectarse**
 ```python
 await sugar.quick_connect("FxPro-MT5 Demo")
@@ -291,6 +303,7 @@ assert await sugar.ping(), "El servidor no responde"
 print("Conexión establecida y verificada")
 ```
 
+
 **Consejo 3: Cambiar entre demo y live**
 ```python
 # Conectarse al entorno demo
@@ -301,6 +314,7 @@ print("Operando en DEMO")
 # Nota: hay que crear otro MT5Account con las credenciales live
 # quick_connect() utiliza las credenciales ya configuradas
 ```
+
 
 **Consejo 4: Utilizar un contexto para limpiar automáticamente**
 
@@ -319,12 +333,13 @@ async def trade_session():
 
         # Ejecutar operaciones de trading
         balance = await sugar.get_balance()
-        print(f"Balance: ${balance}")
+        print(f"Saldo: ${balance}")
 
     finally:
         # Realizar la limpieza necesaria
         print("Sesión finalizada")
 ```
+
 
 ---
 

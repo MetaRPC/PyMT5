@@ -1,18 +1,18 @@
-# Stream Trade Events
+# ট্রেড event stream করুন
 
-> **Request:** subscribe to all trade-related events: orders, deals, positions.
+> **Request:** সব trade-সংক্রান্ত event-এ subscribe করুন: order, deal ও position।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Python API:** `MT5Account.on_trade(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **Python API:** `MT5Account.on_trade(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.SubscriptionService`
-* **Proto definition:** `OnTrade` (defined in `mt5-term-api-subscriptions.proto`)
+* **Proto সংজ্ঞা:** `OnTrade` (`mt5-term-api-subscriptions.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
-* **Service:** `mt5_term_api.SubscriptionService`
-* **Method:** `OnTrade(OnTradeRequest) -> stream OnTradeReply`
-* **Low-level client (generated):** `SubscriptionServiceStub.OnTrade(request, metadata)`
+* **service:** `mt5_term_api.SubscriptionService`
+* **method:** `OnTrade(OnTradeRequest) -> stream OnTradeReply`
+* **নিম্ন-স্তরের client (generated):** `SubscriptionServiceStub.OnTrade(request, metadata)`
 
 ```python
 from MetaRpcMT5 import MT5Account
@@ -25,10 +25,10 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ):
         """
-        Subscribes to all trade-related events: orders, deals, positions.
+        সব trade-সম্পর্কিত event-এ subscribe করে: order, deal ও position।
 
         Yields:
-            OnTradeData: Trade event data.
+            OnTradeData: trade event-এর data।
         """
 ```
 
@@ -36,116 +36,116 @@ class MT5Account:
 
 ```protobuf
 message OnTradeRequest {
-  // No parameters - subscribes to all trade events
+  // কোনো parameter নেই - সব trade event-এ subscribe করে
 }
 ```
 
-## 💬 Just the essentials
+## 💬 দরকারি তথ্য
 
-* **What it is.** Real-time stream of all trading activity on the account.
-* **Why you need it.** Monitor trades, detect position changes, track order execution.
-* **Event-driven.** Updates triggered immediately when trading events occur.
-
----
-
-## 🎯 Purpose
-
-Use it to:
-
-* Monitor all trading activity in real-time
-* Detect when positions are opened or closed
-* Track pending order lifecycle
-* Build trade event logging systems
-* Implement trade notifications
-* Synchronize local state with MT5
-
+* **এটি কী।** অ্যাকাউন্টে হওয়া সব trading activity-র রিয়েল-টাইম stream।
+* **কেন দরকার।** trade পর্যবেক্ষণ, position-এর পরিবর্তন শনাক্ত এবং order execution track করতে।
+* **Event-driven।** trading event ঘটলেই সঙ্গে সঙ্গে update আসে।
 
 ---
 
-## 🔽 Input
+## 🎯 উদ্দেশ্য
 
-| Parameter            | Type                           | Description                                   |
+এটি ব্যবহার করুন:
+
+* রিয়েল-টাইমে সব trading activity পর্যবেক্ষণ করতে
+* position কখন খোলা বা বন্ধ হয় তা শনাক্ত করতে
+* pending order-এর lifecycle track করতে
+* trade event log করার system তৈরি করতে
+* trade notification চালু করতে
+* local state MT5-এর সঙ্গে synchronize করতে
+
+
+---
+
+## 🔽 ইনপুট
+
+| parameter | type | বিবরণ |
 | -------------------- | ------------------------------ | --------------------------------------------- |
-| `cancellation_event` | `Optional[asyncio.Event]`      | Event to cancel streaming (optional)          |
+| `cancellation_event` | `Optional[asyncio.Event]` | stream বাতিল করার event (ঐচ্ছিক) |
 
 ---
 
-## ⬆️ Output - Async Generator
+## ⬆️ আউটপুট - async generator
 
-Returns an async generator that yields `OnTradeData` objects.
+একটি async generator ফেরত দেয়, যা `OnTradeData` object yield করে।
 
-**OnTradeData fields:**
+**OnTradeData-এর fields:**
 
-| Field                         | Type                      | Description                          |
+| field | type | বিবরণ |
 | ----------------------------- | ------------------------- | ------------------------------------ |
-| `type`                        | `int`                     | Event type                           |
-| `event_data`                  | `OnTradeEventData`        | Detailed event information           |
-| `account_info`                | `OnEventAccountInfo`      | Current account state                |
-| `terminal_instance_guid_id`   | `str`                     | Terminal instance identifier         |
+| `type` | `int` | event-এর ধরন |
+| `event_data` | `OnTradeEventData` | event-এর বিস্তারিত তথ্য |
+| `account_info` | `OnEventAccountInfo` | account-এর বর্তমান state |
+| `terminal_instance_guid_id` | `str` | terminal instance-এর identifier |
 
-**OnTradeEventData fields (all are repeated/lists):**
+**OnTradeEventData-এর fields (সবগুলো repeated/list):**
 
-| Field                         | Type                              | Description                          |
+| field                         | type                              | বিবরণ                          |
 | ----------------------------- | --------------------------------- | ------------------------------------ |
-| `new_orders`                  | `repeated OnTradeOrderInfo`       | New pending orders created           |
-| `disappeared_orders`          | `repeated OnTradeOrderInfo`       | Pending orders removed               |
-| `state_changed_orders`        | `repeated OnTradeOrderStateChange`| Orders with state changes            |
-| `new_positions`               | `repeated OnTradePositionInfo`    | New positions opened                 |
-| `disappeared_positions`       | `repeated OnTradePositionInfo`    | Positions closed                     |
-| `updated_positions`           | `repeated OnTradePositionUpdate`  | Positions modified                   |
-| `new_history_orders`          | `repeated OnTradeHistoryOrderInfo`| New historical orders                |
-| `disappeared_history_orders`  | `repeated OnTradeHistoryOrderInfo`| Historical orders removed            |
-| `updated_history_orders`      | `repeated OnTradeHistoryOrderUpdate`| Historical orders updated          |
-| `new_history_deals`           | `repeated OnTradeHistoryDealInfo` | New deals in history                 |
-| `disappeared_history_deals`   | `repeated OnTradeHistoryDealInfo` | Deals removed from history           |
-| `updated_history_deals`       | `repeated OnTradeHistoryDealUpdate`| Deals updated in history            |
+| `new_orders` | `repeated OnTradeOrderInfo` | নতুন তৈরি হওয়া pending order |
+| `disappeared_orders` | `repeated OnTradeOrderInfo` | সরিয়ে ফেলা pending order |
+| `state_changed_orders` | `repeated OnTradeOrderStateChange` | state পরিবর্তন হয়েছে এমন order |
+| `new_positions` | `repeated OnTradePositionInfo` | নতুন খোলা position |
+| `disappeared_positions` | `repeated OnTradePositionInfo` | বন্ধ হওয়া position |
+| `updated_positions` | `repeated OnTradePositionUpdate` | পরিবর্তিত position |
+| `new_history_orders` | `repeated OnTradeHistoryOrderInfo` | history-তে নতুন order |
+| `disappeared_history_orders`  | `repeated OnTradeHistoryOrderInfo`| history থেকে সরানো order            |
+| `updated_history_orders` | `repeated OnTradeHistoryOrderUpdate` | history-তে update হওয়া order |
+| `new_history_deals` | `repeated OnTradeHistoryDealInfo` | history-তে নতুন deal |
+| `disappeared_history_deals` | `repeated OnTradeHistoryDealInfo` | history থেকে সরানো deal |
+| `updated_history_deals` | `repeated OnTradeHistoryDealUpdate` | history-তে update হওয়া deal |
 
-**Structure and ENUMs usage:**
+**Structure ও enum-এর ব্যবহার:**
 
 ```
 OnTradeData
-├── type (MT5_SUB_ENUM_EVENT_GROUP_TYPE) - Event group type
+├── type (MT5_SUB_ENUM_EVENT_GROUP_TYPE) - event group-এর ধরন
 ├── event_data (OnTradeEventData)
 │   ├── new_positions (list[OnTradePositionInfo])
-│   │   └── Uses: SUB_ENUM_POSITION_TYPE, SUB_ENUM_POSITION_REASON
+│   │   └── ব্যবহৃত enum: SUB_ENUM_POSITION_TYPE, SUB_ENUM_POSITION_REASON
 │   ├── disappeared_positions (list[OnTradePositionInfo])
-│   │   └── Uses: SUB_ENUM_POSITION_TYPE, SUB_ENUM_POSITION_REASON
+│   │   └── ব্যবহৃত enum: SUB_ENUM_POSITION_TYPE, SUB_ENUM_POSITION_REASON
 │   ├── new_orders (list[OnTradeOrderInfo])
-│   │   └── Uses: SUB_ENUM_ORDER_TYPE, SUB_ENUM_ORDER_STATE,
+│   │   └── ব্যবহৃত enum: SUB_ENUM_ORDER_TYPE, SUB_ENUM_ORDER_STATE,
 │   │              SUB_ENUM_ORDER_TYPE_TIME, SUB_ENUM_ORDER_TYPE_FILLING,
 │   │              SUB_ENUM_ORDER_REASON
 │   ├── disappeared_orders (list[OnTradeOrderInfo])
-│   │   └── Uses: SUB_ENUM_ORDER_TYPE, SUB_ENUM_ORDER_STATE,
+│   │   └── ব্যবহৃত enum: SUB_ENUM_ORDER_TYPE, SUB_ENUM_ORDER_STATE,
 │   │              SUB_ENUM_ORDER_TYPE_TIME, SUB_ENUM_ORDER_TYPE_FILLING,
 │   │              SUB_ENUM_ORDER_REASON
 │   ├── new_history_orders (list[OnTradeHistoryOrderInfo])
-│   │   └── Uses: SUB_ENUM_ORDER_TYPE, SUB_ENUM_ORDER_STATE,
+│   │   └── ব্যবহৃত enum: SUB_ENUM_ORDER_TYPE, SUB_ENUM_ORDER_STATE,
 │   │              SUB_ENUM_ORDER_TYPE_TIME, SUB_ENUM_ORDER_TYPE_FILLING,
 │   │              SUB_ENUM_DEAL_REASON
 │   ├── disappeared_history_orders (list[OnTradeHistoryOrderInfo])
-│   │   └── Uses: SUB_ENUM_ORDER_TYPE, SUB_ENUM_ORDER_STATE,
+│   │   └── ব্যবহৃত enum: SUB_ENUM_ORDER_TYPE, SUB_ENUM_ORDER_STATE,
 │   │              SUB_ENUM_ORDER_TYPE_TIME, SUB_ENUM_ORDER_TYPE_FILLING,
 │   │              SUB_ENUM_DEAL_REASON
 │   ├── new_history_deals (list[OnTradeHistoryDealInfo])
-│   │   └── Uses: SUB_ENUM_DEAL_TYPE, SUB_ENUM_DEAL_ENTRY, SUB_ENUM_DEAL_REASON
+│   │   └── ব্যবহৃত enum: SUB_ENUM_DEAL_TYPE, SUB_ENUM_DEAL_ENTRY, SUB_ENUM_DEAL_REASON
 │   └── disappeared_history_deals (list[OnTradeHistoryDealInfo])
-│       └── Uses: SUB_ENUM_DEAL_TYPE, SUB_ENUM_DEAL_ENTRY, SUB_ENUM_DEAL_REASON
+│       └── ব্যবহৃত enum: SUB_ENUM_DEAL_TYPE, SUB_ENUM_DEAL_ENTRY, SUB_ENUM_DEAL_REASON
 ├── account_info (OnEventAccountInfo)
 └── terminal_instance_guid_id (str)
 ```
 
 ---
 
-**Event group type enum (MT5_SUB_ENUM_EVENT_GROUP_TYPE):**
+**Event group-এর type enum (MT5_SUB_ENUM_EVENT_GROUP_TYPE):**
 
-Used in `OnTradeData.type` field:
+`OnTradeData.type` field-এ ব্যবহৃত হয়:
 
-| Name           | Value | Description                          |
+| নাম | মান | বিবরণ |
 | -------------- | ----- | ------------------------------------ |
-| `OrderProfit`  | 0     | Order profit event                   |
-| `OrderUpdate`  | 1     | Order update event                   |
+| `OrderProfit` | 0 | order-এর profit event |
+| `OrderUpdate` | 1 | order update event |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.OrderProfit   # = 0
@@ -153,188 +153,188 @@ subscriptions_pb2.OrderProfit   # = 0
 
 ---
 
-**Enums used in nested structures:**
+**Nested structure-এ ব্যবহৃত enum:**
 
-The following enums are used by the nested message types inside `OnTradeEventData`:
+`OnTradeEventData`-এর ভেতরের nested message type-গুলোতে নিচের enum-গুলো ব্যবহৃত হয়:
 
-| Nested Structure              | Used in Fields                                    | Enums Used                                                                                                      |
+| nested structure | যে field-গুলোতে ব্যবহৃত | ব্যবহৃত enum |
 | ----------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `OnTradePositionInfo`         | `new_positions`, `disappeared_positions`          | `SUB_ENUM_POSITION_TYPE`, `SUB_ENUM_POSITION_REASON`                                                           |
 | `OnTradeOrderInfo`            | `new_orders`, `disappeared_orders`                | `SUB_ENUM_ORDER_TYPE`, `SUB_ENUM_ORDER_STATE`, `SUB_ENUM_ORDER_TYPE_TIME`, `SUB_ENUM_ORDER_TYPE_FILLING`, `SUB_ENUM_ORDER_REASON` |
 | `OnTradeHistoryOrderInfo`     | `new_history_orders`, `disappeared_history_orders`| `SUB_ENUM_ORDER_TYPE`, `SUB_ENUM_ORDER_STATE`, `SUB_ENUM_ORDER_TYPE_TIME`, `SUB_ENUM_ORDER_TYPE_FILLING`, `SUB_ENUM_DEAL_REASON`  |
 | `OnTradeHistoryDealInfo`      | `new_history_deals`, `disappeared_history_deals`  | `SUB_ENUM_DEAL_TYPE`, `SUB_ENUM_DEAL_ENTRY`, `SUB_ENUM_DEAL_REASON`                                            |
 
-**Position type enum (SUB_ENUM_POSITION_TYPE):**
+**Position-এর type enum (SUB_ENUM_POSITION_TYPE):**
 
-| Name                       | Value | Description                          |
+| নাম | মান | বিবরণ |
 | -------------------------- | ----- | ------------------------------------ |
-| `SUB_POSITION_TYPE_BUY`    | 0     | Buy position                         |
-| `SUB_POSITION_TYPE_SELL`   | 1     | Sell position                        |
+| `SUB_POSITION_TYPE_BUY` | 0 | BUY position |
+| `SUB_POSITION_TYPE_SELL` | 1 | SELL position |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_POSITION_TYPE_BUY   # = 0
 ```
 
-**Position reason enum (SUB_ENUM_POSITION_REASON):**
+**Position-এর কারণসংক্রান্ত enum (SUB_ENUM_POSITION_REASON):**
 
-| Name                           | Value | Description                          |
+| নাম                           | মান | বিবরণ                          |
 | ------------------------------ | ----- | ------------------------------------ |
-| `SUB_POSITION_REASON_CLIENT`   | 0     | Position opened from desktop terminal|
-| `SUB_POSITION_REASON_MOBILE`   | 1     | Position opened from mobile app      |
-| `SUB_POSITION_REASON_WEB`      | 2     | Position opened from web terminal    |
-| `SUB_POSITION_REASON_EXPERT`   | 3     | Position opened by Expert Advisor    |
-| `SUB_POSITION_REASON_SL`       | 4     | Position closed by Stop Loss         |
-| `SUB_POSITION_REASON_TP`       | 5     | Position closed by Take Profit       |
-| `SUB_POSITION_REASON_SO`       | 6     | Position closed by Stop Out          |
+| `SUB_POSITION_REASON_CLIENT` | 0 | desktop terminal থেকে খোলা position |
+| `SUB_POSITION_REASON_MOBILE` | 1 | mobile app থেকে খোলা position |
+| `SUB_POSITION_REASON_WEB` | 2 | web terminal থেকে খোলা position |
+| `SUB_POSITION_REASON_EXPERT` | 3 | Expert Advisor দিয়ে খোলা position |
+| `SUB_POSITION_REASON_SL` | 4 | Stop Loss-এর কারণে বন্ধ হওয়া position |
+| `SUB_POSITION_REASON_TP` | 5 | Take Profit-এর কারণে বন্ধ হওয়া position |
+| `SUB_POSITION_REASON_SO` | 6 | Stop Out-এর কারণে বন্ধ হওয়া position |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_POSITION_REASON_CLIENT  # = 0
 ```
 
-**Order type enum (SUB_ENUM_ORDER_TYPE):**
+**Order-এর type enum (SUB_ENUM_ORDER_TYPE):**
 
-| Name                              | Value | Description                          |
+| নাম | মান | বিবরণ |
 | --------------------------------- | ----- | ------------------------------------ |
-| `SUB_ORDER_TYPE_BUY`              | 0     | Market buy order                     |
-| `SUB_ORDER_TYPE_SELL`             | 1     | Market sell order                    |
-| `SUB_ORDER_TYPE_BUY_LIMIT`        | 2     | Buy limit pending order              |
-| `SUB_ORDER_TYPE_SELL_LIMIT`       | 3     | Sell limit pending order             |
-| `SUB_ORDER_TYPE_BUY_STOP`         | 4     | Buy stop pending order               |
-| `SUB_ORDER_TYPE_SELL_STOP`        | 5     | Sell stop pending order              |
-| `SUB_ORDER_TYPE_BUY_STOP_LIMIT`   | 6     | Buy stop limit pending order         |
-| `SUB_ORDER_TYPE_SELL_STOP_LIMIT`  | 7     | Sell stop limit pending order        |
-| `SUB_ORDER_TYPE_CLOSE_BY`         | 8     | Close by opposite position           |
+| `SUB_ORDER_TYPE_BUY` | 0 | MARKET BUY order |
+| `SUB_ORDER_TYPE_SELL` | 1 | MARKET SELL order |
+| `SUB_ORDER_TYPE_BUY_LIMIT` | 2 | BUY LIMIT pending order |
+| `SUB_ORDER_TYPE_SELL_LIMIT` | 3 | SELL LIMIT pending order |
+| `SUB_ORDER_TYPE_BUY_STOP` | 4 | BUY STOP pending order |
+| `SUB_ORDER_TYPE_SELL_STOP` | 5 | SELL STOP pending order |
+| `SUB_ORDER_TYPE_BUY_STOP_LIMIT` | 6 | BUY STOP LIMIT pending order |
+| `SUB_ORDER_TYPE_SELL_STOP_LIMIT` | 7 | SELL STOP LIMIT pending order |
+| `SUB_ORDER_TYPE_CLOSE_BY` | 8 | বিপরীত position দিয়ে close by |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_ORDER_TYPE_BUY   # = 0
 ```
 
-**Order state enum (SUB_ENUM_ORDER_STATE):**
+**Order-এর state enum (SUB_ENUM_ORDER_STATE):**
 
-| Name                              | Value | Description                          |
+| নাম | মান | বিবরণ |
 | --------------------------------- | ----- | ------------------------------------ |
-| `SUB_ORDER_STATE_STARTED`         | 0     | Order checked, but not yet accepted  |
-| `SUB_ORDER_STATE_PLACED`          | 1     | Order accepted                       |
-| `SUB_ORDER_STATE_CANCELED`        | 2     | Order canceled by client             |
-| `SUB_ORDER_STATE_PARTIAL`         | 3     | Order partially executed             |
-| `SUB_ORDER_STATE_FILLED`          | 4     | Order fully executed                 |
-| `SUB_ORDER_STATE_REJECTED`        | 5     | Order rejected                       |
-| `SUB_ORDER_STATE_EXPIRED`         | 6     | Order expired                        |
-| `SUB_ORDER_STATE_REQUEST_ADD`     | 7     | Order being registered               |
-| `SUB_ORDER_STATE_REQUEST_MODIFY`  | 8     | Order being modified                 |
-| `SUB_ORDER_STATE_REQUEST_CANCEL`  | 9     | Order being deleted                  |
+| `SUB_ORDER_STATE_STARTED` | 0 | order যাচাই হয়েছে, তবে এখনো গৃহীত হয়নি |
+| `SUB_ORDER_STATE_PLACED` | 1 | order গৃহীত হয়েছে |
+| `SUB_ORDER_STATE_CANCELED` | 2 | client order বাতিল করেছে |
+| `SUB_ORDER_STATE_PARTIAL` | 3 | order আংশিকভাবে execute হয়েছে |
+| `SUB_ORDER_STATE_FILLED` | 4 | order সম্পূর্ণ execute হয়েছে |
+| `SUB_ORDER_STATE_REJECTED` | 5 | order প্রত্যাখ্যাত হয়েছে |
+| `SUB_ORDER_STATE_EXPIRED` | 6 | order-এর মেয়াদ শেষ হয়েছে |
+| `SUB_ORDER_STATE_REQUEST_ADD` | 7 | order নিবন্ধিত হচ্ছে |
+| `SUB_ORDER_STATE_REQUEST_MODIFY` | 8 | order পরিবর্তন করা হচ্ছে |
+| `SUB_ORDER_STATE_REQUEST_CANCEL` | 9 | order মুছে ফেলা হচ্ছে |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_ORDER_STATE_STARTED   # = 0
 ```
 
-**Deal type enum (SUB_ENUM_DEAL_TYPE):**
+**Deal-এর type enum (SUB_ENUM_DEAL_TYPE):**
 
-| Name                                  | Value | Description                          |
+| নাম                                  | মান | বিবরণ                          |
 | ------------------------------------- | ----- | ------------------------------------ |
-| `SUB_DEAL_TYPE_BUY`                   | 0     | Buy deal                             |
-| `SUB_DEAL_TYPE_SELL`                  | 1     | Sell deal                            |
-| `SUB_DEAL_TYPE_BALANCE`               | 2     | Balance operation                    |
-| `SUB_DEAL_TYPE_CREDIT`                | 3     | Credit operation                     |
-| `SUB_DEAL_TYPE_CHARGE`                | 4     | Additional charge                    |
-| `SUB_DEAL_TYPE_CORRECTION`            | 5     | Correction                           |
-| `SUB_DEAL_TYPE_BONUS`                 | 6     | Bonus                                |
-| `SUB_DEAL_TYPE_COMMISSION`            | 7     | Commission                           |
+| `SUB_DEAL_TYPE_BUY` | 0 | BUY deal |
+| `SUB_DEAL_TYPE_SELL` | 1 | SELL deal |
+| `SUB_DEAL_TYPE_BALANCE` | 2 | balance সমন্বয় |
+| `SUB_DEAL_TYPE_CREDIT` | 3 | credit সমন্বয় |
+| `SUB_DEAL_TYPE_CHARGE` | 4 | অতিরিক্ত charge |
+| `SUB_DEAL_TYPE_CORRECTION` | 5 | সংশোধন |
+| `SUB_DEAL_TYPE_BONUS` | 6 | bonus |
+| `SUB_DEAL_TYPE_COMMISSION` | 7 | commission |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_DEAL_TYPE_BUY   # = 0
 ```
 
-**Order time type enum (SUB_ENUM_ORDER_TYPE_TIME):**
+**Order-এর time type enum (SUB_ENUM_ORDER_TYPE_TIME):**
 
-| Name                           | Value | Description                          |
+| নাম                           | মান | বিবরণ                          |
 | ------------------------------ | ----- | ------------------------------------ |
-| `SUB_ORDER_TIME_GTC`           | 0     | Good till cancel                     |
-| `SUB_ORDER_TIME_DAY`           | 1     | Good till current trading day        |
-| `SUB_ORDER_TIME_SPECIFIED`     | 2     | Good till specified date             |
-| `SUB_ORDER_TIME_SPECIFIED_DAY` | 3     | Good till specified day              |
+| `SUB_ORDER_TIME_GTC` | 0 | বাতিল না করা পর্যন্ত বৈধ |
+| `SUB_ORDER_TIME_DAY` | 1 | চলতি trading day-এর শেষ পর্যন্ত বৈধ |
+| `SUB_ORDER_TIME_SPECIFIED` | 2 | নির্দিষ্ট তারিখ পর্যন্ত বৈধ |
+| `SUB_ORDER_TIME_SPECIFIED_DAY` | 3 | নির্দিষ্ট দিন পর্যন্ত বৈধ |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_ORDER_TIME_GTC   # = 0
 ```
 
-**Order filling type enum (SUB_ENUM_ORDER_TYPE_FILLING):**
+**Order পূরণের type enum (SUB_ENUM_ORDER_TYPE_FILLING):**
 
-| Name                         | Value | Description                          |
+| নাম | মান | বিবরণ |
 | ---------------------------- | ----- | ------------------------------------ |
-| `SUB_ORDER_FILLING_FOK`      | 0     | Fill or Kill                         |
-| `SUB_ORDER_FILLING_IOC`      | 1     | Immediate or Cancel                  |
-| `SUB_ORDER_FILLING_BOC`      | 2     | Book or Cancel                       |
-| `SUB_ORDER_FILLING_RETURN`   | 3     | Return                               |
+| `SUB_ORDER_FILLING_FOK` | 0 | পুরো volume পূরণ না হলে order বাতিল |
+| `SUB_ORDER_FILLING_IOC` | 1 | তাৎক্ষণিকভাবে পূরণ না হলে order বাতিল |
+| `SUB_ORDER_FILLING_BOC` | 2 | book-এ রাখা না গেলে order বাতিল |
+| `SUB_ORDER_FILLING_RETURN` | 3 | অবশিষ্ট volume order book-এ রাখা হয় |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_ORDER_FILLING_FOK   # = 0
 ```
 
-**Order reason enum (SUB_ENUM_ORDER_REASON):**
+**Order-এর কারণসংক্রান্ত enum (SUB_ENUM_ORDER_REASON):**
 
-| Name                         | Value | Description                          |
+| নাম | মান | বিবরণ |
 | ---------------------------- | ----- | ------------------------------------ |
-| `SUB_ORDER_REASON_CLIENT`    | 0     | Order placed from desktop terminal   |
-| `SUB_ORDER_REASON_MOBILE`    | 2     | Order placed from mobile app         |
-| `SUB_ORDER_REASON_WEB`       | 3     | Order placed from web terminal       |
-| `SUB_ORDER_REASON_EXPERT`    | 4     | Order placed by Expert Advisor       |
-| `SUB_ORDER_REASON_SL`        | 5     | Order triggered by Stop Loss         |
-| `SUB_ORDER_REASON_TP`        | 6     | Order triggered by Take Profit       |
-| `SUB_ORDER_REASON_SO`        | 7     | Order triggered by Stop Out          |
+| `SUB_ORDER_REASON_CLIENT` | 0 | desktop terminal থেকে দেওয়া order |
+| `SUB_ORDER_REASON_MOBILE` | 2 | mobile app থেকে দেওয়া order |
+| `SUB_ORDER_REASON_WEB` | 3 | web terminal থেকে দেওয়া order |
+| `SUB_ORDER_REASON_EXPERT` | 4 | Expert Advisor দিয়ে দেওয়া order |
+| `SUB_ORDER_REASON_SL` | 5 | Stop Loss trigger করায় দেওয়া order |
+| `SUB_ORDER_REASON_TP` | 6 | Take Profit trigger করায় দেওয়া order |
+| `SUB_ORDER_REASON_SO` | 7 | Stop Out trigger করায় দেওয়া order |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_ORDER_REASON_CLIENT   # = 0
 ```
 
-**Deal entry type enum (SUB_ENUM_DEAL_ENTRY):**
+**Deal entry-এর type enum (SUB_ENUM_DEAL_ENTRY):**
 
-| Name                       | Value | Description                          |
+| নাম | মান | বিবরণ |
 | -------------------------- | ----- | ------------------------------------ |
-| `SUB_DEAL_ENTRY_IN`        | 0     | Entry into market                    |
-| `SUB_DEAL_ENTRY_OUT`       | 1     | Exit from market                     |
-| `SUB_DEAL_ENTRY_INOUT`     | 2     | Reverse                              |
-| `SUB_DEAL_ENTRY_OUT_BY`    | 3     | Close by opposite position           |
+| `SUB_DEAL_ENTRY_IN` | 0 | market-এ প্রবেশ |
+| `SUB_DEAL_ENTRY_OUT` | 1 | market থেকে বের হওয়া |
+| `SUB_DEAL_ENTRY_INOUT` | 2 | position-এর দিক পরিবর্তন |
+| `SUB_DEAL_ENTRY_OUT_BY` | 3 | বিপরীত position দিয়ে close by |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_DEAL_ENTRY_IN   # = 0
 ```
 
-**Deal reason enum (SUB_ENUM_DEAL_REASON):**
+**Deal-এর কারণসংক্রান্ত enum (SUB_ENUM_DEAL_REASON):**
 
-| Name                                 | Value | Description                          |
+| নাম | মান | বিবরণ |
 | ------------------------------------ | ----- | ------------------------------------ |
-| `SUB_DEAL_REASON_CLIENT`             | 0     | Deal from desktop terminal           |
-| `SUB_DEAL_REASON_MOBILE`             | 1     | Deal from mobile app                 |
-| `SUB_DEAL_REASON_WEB`                | 2     | Deal from web terminal               |
-| `SUB_DEAL_REASON_EXPERT`             | 3     | Deal by Expert Advisor               |
-| `SUB_DEAL_REASON_SL`                 | 4     | Deal by Stop Loss                    |
-| `SUB_DEAL_REASON_TP`                 | 5     | Deal by Take Profit                  |
-| `SUB_DEAL_REASON_SO`                 | 6     | Deal by Stop Out                     |
-| `SUB_DEAL_REASON_ROLLOVER`           | 7     | Deal by rollover                     |
-| `SUB_DEAL_REASON_VMARGIN`            | 8     | Deal by variation margin             |
-| `SUB_DEAL_REASON_SPLIT`              | 9     | Deal by split                        |
-| `SUB_DEAL_REASON_CORPORATE_ACTION`   | 10    | Deal by corporate action             |
+| `SUB_DEAL_REASON_CLIENT` | 0 | desktop terminal থেকে করা deal |
+| `SUB_DEAL_REASON_MOBILE` | 1 | mobile app থেকে করা deal |
+| `SUB_DEAL_REASON_WEB` | 2 | web terminal থেকে করা deal |
+| `SUB_DEAL_REASON_EXPERT` | 3 | Expert Advisor-এর মাধ্যমে করা deal |
+| `SUB_DEAL_REASON_SL` | 4 | Stop Loss-এর কারণে হওয়া deal |
+| `SUB_DEAL_REASON_TP` | 5 | Take Profit-এর কারণে হওয়া deal |
+| `SUB_DEAL_REASON_SO` | 6 | Stop Out-এর কারণে হওয়া deal |
+| `SUB_DEAL_REASON_ROLLOVER` | 7 | rollover-এর কারণে হওয়া deal |
+| `SUB_DEAL_REASON_VMARGIN` | 8 | variation margin-এর কারণে হওয়া deal |
+| `SUB_DEAL_REASON_SPLIT` | 9 | split-এর কারণে হওয়া deal |
+| `SUB_DEAL_REASON_CORPORATE_ACTION` | 10 | corporate action-এর কারণে হওয়া deal |
 
-**Usage:**
+**ব্যবহার:**
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 subscriptions_pb2.SUB_DEAL_REASON_CLIENT   # = 0
@@ -343,28 +343,28 @@ subscriptions_pb2.SUB_DEAL_REASON_CLIENT   # = 0
 ---
 
 
-## 📚 Tutorial
+## 📚 টিউটোরিয়াল
 
-For a detailed line-by-line explanation with examples, see:
-**[OnTrade - How it works](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_trade_HOW.md)**
-
----
-
-## 🧩 Notes & Tips
-
-* **Automatic reconnection:** All `MT5Account` streaming methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_stream_with_reconnect`.
-* **Async generator:** The method returns an async generator - use `async for` to consume data.
-* **No parameters:** This stream subscribes to ALL trade events automatically.
-* **Comprehensive:** Tracks orders, positions, and deals (both active and historical).
-* **Event-driven:** Updates arrive immediately when events occur (not periodic).
-* **Multiple lists:** Each update may contain multiple types of events simultaneously.
-* **Resource management:** Always cancel streams when done to free resources.
+প্রতিটি code line-এর বিস্তারিত ব্যাখ্যা ও উদাহরণের জন্য দেখুন:
+**[OnTrade - এটি কীভাবে কাজ করে](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_trade_HOW.md)**
 
 ---
 
-## 🔗 Usage Examples
+## 🧩 নোট ও পরামর্শ
 
-### 1) Monitor all trade events
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` streaming method-এ সাময়িক gRPC error সামলাতে `execute_stream_with_reconnect` দিয়ে built-in reconnection আছে।
+* **Async generator:** method-টি async generator ফেরত দেয়; data পেতে `async for` ব্যবহার করুন।
+* **কোনো parameter নেই:** এই stream স্বয়ংক্রিয়ভাবে সব trade event-এ subscribe করে।
+* **সম্পূর্ণ তথ্য:** active ও history-সহ order, position এবং deal track করে।
+* **Event-driven:** event ঘটলেই update আসে; নির্দিষ্ট বিরতিতে নয়।
+* **একাধিক list:** একটি update-এ একই সঙ্গে একাধিক ধরনের event থাকতে পারে।
+* **Resource management:** কাজ শেষে resource মুক্ত করতে stream বাতিল করুন।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) সব trade event পর্যবেক্ষণ করুন
 
 ```python
 import asyncio
@@ -385,39 +385,39 @@ async def monitor_trades():
         async for trade_data in account.on_trade():
             event = trade_data.event_data
 
-            # New positions
+            # নতুন position
             if event.new_positions:
                 for pos in event.new_positions:
-                    print(f"[NEW POSITION] #{pos.index}")
+                    print(f"[NEW POSITION] নতুন position #{pos.index}")
 
-            # Closed positions
+            # বন্ধ হওয়া position
             if event.disappeared_positions:
                 for pos in event.disappeared_positions:
-                    print(f"[CLOSED POSITION] #{pos.index}")
+                    print(f"[CLOSED POSITION] বন্ধ position #{pos.index}")
 
-            # Updated positions
+            # update হওয়া position
             if event.updated_positions:
                 for pos in event.updated_positions:
-                    print(f"[UPDATED POSITION] #{pos.index}")
+                    print(f"[UPDATED POSITION] update হওয়া position #{pos.index}")
 
-            # New pending orders
+            # নতুন pending order
             if event.new_orders:
                 for order in event.new_orders:
-                    print(f"[NEW ORDER] #{order.index}")
+                    print(f"[NEW ORDER] নতুন order #{order.index}")
 
-            # Removed pending orders
+            # সরানো pending order
             if event.disappeared_orders:
                 for order in event.disappeared_orders:
-                    print(f"[REMOVED ORDER] #{order.index}")
+                    print(f"[REMOVED ORDER] সরানো order #{order.index}")
 
-            # Account info
+            # account-এর তথ্য
             if trade_data.account_info:
                 acc = trade_data.account_info
-                print(f"[ACCOUNT] Balance: ${acc.balance:.2f}, "
+                print(f"[ACCOUNT] ব্যালেন্স: ${acc.balance:.2f}, "
                       f"Equity: ${acc.equity:.2f}\n")
 
     except KeyboardInterrupt:
-        print("Stopping trade monitor...")
+        print("trade monitor বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -425,7 +425,7 @@ async def monitor_trades():
 asyncio.run(monitor_trades())
 ```
 
-### 2) Trade event logger
+### 2) trade event logger তৈরি করুন
 
 ```python
 import asyncio
@@ -450,41 +450,41 @@ async def log_trade_events():
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             event = trade_data.event_data
 
-            # Log new positions
+            # নতুন position-এর log রাখুন
             for pos in event.new_positions:
                 event_count += 1
-                print(f"[{timestamp}] NEW_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] নতুন position | সূচক: {pos.index}")
 
-            # Log closed positions
+            # বন্ধ হওয়া position-এর log রাখুন
             for pos in event.disappeared_positions:
                 event_count += 1
-                print(f"[{timestamp}] CLOSED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] বন্ধ position | সূচক: {pos.index}")
 
-            # Log updated positions
+            # update হওয়া position-এর log রাখুন
             for pos in event.updated_positions:
                 event_count += 1
-                print(f"[{timestamp}] UPDATED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] update হওয়া position | সূচক: {pos.index}")
 
-            # Log new pending orders
+            # নতুন pending order-এর log রাখুন
             for order in event.new_orders:
                 event_count += 1
-                print(f"[{timestamp}] NEW_ORDER | Index: {order.index}")
+                print(f"[{timestamp}] নতুন order | সূচক: {order.index}")
 
-            # Log order state changes
+            # order state-এর পরিবর্তনের log রাখুন
             for order in event.state_changed_orders:
                 event_count += 1
-                print(f"[{timestamp}] ORDER_STATE_CHANGE | Index: {order.index}")
+                print(f"[{timestamp}] order state পরিবর্তন | সূচক: {order.index}")
 
-            # Log new deals
+            # নতুন deal-এর log রাখুন
             for deal in event.new_history_deals:
                 event_count += 1
-                print(f"[{timestamp}] NEW_DEAL | Index: {deal.index}")
+                print(f"[{timestamp}] নতুন deal | সূচক: {deal.index}")
 
             if event_count % 10 == 0:
-                print(f"\n--- Total events logged: {event_count} ---\n")
+                print(f"\n--- মোট log করা event: {event_count} ---\n")
 
     except KeyboardInterrupt:
-        print(f"\nStopping logger. Total events: {event_count}")
+        print(f"\nlogger বন্ধ করা হচ্ছে। মোট event: {event_count}")
 
     finally:
         await account.channel.close()
@@ -492,7 +492,7 @@ async def log_trade_events():
 asyncio.run(log_trade_events())
 ```
 
-### 3) Position opened/closed tracker
+### 3) position খোলা ও বন্ধ হওয়া track করুন
 
 ```python
 import asyncio
@@ -517,34 +517,34 @@ async def track_position_lifecycle():
         async for trade_data in account.on_trade():
             event = trade_data.event_data
 
-            # Track new positions
+            # নতুন position track করুন
             for pos in event.new_positions:
                 active_positions.add(pos.index)
                 total_opened += 1
-                print(f"[OPENED] Position #{pos.index}")
-                print(f"   Active: {len(active_positions)}, "
-                      f"Total opened: {total_opened}")
+                print(f"[OPENED] position #{pos.index}")
+                print(f"   সক্রিয় position: {len(active_positions)}, "
+                      f"মোট খোলা: {total_opened}")
 
-            # Track closed positions
+            # বন্ধ হওয়া position track করুন
             for pos in event.disappeared_positions:
                 if pos.index in active_positions:
                     active_positions.remove(pos.index)
                 total_closed += 1
-                print(f"[CLOSED] Position #{pos.index}")
-                print(f"   Active: {len(active_positions)}, "
-                      f"Total closed: {total_closed}")
+                print(f"[CLOSED] position #{pos.index}")
+                print(f"   সক্রিয় position: {len(active_positions)}, "
+                      f"মোট বন্ধ: {total_closed}")
 
-            # Show current state
+            # বর্তমান state দেখান
             if event.new_positions or event.disappeared_positions:
-                print(f"\n[STATS] Current state:")
-                print(f"   Active positions: {len(active_positions)}")
-                print(f"   Total opened: {total_opened}")
-                print(f"   Total closed: {total_closed}")
-                print(f"   Win rate: "
+                print(f"\n[STATS] বর্তমান state:")
+                print(f"   সক্রিয় position: {len(active_positions)}")
+                print(f"   মোট খোলা হয়েছে: {total_opened}")
+                print(f"   মোট বন্ধ হয়েছে: {total_closed}")
+                print(f"   জয়ের হার: "
                       f"{(total_closed / total_opened * 100) if total_opened > 0 else 0:.1f}%\n")
 
     except KeyboardInterrupt:
-        print("\nStopping tracker...")
+        print("\ntracker বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -552,7 +552,7 @@ async def track_position_lifecycle():
 asyncio.run(track_position_lifecycle())
 ```
 
-### 4) Real-time trade notifications
+### 4) রিয়েল-টাইম trade notification
 
 ```python
 import asyncio
@@ -573,36 +573,36 @@ async def trade_notifications():
         async for trade_data in account.on_trade():
             event = trade_data.event_data
 
-            # Notify on new positions
+            # নতুন position-এর notification দিন
             if event.new_positions:
                 count = len(event.new_positions)
-                print(f"\n[NOTIFICATION] {count} new position(s) opened")
+                print(f"\n[NOTIFICATION] {count} টি নতুন position খোলা হয়েছে")
 
                 if trade_data.account_info:
-                    print(f"   Current balance: ${trade_data.account_info.balance:.2f}")
-                    print(f"   Current equity: ${trade_data.account_info.equity:.2f}")
+                    print(f"   বর্তমান ব্যালেন্স: ${trade_data.account_info.balance:.2f}")
+                    print(f"   বর্তমান equity: ${trade_data.account_info.equity:.2f}")
 
-            # Notify on closed positions
+            # বন্ধ হওয়া position-এর notification দিন
             if event.disappeared_positions:
                 count = len(event.disappeared_positions)
-                print(f"\n[NOTIFICATION] {count} position(s) closed")
+                print(f"\n[NOTIFICATION] {count}টি position বন্ধ হয়েছে")
 
                 if trade_data.account_info:
-                    print(f"   Current balance: ${trade_data.account_info.balance:.2f}")
-                    print(f"   Total profit: ${trade_data.account_info.profit:.2f}")
+                    print(f"   বর্তমান ব্যালেন্স: ${trade_data.account_info.balance:.2f}")
+                    print(f"   মোট profit: ${trade_data.account_info.profit:.2f}")
 
-            # Notify on pending orders
+            # pending order-এর notification দিন
             if event.new_orders:
                 count = len(event.new_orders)
-                print(f"\n[NOTIFICATION] {count} pending order(s) created")
+                print(f"\n[NOTIFICATION] {count}টি pending order তৈরি হয়েছে")
 
-            # Notify on order execution
+            # order execute হলে notification দিন
             if event.disappeared_orders:
                 count = len(event.disappeared_orders)
-                print(f"\n[NOTIFICATION] {count} pending order(s) executed/cancelled")
+                print(f"\n[NOTIFICATION] {count}টি pending order execute/বাতিল হয়েছে")
 
     except KeyboardInterrupt:
-        print("\nStopping notifications...")
+        print("\nnotification বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -610,7 +610,7 @@ async def trade_notifications():
 asyncio.run(trade_notifications())
 ```
 
-### 5) Trade statistics collector
+### 5) trade statistics সংগ্রহ করুন
 
 ```python
 import asyncio
@@ -659,26 +659,26 @@ async def collect_trade_statistics(duration_seconds=300):
 
         await stop_task
 
-        # Print final statistics
+        # শেষের statistics দেখান
         print("\n" + "=" * 60)
-        print("TRADE STATISTICS REPORT")
+        print("ট্রেডিং পরিসংখ্যানের প্রতিবেদন")
         print("=" * 60)
-        print(f"Positions opened:     {stats['positions_opened']:>6,}")
-        print(f"Positions closed:     {stats['positions_closed']:>6,}")
-        print(f"Positions modified:   {stats['positions_modified']:>6,}")
-        print(f"Orders created:       {stats['orders_created']:>6,}")
-        print(f"Orders removed:       {stats['orders_removed']:>6,}")
-        print(f"Deals executed:       {stats['deals_executed']:>6,}")
+        print(f"খোলা position:        {stats['positions_opened']:>6,}")
+        print(f"বন্ধ position:        {stats['positions_closed']:>6,}")
+        print(f"পরিবর্তিত position:   {stats['positions_modified']:>6,}")
+        print(f"তৈরি order:           {stats['orders_created']:>6,}")
+        print(f"সরানো order:          {stats['orders_removed']:>6,}")
+        print(f"সম্পন্ন deal:          {stats['deals_executed']:>6,}")
         print("=" * 60)
 
     finally:
         await account.channel.close()
 
-# Collect statistics for 5 minutes
+# 5 মিনিট ধরে statistics সংগ্রহ করুন
 asyncio.run(collect_trade_statistics(300))
 ```
 
-### 6) Real-time trade synchronizer
+### 6) রিয়েল-টাইম trade synchronization
 
 ```python
 import asyncio
@@ -690,36 +690,36 @@ class TradeSynchronizer:
         self.orders = {}     # index -> order data
 
     async def sync_trades(self, account):
-        """Synchronize local state with MT5 account"""
+        """MT5 account-এর সঙ্গে local state synchronize করুন"""
         async for trade_data in account.on_trade():
             event = trade_data.event_data
 
-            # Sync positions
+            # position synchronize করুন
             for pos in event.new_positions:
                 self.positions[pos.index] = pos
-                print(f"[SYNC] Added position #{pos.index}")
+                print(f"[SYNC] position যোগ করা হয়েছে #{pos.index}")
 
             for pos in event.disappeared_positions:
                 if pos.index in self.positions:
                     del self.positions[pos.index]
-                    print(f"[SYNC] Removed position #{pos.index}")
+                    print(f"[SYNC] position সরানো হয়েছে #{pos.index}")
 
             for pos in event.updated_positions:
                 if pos.index in self.positions:
-                    # Update position data
-                    print(f"[SYNC] Updated position #{pos.index}")
+                    # position-এর data update করুন
+                    print(f"[SYNC] position update করা হয়েছে #{pos.index}")
 
-            # Sync orders
+            # order synchronize করুন
             for order in event.new_orders:
                 self.orders[order.index] = order
-                print(f"[SYNC] Added order #{order.index}")
+                print(f"[SYNC] order যোগ করা হয়েছে #{order.index}")
 
             for order in event.disappeared_orders:
                 if order.index in self.orders:
                     del self.orders[order.index]
-                    print(f"[SYNC] Removed order #{order.index}")
+                    print(f"[SYNC] order সরানো হয়েছে #{order.index}")
 
-            # Show current state
+            # বর্তমান state দেখান
             print(f"\n[STATE] Local state: {len(self.positions)} positions, "
                   f"{len(self.orders)} orders\n")
 
@@ -739,7 +739,7 @@ async def main():
     try:
         await synchronizer.sync_trades(account)
     except KeyboardInterrupt:
-        print("\nStopping synchronizer...")
+        print("\nসিঙ্ক্রোনাইজার বন্ধ করা হচ্ছে...")
     finally:
         await account.channel.close()
 
@@ -748,9 +748,9 @@ asyncio.run(main())
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [OnTradeTransaction](./on_trade_transaction.md) - More detailed transaction events
-* [OnPositionProfit](./on_position_profit.md) - Stream position profit updates
-* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - Get current positions snapshot
-* [OrderHistory](../3.%20Positions_Orders/order_history.md) - Get historical orders
+* [OnTradeTransaction](./on_trade_transaction.md) - আরও বিস্তারিত transaction event
+* [OnPositionProfit](./on_position_profit.md) - position-এর profit update stream করুন
+* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - বর্তমান position-এর snapshot পান
+* [OrderHistory](../3.%20Positions_Orders/order_history.md) - আগের order-এর history পান

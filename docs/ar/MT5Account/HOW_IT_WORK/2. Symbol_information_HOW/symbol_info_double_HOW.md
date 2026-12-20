@@ -26,9 +26,9 @@ async def symbol_info_double(
 النقاط الأساسية:
 
 * الطريقة غير متزامنة ويجب استدعاؤها باستخدام `await`
-* `symbol` — trading symbol name (e.g., `"GBPUSD"`)
-* `property` specifies **which numeric property of the symbol** to retrieve
-* `deadline` and `cancellation_event` control execution time
+* `symbol` — اسم رمز التداول، مثل `"GBPUSD"`
+* تحدد `property` **الخاصية الرقمية المطلوب جلبها من الرمز**
+* يحدّد كل من `deadline` و`cancellation_event` مدة التنفيذ والتحكم في إلغائه
 * تعيد الطريقة كائنًا يحتوي على قيمة الخاصية الرقمية
 
 ---

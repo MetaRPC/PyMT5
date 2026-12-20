@@ -1,19 +1,19 @@
-## on_positions_and_pending_orders_tickets — How it works
+## on_positions_and_pending_orders_tickets — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example demonstrates a **complete usage scenario** of the streaming low-level method `on_positions_and_pending_orders_tickets()` for tracking changes in account trading state and transforming these changes into user-defined events.
+এই উদাহরণে streaming low-level method `on_positions_and_pending_orders_tickets()` দিয়ে account-এর trading state পরিবর্তন track করে সেগুলোকে user-defined event-এ রূপান্তরের **সম্পূর্ণ ব্যবহারপদ্ধতি** দেখানো হয়েছে।
 
-Key idea of the example:
+উদাহরণটির মূল কথা:
 
-> The server **does not report what exactly happened** — it only returns the current state.
-> All interpretation is performed on the client side.
+> server **ঠিক কী ঘটেছে তা জানায় না**—শুধু বর্তমান state ফেরত দেয়।
+> সব ব্যাখ্যা client side-এ করা হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def on_positions_and_pending_orders_tickets(
@@ -25,7 +25,7 @@ async def on_positions_and_pending_orders_tickets(
 
 ---
 
-## 🧩 Code Example — Ticket change logger to file
+## 🧩 কোডের উদাহরণ — ticket পরিবর্তনের log file-এ লেখা
 
 ```python
 import asyncio
@@ -71,86 +71,86 @@ asyncio.run(log_ticket_changes())
 
 ---
 
-## 🟢 Detailed Step-by-Step Explanation
+## 🟢 ধাপে ধাপে বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ User state initialization
+### 1️⃣ User state শুরু করা
 
 ```python
 prev_positions = set()
 prev_orders = set()
 ```
 
-User code creates **local state** upfront, which will be used for comparison.
+তুলনার কাজে লাগবে বলে user code শুরুতেই **local state** তৈরি করে।
 
-The API method **does not store history** and has no knowledge of previous calls.
+API method **history রাখে না** এবং আগের call সম্পর্কে জানে না।
 
 ---
 
-### 2️⃣ Opening log file
+### 2️⃣ Log file খোলা
 
 ```python
 with open('ticket_changes.log', 'w') as logfile:
 ```
 
-This is purely user responsibility:
+এটি সম্পূর্ণ user-এর দায়িত্ব:
 
-* file format
-* storage method
-* write policy
+* file format;
+* সংরক্ষণের পদ্ধতি;
+* লেখার নিয়ম।
 
-The API does not participate in this.
+এতে API অংশ নেয় না।
 
 ---
 
-### 3️⃣ Subscribing to streaming updates
+### 3️⃣ Streaming update-এ subscribe
 
 ```python
 async for update in account.on_positions_and_pending_orders_tickets(...):
 ```
 
-At this stage:
+এই ধাপে:
 
-* a long-lived stream is created
-* server periodically sends **full snapshot**
-* loop continues until cancellation
+* দীর্ঘসময় চলা stream তৈরি হয়;
+* server নির্দিষ্ট বিরতিতে **সম্পূর্ণ snapshot** পাঠায়;
+* cancel না করা পর্যন্ত loop চলে।
 
 ---
 
-### 4️⃣ Receiving current snapshot
+### 4️⃣ বর্তমান snapshot নেওয়া
 
 ```python
 current_positions = set(update.position_tickets)
 current_orders = set(update.pending_order_tickets)
 ```
 
-Each update contains:
+প্রতিটি update-এ থাকে:
 
-* full list of position ticket IDs
-* full list of pending order ticket IDs
+* position ticket ID-এর সম্পূর্ণ list;
+* pending order ticket ID-এর সম্পূর্ণ list।
 
-This is **state**, not an event.
+এটি event নয়, **state**।
 
 ---
 
-### 5️⃣ User diff logic
+### 5️⃣ User code-এ diff বের করা
 
 ```python
 current_positions - prev_positions
 prev_positions - current_positions
 ```
 
-This is where key user work happens:
+এখানেই user-এর মূল কাজ:
 
-* determine what appeared
-* determine what disappeared
+* কী যোগ হয়েছে তা নির্ধারণ করা;
+* কী বাদ গেছে তা নির্ধারণ করা।
 
-The API **intentionally** does not do this for the user.
+API **ইচ্ছা করেই** user-এর হয়ে এই কাজ করে না।
 
 ---
 
-### 6️⃣ Interpreting diff as events
+### 6️⃣ Diff-কে event হিসেবে ব্যাখ্যা
 
 ```python
 POSITION_OPENED
@@ -159,64 +159,64 @@ ORDER_CREATED
 ORDER_REMOVED
 ```
 
-At this stage the user:
+এই ধাপে user:
 
-* gives meaning to changes
-* introduces custom event types
-* decides what is considered important
+* পরিবর্তনের অর্থ নির্ধারণ করেন;
+* custom event type তৈরি করেন;
+* কোনটি গুরুত্বপূর্ণ তা ঠিক করেন।
 
 ---
 
-### 7️⃣ Recording result
+### 7️⃣ Result নথিবদ্ধ
 
 ```python
 logfile.write(...)
 logfile.flush()
 ```
 
-Processing result:
+processing-এর result:
 
-* is saved
-* can be passed further
-* can be used for auditing
+* সংরক্ষণ করা হয়;
+* পরের ধাপে পাঠানো যায়;
+* audit-এর কাজে ব্যবহার করা যায়।
 
 ---
 
-### 8️⃣ Updating base state
+### 8️⃣ Base state update
 
 ```python
 prev_positions = current_positions
 prev_orders = current_orders
 ```
 
-This closes the processing loop and prepares the code for the next snapshot.
+এতে processing loop সম্পূর্ণ হয় এবং পরের snapshot-এর জন্য code প্রস্তুত থাকে।
 
 ---
 
-## Role of low-level method
+## Low-level method-এর ভূমিকা
 
-**`on_positions_and_pending_orders_tickets()`**:
+**`on_positions_and_pending_orders_tickets()`-এর কাজ:**
 
-* returns current state of ticket IDs
-* does not analyze changes
-* does not classify events
+* ticket ID-গুলোর বর্তমান state ফেরত দেওয়া;
+* পরিবর্তন বিশ্লেষণ না করা;
+* event শ্রেণিবদ্ধ না করা।
 
-**User logic**:
+**user logic-এর কাজ:**
 
-* stores state
-* calculates diff
-* interprets events
-* decides what to do with them
+* state সংরক্ষণ করা;
+* diff হিসাব করা;
+* event-এর অর্থ বোঝা;
+* সেগুলো নিয়ে কী করা হবে ঠিক করা।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-This method is the foundation for building **state-based logic**:
+এই method **state-ভিত্তিক logic** তৈরির ভিত্তি:
 
-* loggers
-* audit
-* alerts
-* external systems synchronization
+* logger;
+* audit;
+* alert;
+* external system-এর সঙ্গে synchronization।
 
-It deliberately remains low-level and delegates all semantics to the user.
+method-টি low-level-ই থাকে এবং সব অর্থ নির্ধারণের দায় user code-কে দেয়।

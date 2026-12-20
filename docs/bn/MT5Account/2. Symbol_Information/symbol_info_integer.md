@@ -1,50 +1,51 @@
-# Get Symbol Integer Property
+# Symbol-এর integer property-এর মান সংগ্রহ করুন
 
-> **Request:** retrieve integer-type property value for a symbol.
+> **Request:** কোনো symbol-এর নির্দিষ্ট integer property-এর মান সংগ্রহ করুন।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Low-level API:** `MT5Account.symbol_info_integer(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbol_info_integer(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolInfoInteger` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolInfoInteger` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
 * **Service:** `mt5_term_api.MarketInfo`
 * **Method:** `SymbolInfoInteger(SymbolInfoIntegerRequest) -> SymbolInfoIntegerReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolInfoInteger(request, metadata, timeout)`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolInfoInteger(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Retrieve a single integer-type property value for a symbol (DIGITS, SPREAD, TRADE_MODE, etc.).
-* **Why you need it.** Get specific integer symbol properties without fetching all symbol data.
-* **When to use.** Use `symbol_params_many()` for multiple properties. Use this method for single property queries.
-
----
-
-## 🎯 Purpose
-
-Use it to query specific integer symbol properties:
-
-* Get symbol digits (decimal places)
-* Check current spread in points
-* Query trading modes and execution modes
-* Get timestamps (start time, expiration)
-* Check volume parameters
-* Retrieve trade stops and freeze levels
-* Query swap rollover settings
-* Monitor order and filling modes
+* **এটি কী।** কোনো symbol-এর একটি integer property-এর মান পাওয়া (DIGITS, SPREAD, TRADE_MODE ইত্যাদি)।
+* **কেন এটি প্রয়োজন।** symbol-এর সব data না এনেও নির্দিষ্ট integer property-এর মান পাওয়া যায়।
+* **কখন ব্যবহার করবেন।** একাধিক property-এর জন্য `symbol_params_many()` ব্যবহার করুন। শুধু একটি property দরকার হলে এই method ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbol_info_integer - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_integer_HOW.md)**
+symbol-এর নির্দিষ্ট integer property-এর মান পেতে এই method ব্যবহার করুন:
+
+* symbol-এর digits (দশমিকের পরের অঙ্কের সংখ্যা) জানা
+* point-এ বর্তমান Spread পরীক্ষা করা
+* trading mode এবং execution mode জানা
+* timestamp (শুরুর সময় ও মেয়াদ শেষ হওয়ার সময়) পাওয়া
+* volume parameter পরীক্ষা করা
+* trading-এর stops level এবং freeze level জানা
+* swap rollover setting সম্পর্কে জানা
+* order এবং filling mode পর্যবেক্ষণ করা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**-> [symbol_info_integer - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_integer_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbol_info_integer(
@@ -82,159 +83,160 @@ message SymbolInfoIntegerData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter   | Type                              | Description                               |
+| Parameter | Type | বিবরণ |
 | ----------- | --------------------------------- | ----------------------------------------- |
-| `symbol`    | `str` (required)                  | Symbol name                               |
-| `property`  | `SymbolInfoIntegerProperty` (enum) | Property to retrieve (DIGITS, SPREAD, etc.) |
-| `deadline`    | `datetime` (optional)             | Deadline for the gRPC call (UTC datetime) |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation |
+| `symbol` | `str` (আবশ্যক) | symbol-এর নাম |
+| `property` | `SymbolInfoIntegerProperty` (enum) | যে property-এর মান নিতে হবে (DIGITS, SPREAD ইত্যাদি) |
+| `deadline` | `datetime` (ঐচ্ছিক) | gRPC কলের সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (ঐচ্ছিক) | অপারেশন বাতিল করার জন্য ইভেন্ট |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-| Field   | Type    | Python Type | Description                        |
+| Field | Type | Python type | বিবরণ |
 | ------- | ------- | ----------- | ---------------------------------- |
-| `value` | `int64` | `int`       | The integer value of the property  |
+| `value` | `int64` | `int` | property-এর integer মান |
 
-**Return value:** The method returns `SymbolInfoIntegerData` object with `value` field containing the requested property.
+**Return value:** method একটি `SymbolInfoIntegerData` object ফেরত দেয়; এর `value` field-এ request-এ নির্দিষ্ট property-এর মান থাকে।
 
 ---
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum-সমূহ (proto থেকে)
 
-> **Note:** In Python code, use the full enum path from the market_info module.
+> **নোট:** Python কোডে market_info মডিউল থেকে enum-এর সম্পূর্ণ পাথ ব্যবহার করুন।
 
 ### `SymbolInfoIntegerProperty`
 
-Defined in `mt5-term-api-market-info.proto`.
+`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত।
 
-### Symbol Status & Display
+### Symbol-এর status ও display
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_EXIST` | 6 | Symbol exists flag |
-| `SYMBOL_SELECT` | 7 | Symbol selected in MarketWatch |
-| `SYMBOL_VISIBLE` | 8 | Symbol visible in MarketWatch |
-| `SYMBOL_SUBSCRIPTION_DELAY` | 0 | Subscription delay |
-| `SYMBOL_CUSTOM` | 3 | Custom symbol flag |
-| `SYMBOL_BACKGROUND_COLOR` | 4 | Background color |
-| `SYMBOL_CHART_MODE` | 5 | Chart mode |
+| `SYMBOL_EXIST` | 6 | symbol আছে কি না নির্দেশকারী flag |
+| `SYMBOL_SELECT` | 7 | MarketWatch-এ symbol selected |
+| `SYMBOL_VISIBLE` | 8 | MarketWatch-এ symbol visible |
+| `SYMBOL_SUBSCRIPTION_DELAY` | 0 | subscription delay |
+| `SYMBOL_CUSTOM` | 3 | custom symbol নির্দেশকারী flag |
+| `SYMBOL_BACKGROUND_COLOR` | 4 | ব্যাকগ্রাউন্ডের রং |
+| `SYMBOL_CHART_MODE` | 5 | চার্ট মোড |
 
-### Classification
+### শ্রেণিবিন্যাস
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_SECTOR` | 1 | Sector |
-| `SYMBOL_INDUSTRY` | 2 | Industry |
+| `SYMBOL_SECTOR` | 1 | অর্থনৈতিক খাত |
+| `SYMBOL_INDUSTRY` | 2 | শিল্পখাত |
 
-### Time & Precision
+### সময় ও নির্ভুলতা
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_TIME` | 15 | Time of last quote |
-| `SYMBOL_TIME_MSC` | 16 | Time of last quote in milliseconds |
-| `SYMBOL_DIGITS` | 17 | Digits after decimal point |
-| `SYMBOL_START_TIME` | 23 | Symbol start time |
-| `SYMBOL_EXPIRATION_TIME` | 24 | Symbol expiration time |
+| `SYMBOL_TIME` | 15 | সর্বশেষ কোটেশনের সময় |
+| `SYMBOL_TIME_MSC` | 16 | মিলিসেকেন্ডে সর্বশেষ কোটেশনের সময় |
+| `SYMBOL_DIGITS` | 17 | দশমিক বিন্দুর পরের অঙ্কের সংখ্যা |
+| `SYMBOL_START_TIME` | 23 | symbol-এর start time |
+| `SYMBOL_EXPIRATION_TIME` | 24 | symbol-এর expiration time |
 
-### Spread & Volume
+### Spread ও volume
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_SPREAD` | 19 | Spread value in points |
-| `SYMBOL_SPREAD_FLOAT` | 18 | Floating spread flag |
-| `SYMBOL_VOLUME` | 12 | Last deal volume |
-| `SYMBOL_VOLUMEHIGH` | 13 | Maximum volume for the day |
-| `SYMBOL_VOLUMELOW` | 14 | Minimum volume for the day |
-| `SYMBOL_TICKS_BOOKDEPTH` | 20 | Maximal number of requests shown in DOM |
+| `SYMBOL_SPREAD` | 19 | points-এ Spread-এর মান |
+| `SYMBOL_SPREAD_FLOAT` | 18 | পরিবর্তনশীল Spread নির্দেশকারী flag |
+| `SYMBOL_VOLUME` | 12 | সর্বশেষ deal-এর volume |
+| `SYMBOL_VOLUMEHIGH` | 13 | দিনের সর্বোচ্চ volume |
+| `SYMBOL_VOLUMELOW` | 14 | দিনের সর্বনিম্ন volume |
+| `SYMBOL_TICKS_BOOKDEPTH` | 20 | DOM-এ প্রদর্শিত request-এর সর্বোচ্চ সংখ্যা |
 
-### Session Data
+### Session data
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_SESSION_DEALS` | 9 | Number of deals in current session |
-| `SYMBOL_SESSION_BUY_ORDERS` | 10 | Number of buy orders |
-| `SYMBOL_SESSION_SELL_ORDERS` | 11 | Number of sell orders |
+| `SYMBOL_SESSION_DEALS` | 9 | বর্তমান session-এ deal-এর সংখ্যা |
+| `SYMBOL_SESSION_BUY_ORDERS` | 10 | BUY order-এর সংখ্যা |
+| `SYMBOL_SESSION_SELL_ORDERS` | 11 | SELL order-এর সংখ্যা |
 
-### Trading Properties
+### Trading-সংক্রান্ত properties
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_TRADE_CALC_MODE` | 21 | Contract price calculation mode |
-| `SYMBOL_TRADE_MODE` | 22 | Allowed trading mode for the symbol |
-| `SYMBOL_TRADE_STOPS_LEVEL` | 25 | Minimal distance of stops |
-| `SYMBOL_TRADE_FREEZE_LEVEL` | 26 | Distance to freeze trading operations |
-| `SYMBOL_TRADE_EXEMODE` | 27 | Deal execution mode |
+| `SYMBOL_TRADE_CALC_MODE` | 21 | কন্ট্রাক্টের মূল্য গণনার মোড |
+| `SYMBOL_TRADE_MODE` | 22 | symbol-এর জন্য অনুমোদিত trading mode |
+| `SYMBOL_TRADE_STOPS_LEVEL` | 25 | স্টপের সর্বনিম্ন দূরত্ব |
+| `SYMBOL_TRADE_FREEZE_LEVEL` | 26 | যে দূরত্বের মধ্যে trading operation স্থগিত থাকে |
+| `SYMBOL_TRADE_EXEMODE` | 27 | ডিলের execution mode |
 
-### Order & Expiration Modes
+### Order ও expiration mode
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_EXPIRATION_MODE` | 31 | Flags of allowed expiration modes |
-| `SYMBOL_FILLING_MODE` | 32 | Flags of allowed filling modes |
-| `SYMBOL_ORDER_MODE` | 33 | Flags of allowed order types |
-| `SYMBOL_ORDER_GTC_MODE` | 34 | Expiration of pending orders GTC mode |
+| `SYMBOL_EXPIRATION_MODE` | 31 | অনুমোদিত expiration mode-এর flags |
+| `SYMBOL_FILLING_MODE` | 32 | অনুমোদিত filling mode-এর flags |
+| `SYMBOL_ORDER_MODE` | 33 | অনুমোদিত order type-এর flags |
+| `SYMBOL_ORDER_GTC_MODE` | 34 | pending order-এর expiration-এর GTC mode |
 
-### Swap & Margin
+### Swap ও margin
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_SWAP_MODE` | 28 | Swap calculation model |
-| `SYMBOL_SWAP_ROLLOVER3DAYS` | 29 | Day of week to charge 3 days swap |
-| `SYMBOL_MARGIN_HEDGED_USE_LEG` | 30 | Calculating hedged margin using larger leg |
+| `SYMBOL_SWAP_MODE` | 28 | swap গণনার mode |
+| `SYMBOL_SWAP_ROLLOVER3DAYS` | 29 | সপ্তাহের যে দিনে 3 দিনের swap charge করা হয় |
+| `SYMBOL_MARGIN_HEDGED_USE_LEG` | 30 | বড় leg ব্যবহার করে hedged margin গণনা |
 
-### Options
+### অপশন
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_OPTION_MODE` | 35 | Option type |
-| `SYMBOL_OPTION_RIGHT` | 36 | Option right (Call/Put) |
+| `SYMBOL_OPTION_MODE` | 35 | অপশনের ধরন |
+| `SYMBOL_OPTION_RIGHT` | 36 | অপশনের অধিকার (Call/Put) |
 
-**Usage in Python:**
+**Python-এ ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get symbol digits
+# symbol-এর digits পান
 digits_data = await account.symbol_info_integer("EURUSD", market_info_pb2.SYMBOL_DIGITS)
-print(f"Digits: {digits_data.value}")
+print(f"দশমিকের পরের অঙ্কের সংখ্যা: {digits_data.value}")
 
-# Check spread
+# Spread পরীক্ষা করুন
 spread_data = await account.symbol_info_integer("EURUSD", market_info_pb2.SYMBOL_SPREAD)
 print(f"Spread: {spread_data.value} points")
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** Built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Access the value:** The returned `SymbolInfoIntegerData` object has a `.value` field containing the integer.
-* **Trading modes:** Mode properties return integer flags - refer to MT5 documentation for flag meanings.
-* **Timestamps:** TIME and TIME_MSC properties return Unix timestamps (seconds or milliseconds).
-* **Spread units:** SYMBOL_SPREAD returns spread in points, not pips.
-* **Boolean flags:** Properties like SYMBOL_EXIST, SYMBOL_SELECT, SYMBOL_VISIBLE return 0 or 1.
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সাময়িক gRPC error হলে `execute_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে আবার সংযোগ স্থাপনের ব্যবস্থা আছে।
+* **Default timeout:** `deadline` যদি `None` হয়, method অনির্দিষ্টকাল অপেক্ষা করবে (অথবা server timeout পর্যন্ত)।
+* **মান access করা:** ফেরত আসা `SymbolInfoIntegerData` object-এর `.value` field-এ integer মান থাকে।
+* **Trading mode:** mode-সংক্রান্ত properties integer flags ফেরত দেয়—flag-এর অর্থ জানতে MT5 documentation দেখুন।
+* **Timestamp:** TIME এবং TIME_MSC properties Unix timestamp ফেরত দেয় (সেকেন্ড অথবা মিলিসেকেন্ডে)।
+* **Spread-এর একক:** `SYMBOL_SPREAD` points-এ Spread দেয়, pips-এ নয়।
+* **Boolean flags:** `SYMBOL_EXIST`, `SYMBOL_SELECT`, `SYMBOL_VISIBLE`-এর মতো properties 0 অথবা 1 ফেরত দেয়।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get symbol digits and spread
+### 1) Symbol-এর digits ও Spread দেখুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get digits (decimal places)
+# digits পান (দশমিকের পরের অঙ্কের সংখ্যা)
 result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_DIGITS
 )
-print(f"Digits: {result.value}")  # Output: Digits: 5
+print(f"দশমিকের পরের অঙ্কের সংখ্যা: {result.value}")  # Output: Digits: 5
 
-# Get spread in points
+# points-এ Spread পান
 spread_result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_SPREAD
@@ -242,7 +244,7 @@ spread_result = await account.symbol_info_integer(
 print(f"Spread: {spread_result.value} points")  # Output: Spread: 10 points
 ```
 
-### 2) Check if symbol is selected in MarketWatch
+### 2) MarketWatch-এ symbol selected কি না পরীক্ষা করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -253,12 +255,12 @@ result = await account.symbol_info_integer(
 )
 
 if result.value:
-    print("Symbol is in MarketWatch")
+    print("symbol-টি MarketWatch-এ আছে")
 else:
-    print("Symbol is NOT in MarketWatch")
+    print("symbol-টি MarketWatch-এ নেই")
 ```
 
-### 3) Get trade mode
+### 3) Trading mode দেখুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -268,7 +270,7 @@ result = await account.symbol_info_integer(
     property=market_info_pb2.SYMBOL_TRADE_MODE
 )
 
-# Map to trade mode names
+# মানগুলোকে trading mode-এর নামের সঙ্গে map করুন
 trade_modes = {
     0: "DISABLED",
     1: "LONG_ONLY",
@@ -278,35 +280,35 @@ trade_modes = {
 }
 
 mode_name = trade_modes.get(result.value, "UNKNOWN")
-print(f"Trade mode: {mode_name} (value: {result.value})")
+print(f"Trading mode: {mode_name} (মান: {result.value})")
 ```
 
-### 4) Get last quote timestamp
+### 4) সর্বশেষ কোটেশনের timestamp পান
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime
 
-# Get timestamp in seconds
+# সেকেন্ডে timestamp পান
 result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_TIME
 )
 
-# Convert to datetime
+# datetime-এ রূপান্তর করুন
 quote_time = datetime.utcfromtimestamp(result.value)
-print(f"Last quote time: {quote_time}")
+print(f"সর্বশেষ কোটেশনের সময়: {quote_time}")
 
-# Or get milliseconds timestamp
+# অথবা মিলিসেকেন্ডে timestamp পান
 result_msc = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_TIME_MSC
 )
 quote_time_msc = datetime.utcfromtimestamp(result_msc.value / 1000)
-print(f"Last quote time (ms precision): {quote_time_msc}")
+print(f"সর্বশেষ কোটেশনের সময় (মিলিসেকেন্ডের নির্ভুলতায়): {quote_time_msc}")
 ```
 
-### 5) Check stops level before placing order
+### 5) Order দেওয়ার আগে stops level পরীক্ষা করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -317,11 +319,11 @@ result = await account.symbol_info_integer(
 )
 
 stops_level = result.value
-print(f"Minimum stops level: {stops_level} points")
-print(f"SL/TP must be at least {stops_level} points away from current price")
+print(f"সর্বনিম্ন stops level: {stops_level} points")
+print(f"SL/TP বর্তমান price থেকে অন্তত {stops_level} points দূরে থাকতে হবে")
 ```
 
-### 6) Get freeze level
+### 6) Freeze level পান
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -334,12 +336,12 @@ result = await account.symbol_info_integer(
 freeze_level = result.value
 if freeze_level > 0:
     print(f"Freeze level: {freeze_level} points")
-    print(f"Orders cannot be modified when price is within {freeze_level} points")
+    print(f"price {freeze_level} points-এর মধ্যে থাকলে order পরিবর্তন করা যাবে না")
 else:
-    print("No freeze level set")
+    print("কোনো freeze level নির্ধারণ করা হয়নি")
 ```
 
-### 7) Check allowed order types
+### 7) অনুমোদিত order type পরীক্ষা করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -349,24 +351,24 @@ result = await account.symbol_info_integer(
     property=market_info_pb2.SYMBOL_ORDER_MODE
 )
 
-# ORDER_MODE is a bitfield
+# ORDER_MODE একটি bitfield
 order_flags = result.value
 
-# Check specific order types (example flag values)
+# নির্দিষ্ট order type পরীক্ষা করুন (flag-এর উদাহরণ মান)
 if order_flags & 1:
-    print("Market orders allowed")
+    print("MARKET order অনুমোদিত")
 if order_flags & 2:
-    print("Limit orders allowed")
+    print("LIMIT order অনুমোদিত")
 if order_flags & 4:
-    print("Stop orders allowed")
+    print("STOP order অনুমোদিত")
 if order_flags & 8:
-    print("Stop Limit orders allowed")
+    print("STOP LIMIT order অনুমোদিত")
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbol_info_double](./symbol_info_double.md) - Get double properties
-* [symbol_info_string](./symbol_info_string.md) - Get string properties
-* [symbol_params_many](./symbol_params_many.md) - Get all symbol parameters at once
+* [symbol_info_double](./symbol_info_double.md) — double type-এর property-এর মান পান
+* [symbol_info_string](./symbol_info_string.md) — string type-এর property-এর মান পান
+* [symbol_params_many](./symbol_params_many.md) — এক call-এ symbol-এর সব parameter পান

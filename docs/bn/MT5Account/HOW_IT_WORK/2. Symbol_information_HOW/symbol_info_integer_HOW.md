@@ -1,18 +1,18 @@
-## symbol_info_integer — How it works
+## symbol_info_integer — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example demonstrates how to retrieve **integer properties of a trading symbol** using the low-level asynchronous method `symbol_info_integer()`.
+এই উদাহরণে low-level asynchronous method `symbol_info_integer()` ব্যবহার করে **trading symbol-এর integer property** কীভাবে পাওয়া যায়, তা দেখানো হয়েছে।
 
-The method is used to read symbol parameters that are represented in MetaTrader as integers: number of decimal places, spread, trading modes, and other numeric characteristics.
+MetaTrader-এ integer হিসেবে থাকা symbol parameter পড়তে এই method ব্যবহার করা হয়—যেমন decimal place-এর সংখ্যা, spread, trading mode এবং অন্যান্য numeric বৈশিষ্ট্য।
 
-Each method call requests **one specific integer property of one symbol**.
+প্রতিটি method call-এ একটি symbol-এর **নির্দিষ্ট একটি integer property** চাওয়া হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_info_integer(
@@ -23,43 +23,43 @@ async def symbol_info_integer(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — trading symbol name (e.g., `"EURUSD"`)
-* `property` specifies **which integer property of the symbol** to retrieve
-* `deadline` and `cancellation_event` control execution time
-* The method returns an object with the integer property value
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `symbol` — trading symbol-এর নাম (যেমন `"EURUSD"`)।
+* `property` দিয়ে symbol-এর **কোন integer property** আনতে হবে তা নির্দিষ্ট হয়।
+* `deadline` ও `cancellation_event` call-এর সময়সীমা ও বাতিলকরণ নিয়ন্ত্রণ করে।
+* method-টি integer property-এর value-সহ object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Getting Digits and Spread
+## 🧩 কোডের উদাহরণ — digits ও spread নেওয়া
 
 ```python
-# Get digits (decimal places)
+# decimal place-এর সংখ্যা নিন
 result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_DIGITS
 )
-print(f"Digits: {result.value}")
+print(f"দশমিক ঘর: {result.value}")
 
-# Get spread in points
+# point-এ spread নিন
 spread_result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_SPREAD
 )
-print(f"Spread: {spread_result.value} points")
+print(f"Spread: {spread_result.value} point")
 ```
 
-In this example, `symbol_info_integer()` is used to retrieve parameters that directly affect price calculations and symbol trading conditions.
+এই উদাহরণে price calculation ও symbol-এর trading condition-এ সরাসরি প্রভাব ফেলে এমন parameter পেতে `symbol_info_integer()` ব্যবহার করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Requesting Number of Decimal Places
+### 1️⃣ Decimal place-এর সংখ্যা চাওয়া
 
 ```python
 result = await account.symbol_info_integer(
@@ -68,31 +68,31 @@ result = await account.symbol_info_integer(
 )
 ```
 
-At this step, one asynchronous call is executed.
+এই ধাপে একটি asynchronous call করা হয়।
 
-* The symbol name is passed to the method
-* The second argument specifies the integer property type (`SYMBOL_DIGITS`)
-* The terminal returns a response object with the result
+* method-এ symbol-এর নাম পাঠানো হয়।
+* দ্বিতীয় argument-এ integer property-এর type (`SYMBOL_DIGITS`) নির্দিষ্ট করা হয়।
+* terminal ফলাফলসহ response object ফেরত দেয়।
 
-The numeric value itself is located in the `result.value` field.
+সংখ্যাসূচক value-টি `result.value` field-এ থাকে।
 
 ---
 
-### 2️⃣ Using Retrieved Value
+### 2️⃣ পাওয়া value ব্যবহার
 
 ```python
-print(f"Digits: {result.value}")
+print(f"দশমিক ঘর: {result.value}")
 ```
 
-* `result.value` — number of decimal places
-* Value type — `int`
-* The value can be used directly in price calculations
+* `result.value` — decimal place-এর সংখ্যা।
+* value-এর type — `int`।
+* value-টি সরাসরি price calculation-এ ব্যবহার করা যায়।
 
-No additional API calls occur at this stage.
+এই ধাপে আর কোনো API call হয় না।
 
 ---
 
-### 3️⃣ Requesting Spread
+### 3️⃣ Spread চাওয়া
 
 ```python
 spread_result = await account.symbol_info_integer(
@@ -101,30 +101,30 @@ spread_result = await account.symbol_info_integer(
 )
 ```
 
-The method is called again for the same symbol, but with a different property.
+একই symbol-এর জন্য method-টি আবার call করা হয়, তবে property আলাদা।
 
-Important:
+মনে রাখুন:
 
-* Each call retrieves **exactly one property**
-* Values are not cached automatically
-* Each property is requested with a separate call
+* প্রতিটি call-এ **ঠিক একটি property** আনা হয়।
+* value স্বয়ংক্রিয়ভাবে cache করা হয় না।
+* প্রতিটি property আলাদা call-এ চাওয়া হয়।
 
 ---
 
-### 4️⃣ Working with Spread Value
+### 4️⃣ Spread value ব্যবহার
 
 ```python
-print(f"Spread: {spread_result.value} points")
+print(f"Spread: {spread_result.value} point")
 ```
 
-* `spread_result.value` — spread in points
-* The value is an integer
-* Used directly, without conversions
+* `spread_result.value` — point-এ spread।
+* value-টি integer।
+* conversion ছাড়াই সরাসরি ব্যবহার করা হয়।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-In this example, `symbol_info_integer()` is used as a source of integer trading symbol parameters.
+এই উদাহরণে trading symbol-এর integer parameter পাওয়ার উৎস হিসেবে `symbol_info_integer()` ব্যবহার করা হয়েছে।
 
-The method is called separately for each required property, and all logic for using retrieved values remains on the calling code side.
+প্রয়োজনীয় প্রতিটি property-এর জন্য method-টি আলাদাভাবে call করা হয়; পাওয়া value ব্যবহারের সব logic call করা code-এই থাকে।

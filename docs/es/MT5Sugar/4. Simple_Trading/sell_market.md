@@ -22,6 +22,7 @@ async def sell_market(
 ) -> int
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -81,6 +82,7 @@ MT5Account.order_send()
 TradingHelperService.OrderSend()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -144,6 +146,7 @@ async def simple_sell():
 # Posición abierta: #123456790
 ```
 
+
 ### Ejemplo 2: SELL con parámetros personalizados
 
 ```python
@@ -168,6 +171,7 @@ async def sell_with_params():
 
     print(f"GBPUSD SELL: ticket #{ticket}")
 ```
+
 
 ### Ejemplo 3: estrategia de cobertura (BUY + SELL)
 
@@ -198,6 +202,7 @@ async def hedging_positions():
         print(f"No se pudo abrir la cobertura: {e}")
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -212,6 +217,7 @@ ticket = await sugar.sell_market()  # Abre una posición SELL
 await sugar.close_position(ticket)
 ```
 
+
 **Solución:** recuerda que SELL abre una posición corta.
 ```python
 # Abre una posición corta (SELL)
@@ -221,6 +227,7 @@ sell_ticket = await sugar.sell_market()  # Obtiene beneficios si baja el precio
 await sugar.close_position(sell_ticket)
 ```
 
+
 **Error 2: olvidar que SELL usa BID**
 ```python
 # SELL usa el precio BID (el más bajo)
@@ -228,6 +235,7 @@ await sugar.close_position(sell_ticket)
 # SELL abre a 1.08430 (BID)
 # Hay beneficio si el precio baja de 1.08430
 ```
+
 
 **Solución:** SELL usa BID; BUY usa ASK.
 ```python
@@ -237,6 +245,7 @@ ask = await sugar.get_ask()    # 1.08445
 # SELL abre al precio BID
 sell_ticket = await sugar.sell_market()  # Abre a 1.08430
 ```
+
 
 **Error 3: esperar beneficios en la dirección equivocada**
 ```python
@@ -251,6 +260,7 @@ ticket = await sugar.sell_market()
 # Resultado: BENEFICIO
 ```
 
+
 ---
 
 ## Consejos
@@ -264,6 +274,7 @@ current_price = await sugar.get_bid()
 if current_price < moving_average:
     ticket = await sugar.sell_market()
 ```
+
 
 **Consejo 2: supervisa la posición**
 ```python
@@ -287,6 +298,7 @@ while True:
     await asyncio.sleep(1)
 ```
 
+
 **Consejo 3: comprueba el spread antes de abrir SELL**
 ```python
 # Comprueba que el spread sea reducido antes de vender
@@ -297,6 +309,7 @@ if spread < 0.0002:  # 2 pips para EURUSD
 else:
     print(f"Spread demasiado amplio para SELL: {spread}")
 ```
+
 
 ---
 

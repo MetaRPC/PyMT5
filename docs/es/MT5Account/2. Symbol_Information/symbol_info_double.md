@@ -1,12 +1,12 @@
-# Obtener una propiedad double de un símbolo
+# Obtener una propiedad de tipo double de un símbolo
 
-> **Solicitud:** obtener el valor de una propiedad de tipo `double` de un símbolo.
+> **Solicitud:** obtener el valor de una propiedad de tipo double de un símbolo.
 
 **Información de la API:**
 
 - **API de bajo nivel:** `MT5Account.symbol_info_double(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolInfoDouble` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolInfoDouble` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -16,9 +16,9 @@
 
 ## 💬 Lo esencial
 
-- **Qué es:** permite obtener el valor de una única propiedad de tipo `double` de un símbolo (BID, ASK, VOLUME, etc.).
-- **Por qué lo necesitas:** permite obtener propiedades numéricas específicas de un símbolo sin tener que recuperar todos sus datos.
-- **Cuándo utilizarlo:** utiliza `symbol_params_many()` para consultar varias propiedades. Utiliza este método cuando necesites consultar una sola propiedad.
+- **Qué es:** permite consultar una propiedad de tipo double de un símbolo (BID, ASK, VOLUME, etc.).
+- **Para qué sirve:** permite consultar propiedades numéricas concretas de un símbolo sin tener que recuperar todos sus datos.
+- **Cuándo utilizarlo:** usa `symbol_params_many()` para consultar varias propiedades y este método cuando solo necesites una.
 
 ---
 
@@ -38,7 +38,6 @@ Utiliza este método para consultar propiedades específicas de tipo `double` de
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
 **-> [symbol_info_double - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_double_HOW.md)**
 
 ---
@@ -90,20 +89,6 @@ message SymbolInfoDoubleData {
 | `deadline` | `datetime` (opcional) | Fecha y hora límite de la llamada gRPC. Debe ser una fecha y hora UTC. |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento que permite cancelar la operación. |
 
-**Gestión de `deadline`:**
-
-Si necesitas establecer un límite de tiempo, utiliza un objeto `datetime` con zona horaria UTC explícita:
-
-```python
-from datetime import datetime, timedelta, timezone
-
-deadline = datetime.now(timezone.utc) + timedelta(seconds=10)
-```
-
-No utilices `datetime.now()` sin zona horaria, ya que genera un objeto `datetime` sin información de zona horaria.
-
-Si no necesitas establecer un límite de tiempo explícito, puedes omitir `deadline` y utilizar su valor predeterminado `None`.
-
 ---
 
 ## ⬆️ Parámetros de salida - `SymbolInfoDoubleData`
@@ -114,9 +99,7 @@ Si no necesitas establecer un límite de tiempo explícito, puedes omitir `deadl
 
 **Valor de retorno:** el método devuelve un objeto `SymbolInfoDoubleData`. Se puede acceder al valor numérico mediante el atributo `.value`.
 
----
-
-## 🧱 Enums relacionados (de Proto)
+## 🧱 Enumeraciones relacionadas (de Proto)
 
 > **Nota:** en el código Python, utiliza la ruta completa del enum del módulo `market_info`.
 
@@ -220,7 +203,6 @@ Definido en `mt5-term-api-market-info.proto`.
 | `SYMBOL_COUNT` | 59 | Número total de propiedades. |
 
 **Uso en Python:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -230,7 +212,6 @@ ask_property = market_info_pb2.SYMBOL_ASK  # = 3
 
 # Utilizar en una llamada al método
 bid_data = await account.symbol_info_double("EURUSD", market_info_pb2.SYMBOL_BID)
-
 print(f"BID: {bid_data.value}")
 ```
 
@@ -239,7 +220,7 @@ print(f"BID: {bid_data.value}")
 ## 🧩 Notas y consejos
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios con reconexión automática mediante `execute_with_reconnect`.
-- **Timeout predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Disponibilidad de propiedades:** no todas las propiedades están disponibles para todos los símbolos. Consulta la documentación del bróker para conocer las propiedades específicas de cada símbolo.
 - **Valores de tick:** utiliza las propiedades `SYMBOL_TRADE_TICK_VALUE` para realizar cálculos precisos de ganancias y pérdidas.
 - **Límites de volumen:** comprueba siempre `SYMBOL_VOLUME_MIN`, `SYMBOL_VOLUME_MAX` y `SYMBOL_VOLUME_STEP` antes de enviar órdenes.
@@ -255,7 +236,6 @@ import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 # Obtener el precio BID (formato abreviado, recomendado)
 bid_data = await account.symbol_info_double("EURUSD", market_info_pb2.SYMBOL_BID)
-
 print(f"BID: {bid_data.value}")
 
 # Obtener el precio ASK
@@ -263,7 +243,6 @@ ask_data = await account.symbol_info_double(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_ASK
 )
-
 print(f"ASK: {ask_data.value}")
 
 # Calcular el spread
@@ -274,10 +253,6 @@ print(f"Spread: {spread:.5f}")
 ### 2) Obtener los límites de volumen para operar
 
 ```python
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
-from MetaRpcMT5 import MT5Account
-
-
 async def get_volume_limits(account: MT5Account, symbol: str):
     """Obtiene los límites de volumen de un símbolo."""
 
@@ -310,7 +285,6 @@ async def get_volume_limits(account: MT5Account, symbol: str):
         "step": step_data.value
     }
 
-
 # Uso:
 limits = await get_volume_limits(account, "EURUSD")
 ```
@@ -318,10 +292,6 @@ limits = await get_volume_limits(account, "EURUSD")
 ### 3) Obtener las tasas de swap
 
 ```python
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
-from MetaRpcMT5 import MT5Account
-
-
 async def get_swap_info(account: MT5Account, symbol: str):
     """Obtiene las tasas de swap para posiciones largas y cortas."""
 
@@ -346,7 +316,6 @@ async def get_swap_info(account: MT5Account, symbol: str):
         "short": short_swap_data.value
     }
 
-
 # Uso:
 swaps = await get_swap_info(account, "GBPUSD")
 ```
@@ -354,10 +323,6 @@ swaps = await get_swap_info(account, "GBPUSD")
 ### 4) Obtener el tamaño del tick y el tamaño del contrato
 
 ```python
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
-from MetaRpcMT5 import MT5Account
-
-
 async def get_trading_specs(account: MT5Account, symbol: str):
     """Obtiene el tamaño del tick y del contrato para realizar cálculos precisos."""
 
@@ -390,7 +355,6 @@ async def get_trading_specs(account: MT5Account, symbol: str):
         "point": point_data.value
     }
 
-
 # Uso:
 specs = await get_trading_specs(account, "EURUSD")
 ```
@@ -398,10 +362,6 @@ specs = await get_trading_specs(account, "EURUSD")
 ### 5) Comprobar si el precio está dentro de los límites de la sesión
 
 ```python
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
-from MetaRpcMT5 import MT5Account
-
-
 async def check_price_limits(account: MT5Account, symbol: str, price: float) -> bool:
     """Comprueba si el precio está dentro de los límites de la sesión actual."""
 
@@ -426,7 +386,6 @@ async def check_price_limits(account: MT5Account, symbol: str, price: float) -> 
         print(f"[ERROR] El precio {price} está fuera de los límites [{min_price}, {max_price}]")
         return False
 
-
 # Uso:
 is_valid = await check_price_limits(account, "EURUSD", 1.08500)
 ```
@@ -438,10 +397,6 @@ is_valid = await check_price_limits(account, "EURUSD", 1.08500)
 ### Validar el volumen antes de enviar una orden
 
 ```python
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
-from MetaRpcMT5 import MT5Account
-
-
 async def validate_volume(account: MT5Account, symbol: str, volume: float) -> bool:
     """Valida que el volumen cumpla los requisitos del símbolo."""
 
@@ -469,10 +424,6 @@ async def validate_volume(account: MT5Account, symbol: str, volume: float) -> bo
 ### Obtener el precio actual del mercado
 
 ```python
-import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
-from MetaRpcMT5 import MT5Account
-
-
 async def get_market_price(account: MT5Account, symbol: str, side: str) -> float:
     """Obtiene el precio actual del mercado para una compra o una venta."""
 

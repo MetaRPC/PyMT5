@@ -90,7 +90,7 @@ TradingHelperService.الأمرSend()
 4. تحيل Service الطلب إلى Account.order_send()
 5. ترسل Account طلب gRPC إلى الطرفية
 6. تتحقق Sugar من أن returned_code == 10009 (TRADE_RETCODE_DONE)
-7. القيمة المُعادة رقم التذكرة from result.order
+7. تُعيد الطريقة رقم التذكرة الموجود في `result.order`.
 
 **الملفات ذات الصلة:**
 
@@ -111,8 +111,8 @@ TradingHelperService.الأمرSend()
 
 **لا تستخدمها في الحالات التالية:**
 
-- تحتاج إلى SL/TP عند الدخول (use `buy_market_with_sltp()`)
-- تريد الدخول عند سعر محدد (use `buy_limit()` or `buy_stop()`)
+- تحتاج إلى SL/TP عند الدخول (استخدم `buy_market_with_sltp()`)
+- تريد الدخول عند سعر محدد (استخدم `buy_limit()` أو `buy_stop()`)
 - السوق مغلق أو السيولة منخفضة
 - السعر يتحرك بسرعة كبيرة (فكر في استخدام الأوامر المعلقة)
 
@@ -136,7 +136,7 @@ async def simple_buy():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # فتح صفقة شراء بحجم افتراضي (0.01 لوت)
+    # فتح صفقة شراء بحجم افتراضي (0.01 lots)
     ticket = await sugar.buy_market()
     print(f"تم فتح الصفقة: #{ticket}")
 
@@ -144,7 +144,7 @@ async def simple_buy():
 # تم فتح الصفقة: #123456789
 ```
 
-### المثال 2: BUY with Custom المعلمةs
+### المثال 2: BUY مع معلمات مخصصة
 
 ```python
 async def buy_with_params():
@@ -158,7 +158,7 @@ async def buy_with_params():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # فتح صفقة شراء بحجم 0.1 لوت على GBPUSD
+    # فتح صفقة شراء بحجم 0.1 lots على GBPUSD
     ticket = await sugar.buy_market(
         symbol="GBPUSD",
         volume=0.1,

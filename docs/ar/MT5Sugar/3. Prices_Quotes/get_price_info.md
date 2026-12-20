@@ -263,7 +263,7 @@ age = datetime.now() - price.time
 price = await sugar.get_price_info()
 
 # التحقق مما إذا كان الفارق السعري واسعًا جدًا
-if price.spread > 0.0005:  # 5 نقاط pip for EURUSD
+if price.spread > 0.0005:  # 5 pips for EURUSD
     print(f"تحذير: تم رصد فارق سعري واسع ({price.spread})")
 ```
 

@@ -215,7 +215,7 @@ async def market_buy():
         request = trading_pb2.OrderSendRequest(
             symbol="EURUSD",
             operation=trading_pb2.TMT5_ORDER_TYPE_BUY,
-            volume=0.01,  # 0.01 لوت
+            volume=0.01,  # 0.01 lots
             price=0,      # صفر لأوامر السوق
             slippage=20,  # أقصى انزلاق سعري 20 نقطة
             stop_loss=0,  # بدون وقف خسارة

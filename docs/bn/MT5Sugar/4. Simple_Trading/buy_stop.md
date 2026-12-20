@@ -1,16 +1,16 @@
-# Place BUY STOP Order (`buy_stop`)
+# BUY STOP order দিন (`buy_stop`)
 
-> **Sugar method:** Places BUY STOP pending order to buy above current price (breakout entry).
+> **Sugar method:** বর্তমান price-এর ওপরে কেনার জন্য BUY STOP pending order দেয় (breakout entry)।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.buy_stop(symbol, volume, price, comment, magic)`
-* **Returns:** Order ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** order-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def buy_stop(
@@ -25,73 +25,73 @@ async def buy_stop(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Order volume in lots |
-| `price` | `float` | Yes | `0.0` | Stop price (must be ABOVE current ASK) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ order-এর volume |
+| `price` | `float` | হ্যাঁ | `0.0` | stop price (বর্তমান ASK-এর ওপরে হতে হবে) |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Order ticket number (unique identifier) |
+| `int` | order-এর ticket number (অনন্য identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order placement fails (returned_code != 10009)
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Creates pending BUY STOP order
-- Order triggers when ASK price rises to specified level
-- Automatically converts to BUY position when triggered
-- Order remains pending until triggered or cancelled
-
-**Key behaviors:**
-
-- BUY STOP price must be ABOVE current ASK
-- Used for breakout trading (buy when price breaks resistance)
-- Executes at market once stop price reached (not at exact price)
-- Useful for trend following strategies
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order দিতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- pending BUY STOP order তৈরি করে
+- ASK price নির্ধারিত level-এ উঠলে order কার্যকর হয়
+- কার্যকর হলে স্বয়ংক্রিয়ভাবে BUY position-এ রূপ নেয়
+- কার্যকর বা cancel না হওয়া পর্যন্ত order pending থাকে
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- BUY STOP price বর্তমান ASK-এর ওপরে হতে হবে
+- resistance ভেঙে price ওপরে গেলে কেনার breakout trading-এ ব্যবহৃত হয়
+- stop price-এ পৌঁছালে market-এ execute হয় (ঠিক ওই price-এ হবে এমন নিশ্চয়তা নেই)
+- trend-following strategy-তে কাজে লাগে
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.buy_stop()
-    ↓ builds OrderSendRequest
+    ↓ OrderSendRequest তৈরি করে
 MT5Service.place_order()
-    ↓ calls
+    ↓ call করে
 MT5Account.order_send()
-    ↓ gRPC protobuf
+    ↓ gRPC protobuf request পাঠায়
 TradingHelperService.OrderSend()
-    ↓ MT5 Terminal
+    ↓ MT5 Terminal-এ যায়
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar builds OrderSendRequest with TMT5_ORDER_TYPE_BUY_STOP
-2. Sugar calls Service.place_order() with request
-3. Service forwards to Account.order_send()
-4. Account sends gRPC request to terminal
-5. Sugar validates returned_code == 10009 (TRADE_RETCODE_DONE)
-6. Returns order ticket from result.order
-7. Order stays pending until price reaches stop level
+১. Sugar, TMT5_ORDER_TYPE_BUY_STOP-সহ OrderSendRequest তৈরি করে
+2. Sugar request-সহ Service.place_order() call করে
+3. Service request-টি Account.order_send()-এ পাঠায়
+4. Account terminal-এ gRPC request পাঠায়
+5. Sugar returned_code == 10009 (TRADE_RETCODE_DONE) কি না যাচাই করে
+6. result.order থেকে order ticket ফেরত দেয়
+7. price stop level-এ না পৌঁছানো পর্যন্ত order pending থাকে
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:738`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -99,27 +99,27 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `buy_stop()` when:**
+**`buy_stop()` ব্যবহার করুন, যখন:**
 
-- Trading breakouts above resistance
-- Following upward trend (buy momentum)
-- Want to enter only if price confirms direction
-- Implementing breakout strategies
+- resistance-এর ওপরের breakout-এ trade করতে চান
+- uptrend অনুসরণ করে buy momentum নিতে চান
+- price দিক নিশ্চিত করলেই entry নিতে চান
+- breakout strategy ব্যবহার করছেন
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need immediate position (use `buy_market()`)
-- Want to buy at lower price (use `buy_limit()`)
-- Price may reverse before reaching stop
-- In ranging market (false breakouts)
+- সঙ্গে সঙ্গে position দরকার (`buy_market()` ব্যবহার করুন)
+- আরও কম price-এ কিনতে চান (`buy_limit()` ব্যবহার করুন)
+- stop level-এ পৌঁছানোর আগেই price ঘুরে যেতে পারে
+- range-bound market-এ (false breakout-এর ঝুঁকি)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic Breakout Entry
+### উদাহরণ ১: Basic Breakout Entry
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -135,22 +135,22 @@ async def breakout_buy():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current ASK: 1.0850
-    # Resistance at 1.0870
-    # Place BUY STOP above resistance
+    # বর্তমান ASK: 1.0850
+    # resistance level: 1.0870
+    # resistance-এর ওপরে BUY STOP দিন
     ticket = await sugar.buy_stop(
         price=1.0875,
         volume=0.1,
         comment="Breakout buy at 1.0875"
     )
 
-    print(f"BUY STOP order placed: #{ticket}")
+    print(f"BUY STOP order দেওয়া হয়েছে: #{ticket}")
 
 # Output:
 # BUY STOP order placed: #123456793
 ```
 
-### Example 2: Multiple Breakout Levels
+### উদাহরণ ২: Multiple Breakout Levels
 
 ```python
 async def tiered_breakout():
@@ -164,13 +164,13 @@ async def tiered_breakout():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current price: 1.0850
-    # Key resistance levels
+    # বর্তমান price: 1.0850
+    # গুরুত্বপূর্ণ resistance level-গুলো
     resistances = [1.0870, 1.0900, 1.0930]
 
     tickets = []
     for resistance in resistances:
-        # Place BUY STOP slightly above each resistance
+        # প্রতিটি resistance-এর সামান্য ওপরে BUY STOP দিন
         stop_price = resistance + 0.0005  # 5 pips above
 
         ticket = await sugar.buy_stop(
@@ -179,12 +179,12 @@ async def tiered_breakout():
             comment=f"Breakout {resistance}"
         )
         tickets.append(ticket)
-        print(f"BUY STOP at {stop_price}: #{ticket}")
+        print(f"{stop_price} দামে BUY STOP: #{ticket}")
 
-    print(f"Total breakout orders: {len(tickets)}")
+    print(f"মোট breakout order: {len(tickets)}")
 ```
 
-### Example 3: Trend Following with BUY STOP
+### উদাহরণ ৩: BUY STOP দিয়ে trend অনুসরণ
 
 ```python
 async def trend_following():
@@ -198,11 +198,11 @@ async def trend_following():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current high
+    # বর্তমান high নিন
     ask = await sugar.get_ask()
 
-    # Place BUY STOP 20 pips above current price
-    # (enters only if uptrend continues)
+    # বর্তমান price-এর ২০ pips ওপরে BUY STOP দিন
+    # uptrend চলতে থাকলেই শুধু entry নেবে
     symbol_info = await sugar.get_symbol_info()
     point = symbol_info.point
 
@@ -214,60 +214,60 @@ async def trend_following():
         comment="Trend confirmation"
     )
 
-    print(f"BUY STOP at {stop_price} (confirms uptrend)")
+    print(f"{stop_price} দামে BUY STOP (uptrend নিশ্চিত হলে)")
     print(f"Order: #{ticket}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Price below current ASK**
+**সাধারণ ভুল ১: Price below current ASK**
 ```python
-# ERROR: BUY STOP must be ABOVE current price
-# Current ASK: 1.0850
+# ERROR: BUY STOP বর্তমান price-এর ওপরে হতে হবে
+# বর্তমান ASK: 1.0850
 try:
     ticket = await sugar.buy_stop(price=1.0840)  # Below current price
 except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for BUY STOP"
 ```
 
-**Solution:** Ensure stop price is above current ASK
+**সমাধান:** stop price যেন বর্তমান ASK-এর ওপরে থাকে তা নিশ্চিত করুন
 ```python
 ask = await sugar.get_ask()  # 1.0850
 stop_price = ask + 0.0020    # 1.0870 (above current)
 ticket = await sugar.buy_stop(price=stop_price)
 ```
 
-**Pitfall 2: Confusing BUY STOP with BUY LIMIT**
+**সাধারণ ভুল ২: BUY STOP ও BUY LIMIT গুলিয়ে ফেলা**
 ```python
-# BUY LIMIT: Buy BELOW current price (better price)
-# BUY STOP: Buy ABOVE current price (breakout)
+# BUY LIMIT: বর্তমান price-এর নিচে কিনুন (আরও ভালো price-এ)
+# BUY STOP: বর্তমান price-এর ওপরে কিনুন (breakout হলে)
 
-# Current price: 1.0850
+# বর্তমান price: 1.0850
 
-# LIMIT: Buy if price drops to 1.0840
+# LIMIT: price 1.0840-এ নামলে কিনুন
 buy_limit = await sugar.buy_limit(price=1.0840)
 
-# STOP: Buy if price rises to 1.0870
+# STOP: price 1.0870-এ উঠলে কিনুন
 buy_stop = await sugar.buy_stop(price=1.0870)
 ```
 
-**Pitfall 3: False breakouts**
+**সাধারণ ভুল ৩: False breakouts**
 ```python
-# Price touches stop level then reverses
-# Order gets triggered at 1.0870, then price falls to 1.0850
-# Result: Immediate loss
+# price stop level ছুঁয়ে আবার উল্টো দিকে যায়
+# 1.0870-এ order কার্যকর হয়, এরপর price 1.0850-এ নামে
+# ফল: সঙ্গে সঙ্গে loss হয়
 
-# Stop order placed at 1.0870
+# 1.0870-এ stop order দেওয়া হয়েছে
 ticket = await sugar.buy_stop(price=1.0870)
-# Price spikes to 1.0871 (triggers order)
-# Price falls back to 1.0850 (loss)
+# price হঠাৎ 1.0871-এ উঠে (order কার্যকর হয়)
+# price আবার 1.0850-এ নেমে যায় (loss)
 ```
 
-**Solution:** Place stop beyond significant level with buffer
+**সমাধান:** গুরুত্বপূর্ণ level-এর বাইরে buffer রেখে stop order দিন
 ```python
-# Add buffer beyond resistance
+# resistance-এর বাইরে buffer রাখুন
 resistance = 1.0870
 buffer = 0.0005  # 5 pips buffer
 
@@ -277,27 +277,27 @@ ticket = await sugar.buy_stop(price=stop_price)
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Combine with Stop Loss**
+**পরামর্শ ১: Combine with Stop Loss**
 ```python
-# Place BUY STOP with immediate SL plan
+# সঙ্গে সঙ্গে SL দেওয়ার পরিকল্পনাসহ BUY STOP দিন
 stop_price = 1.0870
 stop_loss = 1.0850  # 20 pips below entry
 
-# Place order
+# order দিন
 ticket = await sugar.buy_stop(price=stop_price)
 
-# After order fills (becomes position), add SL
-# Monitor and modify once position opens
+# order পূরণ হয়ে position হলে SL যোগ করুন
+# position খোলার পর পর্যবেক্ষণ করুন এবং প্রয়োজনমতো পরিবর্তন করুন
 ```
 
-**Tip 2: Use with daily high**
+**পরামর্শ ২: Use with daily high**
 ```python
-# Breakout strategy: buy above yesterday's high
+# breakout strategy: গতকালের high-এর ওপরে কিনুন
 yesterday_high = 1.0865
 
-# Place BUY STOP 5 pips above
+# ৫ pips ওপরে BUY STOP দিন
 stop_price = yesterday_high + 0.0005
 
 ticket = await sugar.buy_stop(
@@ -309,8 +309,8 @@ ticket = await sugar.buy_stop(
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [sell_stop](sell_stop.md) - Place SELL STOP pending order
-- [buy_limit](buy_limit.md) - Place BUY LIMIT pending order
-- [buy_market](buy_market.md) - Open BUY position immediately
+- [sell_stop](sell_stop.md) — SELL STOP pending order দিন
+- [buy_limit](buy_limit.md) — BUY LIMIT pending order দিন
+- [buy_market](buy_market.md) - সঙ্গে সঙ্গে BUY position খুলুন

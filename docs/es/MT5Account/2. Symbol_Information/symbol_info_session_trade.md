@@ -1,5 +1,3 @@
-
-
 # Obtener los horarios de las sesiones de trading de un símbolo
 
 > **Solicitud:** obtener las horas de inicio y finalización de las sesiones de trading de un símbolo.
@@ -8,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_info_session_trade(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolInfoSessionTrade` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolInfoSessionTrade` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -40,14 +38,13 @@ Utiliza este método para consultar los horarios de las sesiones de trading:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
-**-> [symbol_info_session_trade - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_trade_HOW\.md)**
+**-> [symbol_info_session_trade - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_trade_HOW.md)**
 
 ---
 
 ## Firma del método
 
-```
+```python
 async def symbol_info_session_trade(
     self,
     symbol: str,
@@ -60,7 +57,7 @@ async def symbol_info_session_trade(
 
 **Mensaje de solicitud:**
 
-```
+```protobuf
 message SymbolInfoSessionTradeRequest {
     string symbol = 1;
     DayOfWeek day_of_week = 2;
@@ -70,7 +67,7 @@ message SymbolInfoSessionTradeRequest {
 
 **Mensaje de respuesta:**
 
-```
+```protobuf
 message SymbolInfoSessionTradeReply {
     oneof response {
         SymbolInfoSessionTradeData data = 1;
@@ -93,7 +90,7 @@ message SymbolInfoSessionTradeData {
 | `symbol`             | `str` (obligatorio)        | Nombre del símbolo                                           |
 | `day_of_week`        | `DayOfWeek` (enum)         | Día de la semana (SUNDAY, MONDAY, etc.)                      |
 | `session_index`      | `int` (obligatorio)        | Índice de la sesión (normalmente 0 para la sesión principal) |
-| `deadline`           | `datetime` (opcional)      | Plazo límite para la llamada gRPC (fecha y hora UTC)         |
+| `deadline`           | `datetime` (opcional)      | Fecha límite para la llamada gRPC (fecha y hora UTC)         |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento para cancelar la operación                            |
 
 ---
@@ -109,7 +106,7 @@ message SymbolInfoSessionTradeData {
 
 ---
 
-## 🧱 Enums relacionados (del proto)
+## 🧱 Enumeraciones relacionadas (del proto)
 
 > **Nota:** En el código Python, utiliza las constantes directamente desde el módulo `market_info`.
 
@@ -128,8 +125,7 @@ Definido en `mt5-term-api-market-info.proto`.
 | `SATURDAY`  | 6     | Sábado      |
 
 **Uso en Python:**
-
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 # Obtener la sesión de trading del lunes
@@ -138,7 +134,6 @@ session = await account.symbol_info_session_trade(
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
-
 print(f"Horario de trading: {getattr(session, 'from').seconds}s - {session.to.seconds}s")
 ```
 
@@ -147,14 +142,14 @@ print(f"Horario de trading: {getattr(session, 'from').seconds}s - {session.to.se
 ## 🧩 Notas y recomendaciones
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios mediante la reconexión automática a través de `execute_with_reconnect`.
-- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Formato de Timestamp:** los campos `from` y `to` son objetos `google.protobuf.Timestamp` con los atributos `seconds` y `nanos`.
 - **Interpretación de la hora:** las horas representan los segundos transcurridos desde la medianoche (00:00) del día especificado.
 - **Índice de sesión:** la mayoría de los símbolos tienen una sesión principal (índice 0). Algunos pueden tener varias sesiones (por ejemplo, con pausas para comer).
 - **Varias sesiones:** si un símbolo tiene varias sesiones de trading al día, utiliza distintos valores de `session_index` (0, 1, 2...).
 - **Zona horaria:** las horas corresponden a la zona horaria del servidor del bróker, no a UTC.
 - **Ausencia de sesión:** si una sesión no existe, el método puede devolver un error o marcas de tiempo con valor cero.
-- **Sesiones de trading frente a sesiones de cotización:** las sesiones de trading (cuando se pueden colocar órdenes) pueden diferir de las sesiones de cotización (cuando se actualizan los precios). Utiliza ambos métodos para conocer el horario completo del mercado.
+- **Sesiones de trading y de cotización:** las sesiones de trading (cuando se pueden colocar órdenes) pueden diferir de las sesiones de cotización (cuando se actualizan los precios). Utiliza ambos métodos para conocer el horario completo del mercado.
 
 ---
 
@@ -162,7 +157,7 @@ print(f"Horario de trading: {getattr(session, 'from').seconds}s - {session.to.se
 
 ### 1) Obtener la sesión de trading del lunes
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 # Obtener la sesión de trading del lunes
@@ -179,7 +174,7 @@ print(f"  Hasta: {session.to.seconds}s ({session.to.seconds // 3600}h:{(session.
 
 ### 2) Obtener todas las sesiones de trading de la semana
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 days = {
@@ -213,7 +208,7 @@ for day_enum, day_name in days.items():
 
 ### 3) Comparar las sesiones de trading y de cotización
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 # Obtener la sesión de trading
@@ -231,16 +226,16 @@ quote_session = await account.symbol_info_session_quote(
 )
 
 print(f"Sesiones del lunes para XAUUSD:")
-print(f"  Trading: {getattr(trade_session, "from").seconds // 3600:02d}:{(getattr(trade_session, '"from").seconds % 3600) // 60:02d} - {trade_session.to.seconds // 3600:02d}:{(trade_session.to.seconds % 3600) // 60:02d}")
-print(f"  Cotización: {getattr(quote_session, "from").seconds // 3600:02d}:{(getattr(quote_session, '"from").seconds % 3600) // 60:02d} - {quote_session.to.seconds // 3600:02d}:{(quote_session.to.seconds % 3600) // 60:02d}")
+print(f"  Trading: {getattr(trade_session, 'from').seconds // 3600:02d}:{(getattr(trade_session, 'from').seconds % 3600) // 60:02d} - {trade_session.to.seconds // 3600:02d}:{(trade_session.to.seconds % 3600) // 60:02d}")
+print(f"  Cotización: {getattr(quote_session, 'from').seconds // 3600:02d}:{(getattr(quote_session, 'from').seconds % 3600) // 60:02d} - {quote_session.to.seconds // 3600:02d}:{(quote_session.to.seconds % 3600) // 60:02d}")
 
-if getattr(trade_session, "from").seconds != getattr(quote_session, "from").seconds:
+if getattr(trade_session, 'from').seconds != getattr(quote_session, 'from').seconds:
     print("  ¡Las sesiones de trading y de cotización son diferentes!")
 ```
 
 ### 4) Comprobar si se permite operar en este momento
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timezone
 
@@ -268,17 +263,16 @@ async def is_trading_allowed(account, symbol: str) -> bool:
     except Exception:
         return False
 
-
 # Uso
 if await is_trading_allowed(account, "EURUSD"):
     print("Se PERMITE operar")
 else:
-    print("El trading está CERRADO")
+    print("La operativa está CERRADA")
 ```
 
 ### 5) Obtener todas las sesiones de un día (varias sesiones)
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def get_all_trade_sessions(account, symbol: str, day_of_week: int):
@@ -309,7 +303,6 @@ async def get_all_trade_sessions(account, symbol: str, day_of_week: int):
 
     return sessions
 
-
 # Uso
 sessions = await get_all_trade_sessions(account, "NIKKEI", market_info_pb2.MONDAY)
 print(f"Se encontraron {len(sessions)} sesión(es) de trading:")
@@ -323,7 +316,7 @@ for s in sessions:
 
 ### 6) Obtener una sesión con un tiempo de espera límite
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timedelta, timezone
 
@@ -338,7 +331,7 @@ try:
     )
     print(f"Sesión obtenida correctamente")
 except Exception as e:
-    print(f"Timeout o error: {e}")
+    print(f"Tiempo de espera o error: {e}")
 ```
 
 ---
@@ -348,7 +341,3 @@ except Exception as e:
 - symbol_info_session_quote - Obtener los horarios de las sesiones de cotización.
 - symbol_info_integer - Obtener otras propiedades enteras del símbolo.
 - symbol_info_double - Obtener propiedades `double` del símbolo.
-
-
-
-Corrige la sintaxis de las comillas en Python

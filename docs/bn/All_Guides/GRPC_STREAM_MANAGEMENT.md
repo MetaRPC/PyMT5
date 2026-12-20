@@ -18,17 +18,19 @@
 
 ## সূচিপত্র
 
-1. দ্রুত শুরু — সাধারণ সাবস্ক্রিপশন
-2. উপলভ্য স্ট্রিমিং মেথড
-3. সম্পূর্ণ প্যাটার্ন (সাধারণ → উন্নত)
-4. সমস্যা: স্ট্রিম পরিচালনা কেন জরুরি
-5. সমাধান এবং সর্বোত্তম অনুশীলন
-6. Enum ব্যবহার করে উন্নত উদাহরণ
-7. একাধিক সমসাময়িক স্ট্রিম
-8. আর্কিটেকচার এবং সুরক্ষা
-9. সমস্যা সমাধান
+1. [দ্রুত শুরু — সাধারণ সাবস্ক্রিপশন](#quick-start-simple-subscription)
+2. [উপলভ্য স্ট্রিমিং মেথড](#available-streaming-methods)
+3. [সম্পূর্ণ প্যাটার্ন (সাধারণ → উন্নত)](#complete-patterns-simple-advanced)
+4. [সমস্যা: স্ট্রিম পরিচালনা কেন জরুরি](#problem-why-streams-need-management)
+5. [সমাধান এবং সর্বোত্তম অনুশীলন](#solutions-and-best-practices)
+6. [Enum ব্যবহার করে উন্নত উদাহরণ](#advanced-examples-with-enums)
+7. [একাধিক সমসাময়িক স্ট্রিম](#multiple-concurrent-streams)
+8. [আর্কিটেকচার এবং সুরক্ষা](#architecture-notes)
+9. [সমস্যা সমাধান](#troubleshooting-and-async-task-leaks)
 
 ---
+
+<a id="quick-start-simple-subscription"></a>
 
 ## দ্রুত শুরু — সাধারণ সাবস্ক্রিপশন
 
@@ -36,7 +38,7 @@
 
 **`asyncio.wait_for` ব্যবহার করুন** — নির্দিষ্ট সময় পার হলে স্ট্রিম স্বয়ংক্রিয়ভাবে বন্ধ হয়ে যাবে:
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 
@@ -84,7 +86,7 @@ asyncio.run(main())
 
 **সম্পূর্ণ নিয়ন্ত্রণের জন্য** — কখন স্ট্রিম বন্ধ হবে, তা আপনি নিজেই নির্ধারণ করবেন:
 
-```
+```python
 async def main():
     account = MT5Account(
         user=12345,
@@ -129,6 +131,8 @@ asyncio.run(main())
 
 ---
 
+<a id="available-streaming-methods"></a>
+
 ## উপলভ্য স্ট্রিমিং মেথড
 
 ### MT5Account (নিম্ন-স্তরের স্ট্রিম)
@@ -147,9 +151,9 @@ asyncio.run(main())
 
 **ডকুমেন্টেশন:**
 
-- স্ট্রিমিং মেথডের সারসংক্ষেপ
-- on_symbol_tick
-- on_trade
+- [স্ট্রিমিং মেথডের সারসংক্ষেপ](../MT5Account/MT5Account.Master.Overview.md)
+- [on_symbol_tick](../MT5Account/MT5Account.Master.Overview.md)
+- [on_trade](../MT5Account/MT5Account.Master.Overview.md)
 
 **উদাহরণ:**
 
@@ -158,11 +162,13 @@ asyncio.run(main())
 
 ---
 
+<a id="complete-patterns-simple-advanced"></a>
+
 ## সম্পূর্ণ প্যাটার্ন (সাধারণ → উন্নত)
 
 ### প্যাটার্ন 1: দ্রুত উদাহরণ (৫–১০ সেকেন্ড)
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 
@@ -205,7 +211,7 @@ asyncio.run(quick_stream_example())
 
 ### প্যাটার্ন 2: ইভেন্টের সংখ্যা সীমিত রেখে স্ট্রিমিং
 
-```
+```python
 async def event_limited_streaming():
     account = MT5Account(
         user=12345,
@@ -249,7 +255,7 @@ asyncio.run(event_limited_streaming())
 
 ### প্যাটার্ন 3: নির্দিষ্ট শর্তের ভিত্তিতে বন্ধ করা
 
-```
+```python
 async def condition_based_stop():
     account = MT5Account(
         user=12345,
@@ -292,7 +298,7 @@ asyncio.run(condition_based_stop())
 
 ### প্যাটার্ন 4: ম্যানুয়াল নিয়ন্ত্রণসহ ব্যাকগ্রাউন্ড সার্ভিস
 
-```
+```python
 class PriceMonitor:
     def __init__(self, account: MT5Account):
         self.account = account
@@ -355,6 +361,8 @@ asyncio.run(main())
 
 ---
 
+<a id="problem-why-streams-need-management"></a>
+
 ## সমস্যা: স্ট্রিম পরিচালনা কেন জরুরি
 
 PyMT5-এ gRPC স্ট্রিমিং নিয়ে কাজ করার সময় স্ট্রিমের জীবনচক্র (lifecycle) বোঝা অত্যন্ত গুরুত্বপূর্ণ।
@@ -367,7 +375,7 @@ PyMT5-এ gRPC স্ট্রিমিং নিয়ে কাজ করা�
 
 ### যথাযথভাবে পরিষ্কার না করলে কী ঘটে
 
-```
+```python
 # ❌ ভুল: স্ট্রিম অনির্দিষ্টকাল চলতে থাকে
 async def bad_example():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
@@ -397,13 +405,15 @@ async def bad_example():
 
 ---
 
+<a id="solutions-and-best-practices"></a>
+
 ## সমাধান এবং সর্বোত্তম অনুশীলন
 
 ## সমাধান 1: সবসময় `cancellation_event` ব্যবহার করুন ✅
 
 ### প্যাটার্ন 1: শুরুতেই cancellation_event তৈরি করুন
 
-```
+```python
 async def proper_cancellation():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
     await account.connect_by_server_name(server_name="YourBroker-Demo", base_chart_symbol="EURUSD")
@@ -436,7 +446,7 @@ asyncio.run(proper_cancellation())
 
 ### প্যাটার্ন 2: asyncio.wait_for দিয়ে টাইমআউট নির্ধারণ
 
-```
+```python
 async def timeout_pattern():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
     await account.connect_by_server_name(server_name="YourBroker-Demo", base_chart_symbol="EURUSD")
@@ -476,7 +486,7 @@ asyncio.run(timeout_pattern())
 
 ### ✅ সঠিক পদ্ধতি — যথাযথ Cleanup
 
-```
+```python
 async def proper_cleanup():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
     await account.connect_by_server_name(server_name="YourBroker-Demo", base_chart_symbol="EURUSD")
@@ -515,7 +525,7 @@ asyncio.run(proper_cleanup())
 
 ### ❌ ভুল 1: Cancellation Event ব্যবহার না করা
 
-```
+```python
 # ❌ ভুল: স্ট্রিম নিরাপদে বন্ধ করার কোনো উপায় নেই
 async def bad():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
@@ -528,7 +538,7 @@ async def bad():
 
 **সমাধান:**
 
-```
+```python
 # ✅ সঠিক: যেকোনো সময় নিরাপদে বন্ধ করা যাবে
 async def good():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
@@ -548,7 +558,7 @@ async def good():
 
 ### ❌ ভুল 2: Cleanup না করে break ব্যবহার করা
 
-```
+```python
 # ❌ ভুল: break রিসোর্স Cleanup করে না
 async def bad():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
@@ -563,7 +573,7 @@ async def bad():
 
 **সমাধান:**
 
-```
+```python
 # ✅ সঠিক: finally ব্লকে যথাযথ Cleanup
 async def good():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
@@ -592,7 +602,7 @@ async def good():
 
 ### ❌ ভুল 3: Disconnect না করা
 
-```
+```python
 # ❌ ভুল: Channel কখনো বন্ধ হয় না
 async def bad():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
@@ -612,7 +622,7 @@ async def bad():
 
 **সমাধান:**
 
-```
+```python
 # ✅ সঠিক: finally ব্লকে সবসময় Disconnect করুন
 async def good():
     account = MT5Account(user=12345, password="password", grpc_server="mt5.mrpc.pro:443")
@@ -636,11 +646,13 @@ async def good():
 
 ---
 
+<a id="advanced-examples-with-enums"></a>
+
 ## Enum ব্যবহার করে উন্নত উদাহরণ
 
 ### উদাহরণ 1: Type অনুযায়ী Trade Event ফিল্টার করা
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as sub_pb2
@@ -694,7 +706,7 @@ asyncio.run(filter_trade_events())
 
 ### উদাহরণ 2: Profit অনুযায়ী Position সাজানো এবং ফিল্টার করা
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 
@@ -765,7 +777,7 @@ asyncio.run(sort_positions_by_profit())
 
 ### উদাহরণ 3: State এবং Type অনুযায়ী Order ফিল্টার করা
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as sub_pb2
@@ -831,7 +843,7 @@ asyncio.run(filter_orders_by_state())
 
 ### উদাহরণ 4: একাধিক Symbol-এর Tick একত্র করা এবং Spread অনুযায়ী সাজানো
 
-```
+```python
 import asyncio
 from collections import defaultdict
 from datetime import datetime
@@ -909,11 +921,13 @@ asyncio.run(aggregate_and_sort_ticks())
 
 ---
 
+<a id="multiple-concurrent-streams"></a>
+
 ## একাধিক সমসাময়িক স্ট্রিম
 
 ### উদাহরণ: একই সময়ে একাধিক স্ট্রিম চালানো
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 
@@ -998,6 +1012,8 @@ asyncio.run(multiple_concurrent_streams())
 
 ---
 
+<a id="architecture-notes"></a>
+
 ## আর্কিটেকচার নোট
 
 ### MT5Account-এ Python Streaming যেভাবে কাজ করে
@@ -1038,7 +1054,7 @@ gRPC ClientStream
 
 1. ব্যবহারকারী নিজের কোডে `cancel_event.set()` কল করেন।
 2. পরবর্তী iteration-এ while loop শর্ত পরীক্ষা করে:
-   ```
+   ```python
    while cancellation_event is None or not cancellation_event.is_set():
        # .set() কল করার পর → উভয় শর্ত False → লুপ বন্ধ হয়ে যায়
    ```
@@ -1056,7 +1072,7 @@ gRPC ClientStream
 
 `execute_stream_with_reconnect` মেথডে স্বয়ংক্রিয় স্ট্রিম Cleanup-সহ বিল্ট-ইন পুনঃসংযোগ লজিক রয়েছে:
 
-```
+```python
 # MT5Account-এর অভ্যন্তরীণ বাস্তব কাঠামো
 async def execute_stream_with_reconnect(..., cancellation_event):
     # ⚠️ অত্যন্ত গুরুত্বপূর্ণ: অসীম পুনঃসংযোগ লুপ
@@ -1104,7 +1120,7 @@ async def execute_stream_with_reconnect(..., cancellation_event):
 
 **গুরুত্বপূর্ণ বিষয়:**
 
-```
+```python
 # ❌ cancellation_event ছাড়া:
 async for tick in account.on_symbol_tick(["EURUSD"]):  # কোনো cancellation_event নেই!
     if count >= 10:
@@ -1156,11 +1172,13 @@ async for tick in account.on_symbol_tick(["EURUSD"], cancellation_event=cancel_e
 
 ---
 
+<a id="troubleshooting-and-async-task-leaks"></a>
+
 ## সমস্যা সমাধান এবং Async Task Leak
 
 ### Task Leak পরীক্ষা করা
 
-```
+```python
 import asyncio
 
 async def check_task_leaks():
@@ -1204,7 +1222,7 @@ asyncio.run(check_task_leaks())
 
 ### Pending Task ডিবাগ করা
 
-```
+```python
 import asyncio
 
 async def debug_pending_tasks():
@@ -1226,14 +1244,14 @@ async def debug_pending_tasks():
 ### সাধারণ Leak-এর প্যাটার্ন
 
 1. **`cancellation_event` ব্যবহার না করা:**
-   ```
+   ```python
    # ❌ লিক: স্ট্রিম কখনো বন্ধ হয় না
    async for data in account.on_symbol_tick(symbols=["EURUSD"]):
        # cancellation_event প্যারামিটার দিতে ভুলে গেছেন
        pass
    ```
 2. **`cancellation_event` সেট না করা:**
-   ```
+   ```python
    # ❌ লিক: break করার পরও স্ট্রিম চলতে থাকে
    cancel_event = asyncio.Event()
    async for data in account.on_symbol_tick(symbols=["EURUSD"], cancellation_event=cancel_event):
@@ -1241,7 +1259,7 @@ async def debug_pending_tasks():
            break  # cancel_event.set() করতে ভুলে গেছেন
    ```
 3. **Channel বন্ধ না করা:**
-   ```
+   ```python
    # ❌ লিক: সংযোগ খোলা থাকে
    cancel_event.set()
    await asyncio.sleep(0.5)
@@ -1252,9 +1270,9 @@ async def debug_pending_tasks():
 
 ## আরও দেখুন
 
-- **স্ট্রিমিং মেথডের সারসংক্ষেপ** — স্ট্রিমিং মেথডের সম্পূর্ণ ডকুমেন্টেশন।
-- **on_symbol_tick** — Tick Streaming-এর রেফারেন্স।
-- **on_trade** — Trade Event-এর রেফারেন্স।
+- **[স্ট্রিমিং মেথডের সারসংক্ষেপ](../MT5Account/MT5Account.Master.Overview.md)** — স্ট্রিমিং মেথডের সম্পূর্ণ ডকুমেন্টেশন।
+- **[on_symbol_tick](../MT5Account/MT5Account.Master.Overview.md)** — Tick Streaming-এর রেফারেন্স।
+- **[on_trade](../MT5Account/MT5Account.Master.Overview.md)** — Trade Event-এর রেফারেন্স।
 - [**Python asyncio ডকুমেন্টেশন**](https://docs.python.org/3/library/asyncio.html) — asyncio-এর অফিসিয়াল নির্দেশিকা।
 - [**gRPC Python**](https://grpc.io/docs/languages/python/) — gRPC Python-এর অফিসিয়াল নির্দেশিকা।
 

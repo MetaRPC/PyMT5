@@ -41,13 +41,12 @@ Utilízalo para:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
 **[OrderCalcProfit - Cómo funciona](../HOW_IT_WORK/5. Trading_Operations_HOW/order_calc_profit_HOW.md)**
+
 
 ```python
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 class MT5Account:
     # ...
@@ -131,12 +130,10 @@ Se utiliza en `OrderCalcProfitRequest` para especificar el tipo de orden.
 | `ORDER_TYPE_TF_CLOSE_BY` | 8 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
 # Acceder a los valores del enum
-
 trade_pb2.ORDER_TYPE_TF_BUY          # = 0
 trade_pb2.ORDER_TYPE_TF_SELL         # = 1
 trade_pb2.ORDER_TYPE_TF_BUY_LIMIT    # = 2
@@ -144,6 +141,7 @@ trade_pb2.ORDER_TYPE_TF_SELL_LIMIT   # = 3
 ```
 
 ---
+
 
 ## 🧩 Notas y consejos
 
@@ -165,7 +163,6 @@ trade_pb2.ORDER_TYPE_TF_SELL_LIMIT   # = 3
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def calc_buy_profit():
     account = MT5Account(
@@ -192,7 +189,7 @@ async def calc_buy_profit():
 
         result = await account.order_calc_profit(request)
 
-        print(f"[CÁLCULO DEL BENEFICIO]")
+        print(f"[PROFIT CALCULATION]")
         print(f"  Entrada: 1.10000")
         print(f"  Salida: 1.10100")
         print(f"  Volumen: 0.10 lotes")
@@ -200,7 +197,6 @@ async def calc_buy_profit():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(calc_buy_profit())
 ```
@@ -211,7 +207,6 @@ asyncio.run(calc_buy_profit())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def calc_sell_loss():
     account = MT5Account(
@@ -238,7 +233,7 @@ async def calc_sell_loss():
 
         result = await account.order_calc_profit(request)
 
-        print(f"[CÁLCULO DE LA PÉRDIDA]")
+        print(f"[LOSS CALCULATION]")
         print(f"  Entrada: 1.10000")
         print(f"  Salida: 1.10050")
         print(f"  Volumen: 0.01 lotes")
@@ -246,7 +241,6 @@ async def calc_sell_loss():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(calc_sell_loss())
 ```
@@ -257,7 +251,6 @@ asyncio.run(calc_sell_loss())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def calc_risk_reward():
     account = MT5Account(
@@ -301,7 +294,7 @@ async def calc_risk_reward():
         reward = profit_result.profit
 
         if risk == 0:
-            print("[ADVERTENCIA] El riesgo calculado es 0; no se puede calcular el ratio R:R.")
+            print("[WARNING] El riesgo calculado es 0; no se puede calcular el ratio R:R.")
             return
 
         rr_ratio = reward / risk
@@ -315,7 +308,6 @@ async def calc_risk_reward():
     finally:
         await account.channel.close()
 
-
 asyncio.run(calc_risk_reward())
 ```
 
@@ -325,7 +317,6 @@ asyncio.run(calc_risk_reward())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def calc_pip_value():
     account = MT5Account(
@@ -353,14 +344,13 @@ async def calc_pip_value():
 
         result = await account.order_calc_profit(request)
 
-        print(f"[CÁLCULO DEL VALOR DEL PIP]")
+        print(f"[PIP VALUE CALCULATION]")
         print(f"  Símbolo: EURUSD")
         print(f"  Volumen: 0.10 lotes")
         print(f"  1 pip = ${result.profit:.2f}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(calc_pip_value())
 ```
@@ -371,7 +361,6 @@ asyncio.run(calc_pip_value())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def compare_symbols():
     account = MT5Account(
@@ -392,7 +381,7 @@ async def compare_symbols():
     ]
 
     try:
-        print("[COMPARACIÓN DE RENTABILIDAD]")
+        print("[PROFITABILITY COMPARISON]")
         print("Mismo movimiento de precio (10 pips), mismo tamaño de lote (0.10)")
         print()
 
@@ -412,7 +401,6 @@ async def compare_symbols():
     finally:
         await account.channel.close()
 
-
 asyncio.run(compare_symbols())
 ```
 
@@ -422,7 +410,6 @@ asyncio.run(compare_symbols())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def calc_position_size():
     account = MT5Account(
@@ -463,13 +450,12 @@ async def calc_position_size():
                 break
 
         if recommended_size is None:
-            print(f"[ADVERTENCIA] Incluso el volumen mínimo supera el riesgo máximo de ${max_risk}")
+            print(f"[WARNING] Incluso el volumen mínimo supera el riesgo máximo de ${max_risk}")
         else:
-            print(f"\n[RECOMENDACIÓN] Utiliza {recommended_size} lotes para un riesgo máximo de ${max_risk}")
+            print(f"\n[RECOMMENDATION] Utiliza {recommended_size} lotes para un riesgo máximo de ${max_risk}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(calc_position_size())
 ```

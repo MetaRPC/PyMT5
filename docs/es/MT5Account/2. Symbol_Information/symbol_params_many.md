@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_params_many(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.AccountHelper`
-- **Definición Proto:** `SymbolParamsMany` (definido en `mt5-term-api-account-helper.proto`)
+- **Definición del mensaje Proto:** `SymbolParamsMany` (definido en `mt5-term-api-account-helper.proto`)
 
 ### RPC
 
@@ -39,7 +39,6 @@ Utiliza este método para recuperar datos de los símbolos de forma eficiente:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [symbol_params_many - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_params_many_HOW.md)**
 
 ---
@@ -113,6 +112,7 @@ El mensaje `SymbolParameters` contiene **116 campos**, agrupados por categorías
 - `trade_contract_size` - Tamaño del contrato.
 - `trade_tick_size` - Tamaño del tick.
 - `trade_tick_value`, `trade_tick_value_profit`, `trade_tick_value_loss` - Valores del tick.
+
 - `trade_accrued_interest` - Intereses acumulados.
 - `trade_face_value` - Valor nominal.
 - `trade_liquidity_rate` - Tasa de liquidez.
@@ -246,7 +246,7 @@ El mensaje `SymbolParameters` contiene **116 campos**, agrupados por categorías
 
 ---
 
-## 🧱 Enums relacionados (de proto)
+## 🧱 Enumeraciones relacionadas (del proto)
 
 > **Nota:** todos los enums se utilizan desde el módulo `mt5_term_api_account_helper_pb2`. Este método utiliza **14 enums** con un total de **231 constantes**.
 
@@ -576,7 +576,7 @@ El mensaje `SymbolParameters` contiene **116 campos**, agrupados por categorías
 ## 🧩 Notas y consejos
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios con reconexión automática mediante `execute_with_reconnect`.
-- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca el timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Método RECOMENDADO:** es la forma más eficiente de obtener datos de los símbolos: una sola llamada devuelve más de 100 campos.
 - **Rendimiento:** obtener todos los parámetros en una sola llamada es considerablemente más rápido que realizar múltiples llamadas a `symbol_info_*`.
 - **Construcción de la solicitud:** crea un objeto `SymbolParamsManyRequest` y establece los campos deseados.

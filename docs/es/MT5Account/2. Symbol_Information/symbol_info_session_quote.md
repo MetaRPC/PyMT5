@@ -1,5 +1,3 @@
-
-
 # Obtener los horarios de las sesiones de cotización de un símbolo
 
 > **Solicitud:** obtener las horas de inicio y finalización de las sesiones de cotización de un símbolo.
@@ -8,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_info_session_quote(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolInfoSessionQuote` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolInfoSessionQuote` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -40,7 +38,6 @@ Utiliza este método para consultar los horarios de las sesiones de cotización:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [symbol_info_session_quote - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_quote_HOW.md)**
 
 ---
@@ -93,7 +90,7 @@ message SymbolInfoSessionQuoteData {
 | `symbol` | `str` (obligatorio) | Nombre del símbolo |
 | `day_of_week` | `DayOfWeek` (enum) | Día de la semana (SUNDAY, MONDAY, etc.) |
 | `session_index` | `int` (obligatorio) | Índice de la sesión (normalmente 0 para la sesión principal) |
-| `deadline` | `datetime` (opcional) | Plazo límite para la llamada gRPC (fecha y hora UTC) |
+| `deadline` | `datetime` (opcional) | Fecha límite para la llamada gRPC (fecha y hora UTC) |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento para cancelar la operación |
 
 ---
@@ -109,7 +106,7 @@ message SymbolInfoSessionQuoteData {
 
 ---
 
-## 🧱 Enums relacionados (del proto)
+## 🧱 Enumeraciones relacionadas (del proto)
 
 > **Nota:** En el código Python, utiliza las constantes directamente desde el módulo `market_info`.
 
@@ -128,7 +125,6 @@ Definido en `mt5-term-api-market-info.proto`.
 | `SATURDAY` | 6 | Sábado |
 
 **Uso en Python:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -138,7 +134,6 @@ session = await account.symbol_info_session_quote(
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
-
 print(f"Desde: {getattr(session, 'from').seconds}s, Hasta: {session.to.seconds}s")
 ```
 
@@ -147,7 +142,7 @@ print(f"Desde: {getattr(session, 'from').seconds}s, Hasta: {session.to.seconds}s
 ## 🧩 Notas y recomendaciones
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios mediante la reconexión automática a través de `execute_with_reconnect`.
-- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Formato de Timestamp:** los campos `from` y `to` son objetos `google.protobuf.Timestamp` con los atributos `seconds` y `nanos`.
 - **Interpretación de la hora:** las horas representan los segundos transcurridos desde la medianoche (00:00) del día especificado.
 - **Índice de sesión:** la mayoría de los símbolos tienen una sesión principal (índice 0). Algunos pueden tener varias sesiones (por ejemplo, con pausas del mediodía).
@@ -224,7 +219,6 @@ def timestamp_to_time(timestamp) -> time:
     seconds = total_seconds % 60
     return time(hour=hours, minute=minutes, second=seconds)
 
-
 # Obtener la sesión
 session = await account.symbol_info_session_quote(
     symbol="EURUSD",
@@ -261,7 +255,6 @@ async def has_quote_session(account, symbol: str, day_of_week: int) -> bool:
     except Exception:
         return False
 
-
 # Uso
 if await has_quote_session(account, "EURUSD", market_info_pb2.SATURDAY):
     print("EURUSD tiene cotizaciones el sábado")
@@ -286,7 +279,7 @@ try:
     )
     print(f"Sesión obtenida correctamente")
 except Exception as e:
-    print(f"Timeout o error: {e}")
+    print(f"Tiempo de espera o error: {e}")
 ```
 
 ### 6) Comprobar si hay varias sesiones (pausas del mediodía)
@@ -322,7 +315,6 @@ async def get_all_sessions(account, symbol: str, day_of_week: int):
 
     return sessions
 
-
 # Uso
 sessions = await get_all_sessions(account, "NIKKEI", market_info_pb2.MONDAY)
 print(f"Se encontraron {len(sessions)} sesión(es) de cotización:")
@@ -341,4 +333,3 @@ for s in sessions:
 - [symbol_info_session_trade](./symbol_info_session_trade.md) - Obtener los horarios de las sesiones de trading.
 - [symbol_info_integer](./symbol_info_integer.md) - Obtener otras propiedades enteras del símbolo.
 - [symbol_info_double](./symbol_info_double.md) - Obtener propiedades `double` del símbolo.
-

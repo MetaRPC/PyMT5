@@ -1,20 +1,20 @@
-## order_calc_margin — How it works
+## order_calc_margin — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level method `order_calc_margin()` to **estimate acceptable position size based on specified risk**.
+এই উদাহরণে low-level method `order_calc_margin()` দিয়ে **নির্ধারিত risk অনুযায়ী গ্রহণযোগ্য position size অনুমান** করা দেখানো হয়েছে।
 
-Important: in this example **no trading operation is performed**. The method is used exclusively for calculation — as a calculator, not as an action.
+মনে রাখুন: এই উদাহরণে **কোনো trading operation করা হয় না**। method-টি শুধু হিসাবের জন্য, action হিসেবে নয়।
 
-The main task of the example:
+উদাহরণটির মূল লক্ষ্য:
 
-> understand what position volume can be opened without exceeding the specified account risk.
+> নির্ধারিত account risk না ছাড়িয়ে কত volume-এর position খোলা যায় তা বোঝা।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def order_calc_margin(
@@ -24,36 +24,36 @@ async def order_calc_margin(
 ) -> OrderCalcMarginData
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous
-* does not open trades
-* does not reserve funds
-* does not change account state
-* returns only the calculated margin value
+* method-টি asynchronous;
+* trade খোলে না;
+* fund reserve করে না;
+* account state বদলায় না;
+* শুধু হিসাব করা margin value ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Risk-based position sizing
+## 🧩 কোডের উদাহরণ — risk অনুযায়ী position size
 
 ```python
 async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
     """Calculate position size based on risk percentage"""
 
-    # Get account summary information
+    # account summary-এর তথ্য নিন
     summary = await account.account_summary()
 
-    # Maximum acceptable risk in money
+    # অর্থের অঙ্কে সর্বোচ্চ গ্রহণযোগ্য risk
     max_risk_amount = summary.account_balance * (risk_percent / 100.0)
 
-    print(f"Risk-based position sizing for {symbol}:")
-    print(f"  Account balance: ${summary.account_balance:,.2f}")
-    print(f"  Risk: {risk_percent}% = ${max_risk_amount:,.2f}\n")
+    print(f"{symbol}-এর risk অনুযায়ী position size:")
+    print(f"  account balance: ${summary.account_balance:,.2f}")
+    print(f"  risk: {risk_percent}% = ${max_risk_amount:,.2f}\n")
 
-    # Check several possible volumes
+    # কয়েকটি সম্ভাব্য volume পরীক্ষা করুন
     volumes = [0.01, 0.05, 0.10, 0.20, 0.50, 1.00]
 
-    print(f"{'Volume':<10} {'Margin':<15} {'% of Balance':<15}")
+    print(f"{'volume':<10} {'margin':<15} {'balance-এর %':<15}")
     print("-" * 45)
 
     for volume in volumes:
@@ -74,42 +74,42 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Getting Account Balance
+### 1️⃣ Account balance নেওয়া
 
 ```python
 summary = await account.account_summary()
 ```
 
-At this step:
+এই ধাপে:
 
-* the current account balance is obtained
-* it is used as the base for risk calculation
+* account-এর বর্তমান balance নেওয়া হয়;
+* risk হিসাবের ভিত্তি হিসেবে এটি ব্যবহার হয়।
 
-This is source data, not related to trading.
+এটি source data, trading operation নয়।
 
 ---
 
-### 2️⃣ Converting Risk from Percentage to Money
+### 2️⃣ Percentage risk-কে অর্থের অঙ্কে রূপান্তর
 
 ```python
 max_risk_amount = summary.account_balance * (risk_percent / 100.0)
 ```
 
-Example:
+উদাহরণ:
 
-* balance = $10,000
-* risk = 2%
-* acceptable risk = $200
+* balance = $10,000;
+* risk = 2%;
+* গ্রহণযোগ্য risk = $200।
 
-This is **pure user business logic**, not part of the API.
+এটি **সম্পূর্ণ user business logic**; API-এর অংশ নয়।
 
 ---
 
-### 3️⃣ Forming Hypothetical Trade
+### 3️⃣ কাল্পনিক trade তৈরি
 
 ```python
 request = OrderCalcMarginRequest(
@@ -120,72 +120,72 @@ request = OrderCalcMarginRequest(
 )
 ```
 
-Important to understand:
+মনে রাখুন:
 
-* the trade **is not opened**
-* parameters are used only for calculation
-* `open_price` can be a conditional value
+* trade-টি **খোলা হয় না**;
+* parameter শুধু হিসাবের কাজে লাগে;
+* `open_price` কাল্পনিক value হতে পারে।
 
-The request describes a *planned*, not a real operation.
+request-টি *পরিকল্পিত* operation বর্ণনা করে, বাস্তব নয়।
 
 ---
 
-### 4️⃣ Calculating Required Margin
+### 4️⃣ প্রয়োজনীয় margin হিসাব
 
 ```python
 result = await account.order_calc_margin(request)
 ```
 
-At this step:
+এই ধাপে:
 
-* the server calculates the margin
-* account settings, symbol, and order type are taken into account
-* a single number is returned — `result.margin`
+* server margin হিসাব করে;
+* account setting, symbol ও order type বিবেচনায় নেওয়া হয়;
+* `result.margin` নামে একটি number ফেরত আসে।
 
-No account state is changed in the process.
+এই প্রক্রিয়ায় account state বদলায় না।
 
 ---
 
-### 5️⃣ Comparing with Acceptable Risk
+### 5️⃣ গ্রহণযোগ্য risk-এর সঙ্গে তুলনা
 
 ```python
 margin_percent = (result.margin / summary.account_balance) * 100
 ```
 
-Here user code:
+এখানে user code:
 
-* compares the calculated margin with acceptable risk
-* makes a decision whether this volume is acceptable
+* হিসাব করা margin গ্রহণযোগ্য risk-এর সঙ্গে তুলনা করে;
+* এই volume গ্রহণযোগ্য কি না সিদ্ধান্ত নেয়।
 
-The API does not participate in this step.
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`order_calc_margin()`**:
-
-* performs server-side margin calculation
-* opens nothing
-* does not affect the account
-
-**User code**:
-
-* defines risk
-* selects volumes
-* interprets the result
-* makes trading decisions
+এই ধাপে API অংশ নেয় না।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-This example illustrates a safe and correct pattern:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **plan trade → calculate margin → assess risk → make decision**
+**`order_calc_margin()`-এর কাজ:**
 
-The `order_calc_margin()` method is intended precisely for the planning stage and should be used **before opening a trade**, not after.
+* server side-এ margin হিসাব করা;
+* কোনো position না খোলা;
+* account-এ প্রভাব না ফেলা।
 
-It allows making informed decisions without risking account state.
+**user code-এর কাজ:**
+
+* risk নির্ধারণ করা;
+* volume বেছে নেওয়া;
+* result-এর অর্থ বোঝা;
+* trading-এর সিদ্ধান্ত নেওয়া।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে নিরাপদ ও সঠিক ধাপ দেখানো হয়েছে:
+
+> **trade পরিকল্পনা → margin হিসাব → risk মূল্যায়ন → সিদ্ধান্ত**
+
+`order_calc_margin()` পরিকল্পনার ধাপের জন্য; trade খোলার **আগে** এটি ব্যবহার করুন।
+
+এতে account state ঝুঁকিতে না ফেলেই তথ্যভিত্তিক সিদ্ধান্ত নেওয়া যায়।

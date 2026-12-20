@@ -16,6 +16,7 @@
 async def get_floating_profit(self) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -50,6 +51,7 @@ MT5Account.account_info_double(property_id=ACCOUNT_PROFIT)
 AccountInformationService.AccountInfoDouble(property_id=13)
     ↓ terminal MT5
 ```
+
 
 **Qué ocurre:**
 
@@ -91,6 +93,7 @@ else:
 # Salida: Beneficio: +$125.50
 ```
 
+
 ### 2) Comparar el rendimiento con el balance
 
 ```python
@@ -110,6 +113,7 @@ if balance > 0:
     print(f"Rendimiento:    {profit_percent:+.2f}%")
 ```
 
+
 ### 3) Gestión del riesgo: cerrar posiciones al superar el límite de pérdida
 
 ```python
@@ -119,7 +123,7 @@ floating_pl = await sugar.get_floating_profit()
 max_loss_percent = 5.0
 max_loss = balance * max_loss_percent / 100
 
-print(f"Balance:        ${balance:.2f}")
+print(f"Saldo:        ${balance:.2f}")
 print(f"P/L flotante:   ${floating_pl:+.2f}")
 print(f"Pérdida máxima: -${max_loss:.2f}")
 
@@ -127,6 +131,7 @@ if floating_pl < -max_loss:
     print("Se superó el límite de pérdidas; cerrando todas las posiciones")
     await sugar.close_all_positions()
 ```
+
 
 ---
 
@@ -151,6 +156,7 @@ equity = await sugar.get_equity()
 assert abs(equity - (balance + floating_pl)) < 0.01
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -170,6 +176,7 @@ realized_profit = balance_after - balance_before
 print(f"Beneficio realizado: ${realized_profit:.2f}")
 ```
 
+
 ### 2) No tener en cuenta los valores negativos
 
 ```python
@@ -184,6 +191,7 @@ if profit >= 0:
 else:
     print(f"Pérdida: ${profit:.2f}")
 ```
+
 
 ---
 

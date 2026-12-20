@@ -125,7 +125,7 @@ market_pb2.BOOK_TYPE_BUY         # = 1
 ## 📚 الشرح
 
 للاطلاع على شرح تفصيلي خطوة بخطوة مع أمثلة، راجع:
-**[MarketBookGet - How it works](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_get_HOW.md)**
+**[MarketBookGet - How it works](../HOW_IT_WORK/4.%20Market_Depth%28DOM%29_HOW/market_book_get_HOW.md)**
 
 ---
 
@@ -266,9 +266,9 @@ async def calculate_liquidity():
 
         print(f"[السيولة] {symbol}")
         print(f"  إجمالي مستويات DOM: {len(dom_data.mql_book_infos)}")
-        print(f"  حجم جانب الشراء: {buy_volume:.2f} لوت")
-        print(f"  حجم جانب البيع: {sell_volume:.2f} لوت")
-        print(f"  إجمالي الحجم: {total_volume:.2f} لوت")
+        print(f"  حجم جانب الشراء: {buy_volume:.2f} lots")
+        print(f"  حجم جانب البيع: {sell_volume:.2f} lots")
+        print(f"  إجمالي الحجم: {total_volume:.2f} lots")
 
         if total_volume > 0:
             buy_percent = (buy_volume / total_volume) * 100
@@ -372,8 +372,8 @@ async def monitor_imbalance(duration: int = 30):
                 print("\033[2J\033[H")
 
                 print(f"=== اختلال DOM للرمز {symbol} ===\n")
-                print(f"الشراء:  {buy_volume:>8.2f} لوت")
-                print(f"البيع: {sell_volume:>8.2f} لوت")
+                print(f"الشراء:  {buy_volume:>8.2f} lots")
+                print(f"البيع: {sell_volume:>8.2f} lots")
                 print(f"\nالاختلال: {imbalance:+.2f}%")
 
                 if imbalance > 20:
@@ -443,7 +443,7 @@ async def volume_at_price():
         for price, volume in sorted_bins[:15]:  # عرض أعلى 15 نطاقًا
             bar_length = int((volume / max_volume) * 30)
             bar = "#" * bar_length
-            print(f"{price:.5f}-{price+bin_size:.5f}  {volume:>8.2f} لوت  {bar}")
+            print(f"{price:.5f}-{price+bin_size:.5f}  {volume:>8.2f} lots  {bar}")
 
     finally:
         await account.channel.close()
@@ -457,7 +457,7 @@ asyncio.run(volume_at_price())
 
 * [MarketBookAdd](./market_book_add.md) — الاشتراك في تحديثات DOM
 * [MarketBookRelease](./market_book_release.md) — إلغاء الاشتراك في DOM
-* [الرمزInfoTick](../2.%20الرمز_Information/symbol_info_tick.md) — جلب أسعار tick الحالية
+* [symbol_info_tick](../2.%20Symbol_Information/symbol_info_tick.md) — جلب أسعار tick الحالية
 
 
 

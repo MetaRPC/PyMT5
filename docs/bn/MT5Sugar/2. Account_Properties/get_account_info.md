@@ -1,16 +1,16 @@
-# Get Account Info (`get_account_info`)
+# Account info সংগ্রহ (`get_account_info`)
 
-> **Sugar method:** Returns complete account information as structured dataclass.
+> **Sugar method:** account-এর সম্পূর্ণ তথ্য structured dataclass হিসেবে ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_account_info()`
-* **Returns:** `AccountInfo` dataclass with 10 fields
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** 10টি field-সহ `AccountInfo` dataclass
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_account_info(self) -> AccountInfo
@@ -18,40 +18,40 @@ async def get_account_info(self) -> AccountInfo
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| *None* | - | No parameters required |
+| *None* | - | কোনো parameter লাগে না |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `AccountInfo` | `dataclass` | Complete account information |
+| `AccountInfo` | `dataclass` | account-এর সম্পূর্ণ তথ্য |
 
-**AccountInfo fields:**
+**AccountInfo-এর field:**
 
-- `login` (int) - Account number
-- `balance` (float) - Account balance
-- `equity` (float) - Current equity
-- `profit` (float) - Floating P/L
-- `margin` (float) - Used margin
-- `free_margin` (float) - Free margin
-- `margin_level` (float) - Margin level %
-- `leverage` (int) - Account leverage
-- `currency` (str) - Account currency
-- `company` (str) - Broker name
-
----
-
-## 🏛️ Essentials
-
-* **What it is:** Single method to get ALL account data at once.
-* **Why you need it:** More efficient than calling 10+ separate methods.
-* **Advantage:** One API call instead of multiple requests.
+- `login` (`int`) — account number
+- `balance` (`float`) — account balance
+- `equity` (`float`) — বর্তমান equity
+- `profit` (`float`) — floating P/L
+- `margin` (`float`) — ব্যবহৃত margin
+- `free_margin` (`float`) — free margin
+- `margin_level` (`float`) — margin level %
+- `leverage` (`int`) — account leverage
+- `currency` (`str`) — account-এর currency
+- `company` (`str`) — broker-এর নাম
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+* **এটি কী:** একটি method-এই account-এর সব data পাওয়া যায়।
+* **কেন দরকার:** ১০টির বেশি আলাদা method call করার চেয়ে এটি কার্যকর।
+* **সুবিধা:** একাধিক request-এর বদলে একটি API call লাগে।
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_account_info()
@@ -64,58 +64,58 @@ AccountHelperService + AccountInformationService
     ↓ MT5 Terminal
 ```
 
-**What happens:**
+**যা ঘটে:**
 
-1. **Sugar Layer:** Calls service, wraps result in AccountInfo dataclass
-2. **Service Layer:** Makes 5 internal gRPC calls, returns AccountSummary
-3. **Account Layer:** Combines account_summary() + 4 account_info_double() calls
-4. **Result:** Complete account snapshot in one dataclass
+১. **Sugar Layer:** service call করে result `AccountInfo` dataclass-এ মোড়ায়
+2. **Service Layer:** ভেতরে 5টি gRPC call করে `AccountSummary` ফেরত দেয়
+3. **Account Layer:** `account_summary()` ও 4টি `account_info_double()` call-এর result একত্র করে
+4. **Result:** একটি dataclass-এ account-এর সম্পূর্ণ snapshot
 
-**Related files:**
+**সংশ্লিষ্ট file:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:2031`
 - Service: `src/pymt5/mt5_service.py:254`
-- Account: `package/MetaRpcMT5/helpers/mt5_account.py:540`
+- অ্যাকাউন্ট: `package/MetaRpcMT5/helpers/mt5_account.py:540`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Account dashboard** - Display all account metrics
+**Account dashboard** — account-এর সব metric দেখাতে
 
-**Risk checks** - Verify multiple parameters at once
+**Risk check** — একসঙ্গে একাধিক parameter যাচাই
 
-**Logging** - Record complete account state
+**Logging** — account-এর সম্পূর্ণ state নথিবদ্ধ
 
-**Decision making** - Access all data for trading logic
+**সিদ্ধান্ত নেওয়া** — trading logic-এর জন্য সব data ব্যবহার
 
-**Efficiency** - Replace multiple individual calls
+**কার্যকারিতা** — একাধিক আলাদা call-এর বদলে ব্যবহার
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get all account data at once
+### ১) একবারে account-এর সব data নিন
 
 ```python
 info = await sugar.get_account_info()
 
-print(f"Account:      {info.login}")
-print(f"Balance:      ${info.balance:.2f}")
-print(f"Equity:       ${info.equity:.2f}")
-print(f"Profit:       ${info.profit:+.2f}")
-print(f"Free Margin:  ${info.free_margin:.2f}")
+print(f"অ্যাকাউন্ট:      {info.login}")
+print(f"ব্যালেন্স:      ${info.balance:.2f}")
+print(f"ইকুইটি:       ${info.equity:.2f}")
+print(f"লাভ:       ${info.profit:+.2f}")
+print(f"অবশিষ্ট Margin:  ${info.free_margin:.2f}")
 print(f"Margin Level: {info.margin_level:.2f}%")
 print(f"Leverage:     1:{info.leverage}")
-print(f"Currency:     {info.currency}")
+print(f"মুদ্রা:     {info.currency}")
 ```
 
 ---
 
-### 2) Efficient vs inefficient approach
+### ২) কার্যকর ও অকার্যকর পদ্ধতি
 
 ```python
-# INEFFICIENT - 6 separate calls
+# অকার্যকর: ৬টি আলাদা call
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 margin = await sugar.get_margin()
@@ -123,36 +123,36 @@ free_margin = await sugar.get_free_margin()
 margin_level = await sugar.get_margin_level()
 profit = await sugar.get_floating_profit()
 
-# EFFICIENT - 1 call gets everything
+# কার্যকর: ১টি call-এ সব তথ্য
 info = await sugar.get_account_info()
-# Access: info.balance, info.equity, info.margin, etc.
+# ব্যবহার করুন: info.balance, info.equity, info.margin ইত্যাদি
 ```
 
 ---
 
-### 3) Complete account health check
+### ৩) account health-এর সম্পূর্ণ check
 
 ```python
 info = await sugar.get_account_info()
 
 print("=" * 50)
-print("ACCOUNT HEALTH REPORT")
+print("অ্যাকাউন্টের অবস্থা প্রতিবেদন")
 print("=" * 50)
 print(f"Broker:        {info.company}")
-print(f"Account:       {info.login}")
-print(f"Currency:      {info.currency}")
+print(f"অ্যাকাউন্ট:       {info.login}")
+print(f"মুদ্রা:      {info.currency}")
 print(f"Leverage:      1:{info.leverage}")
 print("-" * 50)
-print(f"Balance:       ${info.balance:>12,.2f}")
-print(f"Equity:        ${info.equity:>12,.2f}")
-print(f"Profit/Loss:   ${info.profit:>12,.2f}")
+print(f"ব্যালেন্স:       ${info.balance:>12,.2f}")
+print(f"ইকুইটি:        ${info.equity:>12,.2f}")
+print(f"লাভ/ক্ষতি:   ${info.profit:>12,.2f}")
 print("-" * 50)
-print(f"Used Margin:   ${info.margin:>12,.2f}")
-print(f"Free Margin:   ${info.free_margin:>12,.2f}")
+print(f"ব্যবহৃত Margin:   ${info.margin:>12,.2f}")
+print(f"অবশিষ্ট Margin:   ${info.free_margin:>12,.2f}")
 print(f"Margin Level:  {info.margin_level:>11.2f}%")
 print("=" * 50)
 
-# Health assessment
+# অবস্থা মূল্যায়ন
 if info.margin_level < 100:
     status = "CRITICAL"
 elif info.margin_level < 200:
@@ -162,86 +162,86 @@ elif info.free_margin < 100:
 else:
     status = "HEALTHY"
 
-print(f"Status: {status}")
+print(f"অবস্থা: {status}")
 ```
 
 ---
 
-## Related Methods
+## সংশ্লিষ্ট method
 
-**Individual getters (less efficient):**
+**আলাদা getter (কম কার্যকর):**
 
-* `get_balance()` - Just balance
-* `get_equity()` - Just equity
-* `get_margin()` - Just margin
-* `get_free_margin()` - Just free margin
-* `get_margin_level()` - Just margin level
-* `get_floating_profit()` - Just floating P/L
+* `get_balance()` — শুধু balance
+* `get_equity()` — শুধু equity
+* `get_margin()` — শুধু margin
+* `get_free_margin()` — শুধু free margin
+* `get_margin_level()` — শুধু margin level
+* `get_floating_profit()` — শুধু floating P/L
 
-**Best practice:**
+**সেরা পদ্ধতি:**
 
 ```python
-# If you need 1-2 values:
+# ১–২টি value লাগলে:
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 
-# If you need 3+ values:
+# ৩টি বা তার বেশি value লাগলে:
 info = await sugar.get_account_info()
-# Use info.balance, info.equity, info.margin, etc.
+# info.balance, info.equity, info.margin ইত্যাদি ব্যবহার করুন
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Making multiple calls when one is enough
+### ১) একটি call যথেষ্ট হলেও একাধিক call করা
 
 ```python
-# WRONG - wasteful
+# ভুল - অকার্যকর
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 margin = await sugar.get_margin()
 free_margin = await sugar.get_free_margin()
-# 4 separate gRPC roundtrips!
+# আলাদা ৪টি gRPC round-trip!
 
-# CORRECT - efficient
+# সঠিক - কার্যকর
 info = await sugar.get_account_info()
-# 1 call, access all fields
+# ১টি call-এ সব field পাওয়া যায়
 ```
 
-### 2) Not using dataclass properly
+### ২) dataclass ঠিকভাবে ব্যবহার না করা
 
 ```python
-# WRONG - recreating what's already there
+# ভুল: আগে থেকেই থাকা তথ্য আবার তৈরি করা
 info = await sugar.get_account_info()
 my_balance = info.balance
 my_equity = info.equity
-# Just use info directly!
+# info সরাসরি ব্যবহার করুন!
 
-# CORRECT - use dataclass as-is
+# সঠিক: dataclass যেমন আছে তেমনই ব্যবহার করুন
 info = await sugar.get_account_info()
-print(f"Balance: ${info.balance:.2f}")
-print(f"Equity: ${info.equity:.2f}")
+print(f"ব্যালেন্স: ${info.balance:.2f}")
+print(f"ইকুইটি: ${info.equity:.2f}")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **Use for dashboards** - Perfect for displaying complete account state
+১. **Dashboard-এ ব্যবহার করুন** — account-এর সম্পূর্ণ state দেখাতে উপযোগী
 
-2. **Cache for efficiency** - If you need multiple fields, call once and reuse
+২. **কার্যকারিতার জন্য cache করুন** — একাধিক field লাগলে একবার call করে result পুনর্ব্যবহার করুন
 
-3. **Dataclass benefits** - Type hints, auto-completion in IDE
+৩. **Dataclass-এর সুবিধা** — type hint ও IDE-তে auto-completion
 
-4. **Check margin health** - Use `margin_level` and `free_margin` for risk monitoring
+৪. **Margin health পরীক্ষা করুন** — risk পর্যবেক্ষণে `margin_level` ও `free_margin` ব্যবহার করুন
 
-5. **Single call advantage** - More efficient than multiple individual method calls
+৫. **একটি call-এর সুবিধা** — আলাদা method বারবার call করার চেয়ে কার্যকর
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_balance](get_balance.md) - Get current account balance
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
-- [get_margin](get_margin.md) - Get used margin
+- [get_balance](get_balance.md) — account-এর বর্তমান balance নিন
+- [get_equity](get_equity.md) — equity নিন (balance + floating P/L)
+- [get_margin](get_margin.md) — ব্যবহৃত margin নিন

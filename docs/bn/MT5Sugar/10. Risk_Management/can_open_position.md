@@ -1,16 +1,16 @@
-# Can Open Position (`can_open_position`)
+# Position খোলা যাবে কি না যাচাই করুন (`can_open_position`)
 
-> **Sugar method:** Validates if a position can be opened with specified parameters.
+> **Sugar method:** নির্দিষ্ট parameter-সহ position খোলা যাবে কি না যাচাই করে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.can_open_position(symbol, volume)`
-* **Returns:** Tuple of (can_open: bool, reason: str)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** (can_open: bool, reason: str) tuple
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def can_open_position(
@@ -22,45 +22,45 @@ async def can_open_position(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
-| `volume` | `float` | Yes | - | Position volume in lots |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol (e.g., "EURUSD") |
+| `volume` | `float` | হ্যাঁ | - | lot-এ position-এর volume |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `Tuple[bool, str]` | First element: True if can open, False otherwise. Second element: reason string ("OK" or error description) |
+| `Tuple[bool, str]` | প্রথম মান: খোলা গেলে True, নইলে False। দ্বিতীয় মান: reason string ("OK" অথবা error-এর বিবরণ) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Validates order before actual placement
+- order দেওয়ার আগে সেটি যাচাই করে
 - Checks margin requirements
 - Checks symbol availability
 - Checks volume constraints
-- Returns validation result with reason
+- কারণসহ validation-এর ফলাফল ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Simulates BUY order at current ASK price
-- Does NOT actually place order
-- Uses MT5's order_check function
-- Returns tuple (success, message)
+- বর্তমান ASK price-এ BUY order অনুকরণ করে
+- বাস্তবে order দেয় না
+- MT5-এর order_check function ব্যবহার করে
+- (success, message) tuple ফেরত দেয়
 - Return code 0 = OK
-- Non-zero code = validation failed
+- code শূন্য না হলে validation ব্যর্থ হয়েছে
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.can_open_position()
@@ -78,45 +78,45 @@ TradingService.OrderCheck()
     ↓ returns (returned_code, comment)
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_symbol_tick() for current price
-2. Sugar creates MrpcMqlTradeRequest with BUY order
-3. Sugar wraps request in OrderCheckRequest
-4. Sugar calls Service.check_order()
-5. Service forwards to Account.order_check()
-6. Account sends gRPC order check request
-7. Terminal validates order parameters
-8. Returns result with code and comment
-9. Sugar returns tuple (success: bool, reason: str)
+1. বর্তমান price পেতে Sugar Service.get_symbol_tick() call করে
+2. Sugar BUY order-সহ MrpcMqlTradeRequest তৈরি করে
+3. Sugar request-টিকে OrderCheckRequest-এ wrap করে
+4. Sugar, Service.check_order() call করে
+5. Service অনুরোধটি Account.order_check()-এ পাঠায়
+6. Account gRPC order check request পাঠায়
+7. Terminal order-এর parameter যাচাই করে
+8. code ও comment-সহ ফলাফল ফেরত দেয়
+9. Sugar tuple ফেরত দেয় (success: bool, reason: str)
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1774`
 - Service: `src/pymt5/mt5_service.py:1018`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `can_open_position()` when:**
-- Validating orders before placement
+**`can_open_position()()` ব্যবহার করুন, যখন:**
+- order দেওয়ার আগে যাচাই করা
 - Checking margin availability
-- Pre-flight checks in trading systems
+- trading system-এ pre-flight check করতে
 - Error prevention
-- Building safe trading applications
+- নিরাপদ trading application তৈরি করা
 
-**Don't use when:**
-- Already confident order will succeed
-- Performance is critical (adds extra call)
-- Order validation is redundant
-- Testing with demo account
+**ব্যবহার করবেন না, যখন:**
+- order সফল হবে বলে আগে থেকেই নিশ্চিত থাকলে
+- performance খুব গুরুত্বপূর্ণ হলে (এতে অতিরিক্ত call হয়)
+- order validation অপ্রয়োজনীয় মনে হলে
+- demo account দিয়ে পরীক্ষা করা
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Validate Before Opening
+### উদাহরণ ১: Validate Before Opening
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -135,24 +135,24 @@ async def safe_open():
     symbol = "EURUSD"
     volume = 1.0
 
-    # Check if can open
+    # খোলা যাবে কি না যাচাই করুন
     can_open, reason = await sugar.can_open_position(symbol, volume)
 
     if can_open:
-        print(f"Validation passed: {reason}")
+        print(f"যাচাই সফল: {reason}")
 
-        # Safe to open
+        # খোলা নিরাপদ
         ticket = await sugar.buy_market(symbol, volume=volume)
-        print(f"Order opened: {ticket}")
+        print(f"order খোলা হয়েছে: {ticket}")
     else:
-        print(f"Cannot open position: {reason}")
+        print(f"position খোলা যাচ্ছে না: {reason}")
 
 # Output:
 # Validation passed: OK
 # Order opened: 123456789
 ```
 
-### Example 2: Check Margin Before Trading
+### উদাহরণ ২: Check Margin Before Trading
 
 ```python
 async def check_margin():
@@ -168,26 +168,26 @@ async def check_margin():
 
     symbol = "EURUSD"
 
-    # Want to open large position
+    # বড় position খুলতে চান
     desired_volume = 10.0
 
-    # Check if possible
+    # সম্ভব কি না যাচাই করুন
     can_open, reason = await sugar.can_open_position(symbol, desired_volume)
 
     if not can_open:
-        print(f"Cannot open {desired_volume} lots: {reason}")
+        print(f"{desired_volume} lot খোলা যাচ্ছে না: {reason}")
 
-        # Try smaller size
+        # আরও ছোট size চেষ্টা করুন
         for volume in [5.0, 2.0, 1.0, 0.5]:
             can_open, reason = await sugar.can_open_position(symbol, volume)
 
             if can_open:
-                print(f"Can open {volume} lots")
+                print(f"{volume} lot খোলা যাবে")
                 ticket = await sugar.buy_market(symbol, volume=volume)
-                print(f"Opened: {ticket}")
+                print(f"খোলা হয়েছে: {ticket}")
                 break
     else:
-        print(f"Can open full {desired_volume} lots")
+        print(f"পুরো {desired_volume} lot খোলা যাবে")
 
 # Output:
 # Cannot open 10.0 lots: Check failed: code=1
@@ -195,7 +195,7 @@ async def check_margin():
 # Opened: 123456789
 ```
 
-### Example 3: Validate Multiple Symbols
+### উদাহরণ ৩: Validate Multiple Symbols
 
 ```python
 async def validate_watchlist():
@@ -209,11 +209,11 @@ async def validate_watchlist():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Check multiple symbols
+    # একাধিক symbol পরীক্ষা করুন
     symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
     volume = 0.1
 
-    print("Checking which symbols can be traded:")
+    print("কোন symbol-গুলোতে trade করা যাবে তা পরীক্ষা করা হচ্ছে:")
 
     tradable = []
     not_tradable = []
@@ -228,44 +228,44 @@ async def validate_watchlist():
             not_tradable.append(symbol)
             print(f"  {symbol}: {reason}")
 
-    print(f"\nTradable ({len(tradable)}): {tradable}")
-    print(f"Not tradable ({len(not_tradable)}): {not_tradable}")
+    print(f"\ntrade করা যায় ({len(tradable)}): {tradable}")
+    print(f"trade করা যায় না ({len(not_tradable)}): {not_tradable}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Expecting detailed error messages**
+**সাধারণ ভুল ১: Expecting detailed error messages**
 ```python
-# ERROR: Reason string may not be very descriptive
+# ERROR: reason string-এ যথেষ্ট স্পষ্ট বিবরণ নাও থাকতে পারে
 can_open, reason = await sugar.can_open_position("EURUSD", 100.0)
 
 if not can_open:
-    print(reason)  # May just be "Check failed: code=1"
+    print(reason)  # শুধু "Check failed: code=1" হতে পারে
 ```
 
-**Solution:** Check specific conditions separately
+**সমাধান:** Check specific conditions separately
 ```python
-# Check margin separately
+# margin আলাদাভাবে পরীক্ষা করুন
 margin_needed = await sugar.calculate_required_margin("EURUSD", 100.0)
 free_margin = await sugar.get_free_margin()
 
 if margin_needed > free_margin:
-    print(f"Insufficient margin: need ${margin_needed:.2f}, have ${free_margin:.2f}")
+    print(f"পর্যাপ্ত margin নেই: need ${margin_needed:.2f}, আছে ${free_margin:.2f}")
 ```
 
-**Pitfall 2: Assuming validation guarantees success**
+**সাধারণ ভুল ২: Assuming validation guarantees success**
 ```python
-# Validation passed but order still might fail
+# validation সফল হলেও order ব্যর্থ হতে পারে
 can_open, reason = await sugar.can_open_position("EURUSD", 1.0)
 
 if can_open:
-    # Market conditions might change between check and execution
+    # যাচাই ও order কার্যকর হওয়ার মাঝে market condition বদলে যেতে পারে
     ticket = await sugar.buy_market("EURUSD", volume=1.0)  # May still fail
 ```
 
-**Solution:** Handle order errors
+**সমাধান:** Handle order errors
 ```python
 can_open, reason = await sugar.can_open_position("EURUSD", 1.0)
 
@@ -273,80 +273,80 @@ if can_open:
     try:
         ticket = await sugar.buy_market("EURUSD", volume=1.0)
     except Exception as e:
-        print(f"Order failed despite validation: {e}")
+        print(f"যাচাই সফল হওয়া সত্ত্বেও order ব্যর্থ: {e}")
 ```
 
-**Pitfall 3: Validating only BUY orders**
+**সাধারণ ভুল ৩: Validating only BUY orders**
 ```python
-# can_open_position only checks BUY orders
+# can_open_position শুধু BUY order পরীক্ষা করে
 can_open, reason = await sugar.can_open_position("EURUSD", 1.0)
 
-# But you might want to open SELL
+# তবে আপনি SELL খুলতে চাইতে পারেন
 ticket = await sugar.sell_market("EURUSD", volume=1.0)
 ```
 
-**Solution:** Validation is directional-agnostic for margin
+**সমাধান:** margin-এর ক্ষেত্রে validation দিকনিরপেক্ষ
 ```python
-# For margin purposes, BUY/SELL validation is similar
-# Volume and margin requirements are same
+# margin-এর দিক থেকে BUY/SELL validation একই রকম
+# volume ও margin-এর requirement একই
 can_open, reason = await sugar.can_open_position("EURUSD", 1.0)
 
 if can_open:
-    # Either direction should work
+    # দুই দিকের যেকোনোটি কাজ করার কথা
     ticket = await sugar.sell_market("EURUSD", volume=1.0)
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Safe trading wrapper**
+**পরামর্শ ১: Safe trading wrapper**
 ```python
 async def safe_buy_market(sugar, symbol, volume):
     """Open BUY position with validation."""
-    # Validate first
+    # আগে যাচাই করুন
     can_open, reason = await sugar.can_open_position(symbol, volume)
 
     if not can_open:
-        raise ValueError(f"Cannot open position: {reason}")
+        raise ValueError(f"position খোলা যাচ্ছে না: {reason}")
 
-    # Open position
+    # position খুলুন
     ticket = await sugar.buy_market(symbol, volume=volume)
 
     return ticket
 
-# Usage
+# ব্যবহার
 try:
     ticket = await safe_buy_market(sugar, "EURUSD", 1.0)
-    print(f"Opened: {ticket}")
+    print(f"খোলা হয়েছে: {ticket}")
 except ValueError as e:
     print(f"Error: {e}")
 ```
 
-**Tip 2: Find maximum tradable volume**
+**পরামর্শ ২: Find maximum tradable volume**
 ```python
 async def find_max_volume(sugar, symbol, start_volume=10.0):
     """Find maximum volume that can be opened."""
     volume = start_volume
 
-    # Binary search for maximum
+    # সর্বোচ্চ মান খুঁজতে binary search করুন
     while volume > 0.01:
         can_open, reason = await sugar.can_open_position(symbol, volume)
 
         if can_open:
             return volume
 
-        # Try half
+        # অর্ধেক দিয়ে চেষ্টা করুন
         volume = volume / 2
 
     return 0.01  # Minimum
 
-# Usage
+# ব্যবহার
 max_vol = await find_max_volume(sugar, "EURUSD", start_volume=10.0)
-print(f"Maximum volume: {max_vol} lots")
+print(f"সর্বোচ্চ volume: {max_vol} lots")
 ```
 
-**Tip 3: Pre-trade validation checklist**
+**পরামর্শ ৩: Pre-trade validation checklist**
 ```python
 async def validate_trade(sugar, symbol, volume):
     """Complete trade validation."""
@@ -356,34 +356,34 @@ async def validate_trade(sugar, symbol, volume):
         "sufficient_margin": False
     }
 
-    # Check 1: Symbol exists
+    # পরীক্ষা ১: symbol আছে কি না
     exists = await sugar.is_symbol_available(symbol)
     checks["symbol_exists"] = exists
 
     if not exists:
         return checks, "Symbol not available"
 
-    # Check 2: Can open position
+    # ২ নম্বর যাচাই: position খোলা যাবে কি না
     can_open, reason = await sugar.can_open_position(symbol, volume)
     checks["can_open"] = can_open
 
     if not can_open:
         return checks, f"Validation failed: {reason}"
 
-    # Check 3: Margin check
+    # পরীক্ষা ৩: margin যাচাই
     margin_needed = await sugar.calculate_required_margin(symbol, volume)
     free_margin = await sugar.get_free_margin()
     checks["sufficient_margin"] = margin_needed <= free_margin
 
     if margin_needed > free_margin:
-        return checks, f"Insufficient margin: ${margin_needed:.2f} needed, ${free_margin:.2f} available"
+        return checks, f"পর্যাপ্ত margin নেই: ${margin_needed:.2f} needed, ${free_margin:.2f} available"
 
     return checks, "All checks passed"
 
-# Usage
+# ব্যবহার
 checks, message = await validate_trade(sugar, "EURUSD", 1.0)
-print(f"Validation: {message}")
-print(f"Checks: {checks}")
+print(f"যাচাই: {message}")
+print(f"যাচাইয়ের ধাপ: {checks}")
 
 if all(checks.values()):
     ticket = await sugar.buy_market("EURUSD", volume=1.0)
@@ -391,9 +391,9 @@ if all(checks.values()):
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
 - [calculate_required_margin](calculate_required_margin.md) - Calculate margin needed
 - [get_free_margin](../2.%20Account_Properties/get_free_margin.md) - Check available margin
 - [buy_market](../4.%20Simple_Trading/buy_market.md) - Open BUY position
-- [calculate_position_size](calculate_position_size.md) - Calculate safe position size
+- [calculate_position_size](calculate_position_size.md) - নিরাপদ position size হিসাব করুন

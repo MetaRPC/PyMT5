@@ -24,8 +24,8 @@ async def symbol_info_string(
 النقاط الأساسية:
 
 * الطريقة غير متزامنة وتُستدعى باستخدام `await`
-* `symbol` — trading symbol name
-* `property` specifies which string property of the symbol to retrieve
+* `symbol` — اسم رمز التداول
+* يحدد `property` خاصية النص المطلوب جلبها من الرمز
 * تعيد الطريقة كائنًا يحتوي على قيمة الخاصية النصية
 
 ---

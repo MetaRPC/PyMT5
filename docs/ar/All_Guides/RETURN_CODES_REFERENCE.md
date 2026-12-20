@@ -437,7 +437,7 @@ async def main():
         if result.returned_code == TRADE_RETCODE_DONE:
             print(f"[OK] تمّ فتح الأمر بنجاح!")
             print(f"   التذكرة: #{result.order}")
-            print(f"   الحجم: {result.volume:.2f} لوت")
+            print(f"   الحجم: {result.volume:.2f} lots")
             print(f"   السعر: {result.price:.5f}")
         else:
             print(f"[X] فشل الأمر!")
@@ -609,7 +609,7 @@ except ApiError as e:
         print("[X] مسافة SL/TP غير صالحة")
         # جلب مستوى الوقف للرمز
         symbol_info = await sugar.get_symbol_info("EURUSD")
-        print(f"   الحد الأدنى للمسافة: {symbol_info.spread} points")
+        print(f"   الحد الأدنى للمسافة: {symbol_info.spread} نقطة")
 
     else:
         print(f"[X] فشل التعديل: {get_retcode_message(retcode)}")

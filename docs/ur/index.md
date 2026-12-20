@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">سیکھیں</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">شروعات</div>
       <p class="hx-gcDesc">یہاں نئے ہیں؟ سیٹ اپ، کنفیگریشن اور SDK کی ساخت کے جائزے سے شروع کریں۔</p>
       <div class="hx-gcCount">سیٹ اپ · جائزہ</div>
     </div>
@@ -46,7 +46,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">آرکیٹیکچر</div>
-      <div class="hx-gcTitle">Project Map</div>
+      <div class="hx-gcTitle">پروجیکٹ کا نقشہ</div>
       <p class="hx-gcDesc">آرکیٹیکچر کا جائزہ — کم، درمیانی اور sugar پرتیں کیسے مل کر کام کرتی ہیں۔</p>
       <div class="hx-gcCount">ساخت · پرتیں</div>
     </div>
@@ -56,7 +56,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">ایکو سسٹم</div>
-      <div class="hx-gcTitle">Trade Copier</div>
+      <div class="hx-gcTitle">ٹریڈ کاپیئر</div>
       <p class="hx-gcDesc">حکمتِ عملی کو اکاؤنٹس کے درمیان مِرر کریں — PyMT5، PyCopier کے ساتھ کیسے جُڑتا ہے (master → followers)۔</p>
       <div class="hx-gcCount">کاپیئر · master → followers</div>
     </div>

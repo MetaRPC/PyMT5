@@ -175,23 +175,23 @@ async def check_margin():
     can_open, reason = await sugar.can_open_position(symbol, desired_volume)
 
     if not can_open:
-        print(f"تعذّر فتح {desired_volume} لوت: {reason}")
+        print(f"تعذّر فتح {desired_volume} lots: {reason}")
 
         # جرّب حجمًا أصغر
         for volume in [5.0, 2.0, 1.0, 0.5]:
             can_open, reason = await sugar.can_open_position(symbol, volume)
 
             if can_open:
-                print(f"يمكن فتح {volume} لوت")
+                print(f"يمكن فتح {volume} lots")
                 ticket = await sugar.buy_market(symbol, volume=volume)
                 print(f"تم الفتح: {ticket}")
                 break
     else:
-        print(f"يمكن فتح الحجم الكامل {desired_volume} لوت")
+        print(f"يمكن فتح الحجم الكامل {desired_volume} lots")
 
 # الناتج:
-# تعذّر فتح 10.0 لوت: فشل التحقق: code=1
-# يمكن فتح 2.0 لوت
+# تعذّر فتح 10.0 lots: فشل التحقق: code=1
+# يمكن فتح 2.0 lots
 # تم الفتح: 123456789
 ```
 
@@ -315,7 +315,7 @@ async def safe_buy_market(sugar, symbol, volume):
 
     return ticket
 
-# Usage
+# طريقة الاستخدام
 try:
     ticket = await safe_buy_market(sugar, "EURUSD", 1.0)
     print(f"تم الفتح: {ticket}")
@@ -341,9 +341,9 @@ async def find_max_volume(sugar, symbol, start_volume=10.0):
 
     return 0.01  # الحد الأدنى
 
-# Usage
+# طريقة الاستخدام
 max_vol = await find_max_volume(sugar, "EURUSD", start_volume=10.0)
-print(f"أقصى حجم: {max_vol} لوت")
+print(f"أقصى حجم: {max_vol} lots")
 ```
 
 **النصيحة 3: قائمة تحقق قبل التداول**
@@ -380,7 +380,7 @@ async def validate_trade(sugar, symbol, volume):
 
     return checks, "اجتازت جميع الفحوصات"
 
-# Usage
+# طريقة الاستخدام
 checks, message = await validate_trade(sugar, "EURUSD", 1.0)
 print(f"التحقق: {message}")
 print(f"الفحوصات: {checks}")

@@ -161,13 +161,13 @@ async def todays_deals():
     print(f"صفقات اليوم: {len(deals)}")
 
     for deal in deals:
-        print(f"#{deal.ticket}: {deal.symbol} {deal.volume} لوت، "
+        print(f"#{deal.ticket}: {deal.symbol} {deal.volume} lots، "
               f"الربح: ${deal.profit:.2f}")
 
 # الناتج:
 # صفقات اليوم: 5
-# #123456: EURUSD 0.1 لوت، الربح: $12.50
-# #123457: GBPUSD 0.05 لوت، الربح: -$3.20
+# #123456: EURUSD 0.1 lots، الربح: $12.50
+# #123457: GBPUSD 0.05 lots، الربح: -$3.20
 ```
 
 ### المثال 2: أداء هذا الأسبوع

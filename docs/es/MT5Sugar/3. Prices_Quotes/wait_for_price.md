@@ -20,6 +20,7 @@ async def wait_for_price(
 ) -> PriceInfo
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -74,6 +75,7 @@ MT5Account.symbol_info_tick()
 MarketInfoService.SymbolInfoTick()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -133,6 +135,7 @@ async def connect_and_validate():
         await sugar.disconnect()
 ```
 
+
 ### Ejemplo 2: Consultar varios símbolos
 
 ```python
@@ -159,6 +162,7 @@ async def validate_symbols():
 
     await sugar.disconnect()
 ```
+
 
 ### Ejemplo 3: Reintentar con espera progresiva
 
@@ -196,6 +200,7 @@ async def get_price_with_retry():
     await sugar.disconnect()
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -210,10 +215,12 @@ except TimeoutError:
     pass
 ```
 
+
 **Solución:** utiliza un tiempo razonable (por ejemplo, 5-10 segundos).
 ```python
 price = await sugar.wait_for_price(timeout=10.0)
 ```
+
 
 **Error 2: Interpretar el timeout como prueba de que el mercado está cerrado**
 ```python
@@ -224,6 +231,7 @@ except TimeoutError:
     pass
 ```
 
+
 **Solución:** gestiona el timeout como un fallo de respuesta y comprueba por separado el horario del mercado si es necesario.
 ```python
 try:
@@ -232,11 +240,13 @@ except TimeoutError:
     print("No se recibió respuesta de precio dentro del tiempo límite")
 ```
 
+
 **Error 3: No gestionar TimeoutError**
 ```python
 # INCORRECTO: una excepción no gestionada puede detener el programa
 price = await sugar.wait_for_price(timeout=3.0)
 ```
+
 
 **Solución:** envuelve la llamada en `try/except`.
 ```python
@@ -245,6 +255,7 @@ try:
 except TimeoutError as e:
     logger.error(f"Se agotó el tiempo de espera del precio: {e}")
 ```
+
 
 ---
 
@@ -261,6 +272,7 @@ except TimeoutError:
     print("La conexión se estableció, pero la consulta de precio no respondió a tiempo")
 ```
 
+
 **Consejo 2: Interpretar correctamente el resultado**
 ```python
 try:
@@ -271,6 +283,7 @@ except TimeoutError:
 
 print(f"¿Respondió la consulta?: {request_responded}")
 ```
+
 
 **Consejo 3: Combinarlo con la selección del símbolo**
 ```python
@@ -284,6 +297,7 @@ try:
 except TimeoutError:
     print(f"No se recibió respuesta de precio para {symbol} a tiempo")
 ```
+
 
 ---
 

@@ -16,6 +16,7 @@
 async def get_margin_level(self) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -50,6 +51,7 @@ MT5Account.account_info_double(property_id=ACCOUNT_MARGIN_LEVEL)
 AccountInformationService.AccountInfoDouble(property_id=12)
     ↓ terminal MT5
 ```
+
 
 **Qué ocurre:**
 
@@ -89,6 +91,7 @@ if margin_level < 200:
 # Salida: Nivel de margen: 450.00%
 ```
 
+
 ### 2) Gestionar posiciones según el riesgo
 
 ```python
@@ -104,6 +107,7 @@ elif margin_level < 200:
 elif margin_level > 500:
     print("El nivel de margen permite operar según este ejemplo")
 ```
+
 
 ### 3) Panel completo del estado del margen
 
@@ -132,6 +136,7 @@ else:
 print(f"Estado: {status}")
 ```
 
+
 ---
 
 ## Métodos relacionados
@@ -158,6 +163,7 @@ margin_level = await sugar.get_margin_level()
 # Ambos valores deberían coincidir
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -177,6 +183,7 @@ elif margin_level < 200:
     print("Reducir la exposición")
 ```
 
+
 ### 2) No tener en cuenta que el margen puede ser cero
 
 ```python
@@ -190,6 +197,7 @@ margin_level = await sugar.get_margin_level()
 # O calcularlo manualmente con una comprobación:
 level = (equity / margin * 100) if margin > 0 else 0
 ```
+
 
 ---
 

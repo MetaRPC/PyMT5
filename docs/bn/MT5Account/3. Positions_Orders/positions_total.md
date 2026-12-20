@@ -1,48 +1,49 @@
-# Get Total Number of Open Positions
+# খোলা পজিশনের মোট সংখ্যা পাওয়া
 
-> **Request:** total count of currently open positions on the trading account.
+> **Request:** ট্রেডিং অ্যাকাউন্টে বর্তমানে খোলা পজিশনের মোট সংখ্যা পাওয়া।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Low-level API:** `MT5Account.positions_total(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
-* **gRPC service:** `mt5_term_api.TradeFunctions`
-* **Proto definition:** `PositionsTotal` (defined in `mt5-term-api-trade-functions.proto`)
-* **Enums in this method:** 0 enums (simple count only)
+* **নিম্ন-স্তরের API:** `MT5Account.positions_total(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
+* **gRPC সার্ভিস:** `mt5_term_api.TradeFunctions`
+* **Proto ডেফিনিশন:** `PositionsTotal` (`mt5-term-api-trade-functions.proto`-এ সংজ্ঞায়িত)
+* **এই মেথডের enum:** 0টি enum (শুধু সংখ্যা গণনা)
 
 ### RPC
 
-* **Service:** `mt5_term_api.TradeFunctions`
-* **Method:** `PositionsTotal(Empty) -> PositionsTotalReply`
-* **Low-level client (generated):** `TradeFunctionsStub.PositionsTotal(request, metadata, timeout)`
+* **সার্ভিস:** `mt5_term_api.TradeFunctions`
+* **মেথড:** `PositionsTotal(Empty) -> PositionsTotalReply`
+* **নিম্ন-স্তরের ক্লায়েন্ট (জেনারেট করা):** `TradeFunctionsStub.PositionsTotal(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Get the total count of open positions without fetching detailed position data.
-* **Why you need it.** Quick check for open positions. Useful for risk management and trading logic.
-* **When to use.** Use this when you only need the count. Use `opened_orders()` for full position details.
-
----
-
-## 🎯 Purpose
-
-Use it to get a simple count of open positions:
-
-* Check if there are any open positions
-* Monitor position count before placing new trades
-* Implement position limits (max concurrent positions)
-* Quick status check without loading full position data
-* Efficient - minimal data transfer
+* **এটি কী।** পজিশনের বিস্তারিত ডেটা না নিয়েই খোলা পজিশনের মোট সংখ্যা পাওয়া।
+* **কেন এটি প্রয়োজন।** খোলা পজিশন দ্রুত পরীক্ষা করার জন্য। Risk management এবং ট্রেডিং logic-এর জন্য উপযোগী।
+* **কখন ব্যবহার করবেন।** যখন শুধু সংখ্যা প্রয়োজন, তখন এটি ব্যবহার করুন। পজিশনের সম্পূর্ণ তথ্যের জন্য `opened_orders()` ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**-> [positions_total - How it works](../HOW_IT_WORK/3. Position_Orders_Information_HOW/positions_total_HOW.md)**
+খোলা পজিশনের সংখ্যা পাওয়ার জন্য এটি ব্যবহার করুন:
+
+* কোনো খোলা পজিশন রয়েছে কি না পরীক্ষা করা
+* নতুন ট্রেড স্থাপন করার আগে পজিশনের সংখ্যা পর্যবেক্ষণ করা
+* পজিশনের সীমা বাস্তবায়ন করা (একই সময়ে সর্বাধিক খোলা পজিশন)
+* পজিশনের সম্পূর্ণ ডেটা লোড না করেই দ্রুত status পরীক্ষা করা
+* কার্যকর - ন্যূনতম ডেটা স্থানান্তর
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**-> [positions_total - এটি কীভাবে কাজ করে](../HOW_IT_WORK/3. Position_Orders_Information_HOW/positions_total_HOW.md)**
+
+---
+
+## মেথড সিগনেচার
 
 ```python
 async def positions_total(
@@ -52,15 +53,15 @@ async def positions_total(
 ) -> trade_functions_pb2.PositionsTotalData
 ```
 
-**Request message:**
+**Request মেসেজ:**
 
 ```protobuf
 message Empty {
-  // No parameters needed
+  // কোনো প্যারামিটারের প্রয়োজন নেই
 }
 ```
 
-**Reply message:**
+**Reply মেসেজ:**
 
 ```protobuf
 message PositionsTotalReply {
@@ -77,67 +78,67 @@ message PositionsTotalData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter     | Type                    | Description                                             |
+| প্যারামিটার | টাইপ | বিবরণ |
 | ------------- | ----------------------- | ------------------------------------------------------- |
-| `deadline`    | `datetime` (optional)   | Deadline for the gRPC call (UTC datetime)              |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation                    |
+| `deadline` | `datetime` (ঐচ্ছিক) | gRPC কলের সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (ঐচ্ছিক) | অপারেশন বাতিল করার জন্য ইভেন্ট |
 
-**No additional parameters** - this method returns the total count only.
+**কোনো অতিরিক্ত প্যারামিটার নেই** - এই মেথডটি শুধু মোট সংখ্যা ফেরত দেয়।
 
-**Deadline options:**
+**Deadline-এর অপশনসমূহ:**
 
 ```python
 from datetime import datetime, timedelta, timezone
 
-# 1. With deadline (recommended)
+# 1. deadline সহ (সুপারিশকৃত)
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 result = await account.positions_total(deadline=deadline)
 
-# 2. With cancellation event
+# 2. cancellation event সহ
 cancel_event = asyncio.Event()
 result = await account.positions_total(cancellation_event=cancel_event)
 
-# 3. No deadline (uses default timeout if configured)
+# 3. deadline ছাড়া (কনফিগার করা থাকলে ডিফল্ট timeout ব্যবহার করে)
 result = await account.positions_total()
 ```
 
 ---
 
-## ⬆️ Output - `PositionsTotalData`
+## ⬆️ আউটপুট - `PositionsTotalData`
 
-| Field             | Type    | Python Type | Description                                      |
+| ফিল্ড | টাইপ | Python টাইপ | বিবরণ |
 | ----------------- | ------- | ----------- | ------------------------------------------------ |
-| `total_positions` | `int32` | `int`       | Total number of currently open positions         |
+| `total_positions` | `int32` | `int` | বর্তমানে খোলা পজিশনের মোট সংখ্যা |
 
-**Return value:** The method returns `PositionsTotalData` object with `total_positions` field accessible as attribute.
+**রিটার্ন ভ্যালু:** মেথডটি `PositionsTotalData` অবজেক্ট ফেরত দেয়, যার `total_positions` ফিল্ডটি attribute হিসেবে অ্যাক্সেস করা যায়।
 
-**Access the count:**
+**সংখ্যা অ্যাক্সেস করুন:**
 
 ```python
 data = await account.positions_total()
 count = data.total_positions
-print(f"Open positions: {count}")
+print(f"খোলা পজিশন: {count}")
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** All `MT5Account` methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Lightweight:** This method only returns a count - use `opened_orders()` to get full position details.
-* **Connection required:** You must call `connect_by_host_port()` or `connect_by_server_name()` before using this method.
-* **Real-time count:** The count reflects the current state at the time of the call.
-* **Thread safety:** All async methods are safe to call concurrently from multiple asyncio tasks.
-* **UUID handling:** The terminal instance UUID is auto-generated by the server if not provided. For explicit control (e.g., in streaming scenarios), pass `id_=uuid4()` to constructor.
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` মেথডে সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+* **ডিফল্ট timeout:** `deadline` যদি `None` হয়, তাহলে মেথডটি অনির্দিষ্টকাল অপেক্ষা করবে (অথবা সার্ভারের timeout পর্যন্ত)।
+* **Lightweight:** এই মেথডটি শুধু সংখ্যা ফেরত দেয় - পজিশনের সম্পূর্ণ তথ্য পেতে `opened_orders()` ব্যবহার করুন।
+* **সংযোগ আবশ্যক:** এই মেথড ব্যবহার করার আগে অবশ্যই `connect_by_host_port()` অথবা `connect_by_server_name()` কল করতে হবে।
+* **Real-time গণনা:** সংখ্যাটি কল করার সময়কার বর্তমান state প্রতিফলিত করে।
+* **Thread safety:** সব async মেথড একাধিক asyncio task থেকে একই সময়ে নিরাপদে কল করা যায়।
+* **UUID handling:** টার্মিনাল instance-এর UUID প্রদান করা না হলে সার্ভার স্বয়ংক্রিয়ভাবে সেটি জেনারেট করে। সরাসরি নিয়ন্ত্রণের জন্য (যেমন, স্ট্রিমিং পরিস্থিতিতে), constructor-এ `id_=uuid4()` পাস করুন।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get total open positions
+### 1) খোলা পজিশনের মোট সংখ্যা পান
 
 ```python
 import asyncio
@@ -145,27 +146,27 @@ from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
 
 async def main():
-    # Create account instance
+    # অ্যাকাউন্ট instance তৈরি করুন
     account = MT5Account(
         user=12345678,
         password="your_password",
         grpc_server="mt5.mrpc.pro:443"
     )
 
-    # Connect first
+    # প্রথমে সংযোগ স্থাপন করুন
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
     )
 
     try:
-        # Set deadline
+        # deadline সেট করুন
         deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
-        # Get total positions
+        # পজিশনের মোট সংখ্যা পান
         data = await account.positions_total(deadline=deadline)
 
-        print(f"Total open positions: {data.total_positions}")
+        print(f"খোলা পজিশনের মোট সংখ্যা: {data.total_positions}")
 
     finally:
         await account.channel.close()
@@ -173,15 +174,15 @@ async def main():
 asyncio.run(main())
 ```
 
-### 2) Check if any positions are open
+### 2) কোনো পজিশন খোলা রয়েছে কি না পরীক্ষা করুন
 
 ```python
 async def has_open_positions(account: MT5Account) -> bool:
     """
-    Check if there are any open positions.
+    কোনো খোলা পজিশন রয়েছে কি না পরীক্ষা করুন।
 
-    Returns:
-        True if there are open positions
+    ফেরত দেয়:
+        খোলা পজিশন থাকলে True
     """
     deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
@@ -190,63 +191,63 @@ async def has_open_positions(account: MT5Account) -> bool:
     has_positions = data.total_positions > 0
 
     if has_positions:
-        print(f"[OK] {data.total_positions} position(s) open")
+        print(f"[OK] {data.total_positions}টি পজিশন খোলা রয়েছে")
     else:
-        print("[OK] No open positions")
+        print("[OK] কোনো খোলা পজিশন নেই")
 
     return has_positions
 
-# Usage:
+# ব্যবহার:
 if await has_open_positions(account):
-    print("Account has active positions")
+    print("অ্যাকাউন্টে সক্রিয় পজিশন রয়েছে")
 else:
-    print("Account is flat")
+    print("অ্যাকাউন্টে কোনো খোলা পজিশন নেই")
 ```
 
-### 3) Position limit checker
+### 3) পজিশনের সীমা পরীক্ষাকারী
 
 ```python
 async def check_position_limit(account: MT5Account, max_positions: int = 5) -> bool:
     """
-    Check if current position count is below limit.
+    বর্তমান পজিশনের সংখ্যা সীমার নিচে রয়েছে কি না পরীক্ষা করুন।
 
     Args:
         account: MT5Account instance
-        max_positions: Maximum allowed open positions
+        max_positions: অনুমোদিত খোলা পজিশনের সর্বাধিক সংখ্যা
 
-    Returns:
-        True if can open more positions
+    ফেরত দেয়:
+        আরও পজিশন খোলা গেলে True
     """
     data = await account.positions_total()
 
     current = data.total_positions
 
     if current >= max_positions:
-        print(f"[WARNING] Position limit reached: {current}/{max_positions}")
+        print(f"[WARNING] পজিশনের সীমায় পৌঁছে গেছে: {current}/{max_positions}")
         return False
 
     remaining = max_positions - current
-    print(f"[OK] Can open {remaining} more position(s)")
+    print(f"[OK] আরও {remaining}টি পজিশন খোলা যাবে")
     return True
 
-# Usage:
+# ব্যবহার:
 if await check_position_limit(account, max_positions=5):
-    # Place new order
+    # নতুন অর্ডার স্থাপন করুন
     pass
 else:
-    print("Cannot open new position - limit reached")
+    print("নতুন পজিশন খোলা যাবে না - সীমায় পৌঁছে গেছে")
 ```
 
-### 4) Monitor position count
+### 4) পজিশনের সংখ্যা পর্যবেক্ষণ করুন
 
 ```python
 async def monitor_positions(account: MT5Account, interval: float = 5.0):
     """
-    Monitor position count every N seconds.
+    প্রতি N সেকেন্ডে পজিশনের সংখ্যা পর্যবেক্ষণ করুন।
 
     Args:
         account: MT5Account instance
-        interval: Update interval in seconds
+        interval: সেকেন্ডে আপডেটের ব্যবধান
     """
     previous_count = None
 
@@ -259,11 +260,11 @@ async def monitor_positions(account: MT5Account, interval: float = 5.0):
 
             if previous_count is not None and count != previous_count:
                 if count > previous_count:
-                    print(f"[+] Position opened: {count} total")
+                    print(f"[+] পজিশন খোলা হয়েছে: মোট {count}টি")
                 else:
-                    print(f"[-] Position closed: {count} total")
+                    print(f"[-] পজিশন বন্ধ হয়েছে: মোট {count}টি")
             else:
-                print(f"[{datetime.now().strftime('%H:%M:%S')}] Positions: {count}")
+                print(f"[{datetime.now().strftime('%H:%M:%S')}] পজিশন: {count}")
 
             previous_count = count
 
@@ -272,45 +273,45 @@ async def monitor_positions(account: MT5Account, interval: float = 5.0):
 
         await asyncio.sleep(interval)
 
-# Usage:
-# await monitor_positions(account, interval=5.0)  # Update every 5 seconds
+# ব্যবহার:
+# await monitor_positions(account, interval=5.0)  # প্রতি 5 সেকেন্ডে আপডেট করুন
 ```
 
-### 5) Pre-trade validation
+### 5) ট্রেডের আগে যাচাই
 
 ```python
 async def validate_can_trade(account: MT5Account, max_positions: int = 10) -> bool:
     """
-    Validate account can accept new positions.
+    অ্যাকাউন্ট নতুন পজিশন গ্রহণ করতে পারবে কি না যাচাই করুন।
 
     Args:
         account: MT5Account instance
-        max_positions: Maximum concurrent positions allowed
+        max_positions: একই সময়ে অনুমোদিত পজিশনের সর্বাধিক সংখ্যা
 
-    Returns:
-        True if trading is allowed
+    ফেরত দেয়:
+        ট্রেডিং অনুমোদিত হলে True
     """
-    # Get position count
+    # পজিশনের সংখ্যা পান
     data = await account.positions_total()
     count = data.total_positions
 
-    # Check position limit
+    # পজিশনের সীমা পরীক্ষা করুন
     if count >= max_positions:
-        print(f"[ERROR] Position limit exceeded: {count}/{max_positions}")
+        print(f"[ERROR] পজিশনের সীমা অতিক্রম করেছে: {count}/{max_positions}")
         return False
 
-    print(f"[OK] Current positions: {count}/{max_positions}")
+    print(f"[OK] বর্তমান পজিশন: {count}/{max_positions}")
     return True
 
-# Usage:
+# ব্যবহার:
 if await validate_can_trade(account, max_positions=10):
-    # Place order
+    # অর্ডার স্থাপন করুন
     pass
 else:
-    print("Trading blocked - too many positions")
+    print("ট্রেডিং ব্লক করা হয়েছে - অতিরিক্ত পজিশন রয়েছে")
 ```
 
-### 6) Wait for positions to close
+### 6) পজিশন বন্ধ হওয়ার জন্য অপেক্ষা করুন
 
 ```python
 async def wait_for_all_closed(
@@ -319,49 +320,49 @@ async def wait_for_all_closed(
     check_interval: float = 2.0
 ):
     """
-    Wait until all positions are closed.
+    সব পজিশন বন্ধ না হওয়া পর্যন্ত অপেক্ষা করুন।
 
     Args:
         account: MT5Account instance
-        timeout_seconds: Maximum time to wait
-        check_interval: How often to check
+        timeout_seconds: অপেক্ষা করার সর্বাধিক সময়
+        check_interval: কতক্ষণ পরপর পরীক্ষা করতে হবে
 
     Raises:
-        TimeoutError: If positions don't close within timeout
+        TimeoutError: timeout-এর মধ্যে পজিশন বন্ধ না হলে
     """
     import time
     start_time = time.time()
 
-    print("Waiting for all positions to close...")
+    print("সব পজিশন বন্ধ হওয়ার জন্য অপেক্ষা করা হচ্ছে...")
 
     while True:
-        # Check timeout
+        # timeout পরীক্ষা করুন
         elapsed = time.time() - start_time
         if elapsed > timeout_seconds:
             data = await account.positions_total()
             raise TimeoutError(
-                f"Timeout: {data.total_positions} position(s) still open after {timeout_seconds}s"
+                f"Timeout: {data.total_positions}টি পজিশন এখনও খোলা রয়েছে {timeout_seconds} সেকেন্ড পরেও"
             )
 
-        # Get position count
+        # পজিশনের সংখ্যা পান
         data = await account.positions_total()
         count = data.total_positions
 
         if count == 0:
-            print("[OK] All positions closed")
+            print("[OK] সব পজিশন বন্ধ হয়েছে")
             return
 
-        print(f"[INFO] Waiting... {count} position(s) still open")
+        print(f"[INFO] অপেক্ষা করা হচ্ছে... {count}টি পজিশন এখনও খোলা রয়েছে")
         await asyncio.sleep(check_interval)
 
-# Usage:
+# ব্যবহার:
 try:
     await wait_for_all_closed(account, timeout_seconds=300)
 except TimeoutError as e:
     print(f"[ERROR] {e}")
 ```
 
-### 7) Position count alert system
+### 7) পজিশনের সংখ্যার জন্য সতর্কতা ব্যবস্থা
 
 ```python
 async def position_alert_system(
@@ -371,13 +372,13 @@ async def position_alert_system(
     interval: float = 10.0
 ):
     """
-    Alert when position count reaches thresholds.
+    পজিশনের সংখ্যা নির্ধারিত সীমায় পৌঁছালে সতর্ক করুন।
 
     Args:
         account: MT5Account instance
-        warning_threshold: Warn at this count
-        critical_threshold: Critical at this count
-        interval: Check interval in seconds
+        warning_threshold: এই সংখ্যায় সতর্ক করুন
+        critical_threshold: এই সংখ্যায় সংকটজনক অবস্থা
+        interval: সেকেন্ডে পরীক্ষার ব্যবধান
     """
     while True:
         try:
@@ -385,22 +386,22 @@ async def position_alert_system(
             count = data.total_positions
 
             if count >= critical_threshold:
-                print(f"[CRITICAL] {count} positions - at limit!")
+                print(f"[CRITICAL] {count}টি পজিশন - সীমায় পৌঁছে গেছে!")
             elif count >= warning_threshold:
-                print(f"[WARNING] {count} positions - approaching limit")
+                print(f"[WARNING] {count}টি পজিশন - সীমার কাছাকাছি")
             else:
-                print(f"[OK] {count} positions")
+                print(f"[OK] {count}টি পজিশন")
 
         except Exception as e:
             print(f"[ERROR] {e}")
 
         await asyncio.sleep(interval)
 
-# Usage:
+# ব্যবহার:
 # await position_alert_system(account, warning_threshold=8, critical_threshold=10)
 ```
 
-### 8) Compare position count with target
+### 8) লক্ষ্যমাত্রার সঙ্গে পজিশনের সংখ্যার তুলনা করুন
 
 ```python
 async def compare_with_target(
@@ -408,14 +409,14 @@ async def compare_with_target(
     target_positions: int
 ) -> dict:
     """
-    Compare current positions with target.
+    বর্তমান পজিশনের সঙ্গে লক্ষ্যমাত্রার তুলনা করুন।
 
     Args:
         account: MT5Account instance
-        target_positions: Target number of positions
+        target_positions: পজিশনের লক্ষ্যমাত্রা
 
-    Returns:
-        Dictionary with comparison data
+    ফেরত দেয়:
+        তুলনামূলক ডেটাসহ dictionary
     """
     data = await account.positions_total()
     current = data.total_positions
@@ -430,64 +431,64 @@ async def compare_with_target(
     }
 
     if difference == 0:
-        print(f"[OK] Exactly at target: {current} positions")
+        print(f"[OK] ঠিক লক্ষ্যমাত্রায় রয়েছে: {current}টি পজিশন")
     elif difference > 0:
-        print(f"[INFO] {abs(difference)} above target ({current}/{target_positions})")
+        print(f"[INFO] লক্ষ্যমাত্রার চেয়ে {abs(difference)}টি বেশি ({current}/{target_positions})")
     else:
-        print(f"[INFO] {abs(difference)} below target ({current}/{target_positions})")
+        print(f"[INFO] লক্ষ্যমাত্রার চেয়ে {abs(difference)}টি কম ({current}/{target_positions})")
 
     return result
 
-# Usage:
+# ব্যবহার:
 result = await compare_with_target(account, target_positions=5)
-print(f"Status: {result['status']}")
+print(f"অবস্থা: {result['status']}")
 ```
 
 ---
 
-## Common Patterns
+## প্রচলিত Pattern
 
-### Quick position check
+### দ্রুত পজিশন পরীক্ষা করা
 
 ```python
 async def is_flat(account: MT5Account) -> bool:
-    """Check if account has no open positions"""
+    """অ্যাকাউন্টে কোনো খোলা পজিশন নেই কি না পরীক্ষা করুন"""
     data = await account.positions_total()
     return data.total_positions == 0
 ```
 
-### Position limit guard
+### পজিশনের সীমা সুরক্ষা
 
 ```python
 async def can_open_position(
     account: MT5Account,
     max_concurrent: int = 10
 ) -> bool:
-    """Check if can open another position"""
+    """আরও একটি পজিশন খোলা যাবে কি না পরীক্ষা করুন"""
     data = await account.positions_total()
     return data.total_positions < max_concurrent
 ```
 
-### Risk check before trading
+### ট্রেডিংয়ের আগে ঝুঁকি পরীক্ষা করা
 
 ```python
 async def pre_trade_risk_check(account: MT5Account) -> bool:
-    """Comprehensive risk check before trading"""
+    """ট্রেডিংয়ের আগে ব্যাপক ঝুঁকি পরীক্ষা করুন"""
     data = await account.positions_total()
 
-    # No more than 10 concurrent positions
+    # একই সময়ে 10টির বেশি পজিশন নয়
     if data.total_positions >= 10:
-        print("[ERROR] Too many open positions")
+        print("[ERROR] অতিরিক্ত খোলা পজিশন রয়েছে")
         return False
 
-    print(f"[OK] Risk check passed ({data.total_positions} positions)")
+    print(f"[OK] ঝুঁকি পরীক্ষা সফল হয়েছে ({data.total_positions}টি পজিশন)")
     return True
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [opened_orders](./opened_orders.md) - Get full details of all open orders and positions
-* [opened_orders_tickets](./opened_orders_tickets.md) - Get ticket IDs only (lighter than opened_orders)
-* [positions_history](./positions_history.md) - Get historical closed positions
+* [opened_orders](./opened_orders.md) - সব খোলা অর্ডার ও পজিশনের সম্পূর্ণ তথ্য পান
+* [opened_orders_tickets](./opened_orders_tickets.md) - শুধু Ticket ID পান (opened_orders-এর তুলনায় হালকা)
+* [positions_history](./positions_history.md) - অতীতে বন্ধ হওয়া পজিশনের তথ্য পান

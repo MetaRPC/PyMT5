@@ -1,16 +1,16 @@
-# Get All Symbols (`get_all_symbols`)
+# সব Symbol-এর নাম দেখুন (`get_all_symbols`)
 
-> **Sugar method:** Returns complete list of all available trading symbols.
+> **Sugar method:** সব উপলভ্য trading symbol-এর সম্পূর্ণ তালিকা ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_all_symbols()`
-* **Returns:** List of symbol names (strings)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** symbol name-এর list (string)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_all_symbols(self) -> List[str]
@@ -18,40 +18,40 @@ async def get_all_symbols(self) -> List[str]
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-No parameters required.
+কোনো parameter দেওয়ার প্রয়োজন নেই.
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `List[str]` | List of all available symbol names (e.g., ["EURUSD", "GBPUSD", ...]) |
+| `List[str]` | উপলভ্য সব Symbol-এর নামের তালিকা (যেমন, ["EURUSD", "GBPUSD", ...]) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Fetches complete list of all symbols available on broker
-- Uses optimized batch fetching with pagination
-- Returns 100 symbols per page
-- More efficient than individual symbol queries
+- broker-এ উপলভ্য সব symbol-এর সম্পূর্ণ তালিকা আনে
+- pagination-সহ optimized batch পদ্ধতিতে data আনে
+- প্রতি page-এ ১০০টি symbol ফেরত দেয়
+- প্রতিটি symbol আলাদাভাবে query করার চেয়ে বেশি কার্যকর
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
 - Automatically handles pagination
-- Returns ALL symbols (not just visible ones)
-- Fetches 100 symbols per request
-- Can return hundreds of symbols
-- Returns symbol names only (not full info)
+- শুধু দৃশ্যমান নয়, সব symbol ফেরত দেয়
+- প্রতি request-এ ১০০টি symbol আনে
+- শত শত symbol ফেরত দিতে পারে
+- শুধু symbol name ফেরত দেয় (সম্পূর্ণ তথ্য নয়)
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_all_symbols()
@@ -66,17 +66,17 @@ MarketInfoService.SymbolParamsMany()
     ↓ extracts symbol names from SymbolParams
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar starts pagination loop (page=1, size=100)
-2. Sugar calls Service.get_symbol_params_many() with no filter
-3. Service forwards to Account.symbol_params_many()
-4. Account sends gRPC request to terminal
-5. Sugar extracts name from each SymbolParams
-6. Continues pagination until all symbols fetched
-7. Returns complete list of symbol names
+1. Sugar pagination loop শুরু করে (page=1, size=100)
+2. Sugar কোনো filter ছাড়াই Service.get_symbol_params_many() call করে
+3. Service request-টি Account.symbol_params_many()-এ পাঠায়
+4. Account terminal-এ gRPC request পাঠায়
+5. Sugar প্রতিটি SymbolParams থেকে name বের করে
+6. সব symbol না পাওয়া পর্যন্ত pagination চালিয়ে যায়
+7. symbol name-এর সম্পূর্ণ list ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1642`
 - Service: `src/pymt5/mt5_service.py:658`
@@ -84,28 +84,28 @@ MarketInfoService.SymbolParamsMany()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_all_symbols()` when:**
+**`get_all_symbols()()` ব্যবহার করুন, যখন:**
 
-- Building symbol selection UI
-- Scanning all symbols for opportunities
+- symbol বাছাইয়ের UI তৈরি করা
+- সুযোগ খুঁজতে সব symbol scan করতে
 - Validating symbol lists
 - Discovering available instruments
 - Symbol autocomplete features
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Only need specific symbols (hardcode them)
-- Only need forex pairs (use filtered approach)
-- Need full symbol info (use `get_symbol_info()`)
-- Checking if one symbol exists (use `is_symbol_available()`)
+- শুধু নির্দিষ্ট symbol দরকার হলে (সেগুলো hardcode করুন)
+- শুধু forex pair দরকার হলে (filter পদ্ধতি ব্যবহার করুন)
+- symbol-এর সম্পূর্ণ তথ্য দরকার হলে (`get_symbol_info()` ব্যবহার করুন)
+- একটি symbol আছে কি না পরীক্ষা করতে (`is_symbol_available()` ব্যবহার করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: List All Available Symbols
+### উদাহরণ ১: List All Available Symbols
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -121,18 +121,18 @@ async def list_symbols():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get all symbols
+    # সব symbol নিন
     symbols = await sugar.get_all_symbols()
 
-    print(f"Total symbols available: {len(symbols)}")
-    print(f"First 10 symbols: {symbols[:10]}")
+    print(f"উপলভ্য মোট symbol: {len(symbols)}")
+    print(f"প্রথম ১০টি symbol: {symbols[:10]}")
 
 # Output:
 # Total symbols available: 358
 # First 10 symbols: ['AUDCAD', 'AUDCHF', 'AUDJPY', 'AUDNZD', 'AUDUSD', 'CADCHF', 'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD']
 ```
 
-### Example 2: Find Forex Pairs Only
+### উদাহরণ ২: Find Forex Pairs Only
 
 ```python
 async def find_forex_pairs():
@@ -146,19 +146,19 @@ async def find_forex_pairs():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get all symbols
+    # সব symbol নিন
     all_symbols = await sugar.get_all_symbols()
 
-    # Common forex currency codes
+    # প্রচলিত forex মুদ্রার code
     currencies = ['EUR', 'USD', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'NZD']
 
-    # Filter forex pairs (both currencies in common list)
+    # forex pair filter করুন (দুটি মুদ্রাই প্রচলিত তালিকায় থাকতে হবে)
     forex_pairs = [
         s for s in all_symbols
         if len(s) == 6 and s[:3] in currencies and s[3:] in currencies
     ]
 
-    print(f"Forex pairs: {len(forex_pairs)}")
+    print(f"Forex pair: {len(forex_pairs)}")
     print(forex_pairs)
 
 # Output:
@@ -166,7 +166,7 @@ async def find_forex_pairs():
 # ['AUDCAD', 'AUDCHF', 'AUDJPY', 'AUDNZD', 'AUDUSD', ...]
 ```
 
-### Example 3: Search for Specific Symbols
+### উদাহরণ ৩: Search for Specific Symbols
 
 ```python
 async def search_symbols():
@@ -180,86 +180,86 @@ async def search_symbols():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get all symbols
+    # সব symbol নিন
     all_symbols = await sugar.get_all_symbols()
 
-    # Find gold symbols
+    # gold symbol খুঁজুন
     gold_symbols = [s for s in all_symbols if 'XAU' in s or 'GOLD' in s]
-    print(f"Gold symbols: {gold_symbols}")
+    print(f"Gold symbol: {gold_symbols}")
 
-    # Find EUR pairs
+    # EUR pair খুঁজুন
     eur_pairs = [s for s in all_symbols if s.startswith('EUR')]
-    print(f"EUR pairs ({len(eur_pairs)}): {eur_pairs}")
+    print(f"EUR pair ({len(eur_pairs)}): {eur_pairs}")
 
-    # Find crypto
+    # crypto symbol খুঁজুন
     crypto = [s for s in all_symbols if 'BTC' in s or 'ETH' in s]
     print(f"Crypto: {crypto}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Expecting sorted results**
+**সাধারণ ভুল ১: Expecting sorted results**
 ```python
-# Symbols may not be in alphabetical order
+# symbol-গুলো বর্ণানুক্রমিক নাও হতে পারে
 symbols = await sugar.get_all_symbols()
-# Order depends on broker's response
+# ক্রম broker-এর response-এর ওপর নির্ভর করে
 ```
 
-**Solution:** Sort manually if needed
+**সমাধান:** Sort manually if needed
 ```python
 symbols = await sugar.get_all_symbols()
 symbols_sorted = sorted(symbols)
 ```
 
-**Pitfall 2: Not caching results**
+**সাধারণ ভুল ২: Not caching results**
 ```python
-# Fetching all symbols repeatedly is slow
+# বারবার সব symbol আনা ধীর
 for i in range(10):
     symbols = await sugar.get_all_symbols()  # Slow!
-    # Do something with symbols
+    # symbol-গুলো নিয়ে কাজ করুন
 ```
 
-**Solution:** Cache the list
+**সমাধান:** Cache the list
 ```python
-# Fetch once
+# একবারই fetch করুন
 symbols_cache = await sugar.get_all_symbols()
 
-# Use cached list
+# cache করা তালিকা ব্যবহার করুন
 for i in range(10):
-    # Use symbols_cache
+    # symbols_cache ব্যবহার করুন
     pass
 ```
 
-**Pitfall 3: Assuming all symbols are tradable**
+**সাধারণ ভুল ৩: সব symbol-ই trade করা যায় ধরে নেওয়া**
 ```python
-# Not all symbols may be currently tradable
+# সব symbol বর্তমানে trade করার উপযোগী নাও হতে পারে
 symbols = await sugar.get_all_symbols()
 
-# Some might be disabled or restricted
+# কিছু symbol বন্ধ বা সীমাবদ্ধ থাকতে পারে
 for symbol in symbols:
     await sugar.buy_market(symbol, volume=0.01)  # May fail!
 ```
 
-**Solution:** Check if symbol is tradable first
+**সমাধান:** আগে symbol trade করা যায় কি না পরীক্ষা করুন
 ```python
 symbols = await sugar.get_all_symbols()
 
 for symbol in symbols:
-    # Check availability
+    # উপলভ্যতা পরীক্ষা করুন
     is_available = await sugar.is_symbol_available(symbol)
 
     if is_available:
-        # Now safe to trade
+        # এখন trade করা নিরাপদ
         pass
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Cache symbols with TTL**
+**পরামর্শ ১: Cache symbols with TTL**
 ```python
 from datetime import datetime, timedelta
 
@@ -279,12 +279,12 @@ class SymbolCache:
 
         return self.symbols
 
-# Usage
+# ব্যবহার
 cache = SymbolCache(ttl_minutes=60)
 symbols = await cache.get_symbols(sugar)
 ```
 
-**Tip 2: Group symbols by type**
+**পরামর্শ ২: Group symbols by type**
 ```python
 from collections import defaultdict
 
@@ -308,26 +308,26 @@ async def group_symbols_by_type():
         print(f"{category}: {len(syms)} symbols")
 ```
 
-**Tip 3: Create symbol autocomplete**
+**পরামর্শ ৩: Create symbol autocomplete**
 ```python
 async def autocomplete_symbol(prefix: str):
     """Autocomplete symbol names."""
     all_symbols = await sugar.get_all_symbols()
 
-    # Find matches
+    # মিলে যাওয়া ফল খুঁজুন
     matches = [s for s in all_symbols if s.startswith(prefix.upper())]
 
     return matches[:10]  # Return top 10 matches
 
-# Usage
+# ব্যবহার
 matches = await autocomplete_symbol("EUR")
 print(matches)  # ['EURAUD', 'EURCAD', 'EURCHF', ...]
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_symbol_info](get_symbol_info.md) - Get complete symbol parameters
-- [is_symbol_available](is_symbol_available.md) - Check if symbol exists
-- [get_symbol_digits](get_symbol_digits.md) - Get decimal places for symbol
+- [get_symbol_info](get_symbol_info.md) - symbol-এর সম্পূর্ণ parameter পান
+- [is_symbol_available](is_symbol_available.md) - symbol আছে কি না পরীক্ষা করুন
+- [get_symbol_digits](get_symbol_digits.md) - symbol-এর দশমিক ঘরসংখ্যা দেখুন

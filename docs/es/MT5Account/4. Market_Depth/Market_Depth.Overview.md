@@ -1,5 +1,3 @@
-
-
 # MT5Account - Profundidad de mercado - Descripción general
 
 > Suscribirse a los datos de profundidad de mercado (DOM), obtenerlos y gestionarlos: supervisar el libro de órdenes, analizar la liquidez y seguir los niveles de compra y venta.
@@ -65,8 +63,6 @@
 
 ## 🟢 Fragmentos mínimos de código
 
-### Suscribirse al DOM
-
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
@@ -89,17 +85,15 @@ async def subscribe_dom():
         result = await account.market_book_add("EURUSD")
 
         if result.opened_successfully:
-            print(f"[ÉXITO] Suscripción al DOM de EURUSD realizada")
+            print(f"[SUCCESS] Suscripción al DOM de EURUSD realizada")
         else:
-            print(f"[ERROR] No se pudo realizar la suscripción")
+            print(f"[FAILED] No se pudo realizar la suscripción")
 
     finally:
         await account.channel.close()
 
 asyncio.run(subscribe_dom())
 ```
-
-### Obtener datos DOM
 
 ```python
 # Obtener datos DOM
@@ -134,8 +128,6 @@ async def get_dom():
 asyncio.run(get_dom())
 ```
 
-### Cancelar la suscripción al DOM
-
 ```python
 # Cancelar la suscripción al DOM
 async def unsubscribe_dom():
@@ -156,21 +148,19 @@ async def unsubscribe_dom():
 
         # Realizar el análisis...
         dom_data = await account.market_book_get("EURUSD")
-        print(f"[ANÁLISIS] {len(dom_data.mql_book_infos)} niveles")
+        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} niveles")
 
         # Cancelar la suscripción cuando se haya terminado
         result = await account.market_book_release("EURUSD")
 
         if result.closed_successfully:
-            print(f"[ÉXITO] Suscripción DOM liberada")
+            print(f"[SUCCESS] Suscripción DOM liberada")
 
     finally:
         await account.channel.close()
 
 asyncio.run(unsubscribe_dom())
 ```
-
-### Flujo de trabajo DOM completo
 
 ```python
 # Flujo de trabajo DOM completo
@@ -223,8 +213,6 @@ async def dom_workflow():
 asyncio.run(dom_workflow())
 ```
 
-### Analizar el spread entre compra y venta
-
 ```python
 # Analizar el spread entre compra y venta
 async def analyze_spread():
@@ -271,8 +259,6 @@ async def analyze_spread():
 asyncio.run(analyze_spread())
 ```
 
-### Supervisar varios símbolos
-
 ```python
 # Supervisar varios símbolos
 async def monitor_multiple_symbols():
@@ -294,10 +280,10 @@ async def monitor_multiple_symbols():
         for symbol in symbols:
             result = await account.market_book_add(symbol)
             if result.opened_successfully:
-                print(f"[SUSCRITO] {symbol}")
+                print(f"[SUBSCRIBED] {symbol}")
 
         # Supervisar todos los símbolos
-        print("\n[SUPERVISIÓN] DOM de todos los símbolos:")
+        print("\n[MONITORING] DOM de todos los símbolos:")
 
         for _ in range(5):  # Supervisar durante 5 iteraciones
             print("\n" + "="*50)
@@ -314,7 +300,7 @@ async def monitor_multiple_symbols():
             await asyncio.sleep(2)
 
         # Cancelar las suscripciones de todos los símbolos
-        print("\n[LIBERACIÓN] Todas las suscripciones...")
+        print("\n[RELEASING] Todas las suscripciones...")
         for symbol in symbols:
             await account.market_book_release(symbol)
 
@@ -323,8 +309,6 @@ async def monitor_multiple_symbols():
 
 asyncio.run(monitor_multiple_symbols())
 ```
-
-### Administrador de contexto para la liberación automática de recursos
 
 ```python
 # Administrador de contexto para la liberación automática de recursos
@@ -340,7 +324,6 @@ async def dom_subscription(account, symbol):
         yield
     finally:
         await account.market_book_release(symbol)
-
 
 async def main():
     account = MT5Account(
@@ -365,8 +348,6 @@ async def main():
 
 asyncio.run(main())
 ```
-
-### Encontrar niveles clave de liquidez
 
 ```python
 # Encontrar niveles clave de liquidez
@@ -393,7 +374,7 @@ async def find_key_levels():
                                 key=lambda x: x.volume_real,
                                 reverse=True)
 
-        print(f"[NIVELES CLAVE] {symbol} - Los 5 niveles con mayor volumen:\n")
+        print(f"[KEY LEVELS] {symbol} - Los 5 niveles con mayor volumen:\n")
 
         for i, entry in enumerate(sorted_levels[:5], 1):
             entry_type = "VENTA" if entry.type in [0, 2] else "COMPRA"
@@ -415,4 +396,3 @@ asyncio.run(find_key_levels())
 - **Símbolos:** [symbol_select](../2.%20Symbol_Information/symbol_select.md) - añadir un símbolo a Market Watch antes de suscribirse.
 - **Precios:** [symbol_info_tick](../2.%20Symbol_Information/symbol_info_tick.md) - obtener los precios actuales del tick.
 - **Transmisión de datos:** [on_symbol_tick](../6.%20Streaming_Methods/on_symbol_tick.md) - flujo de ticks en tiempo real.
-

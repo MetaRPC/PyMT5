@@ -23,6 +23,7 @@ async def sell_stop(
 ) -> int
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -80,6 +81,7 @@ MT5Account.order_send()
 TradingHelperService.OrderSend()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -150,6 +152,7 @@ async def breakdown_sell():
 # Orden SELL STOP colocada: #123456794
 ```
 
+
 ### Ejemplo 2: varios niveles de soporte
 
 ```python
@@ -183,6 +186,7 @@ async def tiered_breakdown():
     print(f"Total de órdenes de ruptura bajista: {len(tickets)}")
 ```
 
+
 ### Ejemplo 3: seguimiento de tendencia con SELL STOP
 
 ```python
@@ -215,6 +219,7 @@ async def downtrend_following():
     print(f"Orden: #{ticket}")
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -229,12 +234,14 @@ except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for SELL STOP"
 ```
 
+
 **Solución:** comprueba que el precio stop esté por debajo del BID actual.
 ```python
 bid = await sugar.get_bid()  # 1.0850
 stop_price = bid - 0.0020    # 1.0830 (por debajo del precio actual)
 ticket = await sugar.sell_stop(price=stop_price)
 ```
+
 
 **Error 2: confundir SELL STOP con SELL LIMIT**
 ```python
@@ -246,6 +253,7 @@ sell_limit = await sugar.sell_limit(price=1.0870)  # Si sube a 1.0870
 sell_stop = await sugar.sell_stop(price=1.0830)    # Si baja a 1.0830
 ```
 
+
 **Error 3: rupturas falsas**
 ```python
 # El precio alcanza el nivel stop y luego se da la vuelta
@@ -255,6 +263,7 @@ sell_stop = await sugar.sell_stop(price=1.0830)    # Si baja a 1.0830
 ticket = await sugar.sell_stop(price=1.0830)
 ```
 
+
 **Solución:** coloca el nivel stop más allá de una zona relevante y considera un margen adicional.
 ```python
 support = 1.0830
@@ -263,6 +272,7 @@ buffer = 0.0005  # 5 pips
 stop_price = support - buffer  # 1.0825
 ticket = await sugar.sell_stop(price=stop_price)
 ```
+
 
 ---
 
@@ -280,6 +290,7 @@ ticket = await sugar.sell_stop(
 )
 ```
 
+
 **Consejo 2: compara varios marcos temporales**
 ```python
 h4_support = 1.0830
@@ -295,6 +306,7 @@ ticket = await sugar.sell_stop(
     comment="Multi-timeframe breakdown"
 )
 ```
+
 
 ---
 

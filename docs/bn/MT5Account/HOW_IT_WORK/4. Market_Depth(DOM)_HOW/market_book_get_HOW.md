@@ -1,16 +1,16 @@
-## market_book_get — How it works
+## market_book_get — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `market_book_get()` to get **the current Depth of Market (DOM) snapshot** and perform **custom liquidity calculations** by BUY and SELL sides.
+এই উদাহরণে low-level asynchronous method `market_book_get()` দিয়ে **Depth of Market (DOM)-এর বর্তমান snapshot** নিয়ে BUY ও SELL side অনুযায়ী **নিজস্ব liquidity হিসাব** করা দেখানো হয়েছে।
 
-In this scenario, DOM is used as a source of instantaneous market state, while all analytics and interpretation are performed on the client side.
+এখানে DOM তাৎক্ষণিক market state-এর উৎস; সব analysis ও ব্যাখ্যা client side-এ করা হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def market_book_get(
@@ -20,16 +20,16 @@ async def market_book_get(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous and called with `await`
-* returns **the current DOM snapshot**, not a stream of updates
-* does not aggregate or analyze data
-* assumes that DOM subscription is already open
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* update-এর stream নয়, **DOM-এর বর্তমান snapshot** ফেরত দেয়;
+* data aggregate বা analyze করে না;
+* ধরে নেয় DOM subscription আগে থেকেই খোলা আছে।
 
 ---
 
-## 🧩 Code Example — Calculating Total Liquidity
+## 🧩 কোডের উদাহরণ — মোট liquidity হিসাব
 
 ```python
 import asyncio
@@ -50,13 +50,13 @@ async def calculate_liquidity():
     try:
         symbol = "EURUSD"
 
-        # 1. Open DOM
+        # 1. DOM খুলুন
         await account.market_book_add(symbol)
 
-        # 2. Get current DOM snapshot
+        # 2. DOM-এর বর্তমান snapshot নিন
         dom_data = await account.market_book_get(symbol)
 
-        # 3. Calculate total volume by side
+        # 3. side অনুযায়ী মোট volume হিসাব করুন
         sell_volume = sum(
             e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2]
         )
@@ -66,10 +66,10 @@ async def calculate_liquidity():
         total_volume = sell_volume + buy_volume
 
         print(f"[LIQUIDITY] {symbol}")
-        print(f"  Total DOM levels: {len(dom_data.mql_book_infos)}")
-        print(f"  BUY side volume: {buy_volume:.2f} lots")
-        print(f"  SELL side volume: {sell_volume:.2f} lots")
-        print(f"  Total volume: {total_volume:.2f} lots")
+        print(f"  DOM-এর মোট level: {len(dom_data.mql_book_infos)}")
+        print(f"  BUY side-এর volume: {buy_volume:.2f} lots")
+        print(f"  SELL side-এর volume: {sell_volume:.2f} lots")
+        print(f"  মোট volume: {total_volume:.2f} lots")
 
         if total_volume > 0:
             buy_percent = (buy_volume / total_volume) * 100
@@ -78,11 +78,11 @@ async def calculate_liquidity():
             print(f"\n  BUY: {buy_percent:.1f}% | SELL: {sell_percent:.1f}%")
 
             if buy_percent > 60:
-                print("  [SIGNAL] Strong BUY side liquidity")
+                print("  [SIGNAL] BUY side-এ liquidity বেশি")
             elif sell_percent > 60:
-                print("  [SIGNAL] Strong SELL side liquidity")
+                print("  [SIGNAL] SELL side-এ liquidity বেশি")
             else:
-                print("  [SIGNAL] Balanced liquidity")
+                print("  [SIGNAL] liquidity-র ভারসাম্য রয়েছে")
 
     finally:
         await account.channel.close()
@@ -90,73 +90,73 @@ async def calculate_liquidity():
 asyncio.run(calculate_liquidity())
 ```
 
-This example demonstrates a complete user-level liquidity calculation based on DOM data.
+এই উদাহরণে DOM data ব্যবহার করে user code-এ সম্পূর্ণ liquidity হিসাব দেখানো হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Opening DOM
+### 1️⃣ DOM খোলা
 
 ```python
 await account.market_book_add(symbol)
 ```
 
-At this step:
+এই ধাপে:
 
-* the terminal starts maintaining the order book for the symbol
-* without this call, `market_book_get` may return empty data
+* terminal symbol-টির order book ধরে রাখা শুরু করে;
+* এই call ছাড়া `market_book_get` খালি data ফেরত দিতে পারে।
 
 ---
 
-### 2️⃣ Getting DOM Snapshot
+### 2️⃣ DOM snapshot নেওয়া
 
 ```python
 dom_data = await account.market_book_get(symbol)
 ```
 
-The method returns:
+method-টি ফেরত দেয়:
 
-* a list of order levels `mql_book_infos`
-* each element represents one order book level
+* order level-এর list `mql_book_infos`;
+* প্রতিটি element order book-এর একটি level বোঝায়।
 
-This is **an instantaneous snapshot**, not a stream.
+এটি **তাৎক্ষণিক snapshot**, stream নয়।
 
 ---
 
-### 3️⃣ Separating Orders by Sides
+### 3️⃣ Side অনুযায়ী order আলাদা করা
 
 ```python
 e.type in [0, 2]  # SELL
 e.type in [1, 3]  # BUY
 ```
 
-Order type determines the market side:
+order type দেখে market side বোঝা যায়:
 
-* SELL — liquidity offers
-* BUY — liquidity demand
+* SELL — বিক্রির liquidity;
+* BUY — কেনার liquidity।
 
-Type interpretation is performed by the user.
+type-এর ব্যাখ্যা user code-এ করা হয়।
 
 ---
 
-### 4️⃣ Volume Aggregation
+### 4️⃣ Volume একত্র করা
 
 ```python
 sell_volume = sum(...)
 buy_volume = sum(...)
 ```
 
-At this step:
+এই ধাপে:
 
-* volumes are summed by sides
-* the API does not perform aggregation
+* side অনুযায়ী volume যোগ করা হয়;
+* API aggregation করে না।
 
 ---
 
-### 5️⃣ User-Level Analytics
+### 5️⃣ User code-এ analysis
 
 ```python
 if buy_percent > 60:
@@ -165,36 +165,36 @@ elif sell_percent > 60:
     ...
 ```
 
-Threshold values:
+threshold value-গুলো:
 
-* are chosen by the user
-* do not have fixed values in the API
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`market_book_get()`**:
-
-* returns the current order book state
-* does not store history
-* does not calculate liquidity
-* does not generate signals
-
-**User code**:
-
-* aggregates volumes
-* calculates percentages
-* interprets the balance of supply and demand
+* user বেছে নেন;
+* API-তে এগুলোর নির্দিষ্ট মান নেই।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-This example illustrates the DOM analysis pattern:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **get order book snapshot → aggregate levels → evaluate liquidity → make conclusions**
+**`market_book_get()`-এর কাজ:**
 
-The `market_book_get()` method provides raw DOM data, while all analytics and signals are fully formed on the user side.
+* order book-এর বর্তমান state ফেরত দেওয়া;
+* history সংরক্ষণ না করা;
+* liquidity হিসাব না করা;
+* signal তৈরি না করা।
+
+**user code-এর কাজ:**
+
+* volume একত্র করা;
+* percentage হিসাব করা;
+* supply ও demand-এর ভারসাম্য ব্যাখ্যা করা।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে DOM analysis-এর ধাপ দেখানো হয়েছে:
+
+> **order book snapshot নেওয়া → level একত্র করা → liquidity মূল্যায়ন → সিদ্ধান্তে আসা**
+
+`market_book_get()` raw DOM data দেয়; analysis ও signal-এর সব logic user code-এ তৈরি হয়।

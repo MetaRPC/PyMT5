@@ -1,48 +1,48 @@
-# Calculate Potential Profit/Loss
+# সম্ভাব্য লাভ/ক্ষতি গণনা করা
 
-> **Request:** Calculate the potential profit or loss for a planned trade operation.
+> **Request:** পরিকল্পিত ট্রেডিং কার্যক্রমের জন্য সম্ভাব্য লাভ বা ক্ষতি গণনা করা।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Python API:** `MT5Account.order_calc_profit(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **Python API:** `MT5Account.order_calc_profit(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.TradeFunctions`
-* **Proto definition:** `OrderCalcProfit` (defined in `mt5-term-api-trade-functions.proto`)
-* **Enums in this method:** 1 enum with 9 constants (1 input)
+* **Proto সংজ্ঞা:** `OrderCalcProfit` (`mt5-term-api-trade-functions.proto`-এ সংজ্ঞায়িত)
+* **এই method-এর enum:** 1টি enum এবং 9টি constant (1টি ইনপুট)
 
 ### RPC
 
-* **Service:** `mt5_term_api.TradeFunctions`
-* **Method:** `OrderCalcProfit(OrderCalcProfitRequest) -> OrderCalcProfitReply`
-* **Low-level client (generated):** `TradeFunctionsStub.OrderCalcProfit(request, metadata)`
+* **service:** `mt5_term_api.TradeFunctions`
+* **method:** `OrderCalcProfit(OrderCalcProfitRequest) -> OrderCalcProfitReply`
+* **নিম্ন-স্তরের client (জেনারেট করা):** `TradeFunctionsStub.OrderCalcProfit(request, metadata)`
 
 ---
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Calculates potential profit/loss for a trade without executing it.
-* **Why you need it.** Plan trades, calculate risk/reward ratios, position sizing.
-* **Account currency.** Returns profit/loss in your account currency (USD, EUR, etc.).
-
----
-
-## 🎯 Purpose
-
-Use it to:
-
-* Calculate profit/loss before opening a trade
-* Determine risk/reward ratio
-* Plan exit strategies
-* Compare profitability across symbols
-* Calculate pip value for different lot sizes
-* Portfolio profit/loss projections
+* **এটি কী।** ট্রেড execute না করেই তার সম্ভাব্য লাভ/ক্ষতি গণনা করে।
+* **কেন এটি প্রয়োজন।** ট্রেডের পরিকল্পনা করতে, risk/reward অনুপাত গণনা করতে এবং পজিশনের আকার নির্ধারণ করতে।
+* **অ্যাকাউন্টের মুদ্রা।** আপনার অ্যাকাউন্টের মুদ্রায় (USD, EUR ইত্যাদি) লাভ/ক্ষতি ফেরত দেয়।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**[OrderCalcProfit - How it works](../HOW_IT_WORK/5. Trading_Operations_HOW/order_calc_profit_HOW.md)**
+এটি ব্যবহার করুন:
 
+* ট্রেড খোলার আগে লাভ/ক্ষতি গণনা করতে
+* risk/reward অনুপাত নির্ধারণ করতে
+* ট্রেড থেকে বের হওয়ার কৌশল পরিকল্পনা করতে
+* বিভিন্ন সিম্বলের লাভজনকতা তুলনা করতে
+* বিভিন্ন লটের আকারের জন্য pip-এর মূল্য গণনা করতে
+* পোর্টফোলিওর সম্ভাব্য লাভ/ক্ষতির পূর্বাভাস দিতে
+
+---
+
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**[OrderCalcProfit - এটি কীভাবে কাজ করে](../HOW_IT_WORK/5. Trading_Operations_HOW/order_calc_profit_HOW.md)**
 
 ```python
 from MetaRpcMT5 import MT5Account
@@ -58,10 +58,10 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ) -> trade_pb2.OrderCalcProfitData:
         """
-        Calculates potential profit/loss for a planned trade operation.
+        পরিকল্পিত ট্রেডিং কার্যক্রমের জন্য সম্ভাব্য লাভ/ক্ষতি গণনা করে।
 
-        Returns:
-            OrderCalcProfitData: The potential profit/loss in account currency.
+        ফেরত দেয়:
+            OrderCalcProfitData: অ্যাকাউন্টের মুদ্রায় সম্ভাব্য লাভ/ক্ষতি।
         """
 ```
 
@@ -69,71 +69,72 @@ class MT5Account:
 
 ```protobuf
 message OrderCalcProfitRequest {
-  ENUM_ORDER_TYPE_TF order_type = 1;  // Order type
-  string symbol = 2;                  // Symbol name
-  double volume = 3;                  // Trade volume in lots
-  double open_price = 4;              // Entry price
-  double close_price = 5;             // Exit price
+  ENUM_ORDER_TYPE_TF order_type = 1;  // অর্ডারের ধরন
+  string symbol = 2;                  // সিম্বলের নাম
+  double volume = 3;                  // লটে ট্রেডের ভলিউম
+  double open_price = 4;              // প্রবেশের মূল্য
+  double close_price = 5;             // প্রস্থানের মূল্য
 }
 ```
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter            | Type                           | Description                                   |
+| parameter | type | বিবরণ |
 | -------------------- | ------------------------------ | --------------------------------------------- |
-| `request`            | `OrderCalcProfitRequest`       | Profit calculation request                    |
-| `deadline`           | `Optional[datetime]`           | Deadline for the operation (optional)         |
-| `cancellation_event` | `Optional[asyncio.Event]`      | Event to cancel the request (optional)        |
+| `request` | `OrderCalcProfitRequest` | লাভ গণনার request |
+| `deadline` | `Optional[datetime]` | অপারেশনের সময়সীমা (ঐচ্ছিক) |
+| `cancellation_event` | `Optional[asyncio.Event]` | request বাতিল করার জন্য event (ঐচ্ছিক) |
 
-**OrderCalcProfitRequest fields:**
+**OrderCalcProfitRequest-এর fields:**
 
-| Field         | Type                 | Description                          |
+| field | type | বিবরণ |
 | ------------- | -------------------- | ------------------------------------ |
-| `order_type`  | `ENUM_ORDER_TYPE_TF` | Order type (enum)                    |
-| `symbol`      | `string`             | Symbol name (e.g., "EURUSD")         |
-| `volume`      | `double`             | Trade volume in lots                 |
-| `open_price`  | `double`             | Entry price                          |
-| `close_price` | `double`             | Exit price                           |
+| `order_type` | `ENUM_ORDER_TYPE_TF` | অর্ডারের ধরন (enum) |
+| `symbol` | `string` | সিম্বলের নাম (যেমন, "EURUSD") |
+| `volume` | `double` | লটে ট্রেডের ভলিউম |
+| `open_price` | `double` | প্রবেশের মূল্য |
+| `close_price` | `double` | প্রস্থানের মূল্য |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-Returns `OrderCalcProfitData` object.
+`OrderCalcProfitData` object ফেরত দেয়।
 
-**OrderCalcProfitData fields:**
+**OrderCalcProfitData-এর fields:**
 
-| Field    | Type     | Description                                   |
+| field | type | বিবরণ |
 | -------- | -------- | --------------------------------------------- |
-| `profit` | `double` | Profit/loss in account currency (negative = loss) |
+| `profit` | `double` | অ্যাকাউন্টের মুদ্রায় লাভ/ক্ষতি (ঋণাত্মক = ক্ষতি) |
 
 ---
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum (proto থেকে)
 
 ### `ENUM_ORDER_TYPE_TF`
 
-Used in `OrderCalcProfitRequest` to specify order type.
+অর্ডারের ধরন নির্দিষ্ট করতে `OrderCalcProfitRequest`-এ ব্যবহৃত হয়।
 
-| Constant Name            | Value | Description                          |
+| Constant-এর নাম | মান | বিবরণ |
 | ------------------------ | ----- | ------------------------------------ |
-| `ORDER_TYPE_TF_BUY`         | 0     | Market buy order                     |
-| `ORDER_TYPE_TF_SELL`        | 1     | Market sell order                    |
-| `ORDER_TYPE_TF_BUY_LIMIT`   | 2     | Buy limit pending order              |
-| `ORDER_TYPE_TF_SELL_LIMIT`  | 3     | Sell limit pending order             |
-| `ORDER_TYPE_TF_BUY_STOP`    | 4     | Buy stop pending order               |
-| `ORDER_TYPE_TF_SELL_STOP`   | 5     | Sell stop pending order              |
-| `ORDER_TYPE_TF_BUY_STOP_LIMIT`  | 6 | Buy stop limit pending order         |
-| `ORDER_TYPE_TF_SELL_STOP_LIMIT` | 7 | Sell stop limit pending order        |
-| `ORDER_TYPE_TF_CLOSE_BY`    | 8     | Close by opposite position           |
+| `ORDER_TYPE_TF_BUY` | 0 | MARKET BUY অর্ডার |
+| `ORDER_TYPE_TF_SELL` | 1 | MARKET SELL অর্ডার |
+| `ORDER_TYPE_TF_BUY_LIMIT` | 2 | BUY LIMIT পেন্ডিং অর্ডার |
+| `ORDER_TYPE_TF_SELL_LIMIT` | 3 | SELL LIMIT পেন্ডিং অর্ডার |
+| `ORDER_TYPE_TF_BUY_STOP` | 4 | BUY STOP পেন্ডিং অর্ডার |
+| `ORDER_TYPE_TF_SELL_STOP` | 5 | SELL STOP পেন্ডিং অর্ডার |
+| `ORDER_TYPE_TF_BUY_STOP_LIMIT` | 6 | BUY STOP LIMIT পেন্ডিং অর্ডার |
+| `ORDER_TYPE_TF_SELL_STOP_LIMIT` | 7 | SELL STOP LIMIT পেন্ডিং অর্ডার |
+| `ORDER_TYPE_TF_CLOSE_BY` | 8 | বিপরীত পজিশনের মাধ্যমে বন্ধ করা |
 
-**Usage:**
+**ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
-# Access enum values
+# enum-এর মান অ্যাক্সেস করুন
 trade_pb2.ORDER_TYPE_TF_BUY          # = 0
 trade_pb2.ORDER_TYPE_TF_SELL         # = 1
 trade_pb2.ORDER_TYPE_TF_BUY_LIMIT    # = 2
@@ -142,22 +143,21 @@ trade_pb2.ORDER_TYPE_TF_SELL_LIMIT   # = 3
 
 ---
 
+## 🧩 নোট ও পরামর্শ
 
-## 🧩 Notes & Tips
-
-* **Automatic reconnection:** All `MT5Account` methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Return code:** Check `returned_code == 0` for success (validation methods use 0, not 10009).
-* **Positive/Negative:** Positive profit = gain, negative profit = loss.
-* **Account currency:** Result is always in account currency (USD, EUR, etc.).
-* **Spread not included:** This calculates theoretical profit - actual profit may differ due to spread and commissions.
-* **Use for planning:** Great for calculating risk/reward before entering trades.
-* **Pip value:** Use to calculate how much 1 pip is worth for your lot size.
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` method-এ সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+* **Return code:** সফলতা যাচাই করতে `returned_code == 0` পরীক্ষা করুন (validation method-গুলো 10009 নয়, 0 ব্যবহার করে)।
+* **ধনাত্মক/ঋণাত্মক:** ধনাত্মক profit = লাভ, ঋণাত্মক profit = ক্ষতি।
+* **অ্যাকাউন্টের মুদ্রা:** ফলাফল সবসময় অ্যাকাউন্টের মুদ্রায় (USD, EUR ইত্যাদি) থাকে।
+* **Spread অন্তর্ভুক্ত নয়:** এটি তাত্ত্বিক লাভ গণনা করে - Spread এবং কমিশনের কারণে প্রকৃত লাভ ভিন্ন হতে পারে।
+* **পরিকল্পনার জন্য ব্যবহার করুন:** ট্রেডে প্রবেশের আগে risk/reward গণনা করার জন্য অত্যন্ত উপযোগী।
+* **Pip-এর মূল্য:** আপনার লটের আকার অনুযায়ী 1 pip-এর মূল্য কত তা গণনা করতে ব্যবহার করুন।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Calculate profit for a BUY trade
+### 1) একটি BUY ট্রেডের জন্য লাভ গণনা করুন
 
 ```python
 import asyncio
@@ -177,8 +177,8 @@ async def calc_buy_profit():
     )
 
     try:
-        # Calculate profit for BUY 0.10 lots EURUSD
-        # Entry: 1.10000, Exit: 1.10100 (10 pips profit)
+        # EURUSD-এর 0.10 লটের BUY ট্রেডের জন্য লাভ গণনা করুন
+        # প্রবেশ: 1.10000, প্রস্থান: 1.10100 (10 pip লাভ)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -190,10 +190,10 @@ async def calc_buy_profit():
         result = await account.order_calc_profit(request)
 
         print(f"[PROFIT CALCULATION]")
-        print(f"  Entry: 1.10000")
-        print(f"  Exit: 1.10100")
-        print(f"  Volume: 0.10 lots")
-        print(f"  Profit: ${result.profit:.2f}")
+        print(f"  প্রবেশের মূল্য: 1.10000")
+        print(f"  প্রস্থানের মূল্য: 1.10100")
+        print(f"  ভলিউম: 0.10 লট")
+        print(f"  লাভ: ${result.profit:.2f}")
 
     finally:
         await account.channel.close()
@@ -201,7 +201,7 @@ async def calc_buy_profit():
 asyncio.run(calc_buy_profit())
 ```
 
-### 2) Calculate loss for a SELL trade
+### 2) একটি SELL ট্রেডের জন্য ক্ষতি গণনা করুন
 
 ```python
 import asyncio
@@ -221,23 +221,23 @@ async def calc_sell_loss():
     )
 
     try:
-        # Calculate loss for SELL 0.01 lots EURUSD
-        # Entry: 1.10000, Exit: 1.10050 (5 pips loss)
+        # EURUSD-এর 0.01 লটের SELL ট্রেডের জন্য ক্ষতি গণনা করুন
+        # প্রবেশ: 1.10000, প্রস্থান: 1.10050 (5 pip ক্ষতি)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_SELL,
             symbol="EURUSD",
             volume=0.01,
             open_price=1.10000,
-            close_price=1.10050  # Price went against us
+            close_price=1.10050  # মূল্য আমাদের পজিশনের বিপরীত দিকে গেছে
         )
 
         result = await account.order_calc_profit(request)
 
         print(f"[LOSS CALCULATION]")
-        print(f"  Entry: 1.10000")
-        print(f"  Exit: 1.10050")
-        print(f"  Volume: 0.01 lots")
-        print(f"  Loss: ${result.profit:.2f}")  # Will be negative
+        print(f"  প্রবেশের মূল্য: 1.10000")
+        print(f"  প্রস্থানের মূল্য: 1.10050")
+        print(f"  ভলিউম: 0.01 লট")
+        print(f"  ক্ষতি: ${result.profit:.2f}")  # ঋণাত্মক হবে
 
     finally:
         await account.channel.close()
@@ -245,7 +245,7 @@ async def calc_sell_loss():
 asyncio.run(calc_sell_loss())
 ```
 
-### 3) Calculate risk/reward ratio
+### 3) Risk/reward অনুপাত গণনা করুন
 
 ```python
 import asyncio
@@ -266,10 +266,10 @@ async def calc_risk_reward():
 
     try:
         entry = 1.10000
-        stop_loss = 1.09950  # 5 pips SL
-        take_profit = 1.10100  # 10 pips TP
+        stop_loss = 1.09950  # 5 pip SL
+        take_profit = 1.10100  # 10 pip TP
 
-        # Calculate potential loss (hitting SL)
+        # সম্ভাব্য ক্ষতি গণনা করুন (SL-এ পৌঁছালে)
         loss_req = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -281,7 +281,7 @@ async def calc_risk_reward():
         loss_result = await account.order_calc_profit(loss_req)
         risk = abs(loss_result.profit)
 
-        # Calculate potential profit (hitting TP)
+        # সম্ভাব্য লাভ গণনা করুন (TP-এ পৌঁছালে)
         profit_req = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -294,16 +294,16 @@ async def calc_risk_reward():
         reward = profit_result.profit
 
         if risk == 0:
-            print("[WARNING] Calculated risk is 0; cannot compute the R:R ratio.")
+            print("[WARNING] গণনা করা ঝুঁকি 0; R:R অনুপাত গণনা করা সম্ভব নয়।")
             return
 
         rr_ratio = reward / risk
 
         print(f"[RISK/REWARD ANALYSIS]")
-        print(f"  Entry: {entry}")
-        print(f"  SL: {stop_loss} (Risk: ${risk:.2f})")
-        print(f"  TP: {take_profit} (Reward: ${reward:.2f})")
-        print(f"  R:R Ratio: 1:{rr_ratio:.2f}")
+        print(f"  প্রবেশের মূল্য: {entry}")
+        print(f"  SL: {stop_loss} (ঝুঁকি: ${risk:.2f})")
+        print(f"  TP: {take_profit} (সম্ভাব্য লাভ: ${reward:.2f})")
+        print(f"  R:R অনুপাত: 1:{rr_ratio:.2f}")
 
     finally:
         await account.channel.close()
@@ -311,7 +311,7 @@ async def calc_risk_reward():
 asyncio.run(calc_risk_reward())
 ```
 
-### 4) Calculate pip value
+### 4) Pip-এর মূল্য গণনা করুন
 
 ```python
 import asyncio
@@ -331,7 +331,7 @@ async def calc_pip_value():
     )
 
     try:
-        # Calculate value of 1 pip for 0.10 lots EURUSD
+        # EURUSD-এর 0.10 লটের জন্য 1 pip-এর মূল্য গণনা করুন
         pip_size = 0.0001
 
         request = trade_pb2.OrderCalcProfitRequest(
@@ -339,14 +339,14 @@ async def calc_pip_value():
             symbol="EURUSD",
             volume=0.10,
             open_price=1.10000,
-            close_price=1.10000 + pip_size  # 1 pip movement
+            close_price=1.10000 + pip_size  # 1 pip মূল্যের পরিবর্তন
         )
 
         result = await account.order_calc_profit(request)
 
         print(f"[PIP VALUE CALCULATION]")
-        print(f"  Symbol: EURUSD")
-        print(f"  Volume: 0.10 lots")
+        print(f"  সিম্বল: EURUSD")
+        print(f"  ভলিউম: 0.10 লট")
         print(f"  1 pip = ${result.profit:.2f}")
 
     finally:
@@ -355,7 +355,7 @@ async def calc_pip_value():
 asyncio.run(calc_pip_value())
 ```
 
-### 5) Compare profitability across symbols
+### 5) বিভিন্ন সিম্বলের লাভজনকতা তুলনা করুন
 
 ```python
 import asyncio
@@ -382,7 +382,7 @@ async def compare_symbols():
 
     try:
         print("[PROFITABILITY COMPARISON]")
-        print("Same pip movement (10 pips), same lot size (0.10)")
+        print("একই পরিমাণ pip পরিবর্তন (10 pip), একই লটের আকার (0.10)")
         print()
 
         for symbol, entry, exit in symbols:
@@ -404,7 +404,7 @@ async def compare_symbols():
 asyncio.run(compare_symbols())
 ```
 
-### 6) Position sizing based on risk
+### 6) ঝুঁকির ভিত্তিতে পজিশনের আকার নির্ধারণ
 
 ```python
 import asyncio
@@ -424,11 +424,11 @@ async def calc_position_size():
     )
 
     try:
-        max_risk = 100.00  # Maximum $100 risk
+        max_risk = 100.00  # সর্বাধিক $100 ঝুঁকি
         entry = 1.10000
-        stop_loss = 1.09950  # 5 pips SL
+        stop_loss = 1.09950  # 5 pip SL
 
-        # Test different lot sizes to find appropriate size
+        # উপযুক্ত আকার খুঁজে পেতে বিভিন্ন লটের আকার পরীক্ষা করুন
         recommended_size = None
         for volume in [0.01, 0.05, 0.10, 0.20]:
             request = trade_pb2.OrderCalcProfitRequest(
@@ -442,7 +442,7 @@ async def calc_position_size():
             result = await account.order_calc_profit(request)
             risk = abs(result.profit)
 
-            print(f"Volume: {volume} lots -> Risk: ${risk:.2f}")
+            print(f"ভলিউম: {volume} লট -> ঝুঁকি: ${risk:.2f}")
 
             if risk <= max_risk:
                 recommended_size = volume
@@ -450,9 +450,9 @@ async def calc_position_size():
                 break
 
         if recommended_size is None:
-            print(f"[WARNING] Even the minimum volume exceeds the ${max_risk} max risk")
+            print(f"[WARNING] এমনকি সর্বনিম্ন ভলিউমও ${max_risk} সর্বাধিক ঝুঁকির সীমা অতিক্রম করে")
         else:
-            print(f"\n[RECOMMENDATION] Use {recommended_size} lots for max ${max_risk} risk")
+            print(f"\n[RECOMMENDATION] {recommended_size} লট ব্যবহার করুন সর্বাধিক ${max_risk} ঝুঁকির জন্য")
 
     finally:
         await account.channel.close()
@@ -462,9 +462,9 @@ asyncio.run(calc_position_size())
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [OrderCalcMargin](./order_calc_margin.md) - Calculate required margin
-* [OrderCheck](./order_check.md) - Validate order before sending
-* [OrderSend](./order_send.md) - Send market or pending orders
-* [SymbolInfoTick](../2.%20Symbol_Information/symbol_info_tick.md) - Get current prices
+* [OrderCalcMargin](./order_calc_margin.md) - প্রয়োজনীয় মার্জিন গণনা করুন
+* [OrderCheck](./order_check.md) - পাঠানোর আগে অর্ডার যাচাই করুন
+* [OrderSend](./order_send.md) - MARKET বা পেন্ডিং অর্ডার পাঠান
+* [SymbolInfoTick](../2.%20Symbol_Information/symbol_info_tick.md) - বর্তমান মূল্য পান

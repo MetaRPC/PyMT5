@@ -1,16 +1,16 @@
-# Place SELL STOP Order (`sell_stop`)
+# SELL STOP order দিন (`sell_stop`)
 
-> **Sugar method:** Places SELL STOP pending order to sell below current price (breakdown entry).
+> **Sugar method:** বর্তমান price-এর নিচে বিক্রির জন্য SELL STOP pending order দেয় (breakdown entry)।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.sell_stop(symbol, volume, price, comment, magic)`
-* **Returns:** Order ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** order-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def sell_stop(
@@ -25,73 +25,73 @@ async def sell_stop(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Order volume in lots |
-| `price` | `float` | Yes | `0.0` | Stop price (must be BELOW current BID) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ order-এর volume |
+| `price` | `float` | হ্যাঁ | `0.0` | stop price (বর্তমান BID-এর নিচে হতে হবে) |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Order ticket number (unique identifier) |
+| `int` | order-এর ticket number (অনন্য identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order placement fails (returned_code != 10009)
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Creates pending SELL STOP order
-- Order triggers when BID price falls to specified level
-- Automatically converts to SELL position when triggered
-- Order remains pending until triggered or cancelled
-
-**Key behaviors:**
-
-- SELL STOP price must be BELOW current BID
-- Used for breakdown trading (sell when price breaks support)
-- Executes at market once stop price reached (not at exact price)
-- Useful for trend following and support breakdown strategies
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order দিতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- pending SELL STOP order তৈরি করে
+- BID price নির্ধারিত level-এ নামলে order কার্যকর হয়
+- কার্যকর হলে স্বয়ংক্রিয়ভাবে SELL position-এ রূপ নেয়
+- কার্যকর বা cancel না হওয়া পর্যন্ত order pending থাকে
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- SELL STOP price বর্তমান BID-এর নিচে হতে হবে
+- support ভেঙে price নিচে গেলে বিক্রির breakdown trading-এ ব্যবহৃত হয়
+- stop price-এ পৌঁছালে market-এ execute হয় (ঠিক ওই price-এ হবে এমন নিশ্চয়তা নেই)
+- trend-following ও support breakdown strategy-তে কাজে লাগে
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.sell_stop()
-    ↓ builds OrderSendRequest
+    ↓ OrderSendRequest তৈরি করে
 MT5Service.place_order()
-    ↓ calls
+    ↓ call করে
 MT5Account.order_send()
-    ↓ gRPC protobuf
+    ↓ gRPC protobuf request পাঠায়
 TradingHelperService.OrderSend()
-    ↓ MT5 Terminal
+    ↓ MT5 Terminal-এ যায়
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar builds OrderSendRequest with TMT5_ORDER_TYPE_SELL_STOP
-2. Sugar calls Service.place_order() with request
-3. Service forwards to Account.order_send()
-4. Account sends gRPC request to terminal
-5. Sugar validates returned_code == 10009 (TRADE_RETCODE_DONE)
-6. Returns order ticket from result.order
-7. Order stays pending until price reaches stop level
+১. Sugar, TMT5_ORDER_TYPE_SELL_STOP-সহ OrderSendRequest তৈরি করে
+2. Sugar request-সহ Service.place_order() call করে
+3. Service request-টি Account.order_send()-এ পাঠায়
+4. Account terminal-এ gRPC request পাঠায়
+5. Sugar returned_code == 10009 (TRADE_RETCODE_DONE) কি না যাচাই করে
+6. result.order থেকে order ticket ফেরত দেয়
+7. price stop level-এ না পৌঁছানো পর্যন্ত order pending থাকে
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:778`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -99,27 +99,27 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `sell_stop()` when:**
+**`sell_stop()` ব্যবহার করুন, যখন:**
 
-- Trading breakdowns below support
-- Following downward trend (sell momentum)
-- Want to enter only if price confirms direction
-- Implementing breakdown strategies
+- support-এর নিচে breakdown-এ trade করতে চান
+- downtrend অনুসরণ করে sell momentum নিতে চান
+- price দিক নিশ্চিত করলেই entry নিতে চান
+- breakdown strategy ব্যবহার করছেন
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need immediate position (use `sell_market()`)
-- Want to sell at higher price (use `sell_limit()`)
-- Price may reverse before reaching stop
-- In ranging market (false breakdowns)
+- সঙ্গে সঙ্গে position দরকার (`sell_market()` ব্যবহার করুন)
+- আরও বেশি price-এ বিক্রি করতে চান (`sell_limit()` ব্যবহার করুন)
+- stop level-এ পৌঁছানোর আগেই price ঘুরে যেতে পারে
+- range-bound market-এ (false breakdown-এর ঝুঁকি)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic Breakdown Entry
+### উদাহরণ ১: Basic Breakdown Entry
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -135,22 +135,22 @@ async def breakdown_sell():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current BID: 1.0850
-    # Support at 1.0830
-    # Place SELL STOP below support
+    # বর্তমান BID: 1.0850
+    # support level: 1.0830
+    # support-এর নিচে SELL STOP দিন
     ticket = await sugar.sell_stop(
         price=1.0825,
         volume=0.1,
         comment="Breakdown sell at 1.0825"
     )
 
-    print(f"SELL STOP order placed: #{ticket}")
+    print(f"SELL STOP order দেওয়া হয়েছে: #{ticket}")
 
 # Output:
 # SELL STOP order placed: #123456794
 ```
 
-### Example 2: Multiple Support Levels
+### উদাহরণ ২: Multiple Support Levels
 
 ```python
 async def tiered_breakdown():
@@ -164,13 +164,13 @@ async def tiered_breakdown():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current price: 1.0850
-    # Key support levels
+    # বর্তমান price: 1.0850
+    # গুরুত্বপূর্ণ support level-গুলো
     supports = [1.0830, 1.0800, 1.0770]
 
     tickets = []
     for support in supports:
-        # Place SELL STOP slightly below each support
+        # প্রতিটি support-এর সামান্য নিচে SELL STOP দিন
         stop_price = support - 0.0005  # 5 pips below
 
         ticket = await sugar.sell_stop(
@@ -179,12 +179,12 @@ async def tiered_breakdown():
             comment=f"Breakdown {support}"
         )
         tickets.append(ticket)
-        print(f"SELL STOP at {stop_price}: #{ticket}")
+        print(f"{stop_price} দামে SELL STOP: #{ticket}")
 
-    print(f"Total breakdown orders: {len(tickets)}")
+    print(f"মোট breakdown order: {len(tickets)}")
 ```
 
-### Example 3: Trend Following with SELL STOP
+### উদাহরণ ৩: SELL STOP দিয়ে trend অনুসরণ
 
 ```python
 async def downtrend_following():
@@ -198,11 +198,11 @@ async def downtrend_following():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current low
+    # বর্তমান low নিন
     bid = await sugar.get_bid()
 
-    # Place SELL STOP 20 pips below current price
-    # (enters only if downtrend continues)
+    # বর্তমান price-এর ২০ pips নিচে SELL STOP দিন
+    # downtrend চলতে থাকলেই শুধু entry নেবে
     symbol_info = await sugar.get_symbol_info()
     point = symbol_info.point
 
@@ -214,60 +214,60 @@ async def downtrend_following():
         comment="Downtrend confirmation"
     )
 
-    print(f"SELL STOP at {stop_price} (confirms downtrend)")
+    print(f"{stop_price} দামে SELL STOP (downtrend নিশ্চিত হলে)")
     print(f"Order: #{ticket}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Price above current BID**
+**সাধারণ ভুল ১: Price above current BID**
 ```python
-# ERROR: SELL STOP must be BELOW current price
-# Current BID: 1.0850
+# ERROR: SELL STOP বর্তমান price-এর নিচে হতে হবে
+# বর্তমান BID: 1.0850
 try:
     ticket = await sugar.sell_stop(price=1.0860)  # Above current price
 except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for SELL STOP"
 ```
 
-**Solution:** Ensure stop price is below current BID
+**সমাধান:** stop price যেন বর্তমান BID-এর নিচে থাকে তা নিশ্চিত করুন
 ```python
 bid = await sugar.get_bid()  # 1.0850
 stop_price = bid - 0.0020    # 1.0830 (below current)
 ticket = await sugar.sell_stop(price=stop_price)
 ```
 
-**Pitfall 2: Confusing SELL STOP with SELL LIMIT**
+**সাধারণ ভুল ২: SELL STOP ও SELL LIMIT গুলিয়ে ফেলা**
 ```python
-# SELL LIMIT: Sell ABOVE current price (better price)
-# SELL STOP: Sell BELOW current price (breakdown)
+# SELL LIMIT: বর্তমান price-এর ওপরে বিক্রি করুন (আরও ভালো price-এ)
+# SELL STOP: বর্তমান price-এর নিচে বিক্রি করুন (breakdown হলে)
 
-# Current price: 1.0850
+# বর্তমান price: 1.0850
 
-# LIMIT: Sell if price rises to 1.0870
+# LIMIT: price 1.0870-এ উঠলে বিক্রি করুন
 sell_limit = await sugar.sell_limit(price=1.0870)
 
-# STOP: Sell if price falls to 1.0830
+# STOP: price 1.0830-এ নামলে বিক্রি করুন
 sell_stop = await sugar.sell_stop(price=1.0830)
 ```
 
-**Pitfall 3: False breakdowns**
+**সাধারণ ভুল ৩: False breakdowns**
 ```python
-# Price touches stop level then reverses
-# Order gets triggered at 1.0830, then price rises to 1.0850
-# Result: Immediate loss
+# price stop level ছুঁয়ে আবার উল্টো দিকে যায়
+# 1.0830-এ order কার্যকর হয়, এরপর price 1.0850-এ ওঠে
+# ফল: সঙ্গে সঙ্গে loss হয়
 
-# Stop order placed at 1.0830
+# 1.0830-এ stop order দেওয়া হয়েছে
 ticket = await sugar.sell_stop(price=1.0830)
-# Price spikes to 1.0829 (triggers order)
-# Price rises back to 1.0850 (loss)
+# price হঠাৎ 1.0829-এ নামে (order কার্যকর হয়)
+# price আবার 1.0850-এ ওঠে (loss)
 ```
 
-**Solution:** Place stop beyond significant level with buffer
+**সমাধান:** গুরুত্বপূর্ণ level-এর বাইরে buffer রেখে stop order দিন
 ```python
-# Add buffer beyond support
+# support-এর বাইরে buffer রাখুন
 support = 1.0830
 buffer = 0.0005  # 5 pips buffer
 
@@ -277,14 +277,14 @@ ticket = await sugar.sell_stop(price=stop_price)
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Use with daily low**
+**পরামর্শ ১: Use with daily low**
 ```python
-# Breakdown strategy: sell below yesterday's low
+# breakdown strategy: গতকালের low-এর নিচে বিক্রি করুন
 yesterday_low = 1.0835
 
-# Place SELL STOP 5 pips below
+# ৫ pips নিচে SELL STOP দিন
 stop_price = yesterday_low - 0.0005
 
 ticket = await sugar.sell_stop(
@@ -294,17 +294,17 @@ ticket = await sugar.sell_stop(
 )
 ```
 
-**Tip 2: Combine with multiple timeframes**
+**পরামর্শ ২: Combine with multiple timeframes**
 ```python
-# Place SELL STOP below support on multiple timeframes
+# একাধিক timeframe-এ support-এর নিচে SELL STOP দিন
 h4_support = 1.0830
 h1_support = 1.0840
 m15_support = 1.0845
 
-# Use the strongest (lowest) support
+# সবচেয়ে শক্তিশালী (সর্বনিম্ন) support ব্যবহার করুন
 main_support = min(h4_support, h1_support, m15_support)
 
-# Place below strongest support
+# সবচেয়ে শক্তিশালী support-এর নিচে order দিন
 stop_price = main_support - 0.0005
 
 ticket = await sugar.sell_stop(
@@ -315,9 +315,8 @@ ticket = await sugar.sell_stop(
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [buy_stop](buy_stop.md) - Place BUY STOP pending order
-- [sell_limit](sell_limit.md) - Place SELL LIMIT pending order
-- [sell_market](sell_market.md) - Open SELL position immediately
-
+- [buy_stop](buy_stop.md) — BUY STOP pending order দিন
+- [sell_limit](sell_limit.md) — SELL LIMIT pending order দিন
+- [sell_market](sell_market.md) - সঙ্গে সঙ্গে SELL position খুলুন

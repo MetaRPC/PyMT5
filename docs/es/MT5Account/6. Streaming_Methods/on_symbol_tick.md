@@ -35,9 +35,9 @@ Utilízalo para:
 - Detectar inmediatamente los movimientos de precios.
 - Recopilar datos de ticks para su análisis.
 
+
 ```python
 from MetaRpcMT5 import MT5Account
-
 
 class MT5Account:
     # ...
@@ -50,7 +50,7 @@ class MT5Account:
         """
         Se suscribe a los datos de ticks en tiempo real de los símbolos especificados.
 
-        Yields:
+        Produce:
             OnSymbolTickData: Flujo asíncrono de respuestas con datos de ticks.
         """
 ```
@@ -99,12 +99,12 @@ Devuelve un generador asíncrono que produce objetos `OnSymbolTickData`.
 | `volume_real` | `float64` | Volumen real correspondiente al precio Last actual. |
 | `flags` | `uint32` | Indicadores del tick (indicación de compra/venta). |
 
+
 ---
 
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[OnSymbolTick - Cómo funciona](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_symbol_tick_HOW.md)**
 
 ---
@@ -118,7 +118,8 @@ Para obtener una explicación detallada línea por línea con ejemplos, consulta
 - **Alta frecuencia:** los flujos de ticks pueden tener una frecuencia muy elevada; asegúrate de que el procesamiento sea eficiente.
 - **Gestión de recursos:** cancela siempre los flujos cuando hayas terminado para liberar recursos.
 - **Gestión de errores:** los errores se generan como excepciones; utiliza `try/except` para gestionarlos.
-- **Gestión de UUID:** el UUID de la instancia del terminal se genera automáticamente en el servidor si no se proporciona. Para controlarlo explícitamente (por ejemplo, en escenarios de streaming), pasa `id_=uuid4()` al constructor.
+- **Gestión de UUID:** el UUID de la instancia del terminal se genera automáticamente en el servidor si no se proporciona.
+  Para controlarlo explícitamente (por ejemplo, en escenarios de streaming), pasa `id_=uuid4()` al constructor.
 
 ---
 
@@ -130,14 +131,12 @@ Para obtener una explicación detallada línea por línea con ejemplos, consulta
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-
 async def monitor_ticks():
     account = MT5Account(
         user=12345,
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -156,7 +155,6 @@ async def monitor_ticks():
     finally:
         await account.channel.close()
 
-
 # Ejecutar
 asyncio.run(monitor_ticks())
 ```
@@ -167,14 +165,12 @@ asyncio.run(monitor_ticks())
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-
 async def monitor_multiple_symbols():
     account = MT5Account(
         user=12345,
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -212,7 +208,6 @@ async def monitor_multiple_symbols():
     finally:
         await account.channel.close()
 
-
 asyncio.run(monitor_multiple_symbols())
 ```
 
@@ -223,14 +218,12 @@ import asyncio
 from collections import defaultdict
 from MetaRpcMT5 import MT5Account
 
-
 async def track_spread_stats():
     account = MT5Account(
         user=12345,
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -276,7 +269,6 @@ async def track_spread_stats():
     finally:
         await account.channel.close()
 
-
 asyncio.run(track_spread_stats())
 ```
 
@@ -286,14 +278,12 @@ asyncio.run(track_spread_stats())
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-
 async def price_alert_system():
     account = MT5Account(
         user=12345,
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -321,7 +311,7 @@ async def price_alert_system():
             if tick.bid >= alerts[symbol]["above"]:
                 alert_key = f"{symbol}_above"
                 if alert_key not in triggered:
-                    print(f"\n[ALERTA] El bid de {symbol}, {tick.bid:.5f}, "
+                    print(f"\n[ALERT] El bid de {symbol}, {tick.bid:.5f}, "
                           f"está POR ENCIMA de {alerts[symbol]['above']:.5f}")
                     triggered.add(alert_key)
 
@@ -329,7 +319,7 @@ async def price_alert_system():
             if tick.bid <= alerts[symbol]["below"]:
                 alert_key = f"{symbol}_below"
                 if alert_key not in triggered:
-                    print(f"\n[ALERTA] El bid de {symbol}, {tick.bid:.5f}, "
+                    print(f"\n[ALERT] El bid de {symbol}, {tick.bid:.5f}, "
                           f"está POR DEBAJO de {alerts[symbol]['below']:.5f}")
                     triggered.add(alert_key)
 
@@ -340,7 +330,6 @@ async def price_alert_system():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(price_alert_system())
 ```
@@ -353,14 +342,12 @@ import csv
 from datetime import datetime
 from MetaRpcMT5 import MT5Account
 
-
 async def log_ticks_to_csv():
     account = MT5Account(
         user=12345,
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -411,7 +398,6 @@ async def log_ticks_to_csv():
     finally:
         await account.channel.close()
 
-
 asyncio.run(log_ticks_to_csv())
 ```
 
@@ -421,14 +407,12 @@ asyncio.run(log_ticks_to_csv())
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-
 async def process_eurusd_ticks(account):
     """Procesar ticks de EURUSD"""
     async for tick_data in account.on_symbol_tick(symbols=["EURUSD"]):
         tick = tick_data.symbol_tick
         print(f"[EUR] {tick.bid:.5f}")
         await asyncio.sleep(0.1)  # Limitar la frecuencia de salida
-
 
 async def process_gbpusd_ticks(account):
     """Procesar ticks de GBPUSD"""
@@ -437,14 +421,12 @@ async def process_gbpusd_ticks(account):
         print(f"[GBP] {tick.bid:.5f}")
         await asyncio.sleep(0.1)  # Limitar la frecuencia de salida
 
-
 async def main():
     account = MT5Account(
         user=12345,
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -462,7 +444,6 @@ async def main():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(main())
 ```

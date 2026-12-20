@@ -1,48 +1,49 @@
-# Get Symbol Current Tick
+# বর্তমান symbol tick-এর তথ্য নিন
 
-> **Request:** retrieve current tick data for a symbol (bid, ask, last, volume, time).
+> **Request:** নির্দিষ্ট symbol-এর বর্তমান tick data সংগ্রহ করুন (Bid, Ask, last, volume, time)।
 
-**API Information:**
+**API information:**
 
-* **Low-level API:** `MT5Account.symbol_info_tick(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbol_info_tick(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolInfoTick` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolInfoTick` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
 * **Service:** `mt5_term_api.MarketInfo`
 * **Method:** `SymbolInfoTick(SymbolInfoTickRequest) -> SymbolInfoTickRequestReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolInfoTick(request, metadata, timeout)`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolInfoTick(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 সংক্ষেপে
 
-* **What it is.** Retrieve the latest tick snapshot for a symbol with bid/ask prices, volume, and timestamps.
-* **Why you need it.** Get real-time price data for quotes, spread calculation, freshness checks before trading.
-* **When to use.** Use for single tick queries. For continuous updates, use streaming method `on_symbol_tick()`.
-
----
-
-## 🎯 Purpose
-
-Use it to get current market data:
-
-* Display live bid/ask prices in UI
-* Calculate current spread
-* Check quote freshness (tick age)
-* Get last trade price and volumes
-* Validate market data before order placement
-* Monitor tick timestamps for latency
+* **কাজ কী।** symbol-এর সর্বশেষ tick snapshot দেয়; এতে Bid/Ask price, volume ও timestamp থাকে।
+* **কেন দরকার।** quote দেখা, Spread হিসাব করা এবং trading-এর আগে data কতটা সাম্প্রতিক তা যাচাই করতে real-time price data কাজে লাগে।
+* **কখন ব্যবহার করবেন।** একবারের tick query-র জন্য এই method ব্যবহার করুন। নিয়মিত update পেতে streaming method `on_symbol_tick()` ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 কী কাজে লাগে
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbol_info_tick - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_tick_HOW.md)**
+বর্তমান market data পেতে এই method ব্যবহার করুন। যেমন:
+
+* UI-তে live Bid/Ask price দেখানো
+* বর্তমান Spread হিসাব করা
+* quote কতটা সাম্প্রতিক তা দেখা (tick-এর বয়স)
+* সর্বশেষ trade-এর price ও volume নেওয়া
+* order পাঠানোর আগে market data যাচাই করা
+* latency বোঝার জন্য tick timestamp দেখা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ ধাপে ধাপে ব্যাখ্যা দেখুন:
+
+**-> [symbol_info_tick - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_tick_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbol_info_tick(
@@ -85,159 +86,159 @@ message MrpcMqlTick {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter   | Type                    | Description          |
+| Parameter | Type | বিবরণ |
 | ----------- | ----------------------- | -------------------- |
-| `symbol`    | `str` (required)        | Symbol name          |
-| `deadline`    | `datetime` (optional)             | Deadline for the gRPC call (UTC datetime) |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation |
+| `symbol` | `str` (required) | symbol-এর নাম |
+| `deadline` | `datetime` (optional) | gRPC call-এর সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (optional) | operation বাতিল করার event |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-| Field         | Type     | Python Type | Description                                      |
+| Field | Type | Python type | বিবরণ |
 | ------------- | -------- | ----------- | ------------------------------------------------ |
-| `time`        | `int64`  | `int`       | Tick time, Unix timestamp in the broker server's time zone (seconds)           |
-| `time_utc`    | `int64`  | `int`       | `time` expressed in UTC (same instant)    |
-| `bid`         | `double` | `float`     | Current best bid price                           |
-| `ask`         | `double` | `float`     | Current best ask price                           |
-| `last`        | `double` | `float`     | Last deal price (if applicable)                  |
-| `volume`      | `uint64` | `int`       | Tick volume (number of ticks)                    |
-| `time_msc`    | `int64`  | `int`       | Tick time in the broker server's time zone (milliseconds)      |
-| `time_msc_utc`| `int64`  | `int`       | `time_msc` expressed in UTC (same instant)|
-| `flags`       | `uint32` | `int`       | Tick flags bitmask (MT5 tick flags)              |
-| `volume_real` | `double` | `float`     | Real volume (if provided by broker)              |
+| `time` | `int64` | `int` | broker server-এর timezone-এ tick-এর Unix timestamp (সেকেন্ডে) |
+| `time_utc` | `int64` | `int` | একই মুহূর্তের UTC timestamp |
+| `bid` | `double` | `float` | বর্তমান সেরা Bid price |
+| `ask` | `double` | `float` | বর্তমান সেরা Ask price |
+| `last` | `double` | `float` | সর্বশেষ deal-এর price (থাকলে) |
+| `volume` | `uint64` | `int` | tick volume (tick-এর সংখ্যা) |
+| `time_msc` | `int64` | `int` | broker server-এর timezone-এ tick-এর সময় (মিলিসেকেন্ডে) |
+| `time_msc_utc` | `int64` | `int` | একই মুহূর্তের UTC সময় (মিলিসেকেন্ডে) |
+| `flags` | `uint32` | `int` | tick-এর flag-গুলোর bitmask (MT5 tick flags) |
+| `volume_real` | `double` | `float` | প্রকৃত volume (broker দিলে) |
 
-**Return value:** The method returns `MrpcMqlTick` object with all tick data fields.
-
----
-
-## 🧩 Notes & Tips
-
-* **Automatic reconnection:** Built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Symbol synchronization:** Symbol must be selected and synchronized for valid data. If bid/ask are zero, call `symbol_select()` and `symbol_is_synchronized()` first.
-* **Time fields:** `time` (seconds) and `time_msc` (milliseconds) are Unix timestamps in the broker server's time zone. Use `time_utc` / `time_msc_utc` for the same instants in UTC.
-* **Spread calculation:** Spread = `ask - bid`. Mid price = `(ask + bid) / 2`.
-* **Volume fields:** `volume` is tick count (uint64), `volume_real` is actual traded volume (double).
-* **Flags field:** Bitmask indicating tick properties (bid change, ask change, last change, volume change).
-* **Freshness check:** Compare `time` with current timestamp to detect stale data.
-* **Zero values:** If tick data is zeros, symbol may not be synchronized or selected.
+**Return value:** method-টি tick data-র সব field-সহ `MrpcMqlTick` object ফেরত দেয়।
 
 ---
 
-## 🔗 Usage Examples
+## 🧩 নোট ও পরামর্শ
 
-### 1) Get current bid/ask and spread
+* **Automatic reconnection:** সাময়িক gRPC error হলে `execute_with_reconnect` স্বয়ংক্রিয়ভাবে আবার সংযোগ স্থাপন করে।
+* **Default timeout:** `deadline`-এর মান `None` হলে method-টি অনির্দিষ্টকাল অপেক্ষা করবে, অথবা server timeout হওয়া পর্যন্ত।
+* **Symbol synchronization:** বৈধ data পেতে symbol-টি select করা এবং synchronize হওয়া দরকার। Bid/Ask শূন্য হলে আগে `symbol_select()` ও `symbol_is_synchronized()` call করুন।
+* **Time field:** `time` (সেকেন্ডে) ও `time_msc` (মিলিসেকেন্ডে) broker server-এর timezone অনুযায়ী Unix timestamp। একই সময় UTC-তে পেতে `time_utc` / `time_msc_utc` ব্যবহার করুন।
+* **Spread হিসাব:** Spread = `ask - bid`। মধ্যবর্তী price = `(ask + bid) / 2`।
+* **Volume field:** `volume` হলো tick-এর সংখ্যা (`uint64`); `volume_real` হলো বাস্তবে trade হওয়া volume (`double`)।
+* **Flags field:** কোন tick property বদলেছে তা bitmask-এ বোঝানো হয় (Bid, Ask, last বা volume পরিবর্তন)।
+* **সাম্প্রতিকতা যাচাই:** data পুরোনো কি না বুঝতে বর্তমান timestamp-এর সঙ্গে `time` তুলনা করুন।
+* **শূন্য value:** tick data-র সব value শূন্য হলে symbol-টি হয়তো select বা synchronize করা হয়নি।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) বর্তমান Bid/Ask ও Spread নিন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get current tick
+# বর্তমান tick নিন
 tick = await account.symbol_info_tick(symbol="EURUSD")
 
 print(f"Symbol: EURUSD")
 print(f"  Bid: {tick.bid}")
 print(f"  Ask: {tick.ask}")
 print(f"  Spread: {tick.ask - tick.bid}")
-print(f"  Mid: {(tick.bid + tick.ask) / 2}")
+print(f"  মধ্যবর্তী মূল্য: {(tick.bid + tick.ask) / 2}")
 ```
 
-### 2) Check tick freshness
+### 2) tick কতটা সাম্প্রতিক তা যাচাই করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timezone
 
-# Get tick and check age
+# tick নিন এবং এর বয়স যাচাই করুন
 tick = await account.symbol_info_tick(symbol="XAUUSD")
 
 if tick.time_utc > 0:
     current_time = datetime.now(timezone.utc).timestamp()
     age_seconds = int(current_time - tick.time_utc)
 
-    print(f"Tick age: {age_seconds} seconds")
+    print(f"tick-এর বয়স: {age_seconds} সেকেন্ড")
 
     if age_seconds > 5:
-        print("Warning: Tick data may be stale!")
+        print("সতর্কতা: tick data পুরোনো হতে পারে!")
     else:
-        print("Tick data is fresh")
+        print("tick data সাম্প্রতিক")
 else:
-    print("No tick time available")
+    print("tick-এর সময় পাওয়া যায়নি")
 ```
 
-### 3) Ensure symbol is synchronized before getting tick
+### 3) tick নেওয়ার আগে symbol synchronize হয়েছে কি না যাচাই করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 symbol = "BTCUSD"
 
-# Check if symbol is synchronized
+# symbol synchronize হয়েছে কি না যাচাই করুন
 sync_status = await account.symbol_is_synchronized(symbol)
 
 if not sync_status.is_synchronized:
-    print(f"Symbol {symbol} not synchronized, selecting...")
+    print(f"symbol {symbol} synchronize হয়নি, select করা হচ্ছে...")
 
-    # Select symbol
+    # symbol select করুন
     await account.symbol_select(symbol, True)
 
-    # Wait for synchronization
+    # synchronization-এর জন্য অপেক্ষা করুন
     sync_status = await account.symbol_is_synchronized(symbol)
-    print(f"Synchronized: {sync_status.is_synchronized}")
+    print(f"Synchronize হয়েছে: {sync_status.is_synchronized}")
 
-# Now get tick
+# এবার tick নিন
 tick = await account.symbol_info_tick(symbol)
 print(f"{symbol} - Bid: {tick.bid}, Ask: {tick.ask}")
 ```
 
-### 4) Display volume information
+### 4) volume-সংক্রান্ত তথ্য দেখুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get tick with volume data
+# volume data-সহ tick নিন
 tick = await account.symbol_info_tick(symbol="EURUSD")
 
-print(f"Volume Information:")
-print(f"  Tick volume (count): {tick.volume}")
-print(f"  Real volume: {tick.volume_real}")
-print(f"  Last trade price: {tick.last}")
+print("Volume-সংক্রান্ত তথ্য:")
+print(f"  Tick volume (সংখ্যা): {tick.volume}")
+print(f"  প্রকৃত volume: {tick.volume_real}")
+print(f"  সর্বশেষ trade-এর price: {tick.last}")
 ```
 
-### 5) Convert timestamps to readable format
+### 5) timestamp-গুলো পড়ার উপযোগী format-এ রূপান্তর করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timezone
 
-# Get tick
+# tick নিন
 tick = await account.symbol_info_tick(symbol="GBPUSD")
 
-# Convert timestamps
+# timestamp-গুলো রূপান্তর করুন
 if tick.time_utc > 0:
     time_dt = datetime.fromtimestamp(tick.time_utc, tz=timezone.utc)
-    print(f"Tick time: {time_dt.isoformat()}")
+    print(f"tick-এর সময়: {time_dt.isoformat()}")
 
 if tick.time_msc_utc > 0:
     time_msc_dt = datetime.fromtimestamp(tick.time_msc_utc / 1000, tz=timezone.utc)
-    print(f"Tick time (ms): {time_msc_dt.isoformat()}")
-    print(f"Milliseconds precision: {tick.time_msc_utc % 1000}ms")
+    print(f"tick-এর সময় (ms): {time_msc_dt.isoformat()}")
+    print(f"মিলিসেকেন্ডের অংশ: {tick.time_msc_utc % 1000}ms")
 ```
 
-### 6) Get tick with timeout
+### 6) timeout দিয়ে tick নিন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timedelta, timezone
 import asyncio
 
-# Create cancellation event
+# cancellation event তৈরি করুন
 cancel_event = asyncio.Event()
 
-# Set deadline
+# deadline নির্ধারণ করুন
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
 try:
@@ -246,61 +247,61 @@ try:
         deadline=deadline,
         cancellation_event=cancel_event
     )
-    print(f"Tick retrieved: Bid={tick.bid}, Ask={tick.ask}")
+    print(f"Tick পাওয়া গেছে: Bid={tick.bid}, Ask={tick.ask}")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Timeout বা error: {e}")
 ```
 
-### 7) Validate tick data before trading
+### 7) trading-এর আগে tick data যাচাই করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timezone
 
 async def validate_tick(account, symbol: str) -> bool:
-    """Validate that tick data is fresh and valid for trading"""
+    """tick data সাম্প্রতিক এবং trading-এর জন্য বৈধ কি না যাচাই করুন"""
     try:
         tick = await account.symbol_info_tick(symbol)
 
-        # Check bid/ask are non-zero
+        # Bid/Ask শূন্যের বেশি কি না যাচাই করুন
         if tick.bid <= 0 or tick.ask <= 0:
-            print(f"Invalid prices: bid={tick.bid}, ask={tick.ask}")
+            print(f"অবৈধ মূল্য: bid={tick.bid}, ask={tick.ask}")
             return False
 
-        # Check spread is reasonable (not zero, not too wide)
+        # Spread গ্রহণযোগ্য কি না যাচাই করুন (শূন্যের বেশি এবং অতিরিক্ত বড় নয়)
         spread = tick.ask - tick.bid
         if spread <= 0:
-            print(f"Invalid spread: {spread}")
+            print(f"অবৈধ Spread: {spread}")
             return False
 
-        # Check tick freshness (less than 10 seconds old)
+        # tick কতটা সাম্প্রতিক তা যাচাই করুন (10 সেকেন্ডের বেশি পুরোনো নয়)
         if tick.time_utc > 0:
             current_time = datetime.now(timezone.utc).timestamp()
             age = current_time - tick.time_utc
 
             if age > 10:
-                print(f"Tick too old: {age} seconds")
+                print(f"tick অনেক পুরোনো: {age} সেকেন্ড")
                 return False
 
-        print(f"Tick validation passed")
+        print("tick data যাচাই করা হয়েছে")
         return True
 
     except Exception as e:
-        print(f"Validation error: {e}")
+        print(f"যাচাই করতে error হয়েছে: {e}")
         return False
 
-# Usage
+# ব্যবহার
 if await validate_tick(account, "EURUSD"):
-    print("Ready to place order")
+    print("order পাঠানোর জন্য প্রস্তুত")
 else:
-    print("Tick validation failed, cannot trade")
+    print("tick যাচাই ব্যর্থ হয়েছে, trade করা যাবে না")
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbol_is_synchronized](./symbol_is_synchronized.md) - Check symbol synchronization status
-* [symbol_select](./symbol_select.md) - Select/deselect symbol in Market Watch
-* [on_symbol_tick](../6. Streaming_Methods/on_symbol_tick.md) - Subscribe to real-time tick updates
-* [symbol_info_double](./symbol_info_double.md) - Get symbol double properties
+* [symbol_is_synchronized](./symbol_is_synchronized.md) — symbol-এর synchronization status যাচাই করুন
+* [symbol_select](./symbol_select.md) — Market Watch-এ symbol select বা deselect করুন
+* [on_symbol_tick](../6. Streaming_Methods/on_symbol_tick.md) — real-time tick update পেতে subscribe করুন
+* [symbol_info_double](./symbol_info_double.md) — symbol-এর double property নিন

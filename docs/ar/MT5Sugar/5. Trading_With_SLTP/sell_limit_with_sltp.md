@@ -155,7 +155,7 @@ async def sell_rally_protected():
         comment="Sell rally protected"
     )
 
-    print(f"SELL LIMIT order: #{ticket} عند 1.0870")
+    print(f"أمر SELL LIMIT: #{ticket} عند 1.0870")
     print(f"عند التنفيذ: SL=1.0920, TP=1.0770")
 ```
 

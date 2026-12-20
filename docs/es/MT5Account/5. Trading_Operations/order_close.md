@@ -15,6 +15,7 @@
 - **Método:** `OrderClose(OrderCloseRequest) -> OrderCloseReply`
 - **Cliente de bajo nivel (generado):** `TradingHelperStub.OrderClose(request, metadata)`
 
+
 ## 💬 Lo esencial
 
 - **Qué es:** Cierra posiciones de mercado o elimina órdenes pendientes.
@@ -32,6 +33,7 @@ Utiliza este método para:
 - Salir rápidamente de posiciones con pérdidas.
 - Asegurar beneficios en posiciones ganadoras.
 - Cancelar órdenes pendientes que todavía no se han ejecutado.
+
 
 ```python
 from MetaRpcMT5 import MT5Account
@@ -105,7 +107,6 @@ Se utiliza en `OrderCloseData` para indicar el modo de cierre.
 | `MRPC_PENDING_ORDER_REMOVE` | 2 | Eliminación de una orden pendiente |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
 
@@ -120,7 +121,6 @@ trading_pb2.MRPC_PENDING_ORDER_REMOVE        # = 2
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[OrderClose - Cómo funciona](../HOW_IT_WORK/5. Trading_Operations_HOW/order_close_HOW.md)**
 
 ---
@@ -146,7 +146,6 @@ import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
 
-
 async def close_position():
     account = MT5Account(
         user=12345,
@@ -170,15 +169,14 @@ async def close_position():
         result = await account.order_close(request)
 
         if result.returned_code == 10009:
-            print(f"[ÉXITO] ¡Posición cerrada!")
+            print(f"[SUCCESS] ¡Posición cerrada!")
             print(f"  Modo: {result.close_mode}")
         else:
-            print(f"[ERROR] Código: {result.returned_code}")
+            print(f"[FAILED] Código: {result.returned_code}")
             print(f"  Descripción: {result.returned_code_description}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(close_position())
 ```
@@ -189,7 +187,6 @@ asyncio.run(close_position())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def close_all_positions():
     account = MT5Account(
@@ -222,17 +219,16 @@ async def close_all_positions():
 
             if result.returned_code == 10009:
                 closed_count += 1
-                print(f"[CERRADA] Posición #{position.ticket}")
+                print(f"[CLOSED] Posición #{position.ticket}")
             else:
                 failed_count += 1
-                print(f"[ERROR] Posición #{position.ticket}: "
+                print(f"[FAILED] Posición #{position.ticket}: "
                       f"{result.returned_code_description}")
 
-        print(f"\n[RESUMEN] Cerradas: {closed_count}, Fallidas: {failed_count}")
+        print(f"\n[SUMMARY] Cerradas: {closed_count}, Fallidas: {failed_count}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(close_all_positions())
 ```
@@ -243,7 +239,6 @@ asyncio.run(close_all_positions())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def partial_close():
     account = MT5Account(
@@ -268,15 +263,14 @@ async def partial_close():
         result = await account.order_close(request)
 
         if result.returned_code == 10009:
-            print(f"[ÉXITO] ¡Cierre parcial ejecutado!")
+            print(f"[SUCCESS] ¡Cierre parcial ejecutado!")
             print(f"  Volumen cerrado: 0.05 lotes")
             print(f"  Volumen restante: 0.05 lotes")
         else:
-            print(f"[ERROR] {result.returned_code_description}")
+            print(f"[FAILED] {result.returned_code_description}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(partial_close())
 ```
@@ -287,7 +281,6 @@ asyncio.run(partial_close())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def delete_pending_order():
     account = MT5Account(
@@ -312,13 +305,12 @@ async def delete_pending_order():
         result = await account.order_close(request)
 
         if result.returned_code == 10009:
-            print(f"[ÉXITO] ¡Orden pendiente eliminada!")
+            print(f"[SUCCESS] ¡Orden pendiente eliminada!")
         else:
-            print(f"[ERROR] {result.returned_code_description}")
+            print(f"[FAILED] {result.returned_code_description}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(delete_pending_order())
 ```
@@ -329,7 +321,6 @@ asyncio.run(delete_pending_order())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def close_by_symbol(symbol: str):
     account = MT5Account(
@@ -363,17 +354,16 @@ async def close_by_symbol(symbol: str):
 
                 if result.returned_code == 10009:
                     closed.append(position.ticket)
-                    print(f"[CERRADA] Posición {symbol} #{position.ticket}")
+                    print(f"[CLOSED] Posición {symbol} #{position.ticket}")
                 else:
                     failed.append(position.ticket)
-                    print(f"[ERROR] #{position.ticket}: "
+                    print(f"[FAILED] #{position.ticket}: "
                           f"{result.returned_code_description}")
 
         print(f"\n[{symbol}] Cerradas: {len(closed)}, Fallidas: {len(failed)}")
 
     finally:
         await account.channel.close()
-
 
 # Cerrar todas las posiciones de EURUSD
 asyncio.run(close_by_symbol("EURUSD"))
@@ -385,7 +375,6 @@ asyncio.run(close_by_symbol("EURUSD"))
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def close_with_retry(ticket: int, max_retries=3):
     account = MT5Account(
@@ -420,10 +409,10 @@ async def close_with_retry(ticket: int, max_retries=3):
                 result = await account.order_close(request)
 
                 if result.returned_code == 10009:
-                    print(f"[ÉXITO] ¡Posición cerrada en el intento {attempt}!")
+                    print(f"[SUCCESS] ¡Posición cerrada en el intento {attempt}!")
                     return True
                 else:
-                    print(f"[ERROR] Código: {result.returned_code}")
+                    print(f"[FAILED] Código: {result.returned_code}")
                     print(f"  Descripción: {result.returned_code_description}")
 
                     if attempt < max_retries:
@@ -435,12 +424,11 @@ async def close_with_retry(ticket: int, max_retries=3):
                 if attempt < max_retries:
                     await asyncio.sleep(1)
 
-        print(f"[ABANDONADO] No se pudo cerrar la posición después de {max_retries} intentos")
+        print(f"[GIVING UP] No se pudo cerrar la posición después de {max_retries} intentos")
         return False
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(close_with_retry(123456))
 ```

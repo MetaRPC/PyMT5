@@ -88,7 +88,7 @@ TradingHelperService.الأمرSend()
 3. تمرر Service الطلب إلى Account.order_send()
 4. ترسل Account طلب gRPC إلى الطرفية
 5. تتحقق Sugar من أن returned_code == 10009 (TRADE_RETCODE_DONE)
-6. القيمة المُعادة تذكرة الأمر from result.order
+6. تُعيد الطريقة رقم تذكرة الأمر الموجود في `result.order`.
 7. يبقى الأمر معلّقًا في الطرفية حتى بلوغ السعر المحدد
 
 **الملفات ذات الصلة:**
@@ -103,7 +103,7 @@ TradingHelperService.الأمرSend()
 
 **استخدم `sell_limit()` في الحالات التالية:**
 
-- Want to sell عند higher price (wait for rally)
+- تريد البيع بسعر أعلى (انتظر ارتفاع السعر)
 - تخطط للدخول قبل وصول السعر إلى المستوى
 - توقع ارتفاع السعر ثم انخفاضه (البيع عند القمة)
 - تطبق استراتيجية البيع عند الارتفاع
@@ -111,7 +111,7 @@ TradingHelperService.الأمرSend()
 **لا تستخدمها في الحالات التالية:**
 
 - يلزم تنفيذ الصفقة فورًا (استخدم `sell_market()`)
-- Want to sell أقل من السعر الحالي (use `sell_stop()`)
+- تريد البيع بسعر أقل من السعر الحالي (استخدم `sell_stop()`)
 - قد لا يصل السعر أبدًا إلى مستوى الحد (فكر في أمر سوق)
 
 ---
@@ -166,7 +166,7 @@ async def profit_targets():
     buy_ticket = await sugar.buy_market(volume=0.3)
     print(f"صفقة شراء: #{buy_ticket}")
 
-    # Set SELL LIMIT orders as profit targets
+# استخدم أوامر SELL LIMIT لتحديد أهداف جني الربح
     # السعر الحالي: 1.0850
     bid = await sugar.get_bid()
 
@@ -248,7 +248,7 @@ ticket = await sugar.sell_limit(price=limit_price)
 buy_ticket = await sugar.buy_market()
 
 # هذا لا يغلق صفقة الشراء
-# It creates a NEW pending SELL LIMIT order
+# ينشئ هذا أمر SELL LIMIT معلّقًا جديدًا
 sell_ticket = await sugar.sell_limit(price=1.0870)
 
 # To close صفقة شراء, use:

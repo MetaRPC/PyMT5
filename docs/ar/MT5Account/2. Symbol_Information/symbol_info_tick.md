@@ -2,7 +2,7 @@
 
 > **الطلب:** استرجاع بيانات tick الحالية للرمز، مثل bid وask وآخر سعر والحجم والوقت.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_info_tick(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`

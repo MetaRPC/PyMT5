@@ -106,7 +106,11 @@ Se vuelve a llamar al método con:
 
 El resultado es un segundo objeto con los parámetros de margen, esta vez para una posición SELL.
 
-Cada llamada es independiente, se ejecuta mediante una solicitud aparte y devuelve datos únicamente para la dirección indicada.
+Cada llamada:
+
+* es independiente;
+* se ejecuta mediante una solicitud aparte;
+* devuelve datos únicamente para la dirección indicada.
 
 ---
 
@@ -122,7 +126,11 @@ Ambos objetos (`buy_rates` y `sell_rates`) contienen los mismos campos:
 * `initial_margin_rate`: coeficiente de margen inicial;
 * `maintenance_margin_rate`: coeficiente de margen de mantenimiento.
 
-Son valores numéricos que puedes comparar, registrar o utilizar en tus propios cálculos.
+Son valores numéricos que puedes:
+
+* comparar;
+* registrar;
+* utilizar en tus propios cálculos.
 
 ---
 

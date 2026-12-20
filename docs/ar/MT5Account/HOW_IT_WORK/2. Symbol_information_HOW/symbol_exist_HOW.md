@@ -10,7 +10,7 @@
 
 تجيب الطريقة عن سؤال واحد فقط:
 
-> *Is a symbol with this name known to the terminal?*
+> *هل تعرف المنصة رمزًا بهذا الاسم؟*
 
 ---
 
@@ -27,8 +27,8 @@ async def symbol_exist(
 النقاط الأساسية:
 
 * الطريقة غير متزامنة ويجب استدعاؤها باستخدام `await`
-* `symbol` — symbol name as a string (e.g., `"EURUSD"`)
-* `deadline` and `cancellation_event` control execution time
+* `symbol` — اسم الرمز كسلسلة نصية، مثل `"EURUSD"`
+* يحدّد كل من `deadline` و`cancellation_event` مدة التنفيذ والتحكم في إلغائه
 * تعيد الطريقة كائنًا يتضمن معلومات عن وجود الرمز
 
 ---
@@ -82,7 +82,7 @@ data = await account.symbol_exist(symbol=symbol)
 * تتحقق المنصة مما إذا كان الرمز معروفًا لديها
 * تُعاد النتيجة في كائن استجابة
 
-لا ترفع الطريقة خطأً عند عدم العثور على الرمز — this information is returned in the response data.
+لا ترفع الطريقة خطأً عند عدم العثور على الرمز؛ بل تُعاد هذه المعلومة ضمن بيانات الاستجابة.
 
 ---
 
@@ -128,7 +128,7 @@ print(f"{status} {symbol}: {'موجود' if exists else 'غير موجود'}")
 * تُنشأ حالة سهلة القراءة
 * يُعرض اسم الرمز ونتيجة التحقق
 
-لا يؤثر هذا الكود في عملية التحقق نفسها — it's only for convenience.
+لا يؤثر هذا الكود في عملية التحقق نفسها؛ فهو مخصص لتسهيل الاستخدام فقط.
 
 ---
 

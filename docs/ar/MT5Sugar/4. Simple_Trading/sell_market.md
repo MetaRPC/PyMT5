@@ -90,7 +90,7 @@ TradingHelperService.الأمرSend()
 4. تحيل Service الطلب إلى Account.order_send()
 5. ترسل Account طلب gRPC إلى الطرفية
 6. تتحقق Sugar من أن returned_code == 10009 (TRADE_RETCODE_DONE)
-7. القيمة المُعادة رقم التذكرة from result.order
+7. تُعيد الطريقة رقم التذكرة الموجود في `result.order`.
 
 **الملفات ذات الصلة:**
 
@@ -111,8 +111,8 @@ TradingHelperService.الأمرSend()
 
 **لا تستخدمها في الحالات التالية:**
 
-- تحتاج إلى SL/TP عند الدخول (use `sell_market_with_sltp()`)
-- تريد الدخول عند سعر محدد (use `sell_limit()` or `sell_stop()`)
+- تحتاج إلى SL/TP عند الدخول (استخدم `sell_market_with_sltp()`)
+- تريد الدخول عند سعر محدد (استخدم `sell_limit()` أو `sell_stop()`)
 - السوق مغلق أو السيولة منخفضة
 - السعر يتحرك بسرعة كبيرة (فكر في استخدام الأوامر المعلقة)
 
@@ -144,7 +144,7 @@ async def simple_sell():
 # تم فتح الصفقة: #123456790
 ```
 
-### المثال 2: SELL with Custom المعلمةs
+### المثال 2: SELL مع معلمات مخصصة
 
 ```python
 async def sell_with_params():
@@ -208,7 +208,7 @@ async def hedging_positions():
 # تفتح SELL صفقة جديدة تحقق ربحًا عند انخفاض السعر
 ticket = await sugar.sell_market()  # Opens new صفقة بيع
 
-# To close position, use close_position() instead
+# لإغلاق المركز، استخدم `close_position()` بدلًا من ذلك
 await sugar.close_position(ticket)
 ```
 
@@ -224,7 +224,7 @@ await sugar.close_position(sell_ticket)
 **الخطأ 2: الخلط ذهنيًا بين ASK وBID**
 ```python
 # تستخدم SELL سعر BID (الأقل)
-# If current prices: BID=1.08430, ASK=1.08445
+# إذا كانت الأسعار الحالية: BID=1.08430 وASK=1.08445
 # تفتح SELL عند 1.08430 (BID)
 # تحقق ربحًا إذا انخفض السعر دون 1.08430
 ```
@@ -287,7 +287,7 @@ while True:
     await asyncio.sleep(1)
 ```
 
-**النصيحة 3: Use spread check before SELL**
+**النصيحة 3: تحقّق من Spread قبل SELL**
 ```python
 # تحقق من انخفاض الفارق السعري قبل البيع
 spread = await sugar.get_spread()

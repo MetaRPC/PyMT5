@@ -213,18 +213,18 @@ async def calculate_position_size(
     if not data.symbol_tick_size_infos:
         raise ValueError(f"الرمز {symbol} غير موجود")
     info = data.symbol_tick_size_infos[0]
-    # افتراض استخدام لوت واحد
+    # افتراض استخدام lots واحد
     profit_per_pip = info.TradeTickValue * 10  # 10 وحدات تغير سعري لكل نقطة تداولية
-    # حساب حجم اللوت
+    # حساب حجم الlots
     lots = risk_amount / (sl_pips * profit_per_pip)
     print(f"تحديد حجم المركز للرمز {symbol}:")
     print(f"  المخاطرة: {risk_amount:.2f}")
     print(f"  وقف الخسارة: {sl_pips} نقطة")
-    print(f"  حجم اللوت: {lots:.2f}")
+    print(f"  حجم الlots: {lots:.2f}")
     return lots
 
 # مثال الاستخدام:
-# مثال حساب حجم اللوت: lot_size = await calculate_position_size("EURUSD", risk_amount=100, sl_pips=50)
+# مثال حساب حجم الlots: lot_size = await calculate_position_size("EURUSD", risk_amount=100, sl_pips=50)
 ```
 
 ---

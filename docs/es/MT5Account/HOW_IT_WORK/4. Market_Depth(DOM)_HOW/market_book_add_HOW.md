@@ -58,10 +58,10 @@ async def monitor_dom(symbol: str, duration: int = 10):
         result = await account.market_book_add(symbol)
 
         if not result.opened_successfully:
-            print(f"[ERROR] No se pudo suscribir a la DOM de {symbol}")
+            print(f"[FAILED] No se pudo suscribir a la DOM de {symbol}")
             return
 
-        print(f"[SUSCRITO] Supervisando la DOM de {symbol} durante {duration} segundos\n")
+        print(f"[SUBSCRIBED] Supervisando la DOM de {symbol} durante {duration} segundos\n")
 
         start_time = asyncio.get_event_loop().time()
 
@@ -89,7 +89,7 @@ async def monitor_dom(symbol: str, duration: int = 10):
 
         # 3. Cancelar la suscripción a la DOM
         await account.market_book_release(symbol)
-        print(f"\n[CANCELADA LA SUSCRIPCIÓN] Se dejó de supervisar la DOM de {symbol}")
+        print(f"\n[UNSUBSCRIBED] Se dejó de supervisar la DOM de {symbol}")
 
     finally:
         await account.channel.close()
@@ -109,7 +109,11 @@ asyncio.run(monitor_dom("EURUSD", duration=10))
 result = await account.market_book_add(symbol)
 ```
 
-En este paso, el terminal abre el libro de órdenes del símbolo, el servidor empieza a mantener el estado de la DOM y se devuelve un indicador de éxito.
+En este paso:
+
+* el terminal abre el libro de órdenes del símbolo;
+* el servidor empieza a mantener el estado de la DOM;
+* se devuelve un indicador de éxito.
 
 Sin este paso, `market_book_get` no funcionará.
 
@@ -121,7 +125,11 @@ Sin este paso, `market_book_get` no funcionará.
 while (asyncio.get_event_loop().time() - start_time) < duration:
 ```
 
-El bucle se ejecuta durante el tiempo especificado, solicita periódicamente el estado actual de la DOM y no conserva un historial: solo obtiene la instantánea actual.
+El bucle:
+
+* se ejecuta durante el tiempo especificado;
+* solicita periódicamente el estado actual de la DOM;
+* no conserva un historial: solo obtiene la instantánea actual.
 
 ---
 
@@ -131,7 +139,10 @@ El bucle se ejecuta durante el tiempo especificado, solicita periódicamente el 
 dom_data = await account.market_book_get(symbol)
 ```
 
-El método devuelve una lista de niveles de órdenes. Cada nivel contiene el precio, el volumen y el tipo.
+El método devuelve:
+
+* una lista de niveles de órdenes;
+* el precio, el volumen y el tipo en cada nivel.
 
 Se trata de **una instantánea del estado del mercado en ese momento**.
 
@@ -143,7 +154,11 @@ Se trata de **una instantánea del estado del mercado en ese momento**.
 for book_entry in dom_data.mql_book_infos[:10]:
 ```
 
-El código de la aplicación elige cuántos niveles mostrar, interpreta el tipo de orden (BUY / SELL) y da formato a la salida.
+El código de la aplicación:
+
+* elige cuántos niveles mostrar;
+* interpreta el tipo de orden (BUY / SELL);
+* da formato a la salida.
 
 La API no se encarga de la visualización.
 
@@ -155,19 +170,38 @@ La API no se encarga de la visualización.
 await account.market_book_release(symbol)
 ```
 
-La DOM debe cerrarse explícitamente. Esto libera los recursos del servidor y del terminal. Si no se hace, la suscripción seguirá activa.
+Es importante que:
+
+* la DOM se cierre explícitamente;
+* se liberen los recursos del servidor y del terminal;
+* se evite que la suscripción siga activa.
 
 ---
 
 ## Responsabilidad de los métodos de bajo nivel
 
-**`market_book_add`** abre la DOM y registra la suscripción.
+La responsabilidad está claramente delimitada:
 
-**`market_book_get`** devuelve una instantánea actual del libro de órdenes; no transmite los datos como un flujo.
+**`market_book_add`**:
 
-**`market_book_release`** cierra la DOM y libera los recursos.
+* abre la DOM;
+* registra la suscripción.
 
-El código de la aplicación determina la frecuencia de consulta, da formato a los datos y decide durante cuánto tiempo supervisar el mercado.
+**`market_book_get`**:
+
+* devuelve una instantánea actual del libro de órdenes;
+* no transmite los datos como un flujo.
+
+**`market_book_release`**:
+
+* cierra la DOM;
+* libera los recursos.
+
+**Código de la aplicación:**
+
+* determina la frecuencia de consulta;
+* da formato a los datos;
+* decide durante cuánto tiempo supervisar el mercado.
 
 ---
 

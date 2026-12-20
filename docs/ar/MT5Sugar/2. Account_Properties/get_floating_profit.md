@@ -107,9 +107,9 @@ floating_pl = await sugar.get_floating_profit()
 # تحقق: يجب أن تساوي حقوق الملكية الرصيد + floating_pl
 assert abs(equity - (balance + floating_pl)) < 0.01
 
-print(f"Starting الرصيد: ${balance:.2f}")
+print(f"الرصيد عند البدء: ${balance:.2f}")
 print(f"الربح/الخسارة العائمة:     ${floating_pl:+.2f}")
-print(f"Current حقوق الملكية:   ${equity:.2f}")
+print(f"حقوق الملكية الحالية:   ${equity:.2f}")
 
 profit_percent = (floating_pl / balance) * 100
 print(f"العائد:           {profit_percent:+.2f}%")

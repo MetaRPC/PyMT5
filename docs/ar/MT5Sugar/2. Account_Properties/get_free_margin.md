@@ -101,11 +101,11 @@ ticket = await sugar.buy_market("EURUSD", 0.1)
 
 ```python
 free_margin = await sugar.get_free_margin()
-# افترض أن اللوت الواحد يتطلب هامشًا يقارب 1000
+# افترض أن الlots الواحد يتطلب هامشًا يقارب 1000
 max_lots = free_margin / 1000
 
 print(f"Free الهامش:  ${free_margin:.2f}")
-print(f"أقصى عدد من اللوتات:     {max_lots:.2f}")
+print(f"أقصى عدد من الlotsات:     {max_lots:.2f}")
 
 # الأفضل: استخدم calculate_position_size()
 lot_size = await sugar.calculate_position_size("EURUSD", 2.0, 50)
@@ -123,7 +123,7 @@ free_margin = await sugar.get_free_margin()
 margin_level = (equity / margin * 100) if margin > 0 else 0
 
 print(f"حقوق الملكية:       ${equity:.2f}")
-print(f"Used الهامش:  ${margin:.2f}")
+print(f"الهامش المستخدم:  ${margin:.2f}")
 print(f"Free الهامش:  ${free_margin:.2f}")
 print(f"مستوى الهامش: {margin_level:.0f}%")
 

@@ -1,47 +1,48 @@
-# Get Opened Orders and Positions Ticket IDs
+# খোলা অর্ডার ও পজিশনের Ticket ID পাওয়া
 
-> **Request:** ticket IDs of all currently opened orders and positions (lightweight alternative to full details).
+> **Request:** বর্তমানে খোলা সব অর্ডার ও পজিশনের Ticket ID পাওয়া (সম্পূর্ণ তথ্য পাওয়ার একটি lightweight বিকল্প)।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Low-level API:** `MT5Account.opened_orders_tickets(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
-* **gRPC service:** `mt5_term_api.AccountHelper`
-* **Proto definition:** `OpenedOrdersTickets` (defined in `mt5-term-api-account-helper.proto`)
+* **নিম্ন-স্তরের API:** `MT5Account.opened_orders_tickets(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
+* **gRPC সার্ভিস:** `mt5_term_api.AccountHelper`
+* **Proto ডেফিনিশন:** `OpenedOrdersTickets` (`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
-* **Service:** `mt5_term_api.AccountHelper`
-* **Method:** `OpenedOrdersTickets(OpenedOrdersTicketsRequest) -> OpenedOrdersTicketsReply`
-* **Low-level client (generated):** `AccountHelperStub.OpenedOrdersTickets(request, metadata, timeout)`
+* **সার্ভিস:** `mt5_term_api.AccountHelper`
+* **মেথড:** `OpenedOrdersTickets(OpenedOrdersTicketsRequest) -> OpenedOrdersTicketsReply`
+* **নিম্ন-স্তরের ক্লায়েন্ট (জেনারেট করা):** `AccountHelperStub.OpenedOrdersTickets(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Get only the ticket IDs of opened orders and positions without full details.
-* **Why you need it.** Lightweight check for what orders/positions exist. More efficient than `opened_orders()`.
-* **When to use.** Use this when you only need ticket IDs. Use `opened_orders()` for full details.
-
----
-
-## 🎯 Purpose
-
-Use it to get ticket IDs only:
-
-* Check which orders/positions are currently open
-* Track ticket IDs for later queries
-* Monitor for new/closed orders efficiently
-* Lighter payload than full `opened_orders()`
-* Quick existence check before fetching full details
+* **এটি কী।** সম্পূর্ণ তথ্য ছাড়াই খোলা অর্ডার ও পজিশনের শুধু Ticket ID পাওয়া।
+* **কেন এটি প্রয়োজন।** কোন অর্ডার বা পজিশন বিদ্যমান রয়েছে তা lightweight পদ্ধতিতে পরীক্ষা করতে। `opened_orders()`-এর তুলনায় বেশি কার্যকর।
+* **কখন ব্যবহার করবেন।** যখন শুধু Ticket ID প্রয়োজন, তখন এটি ব্যবহার করুন। সম্পূর্ণ তথ্যের জন্য `opened_orders()` ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**-> [opened_orders_tickets - How it works](../HOW_IT_WORK/3. Position_Orders_Information_HOW/opened_orders_tickets_HOW.md)**
+শুধু Ticket ID পাওয়ার জন্য এটি ব্যবহার করুন:
+
+* বর্তমানে কোন অর্ডার বা পজিশন খোলা রয়েছে তা পরীক্ষা করা
+* পরবর্তী query-এর জন্য Ticket ID ট্র্যাক করা
+* দক্ষতার সঙ্গে নতুন ও বন্ধ হওয়া অর্ডার পর্যবেক্ষণ করা
+* সম্পূর্ণ `opened_orders()`-এর তুলনায় ছোট payload পাওয়া
+* সম্পূর্ণ তথ্য পাওয়ার আগে দ্রুত অস্তিত্ব যাচাই করা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**-> [opened_orders_tickets - এটি কীভাবে কাজ করে](../HOW_IT_WORK/3. Position_Orders_Information_HOW/opened_orders_tickets_HOW.md)**
+
+---
+
+## মেথড সিগনেচার
 
 ```python
 async def opened_orders_tickets(
@@ -51,15 +52,15 @@ async def opened_orders_tickets(
 ) -> account_helper_pb2.OpenedOrdersTicketsData
 ```
 
-**Request message:**
+**Request মেসেজ:**
 
 ```protobuf
 message OpenedOrdersTicketsRequest {
-  // Empty - no parameters needed
+  // খালি - কোনো প্যারামিটারের প্রয়োজন নেই
 }
 ```
 
-**Reply message:**
+**Reply মেসেজ:**
 
 ```protobuf
 message OpenedOrdersTicketsReply {
@@ -77,61 +78,61 @@ message OpenedOrdersTicketsData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter     | Type                    | Description                                             |
+| প্যারামিটার | টাইপ | বিবরণ |
 | ------------- | ----------------------- | ------------------------------------------------------- |
-| `deadline`    | `datetime` (optional)   | Deadline for the gRPC call (UTC datetime)              |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation                    |
+| `deadline` | `datetime` (ঐচ্ছিক) | gRPC কলের সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (ঐচ্ছিক) | অপারেশন বাতিল করার জন্য ইভেন্ট |
 
-**No additional parameters** - this method returns ticket IDs only.
+**কোনো অতিরিক্ত প্যারামিটার নেই** - এই মেথডটি শুধু Ticket ID ফেরত দেয়।
 
-**Deadline options:**
+**Deadline-এর অপশনসমূহ:**
 
 ```python
 from datetime import datetime, timedelta, timezone
 
-# With deadline
+# deadline সহ
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 data = await account.opened_orders_tickets(deadline=deadline)
 
-# Without deadline
+# deadline ছাড়া
 data = await account.opened_orders_tickets()
 ```
 
 ---
 
-## ⬆️ Output - `OpenedOrdersTicketsData`
+## ⬆️ আউটপুট - `OpenedOrdersTicketsData`
 
-| Field                       | Type                | Python Type    | Description                                      |
+| ফিল্ড | টাইপ | Python টাইপ | বিবরণ |
 | --------------------------- | ------------------- | -------------- | ------------------------------------------------ |
-| `opened_orders_tickets`     | `repeated int64`    | `list[int]`    | List of pending order ticket IDs                 |
-| `opened_position_tickets`   | `repeated int64`    | `list[int]`    | List of open position ticket IDs                 |
+| `opened_orders_tickets` | `repeated int64` | `list[int]` | পেন্ডিং অর্ডারের Ticket ID-এর তালিকা |
+| `opened_position_tickets` | `repeated int64` | `list[int]` | খোলা পজিশনের Ticket ID-এর তালিকা |
 
-**Return value:** The method returns `OpenedOrdersTicketsData` object with both lists accessible as attributes.
-
----
-
-## 🧱 Related enums (from proto)
-
-No enums used by this method.
+**রিটার্ন ভ্যালু:** মেথডটি `OpenedOrdersTicketsData` অবজেক্ট ফেরত দেয়, যার উভয় তালিকা attribute হিসেবে অ্যাক্সেস করা যায়।
 
 ---
 
-## 🧩 Notes & Tips
+## 🧱 সংশ্লিষ্ট enum (proto থেকে)
 
-* **Automatic reconnection:** All `MT5Account` methods have built-in protection against transient gRPC errors.
-* **Lightweight:** Only ticket IDs are returned - much smaller payload than `opened_orders()`.
-* **Two separate lists:** Order tickets and position tickets are in separate lists.
-* **Connection required:** You must call `connect_by_host_port()` or `connect_by_server_name()` first.
-* **Thread safety:** Safe to call concurrently from multiple asyncio tasks.
-* **UUID handling:** The terminal instance UUID is auto-generated by the server if not provided. For explicit control (e.g., in streaming scenarios), pass `id_=uuid4()` to constructor.
+এই মেথডে কোনো enum ব্যবহৃত হয় না।
 
 ---
 
-## 🔗 Usage Examples
+## 🧩 নোট ও পরামর্শ
 
-### 1) Get all ticket IDs
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` মেথডে সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে।
+* **Lightweight:** শুধু Ticket ID ফেরত দেওয়া হয় - `opened_orders()`-এর তুলনায় payload অনেক ছোট।
+* **দুটি আলাদা তালিকা:** অর্ডারের Ticket এবং পজিশনের Ticket আলাদা তালিকায় থাকে।
+* **সংযোগ আবশ্যক:** প্রথমে অবশ্যই `connect_by_host_port()` অথবা `connect_by_server_name()` কল করতে হবে।
+* **Thread safety:** একাধিক asyncio task থেকে একই সময়ে নিরাপদে কল করা যায়।
+* **UUID handling:** টার্মিনাল instance-এর UUID প্রদান করা না হলে সার্ভার স্বয়ংক্রিয়ভাবে সেটি জেনারেট করে। সরাসরি নিয়ন্ত্রণের জন্য (যেমন, স্ট্রিমিং পরিস্থিতিতে), constructor-এ `id_=uuid4()` পাস করুন।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) সব Ticket ID পান
 
 ```python
 import asyncio
@@ -154,8 +155,8 @@ async def main():
         deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
         data = await account.opened_orders_tickets(deadline=deadline)
 
-        print(f"Order tickets: {data.opened_orders_tickets}")
-        print(f"Position tickets: {data.opened_position_tickets}")
+        print(f"অর্ডারের Ticket: {data.opened_orders_tickets}")
+        print(f"পজিশনের Ticket: {data.opened_position_tickets}")
 
     finally:
         await account.channel.close()
@@ -163,11 +164,11 @@ async def main():
 asyncio.run(main())
 ```
 
-### 2) Check if ticket exists
+### 2) Ticket বিদ্যমান কি না পরীক্ষা করুন
 
 ```python
 async def ticket_exists(account: MT5Account, ticket: int) -> bool:
-    """Check if ticket ID exists in opened orders/positions"""
+    """খোলা অর্ডার বা পজিশনের মধ্যে Ticket ID বিদ্যমান কি না পরীক্ষা করুন"""
     data = await account.opened_orders_tickets()
 
     exists = (
@@ -176,22 +177,22 @@ async def ticket_exists(account: MT5Account, ticket: int) -> bool:
     )
 
     if exists:
-        print(f"[OK] Ticket #{ticket} found")
+        print(f"[OK] Ticket #{ticket} পাওয়া গেছে")
     else:
-        print(f"[INFO] Ticket #{ticket} not found")
+        print(f"[INFO] Ticket #{ticket} পাওয়া যায়নি")
 
     return exists
 
-# Usage:
+# ব্যবহার:
 if await ticket_exists(account, 123456):
-    print("Order/position still open")
+    print("অর্ডার বা পজিশন এখনও খোলা রয়েছে")
 ```
 
-### 3) Monitor for ticket changes
+### 3) Ticket-এর পরিবর্তন পর্যবেক্ষণ করুন
 
 ```python
 async def monitor_tickets(account: MT5Account, interval: float = 5.0):
-    """Monitor for changes in ticket IDs"""
+    """Ticket ID-এর পরিবর্তন পর্যবেক্ষণ করুন"""
     previous_tickets = set()
 
     while True:
@@ -205,9 +206,9 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
                 closed = previous_tickets - current_tickets
 
                 for ticket in new:
-                    print(f"[+] New ticket: #{ticket}")
+                    print(f"[+] নতুন Ticket: #{ticket}")
                 for ticket in closed:
-                    print(f"[-] Closed ticket: #{ticket}")
+                    print(f"[-] বন্ধ হওয়া Ticket: #{ticket}")
 
             previous_tickets = current_tickets
 
@@ -216,28 +217,28 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
 
         await asyncio.sleep(interval)
 
-# Usage:
+# ব্যবহার:
 # await monitor_tickets(account, interval=5.0)
 ```
 
-### 4) Get all tickets combined
+### 4) সব Ticket একত্রে পান
 
 ```python
 async def get_all_tickets(account: MT5Account) -> list[int]:
-    """Get all order and position tickets combined"""
+    """অর্ডার ও পজিশনের সব Ticket একত্রে পান"""
     data = await account.opened_orders_tickets()
 
     all_tickets = list(data.opened_orders_tickets) + list(data.opened_position_tickets)
 
-    print(f"[OK] Total tickets: {len(all_tickets)}")
+    print(f"[OK] মোট Ticket: {len(all_tickets)}")
     return all_tickets
 
-# Usage:
+# ব্যবহার:
 tickets = await get_all_tickets(account)
-print(f"All tickets: {tickets}")
+print(f"সব Ticket: {tickets}")
 ```
 
-### 5) Compare with previous snapshot
+### 5) পূর্ববর্তী snapshot-এর সঙ্গে তুলনা করুন
 
 ```python
 async def compare_tickets(
@@ -245,7 +246,7 @@ async def compare_tickets(
     previous_orders: list[int],
     previous_positions: list[int]
 ) -> dict:
-    """Compare current tickets with previous snapshot"""
+    """বর্তমান Ticket-এর সঙ্গে পূর্ববর্তী snapshot-এর তুলনা করুন"""
     data = await account.opened_orders_tickets()
 
     result = {
@@ -256,17 +257,17 @@ async def compare_tickets(
     }
 
     if result["new_orders"]:
-        print(f"[+] New orders: {result['new_orders']}")
+        print(f"[+] নতুন অর্ডার: {result['new_orders']}")
     if result["closed_orders"]:
-        print(f"[-] Closed orders: {result['closed_orders']}")
+        print(f"[-] বন্ধ হওয়া অর্ডার: {result['closed_orders']}")
     if result["new_positions"]:
-        print(f"[+] New positions: {result['new_positions']}")
+        print(f"[+] নতুন পজিশন: {result['new_positions']}")
     if result["closed_positions"]:
-        print(f"[-] Closed positions: {result['closed_positions']}")
+        print(f"[-] বন্ধ হওয়া পজিশন: {result['closed_positions']}")
 
     return result
 
-# Usage:
+# ব্যবহার:
 # prev_orders = [12345, 12346]
 # prev_positions = [12347]
 # changes = await compare_tickets(account, prev_orders, prev_positions)
@@ -274,13 +275,13 @@ async def compare_tickets(
 
 ---
 
-## Common Patterns
+## প্রচলিত Pattern
 
-### Quick count check
+### দ্রুত সংখ্যা পরীক্ষা করা
 
 ```python
 async def get_tickets_count(account: MT5Account) -> dict:
-    """Get count of orders and positions"""
+    """অর্ডার ও পজিশনের সংখ্যা পান"""
     data = await account.opened_orders_tickets()
     return {
         "orders": len(data.opened_orders_tickets),
@@ -289,11 +290,11 @@ async def get_tickets_count(account: MT5Account) -> dict:
     }
 ```
 
-### Ticket set operations
+### Ticket-এর set অপারেশন
 
 ```python
 async def get_ticket_sets(account: MT5Account) -> tuple:
-    """Get ticket IDs as sets for easy comparison"""
+    """সহজে তুলনা করার জন্য Ticket ID-গুলো set হিসেবে পান"""
     data = await account.opened_orders_tickets()
     return (
         set(data.opened_orders_tickets),
@@ -303,8 +304,8 @@ async def get_ticket_sets(account: MT5Account) -> tuple:
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [opened_orders](./opened_orders.md) - Get full details of orders and positions
-* [positions_total](./positions_total.md) - Get count only (even lighter)
-* [positions_history](./positions_history.md) - Get historical closed positions
+* [opened_orders](./opened_orders.md) - অর্ডার ও পজিশনের সম্পূর্ণ তথ্য পান
+* [positions_total](./positions_total.md) - শুধু সংখ্যা পান (আরও lightweight)
+* [positions_history](./positions_history.md) - অতীতে বন্ধ হওয়া পজিশনের তথ্য পান

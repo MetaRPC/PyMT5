@@ -1,64 +1,64 @@
-# MT5Account - Master Overview
+# MT5Account - প্রধান পরিচিতি
 
-> One page to **orient fast**: what lives where, how to choose the right API, and jump links to every **overview** and **method spec** in this docs set.
+> এক পাতায় দ্রুত ধারণা নিন: কোন তথ্য কোথায় আছে, সঠিক API কীভাবে বেছে নেবেন, এবং এই ডকুমেন্টেশনের প্রতিটি **overview** ও **method spec**-এ যাওয়ার লিংক।
 
 ---
 
-## 🚦 Start here - Section Overviews
+## 🚦 এখান থেকে শুরু করুন - বিভাগগুলোর পরিচিতি
 
-* **[1. Account Information - Overview](./1.%20Account_Information/Account_Information.Overview.md)**
-  Account balance/equity/margin/leverage, complete snapshot or single properties.
+* **[1. অ্যাকাউন্টের তথ্য - Overview](./1.%20Account_Information/Account_Information.Overview.md)**
+  অ্যাকাউন্টের balance/equity/margin/leverage, সম্পূর্ণ snapshot অথবা আলাদা property।
 
-* **[2. Symbol Information - Overview](./2.%20Symbol_Information/Symbol_Information.Overview.md)**
-  Quotes, symbol properties, trading rules, Market Watch management.
+* **[2. symbol-এর তথ্য - Overview](./2.%20Symbol_Information/Symbol_Information.Overview.md)**
+  quote, symbol-এর property, trading-এর নিয়ম এবং Market Watch পরিচালনা।
 
-* **[3. Positions & Orders - Overview](./3.%20Positions_Orders/Positions_Orders.Overview.md)**
-  Open positions, pending orders, historical deals, order history.
+* **[3. position ও order - Overview](./3.%20Positions_Orders/Positions_Orders.Overview.md)**
+  খোলা position, pending order, historical deal ও order history।
 
 * **[4. Market Depth (DOM) - Overview](./4.%20Market_Depth/Market_Depth.Overview.md)**
-  Level II quotes, order book data, market depth subscription.
+  Level II quote, order book-এর data এবং market depth subscription।
 
-* **[5. Trading Operations - Overview](./5.%20Trading_Operations/Trading_Operations.Overview.md)**
-  Order execution, position management, margin calculations, trade validation.
+* **[5. trading operation - Overview](./5.%20Trading_Operations/Trading_Operations.Overview.md)**
+  order কার্যকর করা, position পরিচালনা, margin হিসাব ও trade validation।
 
-* **[6. Streaming Methods - Overview](./6.%20Streaming_Methods/Streaming_Methods.Overview.md)**
-  Real-time streams: ticks, trades, profit updates, transaction log.
+* **[6. streaming method - Overview](./6.%20Streaming_Methods/Streaming_Methods.Overview.md)**
+  real-time stream: tick, trade, profit update ও transaction log।
 
 ---
 
-## 🧭 How to pick an API
+## 🧭 API কীভাবে বেছে নেবেন
 
-| If you need...                   | Go to...                      | Typical methods                                                              |
+| আপনার দরকার...                   | এখানে যান...                      | সাধারণত ব্যবহৃত method                                                              |
 | -------------------------------- | ----------------------------- | ---------------------------------------------------------------------------- |
-| Account snapshot                 | Account Information           | `account_summary()`, `account_info_double()`, `account_info_integer()`       |
-| Quotes & symbol properties       | Symbol Information            | `symbol_info_tick()`, `symbol_info_double()`, `symbols_total()`              |
-| Current positions & orders       | Positions & Orders            | `positions_total()`, `opened_orders()`, `opened_orders_tickets()`            |
-| Historical trades                | Positions & Orders            | `order_history()`, `positions_history()`                                     |
-| Tick values for P/L calculation  | Positions & Orders            | `tick_value_with_size()`                                                     |
-| Level II / Order book            | Market Depth (DOM)            | `market_book_add()`, `market_book_get()`, `market_book_release()`            |
-| Trading operations               | Trading Operations            | `order_send()`, `order_modify()`, `order_close()`                            |
-| Pre-trade calculations           | Trading Operations            | `order_calc_margin()`, `order_check()`                                       |
-| Real-time updates                | Streaming Methods             | `on_symbol_tick()`, `on_trade()`, `on_position_profit()`                     |
+| অ্যাকাউন্টের snapshot                 | অ্যাকাউন্টের তথ্য           | `account_summary()`, `account_info_double()`, `account_info_integer()`       |
+| quote ও symbol-এর property       | symbol-এর তথ্য            | `symbol_info_tick()`, `symbol_info_double()`, `symbols_total()`              |
+| বর্তমান position ও order       | position ও order            | `positions_total()`, `opened_orders()`, `opened_orders_tickets()`            |
+| আগের trade-এর তথ্য                | position ও order            | `order_history()`, `positions_history()`                                     |
+| P/L হিসাবের tick value  | position ও order            | `tick_value_with_size()`                                                     |
+| Level II / order book            | Market Depth (DOM)            | `market_book_add()`, `market_book_get()`, `market_book_release()`            |
+| trading operation               | trading operation            | `order_send()`, `order_modify()`, `order_close()`                            |
+| trade-এর আগের হিসাব           | trading operation            | `order_calc_margin()`, `order_check()`                                       |
+| real-time update                | streaming method             | `on_symbol_tick()`, `on_trade()`, `on_position_profit()`                     |
 
 ---
 
-## 🔌  Usage pattern (Python async/await)
+## 🔌 ব্যবহারের ধরন (Python async/await)
 
-Every method follows async pattern with gRPC under the hood:
+প্রতিটি method ভেতরে gRPC ব্যবহার করে async pattern অনুসরণ করে:
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 
 async def main():
-    # Create MT5Account instance using create() - RECOMMENDED
+    # create() ব্যবহার করে MT5Account instance তৈরি করুন - প্রস্তাবিত
     account = MT5Account.create(
         user=591129415,
         password="IpoHj17tYu67@",
         grpc_server="mt5.mrpc.pro:443"
     )
 
-    # Connect to MT5 terminal
+    # MT5 terminal-এ সংযোগ করুন
     await account.connect_by_server_name(
         server_name="FxPro-MT5 Demo",
         base_chart_symbol="EURUSD",
@@ -66,13 +66,13 @@ async def main():
     )
 
     try:
-        # Call async method - using account_summary() (RECOMMENDED)
+        # account_summary() ব্যবহার করে async method call করুন (প্রস্তাবিত)
         summary = await account.account_summary()
-        print(f"Balance: ${summary.account_balance:.2f}")
-        print(f"Equity:  ${summary.account_equity:.2f}")
+        print(f"ব্যালেন্স: ${summary.account_balance:.2f}")
+        print(f"ইকুইটি:  ${summary.account_equity:.2f}")
 
     finally:
-        # Always close connection
+        # সব সময় connection বন্ধ করুন
         await account.channel.close()
 
 asyncio.run(main())
@@ -80,209 +80,209 @@ asyncio.run(main())
 
 ---
 
-Every method follows the same shape:
+সব method একই কাঠামো অনুসরণ করে:
 
-* **Async/Await:** Request-response methods are `async` - call them with `await`. Streaming methods return async generators and are consumed with `async for` (not `await`)
-* **Automatic reconnection:** Regular RPC calls use the `execute_with_reconnect` wrapper; streaming methods use `execute_stream_with_reconnect`
-* **Protobuf messages:** Request/Response use protobuf structures under the hood
-* **Return codes:** Trading operations return status codes (10009 = success)
-* **Streaming methods:** Use `async for` to consume real-time data streams
+* **Async/Await:** request-response method-গুলো `async` - `await` দিয়ে call করুন। streaming method async generator ফেরত দেয়, যা `async for` দিয়ে পড়তে হয় (`await` দিয়ে নয়)।
+* **Automatic reconnection:** সাধারণ RPC call-এ `execute_with_reconnect` wrapper ব্যবহৃত হয়; streaming method-এ `execute_stream_with_reconnect` ব্যবহৃত হয়।
+* **Protobuf message:** request/response-এর পেছনে protobuf structure ব্যবহৃত হয়।
+* **Return code:** ট্রেডিং অপারেশনের ফলাফল নির্দেশকারী status code (10009 = সফল)
+* **Streaming method:** real-time data stream পড়তে `async for` ব্যবহার করুন।
 
-**Timestamps:** Unix timestamps (seconds since epoch) or `datetime` objects.
+**Timestamp:** Unix timestamp (epoch থেকে সেকেন্ডে) অথবা `datetime` object।
 
-**Streaming methods:** Return async generators - use `async for` loop to receive updates.
-
----
-
-# 📚 Full Index - All Method Specs
+**Streaming method:** async generator ফেরত দেয় - update পেতে `async for` loop ব্যবহার করুন।
 
 ---
 
-## 📄 1. Account Information
+# 📚 সম্পূর্ণ সূচি - সব method-এর বিবরণ
+
+---
+
+## 📄 1. অ্যাকাউন্টের তথ্য
 
 * **Overview:** [Account_Information.Overview.md](./1.%20Account_Information/Account_Information.Overview.md)
 
-### Complete Snapshot
+### সম্পূর্ণ snapshot
 
-* [account_summary.md](./1.%20Account_Information/account_summary.md) - All account info at once (balance, equity, margin, etc.)
+* [account_summary.md](./1.%20Account_Information/account_summary.md) - একসঙ্গে অ্যাকাউন্টের সব তথ্য (balance, equity, margin ইত্যাদি)
 
-### Individual Properties
+### আলাদা property
 
-* [account_info_double.md](./1.%20Account_Information/account_info_double.md) - Single double value (balance, equity, margin, profit, etc.)
-* [account_info_integer.md](./1.%20Account_Information/account_info_integer.md) - Single integer value (login, leverage, limit orders, etc.)
-* [account_info_string.md](./1.%20Account_Information/account_info_string.md) - Single string value (name, server, currency, company)
+* [account_info_double.md](./1.%20Account_Information/account_info_double.md) - একটি double মান (balance, equity, margin, profit ইত্যাদি)
+* [account_info_integer.md](./1.%20Account_Information/account_info_integer.md) - একটি integer মান (login, leverage, limit order ইত্যাদি)
+* [account_info_string.md](./1.%20Account_Information/account_info_string.md) - একটি string মান (নাম, server, currency, company)
 
 ---
 
-## 📊 2. Symbol Information
+## 📊 2. Symbol-এর তথ্য
 
 * **Overview:** [Symbol_Information.Overview.md](./2.%20Symbol_Information/Symbol_Information.Overview.md)
 
-### Symbol Management
+### Symbol পরিচালনা
 
-* [symbols_total.md](./2.%20Symbol_Information/symbols_total.md) - Count of available symbols
-* [symbol_exist.md](./2.%20Symbol_Information/symbol_exist.md) - Check if symbol exists on platform
-* [symbol_name.md](./2.%20Symbol_Information/symbol_name.md) - Get symbol name by index position
-* [symbol_select.md](./2.%20Symbol_Information/symbol_select.md) - Add/remove symbol from Market Watch
-* [symbol_is_synchronized.md](./2.%20Symbol_Information/symbol_is_synchronized.md) - Check if symbol data is synchronized
+* [symbols_total.md](./2.%20Symbol_Information/symbols_total.md) - উপলভ্য symbol-এর সংখ্যা
+* [symbol_exist.md](./2.%20Symbol_Information/symbol_exist.md) - platform-এ symbol আছে কি না পরীক্ষা
+* [symbol_name.md](./2.%20Symbol_Information/symbol_name.md) - index অনুযায়ী symbol-এর নাম নিন
+* [symbol_select.md](./2.%20Symbol_Information/symbol_select.md) - Market Watch-এ symbol যোগ বা সরান
+* [symbol_is_synchronized.md](./2.%20Symbol_Information/symbol_is_synchronized.md) - symbol-এর data synchronized কি না পরীক্ষা
 
-### Symbol Properties
+### Symbol-এর property
 
-* [symbol_info_double.md](./2.%20Symbol_Information/symbol_info_double.md) - Single double property (BID, ASK, POINT, etc.)
-* [symbol_info_integer.md](./2.%20Symbol_Information/symbol_info_integer.md) - Single integer property (DIGITS, SPREAD, etc.)
-* [symbol_info_string.md](./2.%20Symbol_Information/symbol_info_string.md) - Single string property (DESCRIPTION, CURRENCY_BASE, etc.)
-* [symbol_info_tick.md](./2.%20Symbol_Information/symbol_info_tick.md) - Current tick data (BID, ASK, volume, time)
-* [symbol_params_many.md](./2.%20Symbol_Information/symbol_params_many.md) - All symbol parameters at once (RECOMMENDED)
+* [symbol_info_double.md](./2.%20Symbol_Information/symbol_info_double.md) - একটি double property (BID, ASK, POINT ইত্যাদি)
+* [symbol_info_integer.md](./2.%20Symbol_Information/symbol_info_integer.md) - একটি integer property (DIGITS, SPREAD ইত্যাদি)
+* [symbol_info_string.md](./2.%20Symbol_Information/symbol_info_string.md) - একটি string property (DESCRIPTION, CURRENCY_BASE ইত্যাদি)
+* [symbol_info_tick.md](./2.%20Symbol_Information/symbol_info_tick.md) - বর্তমান tick data (BID, ASK, volume, time)
+* [symbol_params_many.md](./2.%20Symbol_Information/symbol_params_many.md) - একসঙ্গে symbol-এর সব parameter (প্রস্তাবিত)
 
-### Trading Conditions
+### Trading-এর শর্ত
 
-* [symbol_info_margin_rate.md](./2.%20Symbol_Information/symbol_info_margin_rate.md) - Margin rates for symbol and order type
-* [symbol_info_session_quote.md](./2.%20Symbol_Information/symbol_info_session_quote.md) - Quote session times for day of week
-* [symbol_info_session_trade.md](./2.%20Symbol_Information/symbol_info_session_trade.md) - Trade session times for day of week
+* [symbol_info_margin_rate.md](./2.%20Symbol_Information/symbol_info_margin_rate.md) - symbol ও order type অনুযায়ী margin rate
+* [symbol_info_session_quote.md](./2.%20Symbol_Information/symbol_info_session_quote.md) - সপ্তাহের প্রতিদিনের quote session-এর সময়
+* [symbol_info_session_trade.md](./2.%20Symbol_Information/symbol_info_session_trade.md) - সপ্তাহের প্রতিদিনের trade session-এর সময়
 
 ---
 
-## 📦 3. Positions & Orders
+## 📦 3. Position ও order
 
 * **Overview:** [Positions_Orders.Overview.md](./3.%20Positions_Orders/Positions_Orders.Overview.md)
 
-### Current Positions & Orders
+### বর্তমান position ও order
 
-* [positions_total.md](./3.%20Positions_Orders/positions_total.md) - Count of open positions (lightweight)
-* [opened_orders.md](./3.%20Positions_Orders/opened_orders.md) - Full details of all open orders/positions
-* [opened_orders_tickets.md](./3.%20Positions_Orders/opened_orders_tickets.md) - Ticket IDs only (lighter payload)
+* [positions_total.md](./3.%20Positions_Orders/positions_total.md) - খোলা position-এর সংখ্যা (কম data-তে)
+* [opened_orders.md](./3.%20Positions_Orders/opened_orders.md) - সব খোলা order/position-এর সম্পূর্ণ বিবরণ
+* [opened_orders_tickets.md](./3.%20Positions_Orders/opened_orders_tickets.md) - শুধু ticket ID (কম data)
 
-### Historical Data
+### Historical data
 
-* [order_history.md](./3.%20Positions_Orders/order_history.md) - Historical orders/deals within time range
-* [positions_history.md](./3.%20Positions_Orders/positions_history.md) - Historical closed positions
+* [order_history.md](./3.%20Positions_Orders/order_history.md) - নির্দিষ্ট সময়সীমার historical order/deal
+* [positions_history.md](./3.%20Positions_Orders/positions_history.md) - বন্ধ হওয়া position-এর history
 
-### Calculations
+### হিসাব
 
-* [tick_value_with_size.md](./3.%20Positions_Orders/tick_value_with_size.md) - Tick values and contract sizes for P/L calculation
+* [tick_value_with_size.md](./3.%20Positions_Orders/tick_value_with_size.md) - P/L হিসাবের জন্য tick value ও contract size
 
 ---
 
-## 📈 4. Market Depth (DOM)
+## 📈 4. বাজারের গভীরতা (Market Depth / DOM)
 
 * **Overview:** [Market_Depth.Overview.md](./4.%20Market_Depth/Market_Depth.Overview.md)
 
-### Level II Quotes
+### Level II quote
 
-* [market_book_add.md](./4.%20Market_Depth/market_book_add.md) - Subscribe to Market Depth for symbol
-* [market_book_get.md](./4.%20Market_Depth/market_book_get.md) - Get current order book data
-* [market_book_release.md](./4.%20Market_Depth/market_book_release.md) - Unsubscribe from Market Depth
+* [market_book_add.md](./4.%20Market_Depth/market_book_add.md) - symbol-এর Market Depth-এ subscribe করুন
+* [market_book_get.md](./4.%20Market_Depth/market_book_get.md) - বর্তমান order book-এর data নিন
+* [market_book_release.md](./4.%20Market_Depth/market_book_release.md) - Market Depth subscription বাতিল করুন
 
 ---
 
-## 🛠 5. Trading Operations
+## 🛠 5. Trading operation
 
 * **Overview:** [Trading_Operations.Overview.md](./5.%20Trading_Operations/Trading_Operations.Overview.md)
 
-### Order Execution & Management
+### Order কার্যকর ও পরিচালনা
 
-* [order_send.md](./5.%20Trading_Operations/order_send.md) - Place market or pending orders
-* [order_modify.md](./5.%20Trading_Operations/order_modify.md) - Modify SL/TP or order parameters
-* [order_close.md](./5.%20Trading_Operations/order_close.md) - Close positions (full or partial)
+* [order_send.md](./5.%20Trading_Operations/order_send.md) - market অথবা pending order দিন
+* [order_modify.md](./5.%20Trading_Operations/order_modify.md) - SL/TP অথবা order parameter পরিবর্তন করুন
+* [order_close.md](./5.%20Trading_Operations/order_close.md) - position পুরোপুরি অথবা আংশিক বন্ধ করুন
 
-### Pre-Trade Calculations
+### Trade-এর আগের হিসাব
 
-* [order_calc_margin.md](./5.%20Trading_Operations/order_calc_margin.md) - Calculate margin required for trade
-* [order_check.md](./5.%20Trading_Operations/order_check.md) - Validate trade request before execution
+* [order_calc_margin.md](./5.%20Trading_Operations/order_calc_margin.md) - trade-এর জন্য প্রয়োজনীয় margin হিসাব করুন
+* [order_check.md](./5.%20Trading_Operations/order_check.md) - কার্যকর করার আগে trade request যাচাই করুন
 
 ---
 
-## 📡 6. Streaming Methods
+## 📡 6. Streaming method
 
 * **Overview:** [Streaming_Methods.Overview.md](./6.%20Streaming_Methods/Streaming_Methods.Overview.md)
 
-### Real-Time Price Updates
+### Real-time price update
 
-* [on_symbol_tick.md](./6.%20Streaming_Methods/on_symbol_tick.md) - Real-time tick stream for symbols
+* [on_symbol_tick.md](./6.%20Streaming_Methods/on_symbol_tick.md) - symbol-এর real-time tick stream
 
-### Trading Events
+### Trading event
 
-* [on_trade.md](./6.%20Streaming_Methods/on_trade.md) - Position/order changes (opened, closed, modified)
-* [on_trade_transaction.md](./6.%20Streaming_Methods/on_trade_transaction.md) - Detailed transaction log (complete audit trail)
+* [on_trade.md](./6.%20Streaming_Methods/on_trade.md) - position/order-এর পরিবর্তন (খোলা, বন্ধ, পরিবর্তিত)
+* [on_trade_transaction.md](./6.%20Streaming_Methods/on_trade_transaction.md) - বিস্তারিত transaction log (সম্পূর্ণ audit trail)
 
-### Position Monitoring
+### Position পর্যবেক্ষণ
 
-* [on_position_profit.md](./6.%20Streaming_Methods/on_position_profit.md) - Periodic profit/loss updates
-* [on_positions_and_pending_orders_tickets.md](./6.%20Streaming_Methods/on_positions_and_pending_orders_tickets.md) - Periodic ticket lists (lightweight)
+* [on_position_profit.md](./6.%20Streaming_Methods/on_position_profit.md) - নির্দিষ্ট বিরতিতে profit/loss update
+* [on_positions_and_pending_orders_tickets.md](./6.%20Streaming_Methods/on_positions_and_pending_orders_tickets.md) - নির্দিষ্ট বিরতিতে ticket-এর তালিকা (কম data)
 
 ---
 
-## 🎯 Quick Navigation by Use Case
+## 🎯 কাজ অনুযায়ী দ্রুত খুঁজুন
 
-| I want to...                          | Use this method                                                              |
+| আমার দরকার...                          | এই method ব্যবহার করুন                                                              |
 | ------------------------------------- | ---------------------------------------------------------------------------- |
-| **ACCOUNT INFORMATION**               |                                                                              |
-| Get complete account snapshot         | [account_summary](./1.%20Account_Information/account_summary.md)             |
-| Get account balance                   | [account_info_double](./1.%20Account_Information/account_info_double.md) (BALANCE) |
-| Get account equity                    | [account_info_double](./1.%20Account_Information/account_info_double.md) (EQUITY) |
-| Get account leverage                  | [account_info_integer](./1.%20Account_Information/account_info_integer.md) (LEVERAGE) |
-| Get account currency                  | [account_info_string](./1.%20Account_Information/account_info_string.md) (CURRENCY) |
-| **POSITIONS & ORDERS**                |                                                                              |
-| Get count of open positions           | [positions_total](./3.%20Positions_Orders/positions_total.md)                |
-| Get all open orders/positions         | [opened_orders](./3.%20Positions_Orders/opened_orders.md)                    |
-| Get ticket IDs only                   | [opened_orders_tickets](./3.%20Positions_Orders/opened_orders_tickets.md)    |
-| Get order history                     | [order_history](./3.%20Positions_Orders/order_history.md)                    |
-| Get closed positions history          | [positions_history](./3.%20Positions_Orders/positions_history.md)            |
-| Get tick values for P/L calculation   | [tick_value_with_size](./3.%20Positions_Orders/tick_value_with_size.md)      |
+| **অ্যাকাউন্টের তথ্য**               |                                                                              |
+| অ্যাকাউন্টের সম্পূর্ণ snapshot নিন         | [account_summary](./1.%20Account_Information/account_summary.md)             |
+| অ্যাকাউন্টের balance নিন                   | [account_info_double](./1.%20Account_Information/account_info_double.md) (BALANCE) |
+| অ্যাকাউন্টের equity নিন                    | [account_info_double](./1.%20Account_Information/account_info_double.md) (EQUITY) |
+| অ্যাকাউন্টের leverage নিন                  | [account_info_integer](./1.%20Account_Information/account_info_integer.md) (LEVERAGE) |
+| অ্যাকাউন্টের currency নিন                  | [account_info_string](./1.%20Account_Information/account_info_string.md) (CURRENCY) |
+| **POSITION ও ORDER**                |                                                                              |
+| খোলা position-এর সংখ্যা জানুন           | [positions_total](./3.%20Positions_Orders/positions_total.md)                |
+| সব খোলা order/position নিন         | [opened_orders](./3.%20Positions_Orders/opened_orders.md)                    |
+| শুধু ticket ID নিন                   | [opened_orders_tickets](./3.%20Positions_Orders/opened_orders_tickets.md)    |
+| order history নিন                     | [order_history](./3.%20Positions_Orders/order_history.md)                    |
+| বন্ধ position-এর history নিন          | [positions_history](./3.%20Positions_Orders/positions_history.md)            |
+| P/L হিসাবের tick value নিন   | [tick_value_with_size](./3.%20Positions_Orders/tick_value_with_size.md)      |
 | **MARKET DEPTH**                      |                                                                              |
-| Subscribe to Level II quotes          | [market_book_add](./4.%20Market_Depth/market_book_add.md)                    |
-| Get order book data                   | [market_book_get](./4.%20Market_Depth/market_book_get.md)                    |
-| Unsubscribe from Level II             | [market_book_release](./4.%20Market_Depth/market_book_release.md)            |
-| **TRADING OPERATIONS**                |                                                                              |
-| Open market BUY position              | [order_send](./5.%20Trading_Operations/order_send.md) (operation=0)          |
-| Open market SELL position             | [order_send](./5.%20Trading_Operations/order_send.md) (operation=1)          |
-| Place BUY LIMIT order                 | [order_send](./5.%20Trading_Operations/order_send.md) (operation=2)          |
-| Place SELL LIMIT order                | [order_send](./5.%20Trading_Operations/order_send.md) (operation=3)          |
-| Place BUY STOP order                  | [order_send](./5.%20Trading_Operations/order_send.md) (operation=4)          |
-| Place SELL STOP order                 | [order_send](./5.%20Trading_Operations/order_send.md) (operation=5)          |
-| Modify SL/TP of position              | [order_modify](./5.%20Trading_Operations/order_modify.md)                    |
-| Close a position                      | [order_close](./5.%20Trading_Operations/order_close.md)                      |
-| Calculate margin before trade         | [order_calc_margin](./5.%20Trading_Operations/order_calc_margin.md)          |
-| Validate trade before execution       | [order_check](./5.%20Trading_Operations/order_check.md)                      |
-| **REAL-TIME SUBSCRIPTIONS**           |                                                                              |
-| Stream live prices                    | [on_symbol_tick](./6.%20Streaming_Methods/on_symbol_tick.md)                 |
-| Monitor trade events                  | [on_trade](./6.%20Streaming_Methods/on_trade.md)                             |
-| Track profit changes                  | [on_position_profit](./6.%20Streaming_Methods/on_position_profit.md)         |
-| Monitor ticket changes                | [on_positions_and_pending_orders_tickets](./6.%20Streaming_Methods/on_positions_and_pending_orders_tickets.md) |
-| Detailed transaction log              | [on_trade_transaction](./6.%20Streaming_Methods/on_trade_transaction.md)     |
+| Level II quote-এ subscribe করুন          | [market_book_add](./4.%20Market_Depth/market_book_add.md)                    |
+| order book-এর data নিন                   | [market_book_get](./4.%20Market_Depth/market_book_get.md)                    |
+| Level II subscription বাতিল করুন             | [market_book_release](./4.%20Market_Depth/market_book_release.md)            |
+| **TRADING OPERATION**                |                                                                              |
+| market BUY position খুলুন              | [order_send](./5.%20Trading_Operations/order_send.md) (operation=0)          |
+| market SELL position খুলুন             | [order_send](./5.%20Trading_Operations/order_send.md) (operation=1)          |
+| BUY LIMIT order দিন                 | [order_send](./5.%20Trading_Operations/order_send.md) (operation=2)          |
+| SELL LIMIT order দিন                | [order_send](./5.%20Trading_Operations/order_send.md) (operation=3)          |
+| BUY STOP order দিন                  | [order_send](./5.%20Trading_Operations/order_send.md) (operation=4)          |
+| SELL STOP order দিন                 | [order_send](./5.%20Trading_Operations/order_send.md) (operation=5)          |
+| position-এর SL/TP পরিবর্তন করুন              | [order_modify](./5.%20Trading_Operations/order_modify.md)                    |
+| position বন্ধ করুন                      | [order_close](./5.%20Trading_Operations/order_close.md)                      |
+| trade-এর আগে margin হিসাব করুন         | [order_calc_margin](./5.%20Trading_Operations/order_calc_margin.md)          |
+| কার্যকর করার আগে trade যাচাই করুন       | [order_check](./5.%20Trading_Operations/order_check.md)                      |
+| **REAL-TIME SUBSCRIPTION**           |                                                                              |
+| live price stream করুন                    | [on_symbol_tick](./6.%20Streaming_Methods/on_symbol_tick.md)                 |
+| trade event পর্যবেক্ষণ করুন                  | [on_trade](./6.%20Streaming_Methods/on_trade.md)                             |
+| profit-এর পরিবর্তন track করুন                  | [on_position_profit](./6.%20Streaming_Methods/on_position_profit.md)         |
+| ticket-এর পরিবর্তন পর্যবেক্ষণ করুন                | [on_positions_and_pending_orders_tickets](./6.%20Streaming_Methods/on_positions_and_pending_orders_tickets.md) |
+| বিস্তারিত transaction log              | [on_trade_transaction](./6.%20Streaming_Methods/on_trade_transaction.md)     |
 
 ---
 
-## 💡 Key Concepts
+## 💡 গুরুত্বপূর্ণ ধারণা
 
-### Return Codes (Trading Operations)
+### Return code (trading operation)
 
-* **10009** = Success / DONE
-* **10004** = Requote
-* **10006** = Request rejected
-* **10013** = Invalid request
-* **10014** = Invalid volume
-* **10015** = Invalid price
-* **10016** = Invalid stops
-* **10018** = Market closed
-* **10019** = Not enough money
-* **10031** = No connection with trade server
+* **10009** = সফল / DONE
+* **10004** = নতুন quote প্রয়োজন
+* **10006** = request প্রত্যাখ্যাত
+* **10013** = অবৈধ request
+* **10014** = অবৈধ volume
+* **10015** = অবৈধ price
+* **10016** = অবৈধ stop level
+* **10018** = market বন্ধ
+* **10019** = পর্যাপ্ত অর্থ নেই
+* **10031** = trade server-এর সঙ্গে connection নেই
 
-Always check `returned_code` field in trading operation results.
-
----
-
-## Important Notes
-
-* **Check return codes:** Every trading operation returns status code (10009 = success)
-* **Validate parameters:** Use `order_check()` before `order_send()`
-* **Handle exceptions:** Network/protocol errors can occur
-* **Async context:** All methods must be called within async context
-* **Stream cleanup:** Cancel streams properly using `cancellation_event`
-* **Timestamps:** Not all times are UTC. The `*_utc` fields (e.g. `time_utc`, `time_msc_utc`) are UTC; `time`/`time_msc` use the broker server's time zone, and trading-session times are per session. Check each field's type.
-* **Broker limitations:** Not all brokers support all features (DOM, hedging, etc.)
-* **Automatic reconnection:** All methods have built-in reconnection logic
+trading operation-এর ফলে `returned_code` field সব সময় পরীক্ষা করুন।
 
 ---
 
-"Trade safe, code clean, and may your async streams always flow smoothly."
+## গুরুত্বপূর্ণ নির্দেশনা
+
+* **return code পরীক্ষা করুন:** প্রতিটি trading operation status code ফেরত দেয় (10009 = সফল)।
+* **parameter যাচাই করুন:** `order_send()`-এর আগে `order_check()` ব্যবহার করুন।
+* **exception সামলান:** network/protocol error হতে পারে।
+* **Async context:** সব method async context-এর ভেতরে call করতে হবে।
+* **Stream cleanup:** `cancellation_event` ব্যবহার করে stream সঠিকভাবে cancel করুন।
+* **Timestamp:** সব সময় UTC নয়। `*_utc` field (যেমন `time_utc`, `time_msc_utc`) UTC-তে থাকে; `time`/`time_msc` broker server-এর time zone ব্যবহার করে, আর trading session-এর সময় session-ভিত্তিক। প্রতিটি field-এর type যাচাই করুন।
+* **Broker-এর সীমাবদ্ধতা:** সব broker সব feature (DOM, hedging ইত্যাদি) সমর্থন করে না।
+* **Automatic reconnection:** সব method-এ built-in reconnection logic আছে।
+
+---
+
+"নিরাপদে trade করুন, পরিচ্ছন্ন code লিখুন, আর আপনার async stream যেন সব সময় মসৃণভাবে চলে।"

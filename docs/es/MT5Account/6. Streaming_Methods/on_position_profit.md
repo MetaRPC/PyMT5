@@ -40,12 +40,10 @@ Utilízalo para:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[OnPositionProfit - Cómo funciona](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_position_profit_HOW.md)**
 
 ```python
 from MetaRpcMT5 import MT5Account
-
 
 class MT5Account:
     # ...
@@ -57,10 +55,9 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ):
         """
-        Se suscribe a las actualizaciones en tiempo real del beneficio
-        de las posiciones abiertas.
+        Se suscribe a las actualizaciones en tiempo real del beneficio de las posiciones abiertas.
 
-        Yields:
+        Produce:
             OnPositionProfitData: Datos de actualización del beneficio.
         """
 ```
@@ -114,8 +111,8 @@ Devuelve un generador asíncrono que produce objetos `OnPositionProfitData`.
 
 | Campo | Tipo | Descripción |
 |---|---|---|
-| `balance` | `double` | Balance de la cuenta. |
-| `equity` | `double` | Equity de la cuenta. |
+| `balance` | `double` | Saldo de la cuenta. |
+| `equity` | `double` | Patrimonio de la cuenta. |
 | `profit` | `double` | Beneficio total. |
 | `margin` | `double` | Margen utilizado. |
 | `margin_free` | `double` | Margen libre. |
@@ -128,7 +125,6 @@ Devuelve un generador asíncrono que produce objetos `OnPositionProfitData`.
 | `SUB_POSITION_TYPE_SELL` | 1 | Posición de venta (corta). |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 
@@ -159,7 +155,6 @@ subscriptions_pb2.SUB_POSITION_TYPE_SELL  # = 1
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-
 async def monitor_positions_pnl():
     account = MT5Account(
         user=12345,
@@ -181,33 +176,32 @@ async def monitor_positions_pnl():
             # Posiciones nuevas
             if update.new_positions:
                 for pos in update.new_positions:
-                    print(f"[NUEVA] Posición #{pos.ticket} ({pos.position_symbol}): "
+                    print(f"[NEW] Posición #{pos.ticket} ({pos.position_symbol}): "
                           f"P&L={pos.profit:.2f}")
 
             # Posiciones actualizadas (el beneficio ha cambiado)
             if update.updated_positions:
                 for pos in update.updated_positions:
-                    print(f"[ACTUALIZACIÓN] Posición #{pos.ticket} ({pos.position_symbol}): "
+                    print(f"[UPDATE] Posición #{pos.ticket} ({pos.position_symbol}): "
                           f"P&L={pos.profit:.2f}")
 
             # Posiciones cerradas
             if update.deleted_positions:
                 for pos in update.deleted_positions:
-                    print(f"[CERRADA] Posición #{pos.ticket} ({pos.position_symbol}): "
+                    print(f"[CLOSED] Posición #{pos.ticket} ({pos.position_symbol}): "
                           f"P&L final={pos.profit:.2f}")
 
             # Resumen de la cuenta
             if update.account_info:
                 acc = update.account_info
-                print(f"[CUENTA] Balance={acc.balance:.2f}, "
-                      f"Equity={acc.equity:.2f}, Beneficio={acc.profit:.2f}\n")
+                print(f"[ACCOUNT] Saldo={acc.balance:.2f}, "
+                      f"Patrimonio={acc.equity:.2f}, Beneficio={acc.profit:.2f}\n")
 
     except KeyboardInterrupt:
         print("Deteniendo el flujo...")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(monitor_positions_pnl())
 ```
@@ -217,7 +211,6 @@ asyncio.run(monitor_positions_pnl())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def realtime_pnl_dashboard():
     account = MT5Account(
@@ -263,7 +256,7 @@ async def realtime_pnl_dashboard():
 
             if update.account_info:
                 acc = update.account_info
-                print(f"Balance:  ${acc.balance:,.2f}")
+                print(f"Saldo:  ${acc.balance:,.2f}")
                 print(f"Patrimonio:   ${acc.equity:,.2f}")
                 print(f"Margen:   ${acc.margin:,.2f}")
                 print(f"Libre:    ${acc.free_margin:,.2f}")
@@ -284,7 +277,6 @@ async def realtime_pnl_dashboard():
     finally:
         await account.channel.close()
 
-
 asyncio.run(realtime_pnl_dashboard())
 ```
 
@@ -294,7 +286,6 @@ asyncio.run(realtime_pnl_dashboard())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_pb2 as trading_pb2
-
 
 async def auto_take_profit(target_profit: float = 100.0):
     account = MT5Account(
@@ -316,7 +307,7 @@ async def auto_take_profit(target_profit: float = 100.0):
             # Comprobar si las posiciones actualizadas han alcanzado el objetivo de beneficio
             for pos in update.updated_positions:
                 if pos.profit >= target_profit:
-                    print(f"\n[OBJETIVO] Beneficio alcanzado para #{pos.ticket}: "
+                    print(f"\n[TARGET] Beneficio alcanzado para #{pos.ticket}: "
                           f"${pos.profit:.2f}")
 
                     # Cerrar la posición
@@ -330,9 +321,9 @@ async def auto_take_profit(target_profit: float = 100.0):
                     result = await account.order_close(close_req)
 
                     if result.error.error_type == 0:  # Éxito
-                        print(f"[ÉXITO] Posición #{pos.ticket} cerrada")
+                        print(f"[SUCCESS] Posición #{pos.ticket} cerrada")
                     else:
-                        print(f"[ERROR] No se pudo cerrar #{pos.ticket}: "
+                        print(f"[FAILED] No se pudo cerrar #{pos.ticket}: "
                               f"{result.error.description}")
 
     except KeyboardInterrupt:
@@ -340,7 +331,6 @@ async def auto_take_profit(target_profit: float = 100.0):
 
     finally:
         await account.channel.close()
-
 
 # Cerrar las posiciones cuando alcancen un beneficio de 100 $
 asyncio.run(auto_take_profit(100.0))
@@ -352,7 +342,6 @@ asyncio.run(auto_take_profit(100.0))
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_pb2 as trading_pb2
-
 
 async def loss_limit_protection(max_loss: float = -50.0):
     account = MT5Account(
@@ -374,11 +363,183 @@ async def loss_limit_protection(max_loss: float = -50.0):
             # Comprobar si hay pérdidas excesivas
             for pos in update.updated_positions:
                 if pos.profit <= max_loss:
-                    print(f"\n[ADVERTENCIA] Límite de pérdidas superado para #{pos.ticket}: "
+                    print(f"\n[WARNING] Límite de pérdidas superado para #{pos.ticket}: "
                           f"${pos.profit:.2f}")
 
                     # Cierre de emergencia
                     close_req = trading_pb2.OrderCloseRequest(
                         ticket=pos.ticket,
                         volume=0,
-                        deviation=50,  # Permitir un mayor des
+                        deviation=50,  # Permitir un mayor deslizamiento en caso de emergencia
+                        comment="Parada de emergencia"
+                    )
+
+                    result = await account.order_close(close_req)
+
+                    if result.error.error_type == 0:
+                        print(f"[EMERGENCY] Posición #{pos.ticket} cerrada")
+                    else:
+                        print(f"[FAILED] No se pudo cerrar: {result.error.description}")
+
+    except KeyboardInterrupt:
+        print("\nDeteniendo la protección contra pérdidas...")
+
+    finally:
+        await account.channel.close()
+
+# Cerrar las posiciones cuando pierdan más de 50 $
+asyncio.run(loss_limit_protection(-50.0))
+```
+
+### 5) Seguimiento de estadísticas de P&L
+
+```python
+import asyncio
+from datetime import datetime
+from MetaRpcMT5 import MT5Account
+
+async def track_pnl_stats(duration_seconds: int = 300):
+    account = MT5Account(
+        user=12345,
+        password="password",
+        grpc_server="mt5.mrpc.pro:443"
+    )
+
+    await account.connect_by_server_name(
+        server_name="YourBroker-Demo",
+        base_chart_symbol="EURUSD"
+    )
+
+    # Almacenar las estadísticas
+    stats = {}  # ticket -> {max_profit, max_loss, updates_count, symbol}
+
+    prev_positions = set()
+    cancel_event = asyncio.Event()
+
+    async def auto_stop():
+        await asyncio.sleep(duration_seconds)
+        cancel_event.set()
+
+    try:
+        stop_task = asyncio.create_task(auto_stop())
+
+        async for update in account.on_position_profit(
+            interval_ms=1000,
+            ignore_empty=True,
+            cancellation_event=cancel_event
+        ):
+            current_positions = set(update.position_tickets)
+            stats['updates'] += 1
+
+            # Añadir posiciones nuevas
+            for pos in update.new_positions:
+                stats[pos.ticket] = {
+                    'symbol': pos.position_symbol,
+                    'max_profit': pos.profit,
+                    'max_loss': pos.profit,
+                    'updates': 1,
+                    'current': pos.profit
+                }
+
+            # Actualizar las estadísticas
+            for pos in update.updated_positions:
+                if pos.ticket in stats:
+                    s = stats[pos.ticket]
+                    s['max_profit'] = max(s['max_profit'], pos.profit)
+                    s['max_loss'] = min(s['max_loss'], pos.profit)
+                    s['updates'] += 1
+                    s['current'] = pos.profit
+
+            # Marcar las posiciones cerradas
+            for pos in update.deleted_positions:
+                if pos.ticket in stats:
+                    stats[pos.ticket]['closed'] = True
+                    stats[pos.ticket]['final_profit'] = pos.profit
+
+        await stop_task
+
+        # Mostrar las estadísticas
+        print("\n" + "=" * 70)
+        print("INFORME DE ESTADÍSTICAS DE P&L")
+        print("=" * 70)
+
+        for ticket, s in stats.items():
+            status = "CERRADA" if s.get('closed') else "ABIERTA"
+            print(f"\nPosición #{ticket} ({s['symbol']}) - {status}")
+            print(f"  Beneficio máximo: ${s['max_profit']:>10,.2f}")
+            print(f"  Pérdida máxima:   ${s['max_loss']:>10,.2f}")
+            print(f"  Actualizaciones:  {s['updates']:>10,}")
+            if s.get('closed'):
+                print(f"  P&L final:        ${s['final_profit']:>10,.2f}")
+            else:
+                print(f"  P&L actual:       ${s['current']:>10,.2f}")
+
+        print("=" * 70)
+
+    finally:
+        await account.channel.close()
+
+# Seguir las estadísticas durante 5 minutos
+asyncio.run(track_pnl_stats(300))
+```
+
+### 6) Alerta de beneficio total de la cuenta
+
+```python
+import asyncio
+from MetaRpcMT5 import MT5Account
+
+async def total_profit_alert(target: float = 500.0):
+    account = MT5Account(
+        user=12345,
+        password="password",
+        grpc_server="mt5.mrpc.pro:443"
+    )
+
+    await account.connect_by_server_name(
+        server_name="YourBroker-Demo",
+        base_chart_symbol="EURUSD"
+    )
+
+    alerted = False
+
+    try:
+        async for update in account.on_position_profit(
+            interval_ms=1000,
+            ignore_empty=True
+        ):
+            if update.account_info:
+                total_profit = update.account_info.profit
+
+                # Comprobar si se alcanzó el objetivo
+                if total_profit >= target and not alerted:
+                    print(f"\n[TARGET REACHED]")
+                    print(f"Beneficio total de la cuenta: ${total_profit:.2f}")
+                    print(f"Saldo: ${update.account_info.balance:.2f}")
+                    print(f"Patrimonio: ${update.account_info.equity:.2f}")
+                    alerted = True
+                    break
+
+                # Mostrar el progreso
+                progress = (total_profit / target) * 100
+                print(f"\rBeneficio: ${total_profit:>8.2f} "
+                      f"({progress:>5.1f}% del objetivo)", end="")
+
+    except KeyboardInterrupt:
+        print("\nDeteniendo la alerta...")
+
+    finally:
+        await account.channel.close()
+
+# Alertar cuando el beneficio total alcance los 500 $
+asyncio.run(total_profit_alert(500.0))
+```
+
+---
+
+## 📚 Véase también
+
+* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - Obtener todos los detalles de la posición (instantánea)
+* [OrderClose](../5.%20Trading_Operations/order_close.md) - Cerrar posiciones
+* [OnSymbolTick](./on_symbol_tick.md) - Recibir actualizaciones de precios en streaming
+* [AccountSummary](../1.%20Account_Information/account_summary.md) - Obtener información de la cuenta (instantánea)

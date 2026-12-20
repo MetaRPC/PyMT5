@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.tick_value_with_size(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.AccountHelper`
-- **Definición Proto:** `TickValueWithSize` (definido en `mt5-term-api-account-helper.proto`)
+- **Definición de Proto:** `TickValueWithSize` (definido en `mt5-term-api-account-helper.proto`)
 - **Enums de este método:** 0 enums (estructura de datos simple)
 
 ### RPC
@@ -39,7 +39,6 @@ Utiliza este método para obtener parámetros de trading importantes:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [tick_value_with_size - Cómo funciona](../HOW_IT_WORK/3. Position_Orders_Information_HOW/tick_value_with_size_HOW.md)**
 
 ---
@@ -144,7 +143,6 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
 
-
 async def main():
     account = MT5Account(
         user=12345678,
@@ -175,7 +173,6 @@ async def main():
     finally:
         await account.channel.close()
 
-
 asyncio.run(main())
 ```
 
@@ -203,7 +200,6 @@ async def calculate_profit_per_pip(
     print(f"  Ganancia por pip: ${profit_per_pip:.2f}")
 
     return profit_per_pip
-
 
 # Uso:
 profit_per_pip = await calculate_profit_per_pip(account, "EURUSD", 1.0)
@@ -240,7 +236,6 @@ async def calculate_margin(
 
     return margin
 
-
 # Uso:
 margin = await calculate_margin(account, "EURUSD", 1.0, 1.10000, 100)
 ```
@@ -266,7 +261,6 @@ async def get_major_pairs_info(account: MT5Account):
               f"{info.TradeTickSize:<12} {info.TradeContractSize:<15.0f}")
 
     return data
-
 
 # Uso:
 await get_major_pairs_info(account)
@@ -311,7 +305,6 @@ async def calculate_position_value(
 
     return result
 
-
 # Uso:
 value = await calculate_position_value(account, "EURUSD", 1.0, 1.10000)
 ```
@@ -335,7 +328,6 @@ async def compare_tick_values(account: MT5Account, symbols: list[str]):
         print(f"{i}. {info.Name}: ${info.TradeTickValue:.2f} por tick")
 
     return sorted_infos
-
 
 # Uso:
 symbols = ["EURUSD", "GBPUSD", "USDJPY", "GOLD", "OIL"]
@@ -371,7 +363,6 @@ async def calculate_sl_distance(
 
     return max_pips
 
-
 # Uso:
 max_pips = await calculate_sl_distance(account, "EURUSD", 1.0, 100.0)
 ```
@@ -405,7 +396,6 @@ async def validate_symbols(
         print(f"  Símbolos no válidos: {invalid}")
 
     return result
-
 
 # Uso:
 symbols = ["EURUSD", "INVALID_SYMBOL", "GBPUSD"]
@@ -442,7 +432,6 @@ async def calculate_risk(
         return 0.0
 
     info = data.symbol_tick_size_infos[0]
-    # suponiendo 10 ticks por pip (la mayoría de los pares)
     profit_per_pip = info.TradeTickValue * 10 * lots
     risk = profit_per_pip * sl_pips
 

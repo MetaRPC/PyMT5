@@ -1,35 +1,35 @@
-## market_book_release — How it works
+## market_book_release — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-The `market_book_release()` method is designed for **explicitly terminating work with the Depth of Market (DOM)** for a symbol.
+`market_book_release()` method-টি একটি symbol-এর Depth of Market (DOM)-এর কাজ **স্পষ্টভাবে বন্ধ করার** জন্য তৈরি।
 
-It does not exist for data retrieval or market analysis, but for **correct lifecycle management of DOM as a resource**.
+এটি data নেওয়া বা market analysis-এর জন্য নয়; **resource হিসেবে DOM-এর lifecycle ঠিকভাবে পরিচালনার** জন্য।
 
-This method must be called **always** when work with the order book is completed.
-
----
-
-## Why market_book_release exists
-
-DOM is **not a one-time request**, but an active resource:
-
-* it is opened by calling `market_book_add()`
-* maintained by the server and terminal
-* consumes resources
-* exists over time
-
-`market_book_release()` is needed to **explicitly tell the system** that:
-
-> "This order book is no longer needed, resources can be freed"
-
-Without this call, DOM is considered active.
+order book নিয়ে কাজ শেষ হলে **সব সময়** এই method call করতে হবে।
 
 ---
 
-## Method Signature
+## market_book_release কেন দরকার
+
+DOM **একবারের request নয়**; এটি একটি active resource:
+
+* `market_book_add()` call করে এটি খোলা হয়;
+* server ও terminal এটি চালু রাখে;
+* resource ব্যবহার করে;
+* নির্দিষ্ট সময় ধরে সক্রিয় থাকে।
+
+system-কে **স্পষ্টভাবে জানাতে** `market_book_release()` দরকার যে:
+
+> "এই order book আর দরকার নেই, resource মুক্ত করা যেতে পারে।"
+
+এই call না করলে DOM সক্রিয় বলে গণ্য হয়।
+
+---
+
+## Method signature
 
 ```python
 async def market_book_release(
@@ -39,16 +39,16 @@ async def market_book_release(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous
-* works within an already established connection
-* does not return market data
-* does not close the connection to the server
+* method-টি asynchronous;
+* আগে থেকে তৈরি connection-এর মধ্যে কাজ করে;
+* market data ফেরত দেয় না;
+* server-এর সঙ্গে connection বন্ধ করে না।
 
 ---
 
-## 🧩 Code Example — Guaranteed Unsubscribe via Context Manager
+## 🧩 কোডের উদাহরণ — context manager দিয়ে নিশ্চিতভাবে unsubscribe
 
 ```python
 from contextlib import asynccontextmanager
@@ -67,99 +67,99 @@ async def dom_subscription(account, symbol):
         print(f"[RELEASED] {symbol} DOM")
 ```
 
-This example demonstrates the correct usage pattern for `market_book_release()`.
+এই উদাহরণে `market_book_release()` ব্যবহারের সঠিক পদ্ধতি দেখানো হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Opening DOM
+### 1️⃣ DOM খোলা
 
 ```python
 await account.market_book_add(symbol)
 ```
 
-DOM is transferred to active state:
+DOM active state-এ যায়:
 
-* the terminal starts maintaining the order book
-* data becomes available through `market_book_get()`
+* terminal order book ধরে রাখা শুরু করে;
+* `market_book_get()` দিয়ে data পাওয়া যায়।
 
 ---
 
-### 2️⃣ Working with Order Book Inside Context
+### 2️⃣ context-এর মধ্যে order book ব্যবহার
 
 ```python
 yield
 ```
 
-In this block:
+এই block-এ:
 
-* DOM is guaranteed to be open
-* you can safely request its state
-* user code can terminate in any way
+* DOM খোলা থাকবে বলে নিশ্চিত করা হয়;
+* নিরাপদে এর state চাওয়া যায়;
+* user code যেভাবেই শেষ হোক, cleanup চলে।
 
 ---
 
-### 3️⃣ Automatic Unsubscribe
+### 3️⃣ স্বয়ংক্রিয়ভাবে unsubscribe
 
 ```python
 await account.market_book_release(symbol)
 ```
 
-This code is executed **always**:
+এই code **সব সময়** চলে:
 
-* on normal exit
-* on `return`
-* on exception
+* স্বাভাবিকভাবে বের হলে;
+* `return` হলে;
+* exception হলে।
 
-This is a key guarantee of correct resource release.
-
----
-
-## What market_book_release does and does NOT do
-
-**Does:**
-
-* closes DOM for the symbol
-* releases terminal and server resources
-* terminates order book subscription
-
-**Does NOT:**
-
-* does not close the connection
-* does not terminate the trading session
-* does not affect other symbols
-* does not return data
+resource ঠিকভাবে মুক্ত হবে—এটি তার গুরুত্বপূর্ণ নিশ্চয়তা।
 
 ---
 
-## The Role of Low-Level Method
+## market_book_release কী করে এবং কী করে না
 
-Clear boundary of responsibility:
+**যা করে:**
 
-**`market_book_release()`**:
+* symbol-এর DOM বন্ধ করে;
+* terminal ও server-এর resource মুক্ত করে;
+* order book subscription বন্ধ করে।
 
-* manages DOM lifecycle
-* terminates resource work
+**যা করে না:**
 
-**User code**:
-
-* decides when DOM is no longer needed
-* guarantees the release call
-* defines architecture (try/finally, context manager, etc.)
+* connection বন্ধ করে না;
+* trading session শেষ করে না;
+* অন্য symbol-এ প্রভাব ফেলে না;
+* data ফেরত দেয় না।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-The `market_book_release()` method was created for one specific purpose:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **explicitly and safely terminate work with the order book**
+**`market_book_release()`-এর কাজ:**
 
-It is not optional and should be considered a **mandatory step** in any work with DOM.
+* DOM lifecycle পরিচালনা করা;
+* resource ব্যবহার শেষ করা।
 
-Correct usage pattern:
+**user code-এর কাজ:**
 
-> **open DOM → work → always release resource**
+* DOM আর কখন দরকার নেই তা ঠিক করা;
+* release call নিশ্চিত করা;
+* architecture নির্ধারণ করা (`try/finally`, context manager ইত্যাদি)।
+
+---
+
+## সারসংক্ষেপ
+
+`market_book_release()` method-টি একটি নির্দিষ্ট কাজের জন্য তৈরি:
+
+> **order book-এর কাজ স্পষ্টভাবে ও নিরাপদে বন্ধ করা**
+
+এটি ঐচ্ছিক নয়; DOM নিয়ে যেকোনো কাজে একে **অবশ্যক ধাপ** হিসেবে ধরতে হবে।
+
+সঠিক ব্যবহারের ধাপ:
+
+> **DOM খোলা → কাজ করা → সব সময় resource release করা**

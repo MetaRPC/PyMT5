@@ -1,16 +1,16 @@
-## symbol_info_tick — How it works
+## symbol_info_tick — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `symbol_info_tick()` to retrieve the current tick for a symbol and perform **custom validation of market data before trading**.
+এই উদাহরণে low-level asynchronous method `symbol_info_tick()` দিয়ে symbol-এর বর্তমান tick নেওয়া এবং **trade-এর আগে market data নিজস্ব নিয়মে যাচাই** করা দেখানো হয়েছে।
 
-A tick is the latest available market information (Bid, Ask, time, etc.). By itself, it does not guarantee that the data is suitable for trading, so the example immediately demonstrates how this data is validated on the user side.
+tick হলো সর্বশেষ পাওয়া market information (Bid, Ask, time ইত্যাদি)। শুধু tick পাওয়া মানেই data trading-এর উপযোগী—এ নিশ্চয়তা নেই। তাই উদাহরণে user code-এ data যাচাইও দেখানো হয়েছে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_info_tick(
@@ -20,16 +20,16 @@ async def symbol_info_tick(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* `symbol` — trading symbol name
-* The method returns an object with the last known tick
-* The method does not perform data correctness checks
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `symbol` — trading symbol-এর নাম।
+* method-টি সর্বশেষ জানা tick-সহ object ফেরত দেয়।
+* method-টি data সঠিক কি না যাচাই করে না।
 
 ---
 
-## 🧩 Code Example — Tick validation before trading
+## 🧩 কোডের উদাহরণ — trade-এর আগে tick যাচাই
 
 ```python
 async def validate_tick(account, symbol: str) -> bool:
@@ -37,12 +37,12 @@ async def validate_tick(account, symbol: str) -> bool:
         tick = await account.symbol_info_tick(symbol)
 
         if tick.bid <= 0 or tick.ask <= 0:
-            print(f"Invalid prices: bid={tick.bid}, ask={tick.ask}")
+            print(f"অবৈধ price: bid={tick.bid}, ask={tick.ask}")
             return False
 
         spread = tick.ask - tick.bid
         if spread <= 0:
-            print(f"Invalid spread: {spread}")
+            print(f"অবৈধ spread: {spread}")
             return False
 
         if tick.time_utc > 0:
@@ -50,69 +50,69 @@ async def validate_tick(account, symbol: str) -> bool:
             age = current_time - tick.time_utc
 
             if age > 10:
-                print(f"Tick too old: {age} seconds")
+                print(f"tick অনেক পুরোনো: {age} সেকেন্ড")
                 return False
 
-        print("Tick validation passed")
+        print("tick যাচাই সফল হয়েছে")
         return True
 
     except Exception as e:
-        print(f"Validation error: {e}")
+        print(f"যাচাইয়ে error: {e}")
         return False
 ```
 
-This example demonstrates a typical safety check that is performed **before sending trading operations**.
+এই উদাহরণে **trading operation পাঠানোর আগে** করা একটি সাধারণ safety check দেখানো হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Retrieving Last Tick
+### 1️⃣ সর্বশেষ tick নেওয়া
 
 ```python
 tick = await account.symbol_info_tick(symbol)
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous call is performed
-* the terminal returns the last known tick for the symbol
-* the `tick` object contains prices and time
+* একটি asynchronous call করা হয়;
+* terminal symbol-এর সর্বশেষ জানা tick ফেরত দেয়;
+* `tick` object-এ price ও time থাকে।
 
-The method returns data "as is", without interpretation.
+method-টি data-কে কোনো ব্যাখ্যা ছাড়াই "as is" ফেরত দেয়।
 
 ---
 
-### 2️⃣ Checking Bid and Ask Prices
+### 2️⃣ Bid ও Ask price পরীক্ষা
 
 ```python
 if tick.bid <= 0 or tick.ask <= 0:
 ```
 
-The presence of valid prices is checked:
+price-গুলো বৈধ কি না পরীক্ষা করা হয়:
 
-* values `<= 0` indicate absence of valid quotes
-* such data cannot be used for trading
+* `<= 0` value মানে বৈধ quote নেই;
+* এ ধরনের data trading-এ ব্যবহার করা যায় না।
 
 ---
 
-### 3️⃣ Checking Spread
+### 3️⃣ Spread পরীক্ষা
 
 ```python
 spread = tick.ask - tick.bid
 if spread <= 0:
 ```
 
-Here, the logical correctness of prices is checked:
+এখানে price-গুলোর যৌক্তিক সামঞ্জস্য পরীক্ষা করা হয়:
 
-* Ask must be greater than Bid
-* spread must be positive
+* Ask, Bid-এর চেয়ে বেশি হতে হবে;
+* spread positive হতে হবে।
 
 ---
 
-### 4️⃣ Checking Tick Freshness
+### 4️⃣ Tick কতটা সাম্প্রতিক তা পরীক্ষা
 
 ```python
 if tick.time_utc > 0:
@@ -120,10 +120,10 @@ if tick.time_utc > 0:
     age = current_time - tick.time_utc
 ```
 
-Tick time is compared with current time:
+tick-এর সময়ের সঙ্গে বর্তমান সময় তুলনা করা হয়:
 
-* `tick.time_utc` — Unix timestamp
-* tick age is calculated in seconds
+* `tick.time_utc` — Unix timestamp;
+* tick কত সেকেন্ড পুরোনো, তা হিসাব করা হয়।
 
 ---
 
@@ -131,59 +131,59 @@ Tick time is compared with current time:
 if age > 10:
 ```
 
-The example uses a custom rule:
+উদাহরণে নিজস্ব একটি rule ব্যবহার করা হয়েছে:
 
-* a tick older than 10 seconds is considered unsuitable for trading
+* 10 সেকেন্ডের বেশি পুরোনো tick-কে trading-এর অনুপযোগী ধরা হয়।
 
-This is not an API rule, but a decision of the application code.
+এটি API-এর rule নয়; application code-এর সিদ্ধান্ত।
 
 ---
 
-### 5️⃣ Successful Validation
+### 5️⃣ যাচাই সফল হলে
 
 ```python
-print("Tick validation passed")
+print("tick যাচাই সফল হয়েছে")
 return True
 ```
 
-If all checks pass, the tick is considered valid.
+সব check পাস করলে tick-টিকে বৈধ ধরা হয়।
 
 ---
 
-### 6️⃣ Error Handling
+### 6️⃣ Error handling
 
 ```python
 except Exception:
     return False
 ```
 
-Any error when retrieving or checking the tick leads to trading prohibition.
+tick আনা বা যাচাই করার সময় error হলে trading বন্ধ রাখা হয়।
 
 ---
 
-## The Role of Low-Level Method
+## Low-level method-এর ভূমিকা
 
-Clear boundary of responsibility:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-**`symbol_info_tick()`**:
+**`symbol_info_tick()`-এর কাজ:**
 
-* returns the last tick
-* does not check its correctness
-* does not assess data freshness
+* সর্বশেষ tick ফেরত দেওয়া;
+* tick সঠিক কি না পরীক্ষা না করা;
+* data কতটা সাম্প্রতিক তা যাচাই না করা।
 
-**`validate_tick()`**:
+**`validate_tick()`-এর কাজ:**
 
-* checks prices
-* checks spread
-* checks tick age
-* makes the decision whether trading is allowed
+* price পরীক্ষা করা;
+* spread পরীক্ষা করা;
+* tick-এর বয়স পরীক্ষা করা;
+* trading করা যাবে কি না সিদ্ধান্ত নেওয়া।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-This example illustrates the basic pattern of working with low-level API:
+এই উদাহরণে low-level API ব্যবহারের মূল ধাপ দেখানো হয়েছে:
 
-> **low-level data → custom validation → trading decision**
+> **low-level data → নিজস্ব validation → trading-এর সিদ্ধান্ত**
 
-The `symbol_info_tick()` method provides raw market data, while all logic for their interpretation and validation remains on the user side.
+`symbol_info_tick()` raw market data দেয়; এর ব্যাখ্যা ও validation-এর সব logic user code-এ থাকে।

@@ -177,7 +177,7 @@ async def calc_buy_profit():
     )
 
     try:
-        # حساب الربح لصفقة BUY بحجم 0.10 لوت على EURUSD
+        # حساب الربح لصفقة BUY بحجم 0.10 lots على EURUSD
         # الدخول: 1.10000، الخروج: 1.10100 (ربح 10 نقاط)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
@@ -192,7 +192,7 @@ async def calc_buy_profit():
         print(f"[حساب الربح]")
         print(f"  الدخول: 1.10000")
         print(f"  الخروج: 1.10100")
-        print(f"  الحجم: 0.10 لوت")
+        print(f"  الحجم: 0.10 lots")
         print(f"  الربح: ${result.profit:.2f}")
 
     finally:
@@ -221,7 +221,7 @@ async def calc_sell_loss():
     )
 
     try:
-        # حساب الخسارة لصفقة SELL بحجم 0.01 لوت على EURUSD
+        # حساب الخسارة لصفقة SELL بحجم 0.01 lots على EURUSD
         # الدخول: 1.10000، الخروج: 1.10050 (خسارة 5 نقاط)
         request = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_SELL,
@@ -236,7 +236,7 @@ async def calc_sell_loss():
         print(f"[حساب الخسارة]")
         print(f"  الدخول: 1.10000")
         print(f"  الخروج: 1.10050")
-        print(f"  الحجم: 0.01 لوت")
+        print(f"  الحجم: 0.01 lots")
         print(f"  الخسارة: ${result.profit:.2f}")  # ستكون القيمة سالبة
 
     finally:
@@ -331,7 +331,7 @@ async def calc_pip_value():
     )
 
     try:
-        # حساب قيمة نقطة واحدة لحجم 0.10 لوت على EURUSD
+        # حساب قيمة نقطة واحدة لحجم 0.10 lots على EURUSD
         pip_size = 0.0001
 
         request = trade_pb2.OrderCalcProfitRequest(
@@ -346,7 +346,7 @@ async def calc_pip_value():
 
         print(f"[حساب قيمة النقطة]")
         print(f"  الرمز: EURUSD")
-        print(f"  الحجم: 0.10 لوت")
+        print(f"  الحجم: 0.10 lots")
         print(f"  قيمة النقطة = ${result.profit:.2f}")
 
     finally:
@@ -382,7 +382,7 @@ async def compare_symbols():
 
     try:
         print("[مقارنة الربحية]")
-        print("حركة متساوية (10 نقاط) وحجم لوت متساوٍ (0.10)")
+        print("حركة متساوية (10 نقاط) وحجم lots متساوٍ (0.10)")
         print()
 
         for symbol, entry, exit in symbols:
@@ -428,7 +428,7 @@ async def calc_position_size():
         entry = 1.10000
         stop_loss = 1.09950  # وقف الخسارة عند 5 نقاط
 
-        # اختبار أحجام لوت مختلفة لاختيار الحجم المناسب
+        # اختبار أحجام lots مختلفة لاختيار الحجم المناسب
         recommended_size = None
         for volume in [0.01, 0.05, 0.10, 0.20]:
             request = trade_pb2.OrderCalcProfitRequest(
@@ -442,7 +442,7 @@ async def calc_position_size():
             result = await account.order_calc_profit(request)
             risk = abs(result.profit)
 
-            print(f"الحجم: {volume} لوت -> المخاطرة: ${risk:.2f}")
+            print(f"الحجم: {volume} lots -> المخاطرة: ${risk:.2f}")
 
             if risk <= max_risk:
                 recommended_size = volume
@@ -452,7 +452,7 @@ async def calc_position_size():
         if recommended_size is None:
             print(f"[تحذير] حتى الحد الأدنى للحجم يتجاوز أقصى مخاطرة مسموح بها وهي ${max_risk}")
         else:
-            print(f"\n[توصية] استخدم {recommended_size} لوت بحد أقصى للمخاطرة قدره ${max_risk}")
+            print(f"\n[توصية] استخدم {recommended_size} lots بحد أقصى للمخاطرة قدره ${max_risk}")
 
     finally:
         await account.channel.close()

@@ -1,16 +1,16 @@
-# Modify Position Take Profit Only (`modify_position_tp`)
+# position-এর শুধু Take Profit পরিবর্তন করুন (`modify_position_tp`)
 
-> **Sugar method:** Convenience method to modify only the Take Profit of a position.
+> **Sugar method:** position-এর শুধু Take Profit পরিবর্তনের সহজ method।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.modify_position_tp(ticket, tp)`
-* **Returns:** `True` if modified successfully, `False` otherwise
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** পরিবর্তন সফল হলে `True`, নইলে `False`
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def modify_position_tp(self, ticket: int, tp: float) -> bool
@@ -18,45 +18,45 @@ async def modify_position_tp(self, ticket: int, tp: float) -> bool
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `ticket` | `int` | Yes | - | Position ticket number |
-| `tp` | `float` | Yes | - | New Take Profit price |
+| `ticket` | `int` | হ্যাঁ | - | position-এর ticket number |
+| `tp` | `float` | হ্যাঁ | - | নতুন Take Profit price |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `bool` | `True` if modification successful (return_code == 10009), `False` otherwise |
+| `bool` | পরিবর্তন সফল হলে (return_code == 10009) `True`, নইলে `False` |
 
-**Raises:**
-- `ValueError` if position with given ticket not found
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Modifies only the Take Profit price
-- Keeps Stop Loss unchanged
-- Convenience wrapper around `modify_position_sltp()`
-- Cleaner syntax for TP-only modifications
-
-**Key behaviors:**
-
-- Stop Loss remains unchanged
-- Must respect broker's minimum stop level
-- TP must be valid for position direction
-- Internally calls `modify_position_sltp(ticket, sl=None, tp=tp)`
+**যে error হতে পারে:**
+- দেওয়া ticket-এর position না পাওয়া গেলে `ValueError`
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- শুধু Take Profit price পরিবর্তন করে
+- Stop Loss অপরিবর্তিত রাখে
+- `modify_position_sltp()`-এর সহজ wrapper
+- শুধু TP পরিবর্তনের জন্য সহজ syntax
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- Stop Loss অপরিবর্তিত থাকে
+- broker-এর minimum stop level মানতে হবে
+- position-এর দিক অনুযায়ী TP বৈধ হতে হবে
+- ভেতরে `modify_position_sltp(ticket, sl=None, tp=tp)` call করে
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.modify_position_tp()
@@ -71,38 +71,38 @@ TradingHelperService.OrderModify()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls modify_position_sltp() with tp parameter and sl=None
-2. See [modify_position_sltp](modify_position_sltp.md) for full chain
-3. Stop Loss value is preserved from current position
+১. Sugar, tp parameter দিয়ে modify_position_sltp() call করে এবং sl=None রাখে
+২. সম্পূর্ণ call chain-এর জন্য [modify_position_sltp](modify_position_sltp.md) দেখুন
+৩. বর্তমান position-এর Stop Loss value অপরিবর্তিত রাখা হয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1315`
 - Internal call: `src/pymt5/mt5_sugar.py:1196`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `modify_position_tp()` when:**
+**`modify_position_tp()` ব্যবহার করুন, যখন:**
 
-- Only need to change Take Profit
-- Extending profit target
-- Adding TP to position without TP
-- Stop Loss should stay unchanged
+- শুধু Take Profit পরিবর্তন করতে চাইলে
+- profit target আরও দূরে সরাতে
+- TP নেই এমন position-এ TP যোগ করতে
+- Stop Loss অপরিবর্তিত রাখতে চাইলে
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need to modify both SL and TP (use `modify_position_sltp()`)
-- Only want to modify SL (use `modify_position_sl()`)
+- SL ও TP দুটোই বদলাতে চাইলে (`modify_position_sltp()` ব্যবহার করুন)
+- শুধু SL বদলাতে চাইলে (`modify_position_sl()` ব্যবহার করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Add TP to Position
+### উদাহরণ ১: Add TP to Position
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -118,27 +118,27 @@ async def add_tp():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open position without TP
+    # position খুলুন without TP
     ticket = await sugar.buy_market_with_sltp(
         volume=0.1,
         sl_pips=50,
         tp_pips=None  # No TP initially
     )
 
-    print(f"Position opened: #{ticket} with SL only")
+    print(f"Position খোলা হয়েছে: #{ticket} শুধু SL-সহ")
 
-    # Later, add Take Profit
+    # পরে Take Profit যোগ করুন
     entry = 1.0850
     tp_price = entry + 0.0100  # 100 pips TP
 
     success = await sugar.modify_position_tp(ticket, tp=tp_price)
 
     if success:
-        print(f"TP added at {tp_price}")
+        print(f"{tp_price} price-এ TP যোগ হয়েছে")
 
 ```
 
-### Example 2: Extend Profit Target
+### উদাহরণ ২: Extend Profit Target
 
 ```python
 async def extend_tp():
@@ -152,7 +152,7 @@ async def extend_tp():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open with conservative TP
+    # কম ঝুঁকির TP-সহ position খুলুন
     ticket = await sugar.buy_market_with_sltp(
         volume=0.1,
         sl_pips=50,
@@ -162,24 +162,24 @@ async def extend_tp():
     entry = await sugar.get_ask()
     initial_tp = entry + 0.0050
 
-    print(f"Initial TP: {initial_tp} (50 pips)")
+    print(f"প্রাথমিক TP: {initial_tp} (50 pips)")
 
-    # If trend continues, extend TP
+    # trend চলতে থাকলে TP বাড়ান
     await asyncio.sleep(300)
 
     current = await sugar.get_bid()
     if current > entry + 0.0030:
-        # Extend TP to 100 pips
+        # TP-এর দূরত্ব 100 pips করুন
         new_tp = entry + 0.0100
 
         success = await sugar.modify_position_tp(ticket, tp=new_tp)
 
         if success:
-            print(f"TP extended to {new_tp} (100 pips)")
+            print(f"TP-এর দূরত্ব বাড়িয়ে {new_tp} করা হয়েছে (100 pips)")
 
 ```
 
-### Example 3: Dynamic TP Based on Volatility
+### উদাহরণ ৩: Dynamic TP Based on Volatility
 
 ```python
 async def dynamic_tp():
@@ -193,7 +193,7 @@ async def dynamic_tp():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open position
+    # position খুলুন
     ticket = await sugar.buy_market_with_sltp(
         volume=0.1,
         sl_pips=50,
@@ -202,121 +202,121 @@ async def dynamic_tp():
 
     entry = await sugar.get_ask()
 
-    # Calculate TP based on recent price movement (simplified)
-    # In real scenario, use ATR or other volatility measure
+    # সাম্প্রতিক price movement অনুযায়ী TP হিসাব করুন (সরলীকৃত উদাহরণ)
+    # বাস্তবে ATR বা volatility মাপার অন্য পদ্ধতি ব্যবহার করুন
     spread = await sugar.get_spread()
     volatility_multiplier = 3
 
-    # Set TP to 3x current spread
+    # বর্তমান spread-এর ৩ গুণ দূরে TP set করুন
     tp_distance = spread * volatility_multiplier
     tp_price = entry + tp_distance
 
     success = await sugar.modify_position_tp(ticket, tp=tp_price)
 
     if success:
-        print(f"Dynamic TP set at {tp_price}")
-        print(f"TP distance: {tp_distance:.5f}")
+        print(f"Dynamic TP {tp_price}-এ set করা হয়েছে")
+        print(f"TP-এর দূরত্ব: {tp_distance:.5f}")
 
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Forgetting SL remains unchanged**
+**সাধারণ ভুল ১: Forgetting SL remains unchanged**
 ```python
-# If position had SL at 1.0800, it stays at 1.0800
+# position-এর SL 1.0800 হলে সেটি 1.0800-এই থাকবে
 await sugar.modify_position_tp(ticket, tp=1.0950)
 
-# SL is still 1.0800, not removed
+# SL মুছে যায়নি; 1.0800-এই আছে
 ```
 
-**Solution:** To also modify SL, use modify_position_sltp()
+**সমাধান:** SL-ও পরিবর্তন করতে `modify_position_sltp()` ব্যবহার করুন
 ```python
-# Modify both
+# দুটিই পরিবর্তন করুন
 await sugar.modify_position_sltp(ticket, sl=1.0800, tp=1.0950)
 ```
 
-**Pitfall 2: Wrong TP direction**
+**সাধারণ ভুল ২: Wrong TP direction**
 ```python
-# BUY position at 1.0850
+# 1.0850-এ BUY position
 ticket = await sugar.buy_market()
 
-# ERROR: TP below entry price
+# ERROR: TP entry price-এর নিচে আছে
 await sugar.modify_position_tp(ticket, tp=1.0800)  # Wrong direction
 ```
 
-**Solution:** Remember BUY: TP above entry
+**সমাধান:** Remember BUY: TP above entry
 ```python
 await sugar.modify_position_tp(ticket, tp=1.0950)  # Correct
 ```
 
-**Pitfall 3: Setting TP too close**
+**সাধারণ ভুল ৩: Setting TP too close**
 ```python
-# Broker requires minimum distance
+# broker minimum distance বজায় রাখতে বলে
 bid = await sugar.get_bid()  # 1.0850
 
-# ERROR: TP only 2 pips away (broker minimum is 10)
+# ERROR: TP মাত্র 2 pips দূরে, broker-এর minimum হলো 10
 await sugar.modify_position_tp(ticket, tp=bid + 0.0002)
-# Returns False
+# False ফেরত দেয়
 ```
 
-**Solution:** Respect broker's minimum stop level
+**সমাধান:** Respect broker's minimum stop level
 ```python
 bid = await sugar.get_bid()
 
-# Use at least broker minimum (e.g., 10 pips)
+# broker-এর minimum দূরত্ব অন্তত রাখুন (যেমন 10 pips)
 await sugar.modify_position_tp(ticket, tp=bid + 0.0010)
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Remove TP by setting to 0**
+**পরামর্শ ১: Remove TP by setting to 0**
 ```python
-# Remove Take Profit (keep SL)
+# SL রেখে Take Profit সরিয়ে দিন
 await sugar.modify_position_tp(ticket, tp=0.0)
 ```
 
-**Tip 2: Scale TP based on position size**
+**পরামর্শ ২: position size অনুযায়ী TP নির্ধারণ করুন
 ```python
-# Larger positions = closer TP (less risk)
+# position বড় হলে TP কাছে রাখুন (risk কমাতে)
 positions_data = await sugar._service.get_opened_orders()
 
 for pos in positions_data.position_infos:
     if pos.volume >= 0.5:
-        # Large position: conservative TP (50 pips)
+        # বড় position: কম ঝুঁকির TP (50 pips)
         tp = pos.price_open + 0.0050
     else:
-        # Small position: aggressive TP (100 pips)
+        # ছোট position: বেশি দূরের TP (100 pips)
         tp = pos.price_open + 0.0100
 
-    # For BUY positions
+    # BUY position-এর ক্ষেত্রে
     if pos.type == 0:  # BUY
         await sugar.modify_position_tp(pos.ticket, tp=tp)
 ```
 
-**Tip 3: Progressive TP adjustment**
+**পরামর্শ ৩: Progressive TP adjustment**
 ```python
-# Extend TP as position moves in profit
+# position লাভে এগোলে TP আরও দূরে সরান
 entry = 1.0850
 tps = [1.0900, 1.0950, 1.1000]  # Progressive targets
 
 for new_tp in tps:
-    # Wait for price to move closer to current TP
+    # price বর্তমান TP-এর কাছে আসা পর্যন্ত অপেক্ষা করুন
     while await sugar.get_bid() < new_tp - 0.0030:
         await asyncio.sleep(10)
 
     await sugar.modify_position_tp(ticket, tp=new_tp)
-    print(f"TP extended to {new_tp}")
+    print(f"TP-এর দূরত্ব বাড়িয়ে {new_tp} করা হয়েছে")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [modify_position_sl](modify_position_sl.md) - Modify only Stop Loss
-- [modify_position_sltp](modify_position_sltp.md) - Modify both SL and TP
-- [buy_market_with_sltp](../5.%20Trading_With_SLTP/buy_market_with_sltp.md) - Open with SL/TP
-- [close_position](close_position.md) - Close position
+- [modify_position_sl](modify_position_sl.md) — শুধু Stop Loss পরিবর্তন করুন
+- [modify_position_sltp](modify_position_sltp.md) — SL ও TP দুটিই পরিবর্তন করুন
+- [buy_market_with_sltp](../5.%20Trading_With_SLTP/buy_market_with_sltp.md) — SL/TP-সহ BUY position খুলুন
+- [close_position](close_position.md) — position বন্ধ করুন

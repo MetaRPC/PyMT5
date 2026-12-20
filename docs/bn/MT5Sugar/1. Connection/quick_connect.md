@@ -1,16 +1,16 @@
-# Quick Connect to MT5 Cluster (`quick_connect`)
+# MT5 cluster-এ দ্রুত সংযোগ (`quick_connect`)
 
-> **Sugar method:** Easiest way to connect to MT5 server by cluster name.
+> **Sugar method:** cluster name দিয়ে MT5 server-এ সংযোগের সবচেয়ে সহজ উপায়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.quick_connect(cluster_name, timeout_seconds=30)`
-* **Returns:** None (raises exception on failure)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** `None` (ব্যর্থ হলে exception তোলে)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def quick_connect(
@@ -23,106 +23,106 @@ async def quick_connect(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameter
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | আবশ্যক | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `cluster_name` | `str` | Yes | - | MT5 cluster identifier (e.g., "FxPro-MT5 Demo") |
-| `timeout_seconds` | `int` | No | `30` | Seconds to wait for the terminal to become ready |
-| `**kwargs` | - | No | - | Reserved for forward-compatible connection options |
+| `cluster_name` | `str` | হ্যাঁ | - | MT5 cluster identifier (যেমন "FxPro-MT5 Demo") |
+| `timeout_seconds` | `int` | না | `30` | terminal প্রস্তুত হওয়া পর্যন্ত অপেক্ষার সময় (সেকেন্ডে) |
+| `**kwargs` | - | না | - | ভবিষ্যতে connection option যোগ করার জন্য সংরক্ষিত |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `None` | Returns nothing on success, raises exception on failure |
+| `None` | সফল হলে কিছু ফেরত দেয় না, ব্যর্থ হলে exception তোলে |
 
-**Raises:**
+**যে exception হতে পারে:**
 
-- `RuntimeError` if credentials not accessible in MT5Account
-- `Exception` if connection to cluster fails
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Connects to MT5 server using cluster name
-- Uses credentials from MT5Account
-- Validates connection with terminal
-- Waits up to 30 seconds for terminal ready
-- Updates session GUID from server
-
-**Key behaviors:**
-
-- Simplest connection method (just cluster name)
-- Uses connect_by_server_name internally
-- Blocks until terminal ready or timeout
-- Perfect for reconnecting or switching accounts
+- MT5Account-এ credential পাওয়া না গেলে `RuntimeError`
+- cluster-এ connection ব্যর্থ হলে `Exception`
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- cluster name দিয়ে MT5 server-এ সংযোগ করে
+- MT5Account-এর credential ব্যবহার করে
+- terminal-এর সঙ্গে connection যাচাই করে
+- terminal প্রস্তুত হওয়ার জন্য সর্বোচ্চ 30 সেকেন্ড অপেক্ষা করে
+- server থেকে session GUID update করে
+
+**মূল আচরণ:**
+
+- সবচেয়ে সহজ connection method (শুধু cluster name লাগে)
+- ভেতরে `connect_by_server_name` ব্যবহার করে
+- terminal প্রস্তুত হওয়া বা timeout হওয়া পর্যন্ত অপেক্ষা করে
+- reconnect বা account পাল্টানোর জন্য উপযোগী
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.quick_connect()
-    ↓ validates credentials
-    ↓ calls
+    ↓ credential যাচাই করে
+    ↓ call করে
 MT5Account.connect_by_server_name()
     ↓ gRPC protobuf
 AccountHelperService.ConnectEx()
     ↓ MT5 Terminal
-    ↓ waits for terminal ready (30s timeout)
+    ↓ terminal প্রস্তুত হওয়া পর্যন্ত অপেক্ষা করে (timeout 30 সেকেন্ড)
     ↓ updates session GUID
 ```
 
-**Call chain:**
+**ধাপে ধাপে কাজ:**
 
-1. Sugar accesses underlying MT5Account
-2. Validates user and password attributes exist
-3. Calls Account.connect_by_server_name() with cluster name
-4. Account sends ConnectEx gRPC request to terminal
-5. Terminal validates credentials and connects
-6. Waits for terminal_is_alive with 30 second timeout
-7. Updates session GUID from server response
-8. Returns on success or raises exception
+1. Sugar ভেতরের MT5Account নেয়
+2. user ও password attribute আছে কি না যাচাই করে
+3. cluster name দিয়ে `Account.connect_by_server_name()` call করে
+4. Account terminal-এ ConnectEx gRPC request পাঠায়
+5. terminal credential যাচাই করে সংযোগ স্থাপন করে
+6. 30 সেকেন্ড timeout-সহ `terminal_is_alive`-এর জন্য অপেক্ষা করে
+7. server response থেকে session GUID update করে
+8. সফল হলে ফেরত আসে, ব্যর্থ হলে exception তোলে
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:340`
 - Account: `package/MetaRpcMT5/helpers/mt5_account.py:436`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `quick_connect()` when:**
+**`quick_connect()` ব্যবহার করুন যখন:**
 
-- First connection to MT5 server
-- Reconnecting after disconnection
-- Switching between demo/live clusters
-- Simple connection without complex setup
+- MT5 server-এ প্রথমবার সংযোগ
+- সংযোগ বিচ্ছিন্ন হলে আবার সংযোগ
+- demo/live cluster-এর মধ্যে পাল্টানো
+- জটিল setup ছাড়া সহজ সংযোগ
 
-**Don't use when:**
+**ব্যবহার করবেন না যখন:**
 
-- Need custom connection parameters
-- Don't know cluster name
-- Want non-blocking connection
+- নিজস্ব connection parameter দরকার হলে
+- cluster name জানা না থাকলে
+- non-blocking connection চাইলে
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic Connection
+### উদাহরণ ১: সাধারণ সংযোগ
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
 
 async def connect_simple():
-    # Create account with credentials
+    # credential-সহ account তৈরি করুন
     account = MT5Account.create(
         user=591129415,
         password="your_password",
@@ -131,18 +131,18 @@ async def connect_simple():
     service = MT5Service(account)
     sugar = MT5Sugar(service)
 
-    # Connect to FxPro demo cluster
+    # FxPro demo cluster-এ সংযোগ করুন
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    print("Connected successfully")
+    print("সফলভাবে সংযুক্ত")
 
-    # Check connection
+    # connection পরীক্ষা করুন
     if sugar.is_connected():
         balance = await sugar.get_balance()
         print(f"Balance: ${balance}")
 ```
 
-### Example 2: Connect with a Custom Timeout
+### উদাহরণ ২: নিজের timeout দিয়ে সংযোগ
 
 ```python
 async def connect_custom_timeout():
@@ -154,16 +154,16 @@ async def connect_custom_timeout():
     service = MT5Service(account)
     sugar = MT5Sugar(service)
 
-    # Allow up to 60 seconds for the terminal to become ready
+    # terminal প্রস্তুত হতে সর্বোচ্চ 60 সেকেন্ড দিন
     await sugar.quick_connect(
         cluster_name="ICMarkets-Demo",
         timeout_seconds=60
     )
 
-    print("Connected")
+    print("সংযুক্ত")
 ```
 
-### Example 3: Auto-Reconnect on Failure
+### উদাহরণ ৩: ব্যর্থ হলে স্বয়ংক্রিয় reconnect
 
 ```python
 import asyncio
@@ -182,51 +182,51 @@ async def connect_with_retry():
 
     for attempt in range(1, max_retries + 1):
         try:
-            print(f"Connection attempt {attempt}/{max_retries}...")
+            print(f"সংযোগের চেষ্টা {attempt}/{max_retries}...")
 
             await sugar.quick_connect(cluster)
 
-            print("Connected successfully")
+            print("সফলভাবে সংযুক্ত")
             break
 
         except Exception as e:
-            print(f"Attempt {attempt} failed: {e}")
+            print(f"{attempt}-তম চেষ্টা ব্যর্থ: {e}")
 
             if attempt < max_retries:
                 wait_time = attempt * 2  # 2, 4, 6 seconds
-                print(f"Retrying in {wait_time} seconds...")
+                print(f"{wait_time} সেকেন্ড পর আবার চেষ্টা হবে...")
                 await asyncio.sleep(wait_time)
             else:
-                print("All connection attempts failed")
+                print("সব সংযোগের চেষ্টা ব্যর্থ হয়েছে")
                 raise
 
-    # Verify connection
+    # connection যাচাই করুন
     if await sugar.ping():
-        print("Server is responsive")
+        print("server সাড়া দিচ্ছে")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Wrong cluster name**
+**ভুল ১: cluster name ভুল দেওয়া**
 ```python
-# ERROR: Cluster name doesn't exist or typo
+# ERROR: cluster name নেই বা বানান ভুল
 try:
     await sugar.quick_connect("FxPro-MT5-Demo")  # Wrong hyphen
 except Exception as e:
-    print(e)  # Connection failed
+    print(e)  # সংযোগ ব্যর্থ
 ```
 
-**Solution:** Use exact cluster name from broker
+**সমাধান:** broker যে cluster name দিয়েছে, সেটিই হুবহু ব্যবহার করুন
 ```python
-# Get cluster name from your broker's documentation
+# broker-এর documentation থেকে cluster name নিন
 await sugar.quick_connect("FxPro-MT5 Demo")  # Correct
 ```
 
-**Pitfall 2: Credentials not set**
+**ভুল ২: credential সেট না করা**
 ```python
-# ERROR: MT5Account created without credentials
+# ERROR: credential ছাড়া MT5Account তৈরি হয়েছে
 account = MT5Account(id_=uuid4())  # No user/password
 service = MT5Service(account)
 sugar = MT5Sugar(service)
@@ -237,7 +237,7 @@ except RuntimeError as e:
     print(e)  # "Cannot connect: credentials not accessible"
 ```
 
-**Solution:** Always use create() with credentials
+**সমাধান:** credential-সহ `create()` ব্যবহার করুন
 ```python
 account = MT5Account.create(
     user=591129415,
@@ -246,29 +246,29 @@ account = MT5Account.create(
 )
 ```
 
-**Pitfall 3: Not handling connection failure**
+**ভুল ৩: connection ব্যর্থতা সামলানো না**
 
 ```python
-# No error handling
+# error-handling নেই
 await sugar.quick_connect("FxPro-MT5 Demo")
-# If fails, program crashes
+# ব্যর্থ হলে program crash করবে
 ```
 
-**Solution:** Wrap in try-except
+**সমাধান:** `try-except` দিয়ে সামলান
 ```python
 try:
     await sugar.quick_connect("FxPro-MT5 Demo")
-    print("Connected")
+    print("সংযুক্ত")
 except Exception as e:
-    print(f"Connection failed: {e}")
-    # Handle gracefully
+    print(f"সংযোগ ব্যর্থ: {e}")
+    # নিয়মমতো error সামলান
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Store cluster name in config**
+**পরামর্শ ১: config-এ cluster name রাখুন**
 ```python
 # config.py
 CLUSTER_NAME = "FxPro-MT5 Demo"
@@ -280,29 +280,29 @@ from config import CLUSTER_NAME, CONNECT_TIMEOUT
 await sugar.quick_connect(CLUSTER_NAME, CONNECT_TIMEOUT)
 ```
 
-**Tip 2: Verify connection after connect**
+**পরামর্শ ২: সংযোগের পর connection যাচাই করুন**
 ```python
 await sugar.quick_connect("FxPro-MT5 Demo")
 
-# Verify both channel and server
+# channel ও server—দুটিই যাচাই করুন
 assert sugar.is_connected(), "Channel not connected"
 assert await sugar.ping(), "Server not responding"
 
-print("Fully connected and verified")
+print("সম্পূর্ণ সংযুক্ত ও যাচাইকৃত")
 ```
 
-**Tip 3: Switch between demo and live**
+**পরামর্শ ৩: demo ও live account-এ পাল্টান**
 ```python
-# Connect to demo
+# demo-তে সংযোগ করুন
 await sugar.quick_connect("FxPro-MT5 Demo")
-print("Trading on DEMO")
+print("DEMO-তে trading চলছে")
 
-# Later: switch to live (if using different account)
-# Note: Need to create new MT5Account with live credentials
-# quick_connect() uses existing credentials
+# পরে live account-এ যান (ভিন্ন account হলে)
+# নোট: live credential-সহ নতুন MT5Account তৈরি করতে হবে
+# quick_connect() আগে থেকে থাকা credential ব্যবহার করে
 ```
 
-**Tip 4: Use context for automatic cleanup**
+**পরামর্শ ৪: স্বয়ংক্রিয় cleanup-এর জন্য context ব্যবহার**
 
 ```python
 async def trade_session():
@@ -317,18 +317,18 @@ async def trade_session():
     try:
         await sugar.quick_connect("FxPro-MT5 Demo")
 
-        # Do trading operations
+        # trading operation চালান
         balance = await sugar.get_balance()
         print(f"Balance: ${balance}")
 
     finally:
-        # Cleanup if needed
-        print("Session ended")
+        # দরকার হলে cleanup করুন
+        print("session শেষ হয়েছে")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [is_connected](is_connected.md) - Check connection status
-- [ping](ping.md) - Test server responsiveness
+- [is_connected](is_connected.md) - connection-এর অবস্থা পরীক্ষা
+- [ping](ping.md) - server সাড়া দিচ্ছে কি না পরীক্ষা

@@ -1,16 +1,16 @@
-# Get Profit by Symbol (`get_profit_by_symbol`)
+# symbol অনুযায়ী profit সংগ্রহ (`get_profit_by_symbol`)
 
-> **Sugar method:** Returns total unrealized profit/loss for specific symbol.
+> **Sugar method:** নির্দিষ্ট symbol-এর মোট unrealized profit/loss ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_profit_by_symbol(symbol)`
-* **Returns:** Total floating P&L for symbol as float
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** symbol-এর মোট floating P&L float হিসেবে
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_profit_by_symbol(self, symbol: str) -> float
@@ -18,41 +18,41 @@ async def get_profit_by_symbol(self, symbol: str) -> float
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| প্যারামিটার | ধরন | আবশ্যক | ডিফল্ট | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol (যেমন, "EURUSD") |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| ধরন | বিবরণ |
 |------|-------------|
-| `float` | Total floating P&L for symbol in account currency (positive = profit, negative = loss) |
+| `float` | account currency-তে symbol-এর মোট floating P&L (ধনাত্মক হলে লাভ, ঋণাত্মক হলে ক্ষতি) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Sums profit/loss for all positions of specified symbol
-- Returns total unrealized P&L for that symbol
-- Returns 0.0 if no positions for symbol
-- Calculated in account currency
+- নির্দিষ্ট symbol-এর সব position-এর profit/loss যোগ করে
+- সেই symbol-এর মোট unrealized P&L ফেরত দেয়
+- symbol-এ position না থাকলে 0.0 ফেরত দেয়
+- account currency-তে হিসাব করা হয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Case-sensitive symbol matching
-- Includes both BUY and SELL positions
-- Returns 0.0 if no matching positions
-- Floating (unrealized) P&L only
+- symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর আলাদা করে বিবেচনা করা হয়
+- BUY ও SELL—দুই ধরনের position-ই অন্তর্ভুক্ত
+- কোনো position না মিললে 0.0 ফেরত দেয়
+- শুধু floating (unrealized) P&L
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_profit_by_symbol()
@@ -63,39 +63,39 @@ MT5Service.get_opened_orders(sort_mode=0)
     ↓ returns total
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_opened_orders()
-2. Sugar filters position_infos by symbol
-3. Sums pos.profit for matching positions
-4. Returns total sum (0.0 if no matches)
+1. Sugar, Service.get_opened_orders() কল করে
+২. Sugar position_infos-কে symbol দিয়ে filter করে
+3. মিলে যাওয়া position-গুলোর pos.profit যোগ করে
+4. মোট যোগফল ফেরত দেয় (কোনোটি না মিললে 0.0)
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 - Sugar: `src/pymt5/mt5_sugar.py:1383`
 - Service: `src/pymt5/mt5_service.py:742`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_profit_by_symbol()` when:**
+**`get_profit_by_symbol()` ব্যবহার করুন, যখন:**
 
-- Monitoring symbol-specific performance
-- Symbol-based risk management
-- Comparing profitability across symbols
+- নির্দিষ্ট symbol-এর performance পর্যবেক্ষণ করা
+- symbol অনুযায়ী risk management
+- বিভিন্ন symbol-এর profitability তুলনা করতে
 - Symbol-focused strategies
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need total profit for all symbols (use `get_total_profit()`)
-- Need profit for specific position (use position.profit)
-- Need realized profit (use history methods)
+- সব symbol-এর মোট profit দরকার হলে (`get_total_profit()` ব্যবহার করুন)
+- নির্দিষ্ট position-এর profit দরকার হলে position.profit ব্যবহার করুন
+- realized profit দরকার হলে history method ব্যবহার করুন
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic Symbol P&L
+### উদাহরণ ১: Basic Symbol P&L
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -111,7 +111,7 @@ async def symbol_profit():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get profit for EURUSD
+    # EURUSD-এর profit নিন
     eurusd_profit = await sugar.get_profit_by_symbol("EURUSD")
 
     if eurusd_profit > 0:
@@ -119,10 +119,10 @@ async def symbol_profit():
     elif eurusd_profit < 0:
         print(f"EURUSD loss: ${abs(eurusd_profit):.2f}")
     else:
-        print("EURUSD breakeven or no positions")
+        print("EURUSD breakeven-এ আছে অথবা কোনো position নেই")
 ```
 
-### Example 2: Compare Symbol Performance
+### উদাহরণ ২: Compare Symbol Performance
 
 ```python
 async def compare_symbols():
@@ -138,7 +138,7 @@ async def compare_symbols():
 
     symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
-    print("Symbol Performance:")
+    print("symbol অনুযায়ী ফলাফল:")
     for symbol in symbols:
         profit = await sugar.get_profit_by_symbol(symbol)
 
@@ -146,10 +146,10 @@ async def compare_symbols():
             status = "profit" if profit > 0 else "loss"
             print(f"  {symbol}: ${profit:+.2f} ({status})")
         else:
-            print(f"  {symbol}: no positions")
+            print(f"  {symbol}: কোনো position নেই")
 ```
 
-### Example 3: Symbol-Specific Stop Loss
+### উদাহরণ ৩: Symbol-Specific Stop Loss
 
 ```python
 import asyncio
@@ -168,10 +168,10 @@ async def symbol_stop_loss():
     symbol = "EURUSD"
     max_loss = -50.0  # Close EURUSD if loss exceeds $50
 
-    # Open EURUSD positions
+    # EURUSD position খুলুন
     await sugar.buy_market(symbol, volume=0.1)
 
-    print(f"Monitoring {symbol} for max loss ${max_loss}...")
+    print(f"সর্বোচ্চ loss ${max_loss} সীমার জন্য {symbol} পর্যবেক্ষণ করা হচ্ছে...")
 
     while True:
         profit = await sugar.get_profit_by_symbol(symbol)
@@ -179,11 +179,11 @@ async def symbol_stop_loss():
         print(f"{symbol} P&L: ${profit:.2f}")
 
         if profit <= max_loss:
-            print(f"Max loss reached, closing all {symbol} positions")
+            print(f"সর্বোচ্চ loss-এর সীমায় পৌঁছেছে, {symbol}-এর সব position বন্ধ করা হচ্ছে")
 
-            # Close all symbol positions
+            # সব বন্ধ করুন symbol positions
             closed = await sugar.close_all_positions(symbol=symbol)
-            print(f"Closed {closed} {symbol} positions")
+            print(f"{symbol}-এর {closed}টি position বন্ধ হয়েছে")
             break
 
         await asyncio.sleep(5)
@@ -191,70 +191,70 @@ async def symbol_stop_loss():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Case-sensitive symbol**
+**সাধারণ ভুল ১: Case-sensitive symbol**
 ```python
-# ERROR: Symbol case matters
+# ERROR: symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর গুরুত্বপূর্ণ
 profit = await sugar.get_profit_by_symbol("eurusd")
-# Returns 0.0 if positions are "EURUSD"
+# position-এর symbol "EURUSD" হলে 0.0 ফেরত দেয়
 ```
 
-**Solution:** Use uppercase symbols
+**সমাধান:** symbol বড় হাতের অক্ষরে লিখুন
 ```python
 profit = await sugar.get_profit_by_symbol("EURUSD")
 ```
 
-**Pitfall 2: Expecting None instead of 0**
+**সাধারণ ভুল ২: Expecting None instead of 0**
 ```python
-# Returns 0.0 if no positions, not None
+# position না থাকলে 0.0 ফেরত দেয়, not None
 profit = await sugar.get_profit_by_symbol("EURUSD")
 
 if profit:  # 0.0 is falsy
-    print("Have profit/loss")
+    print("Profit/loss আছে")
 ```
 
-**Solution:** Compare explicitly
+**সমাধান:** Compare explicitly
 ```python
 profit = await sugar.get_profit_by_symbol("EURUSD")
 
 if profit != 0.0:
     print(f"EURUSD P&L: ${profit:.2f}")
 else:
-    print("EURUSD flat or no positions")
+    print("EURUSD-এ position নেই অথবা net অবস্থান শূন্য")
 ```
 
-**Pitfall 3: Not checking if positions exist**
+**সাধারণ ভুল ৩: position আছে কি না পরীক্ষা না করা**
 ```python
-# Getting profit for symbol without positions
+# কোনো position নেই এমন symbol-এর profit নেওয়া
 profit = await sugar.get_profit_by_symbol("XAUUSD")
-# Returns 0.0, can't distinguish between:
+# 0.0 ফেরত দেয়; এতে এই দুটির মধ্যে পার্থক্য বোঝা যায় না:
 # 1. No positions
 # 2. Positions at breakeven
 ```
 
-**Solution:** Check position count first
+**সমাধান:** Check position count first
 ```python
 count = await sugar.count_open_positions("XAUUSD")
 
 if count > 0:
     profit = await sugar.get_profit_by_symbol("XAUUSD")
-    print(f"XAUUSD {count} positions: ${profit:.2f}")
+    print(f"XAUUSD-এর {count}টি position: ${profit:.2f}")
 else:
-    print("No XAUUSD positions")
+    print("XAUUSD-এ কোনো position নেই")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Find best/worst performing symbol**
+**পরামর্শ ১: Find best/worst performing symbol**
 ```python
-# Get all traded symbols
+# যেসব symbol-এ trade হয়েছে সেগুলো নিন
 all_positions = await sugar.get_open_positions()
 symbols = set(p.symbol for p in all_positions)
 
-# Find best performer
+# সবচেয়ে ভালো ফল করা symbol খুঁজুন
 profits = {}
 for symbol in symbols:
     profits[symbol] = await sugar.get_profit_by_symbol(symbol)
@@ -266,7 +266,7 @@ print(f"Best: {best_symbol} (${profits[best_symbol]:.2f})")
 print(f"Worst: {worst_symbol} (${profits[worst_symbol]:.2f})")
 ```
 
-**Tip 2: Symbol exposure with P&L**
+**পরামর্শ ২: Symbol exposure with P&L**
 ```python
 async def symbol_exposure(sugar, symbol):
     """Get complete symbol exposure info."""
@@ -283,13 +283,13 @@ async def symbol_exposure(sugar, symbol):
         "profit": profit
     }
 
-# Usage
+# ব্যবহার
 exposure = await symbol_exposure(sugar, "EURUSD")
 print(f"{exposure['symbol']}: {exposure['count']} pos, "
       f"{exposure['volume']} lots, ${exposure['profit']:.2f}")
 ```
 
-**Tip 3: Close symbol if unprofitable**
+**পরামর্শ ৩: Close symbol if unprofitable**
 ```python
 async def close_losing_symbols(sugar, max_loss=-20.0):
     """Close positions for symbols with loss > threshold."""
@@ -301,14 +301,14 @@ async def close_losing_symbols(sugar, max_loss=-20.0):
 
         if profit < max_loss:
             closed = await sugar.close_all_positions(symbol=symbol)
-            print(f"Closed {closed} {symbol} positions (loss: ${profit:.2f})")
+            print(f"{symbol}-এর {closed}টি position বন্ধ হয়েছে (loss: ${profit:.2f})")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_total_profit](get_total_profit.md) - Total profit all symbols
-- [get_positions_by_symbol](get_positions_by_symbol.md) - Get symbol positions
-- [count_open_positions](count_open_positions.md) - Count by symbol
-- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - Close all for symbol
+- [get_total_profit](get_total_profit.md) - সব symbol-এর মোট profit
+- [get_positions_by_symbol](get_positions_by_symbol.md) - symbol-এর position পান
+- [count_open_positions](count_open_positions.md) - symbol অনুযায়ী গুনুন
+- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - সব বন্ধ করুন for symbol

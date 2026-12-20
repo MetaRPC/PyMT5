@@ -1,16 +1,16 @@
-# Get Account Equity (`get_equity`)
+# অ্যাকাউন্টের Equity দেখুন (`get_equity`)
 
-> **Sugar method:** Returns current equity (balance + floating P/L) in one line.
+> **Sugar method:** এক call-এ বর্তমান equity (balance + floating P/L) ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_equity()`
-* **Returns:** Current equity as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** বর্তমান equity `float` হিসেবে
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_equity(self) -> float
@@ -18,27 +18,27 @@ async def get_equity(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| *None* | - | No parameters required |
+| *None* | - | কোনো parameter লাগে না |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `equity` | `float` | Current equity (balance + floating profit) |
+| `equity` | `float` | বর্তমান equity (balance + floating profit) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-* **What it is:** Current account value including open positions' floating profit/loss.
-* **Why you need it:** Real-time account worth, margin level calculations, risk management.
-* **Formula:** Equity = Balance + Floating Profit - Floating Loss
+* **এটি কী:** খোলা position-এর floating profit/loss-সহ account-এর বর্তমান value।
+* **কেন দরকার:** account-এর real-time value জানা, margin level হিসাব এবং risk management-এর জন্য।
+* **সূত্র:** Equity = Balance + Floating Profit - Floating Loss
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_equity()
@@ -51,67 +51,67 @@ AccountHelperService.AccountSummary()
     ↓ MT5 Terminal
 ```
 
-**What happens:**
+**যা ঘটে:**
 
-1. **Sugar Layer:** Simple async method extracts equity field
-2. **Service Layer:** Returns AccountSummary dataclass
-3. **Account Layer:** gRPC call to terminal
-4. **Result:** Balance + all open positions P/L
+1. **Sugar Layer:** সাধারণ async method-টি equity field বের করে
+2. **Service Layer:** AccountSummary dataclass ফেরত দেয়
+3. **Account Layer:** terminal-এ gRPC call করে
+4. **Result:** Balance-এর সঙ্গে সব খোলা position-এর P/L যোগ হয়
 
-**Related files:**
+**সংশ্লিষ্ট file:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:396`
 - Service: `src/pymt5/mt5_service.py:254`
-- Account: `package/MetaRpcMT5/helpers/mt5_account.py:540`
+- অ্যাকাউন্ট: `package/MetaRpcMT5/helpers/mt5_account.py:540`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Risk management** - Calculate margin level and available funds
+**Risk management** - margin level ও উপলভ্য অর্থ হিসাব করতে
 
-**Position monitoring** - Track real-time account value
+**Position monitoring** - account-এর real-time value পর্যবেক্ষণ করতে
 
-**Stop-out prevention** - Monitor equity to avoid margin calls
+**Stop-out prevention** - margin call এড়াতে equity পর্যবেক্ষণ করতে
 
-**Performance tracking** - See total account value including open trades
+**Performance tracking** - খোলা trade-সহ account-এর মোট value দেখতে
 
-**Before trading** - Verify sufficient equity for new positions
+**Before trading** - নতুন position খোলার মতো equity আছে কি না যাচাই করতে
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Basic usage
+### ১) সাধারণ ব্যবহার
 
 ```python
 equity = await sugar.get_equity()
-print(f"Equity: ${equity:.2f}")
-# Output: Equity: $10250.50
+print(f"ইকুইটি: ${equity:.2f}")
+# Output: ইকুইটি: $10250.50
 ```
 
 ---
 
-### 2) Compare balance vs equity
+### ২) balance ও equity-র তুলনা
 
 ```python
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 floating_pl = equity - balance
 
-print(f"Balance:      ${balance:.2f}")
-print(f"Equity:       ${equity:.2f}")
+print(f"ব্যালেন্স:      ${balance:.2f}")
+print(f"ইকুইটি:       ${equity:.2f}")
 print(f"Floating P/L: ${floating_pl:+.2f}")
 
 # Output:
-# Balance:      $10000.00
-# Equity:       $10250.50
+# ব্যালেন্স:      $10000.00
+# ইকুইটি:       $10250.50
 # Floating P/L: +$250.50
 ```
 
 ---
 
-### 3) Monitor margin level
+### ৩) margin level পর্যবেক্ষণ
 
 ```python
 equity = await sugar.get_equity()
@@ -119,86 +119,86 @@ margin = await sugar.get_margin()
 
 if margin > 0:
     margin_level = (equity / margin) * 100
-    print(f"Equity:        ${equity:.2f}")
-    print(f"Margin:        ${margin:.2f}")
+    print(f"ইকুইটি:        ${equity:.2f}")
+    print(f"মার্জিন:        ${margin:.2f}")
     print(f"Margin Level:  {margin_level:.2f}%")
 
     if margin_level < 100:
-        print("WARNING: Low margin level!")
+        print("সতর্কতা: margin level কম!")
 ```
 
 ---
 
-## Related Methods
+## সংশ্লিষ্ট method
 
-**Account value methods:**
+**Account value-সংক্রান্ত method:**
 
-* `get_balance()` - Balance without open positions
-* `get_floating_profit()` - Only the P/L from open positions
-* `get_margin()` - Used margin
-* `get_margin_level()` - Margin level percentage
-* `get_account_info()` - All account data at once
+* `get_balance()` - খোলা position-এর profit/loss বাদে balance
+* `get_floating_profit()` — শুধু খোলা position-এর P/L
+* `get_margin()` — ব্যবহৃত margin
+* `get_margin_level()` - margin level-এর শতকরা হার
+* `get_account_info()` — একবারে account-এর সব data
 
-**Key difference:**
+**মূল পার্থক্য:**
 ```python
-# Balance: What you started with + closed trades
+# ব্যালেন্স: শুরুতে থাকা অর্থ + বন্ধ করা trade-এর ফল
 balance = await sugar.get_balance()
 
-# Equity: Balance + floating P/L (reality check)
+# ইকুইটি: Balance + floating P/L (account-এর বর্তমান চিত্র)
 equity = await sugar.get_equity()
 
-# The difference is your open positions P/L
+# দুইটির পার্থক্যই খোলা position-গুলোর P/L
 floating = equity - balance
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Using balance instead of equity for margin checks
+### ১) margin check-এ equity-র বদলে balance ব্যবহার
 
 ```python
-# WRONG - balance doesn't reflect open positions
+# ভুল: খোলা position-এর ফল balance-এ দেখা যায় না
 balance = await sugar.get_balance()
 if balance < 1000:
-    print("Low funds")  # Might be wrong!
+    print("অর্থ অপর্যাপ্ত")  # ভুল হতে পারে!
 
-# CORRECT - equity shows real account value
+# সঠিক: account-এর প্রকৃত value equity-তে দেখা যায়
 equity = await sugar.get_equity()
 if equity < 1000:
-    print("Low funds")  # Accurate check
+    print("অর্থ অপর্যাপ্ত")  # সঠিক যাচাই
 ```
 
-### 2) Not considering floating losses
+### ২) floating loss বিবেচনায় না নেওয়া
 
 ```python
-# WRONG - only checking balance
+# ভুল: শুধু balance পরীক্ষা করা হচ্ছে
 balance = await sugar.get_balance()
-print(f"I have ${balance:.2f}")  # Misleading if positions are losing
+print(f"আমার কাছে ${balance:.2f} আছে")  # position লোকসানে থাকলে বিভ্রান্তিকর
 
-# CORRECT - check equity for reality
+# সঠিক: প্রকৃত অবস্থা জানতে equity পরীক্ষা করুন
 equity = await sugar.get_equity()
-print(f"Real value: ${equity:.2f}")  # Shows true situation
+print(f"প্রকৃত value: ${equity:.2f}")  # প্রকৃত অবস্থা দেখায়
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **Equity is reality** - Always use equity for current account worth
+1. **Equity is reality** - account-এর বর্তমান value জানতে সব সময় equity ব্যবহার করুন
 
-2. **Margin level formula** - (Equity / Margin) * 100
+2. **Margin level-এর সূত্র** - (Equity / Margin) * 100
 
-3. **Stop-out watch** - Brokers close positions when margin level drops below threshold (typically 20-50%)
+৩. **Stop-out নজরে রাখুন** — margin level নির্ধারিত সীমার নিচে নামলে broker position বন্ধ করে দিতে পারে (সাধারণত ২০–৫০%)
 
-4. **Use get_account_info()** - Get equity, balance, margin all at once
+4. **`get_account_info()` ব্যবহার করুন** - একবারে equity, balance ও margin নিন
 
-5. **Track equity changes** - Monitor equity over time to measure performance
+5. **Track equity changes** - performance বুঝতে সময়ের সঙ্গে equity-র পরিবর্তন দেখুন
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_balance](get_balance.md) - Get current account balance
-- [get_floating_profit](get_floating_profit.md) - Get current floating profit/loss
-- [get_margin_level](get_margin_level.md) - Get margin level percentage
+- [get_balance](get_balance.md) — account-এর বর্তমান balance নিন
+- [get_floating_profit](get_floating_profit.md) - বর্তমান floating profit/loss দেখুন
+- [get_margin_level](get_margin_level.md) - margin level-এর শতকরা হার নিন

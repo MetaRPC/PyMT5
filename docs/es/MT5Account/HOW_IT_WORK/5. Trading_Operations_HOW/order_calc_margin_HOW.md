@@ -67,7 +67,7 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
         result = await account.order_calc_margin(request)
 
         margin_percent = (result.margin / summary.account_balance) * 100
-        status = "[OK]" if margin_percent <= risk_percent else "[SUPERADO]"
+        status = "[OK]" if margin_percent <= risk_percent else "[OVER]"
 
         print(f"{volume:<10.2f} ${result.margin:>12,.2f} {margin_percent:>13.2f}% {status}")
 ```
@@ -84,7 +84,10 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
 summary = await account.account_summary()
 ```
 
-En este paso se obtiene el balance actual de la cuenta y se utiliza como base para calcular el riesgo.
+En este paso:
+
+* se obtiene el balance actual de la cuenta;
+* se utiliza como base para calcular el riesgo.
 
 Es un dato de origen y no realiza ninguna operación de trading.
 
@@ -133,7 +136,11 @@ La solicitud describe una operación prevista, no una operación real.
 result = await account.order_calc_margin(request)
 ```
 
-En este paso, el servidor calcula el margen teniendo en cuenta la configuración de la cuenta, el símbolo y el tipo de orden. Se devuelve un único número: `result.margin`.
+En este paso:
+
+* el servidor calcula el margen;
+* se tienen en cuenta la configuración de la cuenta, el símbolo y el tipo de orden;
+* se devuelve un único número: `result.margin`.
 
 Durante este proceso no cambia el estado de la cuenta.
 
@@ -145,7 +152,10 @@ Durante este proceso no cambia el estado de la cuenta.
 margin_percent = (result.margin / summary.account_balance) * 100
 ```
 
-Aquí, el código de la aplicación compara el margen calculado con el riesgo admisible y decide si acepta ese volumen.
+Aquí, el código de la aplicación:
+
+* compara el margen calculado con el riesgo admisible;
+* decide si acepta ese volumen.
 
 La API no interviene en esta decisión.
 
@@ -153,9 +163,20 @@ La API no interviene en esta decisión.
 
 ## Responsabilidad del método de bajo nivel
 
-**`order_calc_margin()`** calcula el margen en el servidor, pero no abre operaciones ni afecta a la cuenta.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación define el riesgo, elige los volúmenes, interpreta el resultado y toma las decisiones de trading.
+**`order_calc_margin()`**:
+
+* calcula el margen en el servidor;
+* no abre operaciones;
+* no afecta a la cuenta.
+
+**Código de la aplicación:**
+
+* define el riesgo;
+* elige los volúmenes;
+* interpreta el resultado;
+* toma las decisiones de trading.
 
 ---
 

@@ -1,16 +1,16 @@
-# Get Account Balance (`get_balance`)
+# অ্যাকাউন্টের Balance দেখুন (`get_balance`)
 
-> **Sugar method:** Returns current account balance in one line.
+> **Sugar method:** এক লাইনে account-এর বর্তমান balance ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_balance()`
-* **Returns:** Current balance as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** বর্তমান balance `float` হিসেবে
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_balance(self) -> float
@@ -18,29 +18,29 @@ async def get_balance(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| *None* | - | No parameters required |
+| *None* | - | কোনো parameter লাগে না |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `balance` | `float` | Current account balance |
+| `balance` | `float` | account-এর বর্তমান balance |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-* **What it is:** Gets your account balance - the money you have before considering open positions.
-* **Why you need it:** Check available funds, calculate risk amounts, validate before trading.
-* **Sanity check:** Balance <= Equity (equity includes floating P/L).
+* **এটি কী:** খোলা position-এর ফল হিসাব করার আগের account balance—আপনার account-এ থাকা অর্থ।
+* **কেন দরকার:** উপলভ্য অর্থ পরীক্ষা, risk-এর অঙ্ক হিসাব এবং trade-এর আগে যাচাই করতে।
+* **সহজ যাচাই:** Balance <= Equity (equity-তে floating P/L-ও অন্তর্ভুক্ত)।
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
-This method demonstrates the three-tier architecture in action:
+এই method-এ three-tier architecture-এর কাজ দেখানো হয়েছে:
 
 ```
 MT5Sugar.get_balance()
@@ -53,62 +53,62 @@ AccountHelperService.AccountSummary()
     ↓ MT5 Terminal
 ```
 
-**What happens:**
+**যা ঘটে:**
 
-1. **Sugar Layer:** Simple async method with no parameters
-2. **Service Layer:** Calls `account_summary()` and extracts `balance` field from AccountSummary dataclass
-3. **Account Layer:** Makes gRPC call to MT5 terminal, returns protobuf Data object
-4. **Result:** Clean float value ready to use
+1. **Sugar Layer:** parameter-ছাড়া সাধারণ async method
+২. **Service Layer:** `account_summary()` call করে `AccountSummary` dataclass থেকে `balance` field বের করে
+৩. **Account Layer:** MT5 terminal-এ gRPC call করে protobuf Data object ফেরত দেয়
+4. **Result:** ব্যবহার-উপযোগী সরাসরি float value
 
-**Related files:**
+**সংশ্লিষ্ট file:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:386`
 - Service: `src/pymt5/mt5_service.py:254`
-- Account: `package/MetaRpcMT5/helpers/mt5_account.py:540`
+- অ্যাকাউন্ট: `package/MetaRpcMT5/helpers/mt5_account.py:540`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Before trading** - Check if you have enough funds
+**Trade-এর আগে** — যথেষ্ট অর্থ আছে কি না পরীক্ষা
 
-**Risk calculation** - Calculate position size based on balance
+**Risk হিসাব** — balance অনুযায়ী position size হিসাব
 
-**Monitoring** - Track account value
+**পর্যবেক্ষণ** — account value track
 
-**Reporting** - Generate account reports
+**Report** — account report তৈরি
 
-**Validation** - Ensure sufficient funds for trading
+**যাচাই** — trading-এর জন্য যথেষ্ট অর্থ নিশ্চিত
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Basic usage
+### ১) সাধারণ ব্যবহার
 
 ```python
 balance = await sugar.get_balance()
-print(f"Balance: ${balance:.2f}")
-# Output: Balance: $10000.00
+print(f"ব্যালেন্স: ${balance:.2f}")
+# Output: ব্যালেন্স: $10000.00
 ```
 
 ---
 
-### 2) Check before trading
+### ২) trade-এর আগে পরীক্ষা
 
 ```python
 balance = await sugar.get_balance()
 
 if balance < 1000:
-    print("Insufficient balance for trading")
+    print("trade করার জন্য ব্যালেন্স যথেষ্ট নয়")
     return
 
-print("Balance sufficient - proceeding with trade")
+print("ব্যালেন্স যথেষ্ট—trade চালানো হচ্ছে")
 ```
 
 ---
 
-### 3) Calculate risk amount
+### ৩) risk-এর অঙ্ক হিসাব
 
 ```python
 balance = await sugar.get_balance()
@@ -116,75 +116,75 @@ risk_percent = 2.0
 
 risk_amount = balance * risk_percent / 100.0
 
-print(f"Balance:     ${balance:.2f}")
-print(f"Risk (2%):   ${risk_amount:.2f}")
+print(f"ব্যালেন্স:     ${balance:.2f}")
+print(f"ঝুঁকি (২%):   ${risk_amount:.2f}")
 
-# Better: use calculate_position_size()
+# আরও ভালো: calculate_position_size() ব্যবহার করুন
 lot_size = await sugar.calculate_position_size("EURUSD", risk_percent, 50)
 print(f"Lot size:    {lot_size:.2f}")
 ```
 
 ---
 
-## Related Methods
+## সংশ্লিষ্ট method
 
-**Other balance methods:**
+**Balance-সংক্রান্ত অন্যান্য method:**
 
-* `get_equity()` - Balance + floating P/L
-* `get_margin()` - Used margin
-* `get_free_margin()` - Available margin for trading
-* `get_floating_profit()` - Current floating profit/loss
-* `get_account_info()` - Get all account data at once
+* `get_equity()` — balance + floating P/L
+* `get_margin()` — ব্যবহৃত margin
+* `get_free_margin()` — trading-এর জন্য উপলভ্য margin
+* `get_floating_profit()` — বর্তমান floating profit/loss
+* `get_account_info()` — একবারে account-এর সব data নিন
 
-**Recommended pattern:**
+**প্রস্তাবিত পদ্ধতি:**
 
 ```python
-# Instead of calling get_balance, get_equity, etc separately:
+# get_balance, get_equity ইত্যাদি আলাদা call না করে:
 account_info = await sugar.get_account_info()
-# Now you have: balance, equity, margin, free_margin, profit, etc.
+# এখন balance, equity, margin, free_margin, profit ইত্যাদি একসঙ্গে আছে
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Confusing Balance vs Equity
+### ১) Balance ও Equity গুলিয়ে ফেলা
 
 ```python
-# WRONG - using Balance when you need Equity
+# ভুল: Equity দরকার, অথচ Balance ব্যবহার করা হচ্ছে
 balance = await sugar.get_balance()  # Doesn't include open positions!
 
-# CORRECT - use Equity for total account value
+# সঠিক: account-এর মোট value জানতে Equity ব্যবহার করুন
 equity = await sugar.get_equity()  # Includes floating P/L
 ```
 
-### 2) Not using await
+### ২) await ব্যবহার না করা
 
 ```python
-# WRONG - forgetting await
+# ভুল: await দিতে ভুলে যাওয়া
 balance = sugar.get_balance()  # Returns coroutine, not float!
 
-# CORRECT - always await async methods
+# সঠিক: async method-এ সব সময় await দিন
 balance = await sugar.get_balance()
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **Use get_account_info()** - More efficient than calling multiple methods
+১. **`get_account_info()` ব্যবহার করুন** — একাধিক method call করার চেয়ে কার্যকর
 
-2. **Balance for risk calculation** - Use balance (not equity) for position sizing
+২. **Risk হিসাবের জন্য balance** — position size নির্ধারণে equity-এর বদলে balance ব্যবহার করুন
 
-3. **Check before trading** - Always verify sufficient balance
+৩. **trade-এর আগে পরীক্ষা করুন** — যথেষ্ট balance আছে কি না সব সময় যাচাই করুন
 
-4. **Track changes** - Monitor balance to measure performance
+৪. **পরিবর্তন track করুন** — performance মাপতে balance পর্যবেক্ষণ করুন
 
-5. **Equity is reality** - Balance is historical, Equity is current
+৫. **Equity-ই বর্তমান চিত্র** — balance অতীতের, equity বর্তমানের
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
-- [get_account_info](get_account_info.md) - Get all account data at once
+- [get_equity](get_equity.md) — equity নিন (balance + floating P/L)
+- [get_account_info](get_account_info.md) — একবারে account-এর সব data নিন

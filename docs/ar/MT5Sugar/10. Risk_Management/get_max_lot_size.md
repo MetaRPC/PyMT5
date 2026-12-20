@@ -122,17 +122,17 @@ async def check_max_lots():
 
     symbols = ["EURUSD", "XAUUSD", "BTCUSD"]
 
-    print("الحد الأقصى لأحجام اللوت:")
+    print("الحد الأقصى لأحجام الlots:")
 
     for symbol in symbols:
         max_lots = await sugar.get_max_lot_size(symbol)
-        print(f"  {symbol}: {max_lots} لوت")
+        print(f"  {symbol}: {max_lots} lots")
 
 # الناتج:
-# الحد الأقصى لأحجام اللوت:
-#   EURUSD: 100.0 لوت
-#   XAUUSD: 50.0 لوت
-#   BTCUSD: 10.0 لوت
+# الحد الأقصى لأحجام الlots:
+#   EURUSD: 100.0 lots
+#   XAUUSD: 50.0 lots
+#   BTCUSD: 10.0 lots
 ```
 
 ### المثال 2: التحقق من الحجم قبل التداول
@@ -156,18 +156,18 @@ async def safe_trade():
     max_volume = await sugar.get_max_lot_size(symbol)
 
     if desired_volume > max_volume:
-        print(f"خطأ: يتجاوز الحجم {desired_volume} لوت الحد الأقصى البالغ {max_volume}")
+        print(f"خطأ: يتجاوز الحجم {desired_volume} lots الحد الأقصى البالغ {max_volume}")
         print(f"جارٍ الخفض إلى الحد الأقصى: {max_volume}")
         desired_volume = max_volume
 
     # أصبح التداول آمنًا الآن
     ticket = await sugar.buy_market(symbol, volume=desired_volume)
-    print(f"تم إرسال الأمر: {ticket} ({desired_volume} لوت)")
+    print(f"تم إرسال الأمر: {ticket} ({desired_volume} lots)")
 
 # الناتج:
-# خطأ: الحجم 150.0 لوت يتجاوز الحد الأقصى البالغ 100.0
+# خطأ: الحجم 150.0 lots يتجاوز الحد الأقصى البالغ 100.0
 # جارٍ الخفض إلى الحد الأقصى: 100.0
-# تم إرسال الأمر: 123456789 (100.0 لوت)
+# تم إرسال الأمر: 123456789 (100.0 lots)
 ```
 
 ### المثال 3: حصر الحجم المحسوب ضمن النطاق
@@ -193,7 +193,7 @@ async def calculate_and_clamp():
         sl_pips=10  # وقف خسارة ضيق
     )
 
-    print(f"الحجم المحسوب: {calculated_volume} لوت")
+    print(f"الحجم المحسوب: {calculated_volume} lots")
 
     # اجلب الحدود
     info = await sugar.get_symbol_info(symbol)
@@ -203,15 +203,15 @@ async def calculate_and_clamp():
     final_volume = max(info.volume_min, min(calculated_volume, max_volume))
 
     if final_volume != calculated_volume:
-        print(f"تم حصر الحجم عند: {final_volume} لوت")
+        print(f"تم حصر الحجم عند: {final_volume} lots")
 
     # تداول باستخدام حجم آمن
     ticket = await sugar.buy_market(symbol, volume=final_volume)
     print(f"تم إرسال الأمر: {ticket}")
 
 # الناتج:
-# الحجم المحسوب: 200.0 لوت
-# تم حصر الحجم عند: 100.0 لوت
+# الحجم المحسوب: 200.0 lots
+# تم حصر الحجم عند: 100.0 lots
 # تم إرسال الأمر: 123456789
 ```
 

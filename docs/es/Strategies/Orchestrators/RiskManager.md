@@ -34,6 +34,7 @@ El constructor recibe `service` y un objeto opcional `RiskLimits`:
 RiskManagerOrchestrator(service, limits: RiskLimits | None = None)
 ```
 
+
 Campos de `RiskLimits`:
 
 | Campo | Tipo | Predeterminado | Descripción |
@@ -62,6 +63,7 @@ cd examples
 python main.py risk          # también: riskmanager o la opción [14] del menú
 ```
 
+
 ## Uso mínimo
 
 ```python
@@ -86,6 +88,7 @@ async def main():
 
 asyncio.run(main())
 ```
+
 
 ## Métodos de la API utilizados
 

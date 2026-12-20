@@ -1,16 +1,16 @@
-## symbol_info_string — How it works (SYMBOL_PATH)
+## symbol_info_string — এটি কীভাবে কাজ করে (SYMBOL_PATH)
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `symbol_info_string()` to retrieve a string property of a symbol and parse it at the application code level.
+এই উদাহরণে low-level asynchronous method `symbol_info_string()` দিয়ে symbol-এর string property নিয়ে application code-এ parse করা দেখানো হয়েছে।
 
-The example uses the `SYMBOL_PATH` property, which describes the symbol's location in the MetaTrader terminal's Market Watch hierarchy.
+এখানে `SYMBOL_PATH` property ব্যবহার করা হয়েছে। এটি MetaTrader terminal-এর Market Watch hierarchy-তে symbol-টির অবস্থান জানায়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_info_string(
@@ -21,16 +21,16 @@ async def symbol_info_string(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* `symbol` — trading symbol name
-* `property` specifies which string property of the symbol to retrieve
-* The method returns an object containing the string property value
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `symbol` — trading symbol-এর নাম।
+* `property` দিয়ে symbol-এর কোন string property আনতে হবে তা নির্দিষ্ট হয়।
+* method-টি string property-এর value-সহ object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Retrieving and parsing symbol path
+## 🧩 কোডের উদাহরণ — symbol path নেওয়া ও parse করা
 
 ```python
 result = await account.symbol_info_string(
@@ -41,19 +41,19 @@ result = await account.symbol_info_string(
 path = result.value
 folders = path.split("\\")
 
-print(f"Symbol Path: {path}")
-print(f"Hierarchy: {' > '.join(folders)}")
+print(f"symbol path: {path}")
+print(f"hierarchy: {' > '.join(folders)}")
 ```
 
-In this example, the `symbol_info_string()` method is used to retrieve the symbol path, after which the string is parsed into separate levels.
+এই উদাহরণে `symbol_info_string()` দিয়ে symbol path নেওয়া হয়, তারপর string-টিকে আলাদা স্তরে parse করা হয়।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Requesting Symbol String Property
+### 1️⃣ Symbol-এর string property চাওয়া
 
 ```python
 result = await account.symbol_info_string(
@@ -62,101 +62,101 @@ result = await account.symbol_info_string(
 )
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous call is performed
-* the symbol name and string property type are passed to the terminal
-* a response object is returned
+* একটি asynchronous call করা হয়;
+* symbol-এর নাম ও string property type terminal-এ পাঠানো হয়;
+* response object ফেরত আসে।
 
-The method itself does not interpret the value — it only returns the string associated with the symbol.
+method-টি নিজে value-টির অর্থ ব্যাখ্যা করে না—শুধু symbol-এর সঙ্গে যুক্ত string ফেরত দেয়।
 
 ---
 
-### 2️⃣ Extracting Value
+### 2️⃣ Value বের করা
 
 ```python
 path = result.value
 ```
 
-Here:
+এখানে:
 
-* `result.value` — regular Python string
-* example value:
+* `result.value` — সাধারণ Python string;
+* উদাহরণের value:
 
 ```
 Forex\\Majors\\EURUSD
 ```
 
-After this line, the API work is complete, only the local value is used further.
+এই line-এর পর API-সংক্রান্ত কাজ শেষ; এরপর শুধু local value ব্যবহার করা হয়।
 
 ---
 
-### 3️⃣ Parsing String into Levels
+### 3️⃣ String-কে স্তরে ভাগ করা
 
 ```python
 folders = path.split("\\")
 ```
 
-The level separator is the `\\` character.
+স্তরগুলোর বিভাজক হলো `\\` character।
 
-The result is a list of strings:
+ফলাফলটি string-এর একটি list:
 
 ```python
 ["Forex", "Majors", "EURUSD"]
 ```
 
-String parsing is performed entirely on the user code side.
+string parse করার কাজ সম্পূর্ণ user code-এ হয়।
 
 ---
 
-### 4️⃣ Human-Readable Representation
+### 4️⃣ সহজে বোঝার মতো উপস্থাপন
 
 ```python
-print(f"Hierarchy: {' > '.join(folders)}")
+print(f"hierarchy: {' > '.join(folders)}")
 ```
 
-This step is not related to the API.
+এই ধাপটির API-এর সঙ্গে সম্পর্ক নেই।
 
-It is only needed for:
+এটি শুধু নিচের কাজে লাগে:
 
-* visual display of hierarchy
-* debugging
-* interface output
+* hierarchy দৃশ্যমানভাবে দেখাতে;
+* debugging করতে;
+* interface-এ output দেখাতে।
 
 ---
 
-## What SYMBOL_PATH Means
+## SYMBOL_PATH-এর অর্থ কী
 
-`SYMBOL_PATH` is a string description of **where the symbol is located in the Market Watch tree** of the MetaTrader terminal.
+`SYMBOL_PATH` হলো MetaTrader terminal-এর Market Watch tree-তে **symbol-টি কোথায় আছে তার string বিবরণ**।
 
-The last element of the path always corresponds to the symbol itself, while all previous elements are the groups in which it is displayed.
+path-এর শেষ element-টি সব সময় symbol-টিকেই বোঝায়; তার আগের element-গুলো হলো যে group-গুলোর মধ্যে symbol-টি দেখানো হয়।
 
-For example:
+যেমন:
 
 ```
 Forex\\Majors\\EURUSD
 ```
 
-means:
+এর অর্থ:
 
-> the symbol `EURUSD` is located in the `Majors` group, which is in the `Forex` group
-
----
-
-## Important Note
-
-The `SYMBOL_PATH` structure:
-
-* is not standardized
-* may differ between brokers
-* may have different depth
-
-Therefore, the path should be considered as **descriptive metadata**, not as a strict format.
+> `EURUSD` symbol-টি `Forex` group-এর ভেতরের `Majors` group-এ রয়েছে।
 
 ---
 
-## Summary
+## গুরুত্বপূর্ণ নোট
 
-In this example, `symbol_info_string()` is used to retrieve a string property of a symbol and parse it in application code.
+`SYMBOL_PATH`-এর structure:
 
-The method returns the string without interpretation, while all logic for analyzing and using the value is entirely on the user side.
+* standard নির্দিষ্ট নয়;
+* broker-ভেদে আলাদা হতে পারে;
+* স্তরের সংখ্যাও ভিন্ন হতে পারে।
+
+তাই path-কে নির্দিষ্ট format হিসেবে নয়, **বর্ণনামূলক metadata** হিসেবে ধরতে হবে।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে symbol-এর string property পেতে ও application code-এ parse করতে `symbol_info_string()` ব্যবহার করা হয়েছে।
+
+method-টি string-এর ব্যাখ্যা না করেই ফেরত দেয়; value বিশ্লেষণ ও ব্যবহারের সব logic user code-এ থাকে।

@@ -104,10 +104,14 @@ El método no conserva el estado de paginación; el código de la aplicación ge
 data = await account.symbol_params_many(request)
 ```
 
-En este paso se realiza una llamada asíncrona. El servidor devuelve una página de símbolos y la respuesta contiene:
+En este paso:
 
-* la lista de parámetros de los símbolos de la página actual;
-* la cantidad total de símbolos (`symbols_total`).
+* se realiza una llamada asíncrona;
+* el servidor devuelve una página de símbolos;
+* la respuesta contiene:
+
+  * la lista de parámetros de los símbolos de la página actual;
+  * la cantidad total de símbolos (`symbols_total`).
 
 ---
 
@@ -130,16 +134,21 @@ if len(all_symbols) >= data.symbols_total:
     break
 ```
 
-El bucle termina cuando la cantidad de símbolos recopilados alcanza el total.
+El bucle termina cuando:
+
+* la cantidad de símbolos recopilados alcanza el total.
+
+---
 
 También se aplica una comprobación de seguridad adicional:
-
 ```python
 if len(data.symbol_infos) == 0:
     break
+
 ```
 
-Si el servidor devuelve una página vacía, no tiene sentido seguir solicitando páginas.
+* si el servidor devuelve una página vacía;
+* no tiene sentido seguir solicitando páginas.
 
 ---
 
@@ -155,9 +164,21 @@ Después de procesar la página actual, se incrementa el número y continúa el 
 
 ## Responsabilidad del método de bajo nivel
 
-**`symbol_params_many()`** devuelve una página de parámetros de símbolos e informa de la cantidad total, pero no gestiona la paginación ni combina los datos.
+La responsabilidad está claramente delimitada:
 
-**`get_all_symbols()`** gestiona los números de página, acumula los resultados, determina cuándo terminar y construye la lista final.
+**`symbol_params_many()`:**
+
+* devuelve una página de parámetros de símbolos;
+* informa de la cantidad total;
+* no gestiona la paginación;
+* no combina los datos.
+
+**`get_all_symbols()`:**
+
+* gestiona los números de página;
+* acumula los resultados;
+* determina cuándo terminar;
+* construye la lista final.
 
 ---
 

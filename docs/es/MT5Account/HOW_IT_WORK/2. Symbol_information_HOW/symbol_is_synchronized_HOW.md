@@ -90,7 +90,10 @@ Si el valor es `True`, no hace falta hacer nada más.
 await account.symbol_select(symbol, True)
 ```
 
-Si el símbolo aún no está sincronizado, se añade a Observación del mercado (Market Watch), lo que inicia la carga de sus datos.
+Si el símbolo aún no está sincronizado:
+
+* se selecciona de forma explícita (se añade a Observación del mercado);
+* así se inicia la carga de sus datos.
 
 Ten en cuenta que la sincronización no es instantánea.
 
@@ -119,7 +122,10 @@ result = await account.symbol_is_synchronized(symbol)
 if result.synchronized:
 ```
 
-Después de cada pausa se vuelve a comprobar el estado. Si la sincronización ha terminado, la función devuelve `True`.
+Después de cada pausa:
+
+* se vuelve a comprobar el estado;
+* si la sincronización ha terminado, la función devuelve `True`.
 
 ---
 
@@ -130,11 +136,16 @@ print(f"No se pudo sincronizar {symbol} tras {max_retries} intentos")
 return False
 ```
 
-Si el símbolo no se sincroniza después de todos los intentos, se considera que no está disponible y no se continúa trabajando con él.
+Si, después de todos los intentos, el símbolo sigue sin sincronizarse:
+
+* se considera que no está disponible;
+* no se continúa trabajando con él.
 
 ---
 
 ## Responsabilidad del método de bajo nivel
+
+La responsabilidad está claramente delimitada:
 
 **`symbol_is_synchronized()`**:
 

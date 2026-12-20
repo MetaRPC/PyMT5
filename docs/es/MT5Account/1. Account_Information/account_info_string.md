@@ -1,12 +1,12 @@
 # Obtener propiedades de tipo cadena de la cuenta
 
-> **Solicitud:** Obtener una propiedad específica de tipo cadena del terminal **MT5** mediante el identificador de propiedad.
+> **Solicitud:** consultar una propiedad específica de tipo cadena de la cuenta en el terminal **MT5** mediante su identificador.
 
 **Información de la API:**
 
 - **API de bajo nivel:** `MT5Account.account_info_string(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.AccountInformation`
-- **Definición Proto:** `AccountInfoString` (definido en `mt5-term-api-account-information.proto`)
+- **Definición del mensaje Proto:** `AccountInfoString` (definido en `mt5-term-api-account-information.proto`)
 
 ### RPC
 
@@ -17,8 +17,8 @@
 ## 💬 Lo esencial
 
 - **Qué es.** Recupera una propiedad específica de tipo cadena de la cuenta mediante su ID (nombre, servidor, divisa, empresa).
-- **Por qué lo necesitas.** Permite obtener propiedades de texto individuales de la cuenta sin recuperar todos los datos. Es útil para registros y configuración.
-- **Cuándo utilizarlo.** Utiliza `account_summary()` para obtener varias propiedades. Utiliza este método para consultar una sola propiedad.
+- **Por qué lo necesitas.** Permite consultar propiedades de texto concretas de la cuenta sin recuperar todos sus datos. Es útil para llevar registros y configurar la cuenta.
+- **Cuándo utilizarlo.** Utiliza `account_summary()` para consultar varias propiedades y este método cuando solo necesites una.
 
 ---
 
@@ -30,15 +30,14 @@ Utiliza este método para consultar propiedades específicas de tipo cadena de l
 - Obtener el nombre del servidor de trading.
 - Obtener la divisa de la cuenta (USD, EUR, etc.).
 - Obtener el nombre del bróker o de la empresa.
-- Comprobar que la cuenta está conectada al servidor esperado.
-- Registrar los detalles de la cuenta en los logs.
+- Comprobar la conexión con el servidor.
+- Guardar un registro con los datos de la cuenta.
 
 ---
 
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [account_info_string - Cómo funciona](../HOW_IT_WORK/1. Account_information_HOW/account_info_string_HOW.md)**
 
 ---
@@ -83,17 +82,17 @@ message AccountInfoStringData {
 
 | Parámetro | Tipo | Descripción |
 | ------------- | --------------------------------- | ------------------------------------------------------- |
-| `property_id` | `AccountInfoStringPropertyType` (enum) | Identificador de la propiedad que especifica qué propiedad se debe recuperar |
-| `deadline` | `datetime` (opcional) | Plazo límite para la llamada gRPC (fecha y hora UTC) |
+| `property_id` | `AccountInfoStringPropertyType` (enum) | Identificador de la propiedad que se desea consultar |
+| `deadline` | `datetime` (opcional) | Fecha límite para la llamada gRPC (fecha y hora UTC) |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento para cancelar la operación |
 
-**Opciones de plazo:**
+**Opciones para establecer la fecha límite:**
 
 ```python
 from datetime import datetime, timedelta, timezone
 import MetaRpcMT5.mt5_term_api_account_information_pb2 as account_info_pb2
 
-# 1. Con plazo (recomendado)
+# 1. Con fecha límite (recomendado)
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 value = await account.account_info_string(
     property_id=account_info_pb2.AccountInfoStringPropertyType.ACCOUNT_CURRENCY,
@@ -107,7 +106,7 @@ value = await account.account_info_string(
     cancellation_event=cancel_event
 )
 
-# 3. Sin plazo (se aplicará el tiempo de espera predeterminado si está configurado)
+# 3. Sin fecha límite (se aplicará el tiempo de espera predeterminado si está configurado)
 value = await account.account_info_string(
     property_id=account_info_pb2.AccountInfoStringPropertyType.ACCOUNT_CURRENCY
 )
@@ -119,7 +118,7 @@ value = await account.account_info_string(
 
 | Campo | Tipo | Tipo de Python | Descripción |
 | ----------------- | -------- | ----------- | ------------------------------------------------ |
-| `requested_value` | `string` | `str` | Valor de la propiedad solicitada de la cuenta |
+| `requested_value` | `string` | `str` | Valor de la propiedad de la cuenta solicitada |
 
 **Valor de retorno:** El método devuelve directamente un `str` (extraído de `AccountInfoStringData.requested_value`).
 
@@ -130,10 +129,9 @@ value = await account.account_info_string(
 > **Nota:** En el código Python, se recomienda utilizar la ruta completa de la clase enum para garantizar la seguridad de tipos y una mayor claridad.
 >
 > **Recomendado:** `account_info_pb2.AccountInfoStringPropertyType.ACCOUNT_CURRENCY`
->
 > **También válido:** `account_info_pb2.ACCOUNT_CURRENCY` (acceso directo)
 >
-> Recomendamos el **formato completo** para mejorar la compatibilidad con el IDE y evitar confusiones entre diferentes tipos de propiedades.
+> Recomendamos el **formato completo** para que el IDE ofrezca mejor asistencia y evitar confusiones entre los distintos tipos de propiedades.
 
 ### `AccountInfoStringPropertyType`
 
@@ -147,7 +145,6 @@ Definido en `mt5-term-api-account-information.proto`.
 | `ACCOUNT_COMPANY` | 3 | Nombre de la empresa o del bróker de la cuenta |
 
 **Uso en Python:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_information_pb2 as account_info_pb2
 
@@ -162,8 +159,8 @@ property_id = account_info_pb2.ACCOUNT_CURRENCY  # = 2
 
 ## 🧩 Notas y consejos
 
-- **Preferir account_summary:** Para obtener varias propiedades, utiliza `account_summary()` en su lugar y evita múltiples viajes de ida y vuelta al servidor.
-- **Conexión obligatoria:** Debes llamar a `connect_by_host_port()` o `connect_by_server_name()` antes de utilizar este método.
+- **Recomendación:** Si necesitas consultar varias propiedades, utiliza `account_summary()` para reducir el número de llamadas al servidor.
+- **Conexión obligatoria:** Antes de usar este método, debes llamar a `connect_by_host_port()` o `connect_by_server_name()`.
 - **Formato de divisa:** La divisa se devuelve como un código de 3 letras (USD, EUR, GBP, etc.).
 
 ---
@@ -480,7 +477,7 @@ print(f"Operando como: {account_id}")
 # Salida: Operando como: John Doe@MetaQuotes-Demo (MetaQuotes Software Corp.)
 ```
 
-### Validador de divisa
+### Validar la divisa de la cuenta
 
 ```python
 async def validate_account_currency(
@@ -513,7 +510,7 @@ if not await validate_account_currency(account, ["USD", "EUR"]):
     raise ValueError("La divisa de la cuenta no es compatible")
 ```
 
-### Comprobador del entorno del servidor
+### Comprobar el entorno del servidor
 
 ```python
 async def get_environment(account: MT5Account) -> str:
@@ -548,6 +545,6 @@ if env == "PRODUCTION":
 
 ## 📚 Véase también
 
-- [account_summary](./account_summary.md) - Obtener todas las propiedades de la cuenta en una sola llamada (RECOMENDADO).
-- [account_info_double](./account_info_double.md) - Obtener propiedades específicas de tipo double de la cuenta.
-- [account_info_integer](./account_info_integer.md) - Obtener propiedades específicas de tipo integer de la cuenta.
+- [account_summary](./account_summary.md) - Obtener todas las propiedades de la cuenta en una sola llamada (RECOMENDADO)
+- [account_info_double](./account_info_double.md) - Obtener propiedades específicas de tipo double de la cuenta
+- [account_info_integer](./account_info_integer.md) - Obtener propiedades específicas de tipo integer de la cuenta

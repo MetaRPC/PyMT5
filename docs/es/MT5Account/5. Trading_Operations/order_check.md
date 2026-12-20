@@ -36,10 +36,10 @@ Utilízalo para:
 - Estimar los cambios en el balance y el equity.
 - Evitar que las órdenes sean rechazadas.
 
+
 ```python
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 class MT5Account:
     # ...
@@ -64,7 +64,6 @@ class MT5Account:
 message OrderCheckRequest {
   MrpcMqlTradeRequest mql_trade_request = 1;  // Solicitud de trading que se va a validar
 }
-
 
 message MrpcMqlTradeRequest {
   MRPC_ENUM_TRADE_REQUEST_ACTIONS action = 1;  // Tipo de operación de trading
@@ -115,7 +114,7 @@ Devuelve un objeto `OrderCheckData` con los resultados de la validación.
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `returned_code` | `uint32` | Código de retorno (0 = éxito) |
-| `balance_after_deal` | `double` | Balance después de ejecutar la orden |
+| `balance_after_deal` | `double` | Saldo después de ejecutar la orden |
 | `equity_after_deal` | `double` | Equity después de ejecutar la orden |
 | `profit` | `double` | Beneficio o pérdida estimados |
 | `margin` | `double` | Margen requerido |
@@ -141,12 +140,10 @@ Se utiliza en `MrpcMqlTradeRequest` para especificar el tipo de operación de tr
 | `TRADE_ACTION_CLOSE_BY` | 5 | Cerrar mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
 # Acceder a los valores del enum
-
 trade_pb2.TRADE_ACTION_DEAL     # = 0
 trade_pb2.TRADE_ACTION_PENDING  # = 1
 ```
@@ -168,12 +165,10 @@ Se utiliza en `MrpcMqlTradeRequest` para especificar el tipo de orden.
 | `ORDER_TYPE_TF_CLOSE_BY` | 8 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
 # Acceder a los valores del enum
-
 trade_pb2.ORDER_TYPE_TF_BUY         # = 0
 trade_pb2.ORDER_TYPE_TF_SELL        # = 1
 trade_pb2.ORDER_TYPE_TF_BUY_LIMIT   # = 2
@@ -191,12 +186,10 @@ Se utiliza en `MrpcMqlTradeRequest` para especificar el modo de ejecución de la
 | `ORDER_FILLING_BOC` | 3 | Book or Cancel |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
 # Acceder a los valores del enum
-
 trade_pb2.ORDER_FILLING_FOK  # = 0
 trade_pb2.ORDER_FILLING_IOC  # = 1
 ```
@@ -213,12 +206,10 @@ Se utiliza en `MrpcMqlTradeRequest` para especificar la duración de la orden.
 | `ORDER_TIME_SPECIFIED_DAY` | 3 | Válida hasta el día especificado |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
 # Acceder a los valores del enum
-
 trade_pb2.ORDER_TIME_GTC  # = 0
 trade_pb2.ORDER_TIME_DAY  # = 1
 ```
@@ -228,7 +219,6 @@ trade_pb2.ORDER_TIME_DAY  # = 1
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
 **[OrderCheck - Cómo funciona](../HOW_IT_WORK/5. Trading_Operations_HOW/order_check_HOW.md)**
 
 ---
@@ -254,7 +244,6 @@ import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
-
 async def check_order():
     account = MT5Account(
         user=12345,
@@ -278,24 +267,23 @@ async def check_order():
         request.mql_trade_request.deviation = 20
         request.mql_trade_request.type_filling = trade_pb2.ORDER_FILLING_FOK
         request.mql_trade_request.type_time = trade_pb2.ORDER_TIME_GTC
-        request.mql_trade_request.comment = "Comprobar orden"
+        request.mql_trade_request.comment = "Check order"
 
         # Comprobar la validez de la orden
         result = await account.order_check(request)
 
         if result.mql_trade_check_result.returned_code == 0:  # 0 = válida
-            print(f"[VÁLIDA] ¡La orden puede ejecutarse!")
+            print(f"[VALID] ¡La orden puede ejecutarse!")
             print(f"  Margen requerido: ${result.mql_trade_check_result.margin:.2f}")
             print(f"  Margen libre después: ${result.mql_trade_check_result.free_margin:.2f}")
-            print(f"  Balance después: ${result.mql_trade_check_result.balance_after_deal:.2f}")
+            print(f"  Saldo después: ${result.mql_trade_check_result.balance_after_deal:.2f}")
         else:
-            print(f"[NO VÁLIDA] ¡La orden no puede ejecutarse!")
+            print(f"[INVALID] ¡La orden no puede ejecutarse!")
             print(f"  Código: {result.mql_trade_check_result.returned_code}")
             print(f"  Comentario: {result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(check_order())
 ```
@@ -307,7 +295,6 @@ import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def check_and_send():
     account = MT5Account(
@@ -332,41 +319,39 @@ async def check_and_send():
         check_request.mql_trade_request.deviation = 20
         check_request.mql_trade_request.type_filling = trade_pb2.ORDER_FILLING_FOK
         check_request.mql_trade_request.type_time = trade_pb2.ORDER_TIME_GTC
-        check_request.mql_trade_request.comment = "Orden comprobada"
+        check_request.mql_trade_request.comment = "Checked order"
 
         # Primero, comprobar la orden
         check_result = await account.order_check(check_request)
 
         if check_result.mql_trade_check_result.returned_code == 0:
-            print(f"[COMPROBACIÓN SUPERADA] La orden es válida")
+            print(f"[CHECK PASSED] La orden es válida")
             print(f"  Margen: ${check_result.mql_trade_check_result.margin:.2f}")
 
             # Ahora enviar la orden como una orden de mercado.
-            # OrderSendRequest es una estructura plana (sin mql_trade_request)
-            # y se encuentra en trading_helper.
+            # OrderSendRequest es una estructura plana (sin mql_trade_request) y se encuentra en trading_helper.
             send_request = trading_pb2.OrderSendRequest(
                 symbol="EURUSD",
                 operation=trading_pb2.TMT5_ORDER_TYPE_BUY,
                 volume=0.05,
                 price=0.0,
                 slippage=20,
-                comment="Orden comprobada",
+                comment="Checked order",
             )
             send_result = await account.order_send(send_request)
 
             if send_result.returned_code == 10009:
-                print(f"[ÉXITO] ¡Orden ejecutada!")
+                print(f"[SUCCESS] ¡Orden ejecutada!")
                 print(f"  Operación: #{send_result.deal}")
                 print(f"  Precio: {send_result.price}")
             else:
-                print(f"[ERROR] {send_result.returned_code_description}")
+                print(f"[FAILED] {send_result.returned_code_description}")
         else:
-            print(f"[COMPROBACIÓN FALLIDA] No se puede enviar la orden")
+            print(f"[CHECK FAILED] No se puede enviar la orden")
             print(f"  Motivo: {check_result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(check_and_send())
 ```
@@ -377,7 +362,6 @@ asyncio.run(check_and_send())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def check_multiple_volumes():
     account = MT5Account(
@@ -415,12 +399,11 @@ async def check_multiple_volumes():
                       f"Margen: ${result.mql_trade_check_result.margin:>10,.2f}, "
                       f"Libre: ${result.mql_trade_check_result.free_margin:>10,.2f}")
             else:
-                print(f"[ERROR] {volume:>6.2f} lotes - "
+                print(f"[FAIL] {volume:>6.2f} lotes - "
                       f"{result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(check_multiple_volumes())
 ```
@@ -431,7 +414,6 @@ asyncio.run(check_multiple_volumes())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def find_max_volume():
     account = MT5Account(
@@ -472,11 +454,10 @@ async def find_max_volume():
             else:
                 break
 
-        print(f"[RESULTADO] Volumen máximo: {max_volume:.2f} lotes")
+        print(f"[RESULT] Volumen máximo: {max_volume:.2f} lotes")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(find_max_volume())
 ```
@@ -489,7 +470,6 @@ asyncio.run(find_max_volume())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def calculate_margin_usage_percent(volume: float):
     account = MT5Account(
@@ -504,7 +484,7 @@ async def calculate_margin_usage_percent(volume: float):
     )
 
     try:
-        # Obtener el balance actual
+        # Obtener el saldo actual
         summary = await account.account_summary()
         current_balance = summary.account_balance
 
@@ -525,18 +505,17 @@ async def calculate_margin_usage_percent(volume: float):
             margin_required = result.mql_trade_check_result.margin
             margin_use_percent = (margin_required / current_balance) * 100
 
-            print(f"[USO DE MARGEN]")
+            print(f"[MARGIN USAGE]")
             print(f"  Volumen: {volume:.2f} lotes")
-            print(f"  Balance actual: ${current_balance:,.2f}")
+            print(f"  Saldo actual: ${current_balance:,.2f}")
             print(f"  Margen requerido: ${margin_required:,.2f}")
-            print(f"  Uso de margen: {margin_use_percent:.2f}% del balance")
+            print(f"  Uso de margen: {margin_use_percent:.2f}% del saldo")
             print(f"  Margen libre después: ${result.mql_trade_check_result.free_margin:,.2f}")
         else:
             print(f"[ERROR] {result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(calculate_margin_usage_percent(0.10))
 ```
@@ -548,7 +527,6 @@ import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 class OrderValidator:
     def __init__(self, account):
@@ -577,13 +555,12 @@ class OrderValidator:
             return {
                 'success': False,
                 'stage': 'margin_check',
-                'error': 'Margen libre insuficiente (< 30%)'
+                'error': 'Insufficient free margin (< 30%)'
             }
 
-        # Ejecutar la orden. OrderSendRequest es una estructura plana
-        # (sin mql_trade_request) y se encuentra en trading_helper.
-        # Se transfieren los campos validados (los tipos de orden TF y TMT5
-        # comparten los mismos valores numéricos, por lo que order_type -> operation es seguro).
+        # Ejecutar la orden. OrderSendRequest es una estructura plana (sin mql_trade_request) y se encuentra en
+        # trading_helper; asigna los campos validados (los tipos de orden TF y TMT5 comparten los mismos valores
+        # numéricos, así que order_type -> operation es seguro).
         send_request = trading_pb2.OrderSendRequest(
             symbol=trade_request.symbol,
             operation=trade_request.order_type,
@@ -608,7 +585,6 @@ class OrderValidator:
                 'stage': 'execution',
                 'error': send_result.returned_code_description
             }
-
 
 async def main():
     account = MT5Account(
@@ -639,13 +615,12 @@ async def main():
         result = await validator.validate_and_execute(trade_request)
 
         if result['success']:
-            print(f"[ÉXITO] Operación: #{result['deal']}, Precio: {result['price']}")
+            print(f"[SUCCESS] Operación: #{result['deal']}, Precio: {result['price']}")
         else:
-            print(f"[ERROR] Etapa: {result['stage']}, Error: {result['error']}")
+            print(f"[FAILED] Etapa: {result['stage']}, Error: {result['error']}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(main())
 ```

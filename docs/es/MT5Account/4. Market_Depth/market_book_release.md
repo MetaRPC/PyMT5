@@ -4,10 +4,10 @@
 
 **Información de la API:**
 
-- **API de Python:** `MT5Account.market_book_release(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
+- **API de bajo nivel:** `MT5Account.market_book_release(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `MarketBookRelease` (definido en `mt5-term-api-market-info.proto`)
-- **Enums en este método:** 0 enums (resultado booleano simple)
+- **Definición de Proto:** `MarketBookRelease` (definido en `mt5-term-api-market-info.proto`)
+- **Enums en este método:** ningún enum (resultado booleano sencillo)
 
 ### RPC
 
@@ -17,7 +17,6 @@
 
 ```python
 from MetaRpcMT5 import MT5Account
-
 
 class MT5Account:
     # ...
@@ -51,7 +50,7 @@ MarketBookReleaseRequest {
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | `symbol` | `str` | Nombre del símbolo (por ejemplo, "EURUSD") |
-| `deadline` | `Optional[datetime]` | Plazo límite de la operación (opcional) |
+| `deadline` | `Optional[datetime]` | Límite de tiempo para la llamada gRPC (opcional) |
 | `cancellation_event` | `Optional[asyncio.Event]` | Evento para cancelar la solicitud (opcional) |
 
 ---
@@ -92,7 +91,6 @@ Utilízalo para:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada, línea por línea y con ejemplos, consulta:
-
 **[MarketBookRelease - Cómo funciona](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_release_HOW.md)**
 
 ---
@@ -101,9 +99,9 @@ Para obtener una explicación detallada, línea por línea y con ejemplos, consu
 
 - **Reconexión automática:** Todos los métodos de `MT5Account` incorporan protección contra errores gRPC transitorios, con reconexión automática mediante `execute_with_reconnect`.
 - **Liberación de recursos:** Llama siempre a este método cuando termines de supervisar el DOM.
-- **Sin errores si no hay suscripción:** Es seguro llamar al método incluso si no existe una suscripción activa.
+- **No genera error si no hay una suscripción activa:** Es seguro llamar al método incluso si no existe una suscripción activa.
 - **Por símbolo:** Cada símbolo debe liberarse por separado.
-- **Emparejado con add:** Cada llamada a `market_book_add` debe tener su correspondiente llamada a `market_book_release`.
+- **Método complementario a add:** Cada llamada a `market_book_add` debe ir acompañada de una llamada a `market_book_release`.
 - **Limpieza de sesión:** Las suscripciones permanecen activas hasta que se cancelan explícitamente o finaliza la sesión.
 - **Comprobar el resultado:** Verifica siempre que `closed_successfully == True`.
 
@@ -116,7 +114,6 @@ Para obtener una explicación detallada, línea por línea y con ejemplos, consu
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def unsubscribe_dom():
     account = MT5Account(
@@ -136,20 +133,19 @@ async def unsubscribe_dom():
         # Suscribirse al DOM
         add_result = await account.market_book_add(symbol)
         if add_result.opened_successfully:
-            print(f"[SUSCRITO] DOM de {symbol}")
+            print(f"[SUBSCRIBED] DOM de {symbol}")
 
         # Realizar el análisis...
         dom_data = await account.market_book_get(symbol)
-        print(f"[ANÁLISIS] {len(dom_data.mql_book_infos)} niveles DOM")
+        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} niveles DOM")
 
         # Cancelar la suscripción al terminar
         release_result = await account.market_book_release(symbol)
         if release_result.closed_successfully:
-            print(f"[CANCELACIÓN] Suscripción al DOM de {symbol} liberada")
+            print(f"[UNSUBSCRIBED] Suscripción al DOM de {symbol} liberada")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(unsubscribe_dom())
 ```
@@ -161,7 +157,6 @@ import asyncio
 from MetaRpcMT5 import MT5Account
 from contextlib import asynccontextmanager
 
-
 @asynccontextmanager
 async def dom_subscription(account, symbol):
     """Administrador de contexto para la limpieza automática de la suscripción DOM"""
@@ -171,14 +166,12 @@ async def dom_subscription(account, symbol):
         if not result.opened_successfully:
             raise Exception(f"No se pudo suscribir al DOM de {symbol}")
 
-        print(f"[SUSCRITO] DOM de {symbol}")
+        print(f"[SUBSCRIBED] DOM de {symbol}")
         yield
-
     finally:
         # Liberar siempre al salir
         await account.market_book_release(symbol)
-        print(f"[LIBERADO] DOM de {symbol}")
-
+        print(f"[RELEASED] DOM de {symbol}")
 
 async def main():
     account = MT5Account(
@@ -196,12 +189,11 @@ async def main():
         async with dom_subscription(account, "EURUSD"):
             # El DOM está activo aquí
             dom_data = await account.market_book_get("EURUSD")
-            print(f"[ANÁLISIS] {len(dom_data.mql_book_infos)} niveles DOM")
+            print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} niveles DOM")
         # El DOM se libera automáticamente aquí
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(main())
 ```
@@ -211,7 +203,6 @@ asyncio.run(main())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def release_multiple_symbols():
     account = MT5Account(
@@ -229,7 +220,7 @@ async def release_multiple_symbols():
 
     try:
         # Suscribirse a varios símbolos
-        print("[SUSCRIPCIÓN] Suscribiéndose a varios símbolos...")
+        print("[SUBSCRIBING] Suscribiéndose a varios símbolos...")
         for symbol in symbols:
             result = await account.market_book_add(symbol)
             if result.opened_successfully:
@@ -239,7 +230,7 @@ async def release_multiple_symbols():
         await asyncio.sleep(5)
 
         # Liberar todos los símbolos
-        print("\n[LIBERACIÓN] Liberando todas las suscripciones...")
+        print("\n[RELEASING] Liberando todas las suscripciones...")
         for symbol in symbols:
             result = await account.market_book_release(symbol)
             if result.closed_successfully:
@@ -247,7 +238,6 @@ async def release_multiple_symbols():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(release_multiple_symbols())
 ```
@@ -257,7 +247,6 @@ asyncio.run(release_multiple_symbols())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account, ApiExceptionMT5
-
 
 async def safe_dom_usage():
     account = MT5Account(
@@ -282,14 +271,14 @@ async def safe_dom_usage():
             return
 
         subscribed = True
-        print(f"[SUSCRITO] DOM de {symbol}")
+        print(f"[SUBSCRIBED] DOM de {symbol}")
 
         # Realizar el análisis
         dom_data = await account.market_book_get(symbol)
-        print(f"[ANÁLISIS] {len(dom_data.mql_book_infos)} niveles")
+        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} niveles")
 
     except ApiExceptionMT5 as e:
-        print(f"[ERROR DE API] {e}")
+        print(f"[API ERROR] {e}")
 
     except Exception as e:
         print(f"[ERROR] Error inesperado: {e}")
@@ -300,14 +289,13 @@ async def safe_dom_usage():
             try:
                 release_result = await account.market_book_release(symbol)
                 if release_result.closed_successfully:
-                    print(f"[LIMPIEZA] DOM de {symbol} liberado correctamente")
+                    print(f"[CLEANUP] DOM de {symbol} liberado correctamente")
                 else:
-                    print(f"[ADVERTENCIA] No se pudo liberar el DOM de {symbol}")
+                    print(f"[WARNING] No se pudo liberar el DOM de {symbol}")
             except Exception as e:
-                print(f"[ERROR DE LIMPIEZA] {e}")
+                print(f"[CLEANUP ERROR] {e}")
 
         await account.channel.close()
-
 
 asyncio.run(safe_dom_usage())
 ```
@@ -317,7 +305,6 @@ asyncio.run(safe_dom_usage())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 class DOMSubscriptionManager:
     def __init__(self, account):
@@ -330,41 +317,40 @@ class DOMSubscriptionManager:
 
         if result.opened_successfully:
             self.active_subscriptions.add(symbol)
-            print(f"[SUSCRITO] {symbol} (Total: {len(self.active_subscriptions)})")
+            print(f"[SUBSCRIBED] {symbol} (Total: {len(self.active_subscriptions)})")
             return True
         else:
-            print(f"[ERROR] No se pudo suscribir a {symbol}")
+            print(f"[FAILED] No se pudo suscribir a {symbol}")
             return False
 
     async def unsubscribe(self, symbol: str):
         """Cancelar la suscripción al DOM"""
         if symbol not in self.active_subscriptions:
-            print(f"[ADVERTENCIA] {symbol} no está entre las suscripciones activas")
+            print(f"[WARNING] {symbol} no está entre las suscripciones activas")
             return False
 
         result = await self.account.market_book_release(symbol)
 
         if result.closed_successfully:
             self.active_subscriptions.remove(symbol)
-            print(f"[CANCELACIÓN] {symbol} (Restantes: {len(self.active_subscriptions)})")
+            print(f"[UNSUBSCRIBED] {symbol} (Restantes: {len(self.active_subscriptions)})")
             return True
         else:
-            print(f"[ERROR] No se pudo cancelar la suscripción de {symbol}")
+            print(f"[FAILED] No se pudo cancelar la suscripción de {symbol}")
             return False
 
     async def release_all(self):
         """Liberar todas las suscripciones activas"""
-        print(f"[LIBERACIÓN] Liberando las {len(self.active_subscriptions)} suscripciones...")
+        print(f"[RELEASING] Liberando las {len(self.active_subscriptions)} suscripciones...")
 
         for symbol in list(self.active_subscriptions):
             await self.unsubscribe(symbol)
 
-        print(f"[FINALIZADO] Todas las suscripciones han sido liberadas")
+        print(f"[DONE] Todas las suscripciones han sido liberadas")
 
     def list_active(self):
         """Enumerar todas las suscripciones activas"""
         return list(self.active_subscriptions)
-
 
 async def main():
     account = MT5Account(
@@ -386,7 +372,7 @@ async def main():
         await manager.subscribe("GBPUSD")
         await manager.subscribe("USDJPY")
 
-        print(f"\n[ACTIVAS] Suscripciones: {manager.list_active()}")
+        print(f"\n[ACTIVE] Suscripciones: {manager.list_active()}")
 
         # Realizar el análisis...
         await asyncio.sleep(5)
@@ -400,7 +386,6 @@ async def main():
     finally:
         await account.channel.close()
 
-
 asyncio.run(main())
 ```
 
@@ -409,7 +394,6 @@ asyncio.run(main())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def get_dom_snapshot(account, symbol: str):
     """
@@ -433,8 +417,7 @@ async def get_dom_snapshot(account, symbol: str):
         try:
             await account.market_book_release(symbol)
         except Exception as e:
-            print(f"[ADVERTENCIA] Error durante la limpieza: {e}")
-
+            print(f"[WARNING] Error durante la limpieza: {e}")
 
 async def main():
     account = MT5Account(
@@ -452,7 +435,7 @@ async def main():
         symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
         for symbol in symbols:
-            print(f"\n[INSTANTÁNEA] Obteniendo el DOM de {symbol}...")
+            print(f"\n[SNAPSHOT] Obteniendo el DOM de {symbol}...")
 
             dom_data = await get_dom_snapshot(account, symbol)
 
@@ -468,7 +451,6 @@ async def main():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(main())
 ```

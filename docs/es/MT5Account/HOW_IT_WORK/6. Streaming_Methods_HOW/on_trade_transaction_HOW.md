@@ -72,7 +72,7 @@ async def track_order_lifecycle():
                     'volume': tx.volume
                 })
 
-                print(f"\n[CICLO DE VIDA] Orden #{tx.order_ticket}:")
+                print(f"\n[LIFECYCLE] Orden #{tx.order_ticket}:")
                 for i, state in enumerate(order_states[tx.order_ticket], 1):
                     print(f"   {i}. Estado: {state['state']}, "
                           f"Tipo: {state['type']}, "
@@ -100,7 +100,11 @@ asyncio.run(track_order_lifecycle())
 async for tx_data in account.on_trade_transaction():
 ```
 
-Se crea una suscripción al flujo de trading de bajo nivel. El servidor envía cada transacción a medida que ocurre; el flujo no agrega ni filtra los datos.
+Se crea una suscripción al flujo de trading de bajo nivel:
+
+* el servidor envía cada transacción a medida que ocurre;
+* los eventos llegan a medida que se producen;
+* el flujo no agrega ni filtra los datos.
 
 Cada iteración del bucle corresponde a **un evento individual**.
 
@@ -112,7 +116,12 @@ Cada iteración del bucle corresponde a **un evento individual**.
 tx = tx_data.trade_transaction
 ```
 
-`trade_transaction` describe una acción de trading concreta y contiene el identificador de orden (`order_ticket`), el estado actual de la orden (`order_state`), el tipo de operación, el precio y el volumen.
+`trade_transaction` describe una acción de trading concreta y contiene:
+
+* el identificador de orden (`order_ticket`);
+* el estado actual de la orden (`order_state`);
+* el tipo de operación;
+* el precio y el volumen.
 
 Es la unidad mínima del historial de trading.
 
@@ -124,7 +133,13 @@ Es la unidad mínima del historial de trading.
 if tx.order_ticket > 0:
 ```
 
-No todas las transacciones de trading corresponden a órdenes. Este filtro permite excluir eventos de servicio o irrelevantes, centrarse en el ciclo de vida de las órdenes y no mezclar distintos tipos de entidades de trading.
+No todas las transacciones de trading corresponden a órdenes.
+
+El filtro permite:
+
+* excluir eventos de servicio o irrelevantes;
+* centrarse en el ciclo de vida de las órdenes;
+* no mezclar distintos tipos de entidades de trading.
 
 ---
 
@@ -135,7 +150,11 @@ if tx.order_ticket not in order_states:
     order_states[tx.order_ticket] = []
 ```
 
-La primera vez que aparece `order_ticket`, se crea un registro nuevo y comienza la recopilación del historial de estados. Los eventos posteriores se añaden en orden.
+La primera vez que aparece `order_ticket`:
+
+* se crea un registro nuevo;
+* comienza la recopilación del historial de estados;
+* los eventos posteriores se añaden en orden.
 
 ---
 
@@ -145,7 +164,11 @@ La primera vez que aparece `order_ticket`, se crea un registro nuevo y comienza 
 order_states[tx.order_ticket].append({...})
 ```
 
-Cada transacción se guarda como una etapa del ciclo de vida: el estado de la orden, el tipo de operación y los parámetros de la operación.
+Cada transacción se guarda como una etapa del ciclo de vida:
+
+* el estado de la orden;
+* el tipo de operación;
+* los parámetros de la operación.
 
 `on_trade_transaction()` no conserva el historial; esa tarea corresponde a la aplicación.
 
@@ -157,7 +180,11 @@ Cada transacción se guarda como una etapa del ciclo de vida: el estado de la or
 for i, state in enumerate(order_states[tx.order_ticket], 1):
 ```
 
-Con cada evento nuevo se vuelve a mostrar todo el historial de la orden. Así se ve la secuencia de cambios, lo que facilita analizar su comportamiento y resulta útil para el diagnóstico y la auditoría.
+Con cada evento nuevo se vuelve a mostrar todo el historial de la orden:
+
+* se ve la secuencia de cambios;
+* resulta más fácil analizar el comportamiento de la orden;
+* es útil para el diagnóstico y la auditoría.
 
 Es una técnica de diagnóstico, no un patrón obligatorio.
 
@@ -165,15 +192,29 @@ Es una técnica de diagnóstico, no un patrón obligatorio.
 
 ### 7️⃣ Detener el flujo
 
-En este ejemplo, el flujo se ejecuta indefinidamente: se detiene manualmente con `Ctrl+C`, se captura `KeyboardInterrupt` y se cierra correctamente la conexión.
+En este ejemplo, el flujo se ejecuta indefinidamente:
+
+* se detiene manualmente con `Ctrl+C`;
+* se captura `KeyboardInterrupt`;
+* se cierra correctamente la conexión.
 
 ---
 
 ## Modelo de responsabilidades
 
-**`on_trade_transaction()`** entrega transacciones individuales y refleja cada etapa del proceso de trading, pero no agrega ni interpreta eventos ni conserva un historial.
+**`on_trade_transaction()`**:
 
-El código de la aplicación agrupa las transacciones, reconstruye los ciclos de vida y realiza las auditorías y los análisis.
+* entrega transacciones de trading individuales;
+* refleja cada etapa del proceso de trading;
+* no agrega ni interpreta los eventos;
+* no conserva un historial.
+
+**Código de la aplicación:**
+
+* agrupa las transacciones;
+* reconstruye los ciclos de vida;
+* realiza auditorías y análisis;
+* crea herramientas de diagnóstico.
 
 ---
 
@@ -187,6 +228,9 @@ Puntos clave:
 
 * `on_trade_transaction()` entrega eventos de trading individuales, no un estado agregado;
 * cada evento representa una etapa del proceso de trading;
-* el código de la aplicación agrupa los eventos por `order_ticket`, conserva su orden y reconstruye su significado de nivel superior (el ciclo de vida de la orden).
+* el código de la aplicación se encarga de:
+  * agrupar los eventos por `order_ticket`;
+  * conservar su orden;
+  * reconstruir su significado de nivel superior (el ciclo de vida de la orden).
 
 La API proporciona los hechos sin procesar; la interpretación, la creación del historial y el análisis corresponden a la aplicación.

@@ -86,8 +86,8 @@ AccountInformationService.AccountInfoDouble(property_id=10)
 
 ```python
 margin = await sugar.get_margin()
-print(f"Used الهامش: ${margin:.2f}")
-# الإخراج: Used الهامش: $500.00
+print(f"الهامش المستخدم: ${margin:.2f}")
+# الإخراج: الهامش المستخدم: $500.00
 ```
 
 ---
@@ -100,7 +100,7 @@ margin = await sugar.get_margin()
 free_margin = equity - margin
 
 print(f"حقوق الملكية:        ${equity:.2f}")
-print(f"Used الهامش:   ${margin:.2f}")
+print(f"الهامش المستخدم:   ${margin:.2f}")
 print(f"Free الهامش:   ${free_margin:.2f}")
 
 if free_margin < 100:

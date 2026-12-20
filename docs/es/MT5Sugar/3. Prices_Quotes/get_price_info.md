@@ -19,6 +19,7 @@ async def get_price_info(
 ) -> PriceInfo
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -70,6 +71,7 @@ MT5Account.symbol_info_tick()
 MarketInfoService.SymbolInfoTick()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -140,6 +142,7 @@ async def check_current_price():
 # Hora: 2026-02-03 14:23:15
 ```
 
+
 ### Ejemplo 2: Obtener el precio de un símbolo concreto
 
 ```python
@@ -163,6 +166,7 @@ async def compare_symbols():
 
     await sugar.disconnect()
 ```
+
 
 ### Ejemplo 3: Registrar precios periódicamente
 
@@ -198,6 +202,7 @@ async def log_prices():
     await sugar.disconnect()
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -217,6 +222,7 @@ await sugar.quick_connect("YourBroker-Demo")
 price = await sugar.get_price_info()  # Lanza ValueError
 ```
 
+
 **Solución:** indica siempre el símbolo o configura uno predeterminado.
 ```python
 # Opción 1: configurar el símbolo predeterminado
@@ -227,6 +233,7 @@ price = await sugar.get_price_info()
 price = await sugar.get_price_info("EURUSD")
 ```
 
+
 **Error 2: Utilizar datos de precio desactualizados**
 ```python
 # El precio es una instantánea, no se actualiza automáticamente
@@ -235,11 +242,13 @@ await asyncio.sleep(60)
 print(price.bid)  # Sigue siendo el precio obtenido hace 60 segundos
 ```
 
+
 **Solución:** solicita una instantánea nueva antes de utilizar el precio.
 ```python
 price = await sugar.get_price_info()
 print(price.bid)  # Precio obtenido en esta llamada
 ```
+
 
 ---
 
@@ -256,6 +265,7 @@ spread_pct = (price.spread / price.bid) * 100
 age = datetime.now() - price.time
 ```
 
+
 **Consejo 2: Validar el precio**
 
 ```python
@@ -265,6 +275,7 @@ price = await sugar.get_price_info()
 if price.spread > 0.0005:  # 5 pips para EURUSD con esta convención
     print(f"Advertencia: spread amplio ({price.spread})")
 ```
+
 
 **Consejo 3: Combinarlo con la información del símbolo**
 
@@ -276,6 +287,7 @@ symbol_info = await sugar._service.get_symbol_info("EURUSD")
 # Utilizar la cantidad de decimales del símbolo para dar formato
 formatted_bid = f"{price.bid:.{symbol_info.digits}f}"
 ```
+
 
 ---
 

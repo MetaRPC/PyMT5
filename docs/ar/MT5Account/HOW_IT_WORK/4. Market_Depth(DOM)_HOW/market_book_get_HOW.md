@@ -67,9 +67,9 @@ async def calculate_liquidity():
 
         print(f"[السيولة] {symbol}")
         print(f"  إجمالي مستويات DOM: {len(dom_data.mql_book_infos)}")
-        print(f"  حجم جانب الشراء: {buy_volume:.2f} لوت")
-        print(f"  حجم جانب البيع: {sell_volume:.2f} لوت")
-        print(f"  إجمالي الحجم: {total_volume:.2f} لوت")
+        print(f"  حجم جانب الشراء: {buy_volume:.2f} lots")
+        print(f"  حجم جانب البيع: {sell_volume:.2f} lots")
+        print(f"  إجمالي الحجم: {total_volume:.2f} lots")
 
         if total_volume > 0:
             buy_percent = (buy_volume / total_volume) * 100

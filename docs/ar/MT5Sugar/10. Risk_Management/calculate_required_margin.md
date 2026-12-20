@@ -207,12 +207,12 @@ async def max_affordable_volume():
 
     margin_for_best = await sugar.calculate_required_margin(symbol, best_volume)
 
-    print(f"أكبر حجم يمكن تمويله: {best_volume} لوت")
+    print(f"أكبر حجم يمكن تمويله: {best_volume} lots")
     print(f"الهامش المطلوب: ${margin_for_best:.2f}")
 
 # الناتج:
 # الهامش المتاح: $5000.00
-# أكبر حجم يمكن تمويله: 4.61 لوت
+# أكبر حجم يمكن تمويله: 4.61 lots
 # الهامش المطلوب: $4998.23
 ```
 
@@ -233,7 +233,7 @@ async def compare_margin_requirements():
     symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
     volume = 1.0
 
-    print(f"الهامش المطلوب لحجم {volume} لوت:")
+    print(f"الهامش المطلوب لحجم {volume} lots:")
 
     for symbol in symbols:
         margin = await sugar.calculate_required_margin(symbol, volume)
@@ -252,7 +252,7 @@ async def compare_margin_requirements():
     print(f"\nالأقل تكلفة للتداول: {cheapest} (${margins[cheapest]:.2f})")
 
 # الناتج:
-# الهامش المطلوب لحجم 1.0 لوت:
+# الهامش المطلوب لحجم 1.0 lots:
 #   EURUSD: $1084.32
 #   GBPUSD: $1267.89
 #   USDJPY: $1493.85
@@ -310,7 +310,7 @@ margin_buy = await sugar.calculate_required_margin("XAUUSD", 1.0)
 # النوع الافتراضي BUY
 ```
 
-**الحل:** Specify order type if needed
+**الحل:** حدّد نوع الأمر عند الحاجة.
 ```python
 from MetaRpcMT5 import mt5_term_api_trade_functions_pb2 as trade_pb2
 
@@ -380,7 +380,7 @@ async def simulate_trade_impact(sugar, symbol, volume):
     print(f"  الهامش المتاح: ${free_margin:.2f}")
     print(f"  مستوى الهامش: {margin_level:.2f}%")
 
-    print(f"\nبعد فتح {volume} لوت من {symbol}:")
+    print(f"\nبعد فتح {volume} lots من {symbol}:")
     print(f"  الهامش: ${new_margin:.2f} (+${additional_margin:.2f})")
     print(f"  الهامش المتاح: ${new_free_margin:.2f}")
     print(f"  مستوى الهامش: {new_margin_level:.2f}%")
@@ -431,7 +431,7 @@ async def calculate_volume_for_margin_level(sugar, symbol, target_margin_level=2
 
 # طريقة الاستخدام
 volume = await calculate_volume_for_margin_level(sugar, "EURUSD", target_margin_level=200.0)
-print(f"الحجم الآمن للحفاظ على مستوى هامش 200%: {volume} لوت")
+print(f"الحجم الآمن للحفاظ على مستوى هامش 200%: {volume} lots")
 ```
 
 ---

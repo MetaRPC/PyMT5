@@ -82,7 +82,7 @@
 
 ## 🟢 Ejemplos mínimos
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
@@ -113,18 +113,17 @@ async def market_buy():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[ÉXITO] Deal: #{result.deal}, Precio: {result.price}")
+            print(f"[SUCCESS] Operación: #{result.deal}, Precio: {result.price}")
         else:
-            print(f"[ERROR] {result.returned_code_description}")
+            print(f"[FAILED] {result.returned_code_description}")
 
     finally:
         await account.channel.close()
 
-
 asyncio.run(market_buy())
 ```
 
-```
+```python
 # Cerrar una posición
 async def close_position(ticket):
     account = MT5Account(
@@ -148,18 +147,17 @@ async def close_position(ticket):
         result = await account.order_close(request)
 
         if result.returned_code == 10009:
-            print(f"[ÉXITO] Posición cerrada")
+            print(f"[SUCCESS] Posición cerrada")
         else:
-            print(f"[ERROR] {result.returned_code_description}")
+            print(f"[FAILED] {result.returned_code_description}")
 
     finally:
         await account.channel.close()
 
-
 asyncio.run(close_position(123456))
 ```
 
-```
+```python
 # Modificar Stop Loss
 async def modify_sl(ticket, new_sl):
     account = MT5Account(
@@ -182,16 +180,15 @@ async def modify_sl(ticket, new_sl):
         )
 
         result = await account.order_modify(request)
-        print(f"[ÉXITO] SL modificado a {new_sl}")
+        print(f"[SUCCESS] SL modificado a {new_sl}")
 
     finally:
         await account.channel.close()
 
-
 asyncio.run(modify_sl(123456, 1.08500))
 ```
 
-```
+```python
 # Comprobar una orden antes de enviarla
 async def check_and_send():
     account = MT5Account(
@@ -224,7 +221,7 @@ async def check_and_send():
         check_result = await account.order_check(check_req)
 
         if check_result.mql_trade_check_result.returned_code == 0:
-            print(f"[VÁLIDO] Margen: ${check_result.mql_trade_check_result.margin:.2f}")
+            print(f"[VALID] Margen: ${check_result.mql_trade_check_result.margin:.2f}")
 
             # Enviar la orden
             send_request = trading_pb2.OrderSendRequest(
@@ -238,18 +235,17 @@ async def check_and_send():
             send_result = await account.order_send(send_request)
 
             if send_result.returned_code == 10009:
-                print(f"[ÉXITO] Deal: #{send_result.deal}")
+                print(f"[SUCCESS] Operación: #{send_result.deal}")
         else:
-            print(f"[NO VÁLIDO] {check_result.mql_trade_check_result.comment}")
+            print(f"[INVALID] {check_result.mql_trade_check_result.comment}")
 
     finally:
         await account.channel.close()
 
-
 asyncio.run(check_and_send())
 ```
 
-```
+```python
 # Calcular el margen
 async def calc_margin():
     account = MT5Account(
@@ -278,16 +274,15 @@ async def calc_margin():
         if result.returned_code == 0:
             print(f"Margen requerido: ${result.margin:,.2f}")
         else:
-            print(f"[ERROR] {result.returned_code_description}")
+            print(f"[FAILED] {result.returned_code_description}")
 
     finally:
         await account.channel.close()
 
-
 asyncio.run(calc_margin())
 ```
 
-```
+```python
 # Flujo completo de trading
 async def trading_workflow():
     account = MT5Account(
@@ -347,18 +342,16 @@ async def trading_workflow():
             print(f"[3] Error al enviar la orden: {send_result.returned_code_description}")
             return
 
-        print(f"[3] ¡Orden enviada! Deal: #{send_result.deal}, Orden: #{send_result.order}")
+        print(f"[3] ¡Orden enviada! Operación: #{send_result.deal}")
+        opened = await account.opened_orders()
+        position = next((p for p in opened.position_infos if p.symbol == "EURUSD"), None)
+        if position is None:
+            return
+        ticket = position.ticket
 
         # 4. Modificar para añadir SL/TP
         await asyncio.sleep(1)  # Esperar un momento
 
-        # Obtener el ticket de la POSICIÓN (no uses 'deal' como ticket de posición)
-        opened = await account.opened_orders()
-        position = next((p for p in opened.position_infos if p.symbol == "EURUSD"), None)
-        if position is None:
-            print("[4] No se encontró la posición para modificar")
-            return
-        ticket = position.ticket
 
         tick = await account.symbol_info_tick("EURUSD")
 
@@ -392,11 +385,10 @@ async def trading_workflow():
     finally:
         await account.channel.close()
 
-
 asyncio.run(trading_workflow())
 ```
 
-```
+```python
 # Operaciones por lotes
 async def batch_operations():
     account = MT5Account(
@@ -414,6 +406,7 @@ async def batch_operations():
 
     try:
         # Abrir varias posiciones
+
         for symbol in symbols:
             request = trading_pb2.OrderSendRequest(
                 symbol=symbol,
@@ -421,19 +414,18 @@ async def batch_operations():
                 volume=0.01,
                 price=0,
                 slippage=20,
-                comment=f"Posición {symbol}"
+                comment=f"{symbol} position"
             )
 
             result = await account.order_send(request)
 
             if result.returned_code == 10009:
-                print(f"[ABIERTA] {symbol}: deal #{result.deal}")
+                print(f"[OPENED] {symbol}: #{result.deal}")
 
         # Esperar...
         await asyncio.sleep(10)
 
-        # Cerrar todas las posiciones por su TICKET de posición
-        # (de opened_orders().position_infos, no del 'deal' de order_send)
+        # Cerrar todas las posiciones
         opened = await account.opened_orders()
         for position in opened.position_infos:
             close_req = trading_pb2.OrderCloseRequest(
@@ -445,11 +437,10 @@ async def batch_operations():
             result = await account.order_close(close_req)
 
             if result.returned_code == 10009:
-                print(f"[CERRADA] {position.symbol}: #{position.ticket}")
+                print(f"[CLOSED] {position.symbol}: #{position.ticket}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(batch_operations())
 ```
@@ -458,7 +449,7 @@ asyncio.run(batch_operations())
 
 ## 📚 Véase también
 
-- **Posiciones:** opened_orders - obtener las posiciones actuales.
-- **Historial:** order_history - obtener el historial de órdenes.
-- **Cuenta:** account_summary - obtener el estado de la cuenta.
-- **Precios:** symbol_info_tick - obtener los precios actuales.
+* **Posiciones:** [opened_orders](../3.%20Positions_Orders/opened_orders.md) - obtener las posiciones actuales
+* **Historial:** [order_history](../3.%20Positions_Orders/order_history.md) - obtener el historial de órdenes
+* **Cuenta:** [account_summary](../1.%20Account_Information/account_summary.md) - obtener el estado de la cuenta
+* **Precios:** [symbol_info_tick](../2.%20Symbol_Information/symbol_info_tick.md) - obtener los precios actuales

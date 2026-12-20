@@ -88,7 +88,7 @@ TradingHelperService.الأمرSend()
 3. تمرر Service الطلب إلى Account.order_send()
 4. ترسل Account طلب gRPC إلى الطرفية
 5. تتحقق Sugar من أن returned_code == 10009 (TRADE_RETCODE_DONE)
-6. القيمة المُعادة تذكرة الأمر from result.order
+6. تُعيد الطريقة رقم تذكرة الأمر الموجود في `result.order`.
 7. يبقى الأمر معلقًا حتى يصل السعر إلى مستوى الإيقاف
 
 **الملفات ذات الصلة:**
@@ -111,7 +111,7 @@ TradingHelperService.الأمرSend()
 **لا تستخدمها في الحالات التالية:**
 
 - يلزم تنفيذ الصفقة فورًا (استخدم `sell_market()`)
-- Want to sell عند higher price (use `sell_limit()`)
+- تريد البيع بسعر أعلى (استخدم `sell_limit()`)
 - قد ينعكس السعر قبل بلوغ مستوى الإيقاف
 - في سوق عرضي (كسور هابطة كاذبة)
 
@@ -165,7 +165,7 @@ async def tiered_breakdown():
     await sugar.quick_connect("YourBroker-Demo")
 
     # السعر الحالي: 1.0850
-    # Key support levels
+# مستويات الدعم الرئيسية
     supports = [1.0830, 1.0800, 1.0770]
 
     tickets = []
@@ -198,11 +198,11 @@ async def downtrend_following():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current low
+# جلب أدنى سعر حالي
     bid = await sugar.get_bid()
 
     # وضع SELL STOP على بُعد 20 نقطة أسفل السعر الحالي
-    # (enters only if downtrend continues)
+    # (يُنفّذ فقط إذا استمر الاتجاه الهابط)
     symbol_info = await sugar.get_symbol_info()
     point = symbol_info.point
 
@@ -267,7 +267,7 @@ ticket = await sugar.sell_stop(price=1.0830)
 
 **الحل:** ضع أمر الإيقاف بعد مستوى مهم مع ترك هامش مناسب
 ```python
-# Add buffer beyond support
+# أضف هامشًا أسفل مستوى الدعم
 support = 1.0830
 buffer = 0.0005  # 5 pips buffer
 
@@ -279,7 +279,7 @@ ticket = await sugar.sell_stop(price=stop_price)
 
 ## نصائح مفيدة
 
-**النصيحة 1: Use with daily low**
+**النصيحة 1: استخدمها مع أدنى سعر يومي**
 ```python
 # استراتيجية الكسر الهابط: البيع أسفل قاع الأمس
 yesterday_low = 1.0835
@@ -301,7 +301,7 @@ h4_support = 1.0830
 h1_support = 1.0840
 m15_support = 1.0845
 
-# Use the strongest (lowest) support
+# استخدم أقوى مستويات الدعم (أدناها)
 main_support = min(h4_support, h1_support, m15_support)
 
 # ضع الأمر أسفل أقوى مستوى دعم

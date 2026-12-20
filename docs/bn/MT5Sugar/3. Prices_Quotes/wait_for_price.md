@@ -1,16 +1,16 @@
-# Wait for Price Update (`wait_for_price`)
+# দামের update-এর জন্য অপেক্ষা (`wait_for_price`)
 
-> **Sugar method:** Waits for valid price update with configurable timeout.
+> **Sugar method:** নির্ধারিত timeout পর্যন্ত অপেক্ষা করে বৈধ price update পাওয়ার চেষ্টা করে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.wait_for_price(symbol: Optional[str] = None, timeout: float = 5.0)`
-* **Returns:** `PriceInfo` dataclass when price is received
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** price পেলে `PriceInfo` dataclass ফেরত দেয়
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def wait_for_price(
@@ -22,46 +22,46 @@ async def wait_for_price(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | প্রয়োজনীয় | ডিফল্ট | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Symbol name (uses default if not specified) |
-| `timeout` | `float` | No | `5.0` | Maximum wait time in seconds |
+| `symbol` | `Optional[str]` | না | `None` | symbol-এর নাম (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `timeout` | `float` | না | `5.0` | সর্বোচ্চ অপেক্ষার সময় (সেকেন্ডে) |
 
 ---
 
-## Return Value
+## Return value
 
-| Field | Type | Description |
+| Field | Type | বিবরণ |
 |-------|------|-------------|
-| `symbol` | `str` | Symbol name |
-| `bid` | `float` | Current BID price (sell price) |
-| `ask` | `float` | Current ASK price (buy price) |
-| `spread` | `float` | Current spread (ask - bid) |
-| `time` | `datetime` | Price timestamp |
+| `symbol` | `str` | সিম্বলের নাম |
+| `bid` | `float` | বর্তমান BID price (বিক্রির দাম) |
+| `ask` | `float` | বর্তমান ASK price (কেনার দাম) |
+| `spread` | `float` | বর্তমান spread (ask - bid) |
+| `time` | `datetime` | দামের সময় |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Attempts to fetch price within timeout period
-- Uses asyncio.timeout for time-limited operation
-- Raises TimeoutError if no price received in time
-- Returns PriceInfo on success
+- timeout-এর মধ্যে price আনার চেষ্টা করে
+- সময়সীমা নির্ধারণে asyncio.timeout ব্যবহার করে
+- সময়ের মধ্যে price না পেলে TimeoutError তোলে
+- সফল হলে PriceInfo ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Raises `ValueError` if no symbol specified and no default set
-- Raises `TimeoutError` if timeout expires before price received
-- Default timeout is 5 seconds
-- Internally calls `get_price_info()`
+- symbol উল্লেখ না করলে এবং default set না থাকলে `ValueError` তোলে
+- price আসার আগেই timeout শেষ হলে `TimeoutError` তোলে
+- ডিফল্ট timeout is 5 seconds
+- ভেতরে `get_price_info()` call করে
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.wait_for_price()
@@ -76,40 +76,40 @@ MarketInfoService.SymbolInfoTick()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar wraps get_price_info() with asyncio.timeout context
-2. If price received within timeout, returns PriceInfo
-3. If timeout expires, raises TimeoutError with descriptive message
-4. Timeout mechanism prevents indefinite hanging
+১. Sugar, asyncio.timeout context দিয়ে get_price_info() call-টি wrap করে
+২. timeout-এর মধ্যে price এলে PriceInfo ফেরত দেয়
+৩. timeout শেষ হলে ব্যাখ্যাসহ message দিয়ে TimeoutError তোলে
+৪. timeout-এর কারণে operation অনির্দিষ্টকাল আটকে থাকে না
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:545`
-- Internal call to get_price_info: `src/pymt5/mt5_sugar.py:530`
+- get_price_info-এর ভেতরের call: `src/pymt5/mt5_sugar.py:530`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `wait_for_price()` when:**
+**`wait_for_price()` ব্যবহার করুন, যখন:**
 
-- Starting up and need to ensure market connection
-- Validating symbol has live quotes
-- Need price with timeout guarantee
-- Building robust startup sequences
+- শুরুতে market connection সচল কি না নিশ্চিত করতে
+- symbol-এ live quote আসছে কি না যাচাই করতে
+- দরকার price with timeout guarantee
+- নির্ভরযোগ্য startup sequence তৈরি করতে
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- You know market is open (use `get_price_info()`)
-- Need streaming updates (use position profit streaming)
-- Timeout isn't important (use `get_price_info()`)
+- market খোলা আছে নিশ্চিত জানেন (use `get_price_info()`)
+- দরকার streaming updates (position profit streaming ব্যবহার করুন)
+- timeout গুরুত্বপূর্ণ নয় (use `get_price_info()`)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Safe Connection Startup
+### উদাহরণ ১: নিরাপদে connection চালু করা
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -126,20 +126,20 @@ async def connect_and_validate():
     await sugar.quick_connect("YourBroker-Demo")
 
     try:
-        # Wait up to 10 seconds for valid price
+        # বৈধ price-এর জন্য সর্বোচ্চ ১০ সেকেন্ড অপেক্ষা করুন
         price = await sugar.wait_for_price(timeout=10.0)
-        print(f"Connection validated! BID: {price.bid}")
+        print(f"connection যাচাই হয়েছে! BID: {price.bid}")
 
     except TimeoutError as e:
-        print(f"Failed to get price: {e}")
+        print(f"price পাওয়া যায়নি: {e}")
         await sugar.disconnect()
         return
 
-    # Continue with trading logic
+    # এরপর trading logic চালান
     await sugar.disconnect()
 ```
 
-### Example 2: Multiple Symbol Validation
+### উদাহরণ ২: একাধিক symbol যাচাই
 
 ```python
 async def validate_symbols():
@@ -158,15 +158,15 @@ async def validate_symbols():
     for symbol in symbols:
         try:
             price = await sugar.wait_for_price(symbol, timeout=3.0)
-            print(f"{symbol}: OK (BID: {price.bid})")
+            print(f"{symbol}: ঠিক আছে (BID: {price.bid})")
 
         except TimeoutError:
-            print(f"{symbol}: No quotes available")
+            print(f"{symbol}: কোনো quote পাওয়া যায়নি")
 
     await sugar.disconnect()
 ```
 
-### Example 3: Retry with Exponential Backoff
+### উদাহরণ ৩: ক্রমশ timeout বাড়িয়ে আবার চেষ্টা
 
 ```python
 import asyncio
@@ -188,120 +188,120 @@ async def get_price_with_retry():
     for attempt in range(max_attempts):
         try:
             price = await sugar.wait_for_price(timeout=timeout)
-            print(f"Success on attempt {attempt + 1}")
+            print(f"{attempt + 1}-তম চেষ্টায় সফল")
             print(f"BID: {price.bid}, ASK: {price.ask}")
             break
 
         except TimeoutError:
-            print(f"Attempt {attempt + 1} failed, retrying...")
+            print(f"{attempt + 1}-তম চেষ্টা ব্যর্থ, আবার চেষ্টা করছি...")
             timeout *= 2  # Exponential backoff
 
             if attempt == max_attempts - 1:
-                print("All attempts failed")
+                print("সব চেষ্টা ব্যর্থ হয়েছে")
 
     await sugar.disconnect()
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Too short timeout**
+**সাধারণ ভুল ১: Too short timeout**
 ```python
-# ERROR: Timeout too short for slow connections
+# ERROR: ধীর connection-এর জন্য timeout খুব কম
 try:
     price = await sugar.wait_for_price(timeout=0.1)
 except TimeoutError:
-    # Fails even with valid connection
+    # connection ঠিক থাকলেও ব্যর্থ হতে পারে
     pass
 ```
 
-**Solution:** Use reasonable timeout (5-10 seconds)
+**সমাধান:** Use reasonable timeout (5-10 seconds)
 ```python
-# Give enough time for network and terminal
+# network ও terminal-এর জন্য যথেষ্ট সময় দিন
 price = await sugar.wait_for_price(timeout=10.0)
 ```
 
-**Pitfall 2: Using during market close**
+**সাধারণ ভুল ২: Using during market close**
 ```python
-# Market closed, will always timeout
+# market বন্ধ থাকলে timeout হবেই
 try:
     price = await sugar.wait_for_price("EURUSD", timeout=5.0)
 except TimeoutError:
-    # Expected during weekends/holidays
+    # weekend বা ছুটির দিনে এটি প্রত্যাশিত
     pass
 ```
 
-**Solution:** Check market hours first or handle timeout gracefully
+**সমাধান:** আগে market hours যাচাই করুন অথবা timeout ঠিকভাবে সামলান
 ```python
 try:
     price = await sugar.wait_for_price(timeout=5.0)
 except TimeoutError:
-    print("Market may be closed or symbol unavailable")
+    print("market বন্ধ থাকতে পারে অথবা symbol অনুপলভ্য")
 ```
 
-**Pitfall 3: Not handling TimeoutError**
+**সাধারণ ভুল ৩: Not handling TimeoutError**
 ```python
-# ERROR: Unhandled exception crashes program
+# ERROR: সামলানো না হলে exception-এ program বন্ধ হয়ে যাবে
 price = await sugar.wait_for_price(timeout=3.0)  # May raise!
 ```
 
-**Solution:** Always wrap in try-except
+**সমাধান:** Always wrap in try-except
 ```python
 try:
     price = await sugar.wait_for_price(timeout=3.0)
 except TimeoutError as e:
-    # Handle timeout gracefully
+    # timeout ঠিকভাবে সামলান
     logger.error(f"Price timeout: {e}")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Validate connection after connect**
+**পরামর্শ ১: Validate connection after connect**
 ```python
 await sugar.quick_connect("YourBroker-Demo")
 
-# Ensure connection is fully operational
+# connection পুরোপুরি সচল কি না নিশ্চিত করুন
 try:
     await sugar.wait_for_price(timeout=10.0)
-    print("Connection ready")
+    print("connection প্রস্তুত")
 except TimeoutError:
-    print("Connection established but no market data")
+    print("connection হয়েছে, তবে market data পাওয়া যায়নি")
 ```
 
-**Tip 2: Use for market hours detection**
+**পরামর্শ ২: Use for market hours detection**
 ```python
-# Quick market availability check
+# market চালু আছে কি না দ্রুত যাচাই করুন
 try:
     await sugar.wait_for_price(timeout=2.0)
     market_open = True
 except TimeoutError:
     market_open = False
 
-print(f"Market {'open' if market_open else 'closed'}")
+print(f"Market {'খোলা' if market_open else 'বন্ধ'}")
 ```
 
-**Tip 3: Combine with symbol selection**
+**পরামর্শ ৩: Combine with symbol selection**
 ```python
-# Ensure symbol is selected and has quotes
+# symbol select করা আছে এবং quote আসছে কি না নিশ্চিত করুন
 symbol = "EURUSD"
 await sugar._service.symbol_select(symbol, True)
 
-# Wait for price to confirm selection worked
+# selection সফল হয়েছে কি না নিশ্চিত করতে price-এর জন্য অপেক্ষা করুন
 try:
     price = await sugar.wait_for_price(symbol, timeout=5.0)
-    print(f"{symbol} selected and receiving quotes")
+    print(f"{symbol} select করা হয়েছে এবং quote আসছে")
 except TimeoutError:
-    print(f"{symbol} selection failed or no quotes")
+    print(f"{symbol} select করা যায়নি অথবা quote আসছে না")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_price_info](get_price_info.md) - Get price without timeout
-- [get_bid](get_bid.md) - Get only BID price
-- [get_ask](get_ask.md) - Get only ASK price
-- [get_spread](get_spread.md) - Get only spread
+- [get_price_info](get_price_info.md) - timeout ছাড়া price নিন
+- [get_bid](get_bid.md) - শুধু BID price নিন
+- [get_ask](get_ask.md) - শুধু ASK price নিন
+- [get_spread](get_spread.md) - শুধু spread নিন

@@ -1,16 +1,16 @@
-## symbol_name — How it works
+## symbol_name — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to retrieve **trading symbol names by index** using the low-level asynchronous method `symbol_name()` and how to safely build a list of symbols with error handling based on it.
+এই উদাহরণে low-level asynchronous method `symbol_name()` দিয়ে index অনুযায়ী **trading symbol-এর নাম নেওয়া** এবং error-handling-সহ নিরাপদে symbol-এর list তৈরি করা দেখানো হয়েছে।
 
-The `symbol_name()` method itself is very simple — it returns the symbol name by a given index. However, in practice, it is almost always used **in pair with `symbols_total()`** and inside a loop.
+`symbol_name()` method-টি সরল—নির্দিষ্ট index-এর symbol-এর নাম ফেরত দেয়। তবে বাস্তবে এটি প্রায় সব সময় **`symbols_total()`-এর সঙ্গে** এবং loop-এর ভেতরে ব্যবহার করা হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_name(
@@ -21,19 +21,19 @@ async def symbol_name(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* `index` — symbol index (numbering starts from `0`)
-* `selected` determines where the symbol list is taken from:
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `index` — symbol-এর index (গণনা `0` থেকে শুরু)।
+* symbol-এর list কোথা থেকে আসবে, তা `selected` নির্ধারণ করে:
 
-  * `True` — only symbols from Market Watch
-  * `False` — all available symbols
-* The method returns an object with the symbol name
+    * `True` — শুধু Market Watch-এর symbol;
+    * `False` — সব উপলভ্য symbol।
+* method-টি symbol-এর নামসহ object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Safe retrieval of symbol list
+## 🧩 কোডের উদাহরণ — নিরাপদে symbol-এর list নেওয়া
 
 ```python
 async def get_symbols_safe(account, selected_only: bool = True) -> list[str]:
@@ -48,129 +48,129 @@ async def get_symbols_safe(account, selected_only: bool = True) -> list[str]:
                 symbol_data = await account.symbol_name(index=i, selected=selected_only)
                 symbols.append(symbol_data.name)
             except Exception as e:
-                print(f"Error getting symbol at index {i}: {e}")
+                print(f"index {i}-এর symbol আনতে error: {e}")
                 continue
 
-        print(f"Successfully retrieved {len(symbols)} out of {total} symbols")
+        print(f"মোট {total}টি symbol-এর মধ্যে {len(symbols)}টি সফলভাবে পাওয়া গেছে")
 
     except Exception as e:
-        print(f"Error getting symbol count: {e}")
+        print(f"symbol-এর সংখ্যা আনতে error: {e}")
 
     return symbols
 ```
 
-This example demonstrates an error-resistant way to iterate through the symbol list.
+এই উদাহরণে symbol-এর list ধরে error সামলে এগোনোর একটি নিরাপদ পদ্ধতি দেখানো হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Getting Symbol Count
+### 1️⃣ Symbol-এর সংখ্যা জানা
 
 ```python
 count_data = await account.symbols_total(selected_only=selected_only)
 total = count_data.total
 ```
 
-At this step:
+এই ধাপে:
 
-* a separate low-level call is performed
-* the server returns the total number of symbols
-* this value is used as the loop boundary
+* আলাদা low-level call করা হয়;
+* server মোট symbol-এর সংখ্যা ফেরত দেয়;
+* loop-এর শেষসীমা হিসেবে এই value ব্যবহার হয়।
 
-Without this step, it is impossible to correctly use `symbol_name()`.
+এই ধাপ ছাড়া `symbol_name()` সঠিকভাবে ব্যবহার করা যায় না।
 
 ---
 
-### 2️⃣ Iterating Through Indices
+### 2️⃣ Index ধরে এগোনো
 
 ```python
 for i in range(total):
 ```
 
-The code iterates through all possible indices:
+code-টি সম্ভাব্য সব index ধরে এগোয়:
 
-* each index corresponds to one symbol
-* the order is determined by the server
+* প্রতিটি index একটি symbol-কে নির্দেশ করে;
+* ক্রম server নির্ধারণ করে।
 
-Indices are not stable identifiers for symbols.
+index symbol-এর স্থায়ী identifier নয়।
 
 ---
 
-### 3️⃣ Getting Symbol Name by Index
+### 3️⃣ Index দিয়ে symbol-এর নাম নেওয়া
 
 ```python
 symbol_data = await account.symbol_name(index=i, selected=selected_only)
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous call is performed
-* the server returns the symbol name for the given index
-* the name is available in the `symbol_data.name` field
+* একটি asynchronous call করা হয়;
+* server নির্দিষ্ট index-এর symbol-এর নাম ফেরত দেয়;
+* নামটি `symbol_data.name` field-এ থাকে।
 
-The method does not return any additional information about the symbol.
+method-টি symbol সম্পর্কে অতিরিক্ত কোনো তথ্য ফেরত দেয় না।
 
 ---
 
-### 4️⃣ Local Error Handling
+### 4️⃣ Local error-handling
 
 ```python
 except Exception as e:
-    print(f"Error getting symbol at index {i}: {e}")
+    print(f"index {i}-এর symbol আনতে error: {e}")
     continue
 ```
 
-Here, important protective logic is implemented:
+এখানে গুরুত্বপূর্ণ সুরক্ষামূলক logic যোগ করা হয়েছে:
 
-* an error retrieving one symbol does not interrupt the entire process
-* the problematic index is simply skipped
-* the loop continues
+* একটি symbol আনতে error হলেও পুরো process থেমে যায় না;
+* সমস্যাযুক্ত index-টি এড়িয়ে যাওয়া হয়;
+* loop চলতে থাকে।
 
-This is especially important when working with large symbol lists.
+বড় symbol list নিয়ে কাজ করার সময় এটি বিশেষভাবে জরুরি।
 
 ---
 
-### 5️⃣ Handling Symbol Count Error
+### 5️⃣ Symbol-এর সংখ্যা পেতে error হলে
 
 ```python
 except Exception as e:
-    print(f"Error getting symbol count: {e}")
+    print(f"symbol-এর সংখ্যা আনতে error: {e}")
 ```
 
-If the total number of symbols could not be retrieved:
+মোট symbol-এর সংখ্যা আনা না গেলে:
 
-* further iteration is impossible
-* the function returns an empty list
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`symbol_name()`**:
-
-* returns the symbol name by index
-* does not know the total number of symbols
-* does not manage list iteration
-* does not handle iteration errors
-
-**`get_symbols_safe()`**:
-
-* retrieves the number of symbols
-* manages the loop
-* handles errors
-* forms the final list
+* এরপর loop চালানো সম্ভব নয়;
+* function খালি list ফেরত দেয়।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-This example illustrates the standard pattern of working with index-based low-level methods:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **get size → iterate → handle errors → collect result**
+**`symbol_name()`-এর কাজ:**
 
-The `symbol_name()` method provides minimal data access, while all iteration and resilience logic is implemented on the user code side.
+* index অনুযায়ী symbol-এর নাম ফেরত দেওয়া;
+* মোট symbol-এর সংখ্যা না জানা;
+* list ধরে iteration পরিচালনা না করা;
+* iteration-এর error সামলানো না।
+
+**`get_symbols_safe()`-এর কাজ:**
+
+* symbol-এর সংখ্যা আনা;
+* loop পরিচালনা করা;
+* error সামলানো;
+* চূড়ান্ত list তৈরি করা।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে index-ভিত্তিক low-level method ব্যবহারের প্রচলিত ধাপ দেখানো হয়েছে:
+
+> **সংখ্যা জানা → iteration → error সামলানো → ফল সংগ্রহ**
+
+`symbol_name()` দিয়ে ন্যূনতম data পাওয়া যায়; iteration ও error-সহনশীলতার সব logic user code-এ থাকে।

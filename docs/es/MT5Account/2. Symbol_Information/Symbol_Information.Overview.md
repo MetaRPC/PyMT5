@@ -24,19 +24,19 @@
 
 ¿Quieres explicaciones detalladas con un análisis del código línea por línea? Consulta estas guías:
 
-- **[symbols_total - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbols_total_HOW\.md)**
-- **[symbol_exist - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_exist_HOW\.md)**
-- **[symbol_name - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_name_HOW\.md)**
-- **[symbol_select - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_select_HOW\.md)**
-- **[symbol_is_synchronized - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_is_synchronized_HOW\.md)**
-- **[symbol_info_double - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_double_HOW\.md)**
-- **[symbol_info_integer - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_integer_HOW\.md)**
-- **[symbol_info_string - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_string_HOW\.md)**
-- **[symbol_info_tick - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_tick_HOW\.md)**
-- **[symbol_info_margin_rate - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_margin_rate_HOW\.md)**
-- **[symbol_info_session_quote - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_quote_HOW\.md)**
-- **[symbol_info_session_trade - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_trade_HOW\.md)**
-- **[symbol_params_many - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_params_many_HOW\.md)**
+- **[symbols_total - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbols_total_HOW.md)**
+- **[symbol_exist - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_exist_HOW.md)**
+- **[symbol_name - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_name_HOW.md)**
+- **[symbol_select - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_select_HOW.md)**
+- **[symbol_is_synchronized - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_is_synchronized_HOW.md)**
+- **[symbol_info_double - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_double_HOW.md)**
+- **[symbol_info_integer - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_integer_HOW.md)**
+- **[symbol_info_string - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_string_HOW.md)**
+- **[symbol_info_tick - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_tick_HOW.md)**
+- **[symbol_info_margin_rate - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_margin_rate_HOW.md)**
+- **[symbol_info_session_quote - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_quote_HOW.md)**
+- **[symbol_info_session_trade - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_trade_HOW.md)**
+- **[symbol_params_many - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_params_many_HOW.md)**
 
 ---
 
@@ -82,8 +82,7 @@
 ## ℹ️ Referencias cruzadas y aspectos importantes
 
 - **symbol_params_many** - RECOMENDADO para obtener varias propiedades (una sola llamada en lugar de muchas).
-- **symbol_params_many · `request`** - el parámetro `request` es un `SymbolParamsManyRequest` con los campos: `symbol_name`, `sort_type`, `page_number`, `items_per_page`.
-- **BID vs ASK** - BID es el mejor precio comprador del mercado (el precio al que puedes vender); ASK es el mejor precio vendedor (el precio al que puedes comprar). Spread = ASK - BID.
+- **BID vs ASK** - BID es el precio al que se puede vender; ASK, el precio al que se puede comprar. Spread = ASK - BID.
 - **DIGITS** - número de posiciones decimales del símbolo (por ejemplo, 5 para EURUSD = 1.12345).
 - **SPREAD** - spread actual expresado en puntos, no en pips (para 5 dígitos: 1 pip = 10 puntos).
 - **Market Watch** - los símbolos deben estar en Market Watch para obtener sus precios.
@@ -95,7 +94,7 @@
 
 ## 🟢 Fragmentos mínimos de código
 
-```
+```python
 from MetaRpcMT5.mt5_account import MT5Account
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 
@@ -109,14 +108,14 @@ if data.symbol_infos:
     print(f"Tamaño del contrato: {info.trade_contract_size}")
 ```
 
-```
+```python
 # Obtener el tick actual
 tick = await account.symbol_info_tick(symbol="EURUSD")
 print(f"BID: {tick.bid}, ASK: {tick.ask}")
 print(f"Spread: {tick.ask - tick.bid}")
 ```
 
-```
+```python
 # Obtener propiedades específicas
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -133,19 +132,18 @@ digits_data = await account.symbol_info_integer(
 print(f"BID: {bid_data.value:.{digits_data.value}f}")
 ```
 
-```
+```python
 # Comprobar si existe un símbolo
 data = await account.symbol_exist(symbol="EURUSD")
 if data.exists:
     print(f"[OK] EURUSD existe ({'personalizado' if data.is_custom else 'estándar'})")
 ```
 
-```
+```python
 # Obtener todos los símbolos de Market Watch
 count_data = await account.symbols_total(selected_only=True)
 
 symbols = []
-
 for i in range(count_data.total):
     name_data = await account.symbol_name(index=i, selected=True)
     symbols.append(name_data.name)
@@ -153,14 +151,14 @@ for i in range(count_data.total):
 print(f"Símbolos de Market Watch: {symbols}")
 ```
 
-```
+```python
 # Añadir un símbolo a Market Watch
 result = await account.symbol_select(symbol="EURUSD", select=True)
 if result.success:
     print("[OK] Símbolo añadido a Market Watch")
 ```
 
-```
+```python
 # Calcular el spread en pips
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -177,7 +175,7 @@ spread_pips = spread_points / 10 if digits == 5 else spread_points
 print(f"Spread: {spread_pips:.1f} pips")
 ```
 
-```
+```python
 # Obtener todos los símbolos con sus parámetros
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 
@@ -189,7 +187,7 @@ for info in data.symbol_infos:
     print(f"{info.name}: BID={info.bid}, ASK={info.ask}, Spread={info.spread}")
 ```
 
-```
+```python
 # Obtener las tasas de margen
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -202,7 +200,7 @@ print(f"Tasa de margen inicial: {rates.initial_margin_rate}")
 print(f"Tasa de margen de mantenimiento: {rates.maintenance_margin_rate}")
 ```
 
-```
+```python
 # Comprobar los horarios de trading
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -224,8 +222,6 @@ print(f"Trading del lunes: {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to
 
 ## 📚 Véase también
 
-- **Información de la cuenta:** [Account_Information.Overview]\(../1. Account_Information/Account_Information.Overview\.md) - obtener el saldo, el equity y el apalancamiento de la cuenta.
-- **Posiciones y órdenes:** [Positions_Orders.Overview]\(../3. Positions_Orders/Positions_Orders.Overview\.md) - gestionar posiciones abiertas y órdenes.
-- **Operaciones de trading:** [Trading_Operations.Overview]\(../5. Trading_Operations/Trading_Operations.Overview\.md) - enviar y gestionar operaciones.
-
-Corrige la definición de BID y ASKUnifica los nombres de los parámetros
+- **Información de la cuenta:** [Account_Information.Overview](../1. Account_Information/Account_Information.Overview.md) - obtener el saldo, el patrimonio y el apalancamiento de la cuenta.
+- **Posiciones y órdenes:** [Positions_Orders.Overview](../3. Positions_Orders/Positions_Orders.Overview.md) - gestionar posiciones abiertas y órdenes.
+- **Operaciones de trading:** [Trading_Operations.Overview](../5. Trading_Operations/Trading_Operations.Overview.md) - enviar y gestionar operaciones.

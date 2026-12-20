@@ -17,6 +17,7 @@
 async def balance(self) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -53,6 +54,7 @@ MT5Account.account_summary()
 Terminal MT5
 ```
 
+
 **Qué ocurre:**
 
 1. La propiedad reenvía la llamada a `get_balance()`.
@@ -79,14 +81,15 @@ Terminal MT5
 ```python
 # Con la propiedad (más conciso)
 balance = await sugar.balance
-print(f"Balance: ${balance:.2f}")
+print(f"Saldo: ${balance:.2f}")
 
 # Con el método (forma tradicional)
 balance = await sugar.get_balance()
-print(f"Balance: ${balance:.2f}")
+print(f"Saldo: ${balance:.2f}")
 
 # Ambas formas son equivalentes
 ```
+
 
 ### 2) Utilizarla en expresiones
 
@@ -100,6 +103,7 @@ if await sugar.get_balance() < 1000:
     print("Balance bajo")
 ```
 
+
 ### 3) Consultar varias propiedades
 
 ```python
@@ -108,10 +112,11 @@ balance = await sugar.balance
 equity = await sugar.equity
 profit = await sugar.profit
 
-print(f"Balance: ${balance:.2f}")
+print(f"Saldo: ${balance:.2f}")
 print(f"Capital: ${equity:.2f}")
 print(f"Beneficio: ${profit:+.2f}")
 ```
+
 
 ---
 
@@ -144,6 +149,7 @@ balance = sugar.balance  # Devuelve una corrutina
 balance = await sugar.balance
 ```
 
+
 ### 2) Intentar asignar un valor a la propiedad
 
 ```python
@@ -153,6 +159,7 @@ sugar.balance = 10000  # No está permitido
 # Las propiedades sirven para LEER valores
 balance = await sugar.balance  # Correcto
 ```
+
 
 ---
 

@@ -84,7 +84,7 @@ async def calc_risk_reward():
 
         rr_ratio = reward / risk
 
-        print("[ANÁLISIS DE RIESGO/RECOMPENSA]")
+        print("[RISK/REWARD ANALYSIS]")
         print(f"  Entrada: {entry}")
         print(f"  SL: {stop_loss} (riesgo: ${risk:.2f})")
         print(f"  TP: {take_profit} (recompensa: ${reward:.2f})")
@@ -117,7 +117,11 @@ await account.connect_by_server_name(
 )
 ```
 
-En este paso se crea una instancia de `MT5Account` con los datos de conexión, se establece mediante gRPC la conexión con el terminal MetaTrader 5 y se indica el símbolo base del gráfico para la inicialización.
+En este paso:
+
+* se crea una instancia de `MT5Account` con los datos de conexión;
+* se establece mediante gRPC la conexión con el terminal MetaTrader 5;
+* se indica el símbolo base del gráfico para la inicialización.
 
 Este es el procedimiento de conexión habitual, necesario antes de realizar operaciones.
 
@@ -131,7 +135,11 @@ stop_loss = 1.09950  # SL a 50 pips
 take_profit = 1.10100  # TP a 100 pips
 ```
 
-Aquí se define el precio de entrada previsto, se establece el Stop Loss 50 pips por debajo de la entrada y el Take Profit 100 pips por encima.
+Aquí:
+
+* se define el precio de entrada previsto;
+* se establece el Stop Loss 50 pips por debajo de la entrada;
+* se establece el Take Profit 100 pips por encima.
 
 Son **valores hipotéticos para planificar**. Todavía no se abre ninguna operación.
 
@@ -178,9 +186,14 @@ profit_result = await account.order_calc_profit(profit_req)
 reward = profit_result.profit
 ```
 
-En este paso, el servidor calcula el beneficio si se alcanza el Take Profit. Se mantienen los mismos parámetros de operación (símbolo, volumen y tipo de orden); solo cambia `close_price`, que ahora corresponde al nivel de Take Profit.
+En este paso:
 
-El resultado es positivo y representa la ganancia potencial. El estado de la cuenta no cambia.
+* el servidor calcula el beneficio si se alcanza el Take Profit;
+* se mantienen los mismos parámetros de operación (símbolo, volumen y tipo de orden);
+* solo cambia `close_price`, que ahora corresponde al nivel de Take Profit;
+* el resultado es un valor positivo que representa la ganancia potencial.
+
+El estado de la cuenta no cambia.
 
 ---
 
@@ -190,9 +203,11 @@ El resultado es positivo y representa la ganancia potencial. El estado de la cue
 rr_ratio = reward / risk
 ```
 
-El código de la aplicación divide la recompensa potencial por el riesgo potencial para obtener la relación riesgo/recompensa.
+El código de la aplicación:
 
-Por ejemplo, si la recompensa es de 100 $ y el riesgo de 50 $, la relación R:R es 2, es decir, 1:2.
+* divide la recompensa potencial por el riesgo potencial;
+* obtiene la relación riesgo/recompensa;
+* por ejemplo, expresa una recompensa de 100 $ y un riesgo de 50 $ como una relación R:R de 2 (o 1:2).
 
 La API no interviene en este paso: es lógica de negocio.
 
@@ -201,7 +216,7 @@ La API no interviene en este paso: es lógica de negocio.
 ### 6️⃣ Mostrar los resultados
 
 ```python
-print("[ANÁLISIS DE RIESGO/RECOMPENSA]")
+print("[RISK/REWARD ANALYSIS]")
 print(f"  Entrada: {entry}")
 print(f"  SL: {stop_loss} (riesgo: ${risk:.2f})")
 print(f"  TP: {take_profit} (recompensa: ${reward:.2f})")
@@ -211,7 +226,7 @@ print(f"  Relación R:R: 1:{rr_ratio:.2f}")
 Ejemplo de salida:
 
 ```
-[ANÁLISIS DE RIESGO/RECOMPENSA]
+[RISK/REWARD ANALYSIS]
   Entrada: 1.1
   SL: 1.0995 (riesgo: $50.00)
   TP: 1.101 (recompensa: $100.00)
@@ -224,9 +239,21 @@ Esto indica que por cada dólar arriesgado se podrían ganar dos: una relación 
 
 ## Responsabilidad del método de bajo nivel
 
-**`order_calc_profit()`** calcula el beneficio en el servidor teniendo en cuenta las propiedades del símbolo, el tamaño del lote y el movimiento del precio. No abre operaciones ni afecta a la cuenta.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación define la entrada, el Stop Loss y el Take Profit, calcula el riesgo y la recompensa, interpreta el resultado y toma decisiones según la relación R:R.
+**`order_calc_profit()`**:
+
+* calcula el beneficio en el servidor;
+* tiene en cuenta las propiedades del símbolo, el tamaño del lote y el movimiento del precio;
+* no abre operaciones;
+* no afecta a la cuenta.
+
+**Código de la aplicación:**
+
+* define la entrada, el Stop Loss y el Take Profit;
+* realiza dos cálculos (riesgo y recompensa);
+* interpreta el resultado;
+* toma decisiones según la relación R:R.
 
 ---
 
@@ -236,7 +263,9 @@ Este ejemplo muestra un patrón de trading:
 
 > **planificar la operación → calcular el riesgo → calcular la recompensa → evaluar la relación → decidir**
 
-`order_calc_profit()` está pensado para la etapa de planificación y debe utilizarse **antes de abrir una operación**, no después. Permite tomar decisiones con información sin poner en riesgo el estado de la cuenta.
+`order_calc_profit()` está pensado para la etapa de planificación y debe utilizarse **antes de abrir una operación**, no después.
+
+Permite tomar decisiones con información sin poner en riesgo el estado de la cuenta.
 
 Usos habituales:
 

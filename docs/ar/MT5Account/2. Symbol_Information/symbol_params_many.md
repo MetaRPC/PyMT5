@@ -577,7 +577,7 @@ message SymbolParamsManyData {
 
 * **إعادة الاتصال التلقائية:** حماية مدمجة من أخطاء gRPC المؤقتة، مع إعادة الاتصال تلقائيًا عبر `execute_with_reconnect`.
 * **المهلة الافتراضية:** إذا كانت `deadline` تساوي `None`، فستنتظر الطريقة إلى أجل غير مسمى أو حتى انتهاء مهلة الخادم.
-* **RECOMMENDED method:** هذه أكفأ طريقة لجلب بيانات الرمز؛ إذ يعيد استدعاء واحد أكثر من 100 حقل.
+* **الطريقة الموصى بها:** هذه أكفأ طريقة لجلب بيانات الرمز؛ إذ يعيد استدعاء واحد أكثر من 100 حقل.
 * **الأداء:** جلب جميع المعلمات في استدعاء واحد أسرع بكثير من عدة استدعاءات `symbol_info_*`.
 * **إنشاء الطلب:** أنشئ كائن `SymbolParamsManyRequest` واضبط الحقول المطلوبة.
 * **طلب رمز واحد:** اضبط `symbol_name` في الطلب لجلب بيانات رمز محدد.
@@ -611,7 +611,7 @@ if data.symbol_infos:
     print(f"الوصف: {info.sym_description}")
     print(f"BID: {info.bid}")
     print(f"ASK: {info.ask}")
-    print(f"Spread: {info.spread} points")
+    print(f"Spread: {info.spread} نقطة")
     print(f"المنازل العشرية: {info.digits}")
     print(f"حجم العقد: {info.trade_contract_size}")
     print(f"قيمة التيك: {info.trade_tick_value}")
@@ -758,7 +758,7 @@ for symbol in symbols_to_compare:
         info = data.symbol_infos[0]
 
         print(f"\n{info.name} - {info.sym_description}")
-        print(f"  Spread: {info.spread} points")
+        print(f"  Spread: {info.spread} نقطة")
         print(f"  قيمة التيك: {info.trade_tick_value}")
         print(f"  حجم العقد: {info.trade_contract_size}")
         print(f"  الحد الأدنى/الأقصى للحجم: {info.volume_min} / {info.volume_max}")
@@ -822,7 +822,7 @@ async def calculate_trading_costs(account, symbol: str, volume: float):
     margin_initial = info.margin_initial
 
     print(f"\n{symbol} تكاليف التداول (الحجم: {volume}):")
-    print(f"  Spread: {spread_points} points")
+    print(f"  Spread: {spread_points} نقطة")
     print(f"  تكلفة الفارق: ${spread_cost:.2f}")
     print(f"  الهامش الأولي: ${margin_initial:.2f}")
     print(f"  قيمة التيك: ${tick_value:.2f}")

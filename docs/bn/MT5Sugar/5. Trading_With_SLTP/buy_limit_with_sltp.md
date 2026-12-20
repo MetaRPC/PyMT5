@@ -1,16 +1,16 @@
-# Place BUY LIMIT with SL/TP (`buy_limit_with_sltp`)
+# SL/TP-সহ BUY LIMIT order দিন (`buy_limit_with_sltp`)
 
-> **Sugar method:** Places BUY LIMIT pending order with Stop Loss and Take Profit.
+> **Sugar method:** Stop Loss ও Take Profit-সহ BUY LIMIT pending order দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.buy_limit_with_sltp(symbol, volume, price, sl, tp, sl_pips, tp_pips, comment, magic)`
-* **Returns:** Order ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** order-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def buy_limit_with_sltp(
@@ -29,55 +29,55 @@ async def buy_limit_with_sltp(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Order volume in lots |
-| `price` | `float` | Yes | `0.0` | Limit price (must be BELOW current ASK) |
-| `sl` | `Optional[float]` | No | `None` | Stop Loss price (absolute price) |
-| `tp` | `Optional[float]` | No | `None` | Take Profit price (absolute price) |
-| `sl_pips` | `Optional[float]` | No | `None` | Stop Loss in pips from entry (alternative to sl) |
-| `tp_pips` | `Optional[float]` | No | `None` | Take Profit in pips from entry (alternative to tp) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ order-এর volume |
+| `price` | `float` | হ্যাঁ | `0.0` | limit price (বর্তমান ASK-এর নিচে হতে হবে) |
+| `sl` | `Optional[float]` | না | `None` | Stop Loss-এর নির্দিষ্ট price |
+| `tp` | `Optional[float]` | না | `None` | Take Profit-এর নির্দিষ্ট price |
+| `sl_pips` | `Optional[float]` | না | `None` | entry থেকে Stop Loss-এর দূরত্ব pips-এ (`sl`-এর বিকল্প) |
+| `tp_pips` | `Optional[float]` | না | `None` | entry থেকে Take Profit-এর দূরত্ব pips-এ (`tp`-এর বিকল্প) |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Order ticket number (unique identifier) |
+| `int` | order-এর ticket number (unique identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order placement fails (returned_code != 10009)
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Places BUY LIMIT order below current price
-- Sets SL/TP on the pending order
-- When order fills, SL/TP automatically active
-- Supports both absolute prices and pips from entry
-
-**Key behaviors:**
-
-- BUY LIMIT price must be BELOW current ASK
-- SL/TP calculated from entry price (not current price)
-- BUY: SL below entry, TP above entry
-- Pips calculation uses entry price as reference
-- Order stays pending until price reached
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order দিতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- বর্তমান price-এর নিচে BUY LIMIT order দেয়
+- pending order-এ SL/TP set করে
+- order পূরণ হলে SL/TP স্বয়ংক্রিয়ভাবে কার্যকর হয়
+- নির্দিষ্ট price এবং entry থেকে pips—দুইভাবেই মান দেওয়া যায়
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- BUY LIMIT price বর্তমান ASK-এর নিচে হতে হবে
+- SL/TP বর্তমান price নয়, entry price থেকে হিসাব হয়
+- BUY: SL entry-এর নিচে, TP entry-এর ওপরে
+- pips-এর হিসাব entry price-কে ভিত্তি ধরে হয়
+- price নির্ধারিত level-এ না পৌঁছানো পর্যন্ত order pending থাকে
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.buy_limit_with_sltp()
@@ -93,16 +93,16 @@ TradingHelperService.OrderSend()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar validates entry price parameter
-2. If sl_pips or tp_pips provided, fetches symbol info for point value
-3. Calculates SL/TP from entry price: SL = price - (pips × point × 10), TP = price + (pips × point × 10)
-4. Builds OrderSendRequest with TMT5_ORDER_TYPE_BUY_LIMIT and SL/TP
-5. Sends order through Service → Account → gRPC
-6. Returns order ticket, order stays pending
+১. Sugar entry price parameter যাচাই করে
+২. sl_pips বা tp_pips দিলে point value জানতে symbol info আনে
+৩. entry price থেকে SL/TP হিসাব করে: SL = price - (pips × point × 10), TP = price + (pips × point × 10)
+৪. TMT5_ORDER_TYPE_BUY_LIMIT ও SL/TP-সহ OrderSendRequest তৈরি করে
+৫. Service → Account → gRPC পথে order পাঠায়
+৬. order ticket ফেরত দেয়; order pending থাকে
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:984`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -110,26 +110,26 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `buy_limit_with_sltp()` when:**
+**`buy_limit_with_sltp()` ব্যবহার করুন, যখন:**
 
-- Want to buy at lower price with automatic risk management
-- Planning entry with predefined SL/TP
-- Buy the dip strategy with protection
-- Setting up orders before market moves
+- কম price-এ কিনতে এবং স্বয়ংক্রিয় risk management ব্যবহার করতে চান
+- আগে থেকে ঠিক করা SL/TP-সহ entry পরিকল্পনা করছেন
+- সুরক্ষাসহ buy the dip strategy ব্যবহার করছেন
+- market নড়াচড়ার আগেই order প্রস্তুত করছেন
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need immediate entry (use `buy_market_with_sltp()`)
-- Want to modify SL/TP after order fills
-- Price may never reach limit level
+- সঙ্গে সঙ্গে entry দরকার (`buy_market_with_sltp()` ব্যবহার করুন)
+- order পূরণ হলে SL/TP পরিবর্তন করতে চান
+- price limit level-এ নাও পৌঁছাতে পারে
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Buy Dip with Pips Protection
+### উদাহরণ ১: pips-এ সুরক্ষাসহ কম price-এ BUY
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -145,8 +145,8 @@ async def buy_dip_protected():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current ASK: 1.0850
-    # Place BUY LIMIT at 1.0840 with SL/TP
+    # বর্তমান ASK: 1.0850
+    # 1.0840-এ SL/TP-সহ BUY LIMIT দিন
     ticket = await sugar.buy_limit_with_sltp(
         price=1.0840,
         volume=0.1,
@@ -155,11 +155,11 @@ async def buy_dip_protected():
         comment="Buy dip protected"
     )
 
-    print(f"BUY LIMIT order: #{ticket} at 1.0840")
-    print(f"When filled: SL=1.0790, TP=1.0940")
+    print(f"1.0840-এ BUY LIMIT order: #{ticket}")
+    print(f"পূরণ হলে: SL=1.0790, TP=1.0940")
 ```
 
-### Example 2: Support Level Entry
+### উদাহরণ ২: Support Level Entry
 
 ```python
 async def buy_at_support():
@@ -173,10 +173,10 @@ async def buy_at_support():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Support at 1.0820
+    # support level: 1.0820
     support = 1.0820
 
-    # Place BUY LIMIT at support with absolute SL/TP
+    # নির্দিষ্ট SL/TP-সহ support level-এ BUY LIMIT দিন
     ticket = await sugar.buy_limit_with_sltp(
         price=support,
         volume=0.1,
@@ -185,10 +185,10 @@ async def buy_at_support():
         comment="Support bounce"
     )
 
-    print(f"Order at support {support}: #{ticket}")
+    print(f"support {support}-এ order: #{ticket}")
 ```
 
-### Example 3: Grid Trading with Protection
+### উদাহরণ ৩: Grid Trading with Protection
 
 ```python
 async def protected_grid():
@@ -202,8 +202,8 @@ async def protected_grid():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current ASK: 1.0850
-    # Place grid of BUY LIMIT orders below
+    # বর্তমান ASK: 1.0850
+    # নিচের price level-গুলোতে grid আকারে BUY LIMIT order দিন
     base_price = 1.0840
     grid_step = 0.0010  # 10 pips
 
@@ -219,22 +219,22 @@ async def protected_grid():
             comment=f"Grid {i+1} at {entry_price}"
         )
         tickets.append(ticket)
-        print(f"Grid order #{ticket} at {entry_price}")
+        print(f"{entry_price} দামে grid order #{ticket}")
 
-    print(f"Total grid orders: {len(tickets)}")
+    print(f"মোট grid order: {len(tickets)}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Using current price for SL/TP calculation**
+**সাধারণ ভুল ১: SL/TP হিসাব করতে বর্তমান price ব্যবহার করা**
 ```python
-# WRONG: Calculating SL/TP from current price
+# ভুল: বর্তমান price থেকে SL/TP হিসাব করা হচ্ছে
 ask = await sugar.get_ask()  # 1.0850
 entry_price = 1.0840
 
-# ERROR: SL/TP should be relative to entry (1.0840), not current (1.0850)
+# ERROR: SL/TP বর্তমান price (1.0850) নয়, entry (1.0840)-এর তুলনায় নির্ধারণ করতে হবে
 ticket = await sugar.buy_limit_with_sltp(
     price=entry_price,
     sl=ask - 0.0050,  # WRONG: Based on current price
@@ -242,18 +242,18 @@ ticket = await sugar.buy_limit_with_sltp(
 )
 ```
 
-**Solution:** Calculate SL/TP from entry price or use pips
+**সমাধান:** entry price থেকে SL/TP হিসাব করুন অথবা pips ব্যবহার করুন
 ```python
 entry_price = 1.0840
 
-# Option 1: Use pips (automatic calculation from entry)
+# বিকল্প ১: pips ব্যবহার করুন (entry থেকে স্বয়ংক্রিয় হিসাব)
 ticket = await sugar.buy_limit_with_sltp(
     price=entry_price,
     sl_pips=50,
     tp_pips=100
 )
 
-# Option 2: Calculate from entry price
+# বিকল্প ২: entry price থেকে হিসাব করুন
 ticket = await sugar.buy_limit_with_sltp(
     price=entry_price,
     sl=entry_price - 0.0050,  # From entry
@@ -261,9 +261,9 @@ ticket = await sugar.buy_limit_with_sltp(
 )
 ```
 
-**Pitfall 2: Entry price above current ASK**
+**সাধারণ ভুল ২: entry price বর্তমান ASK-এর ওপরে রাখা**
 ```python
-# ERROR: BUY LIMIT must be BELOW current price
+# ERROR: BUY LIMIT বর্তমান price-এর নিচে হতে হবে
 ask = await sugar.get_ask()  # 1.0850
 
 try:
@@ -276,7 +276,7 @@ except RuntimeError as e:
     print(e)  # "Order failed: Invalid price"
 ```
 
-**Solution:** Ensure limit price below current ASK
+**সমাধান:** limit price যেন বর্তমান ASK-এর নিচে থাকে তা নিশ্চিত করুন
 ```python
 ask = await sugar.get_ask()  # 1.0850
 entry_price = ask - 0.0010   # 1.0840 (below)
@@ -288,9 +288,9 @@ ticket = await sugar.buy_limit_with_sltp(
 )
 ```
 
-**Pitfall 3: Forgetting SL/TP direction**
+**সাধারণ ভুল ৩: Forgetting SL/TP direction**
 ```python
-# ERROR: SL above entry, TP below entry (backwards!)
+# ERROR: SL entry-এর ওপরে আর TP নিচে (দিক উল্টো!)
 ticket = await sugar.buy_limit_with_sltp(
     price=1.0840,
     sl=1.0850,  # WRONG: Above entry
@@ -298,7 +298,7 @@ ticket = await sugar.buy_limit_with_sltp(
 )
 ```
 
-**Solution:** BUY = SL below, TP above
+**সমাধান:** BUY হলে SL entry-এর নিচে, TP ওপরে দিন
 ```python
 entry = 1.0840
 
@@ -311,11 +311,11 @@ ticket = await sugar.buy_limit_with_sltp(
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Use pips for clean orders**
+**পরামর্শ ১: সহজে order দিতে pips ব্যবহার করুন**
 ```python
-# Pips automatically calculate correct SL/TP from entry
+# pips দিলে entry থেকে সঠিক SL/TP স্বয়ংক্রিয়ভাবে হিসাব হয়
 ticket = await sugar.buy_limit_with_sltp(
     price=1.0840,
     volume=0.1,
@@ -325,10 +325,10 @@ ticket = await sugar.buy_limit_with_sltp(
 )
 ```
 
-**Tip 2: Place orders ahead of known levels**
+**পরামর্শ ২: জানা level-এ আগে থেকেই order দিন**
 ```python
-# Economic calendar: support at 1.0820
-# Place order before market reaches level
+# economic calendar অনুযায়ী support: 1.0820
+# market level-এ পৌঁছানোর আগে order দিন
 ticket = await sugar.buy_limit_with_sltp(
     price=1.0820,
     volume=0.1,
@@ -336,37 +336,37 @@ ticket = await sugar.buy_limit_with_sltp(
     tp_pips=90,
     comment="Pre-placed at support"
 )
-# Order waits until price drops to 1.0820
+# price 1.0820-এ নামা পর্যন্ত order অপেক্ষায় থাকবে
 ```
 
-**Tip 3: Check order status later**
+**পরামর্শ ৩: পরে order-এর status পরীক্ষা করুন**
 ```python
-# Place order
+# order দিন
 ticket = await sugar.buy_limit_with_sltp(
     price=1.0840,
     sl_pips=50,
     tp_pips=100
 )
 
-# Later: check if filled
+# পরে পরীক্ষা করুন order পূরণ হয়েছে কি না
 positions = await sugar._service.get_opened_orders()
 
 filled = False
 for pos in positions.position_infos:
     if pos.ticket == ticket:
         filled = True
-        print(f"Order #{ticket} filled and now a position")
+        print(f"order #{ticket} পূরণ হয়েছে; এখন এটি position")
         break
 
 if not filled:
-    print(f"Order #{ticket} still pending")
+    print(f"order #{ticket} এখনও pending")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [sell_limit_with_sltp](sell_limit_with_sltp.md) - SELL LIMIT with SL/TP
-- [buy_market_with_sltp](buy_market_with_sltp.md) - BUY at market with SL/TP
-- [buy_limit](../4.%20Simple_Trading/buy_limit.md) - BUY LIMIT without SL/TP
-- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) - Modify SL/TP after fill
+- [sell_limit_with_sltp](sell_limit_with_sltp.md) — SL/TP-সহ SELL LIMIT
+- [buy_market_with_sltp](buy_market_with_sltp.md) — market price-এ SL/TP-সহ BUY
+- [buy_limit](../4.%20Simple_Trading/buy_limit.md) — SL/TP ছাড়া BUY LIMIT
+- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) — order পূরণের পর SL/TP পরিবর্তন করুন

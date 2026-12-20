@@ -48,19 +48,19 @@ async def log_ticket_changes():
             current_orders = set(update.pending_order_tickets)
 
             for ticket in current_positions - prev_positions:
-                logfile.write(f"{timestamp},فتح_مركز,{ticket}\n")
+                logfile.write(f"{timestamp},POSITION_OPENED,{ticket}\n")
                 logfile.flush()
 
             for ticket in prev_positions - current_positions:
-                logfile.write(f"{timestamp},إغلاق_مركز,{ticket}\n")
+                logfile.write(f"{timestamp},POSITION_CLOSED,{ticket}\n")
                 logfile.flush()
 
             for ticket in current_orders - prev_orders:
-                logfile.write(f"{timestamp},إنشاء_أمر,{ticket}\n")
+                logfile.write(f"{timestamp},ORDER_CREATED,{ticket}\n")
                 logfile.flush()
 
             for ticket in prev_orders - current_orders:
-                logfile.write(f"{timestamp},إزالة_أمر,{ticket}\n")
+                logfile.write(f"{timestamp},ORDER_REMOVED,{ticket}\n")
                 logfile.flush()
 
             prev_positions = current_positions
@@ -153,10 +153,10 @@ prev_positions - current_positions
 ### 6️⃣ تفسير الفروق على أنها أحداث
 
 ```python
-فتح_مركز
-إغلاق_مركز
-إنشاء_أمر
-إزالة_أمر
+POSITION_OPENED
+POSITION_CLOSED
+ORDER_CREATED
+ORDER_REMOVED
 ```
 
 في هذه المرحلة يقوم المستخدم بما يلي:

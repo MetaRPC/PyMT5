@@ -15,7 +15,7 @@ SDK **gRPC**-এর মাধ্যমে টার্মিনালের স�
 
 তাই SDK দুটি সমান্তরাল API প্রদান করার পরিবর্তে একটি মডেল — async — অনুসরণ করে।
 
-```
+```python
 summary = await service.get_account_summary()   # ✅ await ব্যবহার করুন
 summary = service.get_account_summary()         # ❌ এটি একটি coroutine অবজেক্ট, ডেটা নয়
 ```
@@ -24,7 +24,7 @@ summary = service.get_account_summary()         # ❌ এটি একটি cor
 
 আপনার কোনো ফ্রেমওয়ার্কের প্রয়োজন নেই — এন্ট্রি coroutine-কে `asyncio.run(...)` দিয়ে wrap করুন:
 
-```
+```python
 import asyncio
 from pymt5.mt5_service import MT5Service
 from demo_helpers import load_settings, create_and_connect_mt5
@@ -56,7 +56,7 @@ Jupyter-এ ইভেন্ট লুপ আগে থেকেই চলছে,
 
 তাই `asyncio.run()` শুধু এমন একটি **স্বয়ংসম্পূর্ণ coroutine**-এর জন্য উপযুক্ত, যা একইবারে সংযোগ স্থাপন, কাজ সম্পাদন এবং সংযোগ বিচ্ছিন্ন করে:
 
-```
+```python
 import asyncio
 from pymt5.mt5_service import MT5Service
 from demo_helpers import load_settings, create_and_connect_mt5
@@ -77,7 +77,7 @@ balance = get_balance_once()
 
 একবার সংযোগ স্থাপন করে পরবর্তী সময়ে **একাধিক** synchronous কল করার জন্য, একটি daemon থ্রেডে একটি ইভেন্ট লুপ চালান এবং `run_coroutine_threadsafe` ব্যবহার করে সেখানে coroutine পাঠান। সংযোগ স্থাপনসহ সবকিছু একই ইভেন্ট লুপে চলে, ফলে চ্যানেলটি কার্যকর থাকে:
 
-```
+```python
 import asyncio
 import threading
 from pymt5.mt5_service import MT5Service
@@ -138,6 +138,6 @@ mt5.close()
 
 ## আরও দেখুন
 
-- শুরু করুন — ইনস্টলেশন এবং প্রথম সংযোগ।
-- gRPC স্ট্রিমিং — সাবস্ক্রিপশন, বাতিলকরণ, পুনঃসংযোগ।
-- আপনার প্রথম প্রজেক্ট — একটি সম্পূর্ণ, চালানোর উপযোগী স্ক্রিপ্ট।
+- [শুরু করা](GETTING_STARTED.md) — ইনস্টলেশন এবং প্রথম সংযোগ।
+- [gRPC স্ট্রিমিং](GRPC_STREAM_MANAGEMENT.md) — সাবস্ক্রিপশন, বাতিলকরণ, পুনঃসংযোগ।
+- [আপনার প্রথম প্রজেক্ট](Your_First_Project.md) — একটি সম্পূর্ণ, চালানোর উপযোগী স্ক্রিপ্ট।

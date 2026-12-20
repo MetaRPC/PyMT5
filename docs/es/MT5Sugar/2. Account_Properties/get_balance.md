@@ -16,6 +16,7 @@
 async def get_balance(self) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -53,6 +54,7 @@ AccountHelperService.AccountSummary()
     ↓ terminal MT5
 ```
 
+
 **Qué ocurre:**
 
 1. **Capa Sugar:** método asíncrono sencillo, sin parámetros.
@@ -84,9 +86,10 @@ AccountHelperService.AccountSummary()
 
 ```python
 balance = await sugar.get_balance()
-print(f"Balance: ${balance:.2f}")
-# Salida: Balance: $10000.00
+print(f"Saldo: ${balance:.2f}")
+# Salida: Saldo: $10000.00
 ```
+
 
 ### 2) Comprobar el balance antes de operar
 
@@ -100,6 +103,7 @@ if balance < 1000:
 print("Balance suficiente; se continúa con la operación")
 ```
 
+
 ### 3) Calcular una cantidad de riesgo
 
 ```python
@@ -108,13 +112,14 @@ risk_percent = 2.0
 
 risk_amount = balance * risk_percent / 100.0
 
-print(f"Balance:       ${balance:.2f}")
+print(f"Saldo:       ${balance:.2f}")
 print(f"Riesgo (2 %):  ${risk_amount:.2f}")
 
 # Alternativa recomendada: utilizar calculate_position_size()
 lot_size = await sugar.calculate_position_size("EURUSD", risk_percent, 50)
 print(f"Tamaño del lote: {lot_size:.2f}")
 ```
+
 
 ---
 
@@ -136,6 +141,7 @@ account_info = await sugar.get_account_info()
 # Ya tienes balance, equity, margin, free_margin, profit, etc.
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -150,6 +156,7 @@ balance = await sugar.get_balance()  # No incluye las posiciones abiertas
 equity = await sugar.get_equity()  # Incluye el P/L flotante
 ```
 
+
 ### 2) Olvidar await
 
 ```python
@@ -159,6 +166,7 @@ balance = sugar.get_balance()  # Devuelve una corrutina, no un float
 # CORRECTO: utiliza await con los métodos asíncronos
 balance = await sugar.get_balance()
 ```
+
 
 ---
 

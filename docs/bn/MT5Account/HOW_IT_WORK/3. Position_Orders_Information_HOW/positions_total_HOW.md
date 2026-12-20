@@ -1,22 +1,22 @@
-## positions_total — How it works
+## positions_total — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `positions_total()` to get **the current number of open positions** on the account and compare it with a specified target value.
+এই উদাহরণে low-level asynchronous method `positions_total()` দিয়ে account-এ **বর্তমানে কতটি position খোলা আছে** তা জেনে নির্দিষ্ট target value-এর সঙ্গে তুলনা করা হয়েছে।
 
-This scenario is typical for risk management and trading state control:
+risk management ও trading state নিয়ন্ত্রণে এ ধরনের কাজ সাধারণ:
 
-* limiting the maximum number of positions
-* maintaining a specified number of trades
-* controlling account overload
+* position-এর সর্বোচ্চ সংখ্যা সীমিত করা;
+* নির্দিষ্ট সংখ্যক trade বজায় রাখা;
+* account-এ অতিরিক্ত চাপ পড়ছে কি না নিয়ন্ত্রণ করা।
 
-The method is used exclusively as a source of actual state.
+method-টি শুধু প্রকৃত বর্তমান state জানার উৎস হিসেবে ব্যবহার করা হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def positions_total(
@@ -25,16 +25,16 @@ async def positions_total(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous and called with `await`
-* does not accept filters or parameters
-* returns **only the number of open positions**
-* does not perform checks or comparisons
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* filter বা parameter নেয় না;
+* **শুধু খোলা position-এর সংখ্যা** ফেরত দেয়;
+* কোনো check বা তুলনা করে না।
 
 ---
 
-## 🧩 Code Example — Comparing Position Count with Target Value
+## 🧩 কোডের উদাহরণ — position-এর সংখ্যা target value-এর সঙ্গে তুলনা
 
 ```python
 async def compare_with_target(
@@ -54,71 +54,71 @@ async def compare_with_target(
     }
 
     if difference == 0:
-        print(f"[OK] Exactly at target: {current} positions")
+        print(f"[OK] target ঠিক পূরণ হয়েছে: {current}টি position")
     elif difference > 0:
-        print(f"[INFO] {abs(difference)} above target ({current}/{target_positions})")
+        print(f"[INFO] target-এর চেয়ে {abs(difference)}টি বেশি ({current}/{target_positions})")
     else:
-        print(f"[INFO] {abs(difference)} below target ({current}/{target_positions})")
+        print(f"[INFO] target-এর চেয়ে {abs(difference)}টি কম ({current}/{target_positions})")
 
     return result
 ```
 
-This example demonstrates an applied check of the trading state against a specified limit.
+এই উদাহরণে trading state-কে নির্দিষ্ট limit-এর সঙ্গে মিলিয়ে ব্যবহারিক check করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Getting the Current Position Count
+### 1️⃣ বর্তমান position-এর সংখ্যা জানা
 
 ```python
 data = await account.positions_total()
 current = data.total_positions
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous request is performed
-* the server returns the number of **open** positions
-* no additional information is transmitted
+* একটি asynchronous request পাঠানো হয়;
+* server **খোলা** position-এর সংখ্যা ফেরত দেয়;
+* অতিরিক্ত কোনো তথ্য পাঠানো হয় না।
 
-The method returns the current state, not history.
+method-টি history নয়, বর্তমান state ফেরত দেয়।
 
 ---
 
-### 2️⃣ Comparing with Target Value
+### 2️⃣ Target value-এর সঙ্গে তুলনা
 
 ```python
 difference = current - target_positions
 ```
 
-User logic begins here:
+এখান থেকে user logic শুরু হয়:
 
-* deviation from the target value is calculated
-* positive value means exceeding the limit
-* negative value means insufficient positions
+* target value থেকে পার্থক্য হিসাব করা হয়;
+* positive value মানে limit ছাড়িয়ে গেছে;
+* negative value মানে position-এর সংখ্যা কম।
 
 ---
 
-### 3️⃣ Forming Status
+### 3️⃣ Status তৈরি
 
 ```python
 status = "exact" if difference == 0 else "above" if difference > 0 else "below"
 ```
 
-Status is fully user-defined:
+status পুরোপুরি user code-এ নির্ধারিত হয়:
 
-* `exact` — current count matches the target
-* `above` — more positions than needed
-* `below` — fewer positions than required
+* `exact` — বর্তমান সংখ্যা target-এর সমান;
+* `above` — প্রয়োজনের চেয়ে বেশি position;
+* `below` — প্রয়োজনের চেয়ে কম position।
 
-The API does not interpret the result.
+API result-এর অর্থ ব্যাখ্যা করে না।
 
 ---
 
-### 4️⃣ Reacting to Result
+### 4️⃣ Result অনুযায়ী ব্যবস্থা
 
 ```python
 if difference == 0:
@@ -129,47 +129,47 @@ else:
     ...
 ```
 
-At this step:
+এই ধাপে:
 
-* a decision is made
-* logging is performed
-* if necessary, trading logic can be here (closing / opening positions)
+* সিদ্ধান্ত নেওয়া হয়;
+* log লেখা হয়;
+* দরকার হলে এখানে trading logic রাখা যায় (position বন্ধ/খোলা)।
 
 ---
 
-### 5️⃣ Returning Aggregated Result
+### 5️⃣ একত্র করা result ফেরত
 
 ```python
 return result
 ```
 
-The function returns a structure with the already interpreted state.
+function-টি আগে থেকে ব্যাখ্যা করা state-সহ structure ফেরত দেয়।
 
 ---
 
-## The Role of Low-Level Method
+## Low-level method-এর ভূমিকা
 
-Clear boundary of responsibility:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-**`positions_total()`**:
+**`positions_total()`-এর কাজ:**
 
-* returns only the number of open positions
-* does not know what "target" or "limit" means
-* does not make decisions
+* শুধু খোলা position-এর সংখ্যা ফেরত দেওয়া;
+* "target" বা "limit" বলতে কী বোঝায় তা না জানা;
+* সিদ্ধান্ত না নেওয়া।
 
-**User code**:
+**user code-এর কাজ:**
 
-* sets the target value
-* compares the current state with the target
-* interprets the result
-* takes further actions
+* target value নির্ধারণ করা;
+* বর্তমান state-এর সঙ্গে target তুলনা করা;
+* result-এর অর্থ বোঝা;
+* পরবর্তী action নেওয়া।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-This example illustrates a simple but important state control pattern:
+এই উদাহরণে state নিয়ন্ত্রণের সহজ কিন্তু গুরুত্বপূর্ণ ধাপ দেখানো হয়েছে:
 
-> **get current value → compare with target → make decision**
+> **বর্তমান value নেওয়া → target-এর সঙ্গে তুলনা → সিদ্ধান্ত**
 
-The `positions_total()` method provides the actual account state, while all control and management logic is implemented on the user side.
+`positions_total()` account-এর প্রকৃত state জানায়; নিয়ন্ত্রণ ও পরিচালনার সব logic user code-এ থাকে।

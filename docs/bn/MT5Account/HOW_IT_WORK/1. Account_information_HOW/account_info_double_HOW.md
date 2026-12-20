@@ -1,25 +1,25 @@
-## account_info_double — How it works
+## account_info_double — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to retrieve **a specific numeric account property** using the low-level asynchronous method `account_info_double()`.
+এই উদাহরণে low-level asynchronous method `account_info_double()` ব্যবহার করে অ্যাকাউন্টের **নির্দিষ্ট একটি সংখ্যাসূচক property** কীভাবে পাওয়া যায়, তা দেখানো হয়েছে।
 
-The method is designed to request **exactly one account value** stored as a floating-point number (e.g., balance, equity, margin level).
+এই method-টি floating-point number হিসেবে সংরক্ষিত **একটি নির্দিষ্ট account value** পাওয়ার জন্য তৈরি (যেমন balance, equity বা margin level)।
 
-It performs **one request** and returns **one value of type `float`**.
+এটি **একটি request** পাঠায় এবং `float` type-এর **একটি value** ফেরত দেয়।
 
-The method performs no aggregation, validation, or trading logic.
+এই method কোনো aggregation, validation বা trading logic চালায় না।
 
-Simply put:
+সহজভাবে বললে:
 
-> The method simply requests *"give me this numeric account property"*
-> and returns the result as a regular Python `float`.
+> method-টি শুধু বলে, *"এই সংখ্যাসূচক account property-টি দিন"*;
+> এরপর ফলাফলটি সাধারণ Python `float` হিসেবে ফেরত দেয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def account_info_double(
@@ -29,16 +29,16 @@ async def account_info_double(
 ) -> float
 ```
 
-**Key Points:**
+**মূল বিষয়গুলো:**
 
-* The method is **asynchronous** and must be called with `await`.
-* `property_id` specifies **which account property** to request.
-* `deadline` and `cancellation_event` control **call execution time**.
-* Return value is a **regular Python `float`**.
+* method-টি **asynchronous**; এটি `await` দিয়ে call করতে হয়।
+* `property_id` দিয়ে **কোন account property** চাওয়া হবে তা নির্দিষ্ট করা হয়।
+* `deadline` ও `cancellation_event` call চলার **সময়সীমা ও বাতিলকরণ** নিয়ন্ত্রণ করে।
+* return value হলো সাধারণ Python `float`।
 
 ---
 
-## 🧩 Code Example — Checking Margin Level Before Trading
+## 🧩 কোডের উদাহরণ — ট্রেড করার আগে margin level পরীক্ষা
 
 ```python
 async def check_margin_level(account: MT5Account, min_level: float = 200.0) -> bool:
@@ -49,25 +49,25 @@ async def check_margin_level(account: MT5Account, min_level: float = 200.0) -> b
         deadline=deadline
     )
 
-    print(f"Margin Level: {margin_level:.2f}%")
+    print(f"Margin level: {margin_level:.2f}%")
 
     if margin_level < min_level:
         raise ValueError(
-            f"Margin level {margin_level:.2f}% is below minimum {min_level:.2f}%"
+            f"Margin level {margin_level:.2f}% ন্যূনতম {min_level:.2f}%-এর নিচে"
         )
 
     return True
 ```
 
-In this example, `account_info_double()` is used as a **building block** for a simple safety check before opening trades.
+এই উদাহরণে trade খোলার আগে সাধারণ safety check করার **ভিত্তি** হিসেবে `account_info_double()` ব্যবহার করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Method Call
+### 1️⃣ Method call
 
 ```python
 margin_level = await account.account_info_double(
@@ -76,83 +76,83 @@ margin_level = await account.account_info_double(
 )
 ```
 
-This line performs **one request** for a single numeric account property.
+এই line-টি account-এর একটি সংখ্যাসূচক property-এর জন্য **একটি request** পাঠায়।
 
-* `ACCOUNT_MARGIN_LEVEL` specifies **which value to retrieve**
-* the method asynchronously awaits the terminal's response
-* upon successful execution, a `float` is returned
+* `ACCOUNT_MARGIN_LEVEL` দিয়ে **কোন value পাওয়া হবে** তা নির্দিষ্ট হয়।
+* method-টি asynchronousভাবে terminal-এর response-এর জন্য অপেক্ষা করে।
+* সফল হলে `float` ফেরত আসে।
 
-At this stage:
+এই ধাপে:
 
-* no validation is performed
-* no value interpretation occurs
-* the number is returned exactly as provided by the terminal
+* কোনো validation হয় না;
+* value-টির অর্থ ব্যাখ্যা করা হয় না;
+* terminal যে number দেয়, সেটিই হুবহু ফেরত আসে।
 
 ---
 
-### 2️⃣ Working with Return Value
+### 2️⃣ Return value ব্যবহার
 
 ```python
-print(f"Margin Level: {margin_level:.2f}%")
+print(f"Margin level: {margin_level:.2f}%")
 ```
 
-The return value is a **regular Python number**.
+return value-টি সাধারণ Python number।
 
-* no protobuf objects
-* no nested structures
-* no additional data parsing required
+* protobuf object নেই;
+* nested structure নেই;
+* data parse করারও দরকার নেই।
 
-The value can be immediately used in calculations, logs, or conditions.
+এই value সরাসরি calculation, log বা condition-এ ব্যবহার করা যায়।
 
 ---
 
-### 3️⃣ Applying Business Logic
+### 3️⃣ Business logic প্রয়োগ
 
 ```python
 if margin_level < min_level:
     raise ValueError(...)
 ```
 
-After receiving the numeric value, **regular user application logic** begins.
+সংখ্যাসূচক value পাওয়ার পর **application-এর সাধারণ business logic** শুরু হয়।
 
-In this example:
+এই উদাহরণে:
 
-* `margin_level` is the value returned from `account_info_double()`
-* `min_level` is a threshold defined by strategy logic or risk management
+* `margin_level` হলো `account_info_double()` থেকে পাওয়া value।
+* `min_level` হলো strategy logic বা risk management-এ নির্ধারিত threshold।
 
-The code simply compares two numbers and makes a decision:
+কোডটি শুধু দুটি number তুলনা করে সিদ্ধান্ত নেয়:
 
-* if margin level is below acceptable — execution is interrupted
-* if condition is met — function completes successfully
+* margin level গ্রহণযোগ্য সীমার নিচে হলে execution থেমে যায়;
+* condition পূরণ হলে function সফলভাবে শেষ হয়।
 
-It's important to understand the boundary of responsibility:
+কোন কাজের দায়িত্ব কোথায় শেষ হয়, তা মনে রাখা জরুরি:
 
-* `account_info_double()` **only returns a number**
-* comparison, interpretation, and reaction to the value **are not part of the API**
+* `account_info_double()` **শুধু number ফেরত দেয়**;
+* value তুলনা, ব্যাখ্যা এবং সে অনুযায়ী ব্যবস্থা নেওয়া **API-এর কাজ নয়**।
 
-This is exactly how low-level methods are intended to be used — as a data source on top of which your own strategy logic is built.
-
----
-
-## What This Method Does
-
-* Requests **one numeric account property**
-* Performs **one asynchronous call**
-* Returns **one value of type `float`**
-
-Typical use cases:
-
-* balance checking
-* equity monitoring
-* margin and free margin control
-* risk management conditions
-
+low-level method-টি এভাবেই ব্যবহারের জন্য: এটি data source হিসেবে কাজ করে, আর এর ওপর আপনার strategy logic তৈরি হয়।
 
 ---
 
-## Summary
+## এই method কী করে
 
-* `account_info_double()` is a **low-level getter** for numeric account properties.
-* It retrieves **exactly one property** per call.
-* The method returns a **clean Python `float`**, ready to use.
-* All decision-making logic remains on the calling code side.
+* account-এর **একটি সংখ্যাসূচক property** চায়;
+* **একটি asynchronous call** করে;
+* `float` type-এর **একটি value** ফেরত দেয়।
+
+সাধারণ ব্যবহার:
+
+* balance পরীক্ষা;
+* equity পর্যবেক্ষণ;
+* margin ও free margin নিয়ন্ত্রণ;
+* risk management-এর condition পরীক্ষা।
+
+
+---
+
+## সারসংক্ষেপ
+
+* `account_info_double()` সংখ্যাসূচক account property পাওয়ার **low-level getter**।
+* প্রতিটি call-এ এটি **ঠিক একটি property** আনে।
+* method-টি ব্যবহার-উপযোগী Python `float` ফেরত দেয়।
+* সিদ্ধান্ত নেওয়ার সব logic call করা code-এই থাকে।

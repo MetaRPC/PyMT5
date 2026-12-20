@@ -126,10 +126,14 @@ Se compara la hora del tick con la hora actual:
 * la antigüedad del tick se calcula en segundos.
 
 ```python
+
 if age > 10:
 ```
+El ejemplo aplica una regla propia:
 
-El ejemplo aplica una regla propia: un tick de más de 10 segundos se considera demasiado antiguo para operar.
+* un tick de más de 10 segundos se considera demasiado antiguo para operar.
+
+---
 
 Esta no es una regla de la API, sino una decisión del código de la aplicación.
 

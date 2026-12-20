@@ -43,7 +43,7 @@ async def verify_server_connection(account: MT5Account, expected_server: str) ->
     )
 
     if server.lower() != expected_server.lower():
-        print(f"[ADVERTENCIA] Conectado a {server}; se esperaba {expected_server}")
+        print(f"[WARNING] Conectado a {server}; se esperaba {expected_server}")
         return False
 
     print(f"[OK] Conexión confirmada: {server}")
@@ -103,7 +103,7 @@ Ambos valores se convierten a minúsculas para que la comparación no distinga e
 ### 3️⃣ Reaccionar al resultado de la comprobación
 
 ```python
-print(f"[ADVERTENCIA] Conectado a {server}; se esperaba {expected_server}")
+print(f"[WARNING] Conectado a {server}; se esperaba {expected_server}")
 return False
 ```
 

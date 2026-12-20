@@ -1,40 +1,39 @@
-# Stream Position and Pending Order Tickets
+# পজিশন এবং পেন্ডিং অর্ডারের টিকিট স্ট্রিম করা
 
-> **Request:** subscribe to periodic updates of position and pending order ticket IDs.
+> **Request:** পজিশন এবং পেন্ডিং অর্ডারের টিকিট ID-এর পর্যায়ক্রমিক আপডেটে সাবস্ক্রাইব করা।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Python API:** `MT5Account.on_positions_and_pending_orders_tickets(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **Python API:** `MT5Account.on_positions_and_pending_orders_tickets(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.SubscriptionService`
-* **Proto definition:** `OnPositionsAndPendingOrdersTickets` (defined in `mt5-term-api-subscriptions.proto`)
+* **Proto সংজ্ঞা:** `OnPositionsAndPendingOrdersTickets` (`mt5-term-api-subscriptions.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
-* **Service:** `mt5_term_api.SubscriptionService`
-* **Method:** `OnPositionsAndPendingOrdersTickets(OnPositionsAndPendingOrdersTicketsRequest) -> stream OnPositionsAndPendingOrdersTicketsReply`
-* **Low-level client (generated):** `SubscriptionServiceStub.OnPositionsAndPendingOrdersTickets(request, metadata)`
+* **service:** `mt5_term_api.SubscriptionService`
+* **method:** `OnPositionsAndPendingOrdersTickets(OnPositionsAndPendingOrdersTicketsRequest) -> stream OnPositionsAndPendingOrdersTicketsReply`
+* **নিম্ন-স্তরের client (জেনারেট করা):** `SubscriptionServiceStub.OnPositionsAndPendingOrdersTickets(request, metadata)`
 
 ---
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Periodic stream of ticket IDs for open positions and pending orders.
-* **Why you need it.** Lightweight monitoring of positions/orders, detect changes without full data.
-* **Periodic updates.** Snapshot sent at specified intervals (e.g., every 1000ms).
+* **এটি কী।** খোলা পজিশন এবং পেন্ডিং অর্ডারের টিকিট ID-এর পর্যায়ক্রমিক স্ট্রিম।
+* **কেন এটি প্রয়োজন।** কম resource ব্যবহার করে পজিশন/অর্ডার পর্যবেক্ষণ করতে এবং সম্পূর্ণ ডেটা ছাড়াই পরিবর্তন শনাক্ত করতে।
+* **পর্যায়ক্রমিক আপডেট।** নির্দিষ্ট সময়ের ব্যবধানে snapshot পাঠানো হয় (যেমন, প্রতি 1000ms-এ)।
 
 ---
 
-## 🎯 Purpose
+## 🎯 উদ্দেশ্য
 
-Use it to:
+এটি ব্যবহার করুন:
 
-* Monitor position and order count changes
-* Detect when new positions are opened (new tickets appear)
-* Detect when positions are closed (tickets disappear)
-* Lightweight alternative to `on_trade` when you only need ticket IDs
-* Track ticket lifecycle without fetching full position data
-* Build efficient change detection systems
-
+* পজিশন এবং অর্ডারের সংখ্যার পরিবর্তন পর্যবেক্ষণ করতে
+* নতুন পজিশন কখন খোলা হয় তা শনাক্ত করতে (নতুন টিকিট দেখা যায়)
+* পজিশন কখন বন্ধ হয় তা শনাক্ত করতে (টিকিট অদৃশ্য হয়ে যায়)
+* শুধু টিকিট ID প্রয়োজন হলে `on_trade`-এর হালকা বিকল্প হিসেবে
+* পজিশনের সম্পূর্ণ ডেটা না নিয়েই টিকিটের জীবনচক্র ট্র্যাক করতে
+* দক্ষ পরিবর্তন শনাক্তকরণ সিস্টেম তৈরি করতে
 
 ```python
 from MetaRpcMT5 import MT5Account
@@ -48,10 +47,10 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ):
         """
-        Subscribes to updates of position and pending order ticket IDs.
+        পজিশন এবং পেন্ডিং অর্ডারের টিকিট ID-এর আপডেটে সাবস্ক্রাইব করে।
 
         Yields:
-            OnPositionsAndPendingOrdersTicketsData: Snapshot of tickets.
+            OnPositionsAndPendingOrdersTicketsData: টিকিটগুলোর snapshot।
         """
 ```
 
@@ -59,59 +58,59 @@ class MT5Account:
 
 ```protobuf
 message OnPositionsAndPendingOrdersTicketsRequest {
-  int32 timer_period_milliseconds = 1;  // Polling interval in milliseconds
+  int32 timer_period_milliseconds = 1;  // মিলিসেকেন্ডে polling interval
 }
 ```
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter            | Type                           | Description                                   |
+| parameter | type | বিবরণ |
 | -------------------- | ------------------------------ | --------------------------------------------- |
-| `interval_ms`        | `int`                          | Polling interval in milliseconds              |
-| `cancellation_event` | `Optional[asyncio.Event]`      | Event to cancel streaming (optional)          |
+| `interval_ms` | `int` | মিলিসেকেন্ডে polling interval |
+| `cancellation_event` | `Optional[asyncio.Event]` | স্ট্রিমিং বাতিল করার জন্য event (ঐচ্ছিক) |
 
 ---
 
-## ⬆️ Output - Async Generator
+## ⬆️ আউটপুট - Async Generator
 
-Returns an async generator that yields `OnPositionsAndPendingOrdersTicketsData` objects.
+একটি async generator ফেরত দেয়, যা `OnPositionsAndPendingOrdersTicketsData` object yield করে।
 
-**OnPositionsAndPendingOrdersTicketsData fields:**
+**OnPositionsAndPendingOrdersTicketsData-এর field-সমূহ:**
 
-| Field                         | Type                          | Description                          |
+| field | type | বিবরণ |
 | ----------------------------- | ----------------------------- | ------------------------------------ |
-| `position_tickets`            | `repeated uint64`             | List of open position ticket IDs     |
-| `pending_order_tickets`       | `repeated uint64`             | List of pending order ticket IDs     |
-| `server_time`                 | `google.protobuf.Timestamp`   | Server timestamp                     |
-| `terminal_instance_guid_id`   | `str`                         | Terminal instance identifier         |
-
-
----
-
-## 📚 Tutorial
-
-For a detailed line-by-line explanation with examples, see:
-**[OnPositionsAndPendingOrdersTickets - How it works](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_positions_and_pending_orders_tickets_HOW.md)**
+| `position_tickets` | `repeated uint64` | খোলা পজিশনের টিকিট ID-এর তালিকা |
+| `pending_order_tickets` | `repeated uint64` | পেন্ডিং অর্ডারের টিকিট ID-এর তালিকা |
+| `server_time` | `google.protobuf.Timestamp` | সার্ভারের timestamp |
+| `terminal_instance_guid_id` | `str` | টার্মিনাল instance-এর identifier |
 
 ---
 
-## 🧩 Notes & Tips
+## 📚 টিউটোরিয়াল
 
-* **Automatic reconnection:** All `MT5Account` streaming methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_stream_with_reconnect`.
-* **Async generator:** The method returns an async generator - use `async for` to consume data.
-* **Periodic snapshots:** Each update is a complete snapshot (not incremental changes).
-* **Lightweight:** Only returns ticket IDs - use this when you don't need full position/order data.
-* **Change detection:** Compare ticket lists between updates to detect new/closed positions.
-* **Polling interval:** Choose interval based on your needs - shorter = more frequent updates.
-* **Resource efficient:** Much lighter than `on_trade` or `on_position_profit`.
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**[OnPositionsAndPendingOrdersTickets - এটি কীভাবে কাজ করে](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_positions_and_pending_orders_tickets_HOW.md)**
 
 ---
 
-## 🔗 Usage Examples
+## 🧩 নোট ও পরামর্শ
 
-### 1) Monitor ticket changes
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` স্ট্রিমিং method-ে সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_stream_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+* **Async generator:** method-টি একটি async generator ফেরত দেয় - ডেটা গ্রহণ করতে `async for` ব্যবহার করুন।
+* **পর্যায়ক্রমিক snapshot:** প্রতিটি আপডেট একটি সম্পূর্ণ snapshot (শুধু নতুন পরিবর্তনগুলো নয়)।
+* **হালকা:** শুধু টিকিট ID ফেরত দেয় - পজিশন/অর্ডারের সম্পূর্ণ ডেটা প্রয়োজন না হলে এটি ব্যবহার করুন।
+* **পরিবর্তন শনাক্তকরণ:** নতুন বা বন্ধ হওয়া পজিশন শনাক্ত করতে বিভিন্ন আপডেটের টিকিটের তালিকা তুলনা করুন।
+* **Polling interval:** আপনার প্রয়োজন অনুযায়ী সময়ের ব্যবধান নির্বাচন করুন - কম ব্যবধান = আরও ঘন ঘন আপডেট।
+* **Resource ব্যবহারে দক্ষ:** `on_trade` অথবা `on_position_profit`-এর তুলনায় অনেক হালকা।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) টিকিটের পরিবর্তন পর্যবেক্ষণ করুন
 
 ```python
 import asyncio
@@ -123,6 +122,7 @@ async def monitor_tickets():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
+
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -132,42 +132,42 @@ async def monitor_tickets():
     prev_orders = set()
 
     try:
-        # Poll every second
+        # প্রতি সেকেন্ডে polling করুন
         async for update in account.on_positions_and_pending_orders_tickets(
             interval_ms=1000
         ):
             current_positions = set(update.position_tickets)
             current_orders = set(update.pending_order_tickets)
 
-            # Detect new positions
+            # নতুন পজিশন শনাক্ত করুন
             new_positions = current_positions - prev_positions
             if new_positions:
-                print(f"[NEW] Positions: {new_positions}")
+                print(f"[NEW] পজিশন: {new_positions}")
 
-            # Detect closed positions
+            # বন্ধ হওয়া পজিশন শনাক্ত করুন
             closed_positions = prev_positions - current_positions
             if closed_positions:
-                print(f"[CLOSED] Positions: {closed_positions}")
+                print(f"[CLOSED] পজিশন: {closed_positions}")
 
-            # Detect new pending orders
+            # নতুন পেন্ডিং অর্ডার শনাক্ত করুন
             new_orders = current_orders - prev_orders
             if new_orders:
-                print(f"[NEW] Orders: {new_orders}")
+                print(f"[NEW] অর্ডার: {new_orders}")
 
-            # Detect removed pending orders
+            # অপসারণ করা পেন্ডিং অর্ডার শনাক্ত করুন
             removed_orders = prev_orders - current_orders
             if removed_orders:
-                print(f"[REMOVED] Orders: {removed_orders}")
+                print(f"[REMOVED] অর্ডার: {removed_orders}")
 
-            # Show current state
-            print(f"[STATUS] Positions: {len(current_positions)}, "
-                  f"Orders: {len(current_orders)}\n")
+            # বর্তমান state প্রদর্শন করুন
+            print(f"[STATUS] পজিশন: {len(current_positions)}, "
+                  f"অর্ডার: {len(current_orders)}\n")
 
             prev_positions = current_positions
             prev_orders = current_orders
 
     except KeyboardInterrupt:
-        print("Stopping monitor...")
+        print("পর্যবেক্ষণ বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -175,7 +175,7 @@ async def monitor_tickets():
 asyncio.run(monitor_tickets())
 ```
 
-### 2) Alert on position count changes
+### 2) পজিশনের সংখ্যা পরিবর্তিত হলে অ্যালার্ট দিন
 
 ```python
 import asyncio
@@ -187,6 +187,7 @@ async def alert_on_position_changes():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
+
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -200,21 +201,21 @@ async def alert_on_position_changes():
         ):
             current_count = len(update.position_tickets)
 
-            # Alert on changes
+            # পরিবর্তন হলে অ্যালার্ট দিন
             if current_count > prev_count:
-                print(f"\n[ALERT] {current_count - prev_count} position(s) OPENED")
-                print(f"   Total positions: {current_count}")
-                print(f"   Tickets: {list(update.position_tickets)}")
+                print(f"\n[ALERT] {current_count - prev_count}টি পজিশন খোলা হয়েছে")
+                print(f"   মোট পজিশন: {current_count}")
+                print(f"   টিকিট: {list(update.position_tickets)}")
 
             elif current_count < prev_count:
-                print(f"\n[ALERT] {prev_count - current_count} position(s) CLOSED")
-                print(f"   Remaining positions: {current_count}")
-                print(f"   Tickets: {list(update.position_tickets)}")
+                print(f"\n[ALERT] {prev_count - current_count}টি পজিশন বন্ধ হয়েছে")
+                print(f"   অবশিষ্ট পজিশন: {current_count}")
+                print(f"   টিকিট: {list(update.position_tickets)}")
 
             prev_count = current_count
 
     except KeyboardInterrupt:
-        print("\nStopping alerts...")
+        print("\nঅ্যালার্ট বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -222,7 +223,7 @@ async def alert_on_position_changes():
 asyncio.run(alert_on_position_changes())
 ```
 
-### 3) Track position/order statistics
+### 3) পজিশন/অর্ডারের পরিসংখ্যান ট্র্যাক করুন
 
 ```python
 import asyncio
@@ -235,6 +236,7 @@ async def track_ticket_statistics(duration_seconds=300):
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
+
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -265,11 +267,11 @@ async def track_ticket_statistics(duration_seconds=300):
             current_positions = set(update.position_tickets)
             stats['updates'] += 1
 
-            # Update max counts
+            # সর্বাধিক সংখ্যা আপডেট করুন
             stats['max_positions'] = max(stats['max_positions'], len(current_positions))
             stats['max_orders'] = max(stats['max_orders'], len(update.pending_order_tickets))
 
-            # Count opened/closed
+            # খোলা/বন্ধ হওয়া পজিশনের সংখ্যা গণনা করুন
             stats['total_opened'] += len(current_positions - prev_positions)
             stats['total_closed'] += len(prev_positions - current_positions)
 
@@ -277,26 +279,26 @@ async def track_ticket_statistics(duration_seconds=300):
 
         await stop_task
 
-        # Print statistics
+        # পরিসংখ্যান প্রদর্শন করুন
         print("\n" + "=" * 60)
-        print("TICKET STATISTICS REPORT")
+        print("টিকিটের পরিসংখ্যান রিপোর্ট")
         print("=" * 60)
-        print(f"Duration:          {duration_seconds} seconds")
-        print(f"Updates received:  {stats['updates']}")
-        print(f"Max positions:     {stats['max_positions']}")
-        print(f"Max orders:        {stats['max_orders']}")
-        print(f"Total opened:      {stats['total_opened']}")
-        print(f"Total closed:      {stats['total_closed']}")
+        print(f"সময়কাল:             {duration_seconds} সেকেন্ড")
+        print(f"প্রাপ্ত আপডেট:       {stats['updates']}")
+        print(f"সর্বাধিক পজিশন:      {stats['max_positions']}")
+        print(f"সর্বাধিক অর্ডার:     {stats['max_orders']}")
+        print(f"মোট খোলা হয়েছে:     {stats['total_opened']}")
+        print(f"মোট বন্ধ হয়েছে:     {stats['total_closed']}")
         print("=" * 60)
 
     finally:
         await account.channel.close()
 
-# Track for 5 minutes
+# 5 মিনিটের জন্য ট্র্যাক করুন
 asyncio.run(track_ticket_statistics(300))
 ```
 
-### 4) Position count limiter
+### 4) পজিশনের সংখ্যা সীমিত করার ব্যবস্থা
 
 ```python
 import asyncio
@@ -308,6 +310,7 @@ async def position_count_limiter(max_positions=5):
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
+
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -320,26 +323,26 @@ async def position_count_limiter(max_positions=5):
             position_count = len(update.position_tickets)
 
             if position_count >= max_positions:
-                print(f"\n[WARNING] Position limit reached!")
-                print(f"   Current positions: {position_count}/{max_positions}")
-                print(f"   Tickets: {list(update.position_tickets)}")
-                print(f"   [BLOCK] New positions should be blocked\n")
+                print(f"\n[WARNING] পজিশনের সীমায় পৌঁছেছে!")
+                print(f"   বর্তমান পজিশন: {position_count}/{max_positions}")
+                print(f"   টিকিট: {list(update.position_tickets)}")
+                print(f"   [BLOCK] নতুন পজিশন খোলা ব্লক করা উচিত\n")
             else:
                 available = max_positions - position_count
-                print(f"[OK] Positions: {position_count}/{max_positions} "
-                      f"({available} slots available)")
+                print(f"[OK] পজিশন: {position_count}/{max_positions} "
+                      f"({available}টি slot উপলব্ধ)")
 
     except KeyboardInterrupt:
-        print("\nStopping limiter...")
+        print("\nসীমা নিয়ন্ত্রণ ব্যবস্থা বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
 
-# Alert when 5 or more positions are open
+# 5 বা তার বেশি পজিশন খোলা থাকলে অ্যালার্ট দিন
 asyncio.run(position_count_limiter(5))
 ```
 
-### 5) Ticket change logger to file
+### 5) টিকিটের পরিবর্তন ফাইলে লগ করা
 
 ```python
 import asyncio
@@ -352,6 +355,7 @@ async def log_ticket_changes():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
+
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -371,35 +375,35 @@ async def log_ticket_changes():
                 current_positions = set(update.position_tickets)
                 current_orders = set(update.pending_order_tickets)
 
-                # Log new positions
+                # নতুন পজিশন লগ করুন
                 for ticket in current_positions - prev_positions:
                     logfile.write(f"{timestamp},POSITION_OPENED,{ticket}\n")
                     logfile.flush()
-                    print(f"[{timestamp}] Position opened: {ticket}")
+                    print(f"[{timestamp}] পজিশন খোলা হয়েছে: {ticket}")
 
-                # Log closed positions
+                # বন্ধ হওয়া পজিশন লগ করুন
                 for ticket in prev_positions - current_positions:
                     logfile.write(f"{timestamp},POSITION_CLOSED,{ticket}\n")
                     logfile.flush()
-                    print(f"[{timestamp}] Position closed: {ticket}")
+                    print(f"[{timestamp}] পজিশন বন্ধ হয়েছে: {ticket}")
 
-                # Log new orders
+                # নতুন অর্ডার লগ করুন
                 for ticket in current_orders - prev_orders:
                     logfile.write(f"{timestamp},ORDER_CREATED,{ticket}\n")
                     logfile.flush()
-                    print(f"[{timestamp}] Order created: {ticket}")
+                    print(f"[{timestamp}] অর্ডার তৈরি হয়েছে: {ticket}")
 
-                # Log removed orders
+                # অপসারণ করা অর্ডার লগ করুন
                 for ticket in prev_orders - current_orders:
                     logfile.write(f"{timestamp},ORDER_REMOVED,{ticket}\n")
                     logfile.flush()
-                    print(f"[{timestamp}] Order removed: {ticket}")
+                    print(f"[{timestamp}] অর্ডার অপসারণ করা হয়েছে: {ticket}")
 
                 prev_positions = current_positions
                 prev_orders = current_orders
 
     except KeyboardInterrupt:
-        print("\nStopping logger...")
+        print("\nLogger বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -407,7 +411,7 @@ async def log_ticket_changes():
 asyncio.run(log_ticket_changes())
 ```
 
-### 6) Lightweight position monitor dashboard
+### 6) হালকা পজিশন পর্যবেক্ষণ ড্যাশবোর্ড
 
 ```python
 import asyncio
@@ -420,6 +424,7 @@ async def position_dashboard():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
+
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -431,39 +436,39 @@ async def position_dashboard():
         async for update in account.on_positions_and_pending_orders_tickets(
             interval_ms=1000
         ):
-            # Clear screen
+            # স্ক্রিন পরিষ্কার করুন
             print("\033[2J\033[H")
 
             runtime = datetime.now() - start_time
             server_time = datetime.fromtimestamp(update.server_time.seconds)
 
             print("=" * 70)
-            print(f"POSITION MONITOR DASHBOARD")
+            print(f"পজিশন পর্যবেক্ষণ ড্যাশবোর্ড")
             print("=" * 70)
-            print(f"Runtime:     {runtime}")
-            print(f"Server time: {server_time}")
-            print(f"Last update: {datetime.now().strftime('%H:%M:%S')}")
+            print(f"চলার সময়:          {runtime}")
+            print(f"সার্ভারের সময়:     {server_time}")
+            print(f"সর্বশেষ আপডেট:      {datetime.now().strftime('%H:%M:%S')}")
             print("-" * 70)
 
-            print(f"\nOpen Positions: {len(update.position_tickets)}")
+            print(f"\nখোলা পজিশন: {len(update.position_tickets)}")
             if update.position_tickets:
                 for i, ticket in enumerate(update.position_tickets, 1):
-                    print(f"  {i}. Ticket #{ticket}")
+                    print(f"  {i}. টিকিট #{ticket}")
             else:
-                print("  (none)")
+                print("  (কোনোটি নেই)")
 
-            print(f"\nPending Orders: {len(update.pending_order_tickets)}")
+            print(f"\nপেন্ডিং অর্ডার: {len(update.pending_order_tickets)}")
             if update.pending_order_tickets:
                 for i, ticket in enumerate(update.pending_order_tickets, 1):
-                    print(f"  {i}. Ticket #{ticket}")
+                    print(f"  {i}. টিকিট #{ticket}")
             else:
-                print("  (none)")
+                print("  (কোনোটি নেই)")
 
             print("\n" + "=" * 70)
-            print("Press Ctrl+C to stop")
+            print("বন্ধ করতে Ctrl+C চাপুন")
 
     except KeyboardInterrupt:
-        print("\n\nStopping dashboard...")
+        print("\n\nড্যাশবোর্ড বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -473,9 +478,9 @@ asyncio.run(position_dashboard())
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [OpenedOrdersTickets](../3.%20Positions_Orders/opened_orders_tickets.md) - Get ticket snapshot (one-time)
-* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - Get full position data (one-time)
-* [OnTrade](./on_trade.md) - Stream detailed trade events
-* [OnPositionProfit](./on_position_profit.md) - Stream position profit updates
+* [OpenedOrdersTickets](../3.%20Positions_Orders/opened_orders_tickets.md) - টিকিটের snapshot পান (একবার)
+* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - পজিশনের সম্পূর্ণ ডেটা পান (একবার)
+* [OnTrade](./on_trade.md) - বিস্তারিত ট্রেড event স্ট্রিম করুন
+* [OnPositionProfit](./on_position_profit.md) - পজিশনের লাভের আপডেট স্ট্রিম করুন

@@ -15,6 +15,7 @@
 - **Método:** `OrderModify(OrderModifyRequest) -> OrderModifyReply`
 - **Cliente de bajo nivel (generado):** `TradingHelperStub.OrderModify(request, metadata)`
 
+
 ## 💬 Lo esencial
 
 - **Qué es:** Modifica el SL/TP, el precio o el vencimiento de órdenes/posiciones existentes.
@@ -34,10 +35,10 @@ Utiliza este método para:
 - Ajustar los trailing stops.
 - Eliminar el SL/TP (establecerlo en 0).
 
+
 ```python
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 class MT5Account:
     # ...
@@ -119,7 +120,6 @@ Se utiliza en `OrderModifyRequest` para especificar el tipo de vencimiento.
 | `TMT5_ORDER_TIME_SPECIFIED_DAY` | 3 | Válida hasta el día especificado |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
 
@@ -132,10 +132,10 @@ trading_pb2.TMT5_ORDER_TIME_SPECIFIED_DAY  # = 3
 
 ---
 
+
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[OrderModify - Cómo funciona](../HOW_IT_WORK/5. Trading_Operations_HOW/order_modify_HOW.md)**
 
 ---
@@ -161,7 +161,6 @@ Para obtener una explicación detallada línea por línea con ejemplos, consulta
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def add_stop_loss():
     account = MT5Account(
@@ -193,11 +192,10 @@ async def add_stop_loss():
         )
 
         result = await account.order_modify(request)
-        print(f"[ÉXITO] Stop Loss añadido en {sl_price:.5f}")
+        print(f"[SUCCESS] Stop Loss añadido en {sl_price:.5f}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(add_stop_loss())
 ```
@@ -208,7 +206,6 @@ asyncio.run(add_stop_loss())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def modify_sl_tp():
     account = MT5Account(
@@ -239,13 +236,12 @@ async def modify_sl_tp():
         )
 
         result = await account.order_modify(request)
-        print(f"[ÉXITO] ¡SL/TP modificados!")
+        print(f"[SUCCESS] ¡SL/TP modificados!")
         print(f"  Nuevo SL: {new_sl:.5f}")
         print(f"  Nuevo TP: {new_tp:.5f}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(modify_sl_tp())
 ```
@@ -256,7 +252,6 @@ asyncio.run(modify_sl_tp())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def remove_stop_loss():
     account = MT5Account(
@@ -280,11 +275,10 @@ async def remove_stop_loss():
         )
 
         result = await account.order_modify(request)
-        print(f"[ÉXITO] ¡Stop Loss eliminado!")
+        print(f"[SUCCESS] ¡Stop Loss eliminado!")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(remove_stop_loss())
 ```
@@ -295,7 +289,6 @@ asyncio.run(remove_stop_loss())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def modify_pending_order_price():
     account = MT5Account(
@@ -326,11 +319,10 @@ async def modify_pending_order_price():
         )
 
         result = await account.order_modify(request)
-        print(f"[ÉXITO] Precio de la orden pendiente actualizado a {new_price:.5f}")
+        print(f"[SUCCESS] Precio de la orden pendiente actualizado a {new_price:.5f}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(modify_pending_order_price())
 ```
@@ -341,7 +333,6 @@ asyncio.run(modify_pending_order_price())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def trailing_stop(ticket: int, trail_distance_pips: int):
     account = MT5Account(
@@ -388,7 +379,6 @@ async def trailing_stop(ticket: int, trail_distance_pips: int):
     finally:
         await account.channel.close()
 
-
 # Mantener el trailing stop a 30 pips del precio
 asyncio.run(trailing_stop(123456, 30))
 ```
@@ -399,7 +389,6 @@ asyncio.run(trailing_stop(123456, 30))
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def move_to_breakeven(ticket: int, breakeven_trigger_pips: int):
     account = MT5Account(
@@ -446,11 +435,10 @@ async def move_to_breakeven(ticket: int, breakeven_trigger_pips: int):
             print(f"[BREAKEVEN] SL movido al precio de entrada {entry_price:.5f}")
             print(f"  Beneficio actual: {profit_pips:.1f} pips")
         else:
-            print(f"[ESPERANDO] Beneficio {profit_pips:.1f} pips < nivel de activación {breakeven_trigger_pips} pips")
+            print(f"[WAITING] Beneficio {profit_pips:.1f} pips < nivel de activación {breakeven_trigger_pips} pips")
 
     finally:
         await account.channel.close()
-
 
 # Mover al punto de equilibrio cuando el beneficio alcance 20 pips
 asyncio.run(move_to_breakeven(123456, 20))

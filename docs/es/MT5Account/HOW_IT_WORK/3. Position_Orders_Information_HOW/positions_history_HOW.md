@@ -100,7 +100,11 @@ data = await account.positions_history(
 )
 ```
 
-En este paso se realiza una solicitud asíncrona al servidor, que filtra las posiciones históricas por hora de apertura y devuelve los datos en la lista `history_positions`.
+En este paso:
+
+* se envía una solicitud asíncrona al servidor;
+* el servidor filtra las posiciones históricas por hora de apertura;
+* los datos se devuelven en la lista `history_positions`.
 
 El método no realiza cálculos ni modifica los datos.
 
@@ -113,7 +117,13 @@ with open(filename, 'w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f)
 ```
 
-Esto forma parte de la lógica de la aplicación: elegir el formato CSV, la codificación y la forma de escribir los datos. La API no interviene en este proceso.
+Todo esto forma parte de la lógica de la aplicación:
+
+* elegir el formato (CSV);
+* elegir la codificación;
+* decidir cómo escribir los datos.
+
+La API no interviene en este proceso.
 
 ---
 
@@ -127,7 +137,10 @@ writer.writerow([
 ])
 ```
 
-Los encabezados de columna los define la aplicación y reflejan el conjunto de campos elegido.
+Encabezados de columna:
+
+* los define la aplicación;
+* reflejan el conjunto de campos elegido.
 
 ---
 
@@ -137,7 +150,11 @@ Los encabezados de columna los define la aplicación y reflejan el conjunto de c
 for pos in data.history_positions:
 ```
 
-Cada elemento `pos` representa una posición cerrada y contiene identificadores, precios de apertura y cierre, y métricas financieras.
+Cada elemento `pos` representa una posición cerrada y contiene:
+
+* identificadores;
+* precios de apertura y cierre;
+* métricas financieras.
 
 ---
 
@@ -148,7 +165,10 @@ open_time = pos.open_time.ToDatetime()
 close_time = pos.close_time.ToDatetime()
 ```
 
-Las horas llegan en formato protobuf y se convierten a `datetime` para poder darles formato cómodamente.
+Los valores de hora:
+
+* llegan en formato protobuf;
+* se convierten a `datetime` para poder darles formato cómodamente.
 
 ---
 
@@ -158,7 +178,10 @@ Las horas llegan en formato protobuf y se convierten a `datetime` para poder dar
 total = pos.profit - pos.commission + pos.swap
 ```
 
-El cálculo del resultado total de la posición se realiza en el cliente; la API no calcula valores agregados.
+El cálculo del resultado final de la posición:
+
+* se realiza en el cliente;
+* la API no calcula valores agregados.
 
 ---
 
@@ -168,15 +191,29 @@ El cálculo del resultado total de la posición se realiza en el cliente; la API
 writer.writerow([...])
 ```
 
-En este paso se seleccionan los campos necesarios de la posición, se convierten a formato de texto y se escribe una fila en el archivo CSV.
+En este paso:
+
+* se seleccionan los campos necesarios de la posición;
+* los datos se convierten a texto;
+* se forma una fila del archivo CSV.
 
 ---
 
 ## Responsabilidad del método de bajo nivel
 
-**`positions_history()`** devuelve el historial de posiciones según los filtros indicados y permite ordenar y filtrar por tiempo, pero no analiza ni da formato a los datos.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación define el formato de exportación, realiza cálculos y gestiona la salida de los datos.
+**`positions_history()`:**
+
+* devuelve el historial de posiciones según los filtros indicados;
+* permite ordenar y filtrar por tiempo;
+* no analiza ni da formato a los datos.
+
+**Código de la aplicación:**
+
+* define el formato de exportación;
+* realiza los cálculos;
+* gestiona la salida de los datos.
 
 ---
 

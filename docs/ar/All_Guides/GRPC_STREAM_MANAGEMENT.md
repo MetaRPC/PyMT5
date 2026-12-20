@@ -600,7 +600,7 @@ async def bad():
         # عالج البيانات...
         pass
 
-    # ❌ Forgot to disconnect - connection leak!
+    # ❌ نسيت قطع الاتصال — يؤدي ذلك إلى تسرب الاتصال!
 ```
 
 **التصحيح:**

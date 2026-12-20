@@ -1,51 +1,51 @@
 # Grid Trading Orchestrator
 
-> Places a network of pending stop orders at fixed price steps around the current price, then re-seeds a level whenever its order triggers and closes — keeping the grid intact for the whole run.
+> বর্তমান price-এর চারপাশে নির্দিষ্ট দূরত্বে pending stop order-এর grid বসায়। কোনো order trigger হয়ে বন্ধ হলে সেই level-এ নতুন order বসায়—ফলে পুরো run জুড়ে grid সক্রিয় থাকে।
 
-!!! warning "Demonstration only — not production ready"
-    This orchestrator shows the strategy idea and the API calls behind it. A real deployment needs proper position sizing, slippage control, logging, monitoring, and extensive testing. Run it on a **demo account** only.
+!!! warning "শুধু demonstration — production-এর জন্য প্রস্তুত নয়"
+    এই orchestrator-এ strategy-র ধারণা ও এর পেছনের API call দেখানো হয়েছে। বাস্তবে ব্যবহার করতে হলে যথাযথ position sizing, slippage control, logging, monitoring এবং বিস্তৃত testing দরকার। এটি শুধু **demo account**-এ চালান।
 
 → Source: [`examples/4_orchestrators/13_grid_trader.py`](https://github.com/MetaRPC/PyMT5/blob/main/examples/4_orchestrators/13_grid_trader.py)
 
 ---
 
-## What it does
+## এটি কী করে
 
-Builds a grid of pending orders at a fixed pip step above and below a center price, each with a take-profit set to the next level. As triggered orders close at their TP, it places a fresh order back at that level so the grid keeps working — ideal for ranging, oscillating markets.
+একটি কেন্দ্রীয় price-এর ওপরে ও নিচে নির্দিষ্ট pip দূরত্বে pending order-এর grid তৈরি করে। প্রতিটি order-এর take-profit পরের level-এ নির্ধারণ করা হয়। trigger হওয়া order TP-তে বন্ধ হলে সেই level-এ নতুন order বসায়, যাতে grid চলতে থাকে—range-এর মধ্যে ওঠানামা করা market-এর জন্য উপযোগী।
 
-## How it works
+## যেভাবে কাজ করে
 
-1. Reads the current price and computes grid levels around it (the center).
-2. Places pending orders — `BUY_STOP` above and `SELL_STOP` below for a hedging grid.
-3. Polls order/position tickets via `stream_opened_tickets()`.
-4. When a level's order triggers and closes by TP, places a new order back at that level.
-5. Maintains the structure for `duration_minutes`, then cancels all pending orders on shutdown.
+১. বর্তমান price পড়ে এবং সেটিকে কেন্দ্র ধরে grid level হিসাব করে।
+২. pending order বসায়—hedging grid-এর জন্য ওপরে `BUY_STOP` এবং নিচে `SELL_STOP`।
+৩. `stream_opened_tickets()` দিয়ে order/position ticket পর্যায়ক্রমে পরীক্ষা করে।
+৪. কোনো level-এর order trigger হয়ে TP-তে বন্ধ হলে সেই level-এ নতুন order বসায়।
+৫. `duration_minutes` সময় ধরে grid বজায় রাখে, তারপর বন্ধ হওয়ার সময় সব pending order cancel করে।
 
-### Two modes
+### দুটি mode
 
-- **Hedging** (bi-directional): `BUY_STOP` above + `SELL_STOP` below — profits from oscillations either way.
-- **Directional** (one-way): only `BUY_STOP` or only `SELL_STOP` — follows a clear trend, lower activity.
+- **Hedging** (দুই দিকেই): ওপরে `BUY_STOP` + নিচে `SELL_STOP` — price দুই দিকেই ওঠানামা করলে সুযোগ নেয়।
+- **Directional** (একদিকে): শুধু `BUY_STOP` অথবা শুধু `SELL_STOP` — স্পষ্ট trend অনুসরণ করে, trade কম হয়।
 
-## Parameters
+## Parameter
 
-| Parameter | Type | Default | Meaning |
+| Parameter | ধরন | ডিফল্ট | অর্থ |
 | --- | --- | --- | --- |
-| `service` | `MT5Service` | — | Order placement, ticket stream, quotes. |
-| `sugar` | `MT5Sugar` | — | `get_symbol_info()` for point/digits. |
+| `service` | `MT5Service` | — | order দেওয়া, ticket stream ও quote-এর জন্য। |
+| `sugar` | `MT5Sugar` | — | point/digits পেতে `get_symbol_info()` ব্যবহার করে। |
 | `grid_type` | `GridType` | `HEDGING` | `HEDGING` or `DIRECTIONAL`. |
-| `grid_step_pips` | `float` | `20.0` | Distance between levels. |
-| `levels_above` | `int` | `3` | Number of levels above center. |
-| `levels_below` | `int` | `3` | Number of levels below center. |
-| `volume_per_level` | `float` | `0.01` | Volume for each order. |
-| `take_profit_pips` | `float \| None` | `None` | TP distance (`None` → use `grid_step_pips`). |
-| `update_interval_ms` | `int` | `1000` | Polling interval (ms). |
-| `dry_run` | `bool` | `False` | Simulate without placing real orders. |
+| `grid_step_pips` | `float` | `20.0` | level-গুলোর মধ্যকার দূরত্ব। |
+| `levels_above` | `int` | `3` | কেন্দ্রের ওপরে level-এর সংখ্যা। |
+| `levels_below` | `int` | `3` | কেন্দ্রের নিচে level-এর সংখ্যা। |
+| `volume_per_level` | `float` | `0.01` | প্রতিটি order-এর volume। |
+| `take_profit_pips` | `float \| None` | `None` | TP-এর দূরত্ব (`None` হলে `grid_step_pips` ব্যবহার করে)। |
+| `update_interval_ms` | `int` | `1000` | polling-এর বিরতি (ms)। |
+| `dry_run` | `bool` | `False` | বাস্তব order না দিয়ে simulation চালায়। |
 
-`await start(symbol, duration_minutes=3.0, cancellation_event=None)` runs the loop.
+`await start(symbol, duration_minutes=3.0, cancellation_event=None)` loop চালায়।
 
-## Example grid
+## Grid-এর উদাহরণ
 
-EURUSD, center 1.2000, step 20 pips, 3 above / 3 below (hedging):
+EURUSD, কেন্দ্র 1.2000, ধাপ 20 pips, ওপরে 3টি / নিচে 3টি level (hedging):
 
 ```
 1.2060 → BUY_STOP  (TP 1.2080)
@@ -57,16 +57,16 @@ EURUSD, center 1.2000, step 20 pips, 3 above / 3 below (hedging):
 1.1940 → SELL_STOP (TP 1.1920)
 ```
 
-When the BUY at 1.2020 triggers and closes at its TP (1.2040), a new `BUY_STOP` is placed back at 1.2020.
+1.2020-এ BUY trigger হয়ে TP (1.2040)-তে বন্ধ হলে 1.2020-এ নতুন `BUY_STOP` বসানো হয়।
 
-## Run it
+## চালান
 
 ```bash
 cd examples
-python main.py grid          # or: gridtrading, or menu item [13]
+python main.py grid          # অথবা: gridtrading, or menu item [13]
 ```
 
-## Minimal usage
+## ন্যূনতম ব্যবহার
 
 ```python
 import asyncio
@@ -96,20 +96,20 @@ async def main():
 asyncio.run(main())
 ```
 
-## API methods used
+## ব্যবহৃত API method
 
-- **MT5Service:** `stream_opened_tickets()` (core, polling), `place_order()`, `close_order()`, `get_symbol_tick()`.
+- **MT5Service:** `stream_opened_tickets()` (মূল method, polling), `place_order()`, `close_order()`, `get_symbol_tick()`.
 - **MT5Sugar:** `get_symbol_info()`, `get_balance()`, `get_price_info()`.
 
-## Notes
+## নোট
 
-- Works best in **ranging** markets; a strong one-way trend will keep hitting stops on the wrong side (use `DIRECTIONAL` then).
-- Uses `TMT5_ORDER_TYPE_BUY_STOP` / `TMT5_ORDER_TYPE_SELL_STOP` with `OrderSendRequest`; pending orders are cancelled via `close_order()`.
-- Ticket tracking is **polling-based** (`stream_opened_tickets()`), not the event-based `stream_trade_updates()`.
-- Graceful shutdown cancels every pending order the grid created.
+- **range-bound** market-এ সবচেয়ে ভালো কাজ করে; একদিকে শক্তিশালী trend চললে ভুল দিকের stop বারবার trigger হতে পারে (তখন `DIRECTIONAL` ব্যবহার করুন)।
+- `OrderSendRequest`-সহ `TMT5_ORDER_TYPE_BUY_STOP` / `TMT5_ORDER_TYPE_SELL_STOP` ব্যবহার করে; `close_order()` দিয়ে pending order cancel করে।
+- ticket tracking **polling-ভিত্তিক** (`stream_opened_tickets()`), event-ভিত্তিক `stream_trade_updates()` নয়।
+- সুশৃঙ্খলভাবে বন্ধ হওয়ার সময় grid-এর তৈরি সব pending order cancel করে।
 
-## See also
+## আরও দেখুন
 
-- [Strategies — Master Overview](../Strategies.Master.Overview.md)
+- [Strategies — প্রধান পরিচিতি](../Strategies.Master.Overview.md)
 - [Trailing Stop](TrailingStop.md) · [Portfolio Rebalancer](PortfolioRebalancer.md)
 - [gRPC Streaming](../../All_Guides/GRPC_STREAM_MANAGEMENT.md) · [MT5Service](../../MT5Service/MT5Service.Overview.md)

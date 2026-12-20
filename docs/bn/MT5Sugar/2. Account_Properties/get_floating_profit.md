@@ -1,16 +1,16 @@
-# Get Floating Profit (`get_floating_profit`)
+# চলমান Profit দেখুন (`get_floating_profit`)
 
-> **Sugar method:** Returns total unrealized P/L from all open positions.
+> **Sugar method:** সব খোলা position-এর মোট unrealized P/L ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_floating_profit()`
-* **Returns:** Floating profit/loss as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** Floating profit/loss `float` হিসেবে
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_floating_profit(self) -> float
@@ -18,27 +18,27 @@ async def get_floating_profit(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| *None* | - | No parameters required |
+| *None* | - | কোনো parameter লাগে না |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `profit` | `float` | Total floating profit (positive) or loss (negative) |
+| `profit` | `float` | মোট floating profit (ধনাত্মক) বা loss (ঋণাত্মক) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-* **What it is:** Sum of unrealized profit/loss from all open positions.
-* **Why you need it:** Track real-time performance without closing positions.
-* **Formula:** Floating P/L = Equity - Balance
+* **এটি কী:** সব খোলা position-এর unrealized profit/loss-এর যোগফল।
+* **কেন দরকার:** position বন্ধ না করেই real-time performance দেখুন।
+* **সূত্র:** Floating P/L = Equity - Balance
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_floating_profit()
@@ -51,73 +51,73 @@ AccountInformationService.AccountInfoDouble(property_id=13)
     ↓ MT5 Terminal
 ```
 
-**What happens:**
+**যা ঘটে:**
 
-1. **Sugar Layer:** Calls service with ACCOUNT_PROFIT constant
-2. **Service Layer:** Requests profit property from account
-3. **Account Layer:** gRPC call to terminal
-4. **Result:** Sum of all open positions P/L, updates with every tick
+১. **Sugar Layer:** ACCOUNT_PROFIT constant দিয়ে service-এ call করে
+2. **Service Layer:** account থেকে profit property চায়
+3. **Account Layer:** terminal-এ gRPC call করে
+4. **Result:** সব খোলা position-এর P/L-এর যোগফল; প্রতি tick-এ update হয়
 
-**Related files:**
+**সংশ্লিষ্ট file:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:439`
 - Service: `src/pymt5/mt5_service.py:298`
-- Account: `package/MetaRpcMT5/helpers/mt5_account.py:578`
+- অ্যাকাউন্ট: `package/MetaRpcMT5/helpers/mt5_account.py:578`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Performance tracking** - Monitor profits without closing
+**Performance tracking** - position বন্ধ না করে profit পর্যবেক্ষণ করতে
 
-**Risk management** - Check if losses exceed limits
+**Risk management** - loss নির্ধারিত সীমা ছাড়িয়েছে কি না দেখতে
 
-**Take profit decisions** - Decide when to close profitable positions
+**Take profit decisions** - লাভে থাকা position কখন বন্ধ করবেন তা ঠিক করতে
 
-**Stop loss monitoring** - Track if losses are acceptable
+**Stop loss monitoring** - loss গ্রহণযোগ্য সীমায় আছে কি না দেখতে
 
-**Dashboard display** - Show real-time account P/L
+**Dashboard display** - account-এর real-time P/L দেখাতে
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Basic floating P/L check
+### ১) floating P/L-এর সাধারণ check
 
 ```python
 profit = await sugar.get_floating_profit()
 
 if profit > 0:
-    print(f"Profit: +${profit:.2f}")
+    print(f"লাভ: +${profit:.2f}")
 else:
-    print(f"Loss: ${profit:.2f}")
+    print(f"ক্ষতি: ${profit:.2f}")
 
-# Output: Profit: +$125.50
+# Output: লাভ: +$125.50
 ```
 
 ---
 
-### 2) Track performance vs balance
+### ২) balance-এর সঙ্গে performance তুলনা
 
 ```python
 balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 floating_pl = await sugar.get_floating_profit()
 
-# Verify: equity should equal balance + floating_pl
+# যাচাই করুন: equity = balance + floating_pl হওয়ার কথা
 assert abs(equity - (balance + floating_pl)) < 0.01
 
-print(f"Starting Balance: ${balance:.2f}")
+print(f"শুরুর ব্যালেন্স: ${balance:.2f}")
 print(f"Floating P/L:     ${floating_pl:+.2f}")
-print(f"Current Equity:   ${equity:.2f}")
+print(f"বর্তমান ইকুইটি:   ${equity:.2f}")
 
 profit_percent = (floating_pl / balance) * 100
-print(f"Return:           {profit_percent:+.2f}%")
+print(f"রিটার্ন:           {profit_percent:+.2f}%")
 ```
 
 ---
 
-### 3) Risk management - close if loss limit exceeded
+### ৩) Risk management—loss limit ছাড়ালে position বন্ধ
 
 ```python
 balance = await sugar.get_balance()
@@ -126,89 +126,89 @@ floating_pl = await sugar.get_floating_profit()
 max_loss_percent = 5.0
 max_loss = balance * max_loss_percent / 100
 
-print(f"Balance:      ${balance:.2f}")
+print(f"ব্যালেন্স:      ${balance:.2f}")
 print(f"Floating P/L: ${floating_pl:+.2f}")
-print(f"Max Loss:     -${max_loss:.2f}")
+print(f"সর্বোচ্চ ক্ষতি:     -${max_loss:.2f}")
 
 if floating_pl < -max_loss:
-    print("Loss limit exceeded - closing all positions")
+    print("loss limit ছাড়িয়েছে—সব position বন্ধ করা হচ্ছে")
     await sugar.close_all_positions()
 ```
 
 ---
 
-## Related Methods
+## সংশ্লিষ্ট method
 
-**P/L tracking methods:**
+**P/L track করার method:**
 
-* `get_balance()` - Starting capital + closed trades
-* `get_equity()` - Balance + floating P/L
-* `get_total_profit()` - Alias for get_floating_profit()
+* `get_balance()` - প্রাথমিক মূলধন + বন্ধ করা trade-এর ফল
+* `get_equity()` — balance + floating P/L
+* `get_total_profit()` - get_floating_profit()-এর alias
 * `get_profit_by_symbol()` - P/L for specific symbol
-* `get_profit()` - Historical profit for period
+* `get_profit()` - নির্দিষ্ট সময়ের historical profit
 
-**P/L relationships:**
+**P/L-এর সম্পর্ক:**
 ```python
 balance = await sugar.get_balance()
 floating_pl = await sugar.get_floating_profit()
 equity = await sugar.get_equity()
 
-# These are equivalent:
+# এই দুটির অর্থ একই:
 assert abs(equity - (balance + floating_pl)) < 0.01
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Confusing floating vs realized profit
+### ১) floating profit ও realized profit গুলিয়ে ফেলা
 
 ```python
-# WRONG - floating profit is NOT realized
+# ভুল: floating profit এখনও realized profit নয়
 floating_pl = await sugar.get_floating_profit()
-print(f"I made ${floating_pl:.2f}")  # Not yet!
+print(f"আমার ${floating_pl:.2f} লাভ হয়েছে")  # এখনও realized হয়নি!
 
-# CORRECT - only when positions are closed
+# সঠিক: position বন্ধ হলেই profit realized হয়
 balance_before = await sugar.get_balance()
 # ... close positions ...
 balance_after = await sugar.get_balance()
 realized_profit = balance_after - balance_before
-print(f"Realized profit: ${realized_profit:.2f}")
+print(f"বাস্তবায়িত Profit: ${realized_profit:.2f}")
 ```
 
-### 2) Not handling negative values
+### ২) negative value সামলাতে না পারা
 
 ```python
-# WRONG - assuming profit is always positive
+# ভুল: profit সব সময় positive ধরে নেওয়া
 profit = await sugar.get_floating_profit()
-print(f"Profit: ${profit:.2f}")  # Confusing if negative!
+print(f"লাভ: ${profit:.2f}")  # negative হলে বিভ্রান্তিকর!
 
-# CORRECT - show sign explicitly
+# সঠিক: positive বা negative sign স্পষ্ট করে দেখান
 profit = await sugar.get_floating_profit()
 if profit >= 0:
-    print(f"Profit: +${profit:.2f}")
+    print(f"লাভ: +${profit:.2f}")
 else:
-    print(f"Loss: ${profit:.2f}")
+    print(f"ক্ষতি: ${profit:.2f}")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **Updates in real-time** - Floating P/L changes with every price tick
+১. **real-time update** — প্রতিটি price tick-এর সঙ্গে floating P/L বদলায়
 
-2. **Not realized until closed** - Floating profit can disappear before closing
+২. **বন্ধ না করা পর্যন্ত realized নয়** — position বন্ধের আগে floating profit কমে বা হারিয়ে যেতে পারে
 
-3. **Use for monitoring** - Track but don't rely on it for decisions
+3. **Use for monitoring** - পর্যবেক্ষণ করুন, তবে একে একমাত্র সিদ্ধান্তের ভিত্তি করবেন না
 
-4. **Equity formula** - Equity = Balance + Floating P/L (always)
+৪. **Equity-এর সূত্র** — সব সময়: Equity = Balance + Floating P/L
 
-5. **Symbol-specific tracking** - Use `get_profit_by_symbol()` for individual symbols
+5. **Symbol-specific tracking** - নির্দিষ্ট symbol-এর জন্য `get_profit_by_symbol()` ব্যবহার করুন
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
-- [get_balance](get_balance.md) - Get current account balance
-- [get_profit_by_symbol](../7.%20Position_Information/get_profit_by_symbol.md) - Get profit for specific symbol
+- [get_equity](get_equity.md) — equity নিন (balance + floating P/L)
+- [get_balance](get_balance.md) — account-এর বর্তমান balance নিন
+- [get_profit_by_symbol](../7.%20Position_Information/get_profit_by_symbol.md) - নির্দিষ্ট symbol-এর profit নিন

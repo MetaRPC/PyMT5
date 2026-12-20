@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.opened_orders(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.AccountHelper`
-- **Definición Proto:** `OpenedOrders` (definido en `mt5-term-api-account-helper.proto`)
+- **Definición de Proto:** `OpenedOrders` (definido en `mt5-term-api-account-helper.proto`)
 
 ### RPC
 
@@ -38,8 +38,7 @@ Utiliza este método para obtener información detallada sobre las órdenes pend
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
-**-> [opened_orders - Cómo funciona](../HOW_IT_WORK/3. Position_Orders_Information_HOW/opened_orders_HOW\.md)**
+**-> [opened_orders - Cómo funciona](../HOW_IT_WORK/3. Position_Orders_Information_HOW/opened_orders_HOW.md)**
 
 ---
 
@@ -85,10 +84,10 @@ message OpenedOrdersData {
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | `sort_mode` | `BMT5_ENUM_OPENED_ORDER_SORT_TYPE` (enum) | Modo de ordenación de las órdenes (por hora o por ID de ticket). |
-| `deadline` | `datetime` (opcional) | Plazo límite para la llamada gRPC (fecha y hora UTC). |
+| `deadline` | `datetime` (opcional) | Límite de tiempo para la llamada gRPC (fecha y hora UTC). |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento para cancelar la operación. |
 
-**Opciones de deadline:**
+**Opciones de tiempo límite:**
 
 ```python
 from datetime import datetime, timedelta, timezone
@@ -193,7 +192,6 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `BMT5_OPENED_ORDER_SORT_BY_ORDER_TICKET_ID_DESC` | 3 | Ordenar por ID de ticket (orden descendente). |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -219,7 +217,6 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `BMT5_ORDER_TYPE_CLOSE_BY` | 8 | Orden para cerrar mediante una posición opuesta. |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -247,7 +244,6 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `BMT5_ORDER_STATE_REQUEST_CANCEL` | 9 | La orden se está eliminando (borrando del sistema de trading). |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -269,7 +265,6 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `BMT5_ORDER_FILLING_BOC` | 3 | Book or Cancel: colocar la orden en el libro de órdenes. |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -291,7 +286,6 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `BMT5_ORDER_TIME_SPECIFIED_DAY` | 3 | Good Till Specified Day (válida hasta el final del día especificado). |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -311,7 +305,6 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `BMT5_POSITION_TYPE_SELL` | 1 | Posición de venta (corta). |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -336,7 +329,6 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `ORDER_REASON_SO` | 6 | Posición cerrada mediante Stop Out. |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -369,7 +361,6 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
-
 
 async def main():
     account = MT5Account(
@@ -407,7 +398,6 @@ async def main():
     finally:
         await account.channel.close()
 
-
 asyncio.run(main())
 ```
 
@@ -430,7 +420,6 @@ async def get_opened_summary(account: MT5Account) -> dict:
 
     return summary
 
-
 # Uso:
 summary = await get_opened_summary(account)
 ```
@@ -447,11 +436,10 @@ async def get_total_profit(account: MT5Account) -> float:
     print(f"P/L flotante total: ${total_profit:+.2f}")
     return total_profit
 
-
 # Uso:
 profit = await get_total_profit(account)
 if profit < 0:
-    print(f"[ADVERTENCIA] La cuenta está en pérdidas: ${profit:.2f}")
+    print(f"[WARNING] La cuenta está en pérdidas: ${profit:.2f}")
 ```
 
 ### 4) Buscar posiciones por símbolo
@@ -471,7 +459,6 @@ async def get_positions_by_symbol(
 
     print(f"[OK] Se encontraron {len(positions)} posición(es) para {symbol}")
     return positions
-
 
 # Uso:
 eurusd_positions = await get_positions_by_symbol(account, "EURUSD")
@@ -505,7 +492,6 @@ async def display_positions(account: MT5Account):
     print(f"{'-'*80}")
     print(f"{'TOTAL:':<62} ${total:+11.2f}")
     print(f"{'='*80}\n")
-
 
 # Uso:
 await display_positions(account)
@@ -547,7 +533,6 @@ async def monitor_opened(account: MT5Account, interval: float = 5.0):
 
         await asyncio.sleep(interval)
 
-
 # Uso:
 # await monitor_opened(account, interval=5.0)
 ```
@@ -573,7 +558,6 @@ async def get_worst_positions(account: MT5Account, limit: int = 5):
 
     return worst
 
-
 # Uso:
 worst = await get_worst_positions(account, limit=5)
 ```
@@ -596,7 +580,6 @@ async def has_position_for_symbol(
         print(f"[INFO] No hay ninguna posición para {symbol}")
 
     return has_pos
-
 
 # Uso:
 if not await has_position_for_symbol(account, "EURUSD"):

@@ -1,16 +1,16 @@
-# Open BUY Position with SL/TP (`buy_market_with_sltp`)
+# SL/TP-সহ BUY position খুলুন (`buy_market_with_sltp`)
 
-> **Sugar method:** Opens BUY position at market with Stop Loss and Take Profit in one call.
+> **Sugar method:** একটি call-এ Stop Loss ও Take Profit-সহ market price-এ BUY position খোলে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.buy_market_with_sltp(symbol, volume, sl, tp, sl_pips, tp_pips, comment, magic)`
-* **Returns:** Position ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** position-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def buy_market_with_sltp(
@@ -28,54 +28,54 @@ async def buy_market_with_sltp(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Position volume in lots |
-| `sl` | `Optional[float]` | No | `None` | Stop Loss price (absolute price) |
-| `tp` | `Optional[float]` | No | `None` | Take Profit price (absolute price) |
-| `sl_pips` | `Optional[float]` | No | `None` | Stop Loss in pips (alternative to sl) |
-| `tp_pips` | `Optional[float]` | No | `None` | Take Profit in pips (alternative to tp) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ position-এর volume |
+| `sl` | `Optional[float]` | না | `None` | Stop Loss-এর নির্দিষ্ট price |
+| `tp` | `Optional[float]` | না | `None` | Take Profit-এর নির্দিষ্ট price |
+| `sl_pips` | `Optional[float]` | না | `None` | Stop Loss-এর দূরত্ব pips-এ (`sl`-এর বিকল্প) |
+| `tp_pips` | `Optional[float]` | না | `None` | Take Profit-এর দূরত্ব pips-এ (`tp`-এর বিকল্প) |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Position ticket number (unique identifier) |
+| `int` | position-এর ticket number (unique identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order execution fails (returned_code != 10009)
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order execute করতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Opens BUY position at current ASK price
-- Sets Stop Loss and Take Profit automatically
-- Supports both absolute prices and pips notation
-- Calculates SL/TP from pips using symbol point value
+- বর্তমান ASK price-এ BUY position খোলে
+- Stop Loss ও Take Profit স্বয়ংক্রিয়ভাবে set করে
+- নির্দিষ্ট price এবং pips—দুইভাবেই মান দেওয়া যায়
+- symbol-এর point value ব্যবহার করে pips থেকে SL/TP হিসাব করে
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- BUY: SL below entry, TP above entry
-- Can use absolute prices (sl, tp) OR pips (sl_pips, tp_pips)
-- Pips calculation: `price ± (pips × point × 10)`
-- Fetches symbol info if pips used
+- BUY: SL entry-এর নিচে, TP entry-এর ওপরে
+- নির্দিষ্ট price (`sl`, `tp`) অথবা pips (`sl_pips`, `tp_pips`)—দুইভাবেই মান দেওয়া যায়
+- pips-এর হিসাব: `price ± (pips × point × 10)`
+- pips দিলে symbol info সংগ্রহ করে
 - Default slippage: 10 points
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.buy_market_with_sltp()
@@ -93,16 +93,16 @@ TradingHelperService.OrderSend()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar fetches current tick (ASK price)
-2. If sl_pips or tp_pips provided, fetches symbol info for point value
-3. Calculates SL/TP prices: SL = ask - (pips × point × 10), TP = ask + (pips × point × 10)
-4. Builds OrderSendRequest with stop_loss and take_profit fields
-5. Sends order through Service → Account → gRPC
-6. Returns ticket number on success
+১. Sugar বর্তমান tick (ASK price) সংগ্রহ করে
+২. sl_pips বা tp_pips দিলে point value জানতে symbol info আনে
+৩. SL/TP price হিসাব করে: SL = ask - (pips × point × 10), TP = ask + (pips × point × 10)
+৪. stop_loss ও take_profit field-সহ OrderSendRequest তৈরি করে
+৫. Service → Account → gRPC পথে order পাঠায়
+৬. সফল হলে ticket number ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:824`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -110,26 +110,26 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `buy_market_with_sltp()` when:**
+**`buy_market_with_sltp()` ব্যবহার করুন, যখন:**
 
-- Need risk management from entry (SL/TP required)
-- Want to set SL/TP in pips (easier than calculating prices)
-- Implementing automated strategies with fixed risk/reward
-- Need position opened with protection immediately
+- entry থেকেই risk management দরকার (SL/TP আবশ্যক)
+- price হিসাব না করে pips-এ SL/TP set করতে চান
+- নির্দিষ্ট risk/reward-সহ automated strategy তৈরি করছেন
+- position খোলার সঙ্গে সঙ্গেই সুরক্ষা দিতে চান
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Want to add SL/TP later (use `buy_market()` then `modify_position_sltp()`)
-- Need complex order modification logic
-- SL/TP not required initially
+- পরে SL/TP যোগ করতে চাইলে `buy_market()` চালিয়ে `modify_position_sltp()` ব্যবহার করুন
+- order পরিবর্তনের জটিল logic দরকার হলে
+- শুরুতে SL/TP দেওয়া বাধ্যতামূলক নয়
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Using Pips (Recommended)
+### উদাহরণ ১: Using Pips (Recommended)
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -145,7 +145,7 @@ async def buy_with_pips():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open BUY with 50 pips SL and 100 pips TP
+    # 50 pips SL ও 100 pips TP-সহ BUY খুলুন
     ticket = await sugar.buy_market_with_sltp(
         volume=0.1,
         sl_pips=50,   # Stop Loss 50 pips below entry
@@ -153,7 +153,7 @@ async def buy_with_pips():
         comment="1:2 risk/reward"
     )
 
-    print(f"BUY position opened: #{ticket}")
+    print(f"BUY position খোলা হয়েছে: #{ticket}")
     print(f"SL: 50 pips, TP: 100 pips (1:2 R/R)")
 
 # Output:
@@ -161,7 +161,7 @@ async def buy_with_pips():
 # SL: 50 pips, TP: 100 pips (1:2 R/R)
 ```
 
-### Example 2: Using Absolute Prices
+### উদাহরণ ২: Using Absolute Prices
 
 ```python
 async def buy_with_prices():
@@ -175,10 +175,10 @@ async def buy_with_prices():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current price
+    # বর্তমান price নিন
     ask = await sugar.get_ask()  # 1.0850
 
-    # Open BUY with specific SL/TP prices
+    # নির্দিষ্ট SL/TP price-সহ BUY position খুলুন
     ticket = await sugar.buy_market_with_sltp(
         volume=0.1,
         sl=1.0800,  # Stop Loss at 1.0800
@@ -186,11 +186,11 @@ async def buy_with_prices():
         comment="Support/Resistance levels"
     )
 
-    print(f"BUY at {ask}")
+    print(f"{ask} দামে BUY")
     print(f"SL: 1.0800, TP: 1.0950")
 ```
 
-### Example 3: Risk Management Strategy
+### উদাহরণ ৩: ঝুঁকি ব্যবস্থাপনার কৌশল
 
 ```python
 async def fixed_risk_trade():
@@ -204,16 +204,16 @@ async def fixed_risk_trade():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Fixed risk: 1% account balance
+    # নির্দিষ্ট risk: account balance-এর 1%
     balance = await sugar.get_balance()
     risk_amount = balance * 0.01  # 1% risk
 
-    # Calculate volume based on 50 pip SL
-    # For EURUSD: 1 pip = $1 per 0.1 lot
+    # 50 pip SL অনুযায়ী volume হিসাব করুন
+    # EURUSD-এর ক্ষেত্রে: 0.1 lot-এ 1 pip ≈ $1
     sl_pips = 50
     volume = risk_amount / (sl_pips * 10)  # Simplified
 
-    # Open with 1:2 risk/reward
+    # 1:2 risk/reward-সহ position খুলুন
     ticket = await sugar.buy_market_with_sltp(
         volume=round(volume, 2),
         sl_pips=50,
@@ -222,46 +222,46 @@ async def fixed_risk_trade():
     )
 
     print(f"Position: #{ticket}")
-    print(f"Risk: ${risk_amount:.2f} (1% of ${balance})")
+    print(f"Risk: ${risk_amount:.2f} (balance-এর 1%, মোট ${balance})")
     print(f"Volume: {volume:.2f} lots")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Mixing pips and prices**
+**সাধারণ ভুল ১: pips ও price একসঙ্গে গুলিয়ে ফেলা**
 ```python
-# ERROR: Don't mix sl/tp with sl_pips/tp_pips
+# ERROR: sl/tp-এর সঙ্গে sl_pips/tp_pips একসঙ্গে ব্যবহার করবেন না
 ticket = await sugar.buy_market_with_sltp(
     sl=1.0800,      # Absolute price
     tp_pips=100     # Pips
 )
-# Both will be used, tp_pips overwrites tp
+# দুটোই ব্যবহৃত হবে; tp_pips, tp-এর value বদলে দেবে
 ```
 
-**Solution:** Use either absolute OR pips, not both
+**সমাধান:** নির্দিষ্ট price অথবা pips—যেকোনো একটি ব্যবহার করুন, দুটো একসঙ্গে নয়
 ```python
-# Option 1: All pips
+# বিকল্প ১: সব দূরত্ব pips-এ দিন
 ticket = await sugar.buy_market_with_sltp(sl_pips=50, tp_pips=100)
 
-# Option 2: All absolute
+# বিকল্প ২: সব price নির্দিষ্ট করে দিন
 ticket = await sugar.buy_market_with_sltp(sl=1.0800, tp=1.0950)
 ```
 
-**Pitfall 2: Wrong SL/TP direction for BUY**
+**সাধারণ ভুল ২: BUY-এর জন্য SL/TP-এর দিক উল্টো রাখা**
 ```python
-# ERROR: SL above entry, TP below entry (backwards!)
+# ERROR: SL entry-এর ওপরে আর TP নিচে (দিক উল্টো!)
 ask = await sugar.get_ask()  # 1.0850
 
 ticket = await sugar.buy_market_with_sltp(
     sl=1.0900,  # WRONG: SL above entry
     tp=1.0800   # WRONG: TP below entry
 )
-# Order will likely fail or trigger immediately
+# order ব্যর্থ হতে পারে অথবা সঙ্গে সঙ্গে কার্যকর হতে পারে
 ```
 
-**Solution:** Remember BUY: SL below, TP above
+**সমাধান:** মনে রাখুন, BUY হলে SL নিচে এবং TP ওপরে
 ```python
 ask = await sugar.get_ask()  # 1.0850
 
@@ -271,9 +271,9 @@ ticket = await sugar.buy_market_with_sltp(
 )
 ```
 
-**Pitfall 3: SL/TP too close to entry**
+**সাধারণ ভুল ৩: SL/TP entry-এর খুব কাছে রাখা**
 ```python
-# ERROR: Broker minimum stop level not respected
+# ERROR: broker-এর minimum stop level মানা হয়নি
 try:
     ticket = await sugar.buy_market_with_sltp(
         sl_pips=1,   # Too close (broker min is 10 pips)
@@ -283,9 +283,9 @@ except RuntimeError as e:
     print(e)  # "Order failed: Invalid stops"
 ```
 
-**Solution:** Check broker's minimum stop level
+**সমাধান:** broker-এর minimum stop level যাচাই করুন
 ```python
-# Use reasonable SL/TP distances
+# যুক্তিসংগত দূরত্বে SL/TP দিন
 ticket = await sugar.buy_market_with_sltp(
     sl_pips=20,   # Above broker minimum
     tp_pips=40
@@ -294,11 +294,11 @@ ticket = await sugar.buy_market_with_sltp(
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Quick 1:2 risk/reward ratio**
+**পরামর্শ ১: Quick 1:2 risk/reward ratio**
 ```python
-# Set TP to 2x SL for 1:2 R/R
+# 1:2 R/R পেতে TP, SL-এর দ্বিগুণ রাখুন
 sl_pips = 50
 tp_pips = sl_pips * 2  # 100 pips
 
@@ -310,9 +310,9 @@ ticket = await sugar.buy_market_with_sltp(
 )
 ```
 
-**Tip 2: Use pips for consistent risk across symbols**
+**পরামর্শ ২: বিভিন্ন symbol-এ একইভাবে risk নির্ধারণ করতে pips ব্যবহার করুন
 ```python
-# Same pip values work across different symbols
+# বিভিন্ন symbol-এ একই pip value ব্যবহার করা যায়
 for symbol in ["EURUSD", "GBPUSD", "USDJPY"]:
     ticket = await sugar.buy_market_with_sltp(
         symbol=symbol,
@@ -323,16 +323,16 @@ for symbol in ["EURUSD", "GBPUSD", "USDJPY"]:
     print(f"{symbol} position: #{ticket}")
 ```
 
-**Tip 3: Calculate actual risk amount**
+**পরামর্শ ৩: প্রকৃত risk amount হিসাব করুন
 ```python
-# Check actual dollar risk before trading
+# trade-এর আগে dollar-এ প্রকৃত risk যাচাই করুন
 sl_pips = 50
 volume = 0.1
 
-# For EURUSD: 1 pip ≈ $1 per 0.1 lot
+# EURUSD-এর ক্ষেত্রে: 0.1 lot-এ 1 pip ≈ $1
 risk_dollars = sl_pips * (volume / 0.1) * 1
 
-print(f"Risk: ${risk_dollars} for {volume} lots with {sl_pips} pip SL")
+print(f"{volume} lot-এ {sl_pips} pip SL দিলে risk: ${risk_dollars}")
 
 if risk_dollars <= 100:  # Max risk check
     ticket = await sugar.buy_market_with_sltp(
@@ -344,9 +344,9 @@ if risk_dollars <= 100:  # Max risk check
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [sell_market_with_sltp](sell_market_with_sltp.md) - Open SELL with SL/TP
-- [buy_limit_with_sltp](buy_limit_with_sltp.md) - BUY LIMIT with SL/TP
-- [buy_market](../4.%20Simple_Trading/buy_market.md) - Open BUY without SL/TP
-- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) - Modify SL/TP after opening
+- [sell_market_with_sltp](sell_market_with_sltp.md) — SL/TP-সহ SELL position খুলুন
+- [buy_limit_with_sltp](buy_limit_with_sltp.md) — SL/TP-সহ BUY LIMIT
+- [buy_market](../4.%20Simple_Trading/buy_market.md) — SL/TP ছাড়া BUY position খুলুন
+- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) — position খোলার পর SL/TP পরিবর্তন করুন

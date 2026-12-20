@@ -1,24 +1,24 @@
-## on_trade — How it works
+## on_trade — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-`on_trade()` is a low-level streaming method for subscribing to **all account trading events** in real-time.
+`on_trade()` একটি low-level streaming method, যা account-এর **সব trading event-এ real time-এ subscribe** করে।
 
-It provides a unified stream of changes related to:
+এটি নিচের পরিবর্তনগুলো একটিমাত্র stream-এ দেয়:
 
-* positions
-* orders
-* deals
+* position;
+* order;
+* deal।
 
-The method does not separate events into different streams and does not perform business logic. It only **records the fact of trading state changes**, leaving interpretation and reaction entirely on the user side.
+method-টি event-গুলোকে আলাদা stream-এ ভাগ করে না এবং business logic চালায় না। এটি শুধু **trading state-এ পরিবর্তন ঘটেছে তা জানায়**; ব্যাখ্যা ও প্রতিক্রিয়ার কাজ user code-এর।
 
-In this example, `on_trade()` is used as a **universal trading logger**, tracking and displaying all types of trading events.
+এই উদাহরণে সব ধরনের trading event track ও দেখাতে `on_trade()`-কে **সাধারণ trading logger** হিসেবে ব্যবহার করা হয়েছে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def on_trade(
@@ -27,17 +27,17 @@ async def on_trade(
     -> AsyncIterator[OnTradeData]
 ```
 
-Key features:
+মূল বৈশিষ্ট্য:
 
-* asynchronous streaming method (`async for`)
-* returns stream of account trading events
-* combines positions, orders, and deals
-* has no built-in timeout
-* can be stopped via `cancellation_event` or external interruption
+* asynchronous streaming method (`async for`);
+* account-এর trading event stream ফেরত দেয়;
+* position, order ও deal একত্র করা;
+* built-in timeout নেই;
+* `cancellation_event` বা বাইরে থেকে interrupt করে বন্ধ করা যায়।
 
 ---
 
-## 🧩 Code Example — Trade event logger
+## 🧩 কোডের উদাহরণ — trade event log করা
 
 ```python
 import asyncio
@@ -64,33 +64,33 @@ async def log_trade_events():
 
             for pos in event.new_positions:
                 event_count += 1
-                print(f"[{timestamp}] NEW_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] নতুন position | index: {pos.index}")
 
             for pos in event.disappeared_positions:
                 event_count += 1
-                print(f"[{timestamp}] CLOSED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] বন্ধ position | index: {pos.index}")
 
             for pos in event.updated_positions:
                 event_count += 1
-                print(f"[{timestamp}] UPDATED_POSITION | Index: {pos.index}")
+                print(f"[{timestamp}] update হওয়া position | index: {pos.index}")
 
             for order in event.new_orders:
                 event_count += 1
-                print(f"[{timestamp}] NEW_ORDER | Index: {order.index}")
+                print(f"[{timestamp}] নতুন order | index: {order.index}")
 
             for order in event.state_changed_orders:
                 event_count += 1
-                print(f"[{timestamp}] ORDER_STATE_CHANGE | Index: {order.index}")
+                print(f"[{timestamp}] order state পরিবর্তন | index: {order.index}")
 
             for deal in event.new_history_deals:
                 event_count += 1
-                print(f"[{timestamp}] NEW_DEAL | Index: {deal.index}")
+                print(f"[{timestamp}] নতুন deal | index: {deal.index}")
 
             if event_count % 10 == 0:
-                print(f"\n--- Total events logged: {event_count} ---\n")
+                print(f"\n--- মোট log হওয়া event: {event_count} ---\n")
 
     except KeyboardInterrupt:
-        print(f"\nStopping logger. Total events: {event_count}")
+        print(f"\nlogger বন্ধ হচ্ছে। মোট event: {event_count}")
 
     finally:
         await account.channel.close()
@@ -100,136 +100,136 @@ asyncio.run(log_trade_events())
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Subscribing to Trading Events
+### 1️⃣ Trading event-এ subscribe
 
 ```python
 async for trade_data in account.on_trade():
 ```
 
-A subscription to the trading changes stream is created:
+trading পরিবর্তনের stream-এ subscription তৈরি হয়:
 
-* server sends updates on any trading event
-* stream operates continuously
-* each iteration is a **batch of changes**, not a single event
+* যেকোনো trading event-এ server update পাঠায়;
+* stream একটানা চলে;
+* প্রতিটি iteration-এ একটি event নয়, **পরিবর্তনের batch** আসে।
 
 ---
 
-### 2️⃣ Event Container `event_data`
+### 2️⃣ Event-এর container `event_data`
 
 ```python
 event = trade_data.event_data
 ```
 
-`event_data` contains lists of changes grouped by types:
+`event_data`-তে type অনুযায়ী ভাগ করা পরিবর্তনের list থাকে:
 
-* `new_positions`
-* `disappeared_positions`
-* `updated_positions`
-* `new_orders`
-* `state_changed_orders`
-* `new_history_deals`
+* `new_positions`;
+* `disappeared_positions`;
+* `updated_positions`;
+* `new_orders`;
+* `state_changed_orders`;
+* `new_history_deals`।
 
-Each list can be empty or contain multiple elements.
+প্রতিটি list খালি থাকতে পারে, অথবা একাধিক element থাকতে পারে।
 
 ---
 
-### 3️⃣ Processing Events as Lists
+### 3️⃣ List হিসেবে event process
 
 ```python
 for pos in event.new_positions:
 ```
 
-A single trading update can include **multiple events of the same type**.
+একটি trading update-এ **একই type-এর একাধিক event** থাকতে পারে।
 
-Therefore:
+তাই:
 
-* processing is always done through loops
-* cannot assume one object per update
-* code is resilient to high trading activity
-
----
-
-### 4️⃣ Logging Event Facts
-
-For each detected event:
-
-* local time is recorded
-* event counter is incremented
-* event type and its index are displayed
-
-Log example:
-
-```
-[2026-02-05 12:01:22] NEW_POSITION | Index: 123456
-```
+* সব সময় loop দিয়ে process করতে হয়;
+* প্রতি update-এ একটি object-ই থাকবে ধরে নেওয়া যাবে না;
+* trading activity বেশি হলেও code তা সামলাতে পারে।
 
 ---
 
-### 5️⃣ Event Counter
+### 4️⃣ Event-এর তথ্য log করা
+
+শনাক্ত প্রতিটি event-এর জন্য:
+
+* local time নথিবদ্ধ হয়;
+* event counter বাড়ে;
+* event type ও index দেখানো হয়।
+
+log-এর উদাহরণ:
+
+```
+[2026-02-05 12:01:22] নতুন position | index: 123456
+```
+
+---
+
+### 5️⃣ Event counter
 
 ```python
 event_count += 1
 ```
 
-Counter is used for:
+counter ব্যবহার হয়:
 
-* monitoring stream activity
-* debugging statistics
-* periodic logger state output
+* stream-এর activity পর্যবেক্ষণে;
+* debugging-এর statistics-এ;
+* logger-এর state নির্দিষ্ট বিরতিতে দেখাতে।
 
 ```python
 if event_count % 10 == 0:
 ```
 
-Every 10 events, an intermediate summary is displayed.
+প্রতি 10টি event-এর পর একটি সংক্ষিপ্ত summary দেখানো হয়।
 
 ---
 
-### 6️⃣ Stream Termination
+### 6️⃣ Stream বন্ধ করা
 
-In this example, the stream is considered infinite:
+এই উদাহরণে stream-টিকে অনির্দিষ্টকাল চলা হিসেবে ধরা হয়েছে:
 
-* termination is done manually (`Ctrl+C`)
-* `KeyboardInterrupt` is explicitly caught
-* connection is closed properly
-
----
-
-## Final Responsibility Model
-
-**`on_trade()`**:
-
-* delivers trading events
-* combines positions, orders, and deals
-* does not interpret changes
-* does not make trading decisions
-
-**User code**:
-
-* chooses which events to process
-* implements reaction or logging logic
-* manages stream lifetime
+* হাতে (`Ctrl+C`) বন্ধ করা হয়;
+* `KeyboardInterrupt` স্পষ্টভাবে ধরা হয়;
+* connection নিয়মমতো বন্ধ করা হয়।
 
 ---
 
-## Summary
+## দায়িত্বের চূড়ান্ত বিভাজন
 
-This example illustrates the unified trading event streaming pattern:
+**`on_trade()`-এর কাজ:**
 
-**subscribe → receive trade events → classify by type → process each category**
+* trading event দেওয়া;
+* position, order ও deal একত্র করা;
+* পরিবর্তনের অর্থ ব্যাখ্যা না করা;
+* trading-এর সিদ্ধান্ত না নেওয়া।
 
-Key points:
+**user code-এর কাজ:**
 
-* `on_trade()` delivers unified stream of all trading activity (positions, orders, deals)
-* each update may contain multiple event types simultaneously
-* user code is responsible for:
-  * iterating through event lists (`new_positions`, `disappeared_positions`, etc.)
-  * classifying event types
-  * implementing business logic per event type
-  * logging or reacting to changes
+* কোন event process হবে তা বেছে নেওয়া;
+* প্রতিক্রিয়া বা logging logic তৈরি করা;
+* stream কতক্ষণ চলবে তা নিয়ন্ত্রণ করা।
 
-The API acts as a comprehensive trading event source, combining positions, orders, and deals into a single stream, while all event handling and business logic remain entirely on the user side.
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে একীভূত trading event stream ব্যবহারের ধাপ দেখানো হয়েছে:
+
+**subscribe → trade event নেওয়া → type অনুযায়ী ভাগ → প্রতিটি category process**
+
+মূল বিষয়গুলো:
+
+* `on_trade()` সব trading activity (position, order, deal)-এর একীভূত stream দেয়;
+* একটি update-এ একই সঙ্গে একাধিক type-এর event থাকতে পারে;
+* user code-এর দায়িত্ব:
+  * event list ধরে iteration (`new_positions`, `disappeared_positions` ইত্যাদি);
+  * event type শ্রেণিবদ্ধ করা;
+  * প্রতিটি event type-এর জন্য business logic তৈরি করা;
+  * পরিবর্তন log করা বা প্রতিক্রিয়া জানানো
+
+API position, order ও deal এক stream-এ দিয়ে trading event-এর পূর্ণাঙ্গ source হিসেবে কাজ করে; event handling ও business logic user code-এ থাকে।

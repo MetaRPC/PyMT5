@@ -1,16 +1,16 @@
-# Get Positions by Symbol (`get_positions_by_symbol`)
+# symbol অনুযায়ী position সংগ্রহ (`get_positions_by_symbol`)
 
-> **Sugar method:** Returns all positions for specific symbol.
+> **Sugar method:** নির্দিষ্ট symbol-এর সব position ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_positions_by_symbol(symbol)`
-* **Returns:** List of positions for symbol (may be empty)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** symbol-এর position-এর list (খালি হতে পারে)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_positions_by_symbol(self, symbol: str)
@@ -18,41 +18,41 @@ async def get_positions_by_symbol(self, symbol: str)
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| প্যারামিটার | ধরন | আবশ্যক | ডিফল্ট | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol (যেমন, "EURUSD") |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| ধরন | বিবরণ |
 |------|-------------|
-| `list[PositionInfo]` | List of positions for symbol (empty list if none) |
+| `list[PositionInfo]` | symbol-এর position-এর list (না থাকলে খালি list) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Filters all open positions by symbol
-- Returns list of matching positions
-- Returns empty list if no matches
-- Case-sensitive symbol matching
+- সব খোলা position-কে symbol অনুযায়ী filter করে
+- মিলে যাওয়া position-এর list ফেরত দেয়
+- কোনো match না থাকলে খালি list ফেরত দেয়
+- symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর আলাদা করে বিবেচনা করা হয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Returns list (may be empty)
-- Exact symbol match required
-- Includes both BUY and SELL positions
-- Multiple positions for same symbol supported
+- list ফেরত দেয় (খালি হতে পারে)
+- symbol হুবহু মিলতে হবে
+- BUY ও SELL—দুই ধরনের position-ই অন্তর্ভুক্ত
+- একই symbol-এ একাধিক position থাকতে পারে
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_positions_by_symbol()
@@ -63,40 +63,40 @@ MT5Service.get_opened_orders(sort_mode=0)
     ↓ returns filtered list
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_opened_orders()
-2. Sugar filters position_infos by symbol
-3. Returns list of matching positions
-4. Returns empty list if no matches
+1. Sugar, Service.get_opened_orders() কল করে
+২. Sugar position_infos-কে symbol দিয়ে filter করে
+3. মিলে যাওয়া position-এর list ফেরত দেয়
+4. কোনো match না থাকলে খালি list ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1353`
 - Service: `src/pymt5/mt5_service.py:742`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_positions_by_symbol()` when:**
+**`get_positions_by_symbol()` ব্যবহার করুন, যখন:**
 
-- Managing positions for specific symbol
-- Calculating symbol-specific exposure
-- Closing all positions for symbol
+- নির্দিষ্ট symbol-এর position পরিচালনা করতে
+- নির্দিষ্ট symbol-এর exposure হিসাব করা
+- একটি symbol-এর সব position বন্ধ করতে
 - Symbol-focused strategies
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need all positions (use `get_open_positions()`)
-- Only need count (use `count_open_positions(symbol)`)
-- Only checking existence (use `has_open_position(symbol)`)
+- সব position দরকার হলে (`get_open_positions()` ব্যবহার করুন)
+- শুধু সংখ্যা দরকার হলে (`count_open_positions(symbol)` ব্যবহার করুন)
+- শুধু position আছে কি না দেখতে চাইলে (`has_open_position(symbol)` ব্যবহার করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Get EURUSD Positions
+### উদাহরণ ১: Get EURUSD Positions
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -112,13 +112,13 @@ async def eurusd_positions():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get all EURUSD positions
+    # EURUSD-এর সব position নিন
     eurusd_positions = await sugar.get_positions_by_symbol("EURUSD")
 
     if not eurusd_positions:
-        print("No EURUSD positions")
+        print("EURUSD-এ কোনো position নেই")
     else:
-        print(f"EURUSD positions: {len(eurusd_positions)}")
+        print(f"EURUSD position: {len(eurusd_positions)}")
 
         for pos in eurusd_positions:
             direction = "BUY" if pos.type == 0 else "SELL"
@@ -126,12 +126,12 @@ async def eurusd_positions():
                   f"${pos.profit:.2f}")
 
 # Output:
-# EURUSD positions: 2
+# EURUSD position: 2
 #   #123456: BUY 0.1 lots, $12.50
 #   #123457: SELL 0.05 lots, -$3.20
 ```
 
-### Example 2: Close All Symbol Positions
+### উদাহরণ ২: Close All Symbol Positions
 
 ```python
 async def close_symbol_positions():
@@ -147,10 +147,10 @@ async def close_symbol_positions():
 
     symbol = "GBPUSD"
 
-    # Get all GBPUSD positions
+    # GBPUSD-এর সব position নিন
     positions = await sugar.get_positions_by_symbol(symbol)
 
-    print(f"Closing {len(positions)} {symbol} positions...")
+    print(f"{symbol}-এর {len(positions)}টি position বন্ধ করা হচ্ছে...")
 
     closed = 0
     for pos in positions:
@@ -160,10 +160,10 @@ async def close_symbol_positions():
             closed += 1
             print(f"Closed #{pos.ticket}")
 
-    print(f"Closed {closed}/{len(positions)} positions")
+    print(f"{len(positions)}টির মধ্যে {closed}টি position বন্ধ হয়েছে")
 ```
 
-### Example 3: Symbol Exposure Analysis
+### উদাহরণ ৩: Symbol Exposure Analysis
 
 ```python
 async def symbol_exposure():
@@ -181,15 +181,15 @@ async def symbol_exposure():
     positions = await sugar.get_positions_by_symbol(symbol)
 
     if positions:
-        # Calculate net exposure
+        # হিসাব করুন net exposure
         buy_volume = sum(p.volume for p in positions if p.type == 0)
         sell_volume = sum(p.volume for p in positions if p.type == 1)
         net_volume = buy_volume - sell_volume
 
-        # Calculate P&L
+        # হিসাব করুন P&L
         total_profit = sum(p.profit for p in positions)
 
-        print(f"{symbol} Exposure:")
+        print(f"{symbol}-এর exposure:")
         print(f"  BUY: {buy_volume} lots")
         print(f"  SELL: {sell_volume} lots")
         print(f"  NET: {net_volume:+.2f} lots")
@@ -198,51 +198,51 @@ async def symbol_exposure():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Case sensitivity**
+**সাধারণ ভুল ১: Case sensitivity**
 ```python
-# ERROR: Symbol case matters
+# ERROR: symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর গুরুত্বপূর্ণ
 positions = await sugar.get_positions_by_symbol("eurusd")
-# Returns [] if positions are "EURUSD"
+# position-এর symbol "EURUSD" হলে [] ফেরত দেয়
 ```
 
-**Solution:** Use uppercase symbol names
+**সমাধান:** Use uppercase symbol names
 ```python
 positions = await sugar.get_positions_by_symbol("EURUSD")
-# or
+# অথবা
 symbol = "eurusd".upper()
 positions = await sugar.get_positions_by_symbol(symbol)
 ```
 
-**Pitfall 2: Assuming list is never empty**
+**সাধারণ ভুল ২: list কখনো খালি হয় না ধরে নেওয়া**
 ```python
-# ERROR: Crashes if no positions
+# ERROR: position না থাকলে program crash করে
 positions = await sugar.get_positions_by_symbol("EURUSD")
 first = positions[0]  # IndexError if empty
 ```
 
-**Solution:** Check if list is empty
+**সমাধান:** list খালি কি না পরীক্ষা করুন
 ```python
 positions = await sugar.get_positions_by_symbol("EURUSD")
 
 if positions:
     first = positions[0]
 else:
-    print("No EURUSD positions")
+    print("EURUSD-এ কোনো position নেই")
 ```
 
-**Pitfall 3: Modifying while iterating**
+**সাধারণ ভুল ৩: Modifying while iterating**
 ```python
-# ERROR: Closing positions while iterating
+# ERROR: loop চলার সময় position বন্ধ করা হচ্ছে
 positions = await sugar.get_positions_by_symbol("EURUSD")
 
 for pos in positions:
     await sugar.close_position(pos.ticket)
-    # List won't update during iteration
+    # iteration চলাকালে list আপডেট হবে না
 ```
 
-**Solution:** Collect tickets first
+**সমাধান:** Collect tickets first
 ```python
 positions = await sugar.get_positions_by_symbol("EURUSD")
 tickets = [p.ticket for p in positions]
@@ -253,42 +253,42 @@ for ticket in tickets:
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Calculate net position**
+**পরামর্শ ১: Calculate net position**
 ```python
 positions = await sugar.get_positions_by_symbol("EURUSD")
 
-# Calculate net exposure (BUY - SELL)
+# net exposure হিসাব করুন (BUY - SELL)
 net = sum(
     p.volume if p.type == 0 else -p.volume
     for p in positions
 )
 
 if net > 0:
-    print(f"Net LONG: {net} lots")
+    print(f"নেট LONG: {net} lots")
 elif net < 0:
-    print(f"Net SHORT: {abs(net)} lots")
+    print(f"নেট SHORT: {abs(net)} lots")
 else:
     print("Flat (hedged)")
 ```
 
-**Tip 2: Find largest position**
+**পরামর্শ ২: Find largest position**
 ```python
 positions = await sugar.get_positions_by_symbol("EURUSD")
 
 if positions:
     largest = max(positions, key=lambda p: p.volume)
-    print(f"Largest position: #{largest.ticket} ({largest.volume} lots)")
+    print(f"সবচেয়ে বড় position: #{largest.ticket} ({largest.volume} lot)")
 ```
 
-**Tip 3: Check all symbols at once**
+**পরামর্শ ৩: একবারে সব symbol পরীক্ষা করুন**
 ```python
 async def analyze_all_symbols(sugar):
     """Analyze exposure for all traded symbols."""
     all_positions = await sugar.get_open_positions()
 
-    # Group by symbol
+    # symbol অনুযায়ী group করুন
     symbols = set(p.symbol for p in all_positions)
 
     for symbol in symbols:
@@ -303,10 +303,10 @@ async def analyze_all_symbols(sugar):
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_open_positions](get_open_positions.md) - Get all positions
+- [get_open_positions](get_open_positions.md) - সব position পান
 - [get_position_by_ticket](get_position_by_ticket.md) - Get specific position
-- [count_open_positions](count_open_positions.md) - Count by symbol
+- [count_open_positions](count_open_positions.md) - symbol অনুযায়ী গুনুন
 - [get_profit_by_symbol](get_profit_by_symbol.md) - Symbol profit
-- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - Close all for symbol
+- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - সব বন্ধ করুন for symbol

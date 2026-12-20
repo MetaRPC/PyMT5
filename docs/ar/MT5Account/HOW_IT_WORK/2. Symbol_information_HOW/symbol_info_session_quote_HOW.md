@@ -31,9 +31,9 @@ async def symbol_info_session_quote(
 النقاط الأساسية:
 
 * الطريقة غير متزامنة ويجب استدعاؤها باستخدام `await`
-* `symbol` — trading symbol name (e.g., `"EURUSD"`)
-* `day_of_week` — specific day of the week
-* `session_index` — session index within the day (numbering starts from `0`)
+* `symbol` — اسم رمز التداول، مثل `"EURUSD"`
+* `day_of_week` — يوم الأسبوع المحدد
+* `session_index` — رقم الجلسة خلال اليوم، ويبدأ الترقيم من `0`
 * تعيد الطريقة كائنًا يحتوي على وقت بداية الجلسة ونهايتها
 
 ---
@@ -105,7 +105,7 @@ session = await account.symbol_info_session_quote(
 
 يُنفذ في هذه الخطوة استدعاء واحد غير متزامن.
 
-The method answers the question:
+تجيب الطريقة عن السؤال التالي:
 
 > *هل توجد جلسة تسعير ذات فهرس 0 لهذا الرمز في هذا اليوم؟*
 

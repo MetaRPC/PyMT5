@@ -1,16 +1,16 @@
-# Count Open Positions (`count_open_positions`)
+# খোলা position গুনুন (`count_open_positions`)
 
-> **Sugar method:** Returns number of open positions (optionally filtered by symbol).
+> **Sugar method:** খোলা position-এর সংখ্যা ফেরত দেয়; চাইলে symbol দিয়ে filter করা যায়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.count_open_positions(symbol: Optional[str] = None)`
-* **Returns:** Number of positions as integer
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** position-এর সংখ্যা integer হিসেবে
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def count_open_positions(self, symbol: Optional[str] = None) -> int
@@ -18,41 +18,41 @@ async def count_open_positions(self, symbol: Optional[str] = None) -> int
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| প্যারামিটার | ধরন | আবশ্যক | ডিফল্ট | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Filter by symbol (None = count all) |
+| `symbol` | `Optional[str]` | না | `None` | symbol দিয়ে filter করুন (None হলে সব গণনা হবে) |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| ধরন | বিবরণ |
 |------|-------------|
-| `int` | Number of open positions (0 if none) |
+| `int` | খোলা position-এর সংখ্যা (না থাকলে 0) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Counts open positions
-- Optionally filters by symbol
-- Returns integer count
-- Returns 0 if no positions
+- খোলা position-এর সংখ্যা গণনা করে
+- চাইলে symbol দিয়ে filter করে
+- integer হিসেবে সংখ্যা ফেরত দেয়
+- position না থাকলে 0 ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- No symbol: counts ALL positions
-- With symbol: counts only that symbol
-- Case-sensitive symbol matching
-- Always returns integer (never None)
+- symbol না দিলে সব position গোনে
+- symbol দিলে শুধু সেই symbol-এর position গোনে
+- symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর আলাদা করে বিবেচনা করা হয়
+- সব সময় integer ফেরত দেয় (কখনো None নয়)
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.count_open_positions()
@@ -63,40 +63,40 @@ MT5Service.get_opened_orders(sort_mode=0)
     ↓ returns count
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_opened_orders()
-2. If no symbol: returns len(position_infos)
-3. If symbol provided: counts matching positions
-4. Returns integer count
+1. Sugar, Service.get_opened_orders() কল করে
+২. symbol না দিলে len(position_infos) ফেরত দেয়
+৩. symbol দিলে মিলে যাওয়া position গোনে
+4. integer হিসেবে সংখ্যা ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1368`
 - Service: `src/pymt5/mt5_service.py:742`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `count_open_positions()` when:**
+**`count_open_positions()` ব্যবহার করুন, যখন:**
 
-- Need number of positions
-- Limiting maximum positions
-- Monitoring position count
-- Statistics and reporting
+- position-এর সংখ্যা জানতে
+- সর্বোচ্চ position-এর সীমা নির্ধারণ করতে
+- খোলা position-এর সংখ্যা পর্যবেক্ষণ করতে
+- পরিসংখ্যান ও রিপোর্ট তৈরি করতে
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Only checking existence (use `has_open_position()`)
-- Need position details (use `get_open_positions()`)
-- Need specific position (use `get_position_by_ticket()`)
+- শুধু আছে কি না দেখতে চাইলে (`has_open_position()` ব্যবহার করুন)
+- position-এর তথ্য দরকার হলে (`get_open_positions()` ব্যবহার করুন)
+- নির্দিষ্ট position দরকার হলে (`get_position_by_ticket()` ব্যবহার করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic Position Count
+### উদাহরণ ১: খোলা position-এর সাধারণ গণনা
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -112,11 +112,11 @@ async def check_count():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Count all positions
+    # সব position গুনুন
     total = await sugar.count_open_positions()
-    print(f"Total open positions: {total}")
+    print(f"মোট খোলা position: {total}")
 
-    # Count by symbol
+    # symbol অনুযায়ী গুনুন
     eurusd_count = await sugar.count_open_positions("EURUSD")
     gbpusd_count = await sugar.count_open_positions("GBPUSD")
 
@@ -124,7 +124,7 @@ async def check_count():
     print(f"GBPUSD: {gbpusd_count}")
 ```
 
-### Example 2: Limit Maximum Positions
+### উদাহরণ ২: সর্বোচ্চ position-এর সীমা নির্ধারণ
 
 ```python
 async def limit_positions():
@@ -140,17 +140,17 @@ async def limit_positions():
 
     max_positions = 5
 
-    # Check before opening
+    # নতুন position খোলার আগে পরীক্ষা করুন
     current_count = await sugar.count_open_positions()
 
     if current_count < max_positions:
         ticket = await sugar.buy_market(volume=0.1)
-        print(f"Opened position #{ticket} ({current_count + 1}/{max_positions})")
+        print(f"position খোলা হয়েছে #{ticket} ({current_count + 1}/{max_positions})")
     else:
-        print(f"Maximum positions reached ({max_positions})")
+        print(f"সর্বোচ্চ position-এর সীমায় পৌঁছেছে ({max_positions})")
 ```
 
-### Example 3: Symbol-Specific Limits
+### উদাহরণ ৩: প্রতিটি symbol-এর জন্য আলাদা সীমা
 
 ```python
 async def symbol_limits():
@@ -167,121 +167,121 @@ async def symbol_limits():
     symbol = "EURUSD"
     max_per_symbol = 3
 
-    # Count EURUSD positions
+    # EURUSD-এর position গুনুন
     eurusd_count = await sugar.count_open_positions(symbol)
 
     if eurusd_count < max_per_symbol:
         ticket = await sugar.buy_market(symbol, volume=0.1)
-        print(f"Opened {symbol} position ({eurusd_count + 1}/{max_per_symbol})")
+        print(f"{symbol} position খোলা হয়েছে ({eurusd_count + 1}/{max_per_symbol})")
     else:
-        print(f"Max {symbol} positions reached")
+        print(f"{symbol}-এর সর্বোচ্চ position-এর সীমায় পৌঁছেছে")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Case-sensitive symbol**
+**সাধারণ ভুল ১: Case-sensitive symbol**
 ```python
-# ERROR: Symbol case matters
+# ERROR: symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর গুরুত্বপূর্ণ
 count = await sugar.count_open_positions("eurusd")
-# Returns 0 if positions are "EURUSD"
+# position-এর symbol "EURUSD" হলে 0 ফেরত দেয়
 ```
 
-**Solution:** Use uppercase symbols
+**সমাধান:** symbol বড় হাতের অক্ষরে লিখুন
 ```python
 count = await sugar.count_open_positions("EURUSD")
 ```
 
-**Pitfall 2: Expecting None instead of 0**
+**সাধারণ ভুল ২: Expecting None instead of 0**
 ```python
-# count_open_positions returns 0, not None
+# count_open_positions 0 ফেরত দেয়, None নয়
 count = await sugar.count_open_positions()
 
 if count:  # This works (0 is falsy)
-    print("Have positions")
+    print("খোলা position আছে")
 ```
 
-**Solution:** Compare explicitly or use truthiness
+**সমাধান:** সরাসরি তুলনা করুন, অথবা truthiness যাচাই করুন
 ```python
-# Both work
+# দুটো পদ্ধতিই কাজ করে
 if count > 0:
-    print("Have positions")
+    print("খোলা position আছে")
 
 if count:
-    print("Have positions")
+    print("খোলা position আছে")
 ```
 
-**Pitfall 3: Not caching count**
+**সাধারণ ভুল ৩: count cache না করা**
 ```python
-# Inefficient: counting repeatedly in loop
+# অদক্ষ: loop-এর মধ্যে বারবার গণনা করা
 for _ in range(100):
     if await sugar.count_open_positions() < 5:
-        # Fetches all positions every iteration
+        # প্রতিবার iteration-এ সব position আনে
         pass
 ```
 
-**Solution:** Cache count if checking multiple times
+**সমাধান:** একাধিকবার পরীক্ষা করলে গণনার ফল cache করুন
 ```python
 count = await sugar.count_open_positions()
 
 for _ in range(100):
     if count < 5:
-        # Use cached value
+        # cache করা মান ব্যবহার করুন
         pass
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Position capacity check**
+**পরামর্শ ১: position খোলার অবশিষ্ট সুযোগ পরীক্ষা**
 
 ```python
 async def get_remaining_capacity(sugar, max_positions=10):
-    """Get how many more positions can be opened."""
+    """আর কতগুলো position খোলা যাবে তা বের করুন।"""
     current = await sugar.count_open_positions()
     remaining = max(0, max_positions - current)
     return remaining
 
-# Usage
+# ব্যবহার
 remaining = await get_remaining_capacity(sugar)
-print(f"Can open {remaining} more positions")
+print(f"আরও {remaining}টি position খোলা যাবে")
 ```
 
-**Tip 2: Symbol distribution analysis**
+**পরামর্শ ২: symbol অনুযায়ী position-এর বণ্টন বিশ্লেষণ**
 ```python
-# Analyze position distribution across symbols
+# বিভিন্ন symbol-এ position-এর বণ্টন বিশ্লেষণ করুন
 all_positions = await sugar.get_open_positions()
 symbols = set(p.symbol for p in all_positions)
 
 for symbol in symbols:
     count = await sugar.count_open_positions(symbol)
-    print(f"{symbol}: {count} positions")
+    print(f"{symbol}: {count}টি position")
 ```
 
-**Tip 3: Wait until count reaches target**
+**পরামর্শ ৩: নির্ধারিত সংখ্যা না হওয়া পর্যন্ত অপেক্ষা**
 ```python
 import asyncio
 
 async def wait_for_fills(sugar, expected_count):
-    """Wait until position count reaches expected."""
+    """position-এর সংখ্যা নির্ধারিত মানে পৌঁছানো পর্যন্ত অপেক্ষা করুন।"""
     while True:
         current = await sugar.count_open_positions()
 
         if current >= expected_count:
-            print(f"Reached {current} positions")
+            print(f"{current}টি position হয়েছে")
             break
 
-        print(f"Waiting... {current}/{expected_count}")
+        print(f"অপেক্ষা করা হচ্ছে... {current}/{expected_count}")
         await asyncio.sleep(2)
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [has_open_position](has_open_position.md) - Check if positions exist
-- [get_open_positions](get_open_positions.md) - Get all positions
-- [get_positions_by_symbol](get_positions_by_symbol.md) - Get symbol positions
-- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - Close all
+- [has_open_position](has_open_position.md) - position আছে কি না পরীক্ষা করুন
+- [get_open_positions](get_open_positions.md) - সব position পান
+- [get_positions_by_symbol](get_positions_by_symbol.md) - symbol-এর position পান
+- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - সব বন্ধ করুন

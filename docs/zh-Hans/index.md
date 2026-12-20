@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">学习</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">快速入门</div>
       <p class="hx-gcDesc">初来乍到？从安装、配置以及 SDK 结构概览开始。</p>
       <div class="hx-gcCount">安装 · 概览</div>
     </div>
@@ -46,7 +46,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">架构</div>
-      <div class="hx-gcTitle">Project Map</div>
+      <div class="hx-gcTitle">项目结构图</div>
       <p class="hx-gcDesc">架构概览——底层、中层与 sugar 层如何协同。</p>
       <div class="hx-gcCount">结构 · 分层</div>
     </div>

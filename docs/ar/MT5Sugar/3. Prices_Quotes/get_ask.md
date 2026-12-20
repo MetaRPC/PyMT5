@@ -129,10 +129,10 @@ while True:
 
 **العلاقات بين الأسعار:**
 ```python
-# ASK = price you BUY at
+# ASK هو السعر الذي تشتري به
 ask = await sugar.get_ask("EURUSD")
 
-# BID = price you SELL at
+# BID هو السعر الذي تبيع به
 bid = await sugar.get_bid("EURUSD")
 
 # صحيح دائمًا:
@@ -165,15 +165,15 @@ ask = await sugar.get_ask("EURUSD")
 # صحيح:  factor in spread
 ask = await sugar.get_ask("EURUSD")
 bid = await sugar.get_bid("EURUSD")
-spread_نقاط pip = (ask - bid) * 10000
-print(f"يلزم {spread_نقاط pip:.1f} نقطة pip لمجرد الوصول إلى التعادل")
+spread_pips = (ask - bid) * 10000
+print(f"يلزم {spread_pips:.1f} pips لمجرد الوصول إلى التعادل")
 ```
 
 ---
 
 ## نصائح مفيدة
 
-1. **ASK for مفتوحing longs** - You buy at سعر ASK
+1. **يُستخدم ASK لفتح مراكز الشراء** — يكون الشراء بسعر ASK.
 
 2. **استخدم ASK لإغلاق صفقات البيع** - الخروج من صفقة بيع بسعر ASK
 
@@ -181,7 +181,7 @@ print(f"يلزم {spread_نقاط pip:.1f} نقطة pip لمجرد الوصول 
 
 4. **الفارق السعري هو تكلفتك** - يجب تجاوز الفارق السعري لتحقيق الربح
 
-5. **Use get_price_info()** - جلب BID وASK معًا
+5. **استخدم `get_price_info()`** — لجلب BID وASK معًا
 
 ---
 

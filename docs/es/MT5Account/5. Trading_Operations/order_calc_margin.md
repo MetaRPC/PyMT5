@@ -1,5 +1,3 @@
-
-
 # Calcular el margen requerido
 
 > **Solicitud:** Calcular el margen necesario para una operación de trading planificada.
@@ -43,13 +41,12 @@ Utilízalo para:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[OrderCalcMargin - Cómo funciona](../HOW_IT_WORK/5. Trading_Operations_HOW/order_calc_margin_HOW.md)**
+
 
 ```python
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 class MT5Account:
     # ...
@@ -131,7 +128,6 @@ Se utiliza en `OrderCalcMarginRequest` para especificar el tipo de orden para el
 | `ORDER_TYPE_TF_CLOSE_BY` | 8 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 from MetaRpcMT5 import mt5_term_api_trade_functions_pb2 as trade_pb2
 
@@ -162,7 +158,6 @@ import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
-
 async def calc_margin():
     account = MT5Account(
         user=12345,
@@ -186,14 +181,13 @@ async def calc_margin():
 
         result = await account.order_calc_margin(request)
 
-        print(f"[ÉXITO] Cálculo del margen:")
+        print(f"[SUCCESS] Cálculo del margen:")
         print(f"  Símbolo: EURUSD")
         print(f"  Volumen: 0.10 lotes")
         print(f"  Margen requerido: ${result.margin:,.2f}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(calc_margin())
 ```
@@ -204,7 +198,6 @@ asyncio.run(calc_margin())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def compare_margin():
     account = MT5Account(
@@ -244,7 +237,6 @@ async def compare_margin():
     finally:
         await account.channel.close()
 
-
 asyncio.run(compare_margin())
 ```
 
@@ -254,7 +246,6 @@ asyncio.run(compare_margin())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def calc_max_position(symbol: str, margin_percent: float = 50.0):
     """Calcula el tamaño máximo de posición utilizando el X% del margen libre"""
@@ -305,7 +296,7 @@ async def calc_max_position(symbol: str, margin_percent: float = 50.0):
             else:
                 max_vol = test_volume
 
-        print(f"[RESULTADO] Tamaño máximo de posición: {best_volume:.2f} lotes")
+        print(f"[RESULT] Tamaño máximo de posición: {best_volume:.2f} lotes")
 
         # Verificar el cálculo final
         final_req = trade_pb2.OrderCalcMarginRequest(
@@ -322,7 +313,6 @@ async def calc_max_position(symbol: str, margin_percent: float = 50.0):
     finally:
         await account.channel.close()
 
-
 asyncio.run(calc_max_position("EURUSD", margin_percent=50.0))
 ```
 
@@ -332,7 +322,6 @@ asyncio.run(calc_max_position("EURUSD", margin_percent=50.0))
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 async def portfolio_margin():
     account = MT5Account(
@@ -360,7 +349,7 @@ async def portfolio_margin():
 
         print(f"Análisis del margen de la cartera\n")
         print(f"Estado actual:")
-        print(f"  Balance: ${summary.account_balance:,.2f}")
+        print(f"  Saldo: ${summary.account_balance:,.2f}")
         print(f"  Margen libre: ${summary.account_margin_free:,.2f}\n")
 
         print(f"Operaciones planificadas:")
@@ -395,7 +384,7 @@ async def portfolio_margin():
             print(f"  Margen libre restante: ${remaining:,.2f}")
         else:
             shortage = total_margin - summary.account_margin_free
-            print(f"[ADVERTENCIA] ¡Margen insuficiente!")
+            print(f"[WARNING] ¡Margen insuficiente!")
             print(f"  Requerido: ${total_margin:,.2f}")
             print(f"  Disponible: ${summary.account_margin_free:,.2f}")
             print(f"  Déficit: ${shortage:,.2f}")
@@ -403,22 +392,20 @@ async def portfolio_margin():
     finally:
         await account.channel.close()
 
-
 asyncio.run(portfolio_margin())
 ```
 
 ### 5) Dimensionamiento de posiciones por uso de margen
 
-> **Nota:** el margen requerido **no es** la pérdida máxima de la operación. Este ejemplo limita el **uso de margen** como porcentaje del balance; para dimensionar por riesgo real (pérdida potencial hasta el Stop Loss) usa `order_calc_profit` con tu precio de SL.
+> **Nota:** el margen requerido **no es** la pérdida máxima de la operación. Este ejemplo limita el **uso de margen** como porcentaje del saldo; para dimensionar por riesgo real (pérdida potencial hasta el Stop Loss) usa `order_calc_profit` con tu precio de SL.
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
 
-
 async def margin_based_sizing(symbol: str, max_margin_percent: float = 20.0):
-    """Dimensiona la posición limitando el uso de margen al X% del balance"""
+    """Dimensiona la posición limitando el uso de margen al X% del saldo"""
     account = MT5Account(
         user=12345,
         password="password",
@@ -431,7 +418,7 @@ async def margin_based_sizing(symbol: str, max_margin_percent: float = 20.0):
     )
 
     try:
-        # Obtener el balance de la cuenta
+        # Obtener el saldo de la cuenta
         summary = await account.account_summary()
 
         max_margin_amount = summary.account_balance * (max_margin_percent / 100.0)
@@ -441,13 +428,13 @@ async def margin_based_sizing(symbol: str, max_margin_percent: float = 20.0):
         price = tick.ask
 
         print(f"Dimensionamiento por uso de margen para {symbol}:")
-        print(f"  Balance de la cuenta: ${summary.account_balance:,.2f}")
+        print(f"  Saldo de la cuenta: ${summary.account_balance:,.2f}")
         print(f"  Uso de margen máximo: {max_margin_percent}% = ${max_margin_amount:,.2f}\n")
 
         # Probar distintos volúmenes
         volumes = [0.01, 0.05, 0.10, 0.20, 0.50, 1.00]
 
-        print(f"{'Volumen':<10} {'Margen':<15} {'% del balance':<15}")
+        print(f"{'Volumen':<10} {'Margen':<15} {'% del saldo':<15}")
         print("-" * 45)
 
         for volume in volumes:
@@ -462,13 +449,12 @@ async def margin_based_sizing(symbol: str, max_margin_percent: float = 20.0):
 
             margin_percent = (result.margin / summary.account_balance) * 100
 
-            status = "[OK]" if margin_percent <= max_margin_percent else "[EXCESO]"
+            status = "[OK]" if margin_percent <= max_margin_percent else "[OVER]"
 
             print(f"{volume:<10.2f} ${result.margin:>12,.2f} {margin_percent:>13.2f}% {status}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(margin_based_sizing("EURUSD", max_margin_percent=20.0))
 ```
@@ -479,7 +465,6 @@ asyncio.run(margin_based_sizing("EURUSD", max_margin_percent=20.0))
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trade_functions_pb2 as trade_pb2
-
 
 class MarginCalculator:
     def __init__(self, account):
@@ -512,9 +497,8 @@ class MarginCalculator:
                                  contract_size: float = 100000):
         """Calcula el apalancamiento efectivo del símbolo.
 
-        contract_size es el tamaño de contrato del símbolo (100000 solo para
-        pares de divisas estándar); para otros instrumentos pásalo según la
-        especificación real del símbolo.
+        contract_size es el tamaño de contrato del símbolo (100000 solo para pares de divisas estándar);
+        para otros instrumentos, indica el tamaño de contrato real del símbolo.
         """
         # Precio actual (symbol_info_tick devuelve el tick directamente)
         tick = await self.account.symbol_info_tick(symbol)
@@ -528,7 +512,6 @@ class MarginCalculator:
         leverage = contract_value / margin if margin > 0 else 0
 
         return leverage
-
 
 async def main():
     account = MT5Account(
@@ -556,7 +539,6 @@ async def main():
     finally:
         await account.channel.close()
 
-
 asyncio.run(main())
 ```
 
@@ -568,4 +550,3 @@ asyncio.run(main())
 - [OrderCalcProfit](./order_calc_profit.md) - calcular el beneficio o la pérdida potencial.
 - [OrderSend](./order_send.md) - ejecutar órdenes.
 - [AccountSummary](../1.%20Account_Information/account_summary.md) - obtener información sobre el margen de la cuenta.
-

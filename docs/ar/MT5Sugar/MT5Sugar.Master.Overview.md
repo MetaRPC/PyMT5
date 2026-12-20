@@ -216,7 +216,7 @@ ticket = await sugar.buy_market_with_sltp("EURUSD", volume=0.1, sl_pips=50, tp_p
 
 **مثال:**
 ```python
-# احسب حجم اللوت تلقائيًا لمخاطرة 2% مع وقف خسارة 50 بيب
+# احسب حجم الlots تلقائيًا لمخاطرة 2% مع وقف خسارة 50 بيب
 volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)
 ```
 
@@ -245,7 +245,7 @@ symbol = "EURUSD"
 risk_percent = 2.0      # المخاطرة بنسبة 2% من الرصيد
 sl_pips = 50            # وقف خسارة 50 بيب
 
-# احسب حجم اللوت تلقائيًا
+# احسب حجم الlots تلقائيًا
 volume = await sugar.calculate_position_size(symbol, risk_percent, sl_pips)
 
 # تحقّق قبل التداول
@@ -442,7 +442,7 @@ MT5Account (منخفض المستوى)
 # استخدم calculate_position_size دائمًا للتداول القائم على المخاطر
 volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)  # جيد
 
-# لا تستخدم أحجام لوت ثابتة -- فهي لا تتناسب مع حجم الحساب
+# لا تستخدم أحجام lots ثابتة -- فهي لا تتناسب مع حجم الحساب
 # volume = 0.1  # غير مناسب
 ```
 
@@ -530,4 +530,4 @@ async def main():
 
 ---
 
-Start with `buy_market_with_sltp()`, `calculate_position_size()`, and `can_open_position()` -- these three methods cover 80% of trading needs.
+ابدأ باستخدام `buy_market_with_sltp()` و`calculate_position_size()` و`can_open_position()`؛ فهذه الطرق الثلاث تغطي 80% من احتياجات التداول.

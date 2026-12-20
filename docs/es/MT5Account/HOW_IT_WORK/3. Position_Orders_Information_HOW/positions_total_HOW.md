@@ -78,7 +78,11 @@ data = await account.positions_total()
 current = data.total_positions
 ```
 
-En este paso se realiza una solicitud asíncrona. El servidor devuelve la cantidad de posiciones **abiertas**, sin enviar información adicional.
+En este paso:
+
+* se realiza una solicitud asíncrona;
+* el servidor devuelve la cantidad de posiciones **abiertas**;
+* no se envía información adicional.
 
 El método devuelve el estado actual, no el historial.
 
@@ -125,7 +129,11 @@ else:
     ...
 ```
 
-En este paso se toma una decisión y se registra el resultado. Si es necesario, aquí también se puede añadir lógica de trading, como cerrar o abrir posiciones.
+En este paso:
+
+* se toma una decisión;
+* se registra el resultado;
+* si es necesario, se puede añadir lógica de trading, como cerrar o abrir posiciones.
 
 ---
 
@@ -141,9 +149,20 @@ La función devuelve una estructura con el estado ya interpretado.
 
 ## Responsabilidad del método de bajo nivel
 
-**`positions_total()`** devuelve solo la cantidad de posiciones abiertas; no sabe qué significa un objetivo o un límite y no toma decisiones.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación establece el objetivo, compara el estado actual con él, interpreta el resultado y decide qué hacer.
+**`positions_total()`:**
+
+* devuelve solo la cantidad de posiciones abiertas;
+* no sabe qué significan un objetivo o un límite;
+* no toma decisiones.
+
+**Código de la aplicación:**
+
+* establece el objetivo;
+* compara el estado actual con él;
+* interpreta el resultado;
+* decide qué hacer.
 
 ---
 

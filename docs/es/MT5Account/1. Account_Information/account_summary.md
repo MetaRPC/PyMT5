@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.account_summary(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.AccountHelper`
-- **Definición Proto:** `AccountSummary` (definida en `mt5-term-api-account-helper.proto`)
+- **Definición del mensaje Proto:** `AccountSummary` (definida en `mt5-term-api-account-helper.proto`)
 
 ### RPC
 
@@ -28,25 +28,24 @@ Utilízalo para obtener información completa de la cuenta:
 
 - **RECOMENDADO:** método para obtener una descripción general de la cuenta.
 - Obtener el saldo, el patrimonio y el crédito en una sola llamada.
-- Consultar el login, el nombre, el servidor y la empresa de la cuenta.
-- Obtener el apalancamiento y el modo de trading (demo/real).
+- Consultar el número, el nombre, el servidor y la empresa de la cuenta.
+- Obtener el apalancamiento y el modo de operación de la cuenta (demo/real).
 - Obtener la divisa de la cuenta.
 - Obtener la hora del servidor con el desplazamiento UTC.
-- Es eficiente: una sola comunicación de ida y vuelta en lugar de varias llamadas.
+- Basta con una llamada al servidor, en lugar de realizar varias.
 
 ---
 
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [account_summary - Cómo funciona](../HOW_IT_WORK/1. Account_information_HOW/account_summary_HOW.md)**
 
 ---
 
 ## Firma del método
 
-```
+```python
 async def account_summary(
     self,
     deadline: Optional[datetime] = None,
@@ -56,7 +55,7 @@ async def account_summary(
 
 **Mensaje de solicitud:**
 
-```
+```protobuf
 message AccountSummaryRequest {
     // No se necesitan parámetros
 }
@@ -64,7 +63,7 @@ message AccountSummaryRequest {
 
 **Mensaje de respuesta:**
 
-```
+```protobuf
 message AccountSummaryReply {
     oneof response {
         AccountSummaryData data = 1;
@@ -103,17 +102,17 @@ message AccountSummaryData {
 
 | Parámetro            | Tipo                       | Descripción                                          |
 | -------------------- | -------------------------- | ---------------------------------------------------- |
-| `deadline`           | `datetime` (opcional)      | Plazo límite para la llamada gRPC (fecha y hora UTC) |
+| `deadline`           | `datetime` (opcional)      | Fecha límite para la llamada gRPC (fecha y hora UTC) |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento para cancelar la operación                    |
 
 **No se requiere `property_id`**: este método devuelve todas las propiedades disponibles.
 
-**Opciones de deadline:**
+**Opciones para establecer la fecha límite:**
 
-```
+```python
 from datetime import datetime, timedelta, timezone
 
-# 1. Con deadline (recomendado)
+# 1. Con fecha límite (recomendado)
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 summary = await account.account_summary(deadline=deadline)
 
@@ -121,7 +120,7 @@ summary = await account.account_summary(deadline=deadline)
 cancel_event = asyncio.Event()
 summary = await account.account_summary(cancellation_event=cancel_event)
 
-# 3. Sin deadline (utiliza el timeout predeterminado si está configurado)
+# 3. Sin fecha límite (se aplicará el tiempo de espera predeterminado si está configurado)
 summary = await account.account_summary()
 ```
 
@@ -129,14 +128,14 @@ summary = await account.account_summary()
 
 ## ⬆️ Salida - `AccountSummaryData`
 
-| Campo                                    | Tipo                        | Tipo Python | Descripción                                                                 |
+| Campo                                    | Tipo                        | Tipo en Python | Descripción                                                                 |
 | ---------------------------------------- | --------------------------- | ----------- | --------------------------------------------------------------------------- |
 | `account_login`                          | `int64`                     | `int`       | Número de cuenta                                                            |
 | `account_balance`                        | `double`                    | `float`     | Saldo de la cuenta en la divisa del depósito                                |
 | `account_equity`                         | `double`                    | `float`     | Patrimonio de la cuenta (saldo + beneficio/pérdida flotante)                   |
 | `account_user_name`                      | `string`                    | `str`       | Nombre del titular de la cuenta                                             |
 | `account_leverage`                       | `int64`                     | `int`       | Apalancamiento de la cuenta (por ejemplo, 100 para 1:100)                   |
-| `account_trade_mode`                     | `MrpcEnumAccountTradeMode`  | `int`       | Modo de trading: 0=DEMO, 1=CONTEST, 2=REAL                                  |
+| `account_trade_mode`                     | `MrpcEnumAccountTradeMode`  | `int`       | Modo de operación: 0=DEMO, 1=CONTEST, 2=REAL                                  |
 | `account_company_name`                   | `string`                    | `str`       | Nombre del bróker/empresa                                                   |
 | `account_currency`                       | `string`                    | `str`       | Divisa de la cuenta (USD, EUR, etc.)                                        |
 | `server_time`                            | `google.protobuf.Timestamp` | `Timestamp` | Hora actual del servidor                                                    |
@@ -157,10 +156,9 @@ summary = await account.account_summary()
 
 ---
 
-## 🧱 Enums relacionados (de proto)
+## 🧱 Enumeraciones relacionadas (de proto)
 
 > **Nota:** las tablas muestran nombres simplificados de las constantes para facilitar su lectura.
->
 > En el código Python, utiliza la ruta completa del enum del módulo account_helper.
 
 ### `MrpcEnumAccountTradeMode`
@@ -174,13 +172,11 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `MRPC_ACCOUNT_TRADE_MODE_REAL`    | 2     | Cuenta real           |
 
 **Uso en Python:**
-
-```
+```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 
 # Acceder a las constantes
 mode = account_helper_pb2.MRPC_ACCOUNT_TRADE_MODE_DEMO  # = 0
-
 # Comprobar el modo de la cuenta
 if summary.account_trade_mode == account_helper_pb2.MRPC_ACCOUNT_TRADE_MODE_REAL:
     print("Cuenta real: ¡opera con precaución!")
@@ -192,10 +188,10 @@ if summary.account_trade_mode == account_helper_pb2.MRPC_ACCOUNT_TRADE_MODE_REAL
 
 - **Método RECOMENDADO:** es la forma más eficiente de obtener información de la cuenta; utilízalo en lugar de realizar múltiples llamadas `account_info_*`.
 - **Reconexión automática:** todos los métodos de `MT5Account` incluyen protección integrada contra errores gRPC transitorios, con reconexión automática mediante `execute_with_reconnect`.
-- **Timeout predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
-- **Conexión obligatoria:** debes llamar a `connect_by_host_port()` o `connect_by_server_name()` antes de utilizar este método.
-- **Información del margen incluida:** este método ya devuelve `account_margin`, `account_margin_free` y `account_margin_level` (además de `account_margin_mode`); no se necesitan llamadas independientes a `account_info_double()` para obtener esos datos.
-- **Hora del servidor:** el campo `server_time` es un protobuf Timestamp; conviértelo mediante `.ToDatetime()` o `.seconds`.
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
+- **Conexión obligatoria:** debes llamar a `connect_by_host_port()` o `connect_by_server_name()` antes de usar este método.
+- **Margen incluido:** este método ya devuelve `account_margin`, `account_margin_free` y `account_margin_level` (además de `account_margin_mode`); no hace falta llamar por separado a `account_info_double()` para obtener esos datos.
+- **Hora del servidor:** el campo `server_time` es un `Timestamp` de Protobuf; conviértelo con `.ToDatetime()` o consulta `.seconds`.
 
 ---
 
@@ -203,7 +199,7 @@ if summary.account_trade_mode == account_helper_pb2.MRPC_ACCOUNT_TRADE_MODE_REAL
 
 ### 1) Obtener el resumen completo de la cuenta
 
-```
+```python
 import asyncio
 from datetime import datetime, timedelta, timezone
 from MetaRpcMT5.mt5_account import MT5Account
@@ -251,7 +247,7 @@ asyncio.run(main())
 
 ### 2) Mostrar la información de la cuenta con formato
 
-```
+```python
 async def print_account_info(account: MT5Account):
     """Muestra la información de la cuenta con un formato ordenado"""
     summary = await account.account_summary()
@@ -288,7 +284,7 @@ await print_account_info(account)
 
 ### 3) Comprobar el estado de la cuenta
 
-```
+```python
 async def check_account_health(account: MT5Account) -> dict:
     """
     Realiza una comprobación completa del estado de la cuenta.
@@ -350,7 +346,7 @@ if "CRITICAL" in health["status"]:
 
 ### 4) Obtener la hora del servidor
 
-```
+```python
 async def get_server_time(account: MT5Account):
     """Obtiene la hora del servidor y la información de la zona horaria"""
     summary = await account.account_summary()
@@ -378,7 +374,7 @@ server_time = await get_server_time(account)
 
 ### 5) Validar la cuenta antes de operar
 
-```
+```python
 async def validate_for_trading(account: MT5Account) -> bool:
     """
     Valida si la cuenta está preparada para operar.
@@ -426,7 +422,7 @@ else:
 
 ### 6) Registrar el inicio de la sesión
 
-```
+```python
 import logging
 from datetime import datetime
 
@@ -464,7 +460,7 @@ await log_session_start(account)
 
 ### 7) Supervisar el patrimonio de la cuenta
 
-```
+```python
 async def monitor_equity(account: MT5Account, interval: float = 10.0):
     """
     Supervisa los cambios en el patrimonio de la cuenta.
@@ -510,7 +506,7 @@ async def monitor_equity(account: MT5Account, interval: float = 10.0):
 
 ### 8) Comparar varias cuentas
 
-```
+```python
 from dataclasses import dataclass
 
 @dataclass
@@ -572,7 +568,7 @@ async def compare_accounts(accounts: list[MT5Account]) -> list[AccountSummary]:
 
 ### Comprobación de inicialización de la cuenta
 
-```
+```python
 async def initialize_account(account: MT5Account):
     """Inicializa y valida la conexión de la cuenta"""
     # Conectar
@@ -590,7 +586,7 @@ async def initialize_account(account: MT5Account):
 
 ### Evaluación del riesgo
 
-```
+```python
 async def assess_trading_risk(account: MT5Account) -> str:
     """Evalúa el nivel de riesgo del trading"""
     summary = await account.account_summary()
@@ -624,8 +620,6 @@ async def assess_trading_risk(account: MT5Account) -> str:
 
 ## 📚 Véase también
 
-- account_info_double - Obtener propiedades double específicas de la cuenta (margen, etc.).
-- account_info_integer - Obtener propiedades integer específicas de la cuenta.
-- account_info_string - Obtener propiedades string específicas de la cuenta.
-
-Corrige el manejo del deadline y los importsAclara la conversión de la hora del servidor
+- [account_info_double](./account_info_double.md) - Obtener propiedades específicas de tipo double de la cuenta (margen, etc.)
+- [account_info_integer](./account_info_integer.md) - Obtener propiedades específicas de tipo entero de la cuenta
+- [account_info_string](./account_info_string.md) - Obtener propiedades específicas de tipo cadena de la cuenta

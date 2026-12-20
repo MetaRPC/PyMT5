@@ -1,16 +1,16 @@
-# Get Spread (`get_spread`)
+# Spread সংগ্রহ (`get_spread`)
 
-> **Sugar method:** Returns current spread (ASK - BID) in price units.
+> **Sugar method:** বর্তমান spread (ASK - BID) price unit-এ ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_spread(symbol)`
-* **Returns:** Spread as `float` (in price units, not pips)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** spread `float` হিসেবে (price unit-এ, pips-এ)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_spread(self, symbol: Optional[str] = None) -> float
@@ -18,27 +18,27 @@ async def get_spread(self, symbol: Optional[str] = None) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| `symbol` | `Optional[str]` | Trading symbol (e.g., "EURUSD"). Uses default_symbol if None |
+| `symbol` | `Optional[str]` | ট্রেডিংয়ের symbol (যেমন "EURUSD"); None হলে default_symbol ব্যবহার করে |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `spread` | `float` | Current spread (ASK - BID) in price units |
+| `spread` | `float` | বর্তমান spread (ASK - BID), price unit-এ |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-* **What it is:** Spread = ASK - BID, the broker's fee per trade.
-* **Why you need it:** Assess trading costs, choose low-spread times.
-* **Formula:** Spread (pips) = (ASK - BID) × 10000 (for EURUSD)
+* **এটি কী:** Spread = ASK - BID; প্রতিটি trade-এ broker-এর নেওয়া খরচ।
+* **কেন দরকার:** ট্রেডিংয়ের খরচ যাচাই করুন এবং কম spread-এর সময় বেছে নিন।
+* **সূত্র:** Spread (pips) = (ASK - BID) × 10000 (EURUSD-এর ক্ষেত্রে)
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_spread(symbol)
@@ -51,9 +51,9 @@ MarketInfoService.SymbolInfoTick()
     ↓ MT5 Terminal
 ```
 
-**Calculation:** Sugar layer calculates `tick.ask - tick.bid`
+**হিসাব:** Sugar layer `tick.ask - tick.bid` হিসাব করে
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:516`
 - Service: `src/pymt5/mt5_service.py:680`
@@ -61,36 +61,36 @@ MarketInfoService.SymbolInfoTick()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Cost analysis** - Understand trading fees
+**খরচ বিশ্লেষণ** - ট্রেডিং খরচ বুঝতে
 
-**Timing trades** - Choose low-spread periods
+**trade করার সময় বেছে নিতে** - কম spread-এর সময় বেছে নিতে
 
-**Broker comparison** - Compare execution costs
+**broker তুলনা করতে** - execution-এর খরচ তুলনা করতে
 
-**Scalping** - Critical for short-term strategies
+**Scalping** - স্বল্পমেয়াদি strategy-র জন্য গুরুত্বপূর্ণ
 
-**Risk calculation** - Factor spread into P/L
+**Risk calculation** - P/L হিসাবের সময় spread বিবেচনায় নিতে
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Check current spread
+### ১) বর্তমান spread পরীক্ষা করুন
 
 ```python
 spread = await sugar.get_spread("EURUSD")
 spread_pips = spread * 10000  # Convert to pips
 
-print(f"EURUSD Spread: {spread:.5f}")
+print(f"EURUSD spread: {spread:.5f}")
 print(f"Spread (pips): {spread_pips:.1f}")
 # Output: Spread (pips): 1.2
 ```
 
 ---
 
-### 2) Wait for low spread before trading
+### ২) trade করার আগে spread কম হওয়া পর্যন্ত অপেক্ষা করুন
 
 ```python
 max_spread_pips = 2.0
@@ -99,79 +99,79 @@ spread = await sugar.get_spread("EURUSD")
 spread_pips = spread * 10000
 
 if spread_pips <= max_spread_pips:
-    print(f"Good spread: {spread_pips:.1f} pips")
+    print(f"spread ভালো: {spread_pips:.1f} pips")
     ticket = await sugar.buy_market("EURUSD", 0.1)
 else:
-    print(f"Spread too high: {spread_pips:.1f} pips - waiting")
+    print(f"spread অনেক বেশি: {spread_pips:.1f} pips— অপেক্ষা করছি")
 ```
 
 ---
 
-### 3) Calculate break-even price
+### ৩) break-even price হিসাব করুন
 
 ```python
 ask = await sugar.get_ask("EURUSD")
 spread = await sugar.get_spread("EURUSD")
 
-# After buying at ASK, price must rise by spread to break even
+# ASK-এ কেনার পর break-even হতে price-কে spread পরিমাণ বাড়তে হবে
 breakeven = ask + spread
 
 print(f"Entry (ASK):  {ask:.5f}")
 print(f"Spread:       {spread:.5f}")
 print(f"Break-even:   {breakeven:.5f}")
-print(f"Must move:    {spread * 10000:.1f} pips to profit")
+print(f"লাভ করতে price-কে {spread * 10000:.1f} pips উঠতে হবে")
 ```
 
 ---
 
-## Related Methods
+## সংশ্লিষ্ট method
 
-**Price methods:**
+**দামের method:**
 
 * `get_bid()` - BID price
 * `get_ask()` - ASK price
-* `get_price_info()` - Complete price data including spread
-* `get_symbol_info()` - Symbol parameters including typical spread
+* `get_price_info()` - দামের সম্পূর্ণ তথ্য including spread
+* `get_symbol_info()` - সাধারণ spread-সহ symbol-এর parameter
 
-**Manual calculation:**
+**নিজে হিসাব করতে:**
 
 ```python
-# Method returns this automatically:
+# method নিজেই এই হিসাব করে দেয়:
 bid = await sugar.get_bid("EURUSD")
 ask = await sugar.get_ask("EURUSD")
 spread = ask - bid
 
-# Or use get_spread() directly:
+# অথবা সরাসরি get_spread() ব্যবহার করুন
 spread = await sugar.get_spread("EURUSD")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Confusing price units with pips
+### ১) price unit ও pips গুলিয়ে ফেলা
 
 ```python
-# WRONG - spread is in price units, not pips
+# ভুল: spread pips-এ নয়, price unit-এ দেওয়া হয়
 spread = await sugar.get_spread("EURUSD")
 print(f"Spread: {spread} pips")  # Wrong! Shows 0.00012, not 1.2
 
-# CORRECT - convert to pips
+# সঠিক: pips-এ রূপান্তর করুন
 spread = await sugar.get_spread("EURUSD")
 spread_pips = spread * 10000
 print(f"Spread: {spread_pips:.1f} pips")
 ```
 
-### 2) Not accounting for spread in profit calculations
+### ২) লাভের হিসাবের সময় spread বিবেচনায় না নেওয়া
 
 ```python
-# WRONG - ignoring spread
+# ভুল: spread উপেক্ষা করা হচ্ছে
 entry = await sugar.get_ask("EURUSD")
 current = await sugar.get_bid("EURUSD")
 profit_pips = (current - entry) * 10000  # Doesn't account for spread!
 
-# CORRECT - spread already factored in
-# When you buy at ASK and sell at BID, spread is automatic cost
+# সঠিক: spread ইতিমধ্যেই হিসাবের মধ্যে রয়েছে
+# ASK-এ কিনে BID-এ বিক্রি করলে spread স্বয়ংক্রিয়ভাবে খরচ হিসেবে যুক্ত হয়
 entry_ask = await sugar.get_ask("EURUSD")
 current_bid = await sugar.get_bid("EURUSD")
 profit_pips = (current_bid - entry_ask) * 10000  # Includes spread cost
@@ -179,22 +179,22 @@ profit_pips = (current_bid - entry_ask) * 10000  # Includes spread cost
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **Varies by time** - Spread increases during low liquidity (news, market open/close)
+১. **সময়ভেদে বদলায়** — liquidity কম থাকলে (news বা market খোলা/বন্ধের সময়) spread বাড়ে
 
-2. **Lower is better** - Typical EURUSD spread: 0.5-2 pips
+২. **কম spread ভালো** — EURUSD-এ সাধারণত ০.৫–২ pips
 
-3. **Hidden cost** - Spread is paid on every trade, both entry and exit
+৩. **চোখে না পড়া খরচ** — প্রতিটি trade-এ entry ও exit—দুই সময়েই spread দিতে হয়
 
-4. **Scalping killer** - High spread makes short-term trading unprofitable
+৪. **Scalping-এর জন্য ক্ষতিকর** — বেশি spread স্বল্পমেয়াদি trade-কে অলাভজনক করে
 
-5. **Use get_price_info()** - Get BID, ASK, and spread in one call
+৫. **`get_price_info()` ব্যবহার করুন** — এক call-এ BID, ASK ও spread নিন
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_bid](get_bid.md) - Get BID price
-- [get_ask](get_ask.md) - Get ASK price
-- [get_price_info](get_price_info.md) - Get BID, ASK, and spread together
+- [get_bid](get_bid.md) - BID price নিন
+- [get_ask](get_ask.md) - ASK price নিন
+- [get_price_info](get_price_info.md) - একসঙ্গে BID, ASK ও spread নিন

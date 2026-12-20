@@ -1,21 +1,21 @@
-## symbol_is_synchronized — How it works
+## symbol_is_synchronized — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `symbol_is_synchronized()` to determine **whether a symbol is ready for use**, and how to implement waiting for symbol synchronization with the server based on it.
+এই উদাহরণে low-level asynchronous method `symbol_is_synchronized()` ব্যবহার করে **symbol ব্যবহারের জন্য প্রস্তুত কি না** বোঝা এবং server-এর সঙ্গে synchronization হওয়া পর্যন্ত অপেক্ষা করা দেখানো হয়েছে।
 
-Symbol synchronization means that:
+symbol synchronization বলতে বোঝায়:
 
-* the terminal has loaded data for the instrument
-* the symbol is available for retrieving quotes, sessions, and ticks
+* terminal instrument-এর data load করেছে;
+* symbol থেকে quote, session ও tick নেওয়া যাচ্ছে।
 
-Before synchronization is complete, many market methods may return empty or incorrect data.
+synchronization শেষ হওয়ার আগে অনেক market method খালি বা ভুল data দিতে পারে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_is_synchronized(
@@ -25,25 +25,25 @@ async def symbol_is_synchronized(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* `symbol` — trading symbol name
-* The method returns an object with synchronization flag
-* The method does not initiate synchronization, it only reports the current state
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `symbol` — trading symbol-এর নাম।
+* method-টি synchronization flag-সহ object ফেরত দেয়।
+* method-টি synchronization শুরু করে না; শুধু বর্তমান state জানায়।
 
 ---
 
-## 🧩 Code Example — Waiting for symbol synchronization
+## 🧩 কোডের উদাহরণ — symbol synchronization-এর জন্য অপেক্ষা
 
 ```python
 async def ensure_symbol_synchronized(account, symbol: str, max_retries: int = 5) -> bool:
     result = await account.symbol_is_synchronized(symbol)
     if result.synchronized:
-        print(f"{symbol} already synchronized")
+        print(f"{symbol} ইতিমধ্যে synchronized")
         return True
 
-    print(f"Selecting {symbol}...")
+    print(f"{symbol} select করা হচ্ছে...")
     await account.symbol_select(symbol, True)
 
     for attempt in range(max_retries):
@@ -51,121 +51,121 @@ async def ensure_symbol_synchronized(account, symbol: str, max_retries: int = 5)
 
         result = await account.symbol_is_synchronized(symbol)
         if result.synchronized:
-            print(f"{symbol} synchronized after {attempt + 1} attempt(s)")
+            print(f"{attempt + 1} বার চেষ্টা করার পর {symbol} synchronized হয়েছে")
             return True
 
-        print(f"Attempt {attempt + 1}/{max_retries}: still waiting...")
+        print(f"চেষ্টা {attempt + 1}/{max_retries}: এখনও অপেক্ষা চলছে...")
 
-    print(f"Failed to synchronize {symbol} after {max_retries} attempts")
+    print(f"{max_retries} বার চেষ্টা করেও {symbol} synchronize করা যায়নি")
     return False
 ```
 
-This example demonstrates a typical pattern: **check → initiate → wait → recheck**.
+এই উদাহরণে একটি প্রচলিত ধাপ দেখানো হয়েছে: **check → শুরু → অপেক্ষা → আবার check**।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Checking Current Synchronization State
+### 1️⃣ বর্তমান synchronization state পরীক্ষা
 
 ```python
 result = await account.symbol_is_synchronized(symbol)
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous call is performed
-* the server reports whether the symbol is synchronized
-* the result is available in the `result.synchronized` field
+* একটি asynchronous call করা হয়;
+* symbol synchronized কি না server জানায়;
+* ফলাফল `result.synchronized` field-এ থাকে।
 
-If the value is `True`, no additional work is required.
+value `True` হলে আর কিছু করার দরকার নেই।
 
 ---
 
-### 2️⃣ Selecting Symbol in Terminal
+### 2️⃣ Terminal-এ symbol select করা
 
 ```python
 await account.symbol_select(symbol, True)
 ```
 
-If the symbol is not yet synchronized:
+symbol এখনও synchronized না হলে:
 
-* it is forcibly selected (added) to Market Watch
-* this starts the data loading process for the symbol
+* জোর করে Market Watch-এ select (যোগ) করা হয়;
+* এতে symbol-এর data load শুরু হয়।
 
-Important: synchronization does not happen instantly.
+মনে রাখুন: synchronization সঙ্গে সঙ্গে হয় না।
 
 ---
 
-### 3️⃣ Repeated Checks with Waiting
+### 3️⃣ বিরতি দিয়ে বারবার পরীক্ষা
 
 ```python
 for attempt in range(max_retries):
     await asyncio.sleep(0.5 * (attempt + 1))
 ```
 
-Waiting with increasing delay is implemented:
+বিরতির সময় বাড়িয়ে অপেক্ষা করা হয়:
 
-* first attempt — after 0.5 seconds
-* delay gradually increases thereafter
+* প্রথমবার — 0.5 সেকেন্ড পর;
+* এরপর বিরতি ধীরে ধীরে বাড়ে।
 
-This allows the server to complete data loading.
+এতে server-এর data load শেষ করার সময় হয়।
 
 ---
 
-### 4️⃣ Checking Result After Waiting
+### 4️⃣ অপেক্ষার পর ফল পরীক্ষা
 
 ```python
 result = await account.symbol_is_synchronized(symbol)
 if result.synchronized:
 ```
 
-After each pause:
+প্রতিটি বিরতির পর:
 
-* a recheck is performed
-* if synchronization is complete, the function returns `True`
+* আবার পরীক্ষা করা হয়;
+* synchronization শেষ হলে function `True` ফেরত দেয়।
 
 ---
 
-### 5️⃣ Handling Failed Synchronization
+### 5️⃣ Synchronization না হলে
 
 ```python
-print(f"Failed to synchronize {symbol} after {max_retries} attempts")
+print(f"{max_retries} বার চেষ্টা করেও {symbol} synchronize করা যায়নি")
 return False
 ```
 
-If after all attempts the symbol is not synchronized:
+সব চেষ্টা শেষে symbol synchronized না হলে:
 
-* it is considered unavailable
-* no further work with it is performed
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`symbol_is_synchronized()`**:
-
-* reports the current synchronization state of the symbol
-* does not initiate data loading
-* does not wait for synchronization to complete
-
-**`ensure_symbol_synchronized()`**:
-
-* decides what to do when synchronization is absent
-* initiates symbol selection
-* implements waiting and retries
-* makes the final decision
+* symbol-টিকে অনুপলব্ধ ধরা হয়;
+* এরপর এটি নিয়ে আর কাজ করা হয় না।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-This example illustrates a typical pattern of working with states in low-level API:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **check state → initiate action → recheck → decision**
+**`symbol_is_synchronized()`-এর কাজ:**
 
-The `symbol_is_synchronized()` method provides only information about the current state, while all logic for waiting and managing the synchronization process is implemented on the user code side.
+* symbol-এর বর্তমান synchronization state জানানো;
+* data load শুরু না করা;
+* synchronization শেষ হওয়া পর্যন্ত অপেক্ষা না করা।
+
+**`ensure_symbol_synchronized()`-এর কাজ:**
+
+* synchronization না থাকলে কী করতে হবে তা ঠিক করা;
+* symbol select করা শুরু করা;
+* অপেক্ষা ও retry পরিচালনা করা;
+* চূড়ান্ত সিদ্ধান্ত নেওয়া।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে low-level API-তে state নিয়ে কাজের একটি প্রচলিত ধাপ দেখানো হয়েছে:
+
+> **state check → action শুরু → আবার check → সিদ্ধান্ত**
+
+`symbol_is_synchronized()` শুধু বর্তমান state-এর তথ্য দেয়; অপেক্ষা ও synchronization পরিচালনার সব logic user code-এ থাকে।

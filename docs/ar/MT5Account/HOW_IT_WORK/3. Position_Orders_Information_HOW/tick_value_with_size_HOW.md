@@ -35,7 +35,7 @@ async def tick_value_with_size(
 async def calculate_sl_distance(
     account: MT5Account,
     symbol: str,
-    لوت: float,
+    lots: float,
     max_loss: float
 ) -> float:
     """احسب أقصى مسافة لوقف الخسارة وفق الحد الأقصى للخسارة"""
@@ -48,11 +48,11 @@ async def calculate_sl_distance(
     info = data.symbol_tick_size_infos[0]
 
     # حساب عدد النقاط المسموح بها
-    profit_per_pip = info.TradeTickValue * 10 * لوت
+    profit_per_pip = info.TradeTickValue * 10 * lots
     max_pips = max_loss / profit_per_pip if profit_per_pip > 0 else 0
 
     print(f"\nحساب وقف الخسارة للرمز {symbol}:")
-    print(f"  الحجم: {لوت} لوت")
+    print(f"  الحجم: {lots} lots")
     print(f"  الحد الأقصى للخسارة: ${max_loss:.2f}")
     print(f"  الربح لكل نقطة: ${profit_per_pip:.2f}")
     print(f"  أقصى مسافة لوقف الخسارة: {max_pips:.1f} نقطة")
@@ -116,7 +116,7 @@ info = data.symbol_tick_size_infos[0]
 ### 4️⃣ حساب قيمة النقطة
 
 ```python
-profit_per_pip = info.TradeTickValue * 10 * لوت
+profit_per_pip = info.TradeTickValue * 10 * lots
 ```
 
 يبدأ منطق الأعمال هنا:

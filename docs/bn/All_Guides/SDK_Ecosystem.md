@@ -33,7 +33,7 @@ MetaRPC দুটি SDK পরিবার প্রদান করে। এ�
 
 একটি কপিয়ার **দুটি** অ্যাকাউন্ট নিবন্ধন করে — একটি `master` এবং একটি `slave` — প্রতিটি অ্যাকাউন্ট একটি `pycopier.Account` দিয়ে বর্ণনা করা হয়:
 
-```
+```python
 Account(type="MT5", user=12345, password="...", server="Broker-Server", name="", id="")
 ```
 
@@ -53,7 +53,7 @@ Account(type="MT5", user=12345, password="...", server="Broker-Server", name="",
 
 PyCopier **সোর্স কোড থেকে ইনস্টল করা হয়** (আলাদাভাবে রানটাইম ডাউনলোড করার প্রয়োজন নেই), Python **3.10+**:
 
-```
+```bash
 git clone https://github.com/MetaRPC/PyCopier.git
 cd PyCopier
 python -m pip install -e .
@@ -61,7 +61,7 @@ python -m pip install -e .
 
 এরপর:
 
-```
+```python
 from pycopier import CopierService, StartRequest, Account
 ```
 
@@ -69,7 +69,7 @@ from pycopier import CopierService, StartRequest, Account
 
 কপিয়ারটি আপনার **owner API key** দিয়ে প্রমাণীকরণ করে; key-টি `user_key` হিসেবে দিন (`apikey` gRPC মেটাডেটা হেডার হিসেবে পাঠানো হয়):
 
-```
+```python
 svc = CopierService("copy.mrpc.pro:443", user_key=os.environ["MRPC_API_KEY"])
 ```
 
@@ -80,7 +80,7 @@ svc = CopierService("copy.mrpc.pro:443", user_key=os.environ["MRPC_API_KEY"])
 
 ## শুরু থেকে শেষ পর্যন্ত: মাস্টার অ্যাকাউন্টে একটি স্ট্র্যাটেজি চালানো এবং ফলোয়ার অ্যাকাউন্টে প্রতিলিপি করা
 
-```
+```python
 import asyncio, os
 from pymt5 import MT5Sugar, MT5Service, MT5Account
 from pycopier import CopierService, StartRequest, Account
@@ -128,7 +128,7 @@ asyncio.run(main())
 
 ### Fluent builder (`CopierSugar`) ব্যবহার করে একই কাজ
 
-```
+```python
 from pycopier import CopierSugar
 
 rep = await (
@@ -183,5 +183,5 @@ rep = await (
 ### আরও দেখুন
 
 - [**GitHub-এ PyCopier**](https://github.com/MetaRPC/PyCopier) — সোর্স কোড, উদাহরণ (`examples/list.py`, `examples/sizing_preview.py`) এবং রেফারেন্স।
-- শুরু করুন · আপনার প্রথম প্রজেক্ট — PyMT5 (Terminal SDK)-সংক্রান্ত ডকুমেন্টেশন।
+- [শুরু করা](./GETTING_STARTED.md) · [আপনার প্রথম প্রজেক্ট](./Your_First_Project.md) — PyMT5 (Terminal SDK)-সংক্রান্ত ডকুমেন্টেশন।
 - [MT5 Client API Explorer](https://mrpc.pro/explorer/mt5-client) — আপনার owner key এবং মূল proto ফাইলগুলো।

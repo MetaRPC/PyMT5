@@ -6,8 +6,8 @@
 
 - **API de bajo nivel:** `MT5Account.positions_total(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.TradeFunctions`
-- **Definición Proto:** `PositionsTotal` (definido en `mt5-term-api-trade-functions.proto`)
-- **Enums de este método:** 0 enums (solo un recuento simple)
+- **Definición de Proto:** `PositionsTotal` (definido en `mt5-term-api-trade-functions.proto`)
+- **Enums utilizados por este método:** ninguno (solo hace un recuento simple)
 
 ### RPC
 
@@ -38,7 +38,6 @@ Utiliza este método para obtener un recuento sencillo de las posiciones abierta
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [positions_total - Cómo funciona](../HOW_IT_WORK/3. Position_Orders_Information_HOW/positions_total_HOW.md)**
 
 ---
@@ -87,7 +86,7 @@ message PositionsTotalData {
 
 **No se necesitan parámetros adicionales**: este método devuelve únicamente el número total de posiciones.
 
-**Opciones de plazo límite:**
+**Opciones de tiempo límite:**
 
 ```python
 from datetime import datetime, timedelta, timezone
@@ -127,7 +126,7 @@ print(f"Posiciones abiertas: {count}")
 ## 🧩 Notas y consejos
 
 - **Reconexión automática:** todos los métodos de `MT5Account` cuentan con protección integrada contra errores gRPC transitorios, con reconexión automática mediante `execute_with_reconnect`.
-- **Timeout predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que venza el tiempo de espera del servidor).
 - **Ligero:** este método solo devuelve un recuento. Utiliza `opened_orders()` para obtener todos los detalles de las posiciones.
 - **Se requiere conexión:** debes llamar a `connect_by_host_port()` o `connect_by_server_name()` antes de utilizar este método.
 - **Recuento en tiempo real:** el recuento refleja el estado actual en el momento de realizar la llamada.
@@ -144,7 +143,6 @@ print(f"Posiciones abiertas: {count}")
 import asyncio
 from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
-
 
 async def main():
     # Crear una instancia de la cuenta
@@ -172,7 +170,6 @@ async def main():
     finally:
         await account.channel.close()
 
-
 asyncio.run(main())
 ```
 
@@ -198,7 +195,6 @@ async def has_open_positions(account: MT5Account) -> bool:
         print("[OK] No hay posiciones abiertas")
 
     return has_positions
-
 
 # Uso:
 if await has_open_positions(account):
@@ -226,13 +222,12 @@ async def check_position_limit(account: MT5Account, max_positions: int = 5) -> b
     current = data.total_positions
 
     if current >= max_positions:
-        print(f"[ADVERTENCIA] Se ha alcanzado el límite de posiciones: {current}/{max_positions}")
+        print(f"[WARNING] Se ha alcanzado el límite de posiciones: {current}/{max_positions}")
         return False
 
     remaining = max_positions - current
     print(f"[OK] Se pueden abrir {remaining} posición(es) más")
     return True
-
 
 # Uso:
 if await check_position_limit(account, max_positions=5):
@@ -277,7 +272,6 @@ async def monitor_positions(account: MT5Account, interval: float = 5.0):
 
         await asyncio.sleep(interval)
 
-
 # Uso:
 # await monitor_positions(account, interval=5.0)  # Actualizar cada 5 segundos
 ```
@@ -307,7 +301,6 @@ async def validate_can_trade(account: MT5Account, max_positions: int = 10) -> bo
 
     print(f"[OK] Posiciones actuales: {count}/{max_positions}")
     return True
-
 
 # Uso:
 if await validate_can_trade(account, max_positions=10):
@@ -361,7 +354,6 @@ async def wait_for_all_closed(
         print(f"[INFO] Esperando... todavía hay {count} posición(es) abierta(s)")
         await asyncio.sleep(check_interval)
 
-
 # Uso:
 try:
     await wait_for_all_closed(account, timeout_seconds=300)
@@ -393,9 +385,9 @@ async def position_alert_system(
             count = data.total_positions
 
             if count >= critical_threshold:
-                print(f"[CRÍTICO] {count} posiciones: ¡se ha alcanzado el límite!")
+                print(f"[CRITICAL] {count} posiciones: ¡se ha alcanzado el límite!")
             elif count >= warning_threshold:
-                print(f"[ADVERTENCIA] {count} posiciones: se está alcanzando el límite")
+                print(f"[WARNING] {count} posiciones: se está alcanzando el límite")
             else:
                 print(f"[OK] {count} posiciones")
 
@@ -403,7 +395,6 @@ async def position_alert_system(
             print(f"[ERROR] {e}")
 
         await asyncio.sleep(interval)
-
 
 # Uso:
 # await position_alert_system(account, warning_threshold=8, critical_threshold=10)
@@ -446,7 +437,6 @@ async def compare_with_target(
         print(f"[INFO] {abs(difference)} por debajo del objetivo ({current}/{target_positions})")
 
     return result
-
 
 # Uso:
 result = await compare_with_target(account, target_positions=5)

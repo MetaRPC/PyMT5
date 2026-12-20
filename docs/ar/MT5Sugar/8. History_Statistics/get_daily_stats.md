@@ -136,7 +136,7 @@ async def daily_report():
 
     print(f"التقرير اليومي بتاريخ {stats.date}:")
     print(f"  الصفقات: {stats.deals_count}")
-    print(f"  الحجم: {stats.volume} لوت")
+    print(f"  الحجم: {stats.volume} lots")
     print(f"  الربح الإجمالي: ${stats.profit:.2f}")
     print(f"  العمولة: ${stats.commission:.2f}")
     print(f"  السواب: ${stats.swap:.2f}")
@@ -145,7 +145,7 @@ async def daily_report():
 # الناتج:
 # التقرير اليومي بتاريخ 2026-02-03:
 #   الصفقات: 12
-#   الحجم: 1.5 لوت
+#   الحجم: 1.5 lots
 #   الربح الإجمالي: $180.50
 #   العمولة: $-15.30
 #   السواب: $-2.10
@@ -305,7 +305,7 @@ async def weekly_summary():
 
     print(f"الملخص الأسبوعي:")
     print(f"  إجمالي الصفقات: {total_deals}")
-    print(f"  إجمالي الحجم: {total_volume} لوت")
+    print(f"  إجمالي الحجم: {total_volume} lots")
     print(f"  صافي الربح: ${net_profit:.2f}")
 ```
 

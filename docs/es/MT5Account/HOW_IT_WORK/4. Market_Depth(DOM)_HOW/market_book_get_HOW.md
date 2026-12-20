@@ -65,7 +65,7 @@ async def calculate_liquidity():
         )
         total_volume = sell_volume + buy_volume
 
-        print(f"[LIQUIDEZ] {symbol}")
+        print(f"[LIQUIDITY] {symbol}")
         print(f"  Niveles totales de la DOM: {len(dom_data.mql_book_infos)}")
         print(f"  Volumen del lado BUY: {buy_volume:.2f} lotes")
         print(f"  Volumen del lado SELL: {sell_volume:.2f} lotes")
@@ -78,11 +78,11 @@ async def calculate_liquidity():
             print(f"\n  BUY: {buy_percent:.1f}% | SELL: {sell_percent:.1f}%")
 
             if buy_percent > 60:
-                print("  [SEÑAL] Liquidez claramente superior en el lado BUY")
+                print("  [SIGNAL] Liquidez claramente superior en el lado BUY")
             elif sell_percent > 60:
-                print("  [SEÑAL] Liquidez claramente superior en el lado SELL")
+                print("  [SIGNAL] Liquidez claramente superior en el lado SELL")
             else:
-                print("  [SEÑAL] Liquidez equilibrada")
+                print("  [SIGNAL] Liquidez equilibrada")
 
     finally:
         await account.channel.close()
@@ -104,7 +104,10 @@ Este ejemplo muestra un cálculo de liquidez completo en la aplicación a partir
 await account.market_book_add(symbol)
 ```
 
-En este paso, el terminal empieza a mantener el libro de órdenes del símbolo. Sin esta llamada, `market_book_get` puede devolver datos vacíos.
+En este paso:
+
+* el terminal empieza a mantener el libro de órdenes del símbolo;
+* sin esta llamada, `market_book_get` puede devolver datos vacíos.
 
 ---
 
@@ -114,7 +117,10 @@ En este paso, el terminal empieza a mantener el libro de órdenes del símbolo. 
 dom_data = await account.market_book_get(symbol)
 ```
 
-El método devuelve una lista de niveles de órdenes, `mql_book_infos`. Cada elemento representa un nivel del libro de órdenes.
+El método devuelve:
+
+* una lista de niveles de órdenes, `mql_book_infos`;
+* cada elemento representa un nivel del libro de órdenes.
 
 Es **una instantánea**, no un flujo de datos.
 
@@ -143,7 +149,10 @@ sell_volume = sum(...)
 buy_volume = sum(...)
 ```
 
-En este paso se suman los volúmenes de cada lado. La API no realiza esta agregación.
+En este paso:
+
+* se suman los volúmenes de cada lado;
+* la API no realiza esta agregación.
 
 ---
 
@@ -156,15 +165,29 @@ elif sell_percent > 60:
     ...
 ```
 
-Los umbrales los elige el usuario; la API no establece valores fijos.
+Los umbrales:
+
+* los elige el usuario;
+* no tienen valores fijos en la API.
 
 ---
 
 ## Responsabilidad del método de bajo nivel
 
-**`market_book_get()`** devuelve el estado actual del libro de órdenes, pero no guarda un historial, calcula la liquidez ni genera señales.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación suma los volúmenes, calcula porcentajes e interpreta el equilibrio entre oferta y demanda.
+**`market_book_get()`**:
+
+* devuelve el estado actual del libro de órdenes;
+* no guarda un historial;
+* no calcula la liquidez;
+* no genera señales.
+
+**Código de la aplicación:**
+
+* suma los volúmenes;
+* calcula porcentajes;
+* interpreta el equilibrio entre oferta y demanda.
 
 ---
 

@@ -23,6 +23,7 @@ async def buy_limit(
 ) -> int
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -80,6 +81,7 @@ MT5Account.order_send()
 TradingHelperService.OrderSend()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -148,6 +150,7 @@ async def buy_the_dip():
 # Orden BUY LIMIT colocada: #123456791
 ```
 
+
 ### Ejemplo 2: varias órdenes límite (trading en cuadrícula)
 
 ```python
@@ -178,6 +181,7 @@ async def buy_grid():
 
     print(f"Total de órdenes colocadas: {len(tickets)}")
 ```
+
 
 ### Ejemplo 3: orden límite condicional
 
@@ -214,6 +218,7 @@ async def smart_limit():
         print("El precio límite calculado no es válido")
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -228,6 +233,7 @@ except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for BUY LIMIT"
 ```
 
+
 **Solución:** comprueba que el precio límite esté por debajo del ASK actual.
 ```python
 ask = await sugar.get_ask()  # 1.0850
@@ -235,11 +241,13 @@ limit_price = ask - 0.0010   # 1.0840 (por debajo del precio actual)
 ticket = await sugar.buy_limit(price=limit_price)
 ```
 
+
 **Error 2: usar el formato de precio incorrecto**
 ```python
 # ERROR: usar pips en vez de un precio
 ticket = await sugar.buy_limit(price=20)  # INCORRECTO: 20 no es un precio válido
 ```
+
 
 **Solución:** indica un precio, no una cantidad de pips.
 ```python
@@ -251,6 +259,7 @@ target = ask - 0.0020  # 20 pips por debajo para EURUSD
 
 ticket = await sugar.buy_limit(price=target)  # 1.0830
 ```
+
 
 ---
 
@@ -269,6 +278,7 @@ limit_price = round(ask - 0.0020, digits)
 ticket = await sugar.buy_limit(price=limit_price)
 ```
 
+
 **Consejo 2: supervisa las órdenes pendientes**
 ```python
 # Coloca una orden límite
@@ -285,6 +295,7 @@ else:
     print(f"La orden {ticket} ya no aparece entre las órdenes pendientes")
 ```
 
+
 **Consejo 3: define un Stop Loss para la posición cuando corresponda**
 ```python
 # Coloca la orden límite
@@ -299,6 +310,7 @@ try:
 except ValueError:
     print("La orden todavía no se ha ejecutado o el ticket no identifica una posición")
 ```
+
 
 ---
 

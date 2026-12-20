@@ -1,16 +1,16 @@
-## positions_history — How it works
+## positions_history — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `positions_history()` to retrieve **the history of closed positions for a given period** and use it for **exporting data to an external format (CSV)**.
+এই উদাহরণে low-level asynchronous method `positions_history()` দিয়ে **নির্দিষ্ট সময়ের closed position-এর history** নিয়ে **বাইরের format (CSV)-এ export** করা দেখানো হয়েছে।
 
-In this scenario, the method serves as a source of historical data, while all formatting, calculation, and result saving logic is implemented on the user code side.
+এখানে method-টি historical data-এর উৎস; format করা, হিসাব এবং result save করার সব logic user code-এ থাকে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def positions_history(
@@ -24,16 +24,16 @@ async def positions_history(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous and called with `await`
-* `open_from` / `open_to` define the position opening time range
-* `size=0` means all records are returned in one response
-* the method returns only historical data without any aggregation
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `open_from` / `open_to` position খোলার সময়সীমা নির্ধারণ করে।
+* `size=0` হলে সব record এক response-এ ফেরত আসে।
+* method-টি শুধু historical data ফেরত দেয়; aggregation করে না।
 
 ---
 
-## 🧩 Code Example — Exporting Position History to CSV
+## 🧩 কোডের উদাহরণ — position history CSV-তে export করা
 
 ```python
 import csv
@@ -79,18 +79,18 @@ async def export_positions_to_csv(
                 total
             ])
 
-    print(f"[OK] Exported {len(data.history_positions)} positions to {filename}")
+    print(f"[OK] {len(data.history_positions)}টি position {filename}-এ export করা হয়েছে")
 ```
 
-This example demonstrates a complete user-level data export scenario built on top of a low-level method.
+এই উদাহরণে low-level method-এর ওপর ভিত্তি করে user code-এ সম্পূর্ণ data export-এর ধাপ দেখানো হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Calling the positions_history Method
+### 1️⃣ positions_history method call করা
 
 ```python
 data = await account.positions_history(
@@ -100,34 +100,34 @@ data = await account.positions_history(
 )
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous request is made to the server
-* the server filters historical positions by opening time
-* data is returned as a `history_positions` list
+* server-এ একটি asynchronous request পাঠানো হয়;
+* server খোলার সময় অনুযায়ী historical position filter করে;
+* data `history_positions` list হিসেবে ফেরত আসে।
 
-The method does not perform any calculations or modify data.
+method-টি কোনো হিসাব করে না বা data পরিবর্তন করে না।
 
 ---
 
-### 2️⃣ Preparing the CSV File
+### 2️⃣ CSV file প্রস্তুত
 
 ```python
 with open(filename, 'w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f)
 ```
 
-This is entirely user logic:
+এগুলো পুরোপুরি user logic:
 
-* format selection (CSV)
-* encoding
-* data writing method
+* format নির্বাচন (CSV);
+* encoding;
+* data লেখার পদ্ধতি।
 
-The API does not participate in this process.
+এই কাজে API অংশ নেয় না।
 
 ---
 
-### 3️⃣ Writing the Header
+### 3️⃣ Header লেখা
 
 ```python
 writer.writerow([
@@ -137,90 +137,90 @@ writer.writerow([
 ])
 ```
 
-Column headers:
+column header-গুলো:
 
-* are user-defined
-* reflect the selected set of fields
+* user code-এ নির্ধারিত হয়;
+* বেছে নেওয়া field-গুলোকে প্রতিফলিত করে।
 
 ---
 
-### 4️⃣ Iterating Through Historical Positions
+### 4️⃣ Historical position ধরে এগোনো
 
 ```python
 for pos in data.history_positions:
 ```
 
-Each `pos` element represents one closed position and contains:
+প্রতিটি `pos` element একটি closed position বোঝায় এবং এতে থাকে:
 
-* identifiers
-* opening and closing prices
-* financial metrics
+* identifier;
+* খোলা ও বন্ধের price;
+* financial metric।
 
 ---
 
-### 5️⃣ Time Conversion
+### 5️⃣ সময় রূপান্তর
 
 ```python
 open_time = pos.open_time.ToDatetime()
 close_time = pos.close_time.ToDatetime()
 ```
 
-Time values:
+সময়ের value-গুলো:
 
-* arrive in protobuf format
-* are converted to `datetime` for convenient formatting
+* protobuf format-এ আসে;
+* সহজে format করার জন্য `datetime`-এ রূপান্তর করা হয়।
 
 ---
 
-### 6️⃣ User Calculations
+### 6️⃣ User code-এ হিসাব
 
 ```python
 total = pos.profit - pos.commission + pos.swap
 ```
 
-Calculating the final position result:
+position-এর চূড়ান্ত ফল হিসাব করা:
 
-* performed on the client side
-* the API does not calculate aggregated values
+* client side-এ করা হয়;
+* API aggregate করা value হিসাব করে না।
 
 ---
 
-### 7️⃣ Writing a Row to CSV
+### 7️⃣ CSV-তে একটি row লেখা
 
 ```python
 writer.writerow([...])
 ```
 
-At this step:
+এই ধাপে:
 
-* the required position fields are selected
-* data is converted to string format
-* one CSV file row is formed
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`positions_history()`**:
-
-* returns position history based on specified filters
-* performs sorting and time filtering
-* does not analyze or format data
-
-**User code**:
-
-* defines the export format
-* performs calculations
-* manages data output
+* দরকারি position field বেছে নেওয়া হয়;
+* data string format-এ রূপান্তর করা হয়;
+* CSV file-এর একটি row তৈরি হয়।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-This example illustrates the standard pattern for working with historical data:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **retrieve history → transform data → save to external format**
+**`positions_history()`-এর কাজ:**
 
-The `positions_history()` method provides access to historical positions, while all export and data processing logic is fully implemented on the user side.
+* নির্দিষ্ট filter অনুযায়ী position history ফেরত দেওয়া;
+* sorting ও সময় অনুযায়ী filtering করা;
+* data বিশ্লেষণ বা format না করা।
+
+**user code-এর কাজ:**
+
+* export format নির্ধারণ করা;
+* হিসাব করা;
+* data output পরিচালনা করা।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে historical data নিয়ে কাজের প্রচলিত ধাপ দেখানো হয়েছে:
+
+> **history আনা → data রূপান্তর → বাইরের format-এ save**
+
+`positions_history()` historical position পাওয়ার সুযোগ দেয়; export ও data processing-এর সব logic user code-এ থাকে।

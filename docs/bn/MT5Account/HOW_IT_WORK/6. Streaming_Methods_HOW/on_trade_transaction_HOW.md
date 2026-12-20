@@ -1,25 +1,25 @@
-## on_trade_transaction — How it works
+## on_trade_transaction — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-`on_trade_transaction()` is a low-level streaming method for receiving **atomic trading transactions** in real-time.
+`on_trade_transaction()` একটি low-level streaming method, যা **একক trading transaction real time-এ** দেয়।
 
-Each transaction reflects **one specific trading action or state transition**, for example:
+প্রতিটি transaction **একটি নির্দিষ্ট trading action বা state পরিবর্তন** বোঝায়, যেমন:
 
-* order appearance
-* order state change
-* execution
-* closing
+* order তৈরি হওয়া;
+* order state বদল;
+* execution;
+* বন্ধ হওয়া।
 
-Unlike aggregated trading streams, this method is designed for **auditing, debugging, and restoring complete event history**.
+একাধিক event একত্র করা trading stream-এর বিপরীতে, এই method **audit, debugging এবং সম্পূর্ণ event history পুনর্গঠনের** জন্য তৈরি।
 
-In this example, `on_trade_transaction()` is used to **track order lifecycle**, recording all their states by `order_ticket`.
+এই উদাহরণে `order_ticket` অনুযায়ী সব state নথিবদ্ধ করে **order lifecycle track** করতে `on_trade_transaction()` ব্যবহার করা হয়েছে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def on_trade_transaction(
@@ -28,17 +28,17 @@ async def on_trade_transaction(
     -> AsyncIterator[OnTradeTransactionData]
 ```
 
-Key features:
+মূল বৈশিষ্ট্য:
 
-* asynchronous stream (`async for`)
-* returns atomic trading transactions
-* does not aggregate events
-* does not store history
-* designed for detailed analysis of trading processes
+* asynchronous stream (`async for`);
+* একক trading transaction ফেরত দেয়;
+* event একত্র করে না;
+* history সংরক্ষণ না করা।
+* trading process বিস্তারিত বিশ্লেষণের জন্য তৈরি।
 
 ---
 
-## 🧩 Code Example — Order lifecycle tracker
+## 🧩 কোডের উদাহরণ — order lifecycle track
 
 ```python
 import asyncio
@@ -55,7 +55,7 @@ async def track_order_lifecycle():
         base_chart_symbol="EURUSD"
     )
 
-    order_states = {}  # order_ticket -> list of states
+    order_states = {}  # order_ticket → state-এর তালিকা
 
     try:
         async for tx_data in account.on_trade_transaction():
@@ -72,15 +72,15 @@ async def track_order_lifecycle():
                     'volume': tx.volume
                 })
 
-                print(f"\n[LIFECYCLE] Order #{tx.order_ticket}:")
+                print(f"\n[LIFECYCLE] order #{tx.order_ticket}:")
                 for i, state in enumerate(order_states[tx.order_ticket], 1):
-                    print(f"   {i}. State: {state['state']}, "
+                    print(f"   {i}. state: {state['state']}, "
                           f"Type: {state['type']}, "
                           f"Price: {state['price']}")
 
     except KeyboardInterrupt:
-        print("\nStopping lifecycle tracker...")
-        print(f"\nTracked {len(order_states)} orders")
+        print("\nlifecycle tracker বন্ধ করা হচ্ছে...")
+        print(f"\n{len(order_states)}টি order track করা হয়েছে")
 
     finally:
         await account.channel.close()
@@ -90,147 +90,147 @@ asyncio.run(track_order_lifecycle())
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Subscribing to Trade Transaction Stream
+### 1️⃣ Trade transaction stream-এ subscribe
 
 ```python
 async for tx_data in account.on_trade_transaction():
 ```
 
-A subscription to the low-level trading stream is created:
+low-level trading stream-এ subscription তৈরি হয়:
 
-* server sends each trading transaction
-* events arrive as they occur
-* stream does not aggregate or filter data
+* server প্রতিটি trading transaction পাঠায়;
+* event ঘটার সঙ্গে সঙ্গেই আসে;
+* stream data aggregate বা filter করে না।
 
-Each loop iteration is **one atomic event**.
+loop-এর প্রতিটি iteration-এ **একটি স্বতন্ত্র event** আসে।
 
 ---
 
-### 2️⃣ Extracting Transaction
+### 2️⃣ Transaction-এর তথ্য নেওয়া
 
 ```python
 tx = tx_data.trade_transaction
 ```
 
-`trade_transaction` describes a single trading action and contains:
+`trade_transaction` একটি trading action-এর বিবরণ দেয় এবং এতে থাকে:
 
-* order identifier (`order_ticket`)
-* current order state (`order_state`)
-* operation type
-* price and volume
+* order identifier (`order_ticket`);
+* order-এর বর্তমান state (`order_state`);
+* operation-এর type;
+* price ও volume।
 
-This is the minimal unit of trading history.
+এটি trading history-র ক্ষুদ্রতম একক।
 
 ---
 
-### 3️⃣ Filtering Order Transactions
+### 3️⃣ Order transaction filter
 
 ```python
 if tx.order_ticket > 0:
 ```
 
-Not every trading transaction relates to orders.
+সব trading transaction order-সম্পর্কিত নয়।
 
-Filtering allows to:
+filter করলে:
 
-* exclude service and irrelevant events
-* focus on order lifecycle
-* not mix different types of trading entities
+* service-সংক্রান্ত ও অপ্রাসঙ্গিক event বাদ দেওয়া যায়;
+* order lifecycle-এ মনোযোগ দেওয়া যায়;
+* ভিন্ন ধরনের trading entity একসঙ্গে মিশে যায় না।
 
 ---
 
-### 4️⃣ Initializing Order History
+### 4️⃣ Order history শুরু
 
 ```python
 if tx.order_ticket not in order_states:
     order_states[tx.order_ticket] = []
 ```
 
-On first appearance of `order_ticket`:
+`order_ticket` প্রথমবার এলে:
 
-* a new record is created
-* state history collection begins
-* subsequent events are added sequentially
+* নতুন record তৈরি হয়;
+* state history সংগ্রহ শুরু হয়;
+* পরের event-গুলো ক্রমানুসারে যোগ হয়।
 
 ---
 
-### 5️⃣ Recording Order State
+### 5️⃣ Order state নথিবদ্ধ
 
 ```python
 order_states[tx.order_ticket].append({...})
 ```
 
-Each transaction is saved as a lifecycle step:
+প্রতিটি transaction lifecycle-এর একটি ধাপ হিসেবে সংরক্ষিত হয়:
 
-* order state
-* operation type
-* deal parameters
+* order state;
+* operation-এর type;
+* deal parameter।
 
-The `on_trade_transaction()` method does not store history — this is the user's responsibility.
+`on_trade_transaction()` history সংরক্ষণ করে না—এটি user-এর দায়িত্ব।
 
 ---
 
-### 6️⃣ Reconstructing Lifecycle
+### 6️⃣ Lifecycle পুনর্গঠন
 
 ```python
 for i, state in enumerate(order_states[tx.order_ticket], 1):
 ```
 
-Order history is displayed completely on each new event:
+প্রতিটি নতুন event এলে সম্পূর্ণ order history দেখানো হয়:
 
-* transition sequence is visible
-* convenient for analyzing order behavior
-* useful for diagnostics and auditing
+* state পরিবর্তনের ক্রম দেখা যায়;
+* order-এর আচরণ বিশ্লেষণে সুবিধা হয়;
+* diagnostics ও audit-এ কাজে লাগে।
 
-This is a diagnostic technique, not a mandatory pattern.
-
----
-
-### 7️⃣ Stream Termination
-
-In this example, the stream runs indefinitely:
-
-* termination is manual (`Ctrl+C`)
-* `KeyboardInterrupt` is caught
-* connection is closed properly
+এটি diagnostics-এর কৌশল, বাধ্যতামূলক পদ্ধতি নয়।
 
 ---
 
-## Final Responsibility Model
+### 7️⃣ Stream বন্ধ
 
-**`on_trade_transaction()`**:
+এই উদাহরণে stream অনির্দিষ্টকাল চলে:
 
-* delivers atomic trading transactions
-* reflects each step of the trading process
-* does not aggregate or interpret events
-* does not store history
-
-**User code**:
-
-* groups transactions
-* reconstructs lifecycles
-* performs auditing and analysis
-* builds diagnostic tools
+* হাতে (`Ctrl+C`) বন্ধ করা হয়;
+* `KeyboardInterrupt` ধরা হয়;
+* connection নিয়মমতো বন্ধ করা হয়।
 
 ---
 
-## Summary
+## দায়িত্বের চূড়ান্ত বিভাজন
 
-This example illustrates the transaction-level event sourcing pattern:
+**`on_trade_transaction()`-এর কাজ:**
 
-**subscribe → receive atomic events → group by entity → reconstruct lifecycle**
+* একক trading transaction দেওয়া;
+* trading process-এর প্রতিটি ধাপ দেখানো;
+* event একত্র বা ব্যাখ্যা না করা;
+* history সংরক্ষণ না করা।
 
-Key points:
+**user code-এর কাজ:**
 
-* `on_trade_transaction()` delivers atomic trade events, not aggregated state
-* each event represents a single step in the trading process
-* user code is responsible for:
-  * grouping events (by `order_ticket`)
-  * preserving their order
-  * reconstructing higher-level meaning (order lifecycle)
+* transaction-গুলো group করা;
+* lifecycle পুনর্গঠন করা;
+* audit ও analysis করা;
+* diagnostics tool তৈরি করা।
 
-The API acts purely as a source of facts, while all interpretation, history building, and analysis remain entirely on the user side.
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে transaction স্তরে event sourcing-এর ধাপ দেখানো হয়েছে:
+
+**subscribe → একক event নেওয়া → entity অনুযায়ী group → lifecycle পুনর্গঠন**
+
+মূল বিষয়গুলো:
+
+* `on_trade_transaction()` aggregate করা state নয়, একক trade event দেয়;
+* প্রতিটি event trading process-এর একটি ধাপ বোঝায়;
+* user code-এর দায়িত্ব:
+  * event group করা (`order_ticket` অনুযায়ী);
+  * event-এর ক্রম বজায় রাখা;
+  * উচ্চতর অর্থ (order lifecycle) পুনর্গঠন
+
+API শুধু ঘটনার তথ্য দেয়; ব্যাখ্যা, history তৈরি ও analysis-এর সব কাজ user code-এ থাকে।

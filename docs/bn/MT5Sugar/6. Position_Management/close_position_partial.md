@@ -1,16 +1,16 @@
-# Close Position Partially (`close_position_partial`)
+# position-এর অংশবিশেষ বন্ধ করুন (`close_position_partial`)
 
-> **Sugar method:** Closes part of a position by specified volume.
+> **Sugar method:** নির্দিষ্ট volume-এর অংশবিশেষ position বন্ধ করে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.close_position_partial(ticket, volume)`
-* **Returns:** `True` if partial close successful, `False` otherwise
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** আংশিকভাবে বন্ধ করা সফল হলে `True`, নইলে `False`
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def close_position_partial(self, ticket: int, volume: float) -> bool
@@ -18,48 +18,48 @@ async def close_position_partial(self, ticket: int, volume: float) -> bool
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `ticket` | `int` | Yes | - | Position ticket number |
-| `volume` | `float` | Yes | - | Volume to close (must be less than position volume) |
+| `ticket` | `int` | হ্যাঁ | - | position-এর ticket number |
+| `volume` | `float` | হ্যাঁ | - | যে volume বন্ধ করবেন (position-এর volume-এর চেয়ে কম হতে হবে) |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `bool` | `True` if partial close successful (return_code == 10009), `False` otherwise |
+| `bool` | আংশিক close সফল হলে (return_code == 10009) `True`, নইলে `False` |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if position not found
-- `ValueError` if volume >= position volume
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Closes specified volume of an open position
-- Remaining volume stays as original position
-- Creates opposite market order for specified volume
-- Original position ticket remains with reduced volume
-
-**Key behaviors:**
-
-- Volume must be less than position volume
-- BUY positions: closes with SELL at BID price
-- SELL positions: closes with BUY at ASK price
-- Remaining position keeps same ticket number
-- Uses default 10 points slippage
+- position না পাওয়া গেলে `ValueError`
+- volume >= position volume হলে `ValueError`
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- খোলা position-এর নির্দিষ্ট volume বন্ধ করে
+- বাকি volume একই position-এ থেকে যায়
+- নির্দিষ্ট volume-এর জন্য বিপরীত market order তৈরি করে
+- volume কমলেও আগের position-এর ticket একই থাকে
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- volume অবশ্যই position-এর মোট volume-এর কম হতে হবে
+- BUY position BID price-এ SELL দিয়ে বন্ধ হয়
+- SELL position ASK price-এ BUY দিয়ে বন্ধ হয়
+- বাকি position-এর ticket number একই থাকে
+- ডিফল্ট ১০ points slippage ব্যবহার করে
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.close_position_partial()
@@ -76,18 +76,18 @@ TradingHelperService.OrderSend()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar fetches all positions to find matching ticket
-2. Raises ValueError if position not found
-3. Validates volume < position.volume (raises if >=)
-4. Determines opposite order type (BUY→SELL, SELL→BUY)
-5. Fetches current tick price (BID for SELL, ASK for BUY)
-6. Creates OrderSendRequest with opposite operation and partial volume
-7. Sends order through Service.place_order()
-8. Returns True if returned_code == 10009
+১. Sugar সব position এনে মেলে এমন ticket খোঁজে
+২. position না পেলে ValueError তোলে
+৩. volume < position.volume কি না যাচাই করে (>= হলে error তোলে)
+৪. বিপরীত order type নির্ধারণ করে (BUY→SELL, SELL→BUY)
+৫. বর্তমান tick price আনে (SELL-এর জন্য BID, BUY-এর জন্য ASK)
+৬. বিপরীত operation ও আংশিক volume-সহ OrderSendRequest তৈরি করে
+৭. Service.place_order() দিয়ে order পাঠায়
+৮. returned_code == 10009 হলে True ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1241`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -95,26 +95,26 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `close_position_partial()` when:**
+**`close_position_partial()` ব্যবহার করুন, যখন:**
 
-- Taking partial profits at targets
-- Scaling out of positions gradually
-- Reducing exposure while keeping position open
-- Implementing tiered exit strategies
+- নির্দিষ্ট target-এ আংশিক profit নিতে
+- ধাপে ধাপে position কমাতে
+- position খোলা রেখেই exposure কমাতে
+- ধাপে ধাপে exit strategy তৈরি করতে
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Want to close entire position (use `close_position()`)
-- Volume equals or exceeds position volume
-- Position already closed
+- পুরো position বন্ধ করতে চাইলে (`close_position()` ব্যবহার করুন)
+- volume position-এর volume-এর সমান বা বেশি হলে
+- position আগে থেকেই বন্ধ
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Take Half Profit
+### উদাহরণ ১: Take Half Profit
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -130,27 +130,27 @@ async def take_half_profit():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open 0.1 lot position
+    # 0.1 lot-এর position খুলুন
     ticket = await sugar.buy_market(volume=0.10)
-    print(f"Position opened: #{ticket}, 0.10 lots")
+    print(f"position খোলা হয়েছে: #{ticket}, 0.10 lot")
 
-    # Wait for profit (simplified)
+    # profit হওয়া পর্যন্ত অপেক্ষা করুন (সরলীকৃত উদাহরণ)
     profit = await sugar.get_floating_profit()
     while profit < 50:
         await asyncio.sleep(5)
         profit = await sugar.get_floating_profit()
 
-    # Close half the position
+    # position-এর অর্ধেক বন্ধ করুন
     success = await sugar.close_position_partial(ticket, volume=0.05)
 
     if success:
-        print("Closed 0.05 lots, 0.05 lots remaining")
+        print("0.05 lot বন্ধ হয়েছে, 0.05 lot বাকি আছে")
     else:
-        print("Partial close failed")
+        print("আংশিক close ব্যর্থ হয়েছে")
 
 ```
 
-### Example 2: Tiered Exit Strategy
+### উদাহরণ ২: Tiered Exit Strategy
 
 ```python
 async def tiered_exit():
@@ -164,13 +164,13 @@ async def tiered_exit():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open 0.3 lot position
+    # 0.3 lot-এর position খুলুন
     ticket = await sugar.buy_market(volume=0.30)
     entry_price = await sugar.get_ask()
 
-    print(f"Position: #{ticket}, 0.30 lots at {entry_price}")
+    print(f"position: #{ticket}, {entry_price} দামে 0.30 lot")
 
-    # Exit in 3 stages
+    # ৩ ধাপে exit করুন
     targets = [
         (entry_price + 0.0030, 0.10, "Target 1: +30 pips"),
         (entry_price + 0.0060, 0.10, "Target 2: +60 pips"),
@@ -178,7 +178,7 @@ async def tiered_exit():
     ]
 
     for target_price, close_volume, label in targets:
-        # Wait for price to reach target
+        # price target-এ পৌঁছানো পর্যন্ত অপেক্ষা করুন
         while True:
             current = await sugar.get_bid()
 
@@ -189,16 +189,16 @@ async def tiered_exit():
                 )
 
                 if success:
-                    print(f"{label} - Closed {close_volume} lots")
+                    print(f"{label} — {close_volume} lot বন্ধ হয়েছে")
                     break
 
             await asyncio.sleep(5)
 
-    print("All targets hit, position fully closed")
+    print("সব target পূরণ হয়েছে, position পুরোপুরি বন্ধ")
 
 ```
 
-### Example 3: Risk Reduction on Profit
+### উদাহরণ ৩: Risk Reduction on Profit
 
 ```python
 async def reduce_risk_on_profit():
@@ -212,26 +212,26 @@ async def reduce_risk_on_profit():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open position
+    # position খুলুন
     ticket = await sugar.buy_market(volume=0.20)
     entry_price = await sugar.get_ask()
 
-    # Close 75% when in 50 pips profit, let 25% run
+    # 50 pips profit হলে 75% বন্ধ করুন, বাকি 25% চলতে দিন
     while True:
         current_price = await sugar.get_bid()
         profit_pips = (current_price - entry_price) / 0.0001
 
         if profit_pips >= 50:
-            # Close 0.15 lots (75%), keep 0.05 lots (25%)
+            # 0.15 lot (75%) বন্ধ করুন, 0.05 lot (25%) রাখুন
             success = await sugar.close_position_partial(
                 ticket,
                 volume=0.15
             )
 
             if success:
-                print("Closed 75%, letting 25% run with trailing stop")
+                print("75% বন্ধ হয়েছে; বাকি 25% trailing stop-সহ খোলা থাকছে")
 
-                # Move remaining 0.05 lots to breakeven
+                # বাকি 0.05 lot-এর stop breakeven-এ সরান
                 await sugar.modify_position_sltp(
                     ticket,
                     sl=entry_price,
@@ -245,115 +245,115 @@ async def reduce_risk_on_profit():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Volume too large**
+**সাধারণ ভুল ১: Volume too large**
 ```python
-# Position has 0.10 lots
+# position-এর volume 0.10 lot
 ticket = await sugar.buy_market(volume=0.10)
 
-# ERROR: Can't close 0.10 or more
+# ERROR: 0.10 lot বা তার বেশি close করা যাবে না
 try:
     await sugar.close_position_partial(ticket, volume=0.10)
 except ValueError as e:
     print(e)  # "Partial volume must be less than position volume"
 ```
 
-**Solution:** Always close less than position volume
+**সমাধান:** position-এর volume-এর চেয়ে কম volume বন্ধ করুন
 ```python
-# Close part, not all
+# পুরোটা নয়, অংশবিশেষ বন্ধ করুন
 await sugar.close_position_partial(ticket, volume=0.05)  # OK
 await sugar.close_position_partial(ticket, volume=0.09)  # OK
 ```
 
-**Pitfall 2: Not tracking remaining volume**
+**সাধারণ ভুল ২: Not tracking remaining volume**
 ```python
-# Open 0.10 lots
+# 0.10 lot খুলুন
 ticket = await sugar.buy_market(volume=0.10)
 
-# Close 0.05 lots
+# 0.05 lot বন্ধ করুন
 await sugar.close_position_partial(ticket, volume=0.05)
 
-# ERROR: Can't close 0.06 (only 0.05 remaining)
+# ERROR: 0.06 lot বন্ধ করা যাবে না (বাকি আছে শুধু 0.05 lot)
 await sugar.close_position_partial(ticket, volume=0.06)
 ```
 
-**Solution:** Track or check remaining volume
+**সমাধান:** Track or check remaining volume
 ```python
-# Check position volume before closing
+# বন্ধ করার আগে position-এর volume পরীক্ষা করুন
 positions_data = await sugar._service.get_opened_orders()
 
 for pos in positions_data.position_infos:
     if pos.ticket == ticket:
         remaining = pos.volume
-        print(f"Remaining volume: {remaining}")
+        print(f"বাকি volume: {remaining}")
 
-        # Close only what remains
+        # শুধু যতটুকু বাকি আছে ততটুকুই বন্ধ করুন
         close_vol = min(0.05, remaining)
         await sugar.close_position_partial(ticket, close_vol)
 ```
 
-**Pitfall 3: Multiple partial closes not updating volume**
+**সাধারণ ভুল ৩: একাধিক partial close-এর পর volume update না করা**
 ```python
-# Open 0.30 lots
+# 0.30 lot খুলুন
 ticket = await sugar.buy_market(volume=0.30)
 
-# Close in steps
+# ধাপে ধাপে বন্ধ করুন
 await sugar.close_position_partial(ticket, 0.10)  # 0.20 left
 await sugar.close_position_partial(ticket, 0.10)  # 0.10 left
 await sugar.close_position_partial(ticket, 0.10)  # 0.00 left
 
-# ERROR: Position fully closed, ticket invalid for further partials
+# ERROR: position পুরোপুরি বন্ধ; এই ticket দিয়ে আর আংশিক close করা যাবে না
 await sugar.close_position_partial(ticket, 0.05)
 ```
 
-**Solution:** Check if position still exists
+**সমাধান:** Check if position still exists
 ```python
-# After each partial close, verify position exists
+# প্রতিটি partial close-এর পর position এখনও আছে কি না যাচাই করুন
 success = await sugar.close_position_partial(ticket, 0.10)
 
 if success:
-    # Check if position still exists
+    # position এখনও খোলা আছে কি না পরীক্ষা করুন
     positions_data = await sugar._service.get_opened_orders()
     still_open = any(p.ticket == ticket for p in positions_data.position_infos)
 
     if not still_open:
-        print("Position fully closed")
+        print("position পুরোপুরি বন্ধ হয়েছে")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Scale out with percentage**
+**পরামর্শ ১: Scale out with percentage**
 ```python
-# Get current position volume
+# position-এর বর্তমান volume নিন
 positions_data = await sugar._service.get_opened_orders()
 
 for pos in positions_data.position_infos:
     if pos.ticket == ticket:
-        # Close 50% of position
+        # position-এর ৫০% বন্ধ করুন
         close_volume = pos.volume * 0.5
 
         await sugar.close_position_partial(ticket, close_volume)
-        print(f"Closed 50%: {close_volume} lots")
+        print(f"50% বন্ধ হয়েছে: {close_volume} lot")
 ```
 
-**Tip 2: Combine with SL adjustment**
+**পরামর্শ ২: Combine with SL adjustment**
 ```python
-# Close partial and move SL to breakeven
+# আংশিক close করে বাকি অংশের SL breakeven-এ সরান
 entry_price = 1.0850
 
-# Close 50%
+# ৫০% বন্ধ করুন
 await sugar.close_position_partial(ticket, volume=0.05)
 
-# Move SL to breakeven for remaining
+# বাকি position-এর SL breakeven-এ সরান
 await sugar.modify_position_sltp(ticket, sl=entry_price, tp=None)
 ```
 
-**Tip 3: Pyramid exit strategy**
+**পরামর্শ ৩: Pyramid exit strategy**
 ```python
-# Exit in pyramid fashion (larger amounts first)
+# pyramid পদ্ধতিতে exit করুন (আগে বড় অংশ বন্ধ করুন)
 total_volume = 0.30
 
 exits = [
@@ -366,16 +366,16 @@ for volume, label in exits:
     success = await sugar.close_position_partial(ticket, volume)
 
     if success:
-        print(f"Closed {label}: {volume} lots")
+        print(f"{label} বন্ধ হয়েছে: {volume} lot")
 
     await asyncio.sleep(60)  # Wait between exits
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [close_position](close_position.md) - Close entire position
-- [close_all_positions](close_all_positions.md) - Close all positions
-- [modify_position_sltp](modify_position_sltp.md) - Modify SL/TP
-- [buy_market](../4.%20Simple_Trading/buy_market.md) - Open BUY position
+- [close_position](close_position.md) — পুরো position বন্ধ করুন
+- [close_all_positions](close_all_positions.md) — সব position বন্ধ করুন
+- [modify_position_sltp](modify_position_sltp.md) — SL/TP পরিবর্তন করুন
+- [buy_market](../4.%20Simple_Trading/buy_market.md) — BUY position খুলুন

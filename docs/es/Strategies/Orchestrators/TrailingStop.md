@@ -58,6 +58,7 @@ cd examples
 python main.py trailing      # también: trailingstop o la opción [11] del menú
 ```
 
+
 ## Uso mínimo
 
 ```python
@@ -81,6 +82,7 @@ async def main():
 
 asyncio.run(main())
 ```
+
 
 ## Métodos de la API utilizados
 

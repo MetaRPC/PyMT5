@@ -19,10 +19,12 @@ Define la variable en tu shell antes de ejecutar el script:
 export MRPC_API_KEY="your_token_here"
 ```
 
+
 ```powershell
 # Windows (PowerShell)
 $env:MRPC_API_KEY = "your_token_here"
 ```
+
 
 También necesitas una cuenta **demo** de MT5 (login / contraseña / servidor, p. ej. `MetaQuotes-Demo`) — consulta [MT5 para principiantes](MT5_For_Beginners.md) para crear una.
 
@@ -37,6 +39,7 @@ git clone https://github.com/MetaRPC/PyMT5.git
 cd PyMT5
 python -m pip install ./package
 ```
+
 
 Crea `main.py` en la raíz del repositorio. Todas las llamadas son asíncronas, así que el script completo se ejecuta dentro de `asyncio.run(...)`.
 
@@ -67,11 +70,12 @@ async def main():
     print("¿conectado?", sugar.is_connected())
 ```
 
+
 > ¿Prefieres no incrustar secretos? Lee `user` / `password` desde variables de entorno y pasa tu clave de API mediante `MRPC_API_KEY` (o `TRIAL` para una prueba rápida sin clave). Consulta [Primeros pasos → Clave de API](GETTING_STARTED.md).
 
 ---
 
-## Paso 3: Mira el mercado
+## Paso 3: Consulta la cotización
 
 ```python
     symbol = "EURUSD"
@@ -79,11 +83,12 @@ async def main():
     print(f"{symbol}  bid {price.bid:.5f}  ask {price.ask:.5f}  spread {price.spread:.5f}")
 ```
 
+
 `get_price_info()` devuelve un `PriceInfo` con `.bid`, `.ask`, `.spread` (ask − bid, en unidades de precio) y `.time`.
 
 ---
 
-## Paso 4: Opera con dimensionamiento por riesgo
+## Paso 4: Opera con el tamaño de posición ajustado al riesgo
 
 Deja que el SDK calcule el tamaño de la posición por ti — arriesga el 1% del balance sobre un stop de 20 pips, con un objetivo de 40 pips:
 
@@ -94,21 +99,22 @@ Deja que el SDK calcule el tamaño de la posición por ti — arriesga el 1% del
     # Comprobación previa antes de enviar nada al bróker.
     can_open, reason = await sugar.can_open_position(symbol, lots)
     if not can_open:
-        raise RuntimeError(f"Cannot trade: {reason}")
+        raise RuntimeError(f"No se puede operar: {reason}")
 
     # BUY a mercado con SL/TP expresados en pips.
     ticket = await sugar.buy_market_with_pips(symbol, lots, sl_pips=20, tp_pips=40)
-    print(f"abierta #{ticket} con {lots} lotes")
+    print(f"Posición abierta: #{ticket} con {lots} lotes")
 ```
+
 
 `can_open_position()` devuelve una tupla `(can_open, reason)`; `buy_market_with_pips()` devuelve el **ticket de la posición**.
 
 ---
 
-## Paso 5: Gestiona e informa
+## Paso 5: Gestiona las posiciones y revisa los resultados
 
 ```python
-    print("posiciones abiertas:", await sugar.count_open_positions())
+    print("Posiciones abiertas:", await sugar.count_open_positions())
     print("P/L flotante:", await sugar.get_total_profit())
 
     # Ordena todo tras la demo — cierra lo que hayamos abierto.
@@ -116,13 +122,14 @@ Deja que el SDK calcule el tamaño de la posición por ti — arriesga el 1% del
 
     # Resumen diario, directamente desde el historial de posiciones.
     stats = await sugar.get_daily_stats()
-    print(f"hoy: {stats.deals_count} operaciones, neto {stats.profit:.2f}")
+    print(f"Hoy: {stats.deals_count} operaciones, resultado neto {stats.profit:.2f}")
 
     await account.disconnect()
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
+
 
 `close_all_positions()` devuelve cuántas posiciones cerró; `get_daily_stats()` devuelve un `DailyStats` con `.deals_count`, `.profit`, `.volume`, `.commission` y `.swap`.
 
@@ -134,6 +141,7 @@ if __name__ == "__main__":
 python main.py
 ```
 
+
 Deberías ver el indicador de conexión, la cotización en vivo, el ticket abierto y el resumen diario, p. ej.:
 
 ```
@@ -144,6 +152,7 @@ open positions: 1
 floating P/L: -0.17
 today: 1 deals, net -0.02
 ```
+
 
 ---
 

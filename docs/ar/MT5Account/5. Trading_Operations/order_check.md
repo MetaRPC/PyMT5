@@ -395,11 +395,11 @@ async def check_multiple_volumes():
             result = await account.order_check(request)
 
             if result.mql_trade_check_result.returned_code == 0:
-                print(f"[مقبول] {volume:>6.2f} لوت - "
+                print(f"[مقبول] {volume:>6.2f} lots - "
                       f"الهامش: ${result.mql_trade_check_result.margin:>10,.2f}، "
                       f"المتاح: ${result.mql_trade_check_result.free_margin:>10,.2f}")
             else:
-                print(f"[فشل] {volume:>6.2f} لوت - "
+                print(f"[فشل] {volume:>6.2f} lots - "
                       f"{result.mql_trade_check_result.comment}")
 
     finally:
@@ -434,7 +434,7 @@ async def find_max_volume():
         # البحث الثنائي عن الحد الأقصى للحجم
         current = 0.01
 
-        while current <= 10.0:  # التحقق حتى 10 لوت كحد أقصى
+        while current <= 10.0:  # التحقق حتى 10 lots كحد أقصى
             request = trade_pb2.OrderCheckRequest()
             request.mql_trade_request.action = trade_pb2.TRADE_ACTION_DEAL
             request.mql_trade_request.symbol = "EURUSD"
@@ -454,7 +454,7 @@ async def find_max_volume():
             else:
                 break
 
-        print(f"[النتيجة] الحد الأقصى للحجم: {max_volume:.2f} لوت")
+        print(f"[النتيجة] الحد الأقصى للحجم: {max_volume:.2f} lots")
 
     finally:
         await account.channel.close()
@@ -506,7 +506,7 @@ async def calculate_margin_usage_percent(volume: float):
             margin_use_percent = (margin_required / current_balance) * 100
 
             print(f"[استخدام الهامش]")
-            print(f"  الحجم: {volume:.2f} لوت")
+            print(f"  الحجم: {volume:.2f} lots")
             print(f"  الرصيد الحالي: ${current_balance:,.2f}")
             print(f"  الهامش المطلوب: ${margin_required:,.2f}")
             print(f"  نسبة استخدام الهامش: {margin_use_percent:.2f}% من الرصيد")

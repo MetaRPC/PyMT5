@@ -1,20 +1,20 @@
-## order_calc_profit — How it works
+## order_calc_profit — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level method `order_calc_profit()` to **calculate potential profit or loss before executing a trade**.
+এই উদাহরণে low-level method `order_calc_profit()` দিয়ে **trade execute করার আগে সম্ভাব্য profit বা loss হিসাব** দেখানো হয়েছে।
 
-Important: in this example **no trading operation is performed**. The method is used exclusively for calculation — as a calculator, not as an action.
+মনে রাখুন: এই উদাহরণে **কোনো trading operation করা হয় না**। method-টি শুধু হিসাবের জন্য, action হিসেবে নয়।
 
-The main task of the example:
+উদাহরণটির মূল লক্ষ্য:
 
-> calculate risk/reward ratio to assess trade viability before opening a position.
+> position খোলার আগে trade গ্রহণযোগ্য কি না বুঝতে risk/reward ratio হিসাব করা।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def order_calc_profit(
@@ -24,17 +24,17 @@ async def order_calc_profit(
 ) -> OrderCalcProfitData
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous
-* does not open trades
-* does not reserve funds
-* does not change account state
-* returns only the calculated profit/loss value
+* method-টি asynchronous;
+* trade খোলে না;
+* fund reserve করে না;
+* account state বদলায় না;
+* শুধু হিসাব করা profit/loss value ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Risk/Reward calculation
+## 🧩 কোডের উদাহরণ — risk/reward হিসাব
 
 ```python
 import asyncio
@@ -58,7 +58,7 @@ async def calc_risk_reward():
         stop_loss = 1.09950  # 50 pips SL
         take_profit = 1.10100  # 100 pips TP
 
-        # Calculate potential loss (hitting SL)
+        # SL hit হলে সম্ভাব্য loss হিসাব করুন
         loss_req = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -70,7 +70,7 @@ async def calc_risk_reward():
         loss_result = await account.order_calc_profit(loss_req)
         risk = abs(loss_result.profit)
 
-        # Calculate potential profit (hitting TP)
+        # TP hit হলে সম্ভাব্য profit হিসাব করুন
         profit_req = trade_pb2.OrderCalcProfitRequest(
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
             symbol="EURUSD",
@@ -85,10 +85,10 @@ async def calc_risk_reward():
         rr_ratio = reward / risk
 
         print(f"[RISK/REWARD ANALYSIS]")
-        print(f"  Entry: {entry}")
-        print(f"  SL: {stop_loss} (Risk: ${risk:.2f})")
-        print(f"  TP: {take_profit} (Reward: ${reward:.2f})")
-        print(f"  R:R Ratio: 1:{rr_ratio:.2f}")
+        print(f"  entry: {entry}")
+        print(f"  SL: {stop_loss} (risk: ${risk:.2f})")
+        print(f"  TP: {take_profit} (reward: ${reward:.2f})")
+        print(f"  R:R ratio: 1:{rr_ratio:.2f}")
 
     finally:
         await account.channel.close()
@@ -98,11 +98,11 @@ asyncio.run(calc_risk_reward())
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Connection and Setup
+### 1️⃣ Connection তৈরি ও setup
 
 ```python
 account = MT5Account(
@@ -117,17 +117,17 @@ await account.connect_by_server_name(
 )
 ```
 
-At this step:
+এই ধাপে:
 
-* MT5Account instance is created with connection credentials
-* connection to MetaTrader 5 terminal is established via gRPC
-* base chart symbol is specified for initialization
+* connection credential দিয়ে `MT5Account` instance তৈরি হয়;
+* gRPC-এর মাধ্যমে MetaTrader 5 terminal-এর সঙ্গে connection স্থাপন হয়;
+* initialization-এর জন্য base chart symbol নির্দিষ্ট করা হয়।
 
-This is standard connection procedure required before any operations.
+যেকোনো operation-এর আগে এই standard connection procedure দরকার।
 
 ---
 
-### 2️⃣ Defining Trade Parameters
+### 2️⃣ Trade parameter নির্ধারণ
 
 ```python
 entry = 1.10000
@@ -135,17 +135,17 @@ stop_loss = 1.09950  # 50 pips SL
 take_profit = 1.10100  # 100 pips TP
 ```
 
-Here:
+এখানে:
 
-* entry price is defined (planned opening price)
-* stop loss level is set 50 pips below entry
-* take profit level is set 100 pips above entry
+* entry price (পরিকল্পিত opening price) নির্ধারণ করা হয়;
+* entry-র 50 pip নিচে Stop Loss level রাখা হয়;
+* entry-র 100 pip ওপরে Take Profit level রাখা হয়।
 
-These are **hypothetical values** for planning purposes. No trade is opened yet.
+এগুলো পরিকল্পনার জন্য **কাল্পনিক value**; এখনো কোনো trade খোলা হয়নি।
 
 ---
 
-### 3️⃣ Calculating Potential Loss (Risk)
+### 3️⃣ সম্ভাব্য loss (risk) হিসাব
 
 ```python
 loss_req = trade_pb2.OrderCalcProfitRequest(
@@ -160,18 +160,18 @@ loss_result = await account.order_calc_profit(loss_req)
 risk = abs(loss_result.profit)
 ```
 
-Important to understand:
+মনে রাখুন:
 
-* the trade **is not opened**
-* we calculate what would happen if stop loss is hit
-* `open_price=entry` and `close_price=stop_loss` simulate worst-case scenario
-* `abs()` is used because loss returns negative value
+* trade-টি **খোলা হয় না**;
+* Stop Loss hit হলে কী হবে তা হিসাব করা হয়;
+* `open_price=entry` ও `close_price=stop_loss` worst-case scenario অনুকরণ করে;
+* loss negative value হওয়ায় `abs()` ব্যবহার করা হয়।
 
-The request describes a *planned*, not a real operation.
+request-টি *পরিকল্পিত* operation বর্ণনা করে, বাস্তব নয়।
 
 ---
 
-### 4️⃣ Calculating Potential Profit (Reward)
+### 4️⃣ সম্ভাব্য profit (reward) হিসাব
 
 ```python
 profit_req = trade_pb2.OrderCalcProfitRequest(
@@ -186,91 +186,91 @@ profit_result = await account.order_calc_profit(profit_req)
 reward = profit_result.profit
 ```
 
-At this step:
+এই ধাপে:
 
-* the server calculates profit if take profit is hit
-* same trade parameters (symbol, volume, order type)
-* only `close_price` differs — now it's the take profit level
-* result is positive value representing potential gain
+* Take Profit hit হলে server profit হিসাব করে;
+* trade parameter একই থাকে (symbol, volume, order type);
+* শুধু `close_price` আলাদা—এবার তা Take Profit level;
+* সম্ভাব্য লাভ বোঝাতে result positive value হয়।
 
-No account state is changed in the process.
+এই প্রক্রিয়ায় account state বদলায় না।
 
 ---
 
-### 5️⃣ Calculating Risk/Reward Ratio
+### 5️⃣ Risk/reward ratio হিসাব
 
 ```python
 rr_ratio = reward / risk
 ```
 
-Here user code:
+এখানে user code:
 
-* divides potential reward by potential risk
-* produces the Risk/Reward ratio
-* example: if reward=$100 and risk=$50, R:R = 2.0 (or 1:2)
+* সম্ভাব্য reward-কে risk দিয়ে ভাগ করে;
+* Risk/Reward ratio পাওয়া যায়;
+* উদাহরণ: reward=$100 ও risk=$50 হলে R:R = 2.0 (অর্থাৎ 1:2)।
 
-The API does not participate in this step — it's pure business logic.
+এই ধাপে API অংশ নেয় না—এটি সম্পূর্ণ business logic।
 
 ---
 
-### 6️⃣ Displaying Results
+### 6️⃣ ফলাফল দেখানো
 
 ```python
 print(f"[RISK/REWARD ANALYSIS]")
-print(f"  Entry: {entry}")
-print(f"  SL: {stop_loss} (Risk: ${risk:.2f})")
-print(f"  TP: {take_profit} (Reward: ${reward:.2f})")
-print(f"  R:R Ratio: 1:{rr_ratio:.2f}")
+print(f"  entry: {entry}")
+print(f"  SL: {stop_loss} (risk: ${risk:.2f})")
+print(f"  TP: {take_profit} (reward: ${reward:.2f})")
+print(f"  R:R ratio: 1:{rr_ratio:.2f}")
 ```
 
-Output example:
+output-এর উদাহরণ:
 
 ```
 [RISK/REWARD ANALYSIS]
   Entry: 1.1
   SL: 1.0995 (Risk: $50.00)
   TP: 1.101 (Reward: $100.00)
-  R:R Ratio: 1:2.00
+  R:R ratio: 1:2.00
 ```
 
-This shows the trader that for every $1 risked, they could gain $2 — a favorable 1:2 risk/reward ratio.
+এতে trader বুঝতে পারেন, $1 risk নিলে $2 লাভ হতে পারে—অনুকূল 1:2 risk/reward ratio।
 
 ---
 
-## The Role of Low-Level Method
+## Low-level method-এর ভূমিকা
 
-Clear boundary of responsibility:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-**`order_calc_profit()`**:
+**`order_calc_profit()`-এর কাজ:**
 
-* performs server-side profit calculation
-* takes into account symbol properties, lot size, and price movement
-* opens nothing
-* does not affect the account
+* server side-এ profit হিসাব করা;
+* symbol property, lot size ও price movement বিবেচনা করা;
+* কোনো position না খোলা;
+* account-এ প্রভাব না ফেলা।
 
-**User code**:
+**user code-এর কাজ:**
 
-* defines entry, stop loss, and take profit levels
-* makes two calculations (risk and reward)
-* interprets the result
-* makes trading decisions based on R:R ratio
+* entry, Stop Loss ও Take Profit level নির্ধারণ করা;
+* risk ও reward-এর হিসাব করা;
+* result-এর অর্থ বোঝা;
+* R:R ratio অনুযায়ী trading-এর সিদ্ধান্ত নেওয়া।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-This example illustrates a professional trading pattern:
+এই উদাহরণে পেশাদার trading-এর ধাপ দেখানো হয়েছে:
 
-> **plan trade → calculate risk → calculate reward → assess ratio → make decision**
+> **trade পরিকল্পনা → risk হিসাব → reward হিসাব → ratio মূল্যায়ন → সিদ্ধান্ত**
 
-The `order_calc_profit()` method is intended precisely for the planning stage and should be used **before opening a trade**, not after.
+`order_calc_profit()` পরিকল্পনার ধাপের জন্য; trade খোলার **আগে** এটি ব্যবহার করুন।
 
-It allows making informed decisions without risking account state.
+এতে account state ঝুঁকিতে না ফেলেই তথ্যভিত্তিক সিদ্ধান্ত নেওয়া যায়।
 
-**Typical use cases:**
+**সাধারণ ব্যবহার:**
 
-* Calculate risk/reward ratio before entering trade
-* Determine if trade setup meets your trading rules (e.g., minimum 1:2 R:R)
-* Calculate pip value for different lot sizes
-* Compare profitability across different symbols
-* Plan exit strategies based on expected profit/loss
+* trade নেওয়ার আগে risk/reward ratio হিসাব করা;
+* trade setup আপনার trading rule মেনে চলে কি না দেখা (যেমন সর্বনিম্ন 1:2 R:R);
+* বিভিন্ন lot size-এর pip value হিসাব করা;
+* বিভিন্ন symbol-এর profitability তুলনা করা;
+* প্রত্যাশিত profit/loss অনুযায়ী exit strategy পরিকল্পনা করা।

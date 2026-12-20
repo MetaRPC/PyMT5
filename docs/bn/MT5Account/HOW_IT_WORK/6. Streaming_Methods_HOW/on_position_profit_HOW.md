@@ -1,20 +1,20 @@
-## on_position_profit — How it works
+## on_position_profit — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level streaming method `on_position_profit()` for **reacting to profit changes of open positions in real time** and executing automatic trading actions when a specified condition is met.
+এই উদাহরণে low-level streaming method `on_position_profit()` দিয়ে **খোলা position-এর profit পরিবর্তনে real time-এ সাড়া** দেওয়া এবং নির্দিষ্ট condition পূরণ হলে স্বয়ংক্রিয় trading action নেওয়া দেখানো হয়েছে।
 
-In this case, a logical take-profit is implemented:
+এখানে logic দিয়ে take-profit করা হয়েছে:
 
-> if position profit reaches a specified value — the position is automatically closed.
+> position-এর profit নির্দিষ্ট মানে পৌঁছালে সেটি স্বয়ংক্রিয়ভাবে বন্ধ হয়।
 
-Important: this is **not a server-side TP**, but user logic built on top of the update stream.
+মনে রাখুন: এটি **server-side TP নয়**; update stream-এর ওপর তৈরি user logic।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def on_position_profit(
@@ -25,16 +25,16 @@ async def on_position_profit(
     -> AsyncIterator[OnPositionProfitData]
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous and streaming (`async for`)
-* works over time, not as a one-time call
-* returns **updates**, not a complete state snapshot
-* does not make trading decisions
+* method-টি asynchronous এবং streaming (`async for`);
+* একবারের call নয়, সময় ধরে চলে;
+* সম্পূর্ণ state snapshot নয়, **update** ফেরত দেয়;
+* trading-এর সিদ্ধান্ত নেয় না।
 
 ---
 
-## 🧩 Code Example — Auto take-profit on profit target
+## 🧩 কোডের উদাহরণ — profit target-এ স্বয়ংক্রিয় take-profit
 
 ```python
 async for update in account.on_position_profit(
@@ -53,164 +53,164 @@ async for update in account.on_position_profit(
             result = await account.order_close(close_req)
 
             if result.returned_code == 10009:
-                print(f"[SUCCESS] Position #{pos.ticket} closed")
+                print(f"[SUCCESS] position #{pos.ticket} বন্ধ হয়েছে")
             else:
-                print(f"[FAILED] Code: {result.returned_code}")
-                print(f"Description: {result.returned_code_description}")
+                print(f"[FAILED] code: {result.returned_code}")
+                print(f"বিবরণ: {result.returned_code_description}")
 ```
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Subscribing to Profit Update Stream
+### 1️⃣ Profit update stream-এ subscribe
 
 ```python
 async for update in account.on_position_profit(...):
 ```
 
-At this stage:
+এই ধাপে:
 
-* a subscription to profit updates is created
-* the server periodically sends data
-* the loop runs until explicitly stopped
+* profit update-এর subscription তৈরি হয়;
+* server নির্দিষ্ট বিরতিতে data পাঠায়;
+* স্পষ্টভাবে বন্ধ না করা পর্যন্ত loop চলে।
 
-This is a **stream**, not a regular request.
+এটি সাধারণ request নয়, **stream**।
 
 ---
 
-### 2️⃣ Update Interval
+### 2️⃣ Update interval
 
 ```python
 interval_ms=500
 ```
 
-The parameter sets:
+এই parameter নির্ধারণ করে:
 
-* server polling frequency
-* balance between freshness and load
+* server কত ঘন ঘন polling করবে;
+* data কতটা নতুন থাকবে ও system-এর load-এর মধ্যে ভারসাম্য।
 
-The method does not work "on market event", but at a specified interval.
+method-টি "market event হলেই" কাজ করে না; নির্দিষ্ট interval-এ update দেয়।
 
 ---
 
-### 3️⃣ Filtering Empty Updates
+### 3️⃣ খালি update filter
 
 ```python
 ignore_empty=True
 ```
 
-When enabled:
+এটি চালু থাকলে:
 
-* frames without changes are skipped
-* user code receives only meaningful events
+* পরিবর্তনহীন frame বাদ যায়;
+* user code শুধু অর্থবহ event পায়।
 
-This simplifies processing and reduces noise.
+এতে processing সহজ হয় এবং অপ্রয়োজনীয় update কমে।
 
 ---
 
-### 4️⃣ Working Only with Changed Positions
+### 4️⃣ শুধু পরিবর্তিত position নিয়ে কাজ
 
 ```python
 for pos in update.updated_positions:
 ```
 
-Important:
+মনে রাখুন:
 
-* not all positions come in every update
-* only those whose profit has changed
-* this is a typical event-driven pattern
+* প্রতিটি update-এ সব position আসে না;
+* শুধু profit বদলেছে এমন position আসে;
+* এটি প্রচলিত event-driven pattern।
 
 ---
 
-### 5️⃣ Checking User Condition
+### 5️⃣ User condition পরীক্ষা
 
 ```python
 if pos.profit >= target_profit:
 ```
 
-Here **user business logic** is executed:
+এখানে **user business logic** চলে:
 
-* the API does not know what target profit is
-* the API does not compare values
-* the API only reports facts
+* target profit কত, API তা জানে না;
+* API value তুলনা করে না;
+* API শুধু তথ্য জানায়।
 
 ---
 
-### 6️⃣ Initiating Trading Action
+### 6️⃣ Trading action শুরু
 
 ```python
 result = await account.order_close(close_req)
 ```
 
-When condition is met:
+condition পূরণ হলে:
 
-* a position close command is sent
-* account state may change
-* a real trading operation is executed
+* position বন্ধের command পাঠানো হয়;
+* account state বদলাতে পারে;
+* বাস্তব trading operation execute হয়।
 
 ---
 
-### 7️⃣ Checking Close Result
+### 7️⃣ Close result পরীক্ষা
 
 ```python
 if result.returned_code == 10009:
 ```
 
-Even automatic closing:
+স্বয়ংক্রিয়ভাবে close করলেও:
 
-* is not considered successful by default
-* requires result verification (code 10009 = successful execution)
-* may be rejected by the server
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`on_position_profit()`**:
-
-* supplies profit update stream
-* does not make decisions
-* does not close positions
-
-**`order_close()`**:
-
-* executes trading action
-* attempts to close position
-* returns result
-
-**User code**:
-
-* sets target profit
-* makes closing decision
-* connects event and action
+* আগে থেকেই সফল ধরে নেওয়া যায় না;
+* result যাচাই করতে হয় (code 10009 = সফল execution);
+* server request reject করতে পারে।
 
 ---
 
-## Architectural Pattern
+## Low-level method-এর ভূমিকা
 
-This example illustrates a fundamental pattern:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **stream → condition → action**
+**`on_position_profit()`-এর কাজ:**
 
-Or in trading strategy terms:
+* profit update stream দেওয়া;
+* সিদ্ধান্ত না নেওয়া;
+* position বন্ধ না করা।
 
-> **observation → trigger → execution**
+**`order_close()`-এর কাজ:**
+
+* trading action execute করা;
+* position বন্ধের চেষ্টা করা;
+* result ফেরত দেওয়া।
+
+**user code-এর কাজ:**
+
+* target profit নির্ধারণ করা;
+* position বন্ধের সিদ্ধান্ত নেওয়া;
+* event-এর সঙ্গে action যুক্ত করা।
 
 ---
 
-## Summary
+## Architecture-এর pattern
 
-The `on_position_profit()` method is designed for **reactive position state control**.
+এই উদাহরণে একটি মৌলিক pattern দেখানো হয়েছে:
 
-It allows building custom management strategies:
+> **stream → শর্ত → action**
 
-* take-profit
-* trailing logic
-* risk-based exits
+trading strategy-র ভাষায়:
 
-while remaining strictly a low-level data source, not a decision-making mechanism.
+> **পর্যবেক্ষণ → trigger → execution**
+
+---
+
+## সারসংক্ষেপ
+
+`on_position_profit()` method **পরিবর্তনের প্রতিক্রিয়ায় position state নিয়ন্ত্রণের** জন্য তৈরি।
+
+এটি দিয়ে নিজস্ব management strategy তৈরি করা যায়:
+
+* take-profit;
+* trailing logic;
+* risk অনুযায়ী exit,
+
+তবে method-টি low-level data source হিসেবেই থাকে; সিদ্ধান্ত নেওয়ার ব্যবস্থা নয়।

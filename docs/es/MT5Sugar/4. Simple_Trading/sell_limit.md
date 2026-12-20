@@ -23,6 +23,7 @@ async def sell_limit(
 ) -> int
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -80,6 +81,7 @@ MT5Account.order_send()
 TradingHelperService.OrderSend()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -148,6 +150,7 @@ async def sell_the_rally():
 # Orden SELL LIMIT colocada: #123456792
 ```
 
+
 ### Ejemplo 2: objetivo de beneficio al cerrar una posición BUY
 
 **Nota:** `sell_limit()` abre una posición SELL independiente; no cierra ni reduce una posición BUY. Para fijar el Take Profit de una posición, usa `modify_position_sltp()`.
@@ -174,6 +177,7 @@ async def set_buy_take_profit():
         tp=1.0880
     )
 ```
+
 
 ### Ejemplo 3: venta en un nivel de resistencia
 
@@ -207,6 +211,7 @@ async def sell_at_resistance():
         print("El precio ya está por encima del nivel de resistencia")
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -221,12 +226,14 @@ except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for SELL LIMIT"
 ```
 
+
 **Solución:** comprueba que el precio límite esté por encima del BID actual.
 ```python
 bid = await sugar.get_bid()  # 1.0850
 limit_price = bid + 0.0010   # 1.0860 (por encima del precio actual)
 ticket = await sugar.sell_limit(price=limit_price)
 ```
+
 
 **Error 2: confundir la orden con el cierre de una BUY**
 ```python
@@ -239,6 +246,7 @@ sell_ticket = await sugar.sell_limit(price=1.0870)
 await sugar.close_position(buy_ticket)
 ```
 
+
 **Error 3: colocar el precio demasiado lejos**
 ```python
 # Si el precio está demasiado lejos, quizá la orden nunca se ejecute
@@ -248,6 +256,7 @@ bid = await sugar.get_bid()  # 1.0850
 ticket = await sugar.sell_limit(price=bid + 0.0500)  # 1.1350
 ```
 
+
 **Solución:** elige niveles de precio realistas para tu estrategia.
 ```python
 bid = await sugar.get_bid()
@@ -256,6 +265,7 @@ bid = await sugar.get_bid()
 realistic_target = bid + 0.0030
 ticket = await sugar.sell_limit(price=realistic_target)
 ```
+
 
 ---
 
@@ -276,6 +286,7 @@ for i in range(1, 6):
     print(f"Nivel de la cuadrícula {i}: {price}")
 ```
 
+
 **Consejo 2: combina el análisis con niveles de soporte y resistencia**
 ```python
 resistance_levels = [1.0900, 1.0950, 1.1000]
@@ -292,6 +303,7 @@ for level in resistance_levels:
         print(f"Orden colocada en la resistencia: {level}")
         break
 ```
+
 
 ---
 

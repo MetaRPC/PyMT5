@@ -56,11 +56,11 @@ for attempt in range(1, max_retries + 1):
     result = await account.order_send(request)
 
     if result.returned_code == 10009:
-        print(f"[ÉXITO] Orden ejecutada en el intento {attempt}")
+        print(f"[SUCCESS] Orden ejecutada en el intento {attempt}")
         print(f"Operación: #{result.deal}, precio: {result.price}")
         break
     else:
-        print(f"[ERROR] Código: {result.returned_code}")
+        print(f"[FAILED] Código: {result.returned_code}")
         print(f"Motivo: {result.returned_code_description}")
 
         if attempt < max_retries:
@@ -79,7 +79,11 @@ for attempt in range(1, max_retries + 1):
 request = OrderSendRequest(...)
 ```
 
-En esta etapa se crea una solicitud de trading completa, se especifican los parámetros necesarios y se describe la operación prevista.
+En esta etapa:
+
+* se crea una solicitud de trading completa;
+* se especifican los parámetros necesarios;
+* se describe la operación prevista.
 
 Es el mismo tipo de objeto que se utiliza para operar realmente.
 
@@ -91,7 +95,11 @@ Es el mismo tipo de objeto que se utiliza para operar realmente.
 result = await account.order_send(request)
 ```
 
-En cada llamada, la solicitud se envía al servidor de trading, que intenta ejecutarla y devuelve el resultado.
+En cada llamada:
+
+* la solicitud se envía al servidor de trading;
+* el servidor intenta ejecutarla;
+* se devuelve el resultado.
 
 Importante: que no se produzca una excepción **no significa que la operación haya tenido éxito**.
 
@@ -108,7 +116,11 @@ El código de retorno indica el resultado:
 * `10009`: la orden se ejecutó correctamente;
 * cualquier otro valor: rechazo.
 
-El servidor también devuelve el número de operación (`deal`), el precio de ejecución (`price`) y una descripción textual del motivo del rechazo.
+El servidor también devuelve:
+
+* el número de operación (`deal`);
+* el precio de ejecución (`price`);
+* una descripción textual del motivo del rechazo.
 
 ---
 
@@ -130,7 +142,10 @@ Esto permite adaptarse a las condiciones cambiantes del mercado.
 
 ### 5️⃣ Finalizar el bucle
 
-El bucle termina cuando la orden se ejecuta correctamente o cuando se agotan todos los intentos.
+El bucle termina:
+
+* cuando la orden se ejecuta correctamente;
+* cuando se agotan todos los intentos.
 
 En ambos casos, el código de la aplicación conoce el resultado de la operación.
 
@@ -138,9 +153,22 @@ En ambos casos, el código de la aplicación conoce el resultado de la operació
 
 ## Responsabilidad del método de bajo nivel
 
-**`order_send()`** envía la orden de trading, intenta ejecutarla en el servidor y devuelve el resultado técnico. No garantiza el éxito ni reintenta la operación.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación forma la decisión de trading, define la estrategia de reintentos, analiza el resultado y gestiona el riesgo de los envíos repetidos.
+**`order_send()`**:
+
+* envía la orden de trading;
+* intenta ejecutarla en el servidor;
+* devuelve el resultado técnico;
+* no garantiza el éxito;
+* no reintenta la operación.
+
+**Código de la aplicación:**
+
+* forma la decisión de trading;
+* define la estrategia de reintentos;
+* analiza el resultado;
+* gestiona el riesgo de los envíos repetidos.
 
 ---
 
@@ -150,6 +178,10 @@ El código de la aplicación forma la decisión de trading, define la estrategia
 
 > **cálculo → validación → envío → resultado**
 
-Para utilizarlo correctamente, siempre hay que comprobar `returned_code`, gestionar los rechazos y controlar conscientemente los reintentos.
+Para utilizarlo correctamente:
+
+* hay que comprobar `returned_code`;
+* gestionar los rechazos;
+* controlar conscientemente los reintentos.
 
 Este enfoque hace que los sistemas de trading sean más robustos y previsibles en condiciones reales de mercado.

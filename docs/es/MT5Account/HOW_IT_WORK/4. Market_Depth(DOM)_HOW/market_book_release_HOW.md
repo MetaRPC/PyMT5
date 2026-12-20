@@ -60,11 +60,11 @@ async def dom_subscription(account, symbol):
         if not result.opened_successfully:
             raise Exception(f"No se pudo suscribir a la DOM de {symbol}")
 
-        print(f"[SUSCRITO] DOM de {symbol}")
+        print(f"[SUBSCRIBED] DOM de {symbol}")
         yield
     finally:
         await account.market_book_release(symbol)
-        print(f"[LIBERADA] DOM de {symbol}")
+        print(f"[RELEASED] DOM de {symbol}")
 ```
 
 Este ejemplo muestra el patrón de uso recomendado de `market_book_release()`.
@@ -81,7 +81,10 @@ Este ejemplo muestra el patrón de uso recomendado de `market_book_release()`.
 await account.market_book_add(symbol)
 ```
 
-La DOM pasa a estar activa: el terminal empieza a mantener el libro de órdenes y los datos quedan disponibles mediante `market_book_get()`.
+La DOM pasa a estar activa:
+
+* el terminal empieza a mantener el libro de órdenes;
+* los datos quedan disponibles mediante `market_book_get()`.
 
 ---
 
@@ -91,7 +94,11 @@ La DOM pasa a estar activa: el terminal empieza a mantener el libro de órdenes 
 yield
 ```
 
-En este bloque, la DOM permanece abierta y se puede solicitar su estado. El código de la aplicación puede terminar de distintas maneras.
+En este bloque:
+
+* se garantiza que la DOM permanezca abierta;
+* se puede solicitar su estado de forma segura;
+* el código de la aplicación puede terminar de distintas maneras.
 
 ---
 
@@ -101,7 +108,11 @@ En este bloque, la DOM permanece abierta y se puede solicitar su estado. El cód
 await account.market_book_release(symbol)
 ```
 
-Este código se ejecuta siempre: al salir normalmente, al ejecutar `return` o si se produce una excepción.
+Este código se ejecuta siempre:
+
+* al salir normalmente;
+* al ejecutar `return`;
+* si se produce una excepción.
 
 Así se garantiza la liberación correcta del recurso.
 
@@ -126,9 +137,18 @@ Así se garantiza la liberación correcta del recurso.
 
 ## Responsabilidad del método de bajo nivel
 
-**`market_book_release()`** gestiona el ciclo de vida de la DOM y pone fin al uso del recurso.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación decide cuándo deja de necesitar la DOM, garantiza que se llame al método y define cómo organizar la limpieza (por ejemplo, con `try/finally` o un administrador de contexto).
+**`market_book_release()`**:
+
+* gestiona el ciclo de vida de la DOM;
+* pone fin al uso del recurso.
+
+**Código de la aplicación:**
+
+* decide cuándo deja de necesitar la DOM;
+* garantiza que se llame al método;
+* define cómo organizar la limpieza (por ejemplo, con `try/finally` o un administrador de contexto).
 
 ---
 

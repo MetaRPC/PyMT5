@@ -1,16 +1,16 @@
-# Open SELL Position at Market (`sell_market`)
+# market price-এ SELL position খুলুন (`sell_market`)
 
-> **Sugar method:** Opens SELL position at current market price in one call.
+> **Sugar method:** একটি call-এ বর্তমান market price-এ SELL position খোলে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.sell_market(symbol, volume, comment, magic)`
-* **Returns:** Position ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** position-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def sell_market(
@@ -24,75 +24,75 @@ async def sell_market(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Position volume in lots |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ position-এর volume |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Position ticket number (unique identifier) |
+| `int` | position-এর ticket number (অনন্য identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order execution fails (returned_code != 10009)
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order execute করতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Fetches current BID price from terminal
-- Creates SELL market order request
-- Executes order with 10 points slippage tolerance
-- Returns ticket number on success
+- terminal থেকে বর্তমান BID price সংগ্রহ করে
+- SELL market order-এর request তৈরি করে
+- ১০ points slippage tolerance-সহ order execute করে
+- সফল হলে ticket number ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- SELL = profit when price FALLS
-- Uses BID price (lower price)
+- price কমলে SELL-এ লাভ হয়
+- BID price ব্যবহার করে (এটি তুলনামূলক কম)
 - Default slippage: 10 points
-- Raises exception if order fails
-- Position opens immediately at market
+- order ব্যর্থ হলে exception তোলে
+- market price-এ সঙ্গে সঙ্গে position খোলে
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.sell_market()
-    ↓ fetches price
+    ↓ price সংগ্রহ করে
 MT5Service.get_symbol_tick()
-    ↓ builds OrderSendRequest
+    ↓ OrderSendRequest তৈরি করে
 MT5Service.place_order()
-    ↓ calls
+    ↓ call করে
 MT5Account.order_send()
-    ↓ gRPC protobuf
+    ↓ gRPC protobuf request পাঠায়
 TradingHelperService.OrderSend()
-    ↓ MT5 Terminal
+    ↓ MT5 Terminal-এ যায়
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar fetches current tick via Service layer
-2. Sugar builds OrderSendRequest with TMT5_ORDER_TYPE_SELL
-3. Sugar calls Service.place_order() with request
-4. Service forwards to Account.order_send()
-5. Account sends gRPC request to terminal
-6. Sugar validates returned_code == 10009 (TRADE_RETCODE_DONE)
-7. Returns ticket number from result.order
+১. Sugar Service layer-এর মাধ্যমে বর্তমান tick সংগ্রহ করে
+২. Sugar TMT5_ORDER_TYPE_SELL-সহ OrderSendRequest তৈরি করে
+3. Sugar request-সহ Service.place_order() call করে
+4. Service request-টি Account.order_send()-এ পাঠায়
+5. Account terminal-এ gRPC request পাঠায়
+6. Sugar returned_code == 10009 (TRADE_RETCODE_DONE) কি না যাচাই করে
+7. result.order থেকে ticket number ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:613`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -100,27 +100,27 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `sell_market()` when:**
+**`sell_market()` ব্যবহার করুন, যখন:**
 
-- You expect price to go DOWN
-- Need immediate position execution
-- Don't need Stop Loss or Take Profit (simple entry)
-- Building basic trading strategies
+- price কমবে বলে আশা করছেন
+- সঙ্গে সঙ্গে position খুলতে চান
+- entry-তে Stop Loss বা Take Profit দরকার নেই (সাধারণ entry)
+- সাধারণ trading strategy তৈরি করছেন
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need SL/TP on entry (use `sell_market_with_sltp()`)
-- Want to enter at specific price (use `sell_limit()` or `sell_stop()`)
-- Market is closed or illiquid
-- Price is moving too fast (consider pending orders)
+- entry-র সময় SL/TP দরকার (`sell_market_with_sltp()` ব্যবহার করুন)
+- নির্দিষ্ট price-এ entry চান (`sell_limit()` বা `sell_stop()` ব্যবহার করুন)
+- market বন্ধ অথবা liquidity কম
+- price খুব দ্রুত বদলাচ্ছে (pending order বিবেচনা করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic SELL Position
+### উদাহরণ ১: Basic SELL Position
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -136,15 +136,15 @@ async def simple_sell():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open SELL position with default volume (0.01 lot)
+    # ডিফল্ট volume-এ (0.01 lot) SELL position খুলুন
     ticket = await sugar.sell_market()
-    print(f"Position opened: #{ticket}")
+    print(f"position খোলা হয়েছে: #{ticket}")
 
 # Output:
-# Position opened: #123456790
+# Position খোলা হয়েছে: #123456790
 ```
 
-### Example 2: SELL with Custom Parameters
+### উদাহরণ ২: SELL with Custom Parameters
 
 ```python
 async def sell_with_params():
@@ -158,7 +158,7 @@ async def sell_with_params():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open 0.1 lot SELL position on GBPUSD
+    # GBPUSD-এ 0.1 lot-এর SELL position খুলুন
     ticket = await sugar.sell_market(
         symbol="GBPUSD",
         volume=0.1,
@@ -169,7 +169,7 @@ async def sell_with_params():
     print(f"GBPUSD SELL: ticket #{ticket}")
 ```
 
-### Example 3: Hedging Strategy (BUY + SELL)
+### উদাহরণ ৩: Hedging Strategy (BUY + SELL)
 
 ```python
 async def hedging_positions():
@@ -184,102 +184,102 @@ async def hedging_positions():
     await sugar.quick_connect("YourBroker-Demo")
 
     try:
-        # Open opposite positions to hedge
+        # hedge করতে বিপরীতমুখী position খুলুন
         buy_ticket = await sugar.buy_market(volume=0.1, magic=1000)
         sell_ticket = await sugar.sell_market(volume=0.1, magic=1000)
 
-        print(f"Hedge opened: BUY #{buy_ticket}, SELL #{sell_ticket}")
+        print(f"hedge খোলা হয়েছে: BUY #{buy_ticket}, SELL #{sell_ticket}")
 
-        # Monitor and close profitable side later
+        # পরে লাভে থাকা দিকটি পর্যবেক্ষণ করে বন্ধ করুন
         balance = await sugar.get_balance()
         print(f"Balance: ${balance}")
 
     except RuntimeError as e:
-        print(f"Hedging failed: {e}")
+        print(f"hedge করা যায়নি: {e}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Confusing BUY and SELL**
+**সাধারণ ভুল ১: Confusing BUY and SELL**
 ```python
-# WRONG: Thinking SELL means "sell to close" a position
-# SELL opens NEW position that profits from price falling
+# ভুল: SELL মানে position বিক্রি করে বন্ধ করা—এমন ভাবা
+# SELL নতুন position খোলে, যাতে price কমলে লাভ হয়
 ticket = await sugar.sell_market()  # Opens new SELL position
 
-# To close position, use close_position() instead
+# position বন্ধ করতে close_position() ব্যবহার করুন
 await sugar.close_position(ticket)
 ```
 
-**Solution:** Remember SELL = open short position
+**সমাধান:** মনে রাখুন, SELL দিলে short position খোলে
 ```python
-# Open short (SELL) position
+# short (SELL) position খুলুন
 sell_ticket = await sugar.sell_market()  # Profit if price drops
 
-# Close that position
+# সেই position বন্ধ করুন
 await sugar.close_position(sell_ticket)
 ```
 
-**Pitfall 2: Using ASK instead of BID mentally**
+**সাধারণ ভুল ২: মনে মনে BID-এর বদলে ASK ধরে নেওয়া**
 ```python
-# SELL uses BID price (lower)
-# If current prices: BID=1.08430, ASK=1.08445
-# SELL opens at 1.08430 (BID)
-# Profit if price falls below 1.08430
+# SELL-এ BID price ব্যবহার হয় (তুলনামূলক কম)
+# বর্তমান price: BID=1.08430, ASK=1.08445
+# SELL 1.08430 (BID)-এ খোলে
+# price 1.08430-এর নিচে নামলে লাভ হবে
 ```
 
-**Solution:** Remember: SELL uses BID, BUY uses ASK
+**সমাধান:** মনে রাখুন: SELL-এ BID, BUY-তে ASK ব্যবহৃত হয়
 ```python
 bid = await sugar.get_bid()    # 1.08430
 ask = await sugar.get_ask()    # 1.08445
 
-# SELL opens at BID
+# SELL, BID-এ খোলে
 sell_ticket = await sugar.sell_market()  # Opens at 1.08430
 ```
 
-**Pitfall 3: Wrong expectations about profit direction**
+**সাধারণ ভুল ৩: price-এর দিক অনুযায়ী লাভ-ক্ষতি ভুল বোঝা**
 ```python
-# WRONG: Expecting profit when price rises
+# ভুল: price বাড়লে লাভ হবে বলে আশা করা
 ticket = await sugar.sell_market()
-# Price goes from 1.0843 → 1.0850
-# Result: LOSS (not profit)
+# price 1.0843 থেকে 1.0850-এ ওঠে
+# ফল: LOSS (লাভ নয়)
 
-# CORRECT: Profit when price falls
+# সঠিক: price কমলে লাভ হয়
 ticket = await sugar.sell_market()
-# Price goes from 1.0843 → 1.0835
-# Result: PROFIT
+# price 1.0843 থেকে 1.0835-এ নামে
+# ফল: PROFIT
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Check trend before SELL**
+**পরামর্শ ১: Check trend before SELL**
 ```python
-# Simple moving average crossover for trend
+# trend বুঝতে moving average crossover ব্যবহার করুন
 current_price = await sugar.get_bid()
 
-# SELL when price is below moving average (downtrend)
+# price moving average-এর নিচে থাকলে SELL করুন (downtrend)
 if current_price < moving_average:
     ticket = await sugar.sell_market()
 ```
 
-**Tip 2: Combine with position monitoring**
+**পরামর্শ ২: Combine with position monitoring**
 ```python
 import asyncio
 
-# Open SELL and monitor profit
+# SELL position খুলে profit পর্যবেক্ষণ করুন
 ticket = await sugar.sell_market(volume=0.1)
 
-# Poll the position's profit until the target is reached
+# target না আসা পর্যন্ত position-এর profit পরীক্ষা করুন
 while True:
     pos = await sugar.get_position_by_ticket(ticket)
     if pos is None:
         break  # position no longer open
-    print(f"Current profit: ${pos.profit:.2f}")
+    print(f"বর্তমান profit: ${pos.profit:.2f}")
 
-    # Close if profit target reached
+    # profit target পূরণ হলে position বন্ধ করুন
     if pos.profit >= 50.0:
         await sugar.close_position(ticket)
         break
@@ -287,23 +287,23 @@ while True:
     await asyncio.sleep(1)
 ```
 
-**Tip 3: Use spread check before SELL**
+**পরামর্শ ৩: SELL করার আগে spread পরীক্ষা করুন**
 ```python
-# Ensure tight spread before selling
+# বিক্রির আগে spread কম আছে কি না নিশ্চিত করুন
 spread = await sugar.get_spread()
 
 if spread < 0.0002:  # 2 pips for EURUSD
     ticket = await sugar.sell_market()
 else:
-    print(f"Spread too wide for SELL: {spread}")
+    print(f"SELL করার জন্য spread বেশি: {spread}")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [buy_market](buy_market.md) - Open BUY position at market
-- [sell_limit](sell_limit.md) - Place SELL LIMIT pending order
-- [sell_stop](sell_stop.md) - Place SELL STOP pending order
-- [sell_market_with_sltp](../5.%20Trading_With_SLTP/sell_market_with_sltp.md) - Open SELL with SL/TP
-- [close_position](../6.%20Position_Management/close_position.md) - Close position by ticket
+- [buy_market](buy_market.md) - market-এ BUY position খুলুন
+- [sell_limit](sell_limit.md) — SELL LIMIT pending order দিন
+- [sell_stop](sell_stop.md) — SELL STOP pending order দিন
+- [sell_market_with_sltp](../5.%20Trading_With_SLTP/sell_market_with_sltp.md) - SL/TP-সহ SELL position খুলুন
+- [close_position](../6.%20Position_Management/close_position.md) - ticket দিয়ে position বন্ধ করুন

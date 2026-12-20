@@ -47,14 +47,14 @@ print(f"المراكز المفتوحة: {len(data.position_infos)}")
 for pos in data.position_infos:
     print(
         f"المركز رقم {pos.ticket} {pos.symbol}: "
-        f"{pos.volume} لوت بسعر {pos.price_open}, الربح/الخسارة: ${pos.profit:.2f}"
+        f"{pos.volume} lots بسعر {pos.price_open}, الربح/الخسارة: ${pos.profit:.2f}"
     )
 
 # عرض الأوامر
 for order in data.opened_orders:
     print(
         f"الأمر رقم {order.ticket} {order.symbol}: "
-        f"{order.volume_initial} لوت بسعر {order.price_open}"
+        f"{order.volume_initial} lots بسعر {order.price_open}"
     )
 ```
 

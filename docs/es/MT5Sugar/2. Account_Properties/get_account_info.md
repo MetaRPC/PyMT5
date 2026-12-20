@@ -16,6 +16,7 @@
 async def get_account_info(self) -> AccountInfo
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -64,6 +65,7 @@ AccountHelperService + AccountInformationService
     ↓ terminal MT5
 ```
 
+
 **Qué ocurre:**
 
 1. **Capa Sugar:** llama al servicio y convierte el resultado en un dataclass `AccountInfo`.
@@ -97,7 +99,7 @@ AccountHelperService + AccountInformationService
 info = await sugar.get_account_info()
 
 print(f"Cuenta:            {info.login}")
-print(f"Balance:           ${info.balance:.2f}")
+print(f"Saldo:           ${info.balance:.2f}")
 print(f"Capital:           ${info.equity:.2f}")
 print(f"Beneficio:         ${info.profit:+.2f}")
 print(f"Margen libre:      ${info.free_margin:.2f}")
@@ -105,6 +107,7 @@ print(f"Nivel de margen:   {info.margin_level:.2f}%")
 print(f"Apalancamiento:    1:{info.leverage}")
 print(f"Divisa:            {info.currency}")
 ```
+
 
 ### 2) Enfoque eficiente frente a uno ineficiente
 
@@ -123,6 +126,7 @@ info = await sugar.get_account_info()
 # Acceder a: info.balance, info.equity, info.margin, etc.
 ```
 
+
 ### 3) Comprobación completa del estado de la cuenta
 
 ```python
@@ -136,7 +140,7 @@ print(f"Cuenta:          {info.login}")
 print(f"Divisa:          {info.currency}")
 print(f"Apalancamiento:  1:{info.leverage}")
 print("-" * 50)
-print(f"Balance:         ${info.balance:>12,.2f}")
+print(f"Saldo:         ${info.balance:>12,.2f}")
 print(f"Capital:         ${info.equity:>12,.2f}")
 print(f"Beneficio/Pérdida: ${info.profit:>10,.2f}")
 print("-" * 50)
@@ -157,6 +161,7 @@ else:
 
 print(f"Estado: {status}")
 ```
+
 
 ---
 
@@ -183,6 +188,7 @@ info = await sugar.get_account_info()
 # Utiliza info.balance, info.equity, info.margin, etc.
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -202,6 +208,7 @@ info = await sugar.get_account_info()
 # Varias solicitudes gRPC se ejecutan internamente
 ```
 
+
 ### 2) No aprovechar el dataclass
 
 ```python
@@ -212,9 +219,10 @@ my_equity = info.equity
 
 # Puedes utilizar directamente el objeto
 info = await sugar.get_account_info()
-print(f"Balance: ${info.balance:.2f}")
+print(f"Saldo: ${info.balance:.2f}")
 print(f"Capital: ${info.equity:.2f}")
 ```
+
 
 ---
 

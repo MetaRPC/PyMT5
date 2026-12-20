@@ -88,7 +88,7 @@ TradingHelperService.الأمرSend()
 3. تمرر Service الطلب إلى Account.order_send()
 4. ترسل Account طلب gRPC إلى الطرفية
 5. تتحقق Sugar من أن returned_code == 10009 (TRADE_RETCODE_DONE)
-6. القيمة المُعادة تذكرة الأمر from result.order
+6. تُعيد الطريقة رقم تذكرة الأمر الموجود في `result.order`.
 7. يبقى الأمر معلقًا حتى يصل السعر إلى مستوى الإيقاف
 
 **الملفات ذات الصلة:**
@@ -111,7 +111,7 @@ TradingHelperService.الأمرSend()
 **لا تستخدمها في الحالات التالية:**
 
 - يلزم تنفيذ الصفقة فورًا (استخدم `buy_market()`)
-- Want to buy عند lower price (use `buy_limit()`)
+- تريد الشراء بسعر أقل (استخدم `buy_limit()`)
 - قد ينعكس السعر قبل بلوغ مستوى الإيقاف
 - في سوق عرضي (اختراقات كاذبة)
 
@@ -165,7 +165,7 @@ async def tiered_breakout():
     await sugar.quick_connect("YourBroker-Demo")
 
     # السعر الحالي: 1.0850
-    # Key resistance levels
+# مستويات المقاومة الرئيسية
     resistances = [1.0870, 1.0900, 1.0930]
 
     tickets = []
@@ -198,11 +198,11 @@ async def trend_following():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current high
+# جلب أعلى سعر حالي
     ask = await sugar.get_ask()
 
     # وضع BUY STOP على بُعد 20 نقطة أعلى السعر الحالي
-    # (enters only if uptrend continues)
+    # (يُنفّذ فقط إذا استمر الاتجاه الصاعد)
     symbol_info = await sugar.get_symbol_info()
     point = symbol_info.point
 
@@ -241,8 +241,8 @@ ticket = await sugar.buy_stop(price=stop_price)
 
 **الخطأ 2: الخلط بين BUY STOP وBUY LIMIT**
 ```python
-# BUY LIMIT: Buy BELOW current price (better price)
-# BUY STOP: Buy ABOVE current price (breakout)
+# BUY LIMIT: الشراء بسعر أقل من السعر الحالي (سعر أفضل)
+# BUY STOP: الشراء بسعر أعلى من السعر الحالي (اختراق)
 
 # السعر الحالي: 1.0850
 
@@ -267,7 +267,7 @@ ticket = await sugar.buy_stop(price=1.0870)
 
 **الحل:** ضع أمر الإيقاف بعد مستوى مهم مع ترك هامش مناسب
 ```python
-# Add buffer beyond resistance
+# أضف هامشًا فوق مستوى المقاومة
 resistance = 1.0870
 buffer = 0.0005  # 5 pips buffer
 
@@ -292,7 +292,7 @@ ticket = await sugar.buy_stop(price=stop_price)
 # راقب الصفقة وعدّلها بعد فتحها
 ```
 
-**النصيحة 2: Use with daily high**
+**النصيحة 2: استخدمها مع أعلى سعر يومي**
 ```python
 # استراتيجية الاختراق: الشراء أعلى قمة الأمس
 yesterday_high = 1.0865

@@ -30,9 +30,9 @@ async def symbol_info_margin_rate(
 النقاط الأساسية:
 
 * الطريقة غير متزامنة ويجب استدعاؤها باستخدام `await`
-* `symbol` — trading symbol name (e.g., `"XAUUSD"`)
-* `order_type` specifies trade direction (`BUY`, `SELL`, etc.)
-* `deadline` and `cancellation_event` control execution time
+* `symbol` — اسم رمز التداول، مثل `"XAUUSD"`
+* يحدد `order_type` اتجاه التداول (`BUY` أو `SELL` وغيرهما)
+* يحدّد كل من `deadline` و`cancellation_event` مدة التنفيذ والتحكم في إلغائه
 * تعيد الطريقة كائنًا يحتوي على معاملات الهامش
 
 ---

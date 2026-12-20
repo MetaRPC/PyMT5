@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">เรียนรู้</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">เริ่มต้นใช้งาน</div>
       <p class="hx-gcDesc">เพิ่งมาที่นี่? เริ่มจากการติดตั้ง การตั้งค่า และภาพรวมโครงสร้างของ SDK</p>
       <div class="hx-gcCount">ติดตั้ง · ภาพรวม</div>
     </div>
@@ -71,7 +71,7 @@ hide:
     <div class="hx-gcBody">
       <div class="hx-gcTag">อ้างอิง · ระดับล่าง</div>
       <div class="hx-gcTitle">MT5Account</div>
-      <p class="hx-gcDesc">เลเยอร์ gRPC / protobuf โดยตรง ควบคุมทุกคำขอและการตอบกลับได้สูงสุด</p>
+      <p class="hx-gcDesc">เลเยอร์ gRPC / protobuf โดยตรง ควบคุมทุก request และการตอบกลับได้สูงสุด</p>
       <div class="hx-gcCount">gRPC ดิบ · ควบคุมเต็มที่</div>
     </div>
   </a>

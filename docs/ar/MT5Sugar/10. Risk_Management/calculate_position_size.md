@@ -54,8 +54,8 @@ async def calculate_position_size(
 
 - المعادلة: `volume = (balance × risk% / 100) / (sl_pips × pip_value)`
 - تُحسب قيمة البيب كالآتي: `point × 10 × contract_size`
-- Rounds to symbol's volume_step
-- Clamps to volume_min and volume_max
+- تقرّب الحجم إلى أقرب خطوة يحددها `volume_step` للرمز
+- تحصر الحجم بين الحدين `volume_min` و`volume_max`
 - تعتمد على رصيد الحساب الحالي
 
 **معادلة إدارة المخاطر:**
@@ -157,7 +157,7 @@ async def risk_based_trading():
     print(f"رصيد الحساب: ${balance:.2f}")
     print(f"المخاطرة لكل صفقة: {risk_percent}% = ${balance * 0.02:.2f}")
     print(f"وقف الخسارة: {sl_pips} بيب")
-    print(f"حجم المركز: {volume} لوت")
+    print(f"حجم المركز: {volume} lots")
 
     # أرسل أمرًا بالحجم المحسوب
     current_ask = await sugar.get_ask(symbol)
@@ -207,14 +207,14 @@ async def compare_risk_levels():
             sl_pips
         )
 
-        print(f"  {risk_pct}% مخاطرة: {volume} لوت")
+        print(f"  {risk_pct}% مخاطرة: {volume} lots")
 
 # الناتج:
 # أحجام المراكز لـ EURUSD مع وقف خسارة 30 بيب:
-# مخاطرة 0.5%: 0.17 لوت
-# مخاطرة 1.0%: 0.33 لوت
-# مخاطرة 2.0%: 0.67 لوت
-# مخاطرة 5.0%: 1.67 لوت
+# مخاطرة 0.5%: 0.17 lots
+# مخاطرة 1.0%: 0.33 lots
+# مخاطرة 2.0%: 0.67 lots
+# مخاطرة 5.0%: 1.67 lots
 ```
 
 ### المثال 3: وقف خسارة ضيق مقارنة بوقف واسع
@@ -246,14 +246,14 @@ async def compare_stop_losses():
             sl_pips
         )
 
-        print(f"  {sl_pips} بيب لوقف الخسارة: {volume} لوت")
+        print(f"  {sl_pips} بيب لوقف الخسارة: {volume} lots")
 
 # الناتج:
 # أحجام المراكز عند مخاطرة 2.0%:
-# وقف خسارة 20 بيب: 1.0 لوت
-# وقف خسارة 50 بيب: 0.4 لوت
-# وقف خسارة 100 بيب: 0.2 لوت
-# وقف خسارة 200 بيب: 0.1 لوت
+# وقف خسارة 20 بيب: 1.0 lots
+# وقف خسارة 50 بيب: 0.4 lots
+# وقف خسارة 100 بيب: 0.2 lots
+# وقف خسارة 200 بيب: 0.1 lots
 ```
 
 ---
@@ -339,7 +339,7 @@ async def safe_position_size(sugar, symbol, risk_pct, sl_pips):
 
     return volume
 
-# Usage
+# طريقة الاستخدام
 volume = await safe_position_size(sugar, "EURUSD", 2.0, 50)
 ```
 
@@ -361,11 +361,11 @@ async def show_dollar_risk(sugar, symbol, risk_pct, sl_pips):
 
     print(f"الرصيد: ${balance:.2f}")
     print(f"المخاطرة: {risk_pct}% = ${balance * (risk_pct/100):.2f}")
-    print(f"الحجم: {volume} لوت")
+    print(f"الحجم: {volume} lots")
     print(f"SL: {sl_pips} بيب")
     print(f"المخاطرة الفعلية: ${dollar_risk:.2f}")
 
-# Usage
+# طريقة الاستخدام
 await show_dollar_risk(sugar, "EURUSD", 2.0, 50)
 ```
 
@@ -391,7 +391,7 @@ async def allocate_risk_to_positions(sugar, positions, total_risk_pct):
 
     return sizes
 
-# Usage
+# طريقة الاستخدام
 positions = [
     {"symbol": "EURUSD", "sl_pips": 50},
     {"symbol": "GBPUSD", "sl_pips": 60},
@@ -402,7 +402,7 @@ sizes = await allocate_risk_to_positions(sugar, positions, total_risk_pct=6.0)
 # تبلغ المخاطرة لكل مركز 2% (6% / 3 مراكز)
 
 for symbol, volume in sizes.items():
-    print(f"{symbol}: {volume} لوت")
+    print(f"{symbol}: {volume} lots")
 ```
 
 ---

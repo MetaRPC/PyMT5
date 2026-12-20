@@ -1,48 +1,49 @@
-# Get Symbol Name by Index
+# Index দিয়ে symbol-এর নাম নিন
 
-> **Request:** retrieve symbol name by index position.
+> **Request:** নির্দিষ্ট index-এ থাকা symbol-এর নাম সংগ্রহ করুন।
 
-**API Information:**
+**API information:**
 
-* **Low-level API:** `MT5Account.symbol_name(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbol_name(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolName` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolName` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
-* **Service:** `mt5_term_api.MarketInfo`
-* **Method:** `SymbolName(SymbolNameRequest) -> SymbolNameReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolName(request, metadata, timeout)`
+* **service:** `mt5_term_api.MarketInfo`
+* **method:** `SymbolName(SymbolNameRequest) -> SymbolNameReply`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolName(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 সংক্ষেপে
 
-* **What it is.** Retrieve symbol name by its numerical index position in the symbol list.
-* **Why you need it.** Enumerate symbols sequentially, iterate through available symbols programmatically.
-* **When to use.** Use with `symbols_total()` to iterate all symbols or Market Watch symbols.
-
----
-
-## 🎯 Purpose
-
-Use it to enumerate symbols:
-
-* Iterate through all available symbols
-* Get Market Watch symbols by position
-* Build symbol lists programmatically
-* Implement symbol selection UI
-* Discover available trading instruments
-* Map index positions to symbol names
+* **কাজ কী।** symbol তালিকার নির্দিষ্ট index থেকে নামটি দেয়।
+* **কেন দরকার।** program থেকে symbol-গুলোর তালিকা তৈরি বা iterate করতে কাজে লাগে।
+* **কখন ব্যবহার করবেন।** সব symbol অথবা Market Watch-এর symbol iterate করতে `symbols_total()`-এর সঙ্গে ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 কী কাজে লাগে
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbol_name - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_name_HOW.md)**
+symbol-এর তালিকা নিয়ে কাজ করতে এই method ব্যবহার করুন। যেমন:
+
+* উপলব্ধ সব symbol iterate করা
+* index অনুযায়ী Market Watch-এর symbol নেওয়া
+* program থেকে symbol-এর তালিকা তৈরি করা
+* symbol বেছে নেওয়ার UI তৈরি করা
+* উপলব্ধ trading instrument খুঁজে বের করা
+* index-এর সঙ্গে symbol-এর নাম মেলানো
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ ধাপে ধাপে ব্যাখ্যা দেখুন:
+
+**-> [symbol_name - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_name_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbol_name(
@@ -80,57 +81,57 @@ message SymbolNameData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter     | Type                    | Description                                             |
+| Parameter | Type | বিবরণ |
 | ------------- | ----------------------- | ------------------------------------------------------- |
-| `index`       | `int` (required)        | Symbol index (zero-based, starting at 0)                |
-| `selected`    | `bool` (required)       | True = Market Watch only, False = all available symbols |
-| `deadline`    | `datetime` (optional)   | Deadline for the gRPC call (UTC datetime)               |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation                    |
+| `index` | `int` (required) | symbol-এর index (zero-based, 0 থেকে শুরু) |
+| `selected` | `bool` (required) | `True` = শুধু Market Watch-এর symbol, `False` = সব উপলব্ধ symbol |
+| `deadline` | `datetime` (optional) | gRPC call-এর সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (optional) | operation বাতিল করার event |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-| Field  | Type     | Python Type | Description                        |
+| Field | Type | Python type | বিবরণ |
 | ------ | -------- | ----------- | ---------------------------------- |
-| `name` | `string` | `str`       | Symbol name at the specified index |
+| `name` | `string` | `str` | নির্দিষ্ট index-এ থাকা symbol-এর নাম |
 
-**Return value:** The method returns `SymbolNameData` object with `name` field containing the symbol name.
-
----
-
-## 🧩 Notes & Tips
-
-* **Automatic reconnection:** Built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Access the value:** The returned object has a `.name` field containing the symbol name string.
-* **Index range:** Valid indices are 0 to `symbols_total() - 1`. Out-of-range indices will raise an error.
-* **Selected vs all:** Use `selected=True` for Market Watch symbols, `selected=False` for all broker symbols.
-* **Order dependency:** Symbol order may change between calls if Market Watch is modified.
-* **Zero-based indexing:** First symbol is at index 0, not 1.
-* **Combine with symbols_total:** Always call `symbols_total()` first to get the valid index range.
+**Return value:** method-টি `SymbolNameData` object ফেরত দেয়। এর `name` field-এ symbol-এর নাম থাকে।
 
 ---
 
-## 🔗 Usage Examples
+## 🧩 নোট ও পরামর্শ
 
-### 1) Get all Market Watch symbols
+* **Automatic reconnection:** সাময়িক gRPC error হলে `execute_with_reconnect` স্বয়ংক্রিয়ভাবে আবার সংযোগ স্থাপন করে।
+* **Default timeout:** `deadline`-এর মান `None` হলে method-টি অনির্দিষ্টকাল অপেক্ষা করবে, অথবা server timeout হওয়া পর্যন্ত।
+* **Value access:** ফেরত আসা object-এর `.name` field-এ symbol-এর নাম string হিসেবে থাকে।
+* **Index-এর সীমা:** বৈধ index হলো 0 থেকে `symbols_total() - 1` পর্যন্ত। এর বাইরের index দিলে error হবে।
+* **নির্বাচিত ও সব symbol:** Market Watch-এর symbol পেতে `selected=True`, আর broker-এর সব symbol পেতে `selected=False` দিন।
+* **ক্রম স্থির নয়:** Market Watch বদলালে একাধিক call-এর মধ্যে symbol-এর ক্রম বদলে যেতে পারে।
+* **Zero-based indexing:** প্রথম symbol-টি index 0-তে থাকে, 1-এ নয়।
+* **`symbols_total()`-এর সঙ্গে ব্যবহার:** বৈধ index-এর সীমা জানতে আগে `symbols_total()` call করুন।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) Market Watch-এর সব symbol পান
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def get_all_market_watch_symbols(account) -> list[str]:
-    """Get list of all symbols in Market Watch"""
+    """Market Watch-এর সব symbol-এর তালিকা পান"""
 
-    # Get total count of Market Watch symbols
+    # Market Watch-এর মোট symbol-এর সংখ্যা পান
     count_data = await account.symbols_total(selected_only=True)
     total = count_data.total
 
-    print(f"Found {total} symbols in Market Watch")
+    print(f"Market Watch-এ {total}টি symbol পাওয়া গেছে")
 
-    # Iterate and collect all symbol names
+    # Iterate করুন এবং সব symbol-এর নাম সংগ্রহ করুন
     symbols = []
     for i in range(total):
         symbol_data = await account.symbol_name(index=i, selected=True)
@@ -138,26 +139,26 @@ async def get_all_market_watch_symbols(account) -> list[str]:
 
     return symbols
 
-# Usage
+# ব্যবহার
 mw_symbols = await get_all_market_watch_symbols(account)
-print(f"Market Watch symbols: {mw_symbols}")
+print(f"Market Watch-এর symbol-সমূহ: {mw_symbols}")
 ```
 
-### 2) Get all available symbols from broker
+### 2) broker-এর উপলব্ধ সব symbol পান
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def get_all_broker_symbols(account) -> list[str]:
-    """Get list of ALL symbols available from broker"""
+    """broker-এর উপলব্ধ সব symbol-এর তালিকা পান"""
 
-    # Get total count of all symbols
+    # সব symbol-এর মোট সংখ্যা পান
     count_data = await account.symbols_total(selected_only=False)
     total = count_data.total
 
-    print(f"Found {total} total symbols from broker")
+    print(f"broker-এর কাছ থেকে মোট {total}টি symbol পাওয়া গেছে")
 
-    # Iterate and collect all symbol names
+    # Iterate করুন এবং সব symbol-এর নাম সংগ্রহ করুন
     symbols = []
     for i in range(total):
         symbol_data = await account.symbol_name(index=i, selected=False)
@@ -165,20 +166,20 @@ async def get_all_broker_symbols(account) -> list[str]:
 
     return symbols
 
-# Usage
+# ব্যবহার
 all_symbols = await get_all_broker_symbols(account)
-print(f"Total symbols available: {len(all_symbols)}")
+print(f"উপলব্ধ মোট symbol: {len(all_symbols)}")
 ```
 
-### 3) Print first 10 Market Watch symbols
+### 3) Market Watch-এর প্রথম 10টি symbol প্রদর্শন করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def print_first_symbols(account, count: int = 10):
-    """Display first N symbols from Market Watch"""
+    """Market Watch-এর প্রথম N-টি symbol প্রদর্শন করুন"""
 
-    print(f"First {count} Market Watch symbols:")
+    print(f"Market Watch-এর প্রথম {count}টি symbol:")
     print("=" * 40)
 
     for i in range(count):
@@ -186,26 +187,26 @@ async def print_first_symbols(account, count: int = 10):
             symbol_data = await account.symbol_name(index=i, selected=True)
             print(f"{i+1:3d}. {symbol_data.name}")
         except Exception as e:
-            print(f"[ERROR] Index {i}: {e}")
+            print(f"[ERROR] সূচক {i}: {e}")
             break
 
-# Usage
+# ব্যবহার
 await print_first_symbols(account, count=10)
 ```
 
-### 4) Find symbols matching pattern
+### 4) নির্দিষ্ট pattern-এর সঙ্গে মিলে যাওয়া symbol খুঁজুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def find_symbols_by_pattern(account, pattern: str, selected_only: bool = True) -> list[str]:
-    """Find symbols matching a text pattern"""
+    """নির্দিষ্ট টেক্সট pattern-এর সঙ্গে মিলে যাওয়া symbol খুঁজুন"""
 
-    # Get total count
+    # মোট সংখ্যা পান
     count_data = await account.symbols_total(selected_only=selected_only)
     total = count_data.total
 
-    # Search for matching symbols
+    # মিলে যাওয়া symbol-গুলো অনুসন্ধান করুন
     matching_symbols = []
     for i in range(total):
         symbol_data = await account.symbol_name(index=i, selected=selected_only)
@@ -215,79 +216,79 @@ async def find_symbols_by_pattern(account, pattern: str, selected_only: bool = T
 
     return matching_symbols
 
-# Usage
+# ব্যবহার
 usd_symbols = await find_symbols_by_pattern(account, "USD")
-print(f"Found {len(usd_symbols)} symbols containing 'USD': {usd_symbols}")
+print(f"{len(usd_symbols)}টি symbol পাওয়া গেছে যেগুলোতে 'USD' রয়েছে: {usd_symbols}")
 ```
 
-### 5) Compare Market Watch vs all available symbols
+### 5) Market Watch-এর সঙ্গে উপলব্ধ সব symbol-এর তুলনা করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def compare_symbol_lists(account):
-    """Compare Market Watch symbols with all available symbols"""
+    """Market Watch-এর symbol-গুলোর সঙ্গে উপলব্ধ সব symbol-এর তুলনা করুন"""
 
-    # Get Market Watch symbols
+    # Market Watch-এর symbol-গুলো পান
     mw_count = await account.symbols_total(selected_only=True)
     mw_total = mw_count.total
 
-    # Get all broker symbols
+    # broker-এর সব symbol পান
     all_count = await account.symbols_total(selected_only=False)
     all_total = all_count.total
 
-    print(f"Symbol Statistics:")
-    print(f"  Market Watch: {mw_total} symbols")
-    print(f"  Available from broker: {all_total} symbols")
-    print(f"  Not in Market Watch: {all_total - mw_total} symbols")
+    print(f"symbol-এর পরিসংখ্যান:")
+    print(f"  Market Watch: {mw_total}টি symbol")
+    print(f"  broker-এর কাছে উপলব্ধ: {all_total}টি symbol")
+    print(f"  Market Watch-এ নেই: {all_total - mw_total}টি symbol")
 
-# Usage
+# ব্যবহার
 await compare_symbol_lists(account)
 ```
 
-### 6) Get symbols with error handling
+### 6) error-handling সহ symbol পান
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def get_symbols_safe(account, selected_only: bool = True) -> list[str]:
-    """Get symbols with robust error handling"""
+    """নির্ভরযোগ্য error-handling সহ symbol পান"""
 
     symbols = []
 
     try:
-        # Get total count
+        # মোট সংখ্যা পান
         count_data = await account.symbols_total(selected_only=selected_only)
         total = count_data.total
 
-        # Iterate with error handling
+        # error-handling সহ iterate করুন
         for i in range(total):
             try:
                 symbol_data = await account.symbol_name(index=i, selected=selected_only)
                 symbols.append(symbol_data.name)
             except Exception as e:
-                print(f"Error getting symbol at index {i}: {e}")
-                # Continue with next symbol
+                print(f"Index {i}-এ symbol পাওয়ার সময় error: {e}")
+                # পরবর্তী symbol দিয়ে চালিয়ে যান
                 continue
 
-        print(f"Successfully retrieved {len(symbols)} out of {total} symbols")
+        print(f"সফলভাবে {len(symbols)}টি symbol পাওয়া গেছে, মোট symbol {total}টি")
 
     except Exception as e:
-        print(f"Error getting symbol count: {e}")
+        print(f"symbol-এর সংখ্যা পাওয়ার সময় error: {e}")
 
     return symbols
 
-# Usage
+# ব্যবহার
 symbols = await get_symbols_safe(account, selected_only=True)
 ```
 
-### 7) Get symbol name with timeout
+### 7) timeout সহ symbol-এর নাম পান
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timedelta, timezone
 
-# Set deadline
+# deadline নির্ধারণ করুন
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
 try:
@@ -296,18 +297,18 @@ try:
         selected=True,
         deadline=deadline
     )
-    print(f"First symbol: {symbol_data.name}")
+    print(f"প্রথম symbol: {symbol_data.name}")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Timeout অথবা error: {e}")
 ```
 
-### 8) Build symbol dictionary with metadata
+### 8) metadata সহ symbol-এর dictionary তৈরি করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def build_symbol_dict(account) -> dict:
-    """Build dictionary mapping indices to symbol info"""
+    """Index-এর সঙ্গে symbol-এর তথ্য mapping করে dictionary তৈরি করুন"""
 
     count_data = await account.symbols_total(selected_only=True)
     total = count_data.total
@@ -318,7 +319,7 @@ async def build_symbol_dict(account) -> dict:
         symbol_data = await account.symbol_name(index=i, selected=True)
         symbol_name = symbol_data.name
 
-        # Get additional info
+        # অতিরিক্ত তথ্য পান
         digits_data = await account.symbol_info_integer(
             symbol=symbol_name,
             property=market_info_pb2.SYMBOL_DIGITS
@@ -332,16 +333,16 @@ async def build_symbol_dict(account) -> dict:
 
     return symbol_dict
 
-# Usage
+# ব্যবহার
 symbols_info = await build_symbol_dict(account)
 for idx, info in symbols_info.items():
-    print(f"{idx}: {info['name']} (digits={info['digits']})")
+    print(f"{idx}: {info['name']} (দশমিক ঘরের সংখ্যা={info['digits']})")
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbols_total](./symbols_total.md) - Get total symbol count (use before calling symbol_name)
-* [symbol_exist](./symbol_exist.md) - Check if specific symbol exists
-* [symbol_select](./symbol_select.md) - Add/remove symbols from Market Watch
+* [symbols_total](./symbols_total.md) - symbol-এর মোট সংখ্যা পান (symbol_name কল করার আগে ব্যবহার করুন)
+* [symbol_exist](./symbol_exist.md) - নির্দিষ্ট symbol বিদ্যমান কি না পরীক্ষা করুন
+* [symbol_select](./symbol_select.md) - Market Watch-এ symbol যোগ করুন অথবা সরান

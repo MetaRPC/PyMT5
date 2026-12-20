@@ -1,22 +1,22 @@
-## symbol_info_margin_rate — How it works
+## symbol_info_margin_rate — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example demonstrates how to retrieve **margin requirements for a trading symbol** depending on trade direction using the low-level asynchronous method `symbol_info_margin_rate()`.
+এই উদাহরণে low-level asynchronous method `symbol_info_margin_rate()` দিয়ে trade-এর দিক অনুযায়ী **trading symbol-এর margin requirement** কীভাবে পাওয়া যায়, তা দেখানো হয়েছে।
 
-Unlike symbol parameters that don't depend on direction (digits, spread, swap, etc.), margin requirements can **differ for BUY and SELL**.
+দিকের ওপর নির্ভর করে না এমন symbol parameter (digits, spread, swap ইত্যাদি) থেকে আলাদা, margin requirement **BUY ও SELL-এর ক্ষেত্রে ভিন্ন হতে পারে**।
 
-The method is used when you need to understand:
+নিচের বিষয়গুলো জানতে এই method কাজে লাগে:
 
-* How much margin is required to open a position
-* Whether conditions are the same for buying and selling
-* How account type or instrument affects margin calculations
+* position খুলতে কত margin দরকার;
+* BUY ও SELL-এর শর্ত একই কি না;
+* account type বা instrument margin calculation-এ কী প্রভাব ফেলে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_info_margin_rate(
@@ -27,50 +27,50 @@ async def symbol_info_margin_rate(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — trading symbol name (e.g., `"XAUUSD"`)
-* `order_type` specifies trade direction (`BUY`, `SELL`, etc.)
-* `deadline` and `cancellation_event` control execution time
-* The method returns an object with margin coefficients
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `symbol` — trading symbol-এর নাম (যেমন `"XAUUSD"`)।
+* `order_type` দিয়ে trade-এর দিক (`BUY`, `SELL` ইত্যাদি) নির্দিষ্ট হয়।
+* `deadline` ও `cancellation_event` call-এর সময়সীমা ও বাতিলকরণ নিয়ন্ত্রণ করে।
+* method-টি margin coefficient-সহ object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Comparing Margin for BUY and SELL
+## 🧩 কোডের উদাহরণ — BUY ও SELL-এর margin তুলনা
 
 ```python
-# Get BUY margin rates
+# BUY-এর margin rate নিন
 buy_rates = await account.symbol_info_margin_rate(
     symbol="XAUUSD",
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-# Get SELL margin rates
+# SELL-এর margin rate নিন
 sell_rates = await account.symbol_info_margin_rate(
     symbol="XAUUSD",
     order_type=market_info_pb2.ORDER_TYPE_SELL
 )
 
-print(f"XAUUSD Margin Rates:")
-print(f"  BUY  - Initial: {buy_rates.initial_margin_rate}, Maintenance: {buy_rates.maintenance_margin_rate}")
-print(f"  SELL - Initial: {sell_rates.initial_margin_rate}, Maintenance: {sell_rates.maintenance_margin_rate}")
+print(f"XAUUSD margin rate:")
+print(f"  BUY - প্রাথমিক: {buy_rates.initial_margin_rate}, maintenance: {buy_rates.maintenance_margin_rate}")
+print(f"  SELL - প্রাথমিক: {sell_rates.initial_margin_rate}, maintenance: {sell_rates.maintenance_margin_rate}")
 
 if buy_rates.initial_margin_rate == sell_rates.initial_margin_rate:
-    print("  Same margin rates for both directions (hedge account)")
+    print("  দুই দিকের margin rate একই (hedge account)")
 else:
-    print("  Different margin rates (check account type)")
+    print("  margin rate আলাদা (account type পরীক্ষা করুন)")
 ```
 
-In this example, the method is called twice for the same symbol but with different trade directions.
+এই উদাহরণে একই symbol-এর জন্য method-টি দুইবার call করা হয়েছে, তবে trade-এর দিক আলাদা।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Requesting Margin Parameters for BUY
+### 1️⃣ BUY-এর margin parameter চাওয়া
 
 ```python
 buy_rates = await account.symbol_info_margin_rate(
@@ -79,17 +79,17 @@ buy_rates = await account.symbol_info_margin_rate(
 )
 ```
 
-At this step:
+এই ধাপে:
 
-* One asynchronous call is executed
-* Symbol name and BUY order type are passed to the terminal
-* An object with margin parameters for buying is returned
+* একটি asynchronous call করা হয়।
+* symbol-এর নাম ও BUY order type terminal-এ পাঠানো হয়।
+* BUY-এর margin parameter-সহ object ফেরত আসে।
 
-The returned object contains coefficients that the terminal uses when calculating margin for a BUY position.
+ফেরত আসা object-এ সেই coefficient থাকে, যা terminal BUY position-এর margin হিসাব করতে ব্যবহার করে।
 
 ---
 
-### 2️⃣ Requesting Margin Parameters for SELL
+### 2️⃣ SELL-এর margin parameter চাওয়া
 
 ```python
 sell_rates = await account.symbol_info_margin_rate(
@@ -98,87 +98,87 @@ sell_rates = await account.symbol_info_margin_rate(
 )
 ```
 
-The method is called again:
+method-টি আবার call করা হয়:
 
-* Same symbol
-* Same method
-* Different trade direction
+* একই symbol;
+* একই method;
+* trade-এর দিক আলাদা।
 
-The result is a second object with margin parameters — now for a SELL position.
+এবার SELL position-এর margin parameter-সহ দ্বিতীয় object ফেরত আসে।
 
-Each call:
+প্রতিটি call:
 
-* Is independent
-* Is executed with a separate request
-* Returns data only for the specified direction
+* আলাদাভাবে সম্পন্ন হয়;
+* আলাদা request পাঠায়;
+* শুধু নির্দিষ্ট দিকের data ফেরত দেয়।
 
 ---
 
-### 3️⃣ Working with Retrieved Data
+### 3️⃣ পাওয়া data নিয়ে কাজ
 
 ```python
 buy_rates.initial_margin_rate
 buy_rates.maintenance_margin_rate
 ```
 
-Both objects (`buy_rates` and `sell_rates`) contain the same fields:
+দুটি object-এই (`buy_rates` ও `sell_rates`) একই field থাকে:
 
-* `initial_margin_rate` — initial margin coefficient
-* `maintenance_margin_rate` — maintenance margin coefficient
+* `initial_margin_rate` — প্রাথমিক margin coefficient;
+* `maintenance_margin_rate` — maintenance margin coefficient।
 
-These are numeric values that can be:
+এগুলো numeric value; এগুলো:
 
-* Compared
-* Logged
-* Used in your own calculations
+* তুলনা করা যায়;
+* log-এ লেখা যায়;
+* নিজের calculation-এ ব্যবহার করা যায়।
 
 ---
 
-### 4️⃣ Comparing Margin Requirements
+### 4️⃣ Margin requirement তুলনা
 
 ```python
 if buy_rates.initial_margin_rate == sell_rates.initial_margin_rate:
 ```
 
-Application logic begins.
+এখান থেকে application logic শুরু হয়।
 
-In the example, the **initial margin** for BUY and SELL is compared:
+উদাহরণে BUY ও SELL-এর **initial margin** তুলনা করা হয়েছে:
 
-* If values are equal — margin conditions are symmetric
-* If they differ — requirements depend on trade direction
+* value সমান হলে margin condition দুই দিকেই একই;
+* value আলাদা হলে requirement trade-এর দিকের ওপর নির্ভরশীল।
 
-This comparison is not part of the API — it's a user code decision.
+এই তুলনা API-এর কাজ নয়—এটি user code-এর সিদ্ধান্ত।
 
 ---
 
-### 5️⃣ Interpreting Results
+### 5️⃣ ফলাফলের অর্থ বোঝা
 
 ```python
-print("Same margin rates for both directions (hedge account)")
+print("দুই দিকের margin rate একই (hedge account)")
 ```
 
-When values match, you can usually conclude that:
+value-গুলো মিলে গেলে সাধারণত বোঝা যায়:
 
-* The account operates in hedge mode
-* Margin requirements are the same for BUY and SELL
+* account hedge mode-এ চলছে;
+* BUY ও SELL-এর margin requirement একই।
 
 ---
 
 ```python
-print("Different margin rates (check account type)")
+print("margin rate আলাদা (account type পরীক্ষা করুন)")
 ```
 
-If values differ:
+value-গুলো আলাদা হলে:
 
-* Margin depends on position direction
-* This may be related to account type or instrument
+* margin position-এর দিকের ওপর নির্ভর করে;
+* এর কারণ account type বা instrument হতে পারে।
 
-The code makes no assumptions, only records the fact of difference.
+code কোনো অনুমান করে না; শুধু পার্থক্যটি নথিবদ্ধ করে।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-In this example, `symbol_info_margin_rate()` is used to retrieve and compare margin requirements for one symbol across different trade directions.
+এই উদাহরণে একটি symbol-এর বিভিন্ন trade direction-এর margin requirement পেতে ও তুলনা করতে `symbol_info_margin_rate()` ব্যবহার করা হয়েছে।
 
-The method returns margin coefficients for the specified symbol and order type, and all analysis and interpretation logic remains on the calling code side.
+method-টি নির্দিষ্ট symbol ও order type-এর margin coefficient ফেরত দেয়; বিশ্লেষণ ও ব্যাখ্যার সব logic call করা code-এই থাকে।

@@ -2,7 +2,7 @@
 
 > **الطلب:** استرجاع قيمة خاصية من نوع عدد صحيح لرمز معين.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_info_integer(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`
@@ -204,7 +204,7 @@ print(f"المنازل العشرية: {digits_data.value}")
 
 # التحقق من السبريد
 spread_data = await account.symbol_info_integer("EURUSD", market_info_pb2.SYMBOL_SPREAD)
-print(f"Spread: {spread_data.value} points")
+print(f"Spread: {spread_data.value} نقطة")
 ```
 
 ---
@@ -235,12 +235,12 @@ result = await account.symbol_info_integer(
 )
 print(f"المنازل العشرية: {result.value}")  # Output: Digits: 5
 
-# Get spread in points
+# جلب قيمة Spread بالنقاط
 spread_result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_SPREAD
 )
-print(f"Spread: {spread_result.value} points")  # Output: Spread: 10 points
+print(f"Spread: {spread_result.value} نقطة")  # Output: Spread: 10 points
 ```
 
 ### 2) التحقق مما إذا كان الرمز محددًا في Market Watch
@@ -318,8 +318,8 @@ result = await account.symbol_info_integer(
 )
 
 stops_level = result.value
-print(f"الحد الأدنى لمستوى الإيقاف: {stops_level} points")
-print(f"يجب أن يبعد SL/TP مسافة {stops_level} points على الأقل عن السعر الحالي")
+print(f"الحد الأدنى لمستوى الإيقاف: {stops_level} نقطة")
+print(f"يجب أن يبعد SL/TP مسافة {stops_level} نقطة على الأقل عن السعر الحالي")
 ```
 
 ### 6) الحصول على مستوى التجميد
@@ -334,8 +334,8 @@ result = await account.symbol_info_integer(
 
 freeze_level = result.value
 if freeze_level > 0:
-    print(f"مستوى التجميد: {freeze_level} points")
-    print(f"لا يمكن تعديل الأوامر عندما يكون السعر ضمن {freeze_level} points")
+    print(f"مستوى التجميد: {freeze_level} نقطة")
+    print(f"لا يمكن تعديل الأوامر عندما يكون السعر ضمن {freeze_level} نقطة")
 else:
     print("لم يُحدد مستوى تجميد")
 ```
@@ -353,7 +353,7 @@ result = await account.symbol_info_integer(
 # ORDER_MODE حقل أعلام بتّي
 order_flags = result.value
 
-# Check specific order types (example flag values)
+# التحقق من أنواع أوامر محددة (أمثلة على قيم الأعلام)
 if order_flags & 1:
     print("أوامر Market مسموحة")
 if order_flags & 2:

@@ -1,19 +1,19 @@
-# Get Market Depth Data
+# Market Depth ডেটা পাওয়া
 
-> **Request:** Retrieve current Depth of Market (order book) data for a subscribed symbol.
+> **Request:** সাবস্ক্রাইব করা একটি সিম্বলের বর্তমান Depth of Market (order book) ডেটা পাওয়া।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Python API:** `MT5Account.market_book_get(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
-* **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `MarketBookGet` (defined in `mt5-term-api-market-info.proto`)
-* **Enums in this method:** 1 enum with 4 constants (1 output)
+* **Python API:** `MT5Account.market_book_get(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
+* **gRPC সার্ভিস:** `mt5_term_api.MarketInfo`
+* **Proto ডেফিনিশন:** `MarketBookGet` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
+* **এই মেথডের enum:** 1টি enum এবং 4টি constant (1টি আউটপুট)
 
 ### RPC
 
-* **Service:** `mt5_term_api.MarketInfo`
-* **Method:** `MarketBookGet(MarketBookGetRequest) -> MarketBookGetReply`
-* **Low-level client (generated):** `MarketInfoStub.MarketBookGet(request, metadata)`
+* **সার্ভিস:** `mt5_term_api.MarketInfo`
+* **মেথড:** `MarketBookGet(MarketBookGetRequest) -> MarketBookGetReply`
+* **নিম্ন-স্তরের ক্লায়েন্ট (জেনারেট করা):** `MarketInfoStub.MarketBookGet(request, metadata)`
 
 ```python
 from MetaRpcMT5 import MT5Account
@@ -28,122 +28,124 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ) -> market_info_pb2.MarketBookGetData:
         """
-        Gets the current Depth of Market (DOM) data for a symbol.
+        একটি সিম্বলের বর্তমান Depth of Market (DOM) ডেটা পায়।
 
-        Returns:
-            MarketBookGetData: A list of book entries for the symbol's DOM.
+        ফেরত দেয়:
+            MarketBookGetData: সিম্বলের DOM-এর order book এন্ট্রির তালিকা।
         """
 ```
 
-**Request message:**
+**Request মেসেজ:**
 
 ```protobuf
 MarketBookGetRequest {
-  string symbol = 1;  // Symbol name
+  string symbol = 1;  // সিম্বলের নাম
 }
 ```
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter            | Type                           | Description                                   |
+| প্যারামিটার | টাইপ | বিবরণ |
 | -------------------- | ------------------------------ | --------------------------------------------- |
-| `symbol`             | `str`                          | Symbol name (e.g., "EURUSD")                  |
-| `deadline`           | `Optional[datetime]`           | Deadline for the operation (optional)         |
-| `cancellation_event` | `Optional[asyncio.Event]`      | Event to cancel the request (optional)        |
+| `symbol` | `str` | সিম্বলের নাম (যেমন, "EURUSD") |
+| `deadline` | `Optional[datetime]` | অপারেশনের সময়সীমা (ঐচ্ছিক) |
+| `cancellation_event` | `Optional[asyncio.Event]` | request বাতিল করার জন্য ইভেন্ট (ঐচ্ছিক) |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-Returns `MarketBookGetData` object.
+`MarketBookGetData` অবজেক্ট ফেরত দেয়।
 
-**MarketBookGetData fields:**
+**MarketBookGetData-এর ফিল্ডসমূহ:**
 
-| Field                  | Type                     | Description                          |
+| ফিল্ড | টাইপ | বিবরণ |
 | ---------------------- | ------------------------ | ------------------------------------ |
-| `mql_book_infos`       | `list[MrpcMqlBookInfo]`  | List of order book entries           |
+| `mql_book_infos` | `list[MrpcMqlBookInfo]` | order book এন্ট্রির তালিকা |
 
-**MrpcMqlBookInfo fields:**
+**MrpcMqlBookInfo-এর ফিল্ডসমূহ:**
 
-| Field                  | Type      | Description                          |
+| ফিল্ড | টাইপ | বিবরণ |
 | ---------------------- | --------- | ------------------------------------ |
-| `type`                 | `BookType` | Order type (enum)                   |
-| `price`                | `double`  | Price level                          |
-| `volume`               | `int64`   | Volume in lots (legacy)              |
-| `volume_real`          | `double`  | Real volume in lots                  |
+| `type` | `BookType` | অর্ডারের ধরন (enum) |
+| `price` | `double` | মূল্যের লেভেল |
+| `volume` | `int64` | লটে ভলিউম (legacy) |
+| `volume_real` | `double` | লটে প্রকৃত ভলিউম |
 
 ---
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum (proto থেকে)
 
 ### `BookType`
 
-Used in `MrpcMqlBookInfo` to indicate order book entry type.
+order book এন্ট্রির ধরন নির্দেশ করতে `MrpcMqlBookInfo`-তে ব্যবহৃত হয়।
 
-| Constant Name           | Value | Description                          |
+| Constant-এর নাম | মান | বিবরণ |
 | ----------------------- | ----- | ------------------------------------ |
-| `BOOK_TYPE_SELL`        | 0     | Sell order                           |
-| `BOOK_TYPE_BUY`         | 1     | Buy order                            |
-| `BOOK_TYPE_SELL_MARKET` | 2     | Sell order at market price           |
-| `BOOK_TYPE_BUY_MARKET`  | 3     | Buy order at market price            |
+| `BOOK_TYPE_SELL` | 0 | SELL অর্ডার |
+| `BOOK_TYPE_BUY` | 1 | BUY অর্ডার |
+| `BOOK_TYPE_SELL_MARKET` | 2 | মার্কেট মূল্যে SELL অর্ডার |
+| `BOOK_TYPE_BUY_MARKET` | 3 | মার্কেট মূল্যে BUY অর্ডার |
 
-**Usage:**
+**ব্যবহার:**
+
 ```python
 from MetaRpcMT5 import mt5_term_api_market_info_pb2 as market_pb2
 
-# Access enum values
+# enum-এর মান অ্যাক্সেস করুন
 market_pb2.BOOK_TYPE_SELL        # = 0
 market_pb2.BOOK_TYPE_BUY         # = 1
 ```
 
 ---
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Retrieves current Level 2 market data (order book) for a symbol.
-* **Why you need it.** Analyze market depth, bid/ask liquidity, and order flow.
-* **Subscription required.** Must call `market_book_add` first.
-
----
-
-## 🎯 Purpose
-
-Use it to:
-
-* Get current DOM snapshot
-* Analyze bid/ask liquidity levels
-* Monitor order book depth
-* Identify support/resistance zones
-* Calculate volume at price levels
-* Detect large orders (iceberg detection)
-* Market microstructure analysis
+* **এটি কী।** একটি সিম্বলের বর্তমান Level 2 মার্কেট ডেটা (order book) পায়।
+* **কেন এটি প্রয়োজন।** Market Depth, Bid/Ask liquidity এবং order flow বিশ্লেষণ করার জন্য।
+* **সাবস্ক্রিপশন আবশ্যক।** প্রথমে অবশ্যই `market_book_add` কল করতে হবে।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**[MarketBookGet - How it works](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_get_HOW.md)**
+এটি ব্যবহার করুন:
 
----
-
-## 🧩 Notes & Tips
-
-* **Automatic reconnection:** All `MT5Account` methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Subscription required:** Must call `market_book_add` before this method.
-* **Empty data:** Returns empty list if no DOM data available.
-* **Broker support:** Not all brokers provide DOM data.
-* **Real-time snapshot:** Returns current state at the time of request.
-* **Volume fields:** Use `volume_real` (double) instead of `volume` (int64).
-* **Price levels:** Sorted by price (best bid/ask first).
+* DOM-এর বর্তমান snapshot পেতে
+* Bid/Ask liquidity লেভেল বিশ্লেষণ করতে
+* order book-এর গভীরতা পর্যবেক্ষণ করতে
+* support/resistance জোন শনাক্ত করতে
+* বিভিন্ন মূল্যের লেভেলে ভলিউম গণনা করতে
+* বড় অর্ডার শনাক্ত করতে (iceberg detection)
+* মার্কেটের microstructure বিশ্লেষণ করতে
 
 ---
 
-## 🔗 Usage Examples
+## 📚 টিউটোরিয়াল
 
-### 1) Get current DOM data
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**[MarketBookGet - এটি কীভাবে কাজ করে](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_get_HOW.md)**
+
+---
+
+## 🧩 নোট ও পরামর্শ
+
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` মেথডে সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+* **সাবস্ক্রিপশন আবশ্যক:** এই মেথডের আগে অবশ্যই `market_book_add` কল করতে হবে।
+* **খালি ডেটা:** কোনো DOM ডেটা উপলব্ধ না থাকলে খালি তালিকা ফেরত দেয়।
+* **ব্রোকারের সাপোর্ট:** সব ব্রোকার DOM ডেটা প্রদান করে না।
+* **Real-time snapshot:** request করার সময়কার বর্তমান state ফেরত দেয়।
+* **ভলিউমের ফিল্ড:** `volume` (int64)-এর পরিবর্তে `volume_real` (double) ব্যবহার করুন।
+* **মূল্যের লেভেল:** মূল্য অনুযায়ী সাজানো থাকে (সেরা Bid/Ask প্রথমে)।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) বর্তমান DOM ডেটা পান
 
 ```python
 import asyncio
@@ -162,19 +164,19 @@ async def get_dom():
     )
 
     try:
-        # First, subscribe to DOM
+        # প্রথমে DOM-এ সাবস্ক্রাইব করুন
         await account.market_book_add("EURUSD")
 
-        # Get DOM data
+        # DOM ডেটা পান
         dom_data = await account.market_book_get("EURUSD")
 
-        print(f"[DOM] EURUSD Market Depth:")
-        print(f"Total levels: {len(dom_data.mql_book_infos)}\n")
+        print(f"[DOM] EURUSD-এর Market Depth:")
+        print(f"মোট লেভেল: {len(dom_data.mql_book_infos)}\n")
 
-        print(f"{'Type':<10} {'Price':<15} {'Volume':<15}")
+        print(f"{'ধরন':<10} {'দাম':<15} {'পরিমাণ':<15}")
         print("-" * 45)
 
-        for entry in dom_data.mql_book_infos[:10]:  # Show first 10 levels
+        for entry in dom_data.mql_book_infos[:10]:  # প্রথম 10টি লেভেল দেখান
             entry_type = "SELL" if entry.type in [0, 2] else "BUY"
             print(f"{entry_type:<10} {entry.price:<15.5f} {entry.volume_real:<15.2f}")
 
@@ -184,7 +186,7 @@ async def get_dom():
 asyncio.run(get_dom())
 ```
 
-### 2) Analyze bid/ask spread
+### 2) Bid/Ask Spread বিশ্লেষণ করুন
 
 ```python
 import asyncio
@@ -205,15 +207,15 @@ async def analyze_spread():
     try:
         symbol = "EURUSD"
 
-        # Subscribe and get DOM
+        # সাবস্ক্রাইব করুন এবং DOM ডেটা পান
         await account.market_book_add(symbol)
         dom_data = await account.market_book_get(symbol)
 
         if not dom_data.mql_book_infos:
-            print(f"[WARNING] No DOM data available for {symbol}")
+            print(f"[WARNING] কোনো DOM ডেটা উপলব্ধ নেই {symbol}-এর জন্য")
             return
 
-        # Separate buy and sell orders
+        # BUY এবং SELL অর্ডার আলাদা করুন
         sell_orders = [e for e in dom_data.mql_book_infos if e.type in [0, 2]]
         buy_orders = [e for e in dom_data.mql_book_infos if e.type in [1, 3]]
 
@@ -225,8 +227,8 @@ async def analyze_spread():
             spread_pips = spread / 0.0001
 
             print(f"[SPREAD ANALYSIS] {symbol}")
-            print(f"  Best Bid: {best_bid.price:.5f} (Volume: {best_bid.volume_real:.2f})")
-            print(f"  Best Ask: {best_ask.price:.5f} (Volume: {best_ask.volume_real:.2f})")
+            print(f"  সেরা Bid: {best_bid.price:.5f} (ভলিউম: {best_bid.volume_real:.2f})")
+            print(f"  সেরা Ask: {best_ask.price:.5f} (ভলিউম: {best_ask.volume_real:.2f})")
             print(f"  Spread: {spread:.5f} ({spread_pips:.1f} pips)")
 
     finally:
@@ -235,7 +237,7 @@ async def analyze_spread():
 asyncio.run(analyze_spread())
 ```
 
-### 3) Calculate total liquidity
+### 3) মোট liquidity গণনা করুন
 
 ```python
 import asyncio
@@ -259,16 +261,16 @@ async def calculate_liquidity():
         await account.market_book_add(symbol)
         dom_data = await account.market_book_get(symbol)
 
-        # Calculate total volume by side
+        # প্রতিটি দিকের মোট ভলিউম গণনা করুন
         sell_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2])
         buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
         total_volume = sell_volume + buy_volume
 
         print(f"[LIQUIDITY] {symbol}")
-        print(f"  Total DOM levels: {len(dom_data.mql_book_infos)}")
-        print(f"  BUY side volume: {buy_volume:.2f} lots")
-        print(f"  SELL side volume: {sell_volume:.2f} lots")
-        print(f"  Total volume: {total_volume:.2f} lots")
+        print(f"  মোট DOM লেভেল: {len(dom_data.mql_book_infos)}")
+        print(f"  BUY দিকের ভলিউম: {buy_volume:.2f} লট")
+        print(f"  SELL দিকের ভলিউম: {sell_volume:.2f} লট")
+        print(f"  মোট ভলিউম: {total_volume:.2f} লট")
 
         if total_volume > 0:
             buy_percent = (buy_volume / total_volume) * 100
@@ -276,11 +278,11 @@ async def calculate_liquidity():
             print(f"\n  BUY: {buy_percent:.1f}% | SELL: {sell_percent:.1f}%")
 
             if buy_percent > 60:
-                print("  [SIGNAL] Strong BUY side liquidity")
+                print("  [SIGNAL] BUY দিকে শক্তিশালী liquidity")
             elif sell_percent > 60:
-                print("  [SIGNAL] Strong SELL side liquidity")
+                print("  [SIGNAL] SELL দিকে শক্তিশালী liquidity")
             else:
-                print("  [SIGNAL] Balanced liquidity")
+                print("  [SIGNAL] ভারসাম্যপূর্ণ liquidity")
 
     finally:
         await account.channel.close()
@@ -288,7 +290,7 @@ async def calculate_liquidity():
 asyncio.run(calculate_liquidity())
 ```
 
-### 4) Find support/resistance levels
+### 4) Support/Resistance লেভেল খুঁজুন
 
 ```python
 import asyncio
@@ -312,18 +314,18 @@ async def find_key_levels():
         await account.market_book_add(symbol)
         dom_data = await account.market_book_get(symbol)
 
-        # Find top 5 volume levels
+        # সর্বোচ্চ ভলিউমের 5টি লেভেল খুঁজুন
         sorted_levels = sorted(dom_data.mql_book_infos, key=lambda x: x.volume_real, reverse=True)
 
-        print(f"[KEY LEVELS] {symbol} - Highest Volume Levels:\n")
-        print(f"{'Rank':<6} {'Type':<10} {'Price':<15} {'Volume':<15}")
+        print(f"[KEY LEVELS] {symbol} - সর্বোচ্চ ভলিউমের লেভেল:\n")
+        print(f"{'Rank':<6} {'ধরন':<10} {'দাম':<15} {'পরিমাণ':<15}")
         print("-" * 50)
 
         for i, entry in enumerate(sorted_levels[:5], 1):
             entry_type = "SELL" if entry.type in [0, 2] else "BUY"
             print(f"{i:<6} {entry_type:<10} {entry.price:<15.5f} {entry.volume_real:<15.2f}")
 
-        print("\n[NOTE] Large volume clusters may act as support/resistance")
+        print("\n[NOTE] বড় ভলিউমের cluster-গুলো support/resistance হিসেবে কাজ করতে পারে")
 
     finally:
         await account.channel.close()
@@ -331,14 +333,14 @@ async def find_key_levels():
 asyncio.run(find_key_levels())
 ```
 
-### 5) Monitor DOM imbalance
+### 5) DOM-এর ভারসাম্যহীনতা পর্যবেক্ষণ করুন
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 
 async def monitor_imbalance(duration: int = 30):
-    """Monitor DOM imbalance for specified duration"""
+    """নির্দিষ্ট সময়ের জন্য DOM-এর ভারসাম্যহীনতা পর্যবেক্ষণ করুন"""
     account = MT5Account(
         user=12345,
         password="password",
@@ -354,39 +356,39 @@ async def monitor_imbalance(duration: int = 30):
         symbol = "EURUSD"
 
         await account.market_book_add(symbol)
-        print(f"[MONITORING] {symbol} DOM imbalance for {duration} seconds\n")
+        print(f"[MONITORING] {symbol} DOM-এর ভারসাম্যহীনতা {duration} সেকেন্ড ধরে পর্যবেক্ষণ করা হচ্ছে\n")
 
         start_time = asyncio.get_event_loop().time()
 
         while (asyncio.get_event_loop().time() - start_time) < duration:
             dom_data = await account.market_book_get(symbol)
 
-            # Calculate imbalance
+            # ভারসাম্যহীনতা গণনা করুন
             sell_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2])
             buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
             if sell_volume + buy_volume > 0:
                 imbalance = ((buy_volume - sell_volume) / (buy_volume + sell_volume)) * 100
 
-                # Clear screen
+                # স্ক্রিন পরিষ্কার করুন
                 print("\033[2J\033[H")
 
-                print(f"=== {symbol} DOM Imbalance ===\n")
-                print(f"BUY:  {buy_volume:>8.2f} lots")
-                print(f"SELL: {sell_volume:>8.2f} lots")
-                print(f"\nImbalance: {imbalance:+.2f}%")
+                print(f"=== {symbol} DOM-এর ভারসাম্যহীনতা ===\n")
+                print(f"BUY:  {buy_volume:>8.2f} লট")
+                print(f"SELL: {sell_volume:>8.2f} লট")
+                print(f"\nভারসাম্যহীনতা: {imbalance:+.2f}%")
 
                 if imbalance > 20:
-                    print("\n[SIGNAL] Strong BUY pressure")
+                    print("\n[SIGNAL] শক্তিশালী BUY চাপ")
                 elif imbalance < -20:
-                    print("\n[SIGNAL] Strong SELL pressure")
+                    print("\n[SIGNAL] শক্তিশালী SELL চাপ")
                 else:
-                    print("\n[SIGNAL] Balanced market")
+                    print("\n[SIGNAL] ভারসাম্যপূর্ণ মার্কেট")
 
             await asyncio.sleep(1)
 
         await account.market_book_release(symbol)
-        print(f"\n[STOPPED] Monitoring ended")
+        print(f"\n[STOPPED] পর্যবেক্ষণ শেষ হয়েছে")
 
     finally:
         await account.channel.close()
@@ -394,7 +396,7 @@ async def monitor_imbalance(duration: int = 30):
 asyncio.run(monitor_imbalance(duration=30))
 ```
 
-### 6) Volume at Price (VAP) analysis
+### 6) Volume at Price (VAP) বিশ্লেষণ
 
 ```python
 import asyncio
@@ -419,7 +421,7 @@ async def volume_at_price():
         await account.market_book_add(symbol)
         dom_data = await account.market_book_get(symbol)
 
-        # Group volume by price bins (e.g., 5 pip ranges)
+        # মূল্যের ব্যবধান অনুযায়ী ভলিউম গ্রুপ করুন (যেমন, 5 pip-এর ব্যবধান)
         pip_range = 5
         pip_size = 0.0001
         bin_size = pip_range * pip_size
@@ -427,23 +429,23 @@ async def volume_at_price():
         volume_bins = defaultdict(float)
 
         for entry in dom_data.mql_book_infos:
-            # Round price to nearest bin
+            # মূল্যকে নিকটতম bin-এ round করুন
             bin_price = round(entry.price / bin_size) * bin_size
             volume_bins[bin_price] += entry.volume_real
 
-        # Sort by price
+        # মূল্য অনুযায়ী sort করুন
         sorted_bins = sorted(volume_bins.items(), key=lambda x: x[0])
 
-        print(f"[VOLUME AT PRICE] {symbol} ({pip_range} pip bins)\n")
+        print(f"[VOLUME AT PRICE] {symbol} ({pip_range} pip-এর bin)\n")
         print(f"{'Price Range':<20} {'Volume':<15} {'Bar':<30}")
         print("-" * 70)
 
         max_volume = max(volume_bins.values()) if volume_bins else 1
 
-        for price, volume in sorted_bins[:15]:  # Show top 15 bins
+        for price, volume in sorted_bins[:15]:  # শীর্ষ 15টি bin দেখান
             bar_length = int((volume / max_volume) * 30)
             bar = "#" * bar_length
-            print(f"{price:.5f}-{price+bin_size:.5f}  {volume:>8.2f} lots  {bar}")
+            print(f"{price:.5f}-{price+bin_size:.5f}  {volume:>8.2f} লট  {bar}")
 
     finally:
         await account.channel.close()
@@ -453,8 +455,8 @@ asyncio.run(volume_at_price())
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [MarketBookAdd](./market_book_add.md) - Subscribe to DOM updates
-* [MarketBookRelease](./market_book_release.md) - Unsubscribe from DOM
-* [SymbolInfoTick](../2.%20Symbol_Information/symbol_info_tick.md) - Get current tick prices
+* [MarketBookAdd](./market_book_add.md) - DOM আপডেটে সাবস্ক্রাইব করুন
+* [MarketBookRelease](./market_book_release.md) - DOM-এর সাবস্ক্রিপশন বাতিল করুন
+* [SymbolInfoTick](../2.%20Symbol_Information/symbol_info_tick.md) - বর্তমান Tick মূল্য পান

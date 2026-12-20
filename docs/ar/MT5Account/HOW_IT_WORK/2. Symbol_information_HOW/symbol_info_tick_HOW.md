@@ -23,7 +23,7 @@ async def symbol_info_tick(
 النقاط الأساسية:
 
 * الطريقة غير متزامنة وتُستدعى باستخدام `await`
-* `symbol` — trading symbol name
+* `symbol` — اسم الرمز المستخدم في التداول
 * تعيد الطريقة كائنًا يحتوي على أحدث تيك معروف
 * لا تتحقق الطريقة من صحة البيانات
 
@@ -123,7 +123,7 @@ if tick.time_utc > 0:
 يُقارن وقت التيك بالوقت الحالي:
 
 * `tick.time_utc` — طابع زمني بنظام Unix
-* tick age is calculated in ثانية
+* يُحسب عمر tick بالثواني
 
 ---
 
@@ -133,7 +133,7 @@ if age > 10:
 
 يستخدم المثال قاعدة مخصصة:
 
-* a tick older than 10 ثانية is considered unsuitable for trading
+* يُعد tick الذي يتجاوز عمره 10 ثوانٍ غير مناسب للتداول
 
 هذه ليست قاعدة في API، بل قرار ضمن كود التطبيق.
 
@@ -184,6 +184,6 @@ except Exception:
 
 يوضح هذا المثال النمط الأساسي للعمل مع API منخفضة المستوى:
 
-> **low-level data → custom validation → trading decision**
+> **بيانات low-level → تحقق مخصص → قرار التداول**
 
 توفر `symbol_info_tick()` بيانات السوق الخام، بينما تبقى مسؤولية تفسيرها والتحقق منها بالكامل على المستخدم.

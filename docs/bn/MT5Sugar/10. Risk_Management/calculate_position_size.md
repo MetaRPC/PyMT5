@@ -1,16 +1,16 @@
-# Calculate Position Size (`calculate_position_size`)
+# হিসাব করুন Position Size (`calculate_position_size`)
 
-> **Sugar method:** Calculates optimal position size based on account risk percentage and stop loss.
+> **Sugar method:** account-এর risk percentage ও stop loss অনুযায়ী উপযুক্ত position size হিসাব করে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.calculate_position_size(symbol, risk_percent, sl_pips)`
-* **Returns:** Position size in lots (float)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** lot-এ position size (float)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def calculate_position_size(
@@ -23,51 +23,51 @@ async def calculate_position_size(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
-| `risk_percent` | `float` | Yes | - | Risk as percentage of balance (e.g., 2.0 for 2%) |
-| `sl_pips` | `float` | Yes | - | Stop Loss distance in pips |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol (e.g., "EURUSD") |
+| `risk_percent` | `float` | হ্যাঁ | - | balance-এর তুলনায় risk-এর হার (যেমন 2% বোঝাতে 2.0) |
+| `sl_pips` | `float` | হ্যাঁ | - | Stop Loss-এর দূরত্ব pips-এ |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `float` | Optimal position size in lots, adjusted to symbol constraints |
+| `float` | symbol-এর সীমা অনুযায়ী সমন্বিত উপযুক্ত position size, lot-এ |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Calculates position size based on fixed risk percentage
-- Uses standard forex risk management formula
-- Automatically adjusts to symbol volume constraints
-- Returns volume ready to use in orders
+- নির্দিষ্ট risk percentage অনুযায়ী position size হিসাব করে
+- প্রচলিত forex risk management formula ব্যবহার করে
+- symbol-এর volume সীমা অনুযায়ী স্বয়ংক্রিয়ভাবে সমন্বয় করে
+- order-এ ব্যবহারের উপযোগী volume ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
 - Formula: `volume = (balance × risk% / 100) / (sl_pips × pip_value)`
-- Pip value calculated as: `point × 10 × contract_size`
-- Rounds to symbol's volume_step
-- Clamps to volume_min and volume_max
-- Based on current account balance
+- Pip value হিসাবের সূত্র: `point × 10 × contract_size`
+- symbol-এর volume_step অনুযায়ী round করে
+- volume_min ও volume_max-এর মধ্যে সীমাবদ্ধ রাখে
+- বর্তমান account balance-এর ভিত্তিতে হিসাব করে
 
 **Risk management formula:**
 
-1. Calculate risk amount in account currency
-2. Calculate pip value for 1 lot
-3. Calculate volume = risk_amount / (sl_pips × pip_value)
-4. Round and clamp to symbol constraints
+1. account currency-তে risk-এর পরিমাণ হিসাব করুন
+2. 1 lot-এর pip value হিসাব করুন
+3. volume হিসাব করুন = risk_amount / (sl_pips × pip_value)
+4. round করে symbol-এর সীমার মধ্যে রাখুন
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.calculate_position_size()
@@ -84,47 +84,47 @@ MT5Sugar.get_symbol_info(symbol)
     ↓ returns adjusted volume
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls get_balance() to get current balance
-2. Sugar calls get_symbol_info() for symbol parameters
-3. Sugar calculates risk_amount from balance and risk_percent
-4. Sugar calculates pip_value using point and contract_size
-5. Sugar calculates raw volume using formula
-6. Sugar rounds volume to volume_step
-7. Sugar clamps to volume_min and volume_max
+1. বর্তমান balance পেতে Sugar get_balance() call করে
+2. symbol-এর parameter পেতে Sugar get_symbol_info() call করে
+3. Sugar balance ও risk_percent থেকে risk_amount হিসাব করে
+4. Sugar point ও contract_size ব্যবহার করে pip_value হিসাব করে
+5. Sugar formula ব্যবহার করে raw volume হিসাব করে
+6. Sugar volume-কে volume_step অনুযায়ী round করে
+7. Sugar volume_min ও volume_max-এর মধ্যে সীমাবদ্ধ রাখে
 8. Returns final volume
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1724`
-- Uses: get_balance (line 386), get_symbol_info (line 1615)
+- ব্যবহার করে: get_balance (line 386), get_symbol_info (line 1615)
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `calculate_position_size()` when:**
+**`calculate_position_size()()` ব্যবহার করুন, যখন:**
 
-- Implementing fixed percentage risk management
-- Building automated trading systems
-- Calculating safe position sizes
-- Risk-based position sizing
-- Following money management rules
+- নির্দিষ্ট percentage-ভিত্তিক risk management বাস্তবায়ন করতে
+- automated trading system তৈরি করা
+- নিরাপদ position size হিসাব করা
+- risk অনুযায়ী position size নির্ধারণ করা
+- money management-এর নিয়ম মেনে চলা
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Using fixed lot sizes
+- নির্দিষ্ট lot size ব্যবহার করা
 - Manual position sizing
-- Not using stop loss
-- Need more complex risk calculations
-- Position size is predetermined
+- stop loss ব্যবহার না করা
+- আরও জটিল risk হিসাব দরকার হলে
+- position size আগে থেকেই নির্ধারিত
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic 2% Risk Per Trade
+### উদাহরণ ১: Basic 2% Risk Per Trade
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -144,22 +144,22 @@ async def risk_based_trading():
     risk_percent = 2.0  # Risk 2% per trade
     sl_pips = 50  # 50 pip stop loss
 
-    # Calculate position size
+    # position size হিসাব করুন
     volume = await sugar.calculate_position_size(
         symbol,
         risk_percent,
         sl_pips
     )
 
-    # Get account info
+    # account-এর তথ্য নিন
     balance = await sugar.get_balance()
 
-    print(f"Account balance: ${balance:.2f}")
-    print(f"Risk per trade: {risk_percent}% = ${balance * 0.02:.2f}")
-    print(f"Stop loss: {sl_pips} pips")
+    print(f"অ্যাকাউন্টের Balance: ${balance:.2f}")
+    print(f"প্রতি trade-এ risk: {risk_percent}% = ${balance * 0.02:.2f}")
+    print(f"Stop Loss: {sl_pips} pips")
     print(f"Position size: {volume} lots")
 
-    # Place order with calculated size
+    # হিসাব করা size দিয়ে order দিন
     current_ask = await sugar.get_ask(symbol)
     sl_price = current_ask - (sl_pips * 0.0001)
 
@@ -168,17 +168,17 @@ async def risk_based_trading():
         volume=volume,
         sl=sl_price
     )
-    print(f"Order placed: {ticket}")
+    print(f"order দেওয়া হয়েছে: {ticket}")
 
 # Output:
-# Account balance: $10000.00
+# অ্যাকাউন্টের Balance: $10000.00
 # Risk per trade: 2.0% = $200.00
-# Stop loss: 50 pips
+# Stop Loss: 50 pips
 # Position size: 0.4 lots
 # Order placed: 123456789
 ```
 
-### Example 2: Different Risk Levels
+### উদাহরণ ২: Different Risk Levels
 
 ```python
 async def compare_risk_levels():
@@ -195,10 +195,10 @@ async def compare_risk_levels():
     symbol = "EURUSD"
     sl_pips = 30
 
-    # Try different risk levels
+    # বিভিন্ন risk level পরীক্ষা করুন
     risk_levels = [0.5, 1.0, 2.0, 5.0]
 
-    print(f"Position sizes for {symbol} with {sl_pips} pip SL:")
+    print(f"এর position size, {symbol} with {sl_pips} pip SL:")
 
     for risk_pct in risk_levels:
         volume = await sugar.calculate_position_size(
@@ -210,14 +210,14 @@ async def compare_risk_levels():
         print(f"  {risk_pct}% risk: {volume} lots")
 
 # Output:
-# Position sizes for EURUSD with 30 pip SL:
+# 30 pip SL-সহ EURUSD-এর position size:
 #   0.5% risk: 0.17 lots
 #   1.0% risk: 0.33 lots
 #   2.0% risk: 0.67 lots
 #   5.0% risk: 1.67 lots
 ```
 
-### Example 3: Tight vs Wide Stop Loss
+### উদাহরণ ৩: কম ও বেশি দূরত্বের Stop Loss তুলনা
 
 ```python
 async def compare_stop_losses():
@@ -234,10 +234,10 @@ async def compare_stop_losses():
     symbol = "EURUSD"
     risk_percent = 2.0
 
-    # Different stop loss sizes
+    # বিভিন্ন stop loss দূরত্ব
     stop_losses = [20, 50, 100, 200]
 
-    print(f"Position sizes at {risk_percent}% risk:")
+    print(f"এই ঝুঁকিতে position size: {risk_percent}% risk:")
 
     for sl_pips in stop_losses:
         volume = await sugar.calculate_position_size(
@@ -258,18 +258,18 @@ async def compare_stop_losses():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Using points instead of pips**
+**সাধারণ ভুল ১: Using points instead of pips**
 ```python
-# ERROR: sl_pips expects pips, not points
+# ERROR: sl_pips-এ pips দিতে হয়, points নয়
 sl_points = 200  # 200 points = 20 pips for EURUSD
 
 volume = await sugar.calculate_position_size("EURUSD", 2.0, sl_points)
-# Calculates for 200 pips instead of 20 pips, volume will be 10x too small
+# 20 pips-এর বদলে 200 pips ধরে হিসাব হবে, ফলে volume 10 গুণ কম হবে
 ```
 
-**Solution:** Convert points to pips
+**সমাধান:** Convert points to pips
 ```python
 sl_points = 200
 sl_pips = sl_points / 10  # 20 pips
@@ -277,103 +277,103 @@ sl_pips = sl_points / 10  # 20 pips
 volume = await sugar.calculate_position_size("EURUSD", 2.0, sl_pips)
 ```
 
-**Pitfall 2: Not checking minimum volume**
+**সাধারণ ভুল ২: Not checking minimum volume**
 ```python
-# Very tight SL or low risk might give volume < minimum
+# SL খুব কাছাকাছি বা risk কম হলে volume ন্যূনতম সীমার চেয়ে কম হতে পারে
 volume = await sugar.calculate_position_size("EURUSD", 0.1, 5)
-# Returns volume_min (0.01) even if calculation gives 0.001
+# হিসাব 0.001 হলেও volume_min (0.01) ফেরত দেয়
 ```
 
-**Solution:** Check what you get
+**সমাধান:** Check what you get
 ```python
 volume = await sugar.calculate_position_size("EURUSD", 0.1, 5)
 
 info = await sugar.get_symbol_info("EURUSD")
 if volume == info.volume_min:
-    print(f"Warning: Using minimum volume {volume}")
-    print("Consider increasing risk% or widening stop loss")
+    print(f"সতর্কতা: ন্যূনতম volume ব্যবহার করা হচ্ছে {volume}")
+    print("risk% বাড়ানো অথবা stop loss-এর দূরত্ব বাড়ানোর কথা বিবেচনা করুন")
 ```
 
-**Pitfall 3: Balance changes during trading**
+**সাধারণ ভুল ৩: Balance changes during trading**
 ```python
-# Calculated volume based on starting balance
+# প্রাথমিক balance ধরে volume হিসাব করা হয়েছে
 volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)
 
-# After several trades, balance changed
-# But using old volume calculation
-await sugar.buy_market("EURUSD", volume=volume)  # May risk more/less than 2%
+# কয়েকটি trade-এর পর balance বদলে গেছে
+# কিন্তু আগের volume হিসাবই ব্যবহার করা হচ্ছে
+await sugar.buy_market("EURUSD", volume=volume)  # ঝুঁকি 2%-এর বেশি বা কম হতে পারে
 ```
 
-**Solution:** Recalculate before each trade
+**সমাধান:** Recalculate before each trade
 ```python
-# Always calculate fresh before each trade
+# প্রতিটি trade-এর আগে নতুন করে হিসাব করুন
 volume = await sugar.calculate_position_size("EURUSD", 2.0, 50)
 
-# Immediately use it
+# সঙ্গে সঙ্গে এটি ব্যবহার করুন
 ticket = await sugar.buy_market("EURUSD", volume=volume)
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Safe position sizer with validation**
+**পরামর্শ ১: যাচাই-সহ নিরাপদ position size নির্ধারণ**
 ```python
 async def safe_position_size(sugar, symbol, risk_pct, sl_pips):
     """Calculate position size with validation."""
-    # Calculate
+    # হিসাব করুন
     volume = await sugar.calculate_position_size(symbol, risk_pct, sl_pips)
 
-    # Get constraints
+    # সীমা নির্ধারণ করুন
     info = await sugar.get_symbol_info(symbol)
 
-    # Check if at minimum
+    # সর্বনিম্ন সীমায় আছে কি না পরীক্ষা করুন
     if volume == info.volume_min:
-        print(f"WARNING: At minimum volume {volume}")
-        print(f"Actual risk may be higher than {risk_pct}%")
+        print(f"WARNING: ন্যূনতম volume-এ আছে {volume}")
+        print(f"প্রকৃত risk এর চেয়ে বেশি হতে পারে: {risk_pct}%")
 
-    # Check if at maximum
+    # সর্বোচ্চ সীমায় আছে কি না পরীক্ষা করুন
     if volume == info.volume_max:
-        print(f"WARNING: At maximum volume {volume}")
-        print(f"Risk exceeds {risk_pct}% - reduce risk or widen SL")
+        print(f"WARNING: সর্বোচ্চ volume-এ আছে {volume}")
+        print(f"Risk ছাড়িয়ে গেছে {risk_pct}% - risk কমান অথবা SL-এর দূরত্ব বাড়ান")
 
     return volume
 
-# Usage
+# ব্যবহার
 volume = await safe_position_size(sugar, "EURUSD", 2.0, 50)
 ```
 
-**Tip 2: Calculate actual dollar risk**
+**পরামর্শ ২: Calculate actual dollar risk**
 ```python
 async def show_dollar_risk(sugar, symbol, risk_pct, sl_pips):
     """Calculate and display dollar risk."""
     balance = await sugar.get_balance()
     volume = await sugar.calculate_position_size(symbol, risk_pct, sl_pips)
 
-    # Get symbol info
+    # symbol-এর তথ্য নিন
     info = await sugar.get_symbol_info(symbol)
 
-    # Calculate pip value
+    # হিসাব করুন pip value
     pip_value = info.point * 10 * info.contract_size
 
-    # Calculate dollar risk
+    # হিসাব করুন dollar risk
     dollar_risk = sl_pips * pip_value * volume
 
     print(f"Balance: ${balance:.2f}")
     print(f"Risk: {risk_pct}% = ${balance * (risk_pct/100):.2f}")
     print(f"Volume: {volume} lots")
     print(f"SL: {sl_pips} pips")
-    print(f"Actual risk: ${dollar_risk:.2f}")
+    print(f"প্রকৃত risk: ${dollar_risk:.2f}")
 
-# Usage
+# ব্যবহার
 await show_dollar_risk(sugar, "EURUSD", 2.0, 50)
 ```
 
-**Tip 3: Multi-position risk allocation**
+**পরামর্শ ৩: Multi-position risk allocation**
 ```python
 async def allocate_risk_to_positions(sugar, positions, total_risk_pct):
     """Allocate total risk across multiple positions."""
-    # Divide risk equally
+    # ঝুঁকির পরিমাণ সমানভাবে ভাগ করুন
     risk_per_position = total_risk_pct / len(positions)
 
     sizes = {}
@@ -391,7 +391,7 @@ async def allocate_risk_to_positions(sugar, positions, total_risk_pct):
 
     return sizes
 
-# Usage
+# ব্যবহার
 positions = [
     {"symbol": "EURUSD", "sl_pips": 50},
     {"symbol": "GBPUSD", "sl_pips": 60},
@@ -399,7 +399,7 @@ positions = [
 ]
 
 sizes = await allocate_risk_to_positions(sugar, positions, total_risk_pct=6.0)
-# Each position risks 2% (6% / 3 positions)
+# প্রতিটি position-এ 2% risk (3টি position-এ মোট 6%)
 
 for symbol, volume in sizes.items():
     print(f"{symbol}: {volume} lots")
@@ -407,9 +407,9 @@ for symbol, volume in sizes.items():
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [calculate_required_margin](calculate_required_margin.md) - Calculate margin for position
-- [can_open_position](can_open_position.md) - Check if position can be opened
+- [calculate_required_margin](calculate_required_margin.md) - position-এর margin হিসাব করুন
+- [can_open_position](can_open_position.md) - position খোলা যাবে কি না যাচাই করুন
 - [get_balance](../2.%20Account_Properties/get_balance.md) - Get account balance
 - [get_symbol_info](../9.%20Symbol_Information/get_symbol_info.md) - Get symbol parameters

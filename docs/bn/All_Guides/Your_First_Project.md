@@ -24,7 +24,7 @@ export MRPC_API_KEY="your_token_here"
 $env:MRPC_API_KEY = "your_token_here"
 ```
 
-আপনার একটি MT5 **ডেমো** অ্যাকাউন্টও প্রয়োজন (লগইন / পাসওয়ার্ড / সার্ভার, যেমন `MetaQuotes-Demo`) — একটি অ্যাকাউন্ট তৈরি করতে নতুনদের জন্য MT5 দেখুন।
+আপনার একটি MT5 **ডেমো** অ্যাকাউন্টও প্রয়োজন (লগইন / পাসওয়ার্ড / সার্ভার, যেমন `MetaQuotes-Demo`) — একটি অ্যাকাউন্ট তৈরি করতে [নতুনদের জন্য MT5](MT5_For_Beginners.md) গাইড দেখুন।
 
 ---
 
@@ -32,7 +32,7 @@ $env:MRPC_API_KEY = "your_token_here"
 
 SDK-এর তিনটি স্তরই (`MT5Account` → `MT5Service` → `MT5Sugar`) রিপোজিটরিতে রয়েছে, তাই রিপোজিটরিটি ক্লোন করুন এবং নিম্ন-স্তরের ক্লায়েন্ট ইনস্টল করুন:
 
-```
+```bash
 git clone https://github.com/MetaRPC/PyMT5.git
 cd PyMT5
 python -m pip install ./package
@@ -46,7 +46,7 @@ python -m pip install ./package
 
 PyMT5 **তিনটি স্তরে** সংগঠিত, যেগুলো আপনি স্বাধীনভাবে একসঙ্গে ব্যবহার করতে পারেন — নিম্ন-স্তরের `MT5Account` (সরাসরি gRPC), মধ্য-স্তরের `MT5Service` (টাইপযুক্ত অবজেক্ট) এবং উচ্চ-স্তরের `MT5Sugar` (এক লাইনের সহায়ক মেথড)। এই প্রজেক্টে সহজে ব্যবহারযোগ্য **Sugar** স্তরটি ব্যবহার করা হয়েছে, যা অন্য দুটি স্তরকে wrap করে:
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 from pymt5 import MT5Service, MT5Sugar
@@ -67,13 +67,13 @@ async def main():
     print("সংযুক্ত?", sugar.is_connected())
 ```
 
-> গোপন তথ্য সরাসরি কোডে হার্ডকোড করতে চান না? এনভায়রনমেন্ট ভেরিয়েবল থেকে `user` / `password` পড়ুন এবং `MRPC_API_KEY`-এর মাধ্যমে আপনার API key প্রদান করুন (অথবা API key ছাড়া দ্রুত পরীক্ষা করার জন্য `TRIAL` ব্যবহার করুন)। দেখুন শুরু করুন → API Key।
+> গোপন তথ্য সরাসরি কোডে হার্ডকোড করতে চান না? এনভায়রনমেন্ট ভেরিয়েবল থেকে `user` / `password` পড়ুন এবং `MRPC_API_KEY`-এর মাধ্যমে আপনার API key প্রদান করুন (অথবা API key ছাড়া দ্রুত পরীক্ষা করার জন্য `TRIAL` ব্যবহার করুন)। আরও জানতে [শুরু করা → API Key](GETTING_STARTED.md) দেখুন।
 
 ---
 
 ## ধাপ ৩: মার্কেট পর্যবেক্ষণ করুন
 
-```
+```python
     symbol = "EURUSD"
     price = await sugar.get_price_info(symbol)
     print(f"{symbol}  bid {price.bid:.5f}  ask {price.ask:.5f}  স্প্রেড {price.spread:.5f}")
@@ -87,7 +87,7 @@ async def main():
 
 SDK-কে আপনার জন্য পজিশনের আকার নির্ধারণ করতে দিন — 20 পিপের Stop Loss এবং 40 পিপের লক্ষ্যমাত্রা রেখে ব্যালেন্সের 1% ঝুঁকি নিন:
 
-```
+```python
     # ট্রেডের আকার নির্ধারণ করুন: 20 পিপের Stop Loss সহ ব্যালেন্সের 1% ঝুঁকি।
     lots = await sugar.calculate_position_size(symbol, risk_percent=1.0, sl_pips=20)
 
@@ -107,7 +107,7 @@ SDK-কে আপনার জন্য পজিশনের আকার ন�
 
 ## ধাপ ৫: পরিচালনা করুন এবং রিপোর্ট তৈরি করুন
 
-```
+```python
     print("খোলা পজিশন:", await sugar.count_open_positions())
     print("ফ্লোটিং P/L:", await sugar.get_total_profit())
 
@@ -130,7 +130,7 @@ if __name__ == "__main__":
 
 ## ধাপ ৬: স্ক্রিপ্টটি চালান
 
-```
+```bash
 python main.py
 ```
 
@@ -151,7 +151,7 @@ EURUSD  bid 1.08542  ask 1.08559  স্প্রেড 0.00017
 
 অভিনন্দন! আপনি একটি সম্পূর্ণ সংযোগ স্থাপন → মার্কেট কোট → ট্রেড → রিপোর্ট চক্র তৈরি করেছেন। পরবর্তী ধাপগুলো:
 
-- লাইভ মূল্য স্ট্রিম করুন → **gRPC স্ট্রিমিং**।
-- স্ট্র্যাটেজি লুপ → **স্ট্র্যাটেজিসমূহের ওভারভিউ**।
-- সব সহায়ক মেথড → **MT5Sugar API** (62টি মেথড + 7টি প্রপার্টি)।
-- সম্পূর্ণ টার্মিনাল API → **MT5Account** (43টি মেথড)।
+- লাইভ মূল্য স্ট্রিম করুন → **[gRPC স্ট্রিমিং](GRPC_STREAM_MANAGEMENT.md)**।
+- স্ট্র্যাটেজি লুপ → **[স্ট্র্যাটেজিসমূহের ওভারভিউ](../Strategies/Strategies.Master.Overview.md)**।
+- সব সহায়ক মেথড → **[MT5Sugar API](../MT5Sugar/MT5Sugar.Master.Overview.md)** (62টি মেথড + 7টি প্রপার্টি)।
+- সম্পূর্ণ টার্মিনাল API → **[MT5Account](../MT5Account/MT5Account.Master.Overview.md)** (43টি মেথড)।

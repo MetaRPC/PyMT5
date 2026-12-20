@@ -1,57 +1,57 @@
-# Strategies — Master Overview
+# Strategies — প্রধান পরিচিতি
 
-> One page to orient fast: which orchestrators ship with the PyMT5 SDK, how to choose one, how to run it, and links to every strategy spec.
-
----
-
-!!! warning "Educational & demonstration purpose only"
-    Every orchestrator here is a **demonstration example** that showcases the PyMT5 API and serves as a template for building your own strategies. They are **not** production-ready trading systems: market analysis is simplified, risk controls are minimal, and execution logic is basic (no slippage handling, no adverse-condition detection).
-
-    **Use demo accounts only.** Before anything live: understand every line, backtest, forward-test on demo for a long time, add real risk management, and add monitoring/alerting. Trading involves substantial risk of loss; you are responsible for your own decisions.
+> এক নজরে জানুন: PyMT5 SDK-তে কোন orchestrator-গুলো আছে, কীভাবে বেছে নেবেন, কীভাবে চালাবেন, এবং প্রতিটি strategy spec-এর লিংক।
 
 ---
 
-## The orchestrators
+!!! warning "শুধু শেখা ও demonstration-এর জন্য"
+    এখানকার প্রতিটি orchestrator হলো **demonstration example**—PyMT5 API দেখানোর পাশাপাশি নিজের strategy তৈরির template হিসেবেও ব্যবহার করা যায়। এগুলো **production-ready trading system নয়**: market analysis সরলীকৃত, risk control সীমিত, আর execution logic প্রাথমিক পর্যায়ের (slippage সামলানো বা প্রতিকূল অবস্থা শনাক্ত করার ব্যবস্থা নেই)।
 
-All five live in [`examples/4_orchestrators/`](https://github.com/MetaRPC/PyMT5/blob/main/examples/4_orchestrators) and run from the interactive menu (`examples/main.py`).
+    **শুধু demo account ব্যবহার করুন।** live trading-এর আগে প্রতিটি line বুঝে নিন, backtest করুন, দীর্ঘ সময় demo-তে forward-test করুন, যথাযথ risk management যোগ করুন, এবং monitoring/alerting ব্যবস্থা রাখুন। Trading-এ বড় ধরনের ক্ষতির ঝুঁকি আছে; নিজের সিদ্ধান্তের দায়িত্ব আপনার।
 
-| # | Strategy | What it does | Best for | Run |
+---
+
+## Orchestrator-গুলো
+
+পাঁচটিই [`examples/4_orchestrators/`](https://github.com/MetaRPC/PyMT5/blob/main/examples/4_orchestrators)-এ আছে এবং interactive menu (`examples/main.py`) থেকে চালানো যায়।
+
+| # | Strategy | কী করে | কোন কাজে ভালো | চালানোর command |
 | --- | --- | --- | --- | --- |
-| 11 | **[Trailing Stop](Orchestrators/TrailingStop.md)** | Trails the stop-loss behind a winner; auto-closes stalled/losing trades. | Letting profit run safely | `python main.py trailing` |
-| 12 | **[Position Scaler](Orchestrators/PositionScaler.md)** | Adds volume at levels — pyramiding or averaging — under a volume cap. | Scaling into a move | `python main.py scaler` |
-| 13 | **[Grid Trader](Orchestrators/GridTrader.md)** | Pending-order grid that re-seeds levels as they fill. | Ranging / oscillating markets | `python main.py grid` |
-| 14 | **[Risk Manager](Orchestrators/RiskManager.md)** | Account-wide guardian; closes everything when a limit is breached. | Protecting the account | `python main.py risk` |
-| 15 | **[Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md)** | Keeps multi-symbol allocations at target weights. | Multi-symbol portfolios | `python main.py rebalancer` |
+| 11 | **[Trailing Stop](Orchestrators/TrailingStop.md)** | লাভে থাকা trade-এর পেছনে stop-loss এগিয়ে নিয়ে যায়; থেমে যাওয়া বা লোকসানের trade স্বয়ংক্রিয়ভাবে বন্ধ করে। | ঝুঁকি নিয়ন্ত্রণে রেখে profit বাড়তে দেওয়া | `python main.py trailing` |
+| 12 | **[Position Scaler](Orchestrators/PositionScaler.md)** | volume-এর নির্দিষ্ট level-এ position বাড়ায় — pyramiding বা averaging করে — তবে volume-এর সর্বোচ্চ সীমা মেনে চলে। | দামের চলনের সঙ্গে ধাপে ধাপে position বাড়ানো | `python main.py scaler` |
+| 13 | **[Grid Trader](Orchestrators/GridTrader.md)** | pending order-এর grid; order পূরণ হলে নতুন level বসায়। | একটি range-এর মধ্যে ওঠানামা করা market | `python main.py grid` |
+| 14 | **[Risk Manager](Orchestrators/RiskManager.md)** | পুরো account-এর risk নজরে রাখে; নির্ধারিত সীমা ভাঙলে সব position বন্ধ করে। | account সুরক্ষিত রাখা | `python main.py risk` |
+| 15 | **[Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md)** | একাধিক symbol-এ বরাদ্দকে নির্ধারিত অনুপাতে রাখে। | একাধিক symbol-সহ portfolio | `python main.py rebalancer` |
 
-## Pick one by goal
+## লক্ষ্য অনুযায়ী বেছে নিন
 
-- **Protect an open winner** → [Trailing Stop](Orchestrators/TrailingStop.md)
-- **Build a bigger position step by step** → [Position Scaler](Orchestrators/PositionScaler.md)
-- **Trade a sideways range automatically** → [Grid Trader](Orchestrators/GridTrader.md)
-- **Enforce account-level risk limits** → [Risk Manager](Orchestrators/RiskManager.md)
-- **Hold several symbols at fixed weights** → [Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md)
+- **খোলা লাভজনক trade সুরক্ষিত করতে** → [Trailing Stop](Orchestrators/TrailingStop.md)
+- **ধাপে ধাপে বড় position তৈরি করতে** → [Position Scaler](Orchestrators/PositionScaler.md)
+- **sideways range-এ স্বয়ংক্রিয়ভাবে trade করতে** → [Grid Trader](Orchestrators/GridTrader.md)
+- **account-স্তরের risk limit প্রয়োগ করতে** → [Risk Manager](Orchestrators/RiskManager.md)
+- **একাধিক symbol নির্দিষ্ট অনুপাতে রাখতে** → [Portfolio Rebalancer](Orchestrators/PortfolioRebalancer.md)
 
 ---
 
-## How an orchestrator fits the SDK
+## SDK-তে orchestrator-এর অবস্থান
 
-Orchestrators sit on top of the three-layer API — they are plain Python classes that drive `MT5Service` and `MT5Sugar`:
+Orchestrator-গুলো three-layer API-এর ওপর কাজ করে — এগুলো সাধারণ Python class, যা `MT5Service` ও `MT5Sugar` ব্যবহার করে:
 
 ```
 ORCHESTRATORS  (examples/4_orchestrators/)
   Trailing Stop · Position Scaler · Grid Trader · Risk Manager · Portfolio Rebalancer
-        │  async loop, streams position P&L, decides, trades
+        │  async loop চালায়, position-এর P&L stream করে, সিদ্ধান্ত নেয় এবং trade করে
         ▼
-MT5Sugar      high-level helpers  (buy_market, close_position, get_symbol_info, …)
+MT5Sugar      high-level helper  (buy_market, close_position, get_symbol_info, …)
         ▼
-MT5Service    typed facade        (stream_position_profits, modify_order, place_order, …)
+MT5Service    type-সহ facade        (stream_position_profits, modify_order, place_order, …)
         ▼
 MT5Account    low-level gRPC
 ```
 
-Each orchestrator is **async**, monitors positions through a streaming method (mostly `stream_position_profits()`), and shuts down gracefully on `Ctrl+C` via a cancellation event. See [gRPC Streaming](../All_Guides/GRPC_STREAM_MANAGEMENT.md) for the streaming model.
+প্রতিটি orchestrator **async**। এটি streaming method (সাধারণত `stream_position_profits()`) দিয়ে position পর্যবেক্ষণ করে এবং cancellation event-এর মাধ্যমে `Ctrl+C` পেলে সুশৃঙ্খলভাবে বন্ধ হয়। streaming কীভাবে কাজ করে জানতে [gRPC Streaming](../All_Guides/GRPC_STREAM_MANAGEMENT.md) দেখুন।
 
-## Common run pattern
+## সাধারণভাবে চালানোর ধাপ
 
 ```python
 import asyncio
@@ -60,49 +60,49 @@ from pymt5.mt5_sugar import MT5Sugar
 from demo_helpers import load_settings, create_and_connect_mt5
 
 async def main():
-    # 1) connect
+    # ১) সংযোগ করুন
     config = load_settings()
     account = await create_and_connect_mt5(config)
     service = MT5Service(account)
     sugar = MT5Sugar(service, default_symbol=config["test_symbol"])
 
-    # 2) configure + run an orchestrator
+    # ২) orchestrator configure করে চালান
     orch = TrailingStopOrchestrator(service, sugar, trail_distance_pips=20.0)
     await orch.start(duration_minutes=3.0)
 
-    # 3) disconnect
+    # ৩) সংযোগ বিচ্ছিন্ন করুন
     await account.disconnect()
 
 asyncio.run(main())
 ```
 
-The quickest way to try any of them is the menu:
+এগুলোর যেকোনোটি দ্রুত চালিয়ে দেখতে menu ব্যবহার করুন:
 
 ```bash
 cd examples
 python main.py              # interactive menu
-python main.py trailing     # or run one directly: trailing / scaler / grid / risk / rebalancer
+python main.py trailing     # অথবা সরাসরি একটি চালান: trailing / scaler / grid / risk / rebalancer
 ```
 
-## Shared behavior
+## সবার ক্ষেত্রে একই আচরণ
 
-- **Demo-safe:** each demo opens its own small test positions and closes **only those** on exit.
-- **Pips vs points:** pip size is derived per symbol (on 3/5-digit symbols 1 pip = 10 points).
-- **Dry run:** most orchestrators accept `dry_run=True` to log intended trades without touching the account.
-- **Graceful stop:** `Ctrl+C` cancels the stream and cleans up pending orders/positions.
+- **Demo-তে নিরাপদ:** প্রতিটি demo নিজস্ব ছোট test position খোলে এবং বন্ধ হওয়ার সময় **শুধু সেগুলোই** বন্ধ করে।
+- **Pips ও points:** প্রতিটি symbol অনুযায়ী pip size নির্ধারিত হয় (3/5-digit symbol-এ 1 pip = 10 points)।
+- **Dry run:** অধিকাংশ orchestrator-এ `dry_run=True` দিলে account-এ trade না করেই কী trade করার কথা ছিল তা log-এ দেখায়।
+- **সুশৃঙ্খলভাবে বন্ধ:** `Ctrl+C` দিলে stream cancel হয় এবং pending order/position পরিষ্কার করা হয়।
 
 ---
 
-## Related documentation
+## সংশ্লিষ্ট ডকুমেন্টেশন
 
-- [MT5Account — Master Overview](../MT5Account/MT5Account.Master.Overview.md) — low-level gRPC API.
-- [MT5Service](../MT5Service/MT5Service.Overview.md) — typed wrapper methods.
-- [MT5Sugar — Master Overview](../MT5Sugar/MT5Sugar.Master.Overview.md) — high-level helpers.
-- [gRPC Streaming](../All_Guides/GRPC_STREAM_MANAGEMENT.md) — subscriptions and cancellation.
-- [Sync vs Async](../All_Guides/SYNC_VS_ASYNC.md) — async patterns.
-- [UserCode Sandbox](../All_Guides/USERCODE_SANDBOX_GUIDE.md) — write your own strategy.
+- [MT5Account — Master Overview](../MT5Account/MT5Account.Master.Overview.md) — low-level gRPC API।
+- [MT5Service](../MT5Service/MT5Service.Overview.md) — type-সহ wrapper method।
+- [MT5Sugar — Master Overview](../MT5Sugar/MT5Sugar.Master.Overview.md) — high-level helper।
+- [gRPC Streaming](../All_Guides/GRPC_STREAM_MANAGEMENT.md) — subscription ও cancellation।
+- [Sync vs Async](../All_Guides/SYNC_VS_ASYNC.md) — async-এর ব্যবহারপদ্ধতি।
+- [UserCode Sandbox](../All_Guides/USERCODE_SANDBOX_GUIDE.md) — নিজের strategy লিখুন।
 
-## Quick jump
+## দ্রুত লিংক
 
 - [Trailing Stop](Orchestrators/TrailingStop.md)
 - [Position Scaler](Orchestrators/PositionScaler.md)

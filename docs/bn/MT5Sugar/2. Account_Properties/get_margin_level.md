@@ -1,16 +1,16 @@
-# Get Margin Level (`get_margin_level`)
+# Margin Level দেখুন (`get_margin_level`)
 
-> **Sugar method:** Returns margin level percentage (Equity/Margin × 100) in one line.
+> **Sugar method:** এক লাইনে margin level-এর শতকরা হার (Equity/Margin × 100) ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_margin_level()`
-* **Returns:** Margin level as `float` (percentage)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** Margin level `float` হিসেবে (percentage)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_margin_level(self) -> float
@@ -18,27 +18,27 @@ async def get_margin_level(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| *None* | - | No parameters required |
+| *None* | - | কোনো parameter লাগে না |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `margin_level` | `float` | Margin level percentage |
+| `margin_level` | `float` | margin level-এর শতকরা হার |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-* **What it is:** Ratio of equity to used margin expressed as percentage.
-* **Why you need it:** Monitor account health and avoid margin calls.
-* **Formula:** Margin Level = (Equity / Used Margin) × 100
+* **এটি কী:** ব্যবহৃত margin-এর তুলনায় equity-র অনুপাত, শতকরা হারে প্রকাশিত।
+* **কেন দরকার:** account-এর অবস্থা পর্যবেক্ষণ ও margin call এড়াতে।
+* **সূত্র:** Margin Level = (Equity / Used Margin) × 100
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_margin_level()
@@ -51,69 +51,69 @@ AccountInformationService.AccountInfoDouble(property_id=12)
     ↓ MT5 Terminal
 ```
 
-**What happens:**
+**যা ঘটে:**
 
-1. **Sugar Layer:** Calls service with ACCOUNT_MARGIN_LEVEL constant
-2. **Service Layer:** Requests margin level property
-3. **Account Layer:** gRPC call to terminal
-4. **Result:** Pre-calculated margin level from MT5
+১. **Sugar Layer:** ACCOUNT_MARGIN_LEVEL constant দিয়ে service-এ call করে
+2. **Service Layer:** margin level property চায়
+3. **Account Layer:** terminal-এ gRPC call করে
+4. **Result:** MT5 থেকে পাওয়া আগে থেকেই হিসাব করা margin level
 
-**Related files:**
+**সংশ্লিষ্ট file:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:428`
 - Service: `src/pymt5/mt5_service.py:298`
-- Account: `package/MetaRpcMT5/helpers/mt5_account.py:578`
+- অ্যাকাউন্ট: `package/MetaRpcMT5/helpers/mt5_account.py:578`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Risk monitoring** - Check account safety continuously
+**Risk monitoring** - account নিরাপদ আছে কি না নিয়মিত পরীক্ষা করুন
 
-**Stop-out prevention** - Avoid forced position closure
+**Stop-out prevention** - জোর করে position বন্ধ হয়ে যাওয়া ঠেকাতে
 
-**Position management** - Decide when to close or reduce positions
+**Position management** - কখন position বন্ধ বা কমাবেন তা ঠিক করতে
 
-**Trading limits** - Set minimum margin level thresholds
+**Trading limits** - margin level-এর সর্বনিম্ন সীমা নির্ধারণ করতে
 
-**Automated systems** - Trigger alerts or actions based on level
+**Automated system** — margin level অনুযায়ী alert বা action চালাতে
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Basic margin level check
+### ১) margin level-এর সাধারণ check
 
 ```python
 margin_level = await sugar.get_margin_level()
 print(f"Margin Level: {margin_level:.2f}%")
 
 if margin_level < 200:
-    print("WARNING: Low margin level")
+    print("সতর্কতা: margin level কম")
 # Output: Margin Level: 450.00%
 ```
 
 ---
 
-### 2) Risk-based position management
+### ২) risk অনুযায়ী position পরিচালনা
 
 ```python
 margin_level = await sugar.get_margin_level()
 
 if margin_level < 100:
-    print("CRITICAL: Stop-out imminent!")
-    # Close losing positions
+    print("জরুরি: stop-out আসন্ন!")
+    # লোকসানে থাকা position বন্ধ করুন
     await sugar.close_all_positions()
 elif margin_level < 200:
-    print("WARNING: Reduce exposure")
-    # Close 50% of positions
+    print("সতর্কতা: exposure কমান")
+    # position-এর ৫০% বন্ধ করুন
 elif margin_level > 500:
-    print("Safe to trade")
+    print("trade করা নিরাপদ")
 ```
 
 ---
 
-### 3) Complete margin dashboard
+### ৩) margin-এর পূর্ণ dashboard
 
 ```python
 equity = await sugar.get_equity()
@@ -122,11 +122,11 @@ free_margin = await sugar.get_free_margin()
 margin_level = await sugar.get_margin_level()
 
 print("=" * 40)
-print("MARGIN HEALTH DASHBOARD")
+print("মার্জিনের অবস্থা dashboard")
 print("=" * 40)
-print(f"Equity:        ${equity:>10,.2f}")
-print(f"Used Margin:   ${margin:>10,.2f}")
-print(f"Free Margin:   ${free_margin:>10,.2f}")
+print(f"ইকুইটি:        ${equity:>10,.2f}")
+print(f"ব্যবহৃত Margin:   ${margin:>10,.2f}")
+print(f"অবশিষ্ট Margin:   ${free_margin:>10,.2f}")
 print(f"Margin Level:  {margin_level:>9.2f}%")
 print("=" * 40)
 
@@ -137,85 +137,85 @@ elif margin_level < 200:
 else:
     status = "HEALTHY"
 
-print(f"Status: {status}")
+print(f"অবস্থা: {status}")
 ```
 
 ---
 
-## Related Methods
+## সংশ্লিষ্ট method
 
-**Margin analysis methods:**
+**Margin বিশ্লেষণের method:**
 
 * `get_equity()` - Total account value
-* `get_margin()` - Used margin
+* `get_margin()` — ব্যবহৃত margin
 * `get_free_margin()` - Available margin
 * `get_balance()` - Account balance
-* `get_account_info()` - All account data at once
+* `get_account_info()` — একবারে account-এর সব data
 
-**Understanding margin levels:**
+**Margin level বোঝা:**
 ```python
-# Manual calculation
+# হাতে হিসাব করুন
 equity = await sugar.get_equity()
 margin = await sugar.get_margin()
 manual_level = (equity / margin * 100) if margin > 0 else 0
 
-# Or get directly from MT5
+# অথবা MT5 থেকে সরাসরি নিন
 margin_level = await sugar.get_margin_level()
 
-# Both should match
+# দুটির value মিলে যাওয়ার কথা
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Not understanding margin level thresholds
+### ১) margin level-এর বিভিন্ন সীমা না বোঝা
 
 ```python
-# WRONG - not knowing broker limits
+# ভুল: broker-এর নির্ধারিত সীমা না জানা
 margin_level = await sugar.get_margin_level()
 if margin_level < 50:
-    print("Need to close positions")  # Too late!
+    print("position বন্ধ করতে হবে")  # তখন অনেক দেরি হয়ে যাবে!
 
-# CORRECT - act early
+# সঠিক: আগেভাগে ব্যবস্থা নিন
 if margin_level < 200:
-    print("Reduce exposure now")
+    print("এখনই exposure কমান")
 elif margin_level < 100:
-    print("CRITICAL: Close positions immediately")
+    print("জরুরি: এখনই position বন্ধ করুন")
 ```
 
-### 2) Ignoring zero margin case
+### ২) margin শূন্য হওয়ার পরিস্থিতি উপেক্ষা
 
 ```python
-# WRONG - division by zero when no positions
+# ভুল: position না থাকলে শূন্য দিয়ে ভাগ হবে
 equity = await sugar.get_equity()
 margin = await sugar.get_margin()
 level = equity / margin * 100  # Error if margin = 0!
 
-# CORRECT - use get_margin_level() or check first
+# সঠিক: get_margin_level() ব্যবহার করুন অথবা আগে পরীক্ষা করুন
 margin_level = await sugar.get_margin_level()
-# Or manual with check:
+# অথবা check করে নিজে হিসাব করুন:
 level = (equity / margin * 100) if margin > 0 else 0
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **Broker thresholds** - Typical stop-out levels: 20-50%, margin call: 80-100%
+1. **Broker thresholds** - stop-out-এর সাধারণ সীমা ২০–৫০%, margin call-এর ৮০–১০০%
 
-2. **Monitor continuously** - In live trading, check every few minutes
+2. **Monitor continuously** - live trading-এ কয়েক মিনিট পরপর পরীক্ষা করুন
 
-3. **Set alerts** - Trigger warnings at 200%, 150%, 100%
+3. **Set alerts** - 200%, 150% ও 100%-এ warning দিন
 
-4. **Act early** - Don't wait for margin call - reduce positions at 200%
+4. **Act early** - margin call-এর অপেক্ষা করবেন না—200%-এ position কমান
 
-5. **Zero = No positions** - Margin level is 0 when you have no open positions
+৫. **শূন্য = কোনো position খোলা নেই** — কোনো position খোলা না থাকলে margin level শূন্য থাকে
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_margin](get_margin.md) - Get used margin
-- [get_free_margin](get_free_margin.md) - Get available margin for trading
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
+- [get_margin](get_margin.md) — ব্যবহৃত margin নিন
+- [get_free_margin](get_free_margin.md) - trade করার জন্য উপলভ্য margin নিন
+- [get_equity](get_equity.md) — equity নিন (balance + floating P/L)

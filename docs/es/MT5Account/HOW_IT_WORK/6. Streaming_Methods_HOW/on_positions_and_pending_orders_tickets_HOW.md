@@ -94,7 +94,11 @@ El método de la API no conserva un historial ni conoce las llamadas anteriores.
 with open('ticket_changes.log', 'w') as logfile:
 ```
 
-Esto es responsabilidad de la aplicación: elegir el formato del archivo, el método de almacenamiento y la política de escritura.
+Esto es responsabilidad de la aplicación:
+
+* elegir el formato del archivo;
+* elegir el método de almacenamiento;
+* definir la política de escritura.
 
 La API no interviene en ello.
 
@@ -106,7 +110,11 @@ La API no interviene en ello.
 async for update in account.on_positions_and_pending_orders_tickets(...):
 ```
 
-En esta etapa se crea un flujo de larga duración. El servidor envía periódicamente **instantáneas completas** y el bucle continúa hasta que se cancela el flujo.
+En esta etapa:
+
+* se crea un flujo de larga duración;
+* el servidor envía periódicamente **instantáneas completas**;
+* el bucle continúa hasta que se cancela el flujo.
 
 ---
 
@@ -117,7 +125,10 @@ current_positions = set(update.position_tickets)
 current_orders = set(update.pending_order_tickets)
 ```
 
-Cada actualización contiene la lista completa de tickets de posiciones y la lista completa de tickets de órdenes pendientes.
+Cada actualización contiene:
+
+* la lista completa de identificadores de tickets de posiciones;
+* la lista completa de identificadores de tickets de órdenes pendientes.
 
 Esto es **estado**, no un evento.
 
@@ -148,7 +159,11 @@ ORDER_CREATED
 ORDER_REMOVED
 ```
 
-En esta etapa, la aplicación asigna significado a los cambios, define sus propios tipos de eventos y decide cuáles son importantes.
+En esta etapa, la aplicación:
+
+* asigna significado a los cambios;
+* define sus propios tipos de eventos;
+* decide cuáles son importantes.
 
 ---
 
@@ -159,7 +174,11 @@ logfile.write(...)
 logfile.flush()
 ```
 
-El resultado del procesamiento se guarda, se puede enviar a otro sistema y puede utilizarse para auditorías.
+El resultado del procesamiento:
+
+* se guarda;
+* se puede enviar a otro sistema;
+* puede utilizarse para auditorías.
 
 ---
 
@@ -176,14 +195,28 @@ Así se completa el ciclo de procesamiento y el código queda listo para la sigu
 
 ## Responsabilidad del método de bajo nivel
 
-**`on_positions_and_pending_orders_tickets()`** devuelve el estado actual de los identificadores de tickets, pero no analiza los cambios ni clasifica los eventos.
+**`on_positions_and_pending_orders_tickets()`**:
 
-La lógica de la aplicación conserva el estado, calcula las diferencias, interpreta los eventos y decide qué hacer con ellos.
+* devuelve el estado actual de los identificadores de tickets;
+* no analiza los cambios;
+* no clasifica los eventos.
+
+**Lógica de la aplicación:**
+
+* conserva el estado;
+* calcula las diferencias;
+* interpreta los eventos;
+* decide qué hacer con ellos.
 
 ---
 
 ## Resumen
 
-Este método sirve de base para crear **lógica basada en el estado**, como registradores, auditorías, alertas y sincronización con sistemas externos.
+Este método sirve de base para crear **lógica basada en el estado**, por ejemplo:
+
+* registradores;
+* auditorías;
+* alertas;
+* sincronización con sistemas externos.
 
 Se mantiene deliberadamente en un nivel bajo y deja toda la interpretación a cargo de la aplicación.

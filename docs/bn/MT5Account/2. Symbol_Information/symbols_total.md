@@ -1,47 +1,48 @@
-# Get Total Number of Symbols
+# মোট symbol-এর সংখ্যা জানুন
 
-> **Request:** total count of available symbols on the trading platform.
+> **Request:** trading platform-এ মোট কতগুলো symbol আছে তা জানুন।
 
-**API Information:**
+**API information:**
 
-* **Low-level API:** `MT5Account.symbols_total(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbols_total(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolsTotal` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolsTotal` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
-* **Service:** `mt5_term_api.MarketInfo`
-* **Method:** `SymbolsTotal(SymbolsTotalRequest) -> SymbolsTotalReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolsTotal(request, metadata, timeout)`
+* **service:** `mt5_term_api.MarketInfo`
+* **method:** `SymbolsTotal(SymbolsTotalRequest) -> SymbolsTotalReply`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolsTotal(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 সংক্ষেপে
 
-* **What it is.** Get the total count of symbols available on the platform.
-* **Why you need it.** Check how many symbols are available, either all symbols or only Market Watch symbols.
-* **When to use.** Use for quick symbol count. For symbol iteration, prefer `symbol_params_many()` (single call) over multiple `symbol_name()` calls.
-
----
-
-## 🎯 Purpose
-
-Use it to get symbol count:
-
-* Check total number of symbols on platform
-* Count symbols in Market Watch
-* Validate symbol availability
-* Quick check before iterating symbols
-* Monitor symbol list changes
+* **কাজ কী।** platform-এ মোট কতগুলো symbol পাওয়া যায় তা জানায়।
+* **কেন দরকার।** সব symbol-এর সংখ্যা, অথবা শুধু Market Watch-এ থাকা symbol-এর সংখ্যা জানতে।
+* **কখন ব্যবহার করবেন।** দ্রুত symbol-এর সংখ্যা জানার জন্য এই method ব্যবহার করুন। symbol-এর তালিকা iterate করতে একাধিক `symbol_name()` call-এর বদলে একবার `symbol_params_many()` call করাই ভালো।
 
 ---
 
-## 📚 Tutorial
+## 🎯 কী কাজে লাগে
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbols_total - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbols_total_HOW.md)**
+symbol-এর সংখ্যা জানতে এই method ব্যবহার করুন। যেমন:
+
+* platform-এ মোট symbol-এর সংখ্যা জানা
+* Market Watch-এ থাকা symbol-এর সংখ্যা গণনা করা
+* কোনো symbol আছে কি না যাচাই করা
+* symbol iterate করার আগে মোট সংখ্যা জেনে নেওয়া
+* symbol তালিকার পরিবর্তন লক্ষ্য করা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ ধাপে ধাপে ব্যাখ্যা দেখুন:
+
+**-> [symbols_total - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbols_total_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbols_total(
@@ -76,62 +77,63 @@ message SymbolsTotalData {
 ```
 
 **Parameter mapping:**
-- Python parameter `selected_only` maps to protobuf field `mode`
+
+- Python-এর `selected_only` parameter protobuf-এর `mode` field-এ map হয়।
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter     | Type                    | Description                                             |
+| Parameter | Type | বিবরণ |
 | ------------- | ----------------------- | ------------------------------------------------------- |
-| `selected_only` | `bool` (required)     | True = count only Market Watch symbols, False = count all |
-| `deadline`    | `datetime` (optional)   | Deadline for the gRPC call (UTC datetime)              |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation                    |
+| `selected_only` | `bool` (required) | `True` হলে শুধু Market Watch-এর symbol গণনা হবে; `False` হলে সব symbol গণনা হবে |
+| `deadline` | `datetime` (optional) | gRPC call-এর সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (optional) | operation বাতিল করার event |
 
 **Usage:**
 
 ```python
 from datetime import datetime, timedelta
 
-# Count all symbols
+# সব symbol গণনা করুন
 data = await account.symbols_total(selected_only=False)
 
-# Count only Market Watch symbols
+# শুধু Market Watch-এর symbol গণনা করুন
 data = await account.symbols_total(selected_only=True)
 ```
 
 ---
 
-## ⬆️ Output - `SymbolsTotalData`
+## ⬆️ আউটপুট — `SymbolsTotalData`
 
-| Field   | Type    | Python Type | Description                                      |
+| Field | Type | Python type | বিবরণ |
 | ------- | ------- | ----------- | ------------------------------------------------ |
-| `total` | `int32` | `int`       | Total number of symbols                          |
+| `total` | `int32` | `int` | symbol-এর মোট সংখ্যা |
 
-**Return value:** The method returns `SymbolsTotalData` object with `total` field.
-
----
-
-## 🧱 Related enums (from proto)
-
-No enums used by this method.
+**Return value:** method-টি `total` field-সহ `SymbolsTotalData` object ফেরত দেয়।
 
 ---
 
-## 🧩 Notes & Tips
+## 🧱 সংশ্লিষ্ট enum (proto থেকে)
 
-* **Automatic reconnection:** Built-in protection against transient gRPC errors.
-* **Market Watch vs All:** `selected_only=True` counts only symbols visible in Market Watch; `False` counts all available symbols.
-* **Connection required:** Call `connect_by_host_port()` or `connect_by_server_name()` first.
-* **Thread safety:** Safe to call concurrently from multiple asyncio tasks.
-* **Performance:** This is a lightweight call - use it freely for validation before operations.
-* **Return type:** The method returns `SymbolsTotalData` protobuf object (Python type matches field types).
+এই method-ে কোনো enum ব্যবহৃত হয় না।
 
 ---
 
-## 🔗 Usage Examples
+## 🧩 নোট ও পরামর্শ
 
-### 1) Get total symbols count
+* **Automatic reconnection:** সাময়িক gRPC error হলে built-in ব্যবস্থা reconnect করার চেষ্টা করে।
+* **Market Watch বনাম সব symbol:** `selected_only=True` শুধু Market Watch-এ থাকা symbol গোনে; `False` সব উপলব্ধ symbol গোনে।
+* **Connection প্রয়োজন:** আগে `connect_by_host_port()` বা `connect_by_server_name()` call করুন।
+* **Thread safety:** একাধিক asyncio task থেকে একই সময়ে নিরাপদে কল করা যায়।
+* **Performance:** call-টি lightweight, তাই operation-এর আগে যাচাই করতে ব্যবহার করতে পারেন।
+* **Return type:** method-টি `SymbolsTotalData` protobuf object ফেরত দেয়; Python type-এর সঙ্গে field-এর type মেলে।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) symbol-এর মোট সংখ্যা পান
 
 ```python
 import asyncio
@@ -148,13 +150,13 @@ async def main():
     await account.connect_by_server_name("MetaQuotes-Demo")
 
     try:
-        # Count all symbols
+        # সব symbol গণনা করুন
         data_all = await account.symbols_total(selected_only=False)
-        print(f"Total symbols available: {data_all.total}")
+        print(f"উপলব্ধ মোট symbol: {data_all.total}")
 
-        # Count Market Watch symbols
+        # Market Watch-এর symbol গণনা করুন
         data_mw = await account.symbols_total(selected_only=True)
-        print(f"Market Watch symbols: {data_mw.total}")
+        print(f"Market Watch-এর symbol: {data_mw.total}")
 
     finally:
         await account.channel.close()
@@ -162,19 +164,19 @@ async def main():
 asyncio.run(main())
 ```
 
-### 2) Compare Market Watch vs all symbols
+### 2) Market Watch-এর সঙ্গে সব symbol-এর সংখ্যার তুলনা করুন
 
 ```python
 async def compare_symbol_counts(account: MT5Account):
-    """Compare Market Watch vs all available symbols"""
-    # Get counts
+    """Market Watch-এর symbol-এর সঙ্গে উপলব্ধ সব symbol-এর তুলনা করুন"""
+    # symbol-এর সংখ্যা পান
     all_symbols = await account.symbols_total(selected_only=False)
     mw_symbols = await account.symbols_total(selected_only=True)
 
-    print(f"\nSymbol Statistics:")
-    print(f"  All available: {all_symbols.total}")
+    print(f"\nsymbol-এর পরিসংখ্যান:")
+    print(f"  উপলব্ধ সব symbol: {all_symbols.total}")
     print(f"  Market Watch: {mw_symbols.total}")
-    print(f"  Not in Market Watch: {all_symbols.total - mw_symbols.total}")
+    print(f"  Market Watch-এ নেই: {all_symbols.total - mw_symbols.total}")
 
     return {
         "all": all_symbols.total,
@@ -182,34 +184,34 @@ async def compare_symbol_counts(account: MT5Account):
         "hidden": all_symbols.total - mw_symbols.total
     }
 
-# Usage:
+# ব্যবহার:
 stats = await compare_symbol_counts(account)
 ```
 
-### 3) Check if symbols available
+### 3) symbol উপলব্ধ কি না পরীক্ষা করুন
 
 ```python
 async def has_symbols(account: MT5Account) -> bool:
-    """Check if any symbols are available"""
+    """কোনো symbol উপলব্ধ রয়েছে কি না পরীক্ষা করুন"""
     data = await account.symbols_total(selected_only=False)
 
     if data.total > 0:
-        print(f"[OK] {data.total} symbols available")
+        print(f"[OK] {data.total}টি symbol উপলব্ধ")
         return True
     else:
-        print("[WARNING] No symbols available")
+        print("[WARNING] কোনো symbol উপলব্ধ নেই")
         return False
 
-# Usage:
+# ব্যবহার:
 if await has_symbols(account):
-    print("Ready to trade")
+    print("trading-এর জন্য প্রস্তুত")
 ```
 
-### 4) Monitor symbol count changes
+### 4) symbol-এর সংখ্যার পরিবর্তন পর্যবেক্ষণ করুন
 
 ```python
 async def monitor_symbol_count(account: MT5Account, interval: float = 60.0):
-    """Monitor for changes in symbol count"""
+    """symbol-এর সংখ্যার পরিবর্তন পর্যবেক্ষণ করুন"""
     previous_count = None
 
     while True:
@@ -219,11 +221,11 @@ async def monitor_symbol_count(account: MT5Account, interval: float = 60.0):
 
             if previous_count is not None and count != previous_count:
                 if count > previous_count:
-                    print(f"[+] Symbol added to Market Watch: {count} total")
+                    print(f"[+] Market Watch-এ symbol যোগ করা হয়েছে: মোট {count}টি")
                 else:
-                    print(f"[-] Symbol removed from Market Watch: {count} total")
+                    print(f"[-] Market Watch থেকে symbol সরানো হয়েছে: মোট {count}টি")
             else:
-                print(f"[{datetime.now().strftime('%H:%M:%S')}] Market Watch: {count} symbols")
+                print(f"[{datetime.now().strftime('%H:%M:%S')}] Market Watch: {count}টি symbol")
 
             previous_count = count
 
@@ -232,25 +234,25 @@ async def monitor_symbol_count(account: MT5Account, interval: float = 60.0):
 
         await asyncio.sleep(interval)
 
-# Usage:
+# ব্যবহার:
 # await monitor_symbol_count(account, interval=60.0)
 ```
 
-### 5) Validate before iteration
+### 5) Iteration-এর আগে যাচাই করুন
 
 ```python
 async def iterate_symbols_safe(account: MT5Account):
-    """Safely iterate through symbols with validation"""
-    # Check count first
+    """যাচাইসহ নিরাপদে symbol-গুলো iterate করুন"""
+    # প্রথমে symbol-এর সংখ্যা পরীক্ষা করুন
     data = await account.symbols_total(selected_only=True)
 
     if data.total == 0:
-        print("[WARNING] No symbols in Market Watch")
+        print("[WARNING] Market Watch-এ কোনো symbol নেই")
         return []
 
-    print(f"[OK] Found {data.total} symbols")
+    print(f"[OK] {data.total}টি symbol পাওয়া গেছে")
 
-    # Now safe to iterate
+    # এখন নিরাপদে iterate করা যাবে
     symbols = []
     for i in range(data.total):
         symbol_name = await account.symbol_name(index=i, selected=True)
@@ -258,16 +260,16 @@ async def iterate_symbols_safe(account: MT5Account):
 
     return symbols
 
-# Usage:
+# ব্যবহার:
 symbols = await iterate_symbols_safe(account)
-print(f"Symbols: {symbols}")
+print(f"symbol-সমূহ: {symbols}")
 ```
 
-### 6) Calculate Market Watch usage
+### 6) Market Watch-এর ব্যবহারের হার গণনা করুন
 
 ```python
 async def calculate_mw_usage(account: MT5Account) -> dict:
-    """Calculate Market Watch usage statistics"""
+    """Market Watch-এর ব্যবহারের পরিসংখ্যান গণনা করুন"""
     all_data = await account.symbols_total(selected_only=False)
     mw_data = await account.symbols_total(selected_only=True)
 
@@ -281,16 +283,16 @@ async def calculate_mw_usage(account: MT5Account) -> dict:
         "usage_percent": usage_pct
     }
 
-    print(f"\nMarket Watch Usage:")
-    print(f"  Using {used} of {total} symbols ({usage_pct:.1f}%)")
+    print(f"\nMarket Watch-এর ব্যবহার:")
+    print(f"  ব্যবহৃত symbol {used}টি, মোট {total}টির মধ্যে ({usage_pct:.1f}%)")
 
     return result
 
-# Usage:
+# ব্যবহার:
 usage = await calculate_mw_usage(account)
 ```
 
-### 7) Wait for symbols to load
+### 7) symbol লোড হওয়ার জন্য অপেক্ষা করুন
 
 ```python
 async def wait_for_symbols(
@@ -299,87 +301,87 @@ async def wait_for_symbols(
     timeout_seconds: int = 30,
     check_interval: float = 1.0
 ):
-    """Wait until minimum number of symbols available"""
+    """ন্যূনতম সংখ্যক symbol উপলব্ধ না হওয়া পর্যন্ত অপেক্ষা করুন"""
     import time
     start_time = time.time()
 
-    print(f"Waiting for at least {min_symbols} symbol(s)...")
+    print(f"অন্তত {min_symbols}টি symbol-এর জন্য অপেক্ষা করা হচ্ছে...")
 
     while True:
-        # Check timeout
+        # timeout পরীক্ষা করুন
         elapsed = time.time() - start_time
         if elapsed > timeout_seconds:
-            raise TimeoutError(f"Timeout: symbols not loaded after {timeout_seconds}s")
+            raise TimeoutError(f"Timeout: {timeout_seconds} সেকেন্ড পরেও symbol লোড হয়নি")
 
-        # Check symbol count
+        # symbol-এর সংখ্যা পরীক্ষা করুন
         data = await account.symbols_total(selected_only=False)
         count = data.total
 
         if count >= min_symbols:
-            print(f"[OK] {count} symbols loaded")
+            print(f"[OK] {count}টি symbol লোড হয়েছে")
             return count
 
-        print(f"[INFO] Waiting... ({count} symbols)")
+        print(f"[INFO] অপেক্ষা করা হচ্ছে... ({count}টি symbol)")
         await asyncio.sleep(check_interval)
 
-# Usage:
+# ব্যবহার:
 try:
     count = await wait_for_symbols(account, min_symbols=10)
 except TimeoutError as e:
     print(f"[ERROR] {e}")
 ```
 
-### 8) Log symbol statistics
+### 8) symbol-এর পরিসংখ্যান লগ করুন
 
 ```python
 import logging
 
 async def log_symbol_statistics(account: MT5Account):
-    """Log comprehensive symbol statistics"""
+    """symbol-এর বিস্তারিত পরিসংখ্যান লগ করুন"""
     logging.basicConfig(level=logging.INFO)
 
     all_data = await account.symbols_total(selected_only=False)
     mw_data = await account.symbols_total(selected_only=True)
 
     logging.info("=" * 60)
-    logging.info("SYMBOL STATISTICS")
+    logging.info("symbol-এর পরিসংখ্যান")
     logging.info("=" * 60)
-    logging.info(f"Total symbols available: {all_data.total}")
-    logging.info(f"Market Watch symbols: {mw_data.total}")
-    logging.info(f"Hidden symbols: {all_data.total - mw_data.total}")
+    logging.info(f"উপলব্ধ মোট symbol: {all_data.total}")
+    logging.info(f"Market Watch-এর symbol: {mw_data.total}")
+    logging.info(f"লুকানো symbol: {all_data.total - mw_data.total}")
     logging.info("=" * 60)
 
-# Usage:
+# ব্যবহার:
 await log_symbol_statistics(account)
 ```
 
 ---
 
-## Common Patterns
+## প্রচলিত pattern
 
-### Quick count check
+### দ্রুত symbol-এর সংখ্যা পরীক্ষা করা
 
 ```python
 async def get_mw_symbol_count(account: MT5Account) -> int:
-    """Get Market Watch symbol count"""
+    """Market Watch-এর symbol-এর সংখ্যা পান"""
     data = await account.symbols_total(selected_only=True)
     return data.total
 ```
 
-### Validate symbols loaded
+### symbol লোড হয়েছে কি না যাচাই করা
 
 ```python
 async def symbols_loaded(account: MT5Account) -> bool:
-    """Check if symbols are loaded"""
+    """symbol লোড হয়েছে কি না পরীক্ষা করুন"""
     data = await account.symbols_total(selected_only=False)
     return data.total > 0
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbol_params_many](./symbol_params_many.md) - Get comprehensive parameters for all symbols (RECOMMENDED for iteration)
-* [symbol_name](./symbol_name.md) - Get symbol name by index
-* [symbol_exist](./symbol_exist.md) - Check if specific symbol exists
-* [symbol_select](./symbol_select.md) - Add/remove symbol from Market Watch
+* [symbol_params_many](./symbol_params_many.md) - সব symbol-এর সম্পূর্ণ parameter পান (iteration-এর জন্য সুপারিশকৃত)
+* [symbol_name](./symbol_name.md) - Index অনুযায়ী symbol-এর নাম পান
+* [symbol_exist](./symbol_exist.md) - নির্দিষ্ট symbol বিদ্যমান কি না পরীক্ষা করুন
+* [symbol_select](./symbol_select.md) - Market Watch-এ symbol যোগ করুন অথবা সরান

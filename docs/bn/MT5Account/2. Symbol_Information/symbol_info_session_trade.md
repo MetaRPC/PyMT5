@@ -1,48 +1,49 @@
-# Get Symbol Trade Session Times
+# Symbol-এর trading session-এর সময়সূচি নিন
 
-> **Request:** retrieve trade session start and end times for symbol.
+> **Request:** নির্দিষ্ট symbol-এর trading session কখন শুরু ও শেষ হয়, তা জানুন।
 
-**API Information:**
+**API information:**
 
-* **Low-level API:** `MT5Account.symbol_info_session_trade(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbol_info_session_trade(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolInfoSessionTrade` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolInfoSessionTrade` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
 * **Service:** `mt5_term_api.MarketInfo`
 * **Method:** `SymbolInfoSessionTrade(SymbolInfoSessionTradeRequest) -> SymbolInfoSessionTradeReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolInfoSessionTrade(request, metadata, timeout)`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolInfoSessionTrade(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 সংক্ষেপে
 
-* **What it is.** Retrieve trade session start and end times for a symbol on a specific day of the week.
-* **Why you need it.** Know when you can place trades for symbols, understand trading hours vs quote hours.
-* **When to use.** Use to check when trading is allowed, validate order placement times, plan automated trading schedules.
-
----
-
-## 🎯 Purpose
-
-Use it to query trade session schedules:
-
-* Get symbol trade session hours for each day
-* Check when order placement is allowed
-* Validate trading hours vs quote hours
-* Plan automated trading schedules
-* Understand session breaks
-* Coordinate with market hours
+* **কাজ কী।** সপ্তাহের নির্দিষ্ট দিনে কোনো symbol-এর trading session-এর শুরুর ও শেষের সময় জানায়।
+* **কেন দরকার।** কখন symbol-এ trade করা বা order পাঠানো যাবে, এবং trading session ও quote session-এর মধ্যে পার্থক্য কী—তা বুঝতে সাহায্য করে।
+* **কখন ব্যবহার করবেন।** trade করার সময় যাচাই করতে, order পাঠানোর সময় ঠিক করতে এবং automated trading-এর সময়সূচি তৈরি করতে এই method ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 কী কাজে লাগে
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbol_info_session_trade - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_trade_HOW.md)**
+trading session-এর সময়সূচি জানতে এই method ব্যবহার করুন। যেমন:
+
+* সপ্তাহের প্রতিটি দিনে symbol-এর trading session কখন চলে তা জানা
+* কখন order পাঠানো যাবে তা যাচাই করা
+* trading session ও quote session-এর সময়ের তুলনা করা
+* automated trading-এর সময়সূচি তৈরি করা
+* session-এর বিরতি আছে কি না জানা
+* market-এর কার্যক্রমের সময়ের সঙ্গে মিলিয়ে নেওয়া
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ ধাপে ধাপে ব্যাখ্যা দেখুন:
+
+**-> [symbol_info_session_trade - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_trade_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbol_info_session_trade(
@@ -83,111 +84,112 @@ message SymbolInfoSessionTradeData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter       | Type                      | Description                  |
+| Parameter | Type | বিবরণ |
 | --------------- | ------------------------- | ---------------------------- |
-| `symbol`        | `str` (required)          | Symbol name                  |
-| `day_of_week`   | `DayOfWeek` (enum)        | Day of week (SUNDAY, MONDAY, etc.) |
-| `session_index` | `int` (required)          | Session index (usually 0 for main session) |
-| `deadline`    | `datetime` (optional)     | Deadline for the gRPC call (UTC datetime) |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation |
+| `symbol` | `str` (required) | symbol-এর নাম |
+| `day_of_week` | `DayOfWeek` (enum) | সপ্তাহের দিন (SUNDAY, MONDAY ইত্যাদি) |
+| `session_index` | `int` (required) | session-এর index (প্রধান session-এর জন্য সাধারণত 0) |
+| `deadline` | `datetime` (optional) | gRPC call-এর সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (optional) | operation বাতিল করার event |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-| Field   | Type        | Python Type | Description           |
+| Field | Type | Python type | বিবরণ |
 | ------- | ----------- | ----------- | --------------------- |
-| `from`  | `Timestamp` | `Timestamp` | Session start time (google.protobuf.Timestamp) |
-| `to`    | `Timestamp` | `Timestamp` | Session end time (google.protobuf.Timestamp)   |
+| `from` | `Timestamp` | `Timestamp` | session শুরুর সময় (`google.protobuf.Timestamp`) |
+| `to` | `Timestamp` | `Timestamp` | session শেষের সময় (`google.protobuf.Timestamp`) |
 
-**Return value:** The method returns `SymbolInfoSessionTradeData` object with `from` and `to` Timestamp fields.
+**Return value:** method-টি `from` ও `to` Timestamp field-সহ `SymbolInfoSessionTradeData` object ফেরত দেয়।
 
 ---
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum-সমূহ (proto থেকে)
 
-> **Note:** In Python code, use constants directly from the market_info module.
+> **Note:** Python code-এ `market_info` module থেকে constant সরাসরি ব্যবহার করুন।
 
 ### `DayOfWeek`
 
-Defined in `mt5-term-api-market-info.proto`.
+`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত।
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SUNDAY` | 0 | Sunday |
-| `MONDAY` | 1 | Monday |
-| `TUESDAY` | 2 | Tuesday |
-| `WEDNESDAY` | 3 | Wednesday |
-| `THURSDAY` | 4 | Thursday |
-| `FRIDAY` | 5 | Friday |
-| `SATURDAY` | 6 | Saturday |
+| `SUNDAY` | 0 | রবিবার |
+| `MONDAY` | 1 | সোমবার |
+| `TUESDAY` | 2 | মঙ্গলবার |
+| `WEDNESDAY` | 3 | বুধবার |
+| `THURSDAY` | 4 | বৃহস্পতিবার |
+| `FRIDAY` | 5 | শুক্রবার |
+| `SATURDAY` | 6 | শনিবার |
 
-**Usage in Python:**
+**Python-এ ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get Monday trading session
+# সোমবারের trading session নিন
 session = await account.symbol_info_session_trade(
     symbol="EURUSD",
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
-print(f"Trading hours: {getattr(session, 'from').seconds}s - {session.to.seconds}s")
+print(f"Trading session: {getattr(session, 'from').seconds}s - {session.to.seconds}s")
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** Built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Timestamp format:** The `from` and `to` fields are `google.protobuf.Timestamp` objects with `seconds` and `nanos` attributes.
-* **Time interpretation:** Times represent seconds from midnight (00:00) for the specified day.
-* **Session index:** Most symbols have one main session (index 0). Some may have multiple sessions (lunch breaks, etc.).
-* **Multiple sessions:** If a symbol has multiple trade sessions per day, use different session_index values (0, 1, 2...).
-* **Timezone:** Times are in the broker's server timezone, not UTC.
-* **No session:** If a session doesn't exist, the method may return an error or zero timestamps.
-* **Trade vs Quote sessions:** Trade sessions (when orders can be placed) may differ from quote sessions (when prices update). Use both methods to understand full market schedule.
+* **Automatic reconnection:** সাময়িক gRPC error হলে `execute_with_reconnect` স্বয়ংক্রিয়ভাবে আবার সংযোগ স্থাপন করে।
+* **Default timeout:** `deadline`-এর মান `None` হলে method-টি অনির্দিষ্টকাল অপেক্ষা করবে, অথবা server timeout হওয়া পর্যন্ত।
+* **Timestamp format:** `from` ও `to` হলো `google.protobuf.Timestamp` object; এগুলোতে `seconds` ও `nanos` attribute থাকে।
+* **সময়ের হিসাব:** সময়গুলো নির্দিষ্ট দিনের মধ্যরাত (00:00) থেকে কত সেকেন্ড পেরিয়েছে, তা বোঝায়।
+* **Session index:** বেশির ভাগ symbol-এর একটি প্রধান session থাকে (index 0)। কিছু symbol-এ একাধিক session থাকতে পারে, যেমন lunch break-এর আগে ও পরে।
+* **একাধিক session:** দিনে একাধিক trading session থাকলে আলাদা `session_index` (0, 1, 2...) ব্যবহার করুন।
+* **Timezone:** সময়গুলো broker server-এর timezone অনুযায়ী দেওয়া হয়, UTC অনুযায়ী নয়।
+* **Session না থাকলে:** session না থাকলে method error দিতে পারে অথবা শূন্য timestamp ফেরত দিতে পারে।
+* **Trading session ও quote session:** trading session-এ order পাঠানো যায়, আর quote session-এ price update পাওয়া যায়। এই দুই সময় আলাদা হতে পারে। market-এর পুরো সময়সূচি বুঝতে দুই method-এর তথ্যই দেখুন।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get Monday trade session
+### 1) সোমবারের trading session নিন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get Monday trade session
+# সোমবারের trading session নিন
 session = await account.symbol_info_session_trade(
     symbol="EURUSD",
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
 
-print(f"Monday Trade Session:")
-print(f"  From: {getattr(session, 'from').seconds}s ({getattr(session, 'from').seconds // 3600}h:{(getattr(session, 'from').seconds % 3600) // 60}m)")
-print(f"  To: {session.to.seconds}s ({session.to.seconds // 3600}h:{(session.to.seconds % 3600) // 60}m)")
+print(f"সোমবারের trading session:")
+print(f"  শুরু: {getattr(session, 'from').seconds}s ({getattr(session, 'from').seconds // 3600}h:{(getattr(session, 'from').seconds % 3600) // 60}m)")
+print(f"  শেষ: {session.to.seconds}s ({session.to.seconds // 3600}h:{(session.to.seconds % 3600) // 60}m)")
 ```
 
-### 2) Get all weekly trade sessions
+### 2) সপ্তাহের সব trading session নিন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 days = {
-    market_info_pb2.SUNDAY: "Sunday",
-    market_info_pb2.MONDAY: "Monday",
-    market_info_pb2.TUESDAY: "Tuesday",
-    market_info_pb2.WEDNESDAY: "Wednesday",
-    market_info_pb2.THURSDAY: "Thursday",
-    market_info_pb2.FRIDAY: "Friday",
-    market_info_pb2.SATURDAY: "Saturday"
+    market_info_pb2.SUNDAY: "রবিবার",
+    market_info_pb2.MONDAY: "সোমবার",
+    market_info_pb2.TUESDAY: "মঙ্গলবার",
+    market_info_pb2.WEDNESDAY: "বুধবার",
+    market_info_pb2.THURSDAY: "বৃহস্পতিবার",
+    market_info_pb2.FRIDAY: "শুক্রবার",
+    market_info_pb2.SATURDAY: "শনিবার"
 }
 
-print("EURUSD Trade Sessions:")
+print("EURUSD-এর trading session:")
 for day_enum, day_name in days.items():
     try:
         session = await account.symbol_info_session_trade(
@@ -203,47 +205,47 @@ for day_enum, day_name in days.items():
 
         print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
     except Exception as e:
-        print(f"  {day_name:10s} No session")
+        print(f"  {day_name:10s} কোনো session নেই")
 ```
 
-### 3) Compare trade vs quote sessions
+### 3) trading ও quote session-এর সময় তুলনা করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get trade session
+# trading session নিন
 trade_session = await account.symbol_info_session_trade(
     symbol="XAUUSD",
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
 
-# Get quote session
+# quote session নিন
 quote_session = await account.symbol_info_session_quote(
     symbol="XAUUSD",
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
 
-print(f"XAUUSD Monday Sessions:")
-print(f"  Trade: {getattr(trade_session, "from").seconds // 3600:02d}:{(getattr(trade_session, "from").seconds % 3600) // 60:02d} - {trade_session.to.seconds // 3600:02d}:{(trade_session.to.seconds % 3600) // 60:02d}")
-print(f"  Quote: {getattr(quote_session, "from").seconds // 3600:02d}:{(getattr(quote_session, "from").seconds % 3600) // 60:02d} - {quote_session.to.seconds // 3600:02d}:{(quote_session.to.seconds % 3600) // 60:02d}")
+print(f"XAUUSD-এর সোমবারের session:")
+print(f"  Trading: {getattr(trade_session, 'from').seconds // 3600:02d}:{(getattr(trade_session, 'from').seconds % 3600) // 60:02d} - {trade_session.to.seconds // 3600:02d}:{(trade_session.to.seconds % 3600) // 60:02d}")
+print(f"  Quote: {getattr(quote_session, 'from').seconds // 3600:02d}:{(getattr(quote_session, 'from').seconds % 3600) // 60:02d} - {quote_session.to.seconds // 3600:02d}:{(quote_session.to.seconds % 3600) // 60:02d}")
 
 if getattr(trade_session, "from").seconds != getattr(quote_session, "from").seconds:
-    print("  Trade and quote sessions differ!")
+    print("  Trading ও quote session-এর সময় আলাদা!")
 ```
 
-### 4) Check if trading is allowed now
+### 4) এখন trading করা যাবে কি না যাচাই করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timezone
 
 async def is_trading_allowed(account, symbol: str) -> bool:
-    """Check if trading is allowed at current time"""
+    """বর্তমান সময়ে trading করা যাবে কি না যাচাই করুন"""
     now = datetime.now(timezone.utc)
-    day_of_week = now.weekday() + 1  # Monday=1 in datetime, Monday=1 in enum
-    if day_of_week == 7:  # Sunday
+    day_of_week = now.weekday() + 1  # datetime-এ Monday=1, enum-এ Monday=1
+    if day_of_week == 7:  # রবিবার
         day_of_week = 0
 
     try:
@@ -253,34 +255,34 @@ async def is_trading_allowed(account, symbol: str) -> bool:
             session_index=0
         )
 
-        # Current time in seconds from midnight
+        # দিনের শুরু থেকে বর্তমান সময় পর্যন্ত সেকেন্ডের সংখ্যা
         current_seconds = now.hour * 3600 + now.minute * 60 + now.second
 
-        # Check if within trading session
+        # বর্তমান সময় trading session-এর মধ্যে পড়ে কি না যাচাই করুন
         if getattr(session, 'from').seconds <= current_seconds <= session.to.seconds:
             return True
         return False
     except Exception:
         return False
 
-# Usage
+# ব্যবহার
 if await is_trading_allowed(account, "EURUSD"):
-    print("Trading is ALLOWED")
+    print("Trading করা যাবে")
 else:
-    print("Trading is CLOSED")
+    print("Trading বন্ধ")
 ```
 
-### 5) Get all sessions for a day (multiple sessions)
+### 5) এক দিনের সব session নিন (একাধিক session থাকলে)
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def get_all_trade_sessions(account, symbol: str, day_of_week: int):
-    """Get all trade sessions for a symbol on a specific day"""
+    """নির্দিষ্ট দিনে symbol-এর সব trading session ফেরত দেয়"""
     sessions = []
     session_index = 0
 
-    while session_index < 10:  # Max 10 sessions
+    while session_index < 10:  # সর্বোচ্চ 10টি session
         try:
             session = await account.symbol_info_session_trade(
                 symbol=symbol,
@@ -288,7 +290,7 @@ async def get_all_trade_sessions(account, symbol: str, day_of_week: int):
                 session_index=session_index
             )
 
-            # Check if session is valid
+            # session-এ সময় আছে কি না যাচাই করুন
             if getattr(session, 'from').seconds == 0 and session.to.seconds == 0:
                 break
 
@@ -303,9 +305,9 @@ async def get_all_trade_sessions(account, symbol: str, day_of_week: int):
 
     return sessions
 
-# Usage
+# ব্যবহার
 sessions = await get_all_trade_sessions(account, "NIKKEI", market_info_pb2.MONDAY)
-print(f"Found {len(sessions)} trade session(s):")
+print(f"{len(sessions)}টি trading session পাওয়া গেছে:")
 for s in sessions:
     from_h = s['from'] // 3600
     from_m = (s['from'] % 3600) // 60
@@ -314,7 +316,7 @@ for s in sessions:
     print(f"  Session {s['index']}: {from_h:02d}:{from_m:02d} - {to_h:02d}:{to_m:02d}")
 ```
 
-### 6) Get session with timeout
+### 6) timeout দিয়ে session নিন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -329,15 +331,15 @@ try:
         session_index=0,
         deadline=deadline
     )
-    print(f"Session retrieved successfully")
+    print("Session সফলভাবে পাওয়া গেছে")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Timeout বা error: {e}")
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbol_info_session_quote](./symbol_info_session_quote.md) - Get quote session times
-* [symbol_info_integer](./symbol_info_integer.md) - Get other symbol integer properties
-* [symbol_info_double](./symbol_info_double.md) - Get symbol double properties
+* [symbol_info_session_quote](./symbol_info_session_quote.md) — quote session-এর সময়সূচি নিন
+* [symbol_info_integer](./symbol_info_integer.md) — symbol-এর অন্যান্য integer property নিন
+* [symbol_info_double](./symbol_info_double.md) — symbol-এর double property নিন

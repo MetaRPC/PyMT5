@@ -1,18 +1,18 @@
-## account_info_string — How it works
+## account_info_string — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example demonstrates how to retrieve a **string property of a trading account** using the low-level asynchronous method `account_info_string()`.
+এই উদাহরণে low-level asynchronous method `account_info_string()` দিয়ে trading account-এর **string property** কীভাবে পাওয়া যায়, তা দেখানো হয়েছে।
 
-The method is used to request values that are represented as strings in MetaTrader: server name, account name, deposit currency, and other text parameters.
+MetaTrader-এ string হিসেবে থাকা value চাইতে এই method ব্যবহার করা হয়—যেমন server-এর নাম, account-এর নাম, deposit currency এবং অন্যান্য text parameter।
 
-The method executes **one request** and returns **one string value (`str`)**.
+method-টি **একটি request** পাঠায় এবং **একটি string value (`str`)** ফেরত দেয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def account_info_string(
@@ -22,16 +22,16 @@ async def account_info_string(
 ) -> str
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and must be called with `await`
-* `property_id` specifies **which string property** to request
-* `deadline` and `cancellation_event` control the execution time
-* The result is returned as a regular Python string (`str`)
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `property_id` দিয়ে **কোন string property** চাওয়া হবে তা নির্দিষ্ট হয়।
+* `deadline` ও `cancellation_event` execution-এর সময়সীমা ও বাতিলকরণ নিয়ন্ত্রণ করে।
+* ফলাফল সাধারণ Python string (`str`) হিসেবে ফেরত আসে।
 
 ---
 
-## 🧩 Code Example — Verifying Server Connection
+## 🧩 কোডের উদাহরণ — server connection যাচাই
 
 ```python
 async def verify_server_connection(account: MT5Account, expected_server: str) -> bool:
@@ -43,22 +43,22 @@ async def verify_server_connection(account: MT5Account, expected_server: str) ->
     )
 
     if server.lower() != expected_server.lower():
-        print(f"[WARNING] Connected to {server}, expected {expected_server}")
+        print(f"[WARNING] {server}-এ connected হয়েছে, প্রত্যাশিত server: {expected_server}")
         return False
 
-    print(f"[OK] Confirmed: Connected to {server}")
+    print(f"[OK] নিশ্চিত করা হয়েছে: {server}-এ connected")
     return True
 ```
 
-In this example, `account_info_string()` is used to retrieve the server name and subsequently verify that the account is connected to the expected trading environment.
+এই উদাহরণে server-এর নাম পেতে `account_info_string()` ব্যবহার করা হয়েছে, তারপর account-টি প্রত্যাশিত trading environment-এ connected কি না যাচাই করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Requesting a String Property
+### 1️⃣ String property চাওয়া
 
 ```python
 server = await account.account_info_string(
@@ -67,72 +67,72 @@ server = await account.account_info_string(
 )
 ```
 
-At this step, a single string property of the account is requested.
+এই ধাপে account-এর একটি string property চাওয়া হয়।
 
-* `ACCOUNT_SERVER` specifies **which value to retrieve**
-* The method asynchronously awaits the response
-* The result is a regular Python string
+* `ACCOUNT_SERVER` দিয়ে **কোন value আনতে হবে** তা নির্দিষ্ট হয়।
+* method-টি asynchronousভাবে response-এর জন্য অপেক্ষা করে।
+* ফলাফল সাধারণ Python string।
 
-What does NOT happen here:
+এখানে যা করা হয় না:
 
-* No validation of string content
-* No case normalization
-* No value interpretation
+* string-এর content validation করা হয় না;
+* বড় হাতের/ছোট হাতের অক্ষর একরকম করা হয় না;
+* value-টির অর্থ ব্যাখ্যা করা হয় না।
 
-The method simply returns the text value received from the terminal.
+method-টি terminal থেকে পাওয়া text value-টি সরাসরি ফেরত দেয়।
 
 ---
 
-### 2️⃣ Working with the Retrieved String
+### 2️⃣ পাওয়া string নিয়ে কাজ
 
 ```python
 if server.lower() != expected_server.lower():
 ```
 
-After receiving the value, user application logic begins.
+value পাওয়ার পর application-এর logic শুরু হয়।
 
-In this example:
+এই উদাহরণে:
 
-* `server` — the actual server name received from the terminal
-* `expected_server` — the server name expected by the user or strategy
+* `server` — terminal থেকে পাওয়া প্রকৃত server-এর নাম;
+* `expected_server` — user বা strategy-তে প্রত্যাশিত server-এর নাম।
 
-Both values are converted to lowercase so the comparison is case-insensitive.
+তুলনার সময় বড় হাতের/ছোট হাতের অক্ষরের পার্থক্য এড়াতে দুই value-ই lowercase করা হয়।
 
 ---
 
-### 3️⃣ Reacting to Verification Result
+### 3️⃣ যাচাইয়ের ফল অনুযায়ী ব্যবস্থা
 
 ```python
-print(f"[WARNING] Connected to {server}, expected {expected_server}")
+print(f"[WARNING] {server}-এর সঙ্গে সংযোগ হয়েছে; প্রত্যাশিত server ছিল {expected_server}")
 return False
 ```
 
-If the server doesn't match:
+server-এর নাম না মিললে:
 
-* A warning is printed
-* The function returns `False`
+* warning দেখানো হয়;
+* function `False` ফেরত দেয়।
 
-This is a deliberate decision in the application code. The `account_info_string()` method itself:
+এটি application code-এর নেওয়া সিদ্ধান্ত। `account_info_string()` method নিজে:
 
-* Does not know which server is considered correct
-* Makes no decisions about connection validity
+* কোন server-কে সঠিক ধরা হবে তা জানে না;
+* connection বৈধ কি না, সে বিষয়ে কোনো সিদ্ধান্ত নেয় না।
 
 ---
 
 ```python
-print(f"[OK] Confirmed: Connected to {server}")
+print(f"[OK] {server}-এর সঙ্গে সংযোগ নিশ্চিত হয়েছে")
 return True
 ```
 
-If the server matches:
+server-এর নাম মিলে গেলে:
 
-* A confirmation is printed
-* The function returns `True`
+* নিশ্চিত হওয়ার বার্তা দেখানো হয়;
+* function `True` ফেরত দেয়।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-In this example, `account_info_string()` is used as a simple source of string account parameters.
+এই উদাহরণে account-এর string parameter পাওয়ার সহজ উৎস হিসেবে `account_info_string()` ব্যবহার করা হয়েছে।
 
-The method returns one string value, while all verification logic and reaction to the result is completely within the calling code.
+method-টি একটি string value ফেরত দেয়; যাচাইয়ের logic এবং ফল অনুযায়ী ব্যবস্থা নেওয়ার পুরো দায়িত্ব call করা code-এর।

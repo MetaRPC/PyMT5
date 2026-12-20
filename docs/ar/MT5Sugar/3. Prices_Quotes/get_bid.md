@@ -97,16 +97,16 @@ print(f"سعر BID لزوج EURUSD: {bid:.5f}")
 ```python
 # لديك صفقة شراء بسعر 1.08000
 entry_price = 1.08000
-target_profit = 50  # نقاط pip
+target_profit = 50  # pips
 
 bid = await sugar.get_bid("EURUSD")
-profit_نقاط pip = (bid - entry_price) * 10000
+profit_pips = (bid - entry_price) * 10000
 
-if profit_نقاط pip >= target_profit:
-    print(f"تم بلوغ الهدف! الربح: {profit_نقاط pip:.1f} نقاط pip")
+if profit_pips >= target_profit:
+    print(f"تم بلوغ الهدف! الربح: {profit_pips:.1f} pips")
     ticket = await sugar.close_position(position_ticket)
 else:
-    print(f"بانتظار الهدف... الربح الحالي: {profit_نقاط pip:.1f} نقاط pip")
+    print(f"بانتظار الهدف... الربح الحالي: {profit_pips:.1f} pips")
 ```
 
 ---
@@ -116,11 +116,11 @@ else:
 ```python
 bid = await sugar.get_bid("EURUSD")
 ask = await sugar.get_ask("EURUSD")
-spread = (ask - bid) * 10000  # Convert to نقاط pip
+spread = (ask - bid) * 10000  # Convert to pips
 
 print(f"BID:    {bid:.5f}")
 print(f"ASK:    {ask:.5f}")
-print(f"الفارق السعري: {spread:.1f} نقاط pip")
+print(f"الفارق السعري: {spread:.1f} pips")
 ```
 
 ---
@@ -137,10 +137,10 @@ print(f"الفارق السعري: {spread:.1f} نقاط pip")
 **BID مقارنةً بـ ASK:**
 
 ```python
-# BID = price you SELL at (close long, مفتوح short)
+# BID هو السعر الذي تبيع به (لإغلاق مركز long أو فتح مركز short)
 bid = await sugar.get_bid("EURUSD")
 
-# ASK = price you BUY at (مفتوح long, close short)
+# ASK هو السعر الذي تشتري به (لفتح مركز long أو إغلاق مركز short)
 ask = await sugar.get_ask("EURUSD")
 
 # الفارق السعري = broker's commission
@@ -183,11 +183,11 @@ bid = await sugar.get_bid("EURUSD")  # Always works
 
 1. **استخدم BID لإغلاق صفقات الشراء** - تبيع بسعر BID
 
-2. **BID for مفتوحing shorts** - الدخول في صفقة بيع بسعر BID
+2. **استخدم BID لفتح مراكز البيع** — يكون الدخول في صفقة بيع بسعر BID.
 
 3. **أقل من ASK دائمًا** - BID + spread = ASK
 
-4. **Use get_price_info()** - جلب BID وASK والفارق السعري دفعةً واحدة
+4. **استخدم `get_price_info()`** — لجلب BID وASK وSpread دفعةً واحدة
 
 5. **يتحدث في الوقت الفعلي** - يتغير السعر مع كل tick
 

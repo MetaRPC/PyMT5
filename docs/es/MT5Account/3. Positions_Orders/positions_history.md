@@ -1,12 +1,12 @@
 # Obtener posiciones históricas cerradas
 
-**Solicitud:** obtener posiciones históricas cerradas dentro de un intervalo de tiempo, con opciones de ordenación y paginación.
+> **Solicitud:** obtener posiciones históricas cerradas dentro de un intervalo de tiempo, con opciones de ordenación y paginación.
 
 **Información de la API:**
 
 - **API de bajo nivel:** `MT5Account.positions_history(...)` (definida en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.AccountHelper`
-- **Definición Proto:** `PositionsHistory` (definida en `mt5-term-api-account-helper.proto`)
+- **Definición de Proto:** `PositionsHistory` (definida en `mt5-term-api-account-helper.proto`)
 - **Enums de este método:** 2 enums con 13 constantes en total (1 de entrada, 1 de salida)
 
 ### RPC
@@ -39,7 +39,6 @@ Utiliza este método para recuperar posiciones históricas cerradas:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [positions_history - Cómo funciona](../HOW_IT_WORK/3. Position_Orders_Information_HOW/positions_history_HOW.md)**
 
 ---
@@ -172,7 +171,6 @@ Definido en `mt5-term-api-account-helper.proto`.
 | `AH_POSITION_TICKET_DESC` | 3 | Ordenar por ID del ticket descendente |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -200,7 +198,6 @@ Definido en `mt5-term-api-account-helper.proto`. Se utiliza en `PositionHistoryI
 | `AH_ORDER_TYPE_CLOSE_BY` | 8 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 

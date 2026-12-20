@@ -18,10 +18,10 @@
 
 ```python
 async def order_calc_margin(
-    request: OrderCalcالهامشRequest,
+    request: OrderCalcMarginRequest,
     deadline: Optional[datetime] = None,
     cancellation_event: Optional[asyncio.Event] = None,
-) -> OrderCalcالهامشData
+) -> OrderCalcMarginData
 ```
 
 النقاط الأساسية:
@@ -57,7 +57,7 @@ async def risk_based_sizing(symbol: str, risk_percent: float = 2.0):
     print("-" * 45)
 
     for volume in volumes:
-        request = OrderCalcالهامشRequest(
+        request = OrderCalcMarginRequest(
             symbol=symbol,
             order_type=ORDER_TYPE_TF_BUY,
             volume=volume,
@@ -112,7 +112,7 @@ max_risk_amount = summary.account_balance * (risk_percent / 100.0)
 ### 3️⃣ تكوين صفقة افتراضية
 
 ```python
-request = OrderCalcالهامشRequest(
+request = OrderCalcMarginRequest(
     symbol=symbol,
     order_type=ORDER_TYPE_TF_BUY,
     volume=volume,

@@ -1,18 +1,18 @@
-## on_symbol_tick — How it works
+## on_symbol_tick — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-`on_symbol_tick()` is a low-level streaming method designed to receive **raw tick data in real-time** for one or multiple symbols.
+`on_symbol_tick()` একটি low-level streaming method; এক বা একাধিক symbol-এর **raw tick data real time-এ** পাওয়ার জন্য এটি তৈরি।
 
-The method provides access to each market tick (bid / ask), but **does not perform any calculations or maintain state**. All derived metrics, analytics, and trading logic are implemented exclusively on the user side.
+method-টি প্রতিটি market tick (bid / ask) দেয়, কিন্তু **কোনো হিসাব করে না বা state সংরক্ষণ করে না**। derived metric, analysis ও trading logic user code-এ থাকে।
 
-In this example, the tick stream is used to **collect bid-ask spread statistics** over a fixed time period.
+এই উদাহরণে নির্দিষ্ট সময় ধরে **bid-ask spread-এর statistics সংগ্রহে** tick stream ব্যবহার করা হয়েছে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def on_symbol_tick(
@@ -22,16 +22,16 @@ async def on_symbol_tick(
     -> AsyncIterator[OnSymbolTickData]
 ```
 
-Key features:
+মূল বৈশিষ্ট্য:
 
-* asynchronous streaming method (`async for`)
-* returns stream of tick updates
-* has no built-in stop mechanism
-* lifetime is fully controlled by the user
+* asynchronous streaming method (`async for`);
+* tick update-এর stream ফেরত দেয়;
+* নিজে থেকে থামার ব্যবস্থা নেই;
+* কতক্ষণ চলবে তা user পুরোপুরি নিয়ন্ত্রণ করেন।
 
 ---
 
-## 🧩 Code Example — Track bid-ask spread statistics
+## 🧩 কোডের উদাহরণ — bid-ask spread-এর statistics track
 
 ```python
 import asyncio
@@ -70,14 +70,14 @@ async def track_spread_stats():
             spread = tick.ask - tick.bid
             spreads[tick.symbol].append(spread)
 
-        print("\n=== Spread Statistics ===")
+        print("\n=== spread-এর statistics ===")
         for symbol, values in spreads.items():
             avg_spread = sum(values) / len(values)
             print(f"\n{symbol}:")
-            print(f"  Ticks received: {len(values)}")
-            print(f"  Average spread: {avg_spread * 10000:.1f} pips")
-            print(f"  Min spread: {min(values) * 10000:.1f} pips")
-            print(f"  Max spread: {max(values) * 10000:.1f} pips")
+            print(f"  পাওয়া tick: {len(values)}")
+            print(f"  গড় spread: {avg_spread * 10000:.1f} pips")
+            print(f"  সর্বনিম্ন spread: {min(values) * 10000:.1f} pips")
+            print(f"  সর্বোচ্চ spread: {max(values) * 10000:.1f} pips")
 
     finally:
         await account.channel.close()
@@ -87,38 +87,38 @@ asyncio.run(track_spread_stats())
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Data Storage Preparation
+### 1️⃣ Data সংরক্ষণের প্রস্তুতি
 
 ```python
 spreads = defaultdict(list)
 ```
 
-A structure is created to accumulate user data:
+user-এর data জমা রাখতে একটি structure তৈরি হয়:
 
-* key — trading symbol name
-* value — list of recorded spread values
+* key — trading symbol-এর নাম;
+* value — নথিবদ্ধ spread value-এর list।
 
-The `on_symbol_tick()` method **does not aggregate or store history**, so all statistics are collected manually.
+`on_symbol_tick()` **data aggregate বা history সংরক্ষণ করে না**, তাই সব statistics হাতে সংগ্রহ করতে হয়।
 
 ---
 
-### 2️⃣ Stream Lifetime Management
+### 2️⃣ Stream কতক্ষণ চলবে তা নিয়ন্ত্রণ
 
 ```python
 cancel_event = asyncio.Event()
 ```
 
-The stream has no built-in termination mechanism.
+stream নিজে থেকে বন্ধ হওয়ার ব্যবস্থা নেই।
 
-The stream lifetime is fully controlled by the user via `cancellation_event`.
+`cancellation_event` দিয়ে stream কতক্ষণ চলবে তা user পুরোপুরি নিয়ন্ত্রণ করেন।
 
 ---
 
-### 3️⃣ Asynchronous Timer-Based Termination
+### 3️⃣ Timer দিয়ে asynchronousভাবে stream বন্ধ
 
 ```python
 async def stop_after(seconds: int):
@@ -126,15 +126,15 @@ async def stop_after(seconds: int):
     cancel_event.set()
 ```
 
-Helper coroutine:
+সহায়ক coroutine:
 
-* runs in parallel with tick processing
-* waits for the specified time interval
-* properly terminates the stream without exceptions
+* tick processing-এর পাশাপাশি চলে;
+* নির্দিষ্ট সময় অপেক্ষা করে;
+* exception ছাড়াই stream নিয়মমতো বন্ধ করে।
 
 ---
 
-### 4️⃣ Subscribing to Tick Stream
+### 4️⃣ Tick stream-এ subscribe
 
 ```python
 async for tick_data in account.on_symbol_tick(
@@ -143,149 +143,149 @@ async for tick_data in account.on_symbol_tick(
 ):
 ```
 
-At this stage:
+এই ধাপে:
 
-* subscription is created for the specified symbols
-* server starts sending tick updates
-* each loop iteration corresponds to one market tick
+* নির্দিষ্ট symbol-গুলোর জন্য subscription তৈরি হয়;
+* server tick update পাঠানো শুরু করে;
+* loop-এর প্রতিটি iteration একটি market tick-এর সমান।
 
-The method returns an **event stream**, not market state.
+method-টি market state নয়, **event stream** ফেরত দেয়।
 
 ---
 
-### 5️⃣ User-Side Tick Processing
+### 5️⃣ User code-এ tick processing
 
 ```python
 spread = tick.ask - tick.bid
 spreads[tick.symbol].append(spread)
 ```
 
-This is where all business logic is executed:
+এখানেই সব business logic চলে:
 
-* calculation of derived values
-* data aggregation
-* analytics preparation
+* derived value হিসাব;
+* data aggregate;
+* analysis প্রস্তুত করা।
 
-The API acts exclusively as a data source in this process.
-
----
-
-### 6️⃣ Stream Termination and Post-Processing
-
-After `cancel_event` is set:
-
-* data stream terminates properly
-* user code proceeds to analysis
-* any necessary calculations are performed
+এই প্রক্রিয়ায় API শুধু data source হিসেবে কাজ করে।
 
 ---
 
-### 7️⃣ Post-Processing and Statistics Output
+### 6️⃣ Stream বন্ধ ও পরবর্তী processing
+
+`cancel_event` set করার পর:
+
+* data stream নিয়মমতো বন্ধ হয়;
+* user code analysis শুরু করে;
+* দরকারি হিসাব করা হয়।
+
+---
+
+### 7️⃣ পরবর্তী processing ও statistics দেখানো
 
 ```python
-print("\n=== Spread Statistics ===")
+print("\n=== spread-এর statistics ===")
 for symbol, values in spreads.items():
     avg_spread = sum(values) / len(values)
     print(f"\n{symbol}:")
-    print(f"  Ticks received: {len(values)}")
-    print(f"  Average spread: {avg_spread * 10000:.1f} pips")
-    print(f"  Min spread: {min(values) * 10000:.1f} pips")
-    print(f"  Max spread: {max(values) * 10000:.1f} pips")
+    print(f"  পাওয়া tick: {len(values)}")
+    print(f"  গড় spread: {avg_spread * 10000:.1f} pips")
+    print(f"  সর্বনিম্ন spread: {min(values) * 10000:.1f} pips")
+    print(f"  সর্বোচ্চ spread: {max(values) * 10000:.1f} pips")
 ```
 
-At this stage, the stream is already completed, and the code works **exclusively with accumulated data**.
+এই ধাপে stream ইতিমধ্যে শেষ; code **শুধু জমা করা data নিয়ে** কাজ করে।
 
-The following is performed here:
+এখানে যা করা হয়:
 
-* iteration through all symbols for which ticks were received
-* analysis of collected spread values
-* calculation of aggregated metrics
+* tick পাওয়া সব symbol ধরে এগোনো;
+* সংগৃহীত spread value বিশ্লেষণ;
+* একত্র করা metric হিসাব।
 
 ---
 
-#### Number of Received Ticks
+#### পাওয়া tick-এর সংখ্যা
 
 ```python
 len(values)
 ```
 
-Shows:
+এটি জানায়:
 
-* how many market events were received
-* actual stream density
-* indirect assessment of symbol liquidity for the selected period
+* কতগুলো market event এসেছে;
+* stream-এ event আসার প্রকৃত ঘনত্ব;
+* নির্বাচিত সময়ে symbol-এর liquidity সম্পর্কে পরোক্ষ ধারণা।
 
 ---
 
-#### Average Spread
+#### গড় spread
 
 ```python
 avg_spread = sum(values) / len(values)
 ```
 
-The average value is calculated **after stream completion**:
+গড় value **stream শেষ হওয়ার পর** হিসাব করা হয়:
 
-* API does not provide ready-made aggregates
-* calculations are performed on the user side
-* formula can be modified for any requirements
+* API তৈরি করা aggregate দেয় না;
+* হিসাব user code-এ হয়;
+* প্রয়োজন অনুযায়ী formula বদলানো যায়।
 
-Conversion to pips:
+pip-এ রূপান্তর:
 
 ```python
 avg_spread * 10000
 ```
 
-— this is a user convention, not part of the API.
+— এটি user-এর নির্ধারিত রীতি, API-এর অংশ নয়।
 
 ---
 
-#### Minimum and Maximum Spread
+#### সর্বনিম্ন ও সর্বোচ্চ spread
 
 ```python
 min(values)
 max(values)
 ```
 
-Allows to:
+এতে করা যায়:
 
-* assess the range of spread fluctuations
-* identify extreme values
-* compare behavior of different symbols
-
----
-
-## Final Responsibility Model
-
-**`on_symbol_tick()`**:
-
-* delivers raw market events
-* does not interpret data
-* does not manage lifetime
-* does not store history
-
-**User code**:
-
-* manages subscription
-* determines processing duration
-* calculates metrics
-* builds analytics or strategies
+* spread কতটা ওঠানামা করে তা বোঝা;
+* চরম value শনাক্ত করা;
+* বিভিন্ন symbol-এর আচরণ তুলনা করা।
 
 ---
 
-## Summary
+## দায়িত্বের চূড়ান্ত বিভাজন
 
-This example illustrates the raw data streaming pattern:
+**`on_symbol_tick()`-এর কাজ:**
 
-**subscribe → receive raw ticks → accumulate data → calculate statistics**
+* raw market event দেওয়া;
+* data-এর অর্থ ব্যাখ্যা না করা;
+* stream-এর lifetime নিয়ন্ত্রণ না করা;
+* history সংরক্ষণ না করা।
 
-Key points:
+**user code-এর কাজ:**
 
-* `on_symbol_tick()` delivers raw market ticks (bid/ask), not derived metrics
-* each tick is an atomic market event
-* user code is responsible for:
-  * storing tick history
-  * calculating derived values (spread, averages, min/max)
-  * determining stream lifetime
-  * post-processing accumulated data
+* subscription পরিচালনা করা;
+* কতক্ষণ processing চলবে নির্ধারণ করা;
+* metric হিসাব করা;
+* analysis বা strategy তৈরি করা।
 
-The API acts purely as a data source, while all analytics, aggregation, and interpretation remain entirely on the user side.
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে raw data stream ব্যবহারের ধাপ দেখানো হয়েছে:
+
+**subscribe → raw tick নেওয়া → data জমা → statistics হিসাব**
+
+মূল বিষয়গুলো:
+
+* `on_symbol_tick()` derived metric নয়, raw market tick (bid/ask) দেয়;
+* প্রতিটি tick একটি স্বতন্ত্র market event;
+* user code-এর দায়িত্ব:
+  * tick history সংরক্ষণ;
+  * derived value হিসাব (spread, গড়, সর্বনিম্ন/সর্বোচ্চ);
+  * stream কতক্ষণ চলবে নির্ধারণ;
+  * জমা data-র post-processing
+
+API শুধু data source হিসেবে কাজ করে; analysis, aggregation ও ব্যাখ্যার সব কাজ user code-এ থাকে।

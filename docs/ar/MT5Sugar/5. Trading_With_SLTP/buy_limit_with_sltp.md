@@ -313,7 +313,7 @@ ticket = await sugar.buy_limit_with_sltp(
 
 ## نصائح مفيدة
 
-**النصيحة 1: Use نقاط for clean orders**
+**النصيحة 1: استخدم النقاط لضبط الأوامر بدقة**
 ```python
 # تحسب النقاط قيم SL/TP الصحيحة تلقائيًا انطلاقًا من سعر الدخول
 ticket = await sugar.buy_limit_with_sltp(

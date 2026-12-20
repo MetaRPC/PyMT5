@@ -75,9 +75,7 @@
 
 ```python
 import asyncio
-
 from MetaRpcMT5 import MT5Account
-
 
 # Transmitir ticks en vivo de EURUSD
 async def stream_ticks():
@@ -86,7 +84,6 @@ async def stream_ticks():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -102,7 +99,6 @@ async def stream_ticks():
     finally:
         await account.channel.close()
 
-
 asyncio.run(stream_ticks())
 ```
 
@@ -114,7 +110,6 @@ async def monitor_trades():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -132,7 +127,6 @@ async def monitor_trades():
     finally:
         await account.channel.close()
 
-
 asyncio.run(monitor_trades())
 ```
 
@@ -144,7 +138,6 @@ async def monitor_pnl():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -161,7 +154,6 @@ async def monitor_pnl():
     finally:
         await account.channel.close()
 
-
 asyncio.run(monitor_pnl())
 ```
 
@@ -173,7 +165,6 @@ async def monitor_tickets():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -189,7 +180,6 @@ async def monitor_tickets():
     finally:
         await account.channel.close()
 
-
 asyncio.run(monitor_tickets())
 ```
 
@@ -201,7 +191,6 @@ async def transaction_log():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -216,7 +205,6 @@ async def transaction_log():
     finally:
         await account.channel.close()
 
-
 asyncio.run(transaction_log())
 ```
 
@@ -228,7 +216,6 @@ async def multiple_streams():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -264,7 +251,6 @@ async def multiple_streams():
     finally:
         await account.channel.close()
 
-
 asyncio.run(multiple_streams())
 ```
 
@@ -276,7 +262,6 @@ async def stream_with_cancellation():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -311,7 +296,6 @@ async def stream_with_cancellation():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(stream_with_cancellation())
 ```

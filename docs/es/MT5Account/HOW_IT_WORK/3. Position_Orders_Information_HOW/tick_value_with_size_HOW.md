@@ -74,7 +74,11 @@ Este ejemplo muestra un cálculo completo del parámetro Stop Loss en la aplicac
 data = await account.tick_value_with_size(symbols=[symbol])
 ```
 
-En este paso se realiza una solicitud asíncrona. El servidor devuelve los parámetros del instrumento en la lista `symbol_tick_size_infos`.
+En este paso:
+
+* se realiza una solicitud asíncrona;
+* el servidor devuelve los parámetros del instrumento;
+* los datos llegan en una lista `symbol_tick_size_infos`.
 
 El método no sabe para qué se utilizarán esos valores.
 
@@ -87,7 +91,10 @@ if not data.symbol_tick_size_infos:
     raise ValueError(f"No se encontró el símbolo {symbol}")
 ```
 
-Esta es una comprobación de la aplicación: verifica si el servidor devolvió datos y detiene el cálculo si faltan.
+Esta comprobación corresponde al código de la aplicación:
+
+* verifica si el servidor devolvió datos;
+* detiene el cálculo si faltan.
 
 ---
 
@@ -112,7 +119,11 @@ El código de la aplicación decide qué campos utilizar.
 profit_per_pip = info.TradeTickValue * 10 * lots
 ```
 
-Aquí comienza la lógica de negocio: se escala el valor del tick, se tiene en cuenta el volumen en lotes y se aplica una suposición sobre el tamaño del pip.
+Aquí comienza la lógica de negocio:
+
+* se escala el valor del tick;
+* se tiene en cuenta el volumen en lotes;
+* se aplica una suposición sobre el tamaño del pip.
 
 La API no realiza este cálculo.
 
@@ -124,7 +135,10 @@ La API no realiza este cálculo.
 max_pips = max_loss / profit_per_pip if profit_per_pip > 0 else 0
 ```
 
-En este paso se convierte la pérdida máxima admisible a pips y se evita dividir entre cero.
+En este paso:
+
+* se convierte la pérdida máxima admisible a pips;
+* se evita dividir entre cero.
 
 Esta decisión pertenece íntegramente al código de la aplicación.
 
@@ -142,9 +156,20 @@ La función devuelve un valor ya interpretado, listo para utilizarse al tomar de
 
 ## Responsabilidad del método de bajo nivel
 
-**`tick_value_with_size()`** devuelve los parámetros del valor y el tamaño del tick, pero no conoce el volumen de la posición ni el riesgo admisible y tampoco calcula el Stop Loss.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación establece el volumen y el riesgo, realiza los cálculos y toma las decisiones de trading.
+**`tick_value_with_size()`:**
+
+* devuelve los parámetros del valor y el tamaño del tick;
+* no conoce el volumen de la posición;
+* no conoce el riesgo admisible;
+* no calcula el Stop Loss.
+
+**Código de la aplicación:**
+
+* establece el volumen y el riesgo;
+* realiza los cálculos;
+* toma las decisiones de trading.
 
 ---
 

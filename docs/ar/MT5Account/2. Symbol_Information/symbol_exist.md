@@ -2,7 +2,7 @@
 
 > **الطلب:** التحقق مما إذا كان رمز بالاسم المحدد موجودًا على منصة التداول.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_exist(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`

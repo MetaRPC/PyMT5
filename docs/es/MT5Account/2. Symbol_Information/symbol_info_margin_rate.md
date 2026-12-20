@@ -1,5 +1,3 @@
-
-
 # Obtener las tasas de margen de un símbolo
 
 > **Solicitud:** obtener las tasas de margen de un símbolo y un tipo de orden.
@@ -8,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_info_margin_rate(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolInfoMarginRate` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolInfoMarginRate` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -40,7 +38,6 @@ Utiliza este método para consultar los requisitos de margen:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [symbol_info_margin_rate - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_margin_rate_HOW.md)**
 
 ---
@@ -90,7 +87,7 @@ message SymbolInfoMarginRateData {
 |---|---|---|
 | `symbol` | `str` (obligatorio) | Nombre del símbolo |
 | `order_type` | `ENUM_ORDER_TYPE` (enum) | Tipo de orden (BUY, SELL, etc.) |
-| `deadline` | `datetime` (opcional) | Plazo límite para la llamada gRPC (fecha y hora UTC) |
+| `deadline` | `datetime` (opcional) | Fecha límite para la llamada gRPC (fecha y hora UTC) |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento para cancelar la operación |
 
 ---
@@ -106,7 +103,7 @@ message SymbolInfoMarginRateData {
 
 ---
 
-## 🧱 Enums relacionados (del proto)
+## 🧱 Enumeraciones relacionadas (del proto)
 
 > **Nota:** En el código Python, utiliza la ruta completa del enum del módulo `market_info`.
 
@@ -127,7 +124,6 @@ Definido en `mt5-term-api-market-info.proto`.
 | `ORDER_TYPE_CLOSE_BY` | 8 | Cierre mediante una orden opuesta |
 
 **Uso en Python:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -136,7 +132,6 @@ rates = await account.symbol_info_margin_rate(
     symbol="EURUSD",
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
-
 print(f"Tasa de margen inicial: {rates.initial_margin_rate}")
 print(f"Tasa de margen de mantenimiento: {rates.maintenance_margin_rate}")
 ```
@@ -146,15 +141,15 @@ print(f"Tasa de margen de mantenimiento: {rates.maintenance_margin_rate}")
 ## 🧩 Notas y recomendaciones
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios mediante la reconexión automática a través de `execute_with_reconnect`.
-- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Significado de las tasas de margen:**
   - **Tasa de margen inicial:** tasa utilizada al abrir una posición (multiplicada por el valor del contrato).
   - **Tasa de margen de mantenimiento:** tasa utilizada para mantener una posición abierta.
-- **Diferencias entre tasas:** las órdenes BUY y SELL pueden tener tasas de margen diferentes para un mismo símbolo.
+- **Diferencias entre tasas:** BUY y SELL pueden tener tasas de margen distintas para un mismo símbolo.
 - **Cuentas con cobertura (Hedge):** en las cuentas con cobertura, las tasas de margen suelen ser iguales para BUY y SELL.
-- **Cuentas con compensación (Netting):** en las cuentas con compensación, los cálculos de margen pueden variar según la dirección de la posición.
+- **Cuentas con compensación (Netting):** el margen puede variar según la dirección de la posición.
 - **Cálculo:** Margen requerido = (Tamaño del contrato × Volumen × Precio) × Tasa de margen.
-- **Gestión de UUID:** el servidor genera automáticamente el UUID de la instancia del terminal si no se proporciona.  
+- **Gestión del UUID:** el servidor genera automáticamente el UUID de la instancia del terminal si no se proporciona.  
   Para tener un control explícito (por ejemplo, en escenarios de streaming), pasa `id_=uuid4()` al constructor.
 
 ---
@@ -241,7 +236,6 @@ async def calculate_required_margin(
 
     return required_margin
 
-
 # Uso
 margin = await calculate_required_margin(
     account=account,
@@ -288,7 +282,6 @@ async def can_open_position(
         print(f"  Déficit: ${required_margin - free_margin:.2f}")
         return False
 
-
 # Uso
 if await can_open_position(account, "EURUSD", 2.0):
     print("La cuenta tiene margen libre suficiente para abrir la posición de 2.0 lotes según esta estimación")
@@ -311,7 +304,7 @@ try:
     )
     print(f"Tasas de margen obtenidas: {rates.initial_margin_rate}")
 except Exception as e:
-    print(f"Timeout o error: {e}")
+    print(f"Tiempo de espera o error: {e}")
 ```
 
 ### 6) Comparar los requisitos de margen entre símbolos
@@ -335,7 +328,6 @@ async def compare_symbol_margins(account, symbols: list[str]):
         except Exception as e:
             print(f"{symbol:<10} ERROR: {e}")
 
-
 # Uso
 await compare_symbol_margins(account, ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"])
 ```
@@ -344,7 +336,6 @@ await compare_symbol_margins(account, ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"])
 
 ## 📚 Véase también
 
-- [symbol_info_double](./symbol_info_double.md) - Obtener propiedades `double` del símbolo (tamaño del contrato, precios).
-- [order_calc_margin](../5. Trading_Operations/order_calc_margin.md) - Calcular el margen para parámetros de una orden específica.
-- [account_info_double](../1. Account_Information/account_info_double.md) - Obtener información sobre el margen de la cuenta.
-
+- [symbol_info_double](./symbol_info_double.md) - Obtener las propiedades double del símbolo (tamaño del contrato, precios)
+- [order_calc_margin](../5. Trading_Operations/order_calc_margin.md) - Calcular el margen para los parámetros de una orden específica
+- [account_info_double](../1. Account_Information/account_info_double.md) - Consultar los datos de margen de la cuenta

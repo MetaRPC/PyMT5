@@ -1,16 +1,16 @@
-# Get Minimum Stop Level (`get_min_stop_level`)
+# সর্বনিম্ন Stop Level পাওয়া (`get_min_stop_level`)
 
-> **Sugar method:** Returns minimum allowed distance for Stop Loss and Take Profit in points.
+> **Sugar method:** Stop Loss ও Take Profit-এর জন্য অনুমোদিত ন্যূনতম দূরত্ব points-এ ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_min_stop_level(symbol)`
-* **Returns:** Minimum stop level in points (integer)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** ন্যূনতম stop level points-এ (integer)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_min_stop_level(self, symbol: str) -> int
@@ -18,42 +18,42 @@ async def get_min_stop_level(self, symbol: str) -> int
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol (e.g., "EURUSD") |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Minimum stop level in points (0 means no restriction) |
+| `int` | ন্যূনতম stop level points-এ (0 হলে কোনো সীমা নেই) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Gets minimum allowed distance between price and SL/TP
-- Returns value in points (not pips)
-- Used to validate SL/TP placement
+- price ও SL/TP-এর মধ্যে অনুমোদিত ন্যূনতম দূরত্ব বের করে
+- মান points-এ ফেরত দেয় (pips-এ নয়)
+- SL/TP বসানো যাচাই করতে ব্যবহৃত হয়
 - Broker-defined restriction
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Returns 0 if no minimum restriction
-- Value is in points (EURUSD: 1 point = 0.00001)
-- Same minimum applies to both SL and TP
-- Measured from current price, not open price
-- Violating this causes trade rejection
+- ন্যূনতম সীমা না থাকলে 0 ফেরত দেয়
+- মান points-এ (EURUSD: 1 point = 0.00001)
+- SL ও TP—দুটির জন্য একই ন্যূনতম দূরত্ব প্রযোজ্য
+- open price থেকে নয়, বর্তমান price থেকে মাপা হয়
+- এই সীমা না মানলে trade reject হতে পারে
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_min_stop_level()
@@ -67,15 +67,15 @@ MarketInfoService.SymbolInfoInteger(property=SYMBOL_TRADE_STOPS_LEVEL)
     ↓ returns minimum stop level
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_symbol_integer() with SYMBOL_TRADE_STOPS_LEVEL property
-2. Service forwards to Account.symbol_info_integer()
-3. Account sends gRPC request with property enum
-4. Terminal retrieves minimum stop level for symbol
-5. Returns integer value in points
+1. Sugar SYMBOL_TRADE_STOPS_LEVEL property-সহ Service.get_symbol_integer() call করে
+2. Service অনুরোধটি Account.symbol_info_integer()-এ পাঠায়
+3. Account property enum-সহ gRPC request পাঠায়
+4. Terminal symbol-এর ন্যূনতম stop level আনে
+5. points-এ integer মান ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1677`
 - Service: `src/pymt5/mt5_service.py:497`
@@ -83,28 +83,28 @@ MarketInfoService.SymbolInfoInteger(property=SYMBOL_TRADE_STOPS_LEVEL)
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_min_stop_level()` when:**
+**`get_min_stop_level()()` ব্যবহার করুন, যখন:**
 
-- Validating SL/TP before order placement
-- Calculating safe SL/TP distances
-- Building order validation logic
-- Error prevention in automated trading
-- Adjusting SL/TP to broker requirements
+- order দেওয়ার আগে SL/TP যাচাই করতে
+- নিরাপদ SL/TP distance হিসাব করা
+- order যাচাইয়ের logic তৈরি করা
+- automated trading-এ error প্রতিরোধ করতে
+- broker-এর শর্ত অনুযায়ী SL/TP সামঞ্জস্য করতে
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Broker has no restrictions (returns 0 anyway)
-- Already know the minimum level
-- Not using SL/TP in orders
-- Only doing market orders without SL/TP
+- broker-এর কোনো সীমা নেই (তবু 0 ফেরত আসে)
+- ন্যূনতম level আগে থেকেই জানা আছে
+- order-এ SL/TP ব্যবহার করছেন না
+- SL/TP ছাড়া শুধু market order দিচ্ছেন
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Check Minimum Stop Level
+### উদাহরণ ১: Check Minimum Stop Level
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -122,26 +122,26 @@ async def check_min_level():
 
     symbol = "EURUSD"
 
-    # Get minimum stop level
+    # ন্যূনতম stop level বের করুন
     min_level = await sugar.get_min_stop_level(symbol)
 
     if min_level == 0:
-        print(f"{symbol}: No minimum stop level restriction")
+        print(f"{symbol}: ন্যূনতম stop level-এর কোনো সীমা নেই")
     else:
-        print(f"{symbol}: Minimum stop level = {min_level} points")
+        print(f"{symbol}: ন্যূনতম stop level = {min_level} points")
 
-        # Get symbol info to convert points to price
+        # points-কে price-এ রূপান্তর করতে symbol info নিন
         info = await sugar.get_symbol_info(symbol)
         min_distance = min_level * info.point
 
-        print(f"Minimum SL/TP distance: {min_distance:.{info.digits}f}")
+        print(f"SL/TP-এর ন্যূনতম দূরত্ব: {min_distance:.{info.digits}f}")
 
 # Output:
-# EURUSD: Minimum stop level = 20 points
+# EURUSD: সর্বনিম্ন stop level = 20 points
 # Minimum SL/TP distance: 0.00020
 ```
 
-### Example 2: Validate SL/TP Before Order
+### উদাহরণ ২: Validate SL/TP Before Order
 
 ```python
 async def validate_sltp():
@@ -157,28 +157,28 @@ async def validate_sltp():
 
     symbol = "EURUSD"
 
-    # Get current price and min level
+    # বর্তমান price ও ন্যূনতম level নিন
     bid = await sugar.get_bid(symbol)
     min_level = await sugar.get_min_stop_level(symbol)
     info = await sugar.get_symbol_info(symbol)
 
-    # Desired SL 10 points from price
+    # কাঙ্ক্ষিত SL price থেকে 10 points দূরে
     desired_sl_points = 10
     desired_sl = bid - (desired_sl_points * info.point)
 
-    # Validate
+    # যাচাই করুন
     if min_level > 0 and desired_sl_points < min_level:
-        print(f"ERROR: SL too close to price")
-        print(f"Desired: {desired_sl_points} points")
-        print(f"Minimum: {min_level} points")
+        print(f"ERROR: SL price-এর খুব কাছে")
+        print(f"কাঙ্ক্ষিত দূরত্ব: {desired_sl_points} points")
+        print(f"ন্যূনতম দূরত্ব: {min_level} points")
 
-        # Adjust to minimum
+        # সর্বনিম্ন মান অনুযায়ী সমন্বয় করুন
         adjusted_sl = bid - (min_level * info.point)
-        print(f"Adjusted SL: {adjusted_sl:.{info.digits}f}")
+        print(f"সামঞ্জস্য করা SL: {adjusted_sl:.{info.digits}f}")
     else:
-        print(f"SL validation passed")
+        print(f"SL যাচাই সফল হয়েছে")
 
-        # Safe to place order
+        # order দেওয়া নিরাপদ
         ticket = await sugar.sell_market_with_sltp(
             symbol,
             volume=0.1,
@@ -192,7 +192,7 @@ async def validate_sltp():
 # Adjusted SL: 1.08412
 ```
 
-### Example 3: Safe SL/TP Calculator
+### উদাহরণ ৩: Safe SL/TP Calculator
 
 ```python
 async def calculate_safe_sltp():
@@ -213,17 +213,17 @@ async def calculate_safe_sltp():
     min_level = await sugar.get_min_stop_level(symbol)
     info = await sugar.get_symbol_info(symbol)
 
-    # User wants 50 pips SL/TP
+    # ব্যবহারকারী 50 pips SL/TP চান
     desired_pips = 50
     desired_points = desired_pips * 10  # 500 points
 
-    # Check against minimum
+    # সর্বনিম্ন মানের সঙ্গে তুলনা করুন
     actual_points = max(desired_points, min_level)
 
     if actual_points > desired_points:
-        print(f"Adjusted from {desired_pips} to {actual_points/10} pips (broker minimum)")
+        print(f"broker-এর ন্যূনতম সীমা অনুযায়ী {desired_pips} থেকে {actual_points/10} pips-এ সমন্বয় করা হয়েছে")
 
-    # Calculate SL/TP for BUY order
+    # BUY order-এর SL/TP হিসাব করুন
     sl_price = ask - (actual_points * info.point)
     tp_price = ask + (actual_points * info.point)
 
@@ -231,84 +231,84 @@ async def calculate_safe_sltp():
     print(f"SL: {sl_price:.{info.digits}f} ({actual_points} points)")
     print(f"TP: {tp_price:.{info.digits}f} ({actual_points} points)")
 
-    # Place order
+    # order দিন
     ticket = await sugar.buy_market_with_sltp(
         symbol,
         volume=0.1,
         sl=sl_price,
         tp=tp_price
     )
-    print(f"Order placed: {ticket}")
+    print(f"order দেওয়া হয়েছে: {ticket}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Confusing points and pips**
+**সাধারণ ভুল ১: Confusing points and pips**
 ```python
-# ERROR: min_level is in points, not pips
+# ERROR: min_level pips-এ নয়, points-এ
 min_level = await sugar.get_min_stop_level("EURUSD")
-# Returns 20 (points), not 2 (pips)
+# 2 pips নয়, 20 points ফেরত দেয়
 
-# Setting SL 20 pips away instead of 20 points
+# 20 points-এর বদলে SL 20 pips দূরে নির্ধারণ করা
 info = await sugar.get_symbol_info("EURUSD")
 sl = bid - (min_level * info.point * 10)  # WRONG! Too far
 ```
 
-**Solution:** Use points directly
+**সমাধান:** Use points directly
 ```python
 min_level = await sugar.get_min_stop_level("EURUSD")
 info = await sugar.get_symbol_info("EURUSD")
 
-# Correct: min_level is already in points
+# সঠিক: min_level আগে থেকেই points-এ আছে
 sl = bid - (min_level * info.point)
 ```
 
-**Pitfall 2: Not checking for zero**
+**সাধারণ ভুল ২: Not checking for zero**
 ```python
-# Assuming minimum always exists
+# ন্যূনতম সীমা সব সময় আছে ধরে নেওয়া
 min_level = await sugar.get_min_stop_level("EURUSD")
 
-# If returns 0, no minimum required
-# Your validation logic might fail
+# 0 ফেরত এলে ন্যূনতম দূরত্ব প্রয়োজন নেই
+# validation logic ব্যর্থ হতে পারে
 if desired_points < min_level:  # Always False if min_level=0
-    print("Too close")
+    print("খুব কাছে")
 ```
 
-**Solution:** Check for zero explicitly
+**সমাধান:** Check for zero explicitly
 ```python
 min_level = await sugar.get_min_stop_level("EURUSD")
 
 if min_level > 0 and desired_points < min_level:
-    print(f"Too close, minimum is {min_level} points")
+    print(f"খুব কাছে, minimum is {min_level} points")
 ```
 
-**Pitfall 3: Using open price instead of current price**
+**সাধারণ ভুল ৩: বর্তমান price-এর বদলে open price ব্যবহার করা**
 ```python
-# ERROR: Minimum is from CURRENT price, not open price
+# ERROR: ন্যূনতম দূরত্ব open price নয়, বর্তমান price থেকে মাপা হয়
 open_price = 1.08500
 sl = open_price - (min_level * info.point)
 
-# If current price moved, this SL might violate minimum
+# বর্তমান price সরে গেলে এই SL ন্যূনতম সীমা ভঙ্গ করতে পারে
 ```
 
-**Solution:** Always use current market price
+**সমাধান:** সব সময় বর্তমান market price ব্যবহার করুন
 ```python
-# For BUY position (check against BID)
+# BUY position-এর ক্ষেত্রে (BID-এর সঙ্গে যাচাই করুন)
 current_bid = await sugar.get_bid(symbol)
 sl = current_bid - (min_level * info.point)
 
-# For SELL position (check against ASK)
+# SELL position-এর ক্ষেত্রে (ASK-এর সঙ্গে যাচাই করুন)
 current_ask = await sugar.get_ask(symbol)
 sl = current_ask + (min_level * info.point)
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: SL/TP validator helper**
+**পরামর্শ ১: SL/TP validator helper**
 ```python
 async def validate_sltp_distance(sugar, symbol, order_type, price, sl, tp):
     """Validate SL/TP meet minimum distance requirement."""
@@ -320,52 +320,52 @@ async def validate_sltp_distance(sugar, symbol, order_type, price, sl, tp):
     info = await sugar.get_symbol_info(symbol)
     min_distance = min_level * info.point
 
-    # Check SL
+    # SL পরীক্ষা করুন
     if sl is not None:
         sl_distance = abs(price - sl)
         if sl_distance < min_distance:
-            print(f"SL too close: {sl_distance:.{info.digits}f} < {min_distance:.{info.digits}f}")
+            print(f"SL খুব কাছে: {sl_distance:.{info.digits}f} < {min_distance:.{info.digits}f}")
             return False
 
-    # Check TP
+    # TP পরীক্ষা করুন
     if tp is not None:
         tp_distance = abs(price - tp)
         if tp_distance < min_distance:
-            print(f"TP too close: {tp_distance:.{info.digits}f} < {min_distance:.{info.digits}f}")
+            print(f"TP খুব কাছে: {tp_distance:.{info.digits}f} < {min_distance:.{info.digits}f}")
             return False
 
     return True
 
-# Usage
+# ব্যবহার
 ask = await sugar.get_ask("EURUSD")
 sl = ask - 0.00010  # 10 points
 
 is_valid = await validate_sltp_distance(sugar, "EURUSD", "BUY", ask, sl, None)
 ```
 
-**Tip 2: Auto-adjust to minimum**
+**পরামর্শ ২: Auto-adjust to minimum**
 ```python
 async def adjust_sltp_to_minimum(sugar, symbol, desired_points):
     """Ensure SL/TP meets minimum requirement."""
     min_level = await sugar.get_min_stop_level(symbol)
 
-    # Use greater of desired or minimum
+    # কাঙ্ক্ষিত ও ন্যূনতম মানের মধ্যে বড়টি ব্যবহার করুন
     actual_points = max(desired_points, min_level)
 
     if actual_points > desired_points:
-        print(f"Adjusted from {desired_points} to {actual_points} points (broker minimum)")
+        print(f"broker-এর ন্যূনতম সীমা অনুযায়ী {desired_points} থেকে {actual_points} points-এ সমন্বয় করা হয়েছে")
 
     return actual_points
 
-# Usage
+# ব্যবহার
 actual_points = await adjust_sltp_to_minimum(sugar, "EURUSD", desired_points=10)
 ```
 
-**Tip 3: Convert points to price helper**
+**পরামর্শ ৩: points-কে price-এ রূপান্তর করার helper**
 ```python
 async def calculate_sltp_prices(sugar, symbol, order_type, distance_points):
     """Calculate SL/TP prices ensuring minimum distance."""
-    # Get minimum and adjust
+    # ন্যূনতম মান নিন এবং সমন্বয় করুন
     min_level = await sugar.get_min_stop_level(symbol)
     actual_points = max(distance_points, min_level)
 
@@ -388,15 +388,15 @@ async def calculate_sltp_prices(sugar, symbol, order_type, distance_points):
         "distance_points": actual_points
     }
 
-# Usage
+# ব্যবহার
 prices = await calculate_sltp_prices(sugar, "EURUSD", "BUY", distance_points=50)
 print(f"Entry: {prices['entry']}, SL: {prices['sl']}, TP: {prices['tp']}")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_symbol_info](get_symbol_info.md) - Get symbol parameters including point value
-- [buy_market_with_sltp](../5.%20Trading_With_SLTP/buy_market_with_sltp.md) - Open BUY with SL/TP
-- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) - Modify SL/TP on position
+- [get_symbol_info](get_symbol_info.md) - point value-সহ symbol parameter নিন
+- [buy_market_with_sltp](../5.%20Trading_With_SLTP/buy_market_with_sltp.md) - SL/TP-সহ BUY খুলুন
+- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) - position-এর SL/TP পরিবর্তন করুন

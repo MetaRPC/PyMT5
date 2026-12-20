@@ -1,20 +1,20 @@
-## symbol_info_session_trade — How it works
+## symbol_info_session_trade — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to determine **whether trading is allowed for a symbol at the current moment** using the low-level asynchronous method `symbol_info_session_trade()`.
+এই উদাহরণে low-level asynchronous method `symbol_info_session_trade()` ব্যবহার করে **এই মুহূর্তে একটি symbol-এ trading করা যাবে কি না** নির্ধারণ করা হয়েছে।
 
-Unlike quote sessions, trading sessions answer a different question:
+quote session-এর সঙ্গে trading session-এর প্রশ্নটি আলাদা:
 
-> *Can you **open and close trades** for this symbol right now?*
+> *এই মুহূর্তে এই symbol-এ trade **খোলা ও বন্ধ করা যাবে কি?*
 
-This is a typical safety check used before sending orders.
+order পাঠানোর আগে এটি একটি প্রচলিত safety check।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_info_session_trade(
@@ -26,17 +26,17 @@ async def symbol_info_session_trade(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* `symbol` — trading symbol name
-* `day_of_week` — day of week for which to check the trading session
-* `session_index` — trading session index within the day (numbered from `0`)
-* The method returns an object with trading session start and end times
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `symbol` — trading symbol-এর নাম।
+* `day_of_week` — যে দিনের trading session পরীক্ষা করতে হবে।
+* `session_index` — ওই দিনের trading session index (গণনা `0` থেকে শুরু)।
+* method-টি trading session-এর শুরুর ও শেষের সময়সহ object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Checking if trading is allowed now
+## 🧩 কোডের উদাহরণ — এখন trading করা যাবে কি না পরীক্ষা
 
 ```python
 async def is_trading_allowed(account, symbol: str) -> bool:
@@ -62,15 +62,15 @@ async def is_trading_allowed(account, symbol: str) -> bool:
         return False
 ```
 
-In this example, the method is used to check **a single trading session** at the current moment.
+এই উদাহরণে বর্তমান মুহূর্তে **একটি trading session** পরীক্ষা করতে method-টি ব্যবহার করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Determining Current Day of Week
+### 1️⃣ আজ সপ্তাহের কোন দিন তা নির্ধারণ
 
 ```python
 now = datetime.now(timezone.utc)
@@ -79,20 +79,20 @@ if day_of_week == 7:
     day_of_week = 0
 ```
 
-Here, data is prepared for the API call.
+এখানে API call-এর জন্য data প্রস্তুত করা হয়।
 
-* `datetime.weekday()` returns a number from `0` (Monday) to `6` (Sunday)
-* The `DayOfWeek` enum in MT5 uses:
+* `datetime.weekday()` `0` (Monday) থেকে `6` (Sunday) পর্যন্ত একটি number ফেরত দেয়।
+* MT5-এর `DayOfWeek` enum-এ ক্রমটি হলো:
 
-  * `0` — Sunday
-  * `1` — Monday
+  * `0` — Sunday;
+  * `1` — Monday;
   * …
 
-The code converts the value to the format expected by the `symbol_info_session_trade()` method.
+code-টি value-কে `symbol_info_session_trade()` method-এর প্রত্যাশিত format-এ রূপান্তর করে।
 
 ---
 
-### 2️⃣ Requesting Trading Session
+### 2️⃣ Trading session চাওয়া
 
 ```python
 session = await account.symbol_info_session_trade(
@@ -102,72 +102,72 @@ session = await account.symbol_info_session_trade(
 )
 ```
 
-At this step, one asynchronous call is performed.
+এই ধাপে একটি asynchronous call করা হয়।
 
-The method answers the question:
+method-টি এই প্রশ্নের উত্তর দেয়:
 
-> *Is there a trading session with index 0 for this symbol on this day?*
+> *এই দিনে এই symbol-এর জন্য index 0-তে কোনো trading session আছে কি?*
 
-If the session exists:
+session থাকলে:
 
-* an object with trading start and end times is returned
+* trading শুরুর ও শেষের সময়সহ object ফেরত আসে।
 
-If the session does not exist:
+session না থাকলে:
 
-* the server returns an error
-* control passes to the `except` block
+* server error ফেরত দেয়;
+* control `except` block-এ যায়।
 
 ---
 
-### 3️⃣ Converting Current Time to API Format
+### 3️⃣ বর্তমান সময় API format-এ রূপান্তর
 
 ```python
 current_seconds = now.hour * 3600 + now.minute * 60 + now.second
 ```
 
-Trading session time is returned as **number of seconds from the beginning of the day**.
+trading session-এর সময় **দিনের শুরু থেকে মোট সেকেন্ড** হিসেবে ফেরত আসে।
 
-To correctly compare current time with session boundaries, it is converted to the same format.
+বর্তমান সময়ের সঙ্গে session-এর সীমা সঠিকভাবে তুলনা করতে এটিকেও একই format-এ রূপান্তর করা হয়।
 
 ---
 
-### 4️⃣ Checking Time Interval Match
+### 4️⃣ সময় session-এর মধ্যে পড়ে কি না পরীক্ষা
 
 ```python
 if getattr(session, "from").seconds <= current_seconds <= session.to.seconds:
     return True
 ```
 
-This is the key check in the example.
+উদাহরণটির মূল check এটি।
 
-* if current time is within the trading session
-* trading is considered allowed
+* বর্তমান সময় trading session-এর মধ্যে থাকলে;
+* trading করা যাবে বলে ধরা হয়।
 
-If current time falls outside the interval — trading is closed.
+বর্তমান সময় এই interval-এর বাইরে হলে trading বন্ধ।
 
 ---
 
-### 5️⃣ Handling Absence of Trading Session
+### 5️⃣ Trading session না থাকার পরিস্থিতি
 
 ```python
 except Exception:
     return False
 ```
 
-If:
+যদি:
 
-* the trading session does not exist
-* the day is non-trading
-* the session index is absent
+* trading session না থাকে;
+* দিনটি trading-এর দিন না হয়;
+* session index না থাকে,
 
-The function returns `False`.
+তাহলে function `False` ফেরত দেয়।
 
-The absence of a trading session is treated as a normal situation.
+trading session না থাকাকে স্বাভাবিক পরিস্থিতি হিসেবে ধরা হয়।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-In this example, `symbol_info_session_trade()` is used to check whether trading is allowed for the symbol at the current moment.
+এই উদাহরণে এই মুহূর্তে symbol-এ trading করা যাবে কি না পরীক্ষা করতে `symbol_info_session_trade()` ব্যবহার করা হয়েছে।
 
-The method returns the time boundaries of a single trading session, while all logic for determining current time, comparison, and result interpretation is performed on the user code side.
+method-টি একটি trading session-এর সময়সীমা ফেরত দেয়। বর্তমান সময় নির্ধারণ, তুলনা ও ফলাফলের ব্যাখ্যার সব logic user code-এ করা হয়।

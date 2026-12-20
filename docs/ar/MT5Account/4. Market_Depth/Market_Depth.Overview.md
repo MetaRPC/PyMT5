@@ -16,17 +16,17 @@
 
 **ملاحظة:** جميع عمليات DOM طرق غير متزامنة. راجع صفحة كل طريقة للاطلاع على أمثلة مفصلة.
 
-* **[market_book_add](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_add_HOW.md)** — أمثلة الاشتراك
-* **[market_book_get](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_get_HOW.md)** — أنماط تحليل DOM
-* **[market_book_release](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_release_HOW.md)** — أمثلة تحرير الموارد
+* **[market_book_add](../HOW_IT_WORK/4.%20Market_Depth%28DOM%29_HOW/market_book_add_HOW.md)** — أمثلة الاشتراك
+* **[market_book_get](../HOW_IT_WORK/4.%20Market_Depth%28DOM%29_HOW/market_book_get_HOW.md)** — أنماط تحليل DOM
+* **[market_book_release](../HOW_IT_WORK/4.%20Market_Depth%28DOM%29_HOW/market_book_release_HOW.md)** — أمثلة تحرير الموارد
 
 ---
 
 ## 🧭 شرح مبسّط
 
-* **market_book_add** -> **الاشتراك** to المستوى 2 market data (order book).
-* **market_book_get** -> **جلب** current DOM snapshot with bid/ask المستويات.
-* **market_book_release** -> **إلغاء الاشتراك** and free resources when done.
+* **market_book_add** → **الاشتراك** في بيانات السوق من المستوى الثاني (دفتر الأوامر).
+* **market_book_get** → **جلب** لقطة DOM الحالية، بما فيها مستويات Bid وAsk.
+* **market_book_release** → **إلغاء الاشتراك** وتحرير الموارد بعد الانتهاء.
 
 > قاعدة عامة: **اشترك مرة واحدة** باستخدام `market_book_add`، و**استعلم مرارًا** باستخدام `market_book_get`، ثم **حرر الموارد** باستخدام `market_book_release`.
 
@@ -378,7 +378,7 @@ async def find_key_levels():
 
         for i, entry in enumerate(sorted_levels[:5], 1):
             entry_type = "SELL" if entry.type in [0, 2] else "BUY"
-            print(f"{i}. {entry_type:<6} {entry.price:.5f} - {entry.volume_real:.2f} لوت")
+            print(f"{i}. {entry_type:<6} {entry.price:.5f} - {entry.volume_real:.2f} lots")
 
         # تنظيف الموارد
         await account.market_book_release(symbol)
@@ -393,8 +393,8 @@ asyncio.run(find_key_levels())
 
 ## 📚 راجع أيضًا
 
-* **الرموز:** [symbol_select](../2.%20الرمز_Information/symbol_select.md) — إضافة الرمز إلى Market Watch قبل الاشتراك
-* **الأسعار:** [symbol_info_tick](../2.%20الرمز_Information/symbol_info_tick.md) — جلب أسعار tick الحالية
+* **الرموز:** [symbol_select](../2.%20Symbol_Information/symbol_select.md) — إضافة الرمز إلى Market Watch قبل الاشتراك
+* **الأسعار:** [symbol_info_tick](../2.%20Symbol_Information/symbol_info_tick.md) — جلب أسعار tick الحالية
 * **البث:** [on_symbol_tick](../6.%20Streaming_Methods/on_symbol_tick.md) — بث tick آني
 
 

@@ -16,6 +16,7 @@
 async def get_margin(self) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -50,6 +51,7 @@ MT5Account.account_info_double(property_id=ACCOUNT_MARGIN)
 AccountInformationService.AccountInfoDouble(property_id=10)
     ↓ terminal MT5
 ```
+
 
 **Qué ocurre:**
 
@@ -86,6 +88,7 @@ print(f"Margen utilizado: ${margin:.2f}")
 # Salida: Margen utilizado: $500.00
 ```
 
+
 ### 2) Comprobar el margen disponible antes de operar
 
 ```python
@@ -100,6 +103,7 @@ print(f"Margen libre:     ${free_margin:.2f}")
 if free_margin < 100:
     print("Margen libre insuficiente para operar")
 ```
+
 
 ### 3) Calcular el nivel de margen
 
@@ -118,6 +122,7 @@ if margin > 0:
 else:
     print("No hay posiciones abiertas")
 ```
+
 
 ---
 
@@ -145,6 +150,7 @@ free_margin = await sugar.get_free_margin()
 margin_level = await sugar.get_margin_level()
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -158,8 +164,9 @@ print(f"Tengo ${margin:.2f}")  # Está reservado, no disponible
 
 # CORRECTO: consultar el balance o el capital
 balance = await sugar.get_balance()
-print(f"Balance: ${balance:.2f}")
+print(f"Saldo: ${balance:.2f}")
 ```
+
 
 ### 2) No comprobar el margen antes de operar
 
@@ -176,6 +183,7 @@ if free_margin >= required_margin:
 else:
     print("Margen insuficiente")
 ```
+
 
 ---
 

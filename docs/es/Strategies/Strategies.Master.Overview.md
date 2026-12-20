@@ -33,7 +33,7 @@ Los cinco ejemplos están en [`examples/4_orchestrators/`](https://github.com/Me
 
 Los orquestadores son clases Python asíncronas que utilizan `MT5Service` y `MT5Sugar` sobre la API de tres capas:
 
-```text
+```
 ORCHESTRATORS  (examples/4_orchestrators/)
   Trailing Stop · Position Scaler · Grid Trader · Risk Manager · Portfolio Rebalancer
         │  bucle asíncrono, seguimiento de P&L, decisiones y operaciones
@@ -44,6 +44,7 @@ MT5Service    fachada tipada (stream_position_profits, modify_order, place_order
         ▼
 MT5Account    gRPC de bajo nivel
 ```
+
 
 Cada orquestador supervisa posiciones mediante una transmisión (normalmente `stream_position_profits()`) y gestiona la interrupción con `Ctrl+C` usando un evento de cancelación. Consulte [Administración de streaming gRPC](../All_Guides/GRPC_STREAM_MANAGEMENT.md).
 
@@ -68,6 +69,7 @@ async def main():
 asyncio.run(main())
 ```
 
+
 Para probarlos rápidamente desde el menú:
 
 ```bash
@@ -75,6 +77,7 @@ cd examples
 python main.py              # menú interactivo
 python main.py trailing     # también: scaler / grid / risk / rebalancer
 ```
+
 
 ## Comportamiento común
 

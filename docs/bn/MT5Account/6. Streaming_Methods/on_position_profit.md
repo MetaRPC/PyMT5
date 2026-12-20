@@ -1,46 +1,47 @@
-# Stream Real-Time Position Profit/Loss
+# রিয়েল-টাইমে পজিশনের লাভ/ক্ষতি স্ট্রিম করা
 
-> **Request:** subscribe to real-time profit/loss updates for open positions.
+> **Request:** খোলা পজিশনের রিয়েল-টাইম লাভ/ক্ষতির আপডেটে সাবস্ক্রাইব করা।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Python API:** `MT5Account.on_position_profit(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **Python API:** `MT5Account.on_position_profit(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.SubscriptionService`
-* **Proto definition:** `OnPositionProfit` (defined in `mt5-term-api-subscriptions.proto`)
+* **Proto সংজ্ঞা:** `OnPositionProfit` (`mt5-term-api-subscriptions.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
-* **Service:** `mt5_term_api.SubscriptionService`
-* **Method:** `OnPositionProfit(OnPositionProfitRequest) -> stream OnPositionProfitReply`
-* **Low-level client (generated):** `SubscriptionServiceStub.OnPositionProfit(request, metadata)`
+* **service:** `mt5_term_api.SubscriptionService`
+* **method:** `OnPositionProfit(OnPositionProfitRequest) -> stream OnPositionProfitReply`
+* **নিম্ন-স্তরের client (জেনারেট করা):** `SubscriptionServiceStub.OnPositionProfit(request, metadata)`
 
 ---
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Periodic stream of position profit/loss updates.
-* **Why you need it.** Monitor P&L, implement stop-loss logic, track account performance.
-* **Periodic updates.** Updates sent at specified intervals (e.g., every 500ms).
-
----
-
-## 🎯 Purpose
-
-Use it to:
-
-* Monitor real-time profit/loss for open positions
-* Implement dynamic stop-loss and take-profit logic
-* Track account performance in real-time
-* Set up profit/loss alerts
-* Build real-time P&L dashboards
-* Detect position changes immediately
+* **এটি কী।** পজিশনের লাভ/ক্ষতির পর্যায়ক্রমিক আপডেটের স্ট্রিম।
+* **কেন এটি প্রয়োজন।** P&L পর্যবেক্ষণ করতে, Stop Loss-এর লজিক বাস্তবায়ন করতে এবং অ্যাকাউন্টের পারফরম্যান্স ট্র্যাক করতে।
+* **পর্যায়ক্রমিক আপডেট।** নির্দিষ্ট সময়ের ব্যবধানে আপডেট পাঠানো হয় (যেমন, প্রতি 500ms-এ)।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**[OnPositionProfit - How it works](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_position_profit_HOW.md)**
+এটি ব্যবহার করুন:
+
+* খোলা পজিশনের রিয়েল-টাইম লাভ/ক্ষতি পর্যবেক্ষণ করতে
+* ডায়নামিক Stop Loss এবং Take Profit লজিক বাস্তবায়ন করতে
+* রিয়েল-টাইমে অ্যাকাউন্টের পারফরম্যান্স ট্র্যাক করতে
+* লাভ/ক্ষতির অ্যালার্ট সেট করতে
+* রিয়েল-টাইম P&L ড্যাশবোর্ড তৈরি করতে
+* পজিশনের পরিবর্তন তাৎক্ষণিকভাবে শনাক্ত করতে
+
+---
+
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**[OnPositionProfit - এটি কীভাবে কাজ করে](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_position_profit_HOW.md)**
 
 ```python
 from MetaRpcMT5 import MT5Account
@@ -55,10 +56,10 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ):
         """
-        Subscribes to real-time profit updates for open positions.
+        খোলা পজিশনের রিয়েল-টাইম লাভের আপডেটে সাবস্ক্রাইব করে।
 
         Yields:
-            OnPositionProfitData: Profit update data.
+            OnPositionProfitData: লাভের আপডেটের ডেটা।
         """
 ```
 
@@ -66,90 +67,91 @@ class MT5Account:
 
 ```protobuf
 message OnPositionProfitRequest {
-  int32 timer_period_milliseconds = 1;  // Polling interval in milliseconds
-  bool ignore_empty_data = 2;           // Skip frames with no changes (default: true)
+  int32 timer_period_milliseconds = 1;  // মিলিসেকেন্ডে polling interval
+  bool ignore_empty_data = 2;           // কোনো পরিবর্তন নেই এমন frame বাদ দিন (ডিফল্ট: true)
 }
 ```
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter            | Type                           | Description                                   |
+| parameter | type | বিবরণ |
 | -------------------- | ------------------------------ | --------------------------------------------- |
-| `interval_ms`        | `int`                          | Interval in milliseconds to poll the server   |
-| `ignore_empty`       | `bool`                         | Skip frames with no change (default: True)    |
-| `cancellation_event` | `Optional[asyncio.Event]`      | Event to cancel streaming (optional)          |
+| `interval_ms` | `int` | সার্ভারে polling করার জন্য মিলিসেকেন্ডে সময়ের ব্যবধান |
+| `ignore_empty` | `bool` | কোনো পরিবর্তন নেই এমন frame বাদ দিন (ডিফল্ট: True) |
+| `cancellation_event` | `Optional[asyncio.Event]` | স্ট্রিমিং বাতিল করার জন্য event (ঐচ্ছিক) |
 
 ---
 
-## ⬆️ Output - Async Generator
+## ⬆️ আউটপুট - Async Generator
 
-Returns an async generator that yields `OnPositionProfitData` objects.
+একটি async generator ফেরত দেয়, যা `OnPositionProfitData` object yield করে।
 
-**OnPositionProfitData fields:**
+**OnPositionProfitData-এর field-সমূহ:**
 
-| Field                         | Type                                   | Description                          |
+| field | type | বিবরণ |
 | ----------------------------- | -------------------------------------- | ------------------------------------ |
-| `type`                        | `int`                                  | Update type                          |
-| `new_positions`               | `repeated OnPositionProfitPositionInfo`| Newly opened positions               |
-| `updated_positions`           | `repeated OnPositionProfitPositionInfo`| Positions with profit changes        |
-| `deleted_positions`           | `repeated OnPositionProfitPositionInfo`| Closed positions                     |
-| `account_info`                | `OnEventAccountInfo`                   | Current account information          |
-| `terminal_instance_guid_id`   | `str`                                  | Terminal instance identifier         |
+| `type` | `int` | আপডেটের ধরন |
+| `new_positions` | `repeated OnPositionProfitPositionInfo` | নতুন খোলা পজিশন |
+| `updated_positions` | `repeated OnPositionProfitPositionInfo` | লাভের পরিবর্তন হয়েছে এমন পজিশন |
+| `deleted_positions` | `repeated OnPositionProfitPositionInfo` | বন্ধ হওয়া পজিশন |
+| `account_info` | `OnEventAccountInfo` | অ্যাকাউন্টের বর্তমান তথ্য |
+| `terminal_instance_guid_id` | `str` | টার্মিনাল instance-এর identifier |
 
-**OnPositionProfitPositionInfo fields:**
+**OnPositionProfitPositionInfo-এর field-সমূহ:**
 
-| Field             | Type     | Description                              |
+| field | type | বিবরণ |
 | ----------------- | -------- | ---------------------------------------- |
-| `index`           | `int32`  | Position index in the list               |
-| `ticket`          | `uint64` | Position ticket number                   |
-| `profit`          | `double` | Current profit/loss                      |
-| `position_symbol` | `string` | Trading symbol                           |
+| `index` | `int32` | তালিকায় পজিশনের index |
+| `ticket` | `uint64` | পজিশনের টিকিট নম্বর |
+| `profit` | `double` | বর্তমান লাভ/ক্ষতি |
+| `position_symbol` | `string` | ট্রেডিং সিম্বল |
 
-**OnEventAccountInfo fields:**
+**OnEventAccountInfo-এর field-সমূহ:**
 
-| Field             | Type     | Description                              |
+| field | type | বিবরণ |
 | ----------------- | -------- | ---------------------------------------- |
-| `balance`         | `double` | Account balance                          |
-| `equity`          | `double` | Account equity                           |
-| `profit`          | `double` | Total profit                             |
-| `margin`          | `double` | Used margin                              |
-| `margin_free`     | `double` | Free margin                              |
+| `balance` | `double` | অ্যাকাউন্টের ব্যালেন্স |
+| `equity` | `double` | অ্যাকাউন্টের Equity |
+| `profit` | `double` | মোট লাভ |
+| `margin` | `double` | ব্যবহৃত মার্জিন |
+| `margin_free` | `double` | Free margin |
 
-**Position type enum (SUB_ENUM_POSITION_TYPE):**
+**পজিশনের ধরন সম্পর্কিত enum (SUB_ENUM_POSITION_TYPE):**
 
-| Name                      | Value | Description                          |
+| নাম | মান | বিবরণ |
 | ------------------------- | ----- | ------------------------------------ |
-| `SUB_POSITION_TYPE_BUY`   | 0     | Buy position (long)                  |
-| `SUB_POSITION_TYPE_SELL`  | 1     | Sell position (short)                |
+| `SUB_POSITION_TYPE_BUY` | 0 | BUY পজিশন (long) |
+| `SUB_POSITION_TYPE_SELL` | 1 | SELL পজিশন (short) |
 
-**Usage:**
+**ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
 
-# Access enum values
+# enum-এর মান অ্যাক্সেস করুন
 subscriptions_pb2.SUB_POSITION_TYPE_BUY   # = 0
 subscriptions_pb2.SUB_POSITION_TYPE_SELL  # = 1
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** All `MT5Account` streaming methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_stream_with_reconnect`.
-* **Async generator:** The method returns an async generator - use `async for` to consume data.
-* **Polling interval:** Choose interval based on your needs - shorter intervals = more frequent updates but higher load.
-* **Ignore empty:** Set `ignore_empty=True` to skip updates when nothing changed (recommended).
-* **Three lists:** Each update contains `new_positions`, `updated_positions`, and `deleted_positions`.
-* **Account info:** Each update includes current account balance, equity, and margin.
-* **Resource management:** Always cancel streams when done to free resources.
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` স্ট্রিমিং method-ে সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_stream_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+* **Async generator:** method-টি একটি async generator ফেরত দেয় - ডেটা গ্রহণ করতে `async for` ব্যবহার করুন।
+* **Polling interval:** আপনার প্রয়োজন অনুযায়ী সময়ের ব্যবধান নির্বাচন করুন - কম ব্যবধান = আরও ঘন ঘন আপডেট, তবে বেশি লোড।
+* **খালি আপডেট উপেক্ষা করা:** কোনো পরিবর্তন না হলে আপডেট বাদ দিতে `ignore_empty=True` সেট করুন (প্রস্তাবিত)।
+* **তিনটি তালিকা:** প্রতিটি আপডেটে `new_positions`, `updated_positions` এবং `deleted_positions` থাকে।
+* **অ্যাকাউন্টের তথ্য:** প্রতিটি আপডেটে অ্যাকাউন্টের বর্তমান ব্যালেন্স, Equity এবং মার্জিন অন্তর্ভুক্ত থাকে।
+* **Resource management:** কাজ শেষ হলে resource মুক্ত করতে সবসময় স্ট্রিম বাতিল করুন।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Monitor all positions P&L
+### 1) সব পজিশনের P&L পর্যবেক্ষণ করুন
 
 ```python
 import asyncio
@@ -168,37 +170,37 @@ async def monitor_positions_pnl():
     )
 
     try:
-        # Poll every 500ms, skip empty updates
+        # প্রতি 500ms-এ polling করুন, খালি আপডেট বাদ দিন
         async for update in account.on_position_profit(
             interval_ms=500,
             ignore_empty=True
         ):
-            # New positions
+            # নতুন পজিশন
             if update.new_positions:
                 for pos in update.new_positions:
-                    print(f"[NEW] Position #{pos.ticket} ({pos.position_symbol}): "
+                    print(f"[NEW] পজিশন #{pos.ticket} ({pos.position_symbol}): "
                           f"P&L={pos.profit:.2f}")
 
-            # Updated positions (profit changed)
+            # আপডেট হওয়া পজিশন (লাভ পরিবর্তিত হয়েছে)
             if update.updated_positions:
                 for pos in update.updated_positions:
-                    print(f"[UPDATE] Position #{pos.ticket} ({pos.position_symbol}): "
+                    print(f"[UPDATE] পজিশন #{pos.ticket} ({pos.position_symbol}): "
                           f"P&L={pos.profit:.2f}")
 
-            # Closed positions
+            # বন্ধ হওয়া পজিশন
             if update.deleted_positions:
                 for pos in update.deleted_positions:
-                    print(f"[CLOSED] Position #{pos.ticket} ({pos.position_symbol}): "
-                          f"Final P&L={pos.profit:.2f}")
+                    print(f"[CLOSED] পজিশন #{pos.ticket} ({pos.position_symbol}): "
+                          f"চূড়ান্ত P&L={pos.profit:.2f}")
 
-            # Account summary
+            # অ্যাকাউন্টের সারসংক্ষেপ
             if update.account_info:
                 acc = update.account_info
-                print(f"[ACCOUNT] Balance={acc.balance:.2f}, "
-                      f"Equity={acc.equity:.2f}, Profit={acc.profit:.2f}\n")
+                print(f"[ACCOUNT] ব্যালেন্স={acc.balance:.2f}, "
+                      f"Equity={acc.equity:.2f}, লাভ={acc.profit:.2f}\n")
 
     except KeyboardInterrupt:
-        print("Stopping stream...")
+        print("স্ট্রিম বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -206,7 +208,7 @@ async def monitor_positions_pnl():
 asyncio.run(monitor_positions_pnl())
 ```
 
-### 2) Real-time total P&L dashboard
+### 2) রিয়েল-টাইম মোট P&L ড্যাশবোর্ড
 
 ```python
 import asyncio
@@ -224,7 +226,7 @@ async def realtime_pnl_dashboard():
         base_chart_symbol="EURUSD"
     )
 
-    # Track all positions
+    # সব পজিশন ট্র্যাক করুন
     positions = {}  # ticket -> (symbol, profit)
 
     try:
@@ -232,47 +234,47 @@ async def realtime_pnl_dashboard():
             interval_ms=1000,
             ignore_empty=True
         ):
-            # Add new positions
+            # নতুন পজিশন যোগ করুন
             for pos in update.new_positions:
                 positions[pos.ticket] = (pos.position_symbol, pos.profit)
 
-            # Update existing positions
+            # বিদ্যমান পজিশন আপডেট করুন
             for pos in update.updated_positions:
                 positions[pos.ticket] = (pos.position_symbol, pos.profit)
 
-            # Remove closed positions
+            # বন্ধ হওয়া পজিশন অপসারণ করুন
             for pos in update.deleted_positions:
                 if pos.ticket in positions:
                     del positions[pos.ticket]
 
-            # Calculate total P&L
+            # মোট P&L গণনা করুন
             total_profit = sum(profit for _, profit in positions.values())
 
-            # Display dashboard
-            print("\033[2J\033[H")  # Clear screen
+            # ড্যাশবোর্ড প্রদর্শন করুন
+            print("\033[2J\033[H")  # স্ক্রিন পরিষ্কার করুন
             print("=" * 60)
-            print(f"REAL-TIME P&L DASHBOARD")
+            print(f"রিয়েল-টাইম P&L ড্যাশবোর্ড")
             print("=" * 60)
 
             if update.account_info:
                 acc = update.account_info
-                print(f"Balance:  ${acc.balance:,.2f}")
+                print(f"ব্যালেন্স:  ${acc.balance:,.2f}")
                 print(f"Equity:   ${acc.equity:,.2f}")
-                print(f"Margin:   ${acc.margin:,.2f}")
-                print(f"Free:     ${acc.free_margin:,.2f}")
-                print(f"Profit:   ${acc.profit:,.2f}")
+                print(f"মার্জিন:   ${acc.margin:,.2f}")
+                print(f"Free margin: ${acc.free_margin:,.2f}")
+                print(f"লাভ:      ${acc.profit:,.2f}")
                 print("-" * 60)
 
-            print(f"\nOpen Positions: {len(positions)}")
-            print(f"Total P&L: ${total_profit:,.2f}\n")
+            print(f"\nখোলা পজিশন: {len(positions)}")
+            print(f"মোট P&L: ${total_profit:,.2f}\n")
 
-            # Show individual positions
+            # পৃথক পজিশন প্রদর্শন করুন
             for ticket, (symbol, profit) in sorted(positions.items()):
                 status = "[+]" if profit >= 0 else "[-]"
                 print(f"{status} #{ticket} {symbol:8s} ${profit:>10,.2f}")
 
     except KeyboardInterrupt:
-        print("\nStopping dashboard...")
+        print("\nড্যাশবোর্ড বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
@@ -280,7 +282,7 @@ async def realtime_pnl_dashboard():
 asyncio.run(realtime_pnl_dashboard())
 ```
 
-### 3) Auto stop-loss on profit target
+### 3) লাভের লক্ষ্যমাত্রায় স্বয়ংক্রিয় Stop Loss
 
 ```python
 import asyncio
@@ -304,39 +306,39 @@ async def auto_take_profit(target_profit: float = 100.0):
             interval_ms=500,
             ignore_empty=True
         ):
-            # Check updated positions for profit target
+            # লাভের লক্ষ্যমাত্রার জন্য আপডেট হওয়া পজিশন পরীক্ষা করুন
             for pos in update.updated_positions:
                 if pos.profit >= target_profit:
-                    print(f"\n[TARGET] Profit reached for #{pos.ticket}: "
+                    print(f"\n[TARGET] লাভের লক্ষ্যমাত্রা অর্জিত হয়েছে #{pos.ticket}-এর জন্য: "
                           f"${pos.profit:.2f}")
 
-                    # Close position
+                    # পজিশন বন্ধ করুন
                     close_req = trading_pb2.OrderCloseRequest(
                         ticket=pos.ticket,
-                        volume=0,  # Close all
+                        volume=0,  # সম্পূর্ণ বন্ধ করুন
                         deviation=20,
                         comment="Auto TP"
                     )
 
                     result = await account.order_close(close_req)
 
-                    if result.error.error_type == 0:  # Success
-                        print(f"[SUCCESS] Position #{pos.ticket} closed")
+                    if result.error.error_type == 0:  # সফল
+                        print(f"[SUCCESS] পজিশন #{pos.ticket} বন্ধ করা হয়েছে")
                     else:
-                        print(f"[FAILED] Could not close #{pos.ticket}: "
+                        print(f"[FAILED] #{pos.ticket} বন্ধ করা যায়নি: "
                               f"{result.error.description}")
 
     except KeyboardInterrupt:
-        print("\nStopping auto TP...")
+        print("\nস্বয়ংক্রিয় TP বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
 
-# Close positions when they reach $100 profit
+# পজিশনের লাভ $100-এ পৌঁছালে বন্ধ করুন
 asyncio.run(auto_take_profit(100.0))
 ```
 
-### 4) Loss limit protection
+### 4) ক্ষতির সীমা অতিক্রমের বিরুদ্ধে সুরক্ষা
 
 ```python
 import asyncio
@@ -360,38 +362,38 @@ async def loss_limit_protection(max_loss: float = -50.0):
             interval_ms=500,
             ignore_empty=True
         ):
-            # Check for excessive losses
+            # অতিরিক্ত ক্ষতি হয়েছে কি না পরীক্ষা করুন
             for pos in update.updated_positions:
                 if pos.profit <= max_loss:
-                    print(f"\n[WARNING] Loss limit exceeded for #{pos.ticket}: "
+                    print(f"\n[WARNING] ক্ষতির সীমা অতিক্রম করেছে #{pos.ticket}: "
                           f"${pos.profit:.2f}")
 
-                    # Emergency close
+                    # জরুরিভাবে বন্ধ করুন
                     close_req = trading_pb2.OrderCloseRequest(
                         ticket=pos.ticket,
                         volume=0,
-                        deviation=50,  # Allow higher slippage for emergency
+                        deviation=50,  # জরুরি অবস্থায় বেশি slippage অনুমোদন করুন
                         comment="Emergency stop"
                     )
 
                     result = await account.order_close(close_req)
 
                     if result.error.error_type == 0:
-                        print(f"[EMERGENCY] Position #{pos.ticket} closed")
+                        print(f"[EMERGENCY] পজিশন #{pos.ticket} বন্ধ করা হয়েছে")
                     else:
-                        print(f"[FAILED] Could not close: {result.error.description}")
+                        print(f"[FAILED] বন্ধ করা যায়নি: {result.error.description}")
 
     except KeyboardInterrupt:
-        print("\nStopping loss protection...")
+        print("\nক্ষতির বিরুদ্ধে সুরক্ষা বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
 
-# Close positions when they lose more than $50
+# পজিশনের ক্ষতি $50-এর বেশি হলে বন্ধ করুন
 asyncio.run(loss_limit_protection(-50.0))
 ```
 
-### 5) P&L statistics tracker
+### 5) P&L পরিসংখ্যান ট্র্যাকার
 
 ```python
 import asyncio
@@ -410,7 +412,7 @@ async def track_pnl_stats(duration_seconds: int = 300):
         base_chart_symbol="EURUSD"
     )
 
-    # Statistics storage
+    # পরিসংখ্যান সংরক্ষণ
     stats = {}  # ticket -> {max_profit, max_loss, updates_count, symbol}
 
     prev_positions = set()
@@ -431,7 +433,7 @@ async def track_pnl_stats(duration_seconds: int = 300):
             current_positions = set(update.position_tickets)
             stats['updates'] += 1
 
-            # Add new positions
+            # নতুন পজিশন যোগ করুন
             for pos in update.new_positions:
                 stats[pos.ticket] = {
                     'symbol': pos.position_symbol,
@@ -441,7 +443,7 @@ async def track_pnl_stats(duration_seconds: int = 300):
                     'current': pos.profit
                 }
 
-            # Update statistics
+            # পরিসংখ্যান আপডেট করুন
             for pos in update.updated_positions:
                 if pos.ticket in stats:
                     s = stats[pos.ticket]
@@ -450,7 +452,7 @@ async def track_pnl_stats(duration_seconds: int = 300):
                     s['updates'] += 1
                     s['current'] = pos.profit
 
-            # Mark deleted positions
+            # বন্ধ হওয়া পজিশন চিহ্নিত করুন
             for pos in update.deleted_positions:
                 if pos.ticket in stats:
                     stats[pos.ticket]['closed'] = True
@@ -458,32 +460,32 @@ async def track_pnl_stats(duration_seconds: int = 300):
 
         await stop_task
 
-        # Print statistics
+        # পরিসংখ্যান প্রদর্শন করুন
         print("\n" + "=" * 70)
-        print("P&L STATISTICS REPORT")
+        print("P&L পরিসংখ্যান রিপোর্ট")
         print("=" * 70)
 
         for ticket, s in stats.items():
             status = "CLOSED" if s.get('closed') else "OPEN"
-            print(f"\nPosition #{ticket} ({s['symbol']}) - {status}")
-            print(f"  Max profit:    ${s['max_profit']:>10,.2f}")
-            print(f"  Max loss:      ${s['max_loss']:>10,.2f}")
-            print(f"  Updates:       {s['updates']:>10,}")
+            print(f"\nপজিশন #{ticket} ({s['symbol']}) - {status}")
+            print(f"  সর্বাধিক লাভ:   ${s['max_profit']:>10,.2f}")
+            print(f"  সর্বাধিক ক্ষতি:  ${s['max_loss']:>10,.2f}")
+            print(f"  আপডেট:         {s['updates']:>10,}")
             if s.get('closed'):
-                print(f"  Final P&L:     ${s['final_profit']:>10,.2f}")
+                print(f"  চূড়ান্ত P&L:   ${s['final_profit']:>10,.2f}")
             else:
-                print(f"  Current P&L:   ${s['current']:>10,.2f}")
+                print(f"  বর্তমান P&L:   ${s['current']:>10,.2f}")
 
         print("=" * 70)
 
     finally:
         await account.channel.close()
 
-# Track statistics for 5 minutes
+# 5 মিনিটের জন্য পরিসংখ্যান ট্র্যাক করুন
 asyncio.run(track_pnl_stats(300))
 ```
 
-### 6) Total account profit alert
+### 6) অ্যাকাউন্টের মোট লাভের অ্যালার্ট
 
 ```python
 import asyncio
@@ -511,35 +513,35 @@ async def total_profit_alert(target: float = 500.0):
             if update.account_info:
                 total_profit = update.account_info.profit
 
-                # Check if target reached
+                # লক্ষ্যমাত্রা অর্জিত হয়েছে কি না পরীক্ষা করুন
                 if total_profit >= target and not alerted:
                     print(f"\n[TARGET REACHED]")
-                    print(f"Total account profit: ${total_profit:.2f}")
-                    print(f"Balance: ${update.account_info.balance:.2f}")
+                    print(f"অ্যাকাউন্টের মোট লাভ: ${total_profit:.2f}")
+                    print(f"ব্যালেন্স: ${update.account_info.balance:.2f}")
                     print(f"Equity: ${update.account_info.equity:.2f}")
                     alerted = True
                     break
 
-                # Show progress
+                # অগ্রগতি প্রদর্শন করুন
                 progress = (total_profit / target) * 100
-                print(f"\rProfit: ${total_profit:>8.2f} "
-                      f"({progress:>5.1f}% of target)", end="")
+                print(f"\rলাভ: ${total_profit:>8.2f} "
+                      f"({progress:>5.1f}% লক্ষ্যমাত্রার)", end="")
 
     except KeyboardInterrupt:
-        print("\nStopping alert...")
+        print("\nঅ্যালার্ট বন্ধ করা হচ্ছে...")
 
     finally:
         await account.channel.close()
 
-# Alert when total profit reaches $500
+# মোট লাভ $500-এ পৌঁছালে অ্যালার্ট দিন
 asyncio.run(total_profit_alert(500.0))
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - Get full position details (snapshot)
-* [OrderClose](../5.%20Trading_Operations/order_close.md) - Close positions
-* [OnSymbolTick](./on_symbol_tick.md) - Stream price updates
-* [AccountSummary](../1.%20Account_Information/account_summary.md) - Get account info (snapshot)
+* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - পজিশনের সম্পূর্ণ বিস্তারিত তথ্য পান (snapshot)
+* [OrderClose](../5.%20Trading_Operations/order_close.md) - পজিশন বন্ধ করুন
+* [OnSymbolTick](./on_symbol_tick.md) - মূল্যের আপডেট স্ট্রিম করুন
+* [AccountSummary](../1.%20Account_Information/account_summary.md) - অ্যাকাউন্টের তথ্য পান (snapshot)

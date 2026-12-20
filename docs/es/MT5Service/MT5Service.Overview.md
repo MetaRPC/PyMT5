@@ -8,7 +8,7 @@
 
 ### Arquitectura de tres capas
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │ MT5Sugar — ALTO                                          │
 │ Lógica de negocio, patrones listos para usar,            │
@@ -31,6 +31,7 @@
                      ▼
                   MT5 Terminal
 ```
+
 
 ### Evaluación real del valor
 
@@ -168,16 +169,17 @@
 
 **Acceder a MT5Account desde MT5Service:**
 
-```
+```python
 account = service.get_account()
 # Ahora puedes llamar directamente a los métodos de bajo nivel
 ```
+
 
 ---
 
 ## Patrón de uso
 
-```
+```python
 import asyncio
 from uuid import uuid4
 from MetaRpcMT5 import MT5Account  # Cliente gRPC de bajo nivel
@@ -218,6 +220,7 @@ async def main():
 
 asyncio.run(main())
 ```
+
 
 ---
 
@@ -317,7 +320,7 @@ asyncio.run(main())
 
 ### 1. Utiliza métodos de valor ALTO
 
-```
+```python
 # BIEN: utiliza métodos que aportan valor real
 summary = await service.get_account_summary()  # Combina 5 llamadas RPC
 symbols, _ = await service.get_symbol_params_many("EURUSD")  # Combina 17 campos
@@ -328,9 +331,10 @@ balance = await account.account_info_double(account_info_pb2.ACCOUNT_BALANCE)
 # En lugar de: balance = await service.get_account_double(account_info_pb2.ACCOUNT_BALANCE)
 ```
 
+
 ### 2. Valida las operaciones de trading
 
-```
+```python
 # UTILIZA SIEMPRE check_order() antes de place_order(): ¡tiene un valor MUY ALTO!
 check = await service.check_order(request)
 if check.returned_code == 0:
@@ -339,18 +343,20 @@ if check.returned_code == 0:
         print(f"¡Éxito! Orden: {result.order}")
 ```
 
+
 ### 3. Gestiona los errores
 
-```
+```python
 try:
     summary = await service.get_account_summary()
 except Exception as e:
     print(f"Error: {e}")
 ```
 
+
 ### 4. Utiliza eventos de cancelación para los streams
 
-```
+```python
 import asyncio
 
 cancel_event = asyncio.Event()
@@ -361,6 +367,7 @@ async for tick in service.stream_ticks(["EURUSD"], cancel_event):
     if should_stop:
         cancel_event.set()
 ```
+
 
 ---
 

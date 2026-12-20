@@ -196,7 +196,7 @@ async def calculate_profit_per_pip(
     profit_per_pip = info.TradeTickValue * 10 * lots
 
     print(f"{symbol}:")
-    print(f"  الحجم: {lots} لوت")
+    print(f"  الحجم: {lots} lots")
     print(f"  الربح لكل pip: ${profit_per_pip:.2f}")
 
     return profit_per_pip
@@ -223,12 +223,12 @@ async def calculate_margin(
 
     info = data.symbol_tick_size_infos[0]
 
-    # الهامش = (حجم العقد × عدد اللوتات × السعر) / الرافعة المالية
+    # الهامش = (حجم العقد × عدد الlotsات × السعر) / الرافعة المالية
     contract_value = info.TradeContractSize * lots * price
     margin = contract_value / leverage
 
     print(f"حساب الهامش لـ {symbol}:")
-    print(f"  الحجم: {lots} لوت")
+    print(f"  الحجم: {lots} lots")
     print(f"  السعر: {price}")
     print(f"  الرافعة: 1:{leverage}")
     print(f"  حجم العقد: {info.TradeContractSize:.0f}")
@@ -283,7 +283,7 @@ async def calculate_position_value(
 
     info = data.symbol_tick_size_infos[0]
 
-    # قيمة المركز = حجم العقد × عدد اللوتات × السعر
+    # قيمة المركز = حجم العقد × عدد الlotsات × السعر
     position_value = info.TradeContractSize * lots * price
 
     result = {
@@ -298,7 +298,7 @@ async def calculate_position_value(
 
     print(f"\nحساب قيمة المركز:")
     print(f"  الرمز: {symbol}")
-    print(f"  الحجم: {lots} لوت")
+    print(f"  الحجم: {lots} lots")
     print(f"  السعر: {price}")
     print(f"  حجم العقد: {info.TradeContractSize:.0f}")
     print(f"  قيمة المركز: ${position_value:,.2f}")
@@ -356,7 +356,7 @@ async def calculate_sl_distance(
     max_pips = max_loss / profit_per_pip if profit_per_pip > 0 else 0
 
     print(f"\nحساب وقف الخسارة لـ {symbol}:")
-    print(f"  الحجم: {lots} لوت")
+    print(f"  الحجم: {lots} lots")
     print(f"  أقصى خسارة: ${max_loss:.2f}")
     print(f"  الربح لكل pip: ${profit_per_pip:.2f}")
     print(f"  أقصى مسافة SL: {max_pips:.1f} pips")

@@ -14,7 +14,7 @@
 | **2 · MT5Service** | `src/pymt5/mt5_service.py` | واجهة Typed بتواقيع واضحة تعيد بيانات Python جاهزة بدل protobuf الخام؛ تستخدمها معظم التطبيقات. | [نظرة عامة على MT5Service](https://metarpc.github.io/PyMT5/MT5Service/MT5Service.Overview/) |
 | **1 · MT5Account** | `package/MetaRpcMT5/mt5_account.py` | gRPC منخفض المستوى: طلبات واستجابات protobuf، والاتصال والجلسات، وإعادة الاتصال والبث. تعتمد عليها الطبقات الأخرى. | [نظرة عامة على MT5Account](https://metarpc.github.io/PyMT5/MT5Account/MT5Account.Master.Overview/) |
 
-```text
+```
 كودك ← MT5Sugar ← MT5Service ← MT5Account ← gRPC ← بوابة MetaRPC ← محطة MT5
 ```
 

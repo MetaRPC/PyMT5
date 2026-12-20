@@ -20,7 +20,7 @@ PyMT5-এর মূল ডিজাইন প্যাটার্ন, যেখ
 
 ### MT5Account
 
-**🔹 Tier 1 - Low-Level API**
+**🔹 ধাপ ১ - Low-Level API**
 
 এই বেস লেয়ারটি gRPC প্রোটোকলের মাধ্যমে MT5 টার্মিনালে সরাসরি অ্যাক্সেস প্রদান করে।
 
@@ -109,7 +109,7 @@ PyMT5-এর মূল ডিজাইন প্যাটার্ন, যেখ
 
 ## 🧩 Python-নির্দিষ্ট ধারণা
 
-### Async/Await Pattern
+### Async/Await প্যাটার্ন
 
 Python-এর বিল্ট-ইন Asynchronous Programming Model।
 
@@ -150,7 +150,7 @@ asyncio.run(main())
 
 ---
 
-### Dataclasses
+### Dataclass
 
 Python-এর Structured Data Container।
 
@@ -168,7 +168,7 @@ class AccountSummary:
     equity: float                                   # Equity (Balance + Floating P&L)
     user_name: str                                  # গ্রাহকের নাম
     leverage: int                                   # অ্যাকাউন্টের Leverage (যেমন, 100)
-    trade_mode: Any                                 # Trade Mode (demo/real/contest)
+    trade_mode: Any                                 # অ্যাকাউন্টের Trade Mode (demo/real/contest)
     company_name: str                               # Broker প্রতিষ্ঠানের নাম
     currency: str                                   # Deposit Currency
     server_time: Optional[datetime]                 # Server Time
@@ -196,7 +196,7 @@ print(f"সময়: {summary.server_time}")  # ইতিমধ্যে dateti
 
 ---
 
-### Async Generators
+### Async Generator
 
 Python-এ Asynchronous পদ্ধতিতে Data Stream করার উপায়।
 
@@ -238,7 +238,7 @@ except asyncio.TimeoutError:
 
 ---
 
-### ➕ Properties
+### ➕ Properties (প্রপার্টি)
 
 Python-এর Computed Attribute, যেগুলো সাধারণ Field-এর মতো দেখায়।
 
@@ -269,7 +269,7 @@ async def balance(self) -> float:
 
 ---
 
-### Context Managers
+### Context Manager
 
 Python-এর এমন একটি Pattern, যা স্বয়ংক্রিয়ভাবে Resource Cleanup করতে সাহায্য করে।
 
@@ -346,7 +346,7 @@ finally:
 
 ## 📦 টেকনিক্যাল ধারণা
 
-### Auto-Normalization
+### স্বয়ংক্রিয় Normalization
 
 Broker-এর নির্ধারিত শর্ত অনুযায়ী Trading Parameter স্বয়ংক্রিয়ভাবে সমন্বয় করা।
 
@@ -398,7 +398,7 @@ normalized_price = round(price, digits)
 
 ---
 
-### Risk-Based Volume Calculation
+### ঝুঁকির ভিত্তিতে volume হিসাব
 
 Fixed Lot Size-এর পরিবর্তে Dollar Risk-এর ভিত্তিতে Position Size হিসাব করা।
 
@@ -429,7 +429,7 @@ ticket = await sugar.buy_market_with_pips("EURUSD", lot_size, sl_pips=50, tp_pip
 
 ---
 
-### Points vs Pips
+### Points ও Pips
 
 **Point:** কোনো Symbol-এর সর্বনিম্ন Price Movement (১ Tick)।
 
@@ -462,7 +462,7 @@ points = pips * 10  # ৫-Digit Pair-এর জন্য
 
 ---
 
-### Pip-Based Methods
+### Pip-ভিত্তিক Method
 
 Forex Trader-দের সুবিধার জন্য তৈরি Convenience Method, যেগুলো Point-এর পরিবর্তে Pip ব্যবহার করে কাজ করে।
 
@@ -776,7 +776,7 @@ except asyncio.TimeoutError:
 
 ## 🏛️ ট্রেডিং-সংক্রান্ত পরিভাষা
 
-### Basic Trading Terms
+### ট্রেডিংয়ের মৌলিক পরিভাষা
 
 MT5 নিয়ে কাজ শুরু করার আগে প্রত্যেক Trader-এর যেসব মৌলিক Trading Concept বুঝতে হবে।
 
@@ -838,7 +838,7 @@ await sugar.modify_position_sltp(buy_ticket, sl=1.09950, tp=1.10050)
 
 ---
 
-### Risk Amount
+### ঝুঁকির পরিমাণ
 
 Stop Loss Hit করলে আপনি সর্বোচ্চ যত টাকা Risk নিতে প্রস্তুত, সেই পরিমাণ।
 
@@ -859,7 +859,7 @@ ticket = await sugar.buy_market("EURUSD", lot_size, sl_pips=50, tp_pips=100)
 
 ---
 
-### Breakeven
+### Break-even (ব্রেক-ইভেন)
 
 Risk দূর করার জন্য Stop Loss-কে Entry Price-এ সরিয়ে নেওয়া।
 
@@ -897,7 +897,7 @@ if current_profit >= breakeven_threshold:
 
 **উদাহরণ:**
 
-```text
+```
 Price: 1.10000
 Buy Limits:  1.09980 (-20 pips), 1.09960 (-40 pips), 1.09940 (-60 pips)
 Sell Limits: 1.10020 (+20 pips), 1.10040 (+40 pips), 1.10060 (+60 pips)
@@ -952,7 +952,7 @@ ticket = await sugar.buy_market_with_pips("EURUSD", 0.01, sl_pips=10, tp_pips=15
 
 ---
 
-### News Trading
+### সংবাদভিত্তিক ট্রেডিং
 
 বড় News Event প্রকাশের আগে Price-এর দুই পাশে Order স্থাপন করা।
 
@@ -965,7 +965,7 @@ ticket = await sugar.buy_market_with_pips("EURUSD", 0.01, sl_pips=10, tp_pips=15
 
 **উদাহরণ:**
 
-```text
+```
 বর্তমান Price: 1.10000
 Buy Stop:  1.10030 (+30 pips)
 Sell Stop: 1.09970 (-30 pips)
@@ -999,7 +999,7 @@ sell_ticket = await sugar.sell_stop("EURUSD", 0.01, price=bid - offset)
 
 ---
 
-### Volume Limits
+### Volume-এর সীমা
 
 Position Size-এর ওপর Broker-এর আরোপিত সীমাবদ্ধতা।
 
@@ -1085,7 +1085,7 @@ account = await create_and_connect_mt5(config)  # MT5Account তৈরি কর
 
 ## আন্তঃকম্পোনেন্ট পরিভাষা (Cross-Component Terms)
 
-### Batch Operations
+### Batch Operation
 
 একসঙ্গে একাধিক Position/Order-এর ওপর কোনো Action সম্পন্ন করা।
 
@@ -1141,7 +1141,7 @@ positions = await account.positions_history(
 
 ---
 
-### Educational Project
+### শিক্ষামূলক Project
 
 PyMT5-এর Example এবং Helper-গুলো শিক্ষামূলক উপকরণ ও API Demonstration — এগুলো কোনো Production Trading System নয়।
 
@@ -1196,7 +1196,7 @@ except Exception as e:
 
 ---
 
-### Type Hints
+### Type Hint
 
 IDE Support উন্নত করার জন্য Python-এর Optional Static Typing।
 
@@ -1224,7 +1224,7 @@ async def buy_market(
 ) -> int:
     """বর্তমান Market Price-এ একটি BUY Position Open করুন।
 
-    Returns:
+    ফেরত দেয়:
         int: Ticket Number
     """
     pass
@@ -1292,4 +1292,3 @@ balance = await service.get_account_double(
 ---
 
 "নিরাপদে ট্রেড করুন, পরিচ্ছন্ন কোড লিখুন এবং আপনার Async Function-গুলো যেন সবসময় সুন্দরভাবে await হয়!"
-

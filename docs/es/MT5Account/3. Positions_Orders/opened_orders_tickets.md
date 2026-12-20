@@ -1,14 +1,12 @@
-
-
 # Obtener los identificadores de ticket de las órdenes pendientes y posiciones abiertas
 
-**Solicitud:** obtener los identificadores de ticket de todas las órdenes pendientes y posiciones abiertas actualmente (una alternativa ligera a la obtención de todos los detalles).
+> **Solicitud:** obtener los identificadores de ticket de todas las órdenes pendientes y posiciones abiertas actualmente (una alternativa ligera a la obtención de todos los detalles).
 
 **Información de la API:**
 
 - **API de bajo nivel:** `MT5Account.opened_orders_tickets(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.AccountHelper`
-- **Definición Proto:** `OpenedOrdersTickets` (definido en `mt5-term-api-account-helper.proto`)
+- **Definición de Proto:** `OpenedOrdersTickets` (definido en `mt5-term-api-account-helper.proto`)
 
 ### RPC
 
@@ -39,7 +37,6 @@ Utiliza este método para obtener únicamente los identificadores de ticket:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
 **-> [opened_orders_tickets - Cómo funciona](../HOW_IT_WORK/3. Position_Orders_Information_HOW/opened_orders_tickets_HOW.md)**
 
 ---
@@ -89,7 +86,7 @@ message OpenedOrdersTicketsData {
 
 **No hay parámetros adicionales:** este método devuelve únicamente los identificadores de ticket.
 
-**Opciones de plazo límite:**
+**Opciones de tiempo límite:**
 
 ```python
 from datetime import datetime, timedelta, timezone
@@ -141,7 +138,6 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
 
-
 async def main():
     account = MT5Account(
         user=12345678,
@@ -164,7 +160,6 @@ async def main():
     finally:
         await account.channel.close()
 
-
 asyncio.run(main())
 ```
 
@@ -186,7 +181,6 @@ async def ticket_exists(account: MT5Account, ticket: int) -> bool:
         print(f"[INFO] Ticket #{ticket} no encontrado")
 
     return exists
-
 
 # Uso:
 if await ticket_exists(account, 123456):
@@ -222,7 +216,6 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
 
         await asyncio.sleep(interval)
 
-
 # Uso:
 # await monitor_tickets(account, interval=5.0)
 ```
@@ -238,7 +231,6 @@ async def get_all_tickets(account: MT5Account) -> list[int]:
 
     print(f"[OK] Número total de tickets: {len(all_tickets)}")
     return all_tickets
-
 
 # Uso:
 tickets = await get_all_tickets(account)
@@ -273,7 +265,6 @@ async def compare_tickets(
         print(f"[-] Posiciones cerradas: {result['closed_positions']}")
 
     return result
-
 
 # Uso:
 # prev_orders = [12345, 12346]
@@ -317,4 +308,3 @@ async def get_ticket_sets(account: MT5Account) -> tuple:
 - [opened_orders](./opened_orders.md) - Obtener todos los detalles de las órdenes pendientes y posiciones abiertas.
 - [positions_total](./positions_total.md) - Obtener únicamente el recuento (una opción aún más ligera).
 - [positions_history](./positions_history.md) - Obtener el historial de posiciones cerradas.
-

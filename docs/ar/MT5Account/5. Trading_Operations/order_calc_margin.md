@@ -171,7 +171,7 @@ async def calc_margin():
     )
 
     try:
-        # حساب الهامش لحجم 0.10 لوت على EURUSD
+        # حساب الهامش لحجم 0.10 lots على EURUSD
         request = trade_pb2.OrderCalcMarginRequest(
             symbol="EURUSD",
             order_type=trade_pb2.ORDER_TYPE_TF_BUY,
@@ -183,7 +183,7 @@ async def calc_margin():
 
         print(f"[نجاح] حساب الهامش:")
         print(f"  الرمز: EURUSD")
-        print(f"  الحجم: 0.10 لوت")
+        print(f"  الحجم: 0.10 lots")
         print(f"  الهامش المطلوب: ${result.margin:,.2f}")
 
     finally:
@@ -215,7 +215,7 @@ async def compare_margin():
     volume = 0.10
 
     try:
-        print(f"متطلبات الهامش لحجم {volume} لوت:\n")
+        print(f"متطلبات الهامش لحجم {volume} lots:\n")
         print(f"{'الرمز':<10} {'الهامش':<15}")
         print("-" * 30)
 
@@ -296,7 +296,7 @@ async def calc_max_position(symbol: str, margin_percent: float = 50.0):
             else:
                 max_vol = test_volume
 
-        print(f"[النتيجة] الحد الأقصى لحجم المركز: {best_volume:.2f} لوت")
+        print(f"[النتيجة] الحد الأقصى لحجم المركز: {best_volume:.2f} lots")
 
         # التحقق من الحساب النهائي
         final_req = trade_pb2.OrderCalcMarginRequest(
@@ -530,7 +530,7 @@ async def main():
     try:
         # حساب الهامش
         margin = await calc.get_margin("EURUSD", 0.10)
-        print(f"الهامش لحجم 0.10 لوت على EURUSD: ${margin:,.2f}")
+        print(f"الهامش لحجم 0.10 lots على EURUSD: ${margin:,.2f}")
 
         # حساب الرافعة المالية
         leverage = await calc.get_leverage_ratio("EURUSD", 1.0)

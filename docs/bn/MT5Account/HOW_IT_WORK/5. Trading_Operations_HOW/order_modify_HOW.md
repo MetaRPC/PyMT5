@@ -1,23 +1,23 @@
-## order_modify — How it works
+## order_modify — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level method `order_modify()` to **modify parameters of an already existing order**, specifically — **changing the entry price of a pending order**.
+এই উদাহরণে low-level method `order_modify()` দিয়ে **আগে থেকে থাকা order-এর parameter**, বিশেষ করে **pending order-এর entry price**, বদলানো দেখানো হয়েছে।
 
-Important to understand:
+মনে রাখুন:
 
-* the order **already exists**
-* it has a `ticket`
-* the method **does not create a new order**
-* the method **does not open a position**
+* order-টি **আগে থেকেই আছে**;
+* এর `ticket` আছে;
+* method-টি **নতুন order তৈরি করে না**;
+* method-টি **position খোলে না**।
 
-It is used when you need to adapt a previously placed order to the current market situation.
+আগে রাখা order-কে বর্তমান market পরিস্থিতির সঙ্গে মানিয়ে নিতে এটি ব্যবহার হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def order_modify(
@@ -27,27 +27,27 @@ async def order_modify(
 ) -> OrderModifyData
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous
-* executes a real trading action
-* works with an existing order by `ticket`
-* modifies **only explicitly specified parameters**
+* method-টি asynchronous;
+* বাস্তব trading action execute করে;
+* `ticket` দিয়ে থাকা order-এ কাজ করে;
+* **শুধু স্পষ্টভাবে দেওয়া parameter-গুলো** বদলায়।
 
 ---
 
-## 🧩 Code Example — Modify pending order price
+## 🧩 কোডের উদাহরণ — pending order-এর price পরিবর্তন
 
 ```python
-# Get current instrument price
+# instrument-এর বর্তমান price নিন
 tick_data = await account.symbol_info_tick("EURUSD")
 current_bid = tick_data.bid
 
-# Calculate new price (15 pips below market)
+# নতুন price হিসাব করুন (market-এর 15 pip নিচে)
 pip_size = 0.0001
 new_price = current_bid - (15 * pip_size)
 
-# Form order modification request
+# order পরিবর্তনের request তৈরি করুন
 request = OrderModifyRequest(
     ticket=789012,      # ticket of existing pending order
     stop_loss=0,        # SL is not changed
@@ -60,44 +60,44 @@ result = await account.order_modify(request)
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Getting Current Market Price
+### 1️⃣ বর্তমান market price নেওয়া
 
 ```python
 tick_data = await account.symbol_info_tick("EURUSD")
 current_bid = tick_data.bid
 ```
 
-At this step:
+এই ধাপে:
 
-* the last tick for the symbol is requested
-* current Bid price is used
-* the API returns only market data, without trading logic
+* symbol-এর সর্বশেষ tick চাওয়া হয়;
+* বর্তমান Bid price ব্যবহার হয়;
+* API শুধু market data দেয়, trading logic নয়।
 
-The price is used as the basis for calculating the new order price.
+নতুন order price হিসাবের ভিত্তি হিসেবে এই price ব্যবহার হয়।
 
 ---
 
-### 2️⃣ Calculating New Price for Pending Order
+### 2️⃣ Pending order-এর নতুন price হিসাব
 
 ```python
 new_price = current_bid - (15 * pip_size)
 ```
 
-This is user trading logic:
+এটি user-এর trading logic:
 
-* the order is shifted below the current price
-* typical scenario for BUY LIMIT
-* the shift amount (15 pips) is set by the strategy
+* order-টি বর্তমান price-এর নিচে সরানো হয়;
+* BUY LIMIT-এর প্রচলিত scenario;
+* কতটা সরানো হবে (15 pip), তা strategy নির্ধারণ করে।
 
-The API does not participate in this step.
+এই ধাপে API অংশ নেয় না।
 
 ---
 
-### 3️⃣ Forming OrderModifyRequest
+### 3️⃣ OrderModifyRequest তৈরি
 
 ```python
 request = OrderModifyRequest(
@@ -108,70 +108,70 @@ request = OrderModifyRequest(
 )
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* `ticket` — identifier of the order being modified
-* **only the `price` parameter is being changed**
-* SL and TP parameters are explicitly indicated as unchanged
+* `ticket` — পরিবর্তন করা হচ্ছে এমন order-এর identifier;
+* **শুধু `price` parameter বদলানো হচ্ছে**;
+* SL ও TP অপরিবর্তিত থাকবে বলে স্পষ্ট করে দেওয়া হয়।
 
-The `order_modify()` method does not make assumptions and does not change parameters that were not passed.
+`order_modify()` method অনুমান করে না, request-এ না দেওয়া parameter-ও বদলায় না।
 
 ---
 
-### 4️⃣ Sending Modification Command
+### 4️⃣ পরিবর্তনের command পাঠানো
 
 ```python
 result = await account.order_modify(request)
 ```
 
-At this stage:
+এই ধাপে:
 
-* a trading command is sent to the server
-* the server checks the validity of the new price
-* broker restrictions and trading rules are taken into account
+* server-এ trading command পাঠানো হয়;
+* server নতুন price বৈধ কি না পরীক্ষা করে;
+* broker restriction ও trading rule বিবেচনায় নেওয়া হয়।
 
-The order is either modified or the operation is rejected.
-
----
-
-### 5️⃣ Operation Result
-
-The response contains:
-
-* operation execution code
-* result description
-* updated order information
-
-The result **must be checked** by user code.
+order পরিবর্তিত হয়, অথবা operation reject হয়।
 
 ---
 
-## The Role of Low-Level Method
+### 5️⃣ Operation-এর result
 
-Clear boundary of responsibility:
+response-এ থাকে:
 
-**`order_modify()`**:
+* operation execution code;
+* result-এর বিবরণ;
+* update করা order-এর তথ্য।
 
-* accepts order modification request
-* attempts to apply changes on the server
-* returns the technical result
-* does not calculate trading logic
-
-**User code**:
-
-* decides when and why to change the order
-* calculates the new price
-* selects parameters to modify
-* analyzes the operation result
+user code-এ result **অবশ্যই পরীক্ষা করতে হবে**।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-The `order_modify()` method is used for **precise modification of existing order parameters**.
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-Correct usage pattern:
+**`order_modify()`-এর কাজ:**
 
-> **get market data → calculate new parameters → send modification → check result**
+* order পরিবর্তনের request নেয়;
+* server-এ পরিবর্তন প্রয়োগের চেষ্টা করে;
+* technical result ফেরত দেওয়া;
+* trading logic হিসাব করে না।
 
-It is a key tool for dynamic management of pending orders in automated trading strategies.
+**user code-এর কাজ:**
+
+* কখন ও কেন order বদলাতে হবে তা ঠিক করে;
+* নতুন price হিসাব করে;
+* কোন parameter বদলাবে তা বেছে নেয়;
+* operation-এর result বিশ্লেষণ করে।
+
+---
+
+## সারসংক্ষেপ
+
+`order_modify()` method **আগে থেকে থাকা order-এর parameter নির্ভুলভাবে বদলাতে** ব্যবহৃত হয়।
+
+সঠিক ব্যবহারের ধাপ:
+
+> **market data নেওয়া → নতুন parameter হিসাব → পরিবর্তনের request পাঠানো → result পরীক্ষা**
+
+automated trading strategy-তে pending order dynamicভাবে পরিচালনার এটি একটি গুরুত্বপূর্ণ tool।

@@ -1,16 +1,16 @@
-# Get Maximum Lot Size (`get_max_lot_size`)
+# সর্বোচ্চ Lot Size পাওয়া (`get_max_lot_size`)
 
-> **Sugar method:** Returns maximum allowed position size for trading symbol.
+> **Sugar method:** trading symbol-এর সর্বোচ্চ অনুমোদিত position size ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_max_lot_size(symbol)`
-* **Returns:** Maximum volume in lots (float)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** সর্বোচ্চ volume, lot-এ (float)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_max_lot_size(self, symbol: str) -> float
@@ -18,42 +18,42 @@ async def get_max_lot_size(self, symbol: str) -> float
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol (e.g., "EURUSD") |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `float` | Maximum volume in lots (e.g., 100.0 for most forex pairs) |
+| `float` | সর্বোচ্চ volume, lot-এ (বেশিরভাগ forex pair-এর জন্য যেমন 100.0) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Retrieves broker's maximum allowed lot size
+- broker-এর সর্বোচ্চ অনুমোদিত lot size আনে
 - Symbol-specific constraint
-- Essential for volume validation
-- Part of symbol trading parameters
+- volume যাচাইয়ের জন্য অত্যন্ত গুরুত্বপূর্ণ
+- symbol-এর trading parameter-এর অংশ
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Returns broker-defined maximum
-- Typically 100.0 lots for forex majors
-- Can vary by symbol type
-- Exceeding this limit causes order rejection
-- Same as SymbolInfo.volume_max
+- broker নির্ধারিত সর্বোচ্চ মান ফেরত দেয়
+- প্রধান forex pair-এর ক্ষেত্রে সাধারণত 100.0 lot
+- symbol-এর ধরন অনুযায়ী ভিন্ন হতে পারে
+- এই সীমা ছাড়ালে order reject হয়
+- SymbolInfo.volume_max-এর সমান
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_max_lot_size()
@@ -67,15 +67,15 @@ MarketInfoService.SymbolInfoDouble(property=SYMBOL_VOLUME_MAX)
     ↓ returns maximum volume
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_symbol_double() with SYMBOL_VOLUME_MAX property
-2. Service forwards to Account.symbol_info_double()
-3. Account sends gRPC request with property enum
-4. Terminal retrieves maximum volume for symbol
-5. Returns float value (maximum lots)
+1. Sugar SYMBOL_VOLUME_MAX property-সহ Service.get_symbol_double() call করে
+2. Service অনুরোধটি Account.symbol_info_double()-এ পাঠায়
+3. Account property enum-সহ gRPC request পাঠায়
+4. Terminal symbol-এর সর্বোচ্চ volume আনে
+5. float মান ফেরত দেয় (সর্বোচ্চ lot)
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1821`
 - Service: `src/pymt5/mt5_service.py:474`
@@ -83,28 +83,28 @@ MarketInfoService.SymbolInfoDouble(property=SYMBOL_VOLUME_MAX)
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_max_lot_size()` when:**
+**`get_max_lot_size()()` ব্যবহার করুন, যখন:**
 
-- Validating large position sizes
-- Building position size validators
+- বড় position size যাচাই করা
+- position size যাচাইয়ের ব্যবস্থা তৈরি করা
 - Checking trading limits
 - Clamping calculated volumes
-- Building risk management systems
+- risk management system তৈরি করা
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Already have SymbolInfo (use info.volume_max)
-- Trading small positions (unlikely to hit limit)
-- Maximum is hardcoded and known
+- SymbolInfo আগে থেকেই আছে (info.volume_max ব্যবহার করুন)
+- ছোট position trade করলে (সীমায় পৌঁছানোর সম্ভাবনা কম)
+- সর্বোচ্চ মান hardcode করা এবং জানা থাকলে
 - Not validating volumes
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Check Maximum Lot Size
+### উদাহরণ ১: Check Maximum Lot Size
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -122,7 +122,7 @@ async def check_max_lots():
 
     symbols = ["EURUSD", "XAUUSD", "BTCUSD"]
 
-    print("Maximum lot sizes:")
+    print("সর্বোচ্চ lot size:")
 
     for symbol in symbols:
         max_lots = await sugar.get_max_lot_size(symbol)
@@ -135,7 +135,7 @@ async def check_max_lots():
 #   BTCUSD: 10.0 lots
 ```
 
-### Example 2: Validate Volume Before Trading
+### উদাহরণ ২: Validate Volume Before Trading
 
 ```python
 async def safe_trade():
@@ -152,17 +152,17 @@ async def safe_trade():
     symbol = "EURUSD"
     desired_volume = 150.0  # Too large
 
-    # Get maximum
+    # সর্বোচ্চ মান নিন
     max_volume = await sugar.get_max_lot_size(symbol)
 
     if desired_volume > max_volume:
-        print(f"ERROR: {desired_volume} lots exceeds maximum of {max_volume}")
-        print(f"Reducing to maximum: {max_volume}")
+        print(f"ERROR: {desired_volume} lot সর্বোচ্চ সীমা {max_volume} ছাড়িয়ে গেছে")
+        print(f"সর্বোচ্চ সীমায় কমানো হচ্ছে: {max_volume}")
         desired_volume = max_volume
 
-    # Now safe to trade
+    # এখন trade করা নিরাপদ
     ticket = await sugar.buy_market(symbol, volume=desired_volume)
-    print(f"Order placed: {ticket} ({desired_volume} lots)")
+    print(f"order দেওয়া হয়েছে: {ticket} ({desired_volume} lots)")
 
 # Output:
 # ERROR: 150.0 lots exceeds maximum of 100.0
@@ -170,7 +170,7 @@ async def safe_trade():
 # Order placed: 123456789 (100.0 lots)
 ```
 
-### Example 3: Clamp Calculated Volume
+### উদাহরণ ৩: Clamp Calculated Volume
 
 ```python
 async def calculate_and_clamp():
@@ -186,121 +186,121 @@ async def calculate_and_clamp():
 
     symbol = "EURUSD"
 
-    # Calculate position size based on risk
+    # risk অনুযায়ী position size হিসাব করুন
     calculated_volume = await sugar.calculate_position_size(
         symbol,
         risk_percent=10.0,  # High risk
         sl_pips=10  # Tight SL
     )
 
-    print(f"Calculated volume: {calculated_volume} lots")
+    print(f"হিসাব করা volume: {calculated_volume} lots")
 
-    # Get limits
+    # সীমাগুলো নিন
     info = await sugar.get_symbol_info(symbol)
     max_volume = info.volume_max
 
-    # Clamp to range
+    # নির্ধারিত সীমার মধ্যে রাখুন
     final_volume = max(info.volume_min, min(calculated_volume, max_volume))
 
     if final_volume != calculated_volume:
-        print(f"Volume clamped to: {final_volume} lots")
+        print(f"Volume সীমার মধ্যে আনা হয়েছে: {final_volume} lots")
 
-    # Trade with safe volume
+    # নিরাপদ volume দিয়ে trade করুন
     ticket = await sugar.buy_market(symbol, volume=final_volume)
-    print(f"Order placed: {ticket}")
+    print(f"order দেওয়া হয়েছে: {ticket}")
 
 # Output:
-# Calculated volume: 200.0 lots
+# হিসাব করুনd volume: 200.0 lots
 # Volume clamped to: 100.0 lots
 # Order placed: 123456789
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Assuming same maximum for all symbols**
+**সাধারণ ভুল ১: সব symbol-এর সর্বোচ্চ সীমা একই ধরে নেওয়া**
 ```python
-# ERROR: Maximum varies by symbol
+# ERROR: symbol অনুযায়ী সর্বোচ্চ সীমা ভিন্ন হয়
 max_forex = 100.0  # Hardcoded for forex
 
-# Crypto might have different max
+# Crypto might আছে different max
 ticket = await sugar.buy_market("BTCUSD", volume=max_forex)  # May fail
 ```
 
-**Solution:** Always fetch dynamically
+**সমাধান:** Always fetch dynamically
 ```python
 max_volume = await sugar.get_max_lot_size("BTCUSD")
 ticket = await sugar.buy_market("BTCUSD", volume=max_volume)
 ```
 
-**Pitfall 2: Not checking minimum as well**
+**সাধারণ ভুল ২: ন্যূনতম সীমাও যাচাই না করা**
 ```python
-# Only checking maximum
+# শুধু সর্বোচ্চ সীমা পরীক্ষা করা হচ্ছে
 desired = 0.005
 
 max_vol = await sugar.get_max_lot_size("EURUSD")
 volume = min(desired, max_vol)  # 0.005
 
-# But minimum might be 0.01
+# তবে ন্যূনতম সীমা 0.01 হতে পারে
 await sugar.buy_market("EURUSD", volume=volume)  # Fails
 ```
 
-**Solution:** Check both min and max
+**সমাধান:** ন্যূনতম ও সর্বোচ্চ—দুটিই যাচাই করুন
 ```python
 info = await sugar.get_symbol_info("EURUSD")
 
 volume = max(info.volume_min, min(desired, info.volume_max))
 ```
 
-**Pitfall 3: Exceeding by small rounding error**
+**সাধারণ ভুল ৩: rounding-এর সামান্য ভুলে সীমা ছাড়িয়ে যাওয়া**
 ```python
-# Calculation might slightly exceed due to floating point
+# floating point-এর কারণে হিসাব সামান্য বেশি হতে পারে
 calculated = 100.00000001
 
 max_vol = await sugar.get_max_lot_size("EURUSD")  # 100.0
 
-# Strict comparison fails
+# strict comparison ব্যর্থ হয়
 if calculated > max_vol:
-    # Rounds down unnecessarily
+    # অকারণে নিচের দিকে round করে
 ```
 
-**Solution:** Round to volume step first
+**সমাধান:** আগে volume step অনুযায়ী round করুন
 ```python
 info = await sugar.get_symbol_info("EURUSD")
 
-# Round to step
+# step অনুযায়ী round করুন
 volume = round(calculated / info.volume_step) * info.volume_step
 
-# Then clamp
+# এরপর সীমার মধ্যে আনুন
 volume = min(volume, info.volume_max)
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Volume validator helper**
+**পরামর্শ ১: Volume validator helper**
 ```python
 async def validate_volume(sugar, symbol, volume):
     """Validate and adjust volume to constraints."""
     info = await sugar.get_symbol_info(symbol)
 
-    # Round to step
+    # step অনুযায়ী round করুন
     volume = round(volume / info.volume_step) * info.volume_step
 
-    # Clamp to range
+    # নির্ধারিত সীমার মধ্যে রাখুন
     volume = max(info.volume_min, min(volume, info.volume_max))
 
     return volume
 
-# Usage
+# ব্যবহার
 desired = 150.0
 safe_volume = await validate_volume(sugar, "EURUSD", desired)
-print(f"Adjusted from {desired} to {safe_volume}")
+print(f"{desired} থেকে {safe_volume}-এ সমন্বয় করা হয়েছে")
 ```
 
-**Tip 2: Get all volume constraints**
+**পরামর্শ ২: Get all volume constraints**
 ```python
 async def get_volume_constraints(sugar, symbol):
     """Get all volume-related constraints."""
@@ -314,11 +314,11 @@ async def get_volume_constraints(sugar, symbol):
         "step_count": int((info.volume_max - info.volume_min) / info.volume_step) + 1
     }
 
-# Usage
+# ব্যবহার
 constraints = await get_volume_constraints(sugar, "EURUSD")
-print(f"Volume range: {constraints['range']}")
-print(f"Step: {constraints['step']}")
-print(f"Possible values: {constraints['step_count']}")
+print(f"Volume-এর সীমা: {constraints['range']}")
+print(f"ধাপ: {constraints['step']}")
+print(f"সম্ভাব্য মান: {constraints['step_count']}")
 
 # Output:
 # Volume range: 0.01 - 100.0
@@ -326,39 +326,39 @@ print(f"Possible values: {constraints['step_count']}")
 # Possible values: 9991
 ```
 
-**Tip 3: Safe volume calculator**
+**পরামর্শ ৩: Safe volume calculator**
 ```python
 async def calculate_safe_volume(sugar, symbol, desired_volume):
     """Calculate volume ensuring all constraints."""
     info = await sugar.get_symbol_info(symbol)
 
-    # Round to step
+    # step অনুযায়ী round করুন
     volume = round(desired_volume / info.volume_step) * info.volume_step
 
-    # Clamp to range
+    # নির্ধারিত সীমার মধ্যে রাখুন
     if volume < info.volume_min:
-        print(f"Volume {desired_volume} below minimum {info.volume_min}, using minimum")
+        print(f"Volume {desired_volume}, ন্যূনতম {info.volume_min}-এর নিচে; ন্যূনতম মান ব্যবহার করা হচ্ছে")
         volume = info.volume_min
     elif volume > info.volume_max:
-        print(f"Volume {desired_volume} above maximum {info.volume_max}, using maximum")
+        print(f"Volume {desired_volume}, সর্বোচ্চ {info.volume_max}-এর বেশি; সর্বোচ্চ মান ব্যবহার করা হচ্ছে")
         volume = info.volume_max
 
-    # Final validation
+    # চূড়ান্ত যাচাই
     if volume != desired_volume:
-        print(f"Adjusted volume: {desired_volume} → {volume}")
+        print(f"সমন্বিত volume: {desired_volume} → {volume}")
 
     return volume
 
-# Usage
+# ব্যবহার
 volume = await calculate_safe_volume(sugar, "EURUSD", 150.0)
 # Output: Volume 150.0 above maximum 100.0, using maximum
-# Output: Adjusted volume: 150.0 → 100.0
+# Output: সমন্বিত volume: 150.0 → 100.0
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_symbol_info](../9.%20Symbol_Information/get_symbol_info.md) - Get complete symbol info (includes volume_max)
-- [calculate_position_size](calculate_position_size.md) - Calculate position size with risk
-- [can_open_position](can_open_position.md) - Validate if position can be opened
+- [get_symbol_info](../9.%20Symbol_Information/get_symbol_info.md) - সম্পূর্ণ symbol info সংগ্রহ (includes volume_max)
+- [calculate_position_size](calculate_position_size.md) - risk অনুযায়ী position size হিসাব করুন
+- [can_open_position](can_open_position.md) - position খোলা যাবে কি না যাচাই করুন

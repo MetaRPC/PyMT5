@@ -89,10 +89,13 @@ previous_tickets = set()
 data = await account.opened_orders_tickets()
 ```
 
-En este paso se realiza una llamada asíncrona y el servidor devuelve:
+En este paso:
 
-* `opened_orders_tickets`;
-* `opened_position_tickets`.
+* se realiza una llamada asíncrona;
+* el servidor devuelve:
+
+  * `opened_orders_tickets`;
+  * `opened_position_tickets`.
 
 Son dos listas independientes de identificadores numéricos.
 
@@ -106,7 +109,11 @@ current_tickets = set(
 )
 ```
 
-Las listas se combinan y se convierten en un `set` para formar el estado actual de los tickets de la cuenta.
+En este paso:
+
+* se combinan las listas;
+* se convierten en un `set`;
+* se forma el estado actual de los tickets de la cuenta.
 
 ---
 
@@ -131,7 +138,10 @@ for ticket in new:
     print(f"[+] Ticket nuevo: #{ticket}")
 ```
 
-El código de la aplicación decide cómo reaccionar: puede registrar el cambio, actualizar la interfaz o activar otra lógica.
+El código de la aplicación:
+
+* decide cómo reaccionar;
+* puede registrar el cambio, actualizar la interfaz o activar otra lógica.
 
 El método de la API no interpreta los cambios.
 
@@ -149,9 +159,20 @@ El estado actual se guarda para compararlo en la siguiente iteración del bucle.
 
 ## Responsabilidad del método de bajo nivel
 
-**`opened_orders_tickets()`** devuelve únicamente los identificadores de órdenes y posiciones. No incluye precios, volúmenes ni beneficios, y tampoco sigue los cambios a lo largo del tiempo.
+La responsabilidad está claramente delimitada:
 
-**`monitor_tickets()`** implementa el bucle de consulta, compara los estados, determina qué apareció o desapareció y toma las decisiones correspondientes.
+**`opened_orders_tickets()`:**
+
+* devuelve únicamente los identificadores de órdenes y posiciones;
+* no incluye precios, volúmenes ni beneficios;
+* no sigue los cambios a lo largo del tiempo.
+
+**`monitor_tickets()`:**
+
+* implementa el bucle de consulta;
+* compara los estados;
+* determina qué apareció o desapareció;
+* toma las decisiones correspondientes.
 
 ---
 

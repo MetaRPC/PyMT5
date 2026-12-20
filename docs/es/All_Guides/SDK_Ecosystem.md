@@ -31,6 +31,7 @@ Un copiador registra dos cuentas, `master` y `slave`, cada una descrita por `pyc
 Account(type="MT5", user=12345, password="...", server="Broker-Server", name="", id="")
 ```
 
+
 | Campo | Significado |
 |---|---|
 | `type` | Ruta de cuenta: `"MT5"`, `"MT4"`, `"CT"` (cTrader), `"TL"` (TradeLocker) y variantes `*_MTAPI` / `*_MRPC`. La implementación debe tener habilitada la ruta. |
@@ -51,11 +52,13 @@ cd PyCopier
 python -m pip install -e .
 ```
 
+
 Después, importa las clases:
 
 ```python
 from pycopier import CopierService, StartRequest, Account
 ```
+
 
 ### Clave del propietario (`user_key`)
 
@@ -65,7 +68,8 @@ El copiador se autentica con tu **clave API de propietario**, que se pasa en `us
 svc = CopierService("copy.mrpc.pro:443", user_key=os.environ["MRPC_API_KEY"])
 ```
 
-- `manager_key` es opcional y, si se omite, toma el valor de `user_key`.
+
+- `manager_key` es opcional y, si se omite, usa `user_key` por defecto.
 - El copiador **no acepta `TRIAL`**: requiere una clave real de propietario en ASCII imprimible y sin espacios en blanco. Si `CopierService.start` recibe una clave vacía o `TRIAL`, genera `ValueError` en lugar de responder `ok=False`.
 
 ## Flujo completo: ejecutar una estrategia en la cuenta maestra y copiarla a una seguidora
@@ -116,7 +120,8 @@ async def main():
 asyncio.run(main())
 ```
 
-### El mismo flujo con el constructor encadenado (`CopierSugar`)
+
+### El mismo flujo con la API fluida (`CopierSugar`)
 
 ```python
 from pycopier import CopierSugar
@@ -133,6 +138,7 @@ rep = await (
     .start()
 )
 ```
+
 
 ## Operaciones principales del copiador
 
@@ -162,7 +168,7 @@ Hay otras dos políticas de tamaño que no se describen aquí.
 - `start`, `list`, `pause` y `remove` convierten errores gRPC en respuestas `ok=False`. Los errores de configuración (clave incorrecta, vacía o `TRIAL`) generan excepciones; gestiona ambos casos.
 - Cerrar el cliente no detiene el copiador en el servidor. Llama a `remove()` para eliminarlo; `close()` solo cierra el canal local.
 - La facturación puede impedir la reanudación: `pause(id, False)` puede devolver `ok=False` y un `pause_reason`.
-- La envoltura ofrece las operaciones principales (`start`, `list`, `pause`, `remove` y el stream de logs), no todas las rutas REST del servicio.
+- El wrapper ofrece las operaciones principales (`start`, `list`, `pause`, `remove` y el stream de logs), no todas las rutas REST del servicio.
 
 ### Véase también
 

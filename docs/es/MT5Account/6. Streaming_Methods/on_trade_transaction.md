@@ -1,5 +1,3 @@
-
-
 # Transmisión de eventos de transacciones comerciales
 
 > **Solicitud:** suscribirse a eventos de transacciones comerciales en tiempo real (registro de auditoría detallado).
@@ -19,7 +17,6 @@
 ```python
 from MetaRpcMT5 import MT5Account
 
-
 class MT5Account:
     # ...
 
@@ -30,7 +27,7 @@ class MT5Account:
         """
         Se suscribe a los eventos de transacciones comerciales en tiempo real.
 
-        Yields:
+        Produce:
             OnTradeTransactionData: Datos de la transacción comercial.
         """
 ```
@@ -103,10 +100,8 @@ Devuelve un generador asíncrono que produce objetos `OnTradeTransactionData`.
 | `SUB_ORDER_TYPE_CLOSE_BY` | 8 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_TYPE_BUY   # = 0
 ```
 
@@ -126,10 +121,8 @@ subscriptions_pb2.SUB_ORDER_TYPE_BUY   # = 0
 | `SUB_ORDER_STATE_REQUEST_CANCEL` | 9 | Orden en proceso de eliminación |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_STATE_FILLED   # = 4
 ```
 
@@ -154,10 +147,8 @@ subscriptions_pb2.SUB_ORDER_STATE_FILLED   # = 4
 | `SUB_DEAL_TYPE_SELL_CANCELED` | 14 | Operación de venta cancelada |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_DEAL_TYPE_BUY   # = 0
 ```
 
@@ -171,10 +162,8 @@ subscriptions_pb2.SUB_DEAL_TYPE_BUY   # = 0
 | `SUB_DEAL_ENTRY_OUT_BY` | 3 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_DEAL_ENTRY_IN   # = 0
 ```
 
@@ -195,10 +184,8 @@ subscriptions_pb2.SUB_DEAL_ENTRY_IN   # = 0
 | `SUB_DEAL_REASON_CORPORATE_ACTION` | 10 | Operación causada por una acción corporativa |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_DEAL_REASON_CLIENT   # = 0
 ```
 
@@ -212,10 +199,8 @@ subscriptions_pb2.SUB_DEAL_REASON_CLIENT   # = 0
 | `SUB_ORDER_TIME_SPECIFIED_DAY` | 3 | Válida hasta el día especificado |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_TIME_GTC   # = 0
 ```
 
@@ -229,10 +214,8 @@ subscriptions_pb2.SUB_ORDER_TIME_GTC   # = 0
 | `SUB_ORDER_FILLING_RETURN` | 3 | Devolver |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_FILLING_FOK   # = 0
 ```
 
@@ -249,10 +232,8 @@ subscriptions_pb2.SUB_ORDER_FILLING_FOK   # = 0
 | `SUB_ORDER_REASON_SO` | 7 | Orden activada por un Stop Out |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_REASON_CLIENT   # = 0
 ```
 
@@ -264,10 +245,8 @@ subscriptions_pb2.SUB_ORDER_REASON_CLIENT   # = 0
 | `SUB_POSITION_TYPE_SELL` | 1 | Posición de venta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_POSITION_TYPE_BUY   # = 0
 ```
 
@@ -281,10 +260,8 @@ subscriptions_pb2.SUB_POSITION_TYPE_BUY   # = 0
 | `SUB_POSITION_REASON_EXPERT` | 4 | Posición abierta por un Asesor Experto |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_POSITION_REASON_CLIENT   # = 0
 ```
 
@@ -337,10 +314,10 @@ subscriptions_pb2.SUB_POSITION_REASON_CLIENT   # = 0
 
 ---
 
+
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[OnTradeTransaction - Cómo funciona](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_trade_transaction_HOW.md)**
 
 ---
@@ -366,7 +343,6 @@ Para obtener una explicación detallada línea por línea con ejemplos, consulta
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-
 async def monitor_transactions():
     account = MT5Account(
         user=12345,
@@ -382,7 +358,7 @@ async def monitor_transactions():
         async for tx_data in account.on_trade_transaction():
             tx = tx_data.trade_transaction
 
-            print(f"\n[EVENTO DE TRANSACCIÓN]")
+            print(f"\n[TRANSACTION EVENT]")
             print(f"   Tipo: {tx.type}")
             print(f"   Símbolo: {tx.symbol}")
             print(f"   Orden: #{tx.order_ticket}")
@@ -413,7 +389,6 @@ async def monitor_transactions():
     finally:
         await account.channel.close()
 
-
 asyncio.run(monitor_transactions())
 ```
 
@@ -423,7 +398,6 @@ asyncio.run(monitor_transactions())
 import asyncio
 from datetime import datetime
 from MetaRpcMT5 import MT5Account
-
 
 async def audit_log():
     account = MT5Account(
@@ -467,7 +441,6 @@ async def audit_log():
     finally:
         await account.channel.close()
 
-
 asyncio.run(audit_log())
 ```
 
@@ -476,7 +449,6 @@ asyncio.run(audit_log())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def track_order_lifecycle():
     account = MT5Account(
@@ -507,7 +479,7 @@ async def track_order_lifecycle():
                     'volume': tx.volume
                 })
 
-                print(f"\n[CICLO DE VIDA] Orden #{tx.order_ticket}:")
+                print(f"\n[LIFECYCLE] Orden #{tx.order_ticket}:")
                 for i, state in enumerate(order_states[tx.order_ticket], 1):
                     print(f"   {i}. Estado: {state['state']}, "
                           f"Tipo: {state['type']}, "
@@ -520,7 +492,6 @@ async def track_order_lifecycle():
     finally:
         await account.channel.close()
 
-
 asyncio.run(track_order_lifecycle())
 ```
 
@@ -529,7 +500,6 @@ asyncio.run(track_order_lifecycle())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def monitor_failed_transactions():
     account = MT5Account(
@@ -573,7 +543,6 @@ async def monitor_failed_transactions():
     finally:
         await account.channel.close()
 
-
 asyncio.run(monitor_failed_transactions())
 ```
 
@@ -583,7 +552,6 @@ asyncio.run(monitor_failed_transactions())
 import asyncio
 from collections import defaultdict
 from MetaRpcMT5 import MT5Account
-
 
 async def collect_transaction_stats(duration_seconds=300):
     account = MT5Account(
@@ -660,7 +628,6 @@ async def collect_transaction_stats(duration_seconds=300):
     finally:
         await account.channel.close()
 
-
 # Recopilar estadísticas durante 5 minutos
 asyncio.run(collect_transaction_stats(300))
 ```
@@ -671,7 +638,6 @@ asyncio.run(collect_transaction_stats(300))
 import asyncio
 from datetime import datetime
 from MetaRpcMT5 import MT5Account
-
 
 async def trade_journal():
     account = MT5Account(
@@ -739,7 +705,7 @@ async def trade_journal():
 
             # Guardar el diario periódicamente
             if len(journal_entries) % 10 == 0:
-                print(f"\n[GUARDADO] {len(journal_entries)} entradas en el diario")
+                print(f"\n[SAVED] {len(journal_entries)} entradas en el diario")
 
     except KeyboardInterrupt:
         print(f"\n\nDeteniendo el diario. Total de entradas: {len(journal_entries)}")
@@ -748,7 +714,6 @@ async def trade_journal():
         with open('trade_journal.txt', 'w') as f:
             f.write("DIARIO DE TRADING\n")
             f.write("=" * 70 + "\n\n")
-
             for i, entry in enumerate(journal_entries, 1):
                 f.write(f"Entrada #{i}\n")
                 f.write(f"  Hora: {entry['timestamp']}\n")
@@ -762,7 +727,6 @@ async def trade_journal():
     finally:
         await account.channel.close()
 
-
 asyncio.run(trade_journal())
 ```
 
@@ -774,4 +738,3 @@ asyncio.run(trade_journal())
 - [OrderSend](../5.%20Trading_Operations/order_send.md) - Enviar órdenes de trading.
 - [OrderCheck](../5.%20Trading_Operations/order_check.md) - Verificar una orden antes de enviarla.
 - [OrderHistory](../3.%20Positions_Orders/order_history.md) - Obtener el historial de órdenes.
-

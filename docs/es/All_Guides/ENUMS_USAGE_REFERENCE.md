@@ -112,11 +112,13 @@ from MetaRpcMT5 import mt5_term_api_account_information_pb2 as account_info_pb2
 property_id = account_info_pb2.AccountInfoDoublePropertyType.ACCOUNT_BALANCE
 ```
 
+
 **Incorrecto:**
 
 ```python
 ACCOUNT_BALANCE  # NameError: el nombre 'ACCOUNT_BALANCE' no está definido
 ```
+
 
 ### Casos especiales
 

@@ -1,21 +1,21 @@
-## order_send — How it works
+## order_send — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level method `order_send()` for **actually sending a trading order** to the server with result handling and retry logic.
+এই উদাহরণে result সামলানো ও retry logic-সহ server-এ **বাস্তব trading order পাঠাতে** low-level method `order_send()` ব্যবহার দেখানো হয়েছে।
 
-The `order_send()` method is the key point of the entire trading chain:
+`order_send()` পুরো trading chain-এর গুরুত্বপূর্ণ ধাপ:
 
-* calculations and checks are performed before it
-* account state may change after it
+* এর আগে হিসাব ও check করা হয়;
+* এর পর account state বদলাতে পারে।
 
-This is where the trading decision turns into action.
+এখানেই trading-এর সিদ্ধান্ত বাস্তব action হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def order_send(
@@ -25,16 +25,16 @@ async def order_send(
 ) -> OrderSendData
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous
-* executes a real trading operation
-* sends order to the server
-* returns the execution result
+* method-টি asynchronous;
+* বাস্তব trading operation execute করে;
+* server-এ order পাঠায়;
+* execution result ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Order with retry logic
+## 🧩 কোডের উদাহরণ — retry logic-সহ order পাঠানো
 
 ```python
 request = OrderSendRequest(
@@ -56,12 +56,12 @@ for attempt in range(1, max_retries + 1):
     result = await account.order_send(request)
 
     if result.returned_code == 10009:
-        print(f"[SUCCESS] Order executed on attempt {attempt}")
-        print(f"Deal: #{result.deal}, Price: {result.price}")
+        print(f"[SUCCESS] {attempt}-তম চেষ্টায় order execute হয়েছে")
+        print(f"deal: #{result.deal}, price: {result.price}")
         break
     else:
-        print(f"[FAILED] Code: {result.returned_code}")
-        print(f"Reason: {result.returned_code_description}")
+        print(f"[FAILED] code: {result.returned_code}")
+        print(f"কারণ: {result.returned_code_description}")
 
         if attempt < max_retries:
             await asyncio.sleep(retry_delay)
@@ -69,119 +69,119 @@ for attempt in range(1, max_retries + 1):
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Forming Trading Request
+### 1️⃣ Trading request তৈরি
 
 ```python
 request = OrderSendRequest(...)
 ```
 
-At this stage:
+এই ধাপে:
 
-* a complete trading order is formed
-* all required parameters are specified
-* the request fully describes the future trade
+* সম্পূর্ণ trading order তৈরি করা হয়;
+* দরকারি সব parameter নির্দিষ্ট করা হয়;
+* request-এ ভবিষ্যৎ trade-এর সব বিবরণ থাকে।
 
-This is the same object used in actual trading.
+বাস্তব trading-এও এই একই object ব্যবহার হয়।
 
 ---
 
-### 2️⃣ Sending Order to Server
+### 2️⃣ Server-এ order পাঠানো
 
 ```python
 result = await account.order_send(request)
 ```
 
-On each call:
+প্রতিটি call-এ:
 
-* the request is sent to the trading server
-* the server attempts to execute the order
-* the execution result is returned
+* trading server-এ request পাঠানো হয়;
+* server order execute করার চেষ্টা করে;
+* execution result ফেরত আসে।
 
-Important: absence of exception **does not mean success**.
+মনে রাখুন: exception না হওয়া মানেই **সফলতা নয়**।
 
 ---
 
-### 3️⃣ Checking Execution Result
+### 3️⃣ Execution result পরীক্ষা
 
 ```python
 result.returned_code
 ```
 
-The return code determines the operation outcome:
+return code operation-এর ফল জানায়:
 
-* `10009` — order successfully executed
-* any other value — rejection
+* `10009` — order সফলভাবে execute হয়েছে;
+* অন্য যেকোনো value — rejection।
 
-Additionally, the server returns:
+এ ছাড়াও server ফেরত দেয়:
 
-* deal number (`deal`)
-* execution price (`price`)
-* text description of rejection reason
+* deal number (`deal`);
+* execution price (`price`);
+* reject হওয়ার কারণের text description।
 
 ---
 
-### 4️⃣ Retry Logic
+### 4️⃣ Retry logic
 
 ```python
 for attempt in range(...)
 ```
 
-Retry logic is implemented **entirely in user code**:
+Retry logic **পুরোপুরি user code-এ** থাকে:
 
-* the API does not retry automatically
-* the user decides how many times to try
-* a pause is maintained between attempts
+* API স্বয়ংক্রিয়ভাবে retry করে না;
+* কতবার চেষ্টা হবে user ঠিক করেন;
+* চেষ্টাগুলোর মাঝে বিরতি রাখা হয়।
 
-This allows adaptation to changing market conditions.
-
----
-
-### 5️⃣ Loop Completion
-
-The loop terminates:
-
-* on successful order execution
-* or after exhausting all attempts
-
-In both cases, user code knows exactly the operation outcome.
+এতে পরিবর্তনশীল market condition-এর সঙ্গে মানিয়ে নেওয়া যায়।
 
 ---
 
-## The Role of Low-Level Method
+### 5️⃣ Loop শেষ হওয়া
 
-Clear boundary of responsibility:
+loop শেষ হয়:
 
-**`order_send()`**:
+* order সফলভাবে execute হলে;
+* অথবা সব চেষ্টা শেষ হলে।
 
-* sends the trading order
-* attempts to execute it on the server
-* returns the technical result
-* does not guarantee success
-* does not retry attempts
-
-**User code**:
-
-* forms the trading decision
-* defines retry strategy
-* analyzes the result
-* manages the risk of repeated submissions
+দুই ক্ষেত্রেই operation-এর ফল user code-এর কাছে স্পষ্ট থাকে।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-The `order_send()` method is the final step of the trading chain:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **calculation → validation → sending → result**
+**`order_send()`-এর কাজ:**
 
-Correct usage always implies:
+* trading order পাঠানো;
+* server-এ execute করার চেষ্টা করা;
+* technical result ফেরত দেওয়া;
+* সফলতার নিশ্চয়তা না দেওয়া;
+* retry না করা।
 
-* checking `returned_code`
-* handling rejections
-* conscious management of retry attempts
+**user code-এর কাজ:**
 
-This approach makes trading systems robust and predictable in real market conditions.
+* trading-এর সিদ্ধান্ত তৈরি করা;
+* retry strategy নির্ধারণ করা;
+* result বিশ্লেষণ করা;
+* বারবার request পাঠানোর risk সামলানো।
+
+---
+
+## সারসংক্ষেপ
+
+`order_send()` trading chain-এর শেষ ধাপ:
+
+> **হিসাব → validation → পাঠানো → result**
+
+সঠিক ব্যবহারের জন্য:
+
+* `returned_code` পরীক্ষা করা;
+* rejection সামলানো;
+* retry-এর সংখ্যা বুঝেশুনে নিয়ন্ত্রণ করা।
+
+এই পদ্ধতিতে বাস্তব market condition-এ trading system আরও নির্ভরযোগ্য ও পূর্বানুমেয় হয়।

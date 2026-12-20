@@ -1,47 +1,47 @@
-# Check if Symbol Exists
+# Symbol আছে কি না যাচাই করুন
 
-> **Request:** check if a symbol with specified name exists on the trading platform.
+> **Request:** নির্দিষ্ট নামের কোনো symbol trading platform-এ আছে কি না যাচাই করুন।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Low-level API:** `MT5Account.symbol_exist(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbol_exist(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolExist` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolExist` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
 * **Service:** `mt5_term_api.MarketInfo`
 * **Method:** `SymbolExist(SymbolExistRequest) -> SymbolExistReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolExist(request, metadata, timeout)`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolExist(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Check if a symbol exists and whether it's standard or custom.
-* **Why you need it.** Validate symbol names before trading or querying data.
-* **When to use.** Use this before trading or subscribing to symbol data.
-
----
-
-## 🎯 Purpose
-
-Use it to validate symbols:
-
-* Check if symbol exists on platform
-* Identify standard vs custom symbols
-* Validate user input
-* Prevent errors when querying non-existent symbols
-* Pre-trade validation
+* **এটি কী।** কোনো symbol আছে কি না এবং সেটি standard নাকি custom, তা যাচাই করা।
+* **কেন এটি প্রয়োজন।** trading বা data সংগ্রহের আগে symbol-এর নাম যাচাই করতে।
+* **কখন ব্যবহার করবেন।** trading করার বা symbol data subscribe করার আগে এটি ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbol_exist - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_exist_HOW.md)**
+symbol যাচাই করতে এই method ব্যবহার করুন:
+
+* trading platform-এ symbol আছে কি না দেখা
+* standard ও custom symbol আলাদা করে চেনা
+* user input যাচাই করা
+* নেই এমন symbol-এর data সংগ্রহ করতে গিয়ে error এড়ানো
+* trading-এর আগে symbol যাচাই করা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+**-> [symbol_exist - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_exist_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbol_exist(
@@ -78,35 +78,35 @@ message SymbolExistData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter     | Type                    | Description                                             |
+| Parameter | Type | বিবরণ |
 | ------------- | ----------------------- | ------------------------------------------------------- |
-| `symbol`      | `str` (required)        | Symbol name to check                                    |
-| `deadline`    | `datetime` (optional)   | Deadline for the gRPC call (UTC datetime)              |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation                    |
+| `symbol` | `str` (আবশ্যক) | যে symbol name যাচাই করতে হবে |
+| `deadline` | `datetime` (ঐচ্ছিক) | gRPC কলের সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (ঐচ্ছিক) | অপারেশন বাতিল করার জন্য ইভেন্ট |
 
 ---
 
-## ⬆️ Output - `SymbolExistData`
+## ⬆️ আউটপুট - `SymbolExistData`
 
-| Field       | Type   | Python Type | Description                                      |
+| Field | Type | Python type | বিবরণ |
 | ----------- | ------ | ----------- | ------------------------------------------------ |
-| `exists`    | `bool` | `bool`      | True if symbol exists                            |
-| `is_custom` | `bool` | `bool`      | True if symbol is custom (not standard)          |
+| `exists` | `bool` | `bool` | symbol থাকলে True |
+| `is_custom` | `bool` | `bool` | symbol custom হলে True (standard নয়) |
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** Built-in protection against transient gRPC errors.
-* **Case sensitive:** Symbol names are case-sensitive.
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা।
+* **Case-sensitive:** বড় হাতের ও ছোট হাতের অক্ষর আলাদা হিসেবে গণ্য হয়; তাই symbol name-এর বানান হুবহু মিলতে হবে।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Check if symbol exists
+### 1) Symbol আছে কি না যাচাই করুন
 
 ```python
 async def main():
@@ -117,62 +117,62 @@ async def main():
 
     if data.exists:
         symbol_type = "custom" if data.is_custom else "standard"
-        print(f"[OK] EURUSD exists ({symbol_type})")
+        print(f"[OK] EURUSD আছে ({symbol_type})")
     else:
-        print("[ERROR] EURUSD does not exist")
+        print("[ERROR] EURUSD নেই")
 ```
 
-### 2) Validate symbol before trading
+### 2) Trading-এর আগে symbol যাচাই করুন
 
 ```python
 async def validate_symbol(account: MT5Account, symbol: str) -> bool:
-    """Validate symbol exists before trading"""
+    """Trading-এর আগে symbol আছে কি না যাচাই করুন"""
     data = await account.symbol_exist(symbol=symbol)
 
     if not data.exists:
-        print(f"[ERROR] Symbol {symbol} does not exist")
+        print(f"[ERROR] symbol {symbol} নেই")
         return False
 
-    print(f"[OK] Symbol {symbol} validated")
+    print(f"[OK] symbol {symbol} যাচাই করা হয়েছে")
     return True
 
-# Usage:
+# ব্যবহার:
 if await validate_symbol(account, "EURUSD"):
-    # Place trade
+    # Trade করুন
     pass
 ```
 
-### 3) Check multiple symbols
+### 3) একাধিক symbol যাচাই করুন
 
 ```python
 async def check_symbols(account: MT5Account, symbols: list[str]):
-    """Check which symbols exist"""
+    """কোন symbol-গুলো আছে তা যাচাই করুন"""
     results = {}
 
     for symbol in symbols:
         data = await account.symbol_exist(symbol=symbol)
         results[symbol] = data.exists
 
-    # Print results
+    # ফলাফল print করুন
     for symbol, exists in results.items():
         status = "[OK]" if exists else "[ERROR]"
-        print(f"{status} {symbol}: {'exists' if exists else 'not found'}")
+        print(f"{status} {symbol}: {'আছে' if exists else 'পাওয়া যায়নি'}")
 
     return results
 
-# Usage:
+# ব্যবহার:
 symbols = ["EURUSD", "GBPUSD", "INVALID"]
 await check_symbols(account, symbols)
 ```
 
-### 4) Filter valid symbols
+### 4) বৈধ symbol-গুলো বেছে নিন
 
 ```python
 async def filter_valid_symbols(
     account: MT5Account,
     symbols: list[str]
 ) -> list[str]:
-    """Filter out non-existent symbols"""
+    """যে symbol-গুলো নেই, সেগুলো বাদ দিন"""
     valid_symbols = []
 
     for symbol in symbols:
@@ -180,47 +180,47 @@ async def filter_valid_symbols(
         if data.exists:
             valid_symbols.append(symbol)
 
-    print(f"[OK] {len(valid_symbols)} of {len(symbols)} symbols are valid")
+    print(f"[OK] {len(symbols)}টি symbol-এর মধ্যে {len(valid_symbols)}টি বৈধ")
     return valid_symbols
 
-# Usage:
+# ব্যবহার:
 symbols = ["EURUSD", "GBPUSD", "INVALID_SYMBOL"]
 valid = await filter_valid_symbols(account, symbols)
 ```
 
-### 5) Identify custom symbols
+### 5) custom symbol শনাক্ত করুন
 
 ```python
 async def get_symbol_type(account: MT5Account, symbol: str) -> str:
-    """Get symbol type (standard/custom/not found)"""
+    """symbol type নির্ধারণ করুন (standard/custom/not found)"""
     data = await account.symbol_exist(symbol=symbol)
 
     if not data.exists:
         return "not_found"
     return "custom" if data.is_custom else "standard"
 
-# Usage:
+# ব্যবহার:
 symbol_type = await get_symbol_type(account, "EURUSD")
-print(f"EURUSD type: {symbol_type}")
+print(f"EURUSD-এর type: {symbol_type}")
 ```
 
 ---
 
-## Common Patterns
+## প্রচলিত pattern
 
-### Quick existence check
+### দ্রুত যাচাই: symbol আছে কি না
 
 ```python
 async def symbol_exists(account: MT5Account, symbol: str) -> bool:
-    """Quick check if symbol exists"""
+    """symbol আছে কি না দ্রুত যাচাই করুন"""
     data = await account.symbol_exist(symbol=symbol)
     return data.exists
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbols_total](./symbols_total.md) - Get total symbol count
-* [symbol_name](./symbol_name.md) - Get symbol name by index
-* [symbol_select](./symbol_select.md) - Add/remove symbol from Market Watch
+* [symbols_total](./symbols_total.md) — মোট symbol-এর সংখ্যা পান
+* [symbol_name](./symbol_name.md) — index অনুযায়ী symbol-এর নাম পান
+* [symbol_select](./symbol_select.md) — Market Watch-এ symbol যোগ করুন বা সরান

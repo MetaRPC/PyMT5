@@ -71,7 +71,11 @@ tick_data = await account.symbol_info_tick("EURUSD")
 current_bid = tick_data.bid
 ```
 
-En este paso se solicita el último tick del símbolo y se utiliza el precio Bid actual. La API devuelve datos de mercado, sin aplicar lógica de trading.
+En este paso:
+
+* se solicita el último tick del símbolo;
+* se utiliza el precio Bid actual;
+* la API devuelve datos de mercado, sin aplicar lógica de trading.
 
 El precio sirve de base para calcular el nuevo precio de la orden.
 
@@ -120,7 +124,11 @@ El método `order_modify()` no hace suposiciones ni cambia los parámetros que n
 result = await account.order_modify(request)
 ```
 
-En esta etapa se envía una instrucción de trading al servidor. El servidor comprueba que el nuevo precio sea válido y tiene en cuenta las restricciones del bróker y las reglas de trading.
+En esta etapa:
+
+* se envía una instrucción de trading al servidor;
+* el servidor comprueba que el nuevo precio sea válido;
+* se tienen en cuenta las restricciones del bróker y las reglas de trading.
 
 La orden se modifica o la operación se rechaza.
 
@@ -128,7 +136,11 @@ La orden se modifica o la operación se rechaza.
 
 ### 5️⃣ Resultado de la operación
 
-La respuesta contiene el código de ejecución, una descripción del resultado y la información actualizada de la orden.
+La respuesta contiene:
+
+* el código de ejecución;
+* una descripción del resultado;
+* la información actualizada de la orden.
 
 El código de la aplicación **debe comprobar el resultado**.
 
@@ -136,9 +148,21 @@ El código de la aplicación **debe comprobar el resultado**.
 
 ## Responsabilidad del método de bajo nivel
 
-**`order_modify()`** recibe la solicitud de modificación, intenta aplicar los cambios en el servidor y devuelve el resultado técnico; no calcula la lógica de trading.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación decide cuándo y por qué cambiar la orden, calcula el nuevo precio, elige los parámetros que se modificarán y analiza el resultado.
+**`order_modify()`**:
+
+* recibe la solicitud de modificación;
+* intenta aplicar los cambios en el servidor;
+* devuelve el resultado técnico;
+* no calcula la lógica de trading.
+
+**Código de la aplicación:**
+
+* decide cuándo y por qué cambiar la orden;
+* calcula el nuevo precio;
+* elige los parámetros que se modificarán;
+* analiza el resultado.
 
 ---
 

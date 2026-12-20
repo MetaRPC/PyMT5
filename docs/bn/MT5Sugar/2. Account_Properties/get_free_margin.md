@@ -1,16 +1,16 @@
-# Get Free Margin (`get_free_margin`)
+# Free Margin দেখুন (`get_free_margin`)
 
-> **Sugar method:** Returns available margin for new positions in one line.
+> **Sugar method:** এক লাইনে নতুন position-এর জন্য উপলভ্য margin ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_free_margin()`
-* **Returns:** Free margin as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** Free margin `float` হিসেবে
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_free_margin(self) -> float
@@ -18,27 +18,27 @@ async def get_free_margin(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| *None* | - | No parameters required |
+| *None* | - | কোনো parameter লাগে না |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `free_margin` | `float` | Available margin for trading |
+| `free_margin` | `float` | trade করার জন্য উপলভ্য margin |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-* **What it is:** Equity minus used margin - the funds available for opening new positions.
-* **Why you need it:** Verify you have enough margin before opening trades.
-* **Formula:** Free Margin = Equity - Used Margin
+* **এটি কী:** Equity থেকে ব্যবহৃত margin বাদ দিলে নতুন position খোলার জন্য যে অর্থ থাকে।
+* **কেন দরকার:** trade খোলার আগে যথেষ্ট margin আছে কি না যাচাই করুন।
+* **সূত্র:** Free Margin = Equity - Used Margin
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_free_margin()
@@ -51,69 +51,69 @@ AccountInformationService.AccountInfoDouble(property_id=11)
     ↓ MT5 Terminal
 ```
 
-**What happens:**
+**যা ঘটে:**
 
-1. **Sugar Layer:** Calls service with ACCOUNT_MARGIN_FREE constant
-2. **Service Layer:** Requests specific property from account
-3. **Account Layer:** gRPC call with property enum
-4. **Result:** Available margin calculated by MT5
+১. **Sugar Layer:** ACCOUNT_MARGIN_FREE constant দিয়ে service-এ call করে
+2. **Service Layer:** account থেকে নির্দিষ্ট property চায়
+3. **Account Layer:** property enum-সহ gRPC call করে
+4. **Result:** MT5-এ হিসাব করা উপলভ্য margin ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট file:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:417`
 - Service: `src/pymt5/mt5_service.py:298`
-- Account: `package/MetaRpcMT5/helpers/mt5_account.py:578`
+- অ্যাকাউন্ট: `package/MetaRpcMT5/helpers/mt5_account.py:578`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Before trading** - Always check before opening new positions
+**Before trading** - নতুন position খোলার আগে সব সময় পরীক্ষা করুন
 
-**Position sizing** - Calculate maximum safe volume
+**Position sizing** - সর্বোচ্চ নিরাপদ volume হিসাব করতে
 
-**Risk management** - Ensure sufficient margin buffer
+**Risk management** - পর্যাপ্ত margin buffer আছে কি না নিশ্চিত করতে
 
-**Multiple orders** - Verify margin for planned trades
+**Multiple orders** - পরিকল্পিত trade-গুলোর জন্য margin যথেষ্ট কি না যাচাই করতে
 
-**Prevent failures** - Avoid "not enough money" errors
+**ব্যর্থতা ঠেকাতে** — "not enough money" error এড়াতে
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Check before opening position
+### ১) position খোলার আগে পরীক্ষা
 
 ```python
 free_margin = await sugar.get_free_margin()
 
 if free_margin < 100:
-    print("Insufficient margin to trade")
+    print("trade করার জন্য margin যথেষ্ট নয়")
     return
 
-# Safe to proceed
+# এবার এগোনো নিরাপদ
 ticket = await sugar.buy_market("EURUSD", 0.1)
 ```
 
 ---
 
-### 2) Calculate maximum position size
+### ২) সর্বোচ্চ position size হিসাব
 
 ```python
 free_margin = await sugar.get_free_margin()
-# Assume 1 lot requires ~1000 margin
+# ধরে নিন, ১ lot-এর জন্য প্রায় ১০০০ margin লাগে
 max_lots = free_margin / 1000
 
-print(f"Free Margin:  ${free_margin:.2f}")
-print(f"Max Lots:     {max_lots:.2f}")
+print(f"অবশিষ্ট Margin:  ${free_margin:.2f}")
+print(f"সর্বোচ্চ Lots:     {max_lots:.2f}")
 
-# Better: use calculate_position_size()
+# আরও ভালো: calculate_position_size() ব্যবহার করুন
 lot_size = await sugar.calculate_position_size("EURUSD", 2.0, 50)
 ```
 
 ---
 
-### 3) Monitor margin health
+### ৩) margin-এর অবস্থা পর্যবেক্ষণ
 
 ```python
 equity = await sugar.get_equity()
@@ -122,66 +122,66 @@ free_margin = await sugar.get_free_margin()
 
 margin_level = (equity / margin * 100) if margin > 0 else 0
 
-print(f"Equity:       ${equity:.2f}")
-print(f"Used Margin:  ${margin:.2f}")
-print(f"Free Margin:  ${free_margin:.2f}")
+print(f"ইকুইটি:       ${equity:.2f}")
+print(f"ব্যবহৃত Margin:  ${margin:.2f}")
+print(f"অবশিষ্ট Margin:  ${free_margin:.2f}")
 print(f"Margin Level: {margin_level:.0f}%")
 
 if free_margin < 500:
-    print("WARNING: Low free margin!")
+    print("সতর্কতা: free margin কম!")
 ```
 
 ---
 
-## Related Methods
+## সংশ্লিষ্ট method
 
-**Margin-related methods:**
+**Margin-সংক্রান্ত method:**
 
-* `get_margin()` - Currently used margin
+* `get_margin()` - বর্তমানে ব্যবহৃত margin
 * `get_equity()` - Total account value
-* `get_margin_level()` - Margin level percentage
-* `calculate_required_margin()` - Calculate margin for planned trade
-* `can_open_position()` - Validate if trade is possible
+* `get_margin_level()` - margin level-এর শতকরা হার
+* `calculate_required_margin()` — পরিকল্পিত trade-এর margin হিসাব করুন
+* `can_open_position()` — trade করা সম্ভব কি না যাচাই করুন
 
-**Margin check pattern:**
+**Margin যাচাইয়ের ধাপ:**
 ```python
-# Manual check
+# হাতে পরীক্ষা করুন
 free_margin = await sugar.get_free_margin()
 required_margin = await sugar.calculate_required_margin("EURUSD", 1.0)
 
 if free_margin >= required_margin:
-    # Safe to trade
+    # trade করা নিরাপদ
     pass
 
-# Or use helper
+# অথবা helper ব্যবহার করুন
 can_trade = await sugar.can_open_position("EURUSD", 1.0)
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Not checking margin before trading
+### ১) trade করার আগে margin পরীক্ষা না করা
 
 ```python
-# WRONG - trading without margin check
+# ভুল: margin check না করেই trade করা হচ্ছে
 ticket = await sugar.buy_market("EURUSD", 1.0)  # Might fail!
 
-# CORRECT - verify free margin first
+# সঠিক: আগে free margin যাচাই করুন
 free_margin = await sugar.get_free_margin()
 if free_margin >= 1000:  # Rough estimate
     ticket = await sugar.buy_market("EURUSD", 1.0)
 ```
 
-### 2) Using outdated margin value
+### ২) পুরোনো margin value ব্যবহার
 
 ```python
-# WRONG - checking once and reusing
+# ভুল: একবার পরীক্ষা করে সেই value বারবার ব্যবহার করা
 free_margin = await sugar.get_free_margin()
 # ... later ...
 ticket = await sugar.buy_market("EURUSD", 0.1)  # Margin might have changed!
 
-# CORRECT - check before each trade
+# সঠিক: প্রতিটি trade-এর আগে পরীক্ষা করুন
 free_margin = await sugar.get_free_margin()
 if free_margin >= 100:
     ticket = await sugar.buy_market("EURUSD", 0.1)
@@ -189,22 +189,22 @@ if free_margin >= 100:
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **Always check** - Never trade without verifying free margin
+1. **Always check** - free margin যাচাই না করে trade করবেন না
 
-2. **Use calculate_required_margin()** - More accurate than rough estimates
+2. **Use calculate_required_margin()** - আনুমানিক হিসাবের চেয়ে বেশি নির্ভুল
 
-3. **Keep buffer** - Don't use 100% of free margin (keep 20-30% safety)
+3. **Keep buffer** - free margin-এর পুরোটা ব্যবহার করবেন না (নিরাপত্তার জন্য ২০–৩০% রেখে দিন)
 
-4. **Margin changes** - Free margin updates with every price tick
+৪. **Margin-এর পরিবর্তন** — প্রতিটি price tick-এ free margin update হয়
 
-5. **Use can_open_position()** - Combines margin check with other validations
+5. **Use can_open_position()** - margin check-এর সঙ্গে অন্য validation-ও করে
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_margin](get_margin.md) - Get used margin
-- [get_margin_level](get_margin_level.md) - Get margin level percentage
-- [calculate_required_margin](../10.%20Risk_Management/calculate_required_margin.md) - Calculate required margin for a trade
+- [get_margin](get_margin.md) — ব্যবহৃত margin নিন
+- [get_margin_level](get_margin_level.md) - margin level-এর শতকরা হার নিন
+- [calculate_required_margin](../10.%20Risk_Management/calculate_required_margin.md) — trade-এর জন্য প্রয়োজনীয় margin হিসাব করুন

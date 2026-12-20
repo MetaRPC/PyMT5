@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_name(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolName` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolName` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -38,7 +38,6 @@ Utiliza este método para enumerar símbolos:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [symbol_name - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_name_HOW.md)**
 
 ---
@@ -105,7 +104,7 @@ message SymbolNameData {
 ## 🧩 Notas y consejos
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios mediante la reconexión automática a través de `execute_with_reconnect`.
-- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Acceso al valor:** el objeto devuelto tiene un campo `.name` que contiene la cadena con el nombre del símbolo.
 - **Rango de índices:** los índices válidos van de 0 a `symbols_total() - 1`. Los índices fuera de este rango provocarán un error.
 - **Símbolos seleccionados frente al total:** utiliza `selected=True` para los símbolos de Market Watch y `selected=False` para todos los símbolos del bróker.
@@ -139,7 +138,6 @@ async def get_all_market_watch_symbols(account) -> list[str]:
 
     return symbols
 
-
 # Uso
 mw_symbols = await get_all_market_watch_symbols(account)
 print(f"Símbolos de Market Watch: {mw_symbols}")
@@ -167,7 +165,6 @@ async def get_all_broker_symbols(account) -> list[str]:
 
     return symbols
 
-
 # Uso
 all_symbols = await get_all_broker_symbols(account)
 print(f"Total de símbolos disponibles: {len(all_symbols)}")
@@ -191,7 +188,6 @@ async def print_first_symbols(account, count: int = 10):
         except Exception as e:
             print(f"[ERROR] Índice {i}: {e}")
             break
-
 
 # Uso
 await print_first_symbols(account, count=10)
@@ -219,7 +215,6 @@ async def find_symbols_by_pattern(account, pattern: str, selected_only: bool = T
 
     return matching_symbols
 
-
 # Uso
 usd_symbols = await find_symbols_by_pattern(account, "USD")
 print(f"Se encontraron {len(usd_symbols)} símbolos que contienen 'USD': {usd_symbols}")
@@ -245,7 +240,6 @@ async def compare_symbol_lists(account):
     print(f"  Market Watch: {mw_total} símbolos")
     print(f"  Disponibles en el bróker: {all_total} símbolos")
     print(f"  No incluidos en Market Watch: {all_total - mw_total} símbolos")
-
 
 # Uso
 await compare_symbol_lists(account)
@@ -283,7 +277,6 @@ async def get_symbols_safe(account, selected_only: bool = True) -> list[str]:
 
     return symbols
 
-
 # Uso
 symbols = await get_symbols_safe(account, selected_only=True)
 ```
@@ -305,7 +298,7 @@ try:
     )
     print(f"Primer símbolo: {symbol_data.name}")
 except Exception as e:
-    print(f"Timeout o error: {e}")
+    print(f"Tiempo de espera o error: {e}")
 ```
 
 ### 8) Crear un diccionario de símbolos con metadatos
@@ -338,7 +331,6 @@ async def build_symbol_dict(account) -> dict:
         }
 
     return symbol_dict
-
 
 # Uso
 symbols_info = await build_symbol_dict(account)

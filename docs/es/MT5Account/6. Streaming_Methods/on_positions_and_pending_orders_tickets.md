@@ -35,9 +35,9 @@ Utilízalo para:
 - Seguir el ciclo de vida de los tickets sin obtener todos los datos de las posiciones.
 - Crear sistemas eficientes de detección de cambios.
 
-```
-from MetaRpcMT5 import MT5Account
 
+```python
+from MetaRpcMT5 import MT5Account
 
 class MT5Account:
     # ...
@@ -48,17 +48,16 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ):
         """
-        Se suscribe a las actualizaciones de los identificadores de tickets
-        de posiciones y órdenes pendientes.
+        Se suscribe a las actualizaciones de los ID de ticket de las posiciones y órdenes pendientes.
 
-        Yields:
+        Produce:
             OnPositionsAndPendingOrdersTicketsData: Instantánea de los tickets.
         """
 ```
 
 **Mensaje de solicitud:**
 
-```
+```protobuf
 message OnPositionsAndPendingOrdersTicketsRequest {
   int32 timer_period_milliseconds = 1;  // Intervalo de sondeo en milisegundos
 }
@@ -88,13 +87,13 @@ Devuelve un generador asíncrono que produce objetos `OnPositionsAndPendingOrder
 | `server_time`               | `google.protobuf.Timestamp` | Marca de tiempo del servidor.                               |
 | `terminal_instance_guid_id` | `str`                       | Identificador de la instancia del terminal.                 |
 
+
 ---
 
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
-**[OnPositionsAndPendingOrdersTickets - Cómo funciona]\(../HOW_IT_WORK/6. Streaming_Methods_HOW/on_positions_and_pending_orders_tickets_HOW\.md)**
+**[OnPositionsAndPendingOrdersTickets - Cómo funciona](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_positions_and_pending_orders_tickets_HOW.md)**
 
 ---
 
@@ -114,10 +113,9 @@ Para obtener una explicación detallada línea por línea con ejemplos, consulta
 
 ### 1) Supervisar los cambios en los tickets
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def monitor_tickets():
     account = MT5Account(
@@ -125,7 +123,6 @@ async def monitor_tickets():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -145,25 +142,25 @@ async def monitor_tickets():
             # Detectar posiciones nuevas
             new_positions = current_positions - prev_positions
             if new_positions:
-                print(f"[NUEVAS] Posiciones: {new_positions}")
+                print(f"[NEW] Posiciones: {new_positions}")
 
             # Detectar posiciones cerradas
             closed_positions = prev_positions - current_positions
             if closed_positions:
-                print(f"[CERRADAS] Posiciones: {closed_positions}")
+                print(f"[CLOSED] Posiciones: {closed_positions}")
 
             # Detectar nuevas órdenes pendientes
             new_orders = current_orders - prev_orders
             if new_orders:
-                print(f"[NUEVAS] Órdenes: {new_orders}")
+                print(f"[NEW] Órdenes: {new_orders}")
 
             # Detectar órdenes pendientes eliminadas
             removed_orders = prev_orders - current_orders
             if removed_orders:
-                print(f"[ELIMINADAS] Órdenes: {removed_orders}")
+                print(f"[REMOVED] Órdenes: {removed_orders}")
 
             # Mostrar el estado actual
-            print(f"[ESTADO] Posiciones: {len(current_positions)}, "
+            print(f"[STATUS] Posiciones: {len(current_positions)}, "
                   f"Órdenes: {len(current_orders)}\n")
 
             prev_positions = current_positions
@@ -175,16 +172,14 @@ async def monitor_tickets():
     finally:
         await account.channel.close()
 
-
 asyncio.run(monitor_tickets())
 ```
 
 ### 2) Alertar cuando cambia el número de posiciones
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def alert_on_position_changes():
     account = MT5Account(
@@ -192,7 +187,6 @@ async def alert_on_position_changes():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -208,12 +202,12 @@ async def alert_on_position_changes():
 
             # Alertar cuando se producen cambios
             if current_count > prev_count:
-                print(f"\n[ALERTA] Se han ABIERTO {current_count - prev_count} posición(es)")
+                print(f"\n[ALERT] Se han ABIERTO {current_count - prev_count} posición(es)")
                 print(f"   Total de posiciones: {current_count}")
                 print(f"   Tickets: {list(update.position_tickets)}")
 
             elif current_count < prev_count:
-                print(f"\n[ALERTA] Se han CERRADO {prev_count - current_count} posición(es)")
+                print(f"\n[ALERT] Se han CERRADO {prev_count - current_count} posición(es)")
                 print(f"   Posiciones restantes: {current_count}")
                 print(f"   Tickets: {list(update.position_tickets)}")
 
@@ -225,17 +219,15 @@ async def alert_on_position_changes():
     finally:
         await account.channel.close()
 
-
 asyncio.run(alert_on_position_changes())
 ```
 
 ### 3) Registrar estadísticas de posiciones y órdenes
 
-```
+```python
 import asyncio
 from datetime import datetime
 from MetaRpcMT5 import MT5Account
-
 
 async def track_ticket_statistics(duration_seconds=300):
     account = MT5Account(
@@ -243,7 +235,6 @@ async def track_ticket_statistics(duration_seconds=300):
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -301,17 +292,15 @@ async def track_ticket_statistics(duration_seconds=300):
     finally:
         await account.channel.close()
 
-
 # Realizar el seguimiento durante 5 minutos
 asyncio.run(track_ticket_statistics(300))
 ```
 
 ### 4) Limitador del número de posiciones
 
-```
+```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def position_count_limiter(max_positions=5):
     account = MT5Account(
@@ -319,7 +308,6 @@ async def position_count_limiter(max_positions=5):
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -332,10 +320,10 @@ async def position_count_limiter(max_positions=5):
             position_count = len(update.position_tickets)
 
             if position_count >= max_positions:
-                print(f"\n[ADVERTENCIA] ¡Se ha alcanzado el límite de posiciones!")
+                print(f"\n[WARNING] ¡Se ha alcanzado el límite de posiciones!")
                 print(f"   Posiciones actuales: {position_count}/{max_positions}")
                 print(f"   Tickets: {list(update.position_tickets)}")
-                print(f"   [BLOQUEO] Se debe impedir la apertura de nuevas posiciones\n")
+                print(f"   [BLOCK] Se debe impedir la apertura de nuevas posiciones\n")
             else:
                 available = max_positions - position_count
                 print(f"[OK] Posiciones: {position_count}/{max_positions} "
@@ -347,18 +335,16 @@ async def position_count_limiter(max_positions=5):
     finally:
         await account.channel.close()
 
-
 # Alertar cuando haya 5 o más posiciones abiertas
 asyncio.run(position_count_limiter(5))
 ```
 
 ### 5) Registrar los cambios de tickets en un archivo
 
-```
+```python
 import asyncio
 from datetime import datetime
 from MetaRpcMT5 import MT5Account
-
 
 async def log_ticket_changes():
     account = MT5Account(
@@ -366,7 +352,6 @@ async def log_ticket_changes():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -419,17 +404,15 @@ async def log_ticket_changes():
     finally:
         await account.channel.close()
 
-
 asyncio.run(log_ticket_changes())
 ```
 
 ### 6) Panel ligero de supervisión de posiciones
 
-```
+```python
 import asyncio
 from datetime import datetime
 from MetaRpcMT5 import MT5Account
-
 
 async def position_dashboard():
     account = MT5Account(
@@ -437,7 +420,6 @@ async def position_dashboard():
         password="password",
         grpc_server="mt5.mrpc.pro:443"
     )
-
     await account.connect_by_server_name(
         server_name="YourBroker-Demo",
         base_chart_symbol="EURUSD"
@@ -486,7 +468,6 @@ async def position_dashboard():
     finally:
         await account.channel.close()
 
-
 asyncio.run(position_dashboard())
 ```
 
@@ -498,5 +479,3 @@ asyncio.run(position_dashboard())
 - OpenedOrders - obtener todos los datos de las posiciones (una sola consulta).
 - OnTrade - transmitir eventos detallados de trading.
 - OnPositionProfit - transmitir actualizaciones del beneficio de las posiciones.
-
-Corrige el ejemplo de estadísticasAñade una nota sobre instantáneas iniciales

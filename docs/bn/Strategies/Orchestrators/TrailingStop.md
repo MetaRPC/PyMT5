@@ -1,66 +1,66 @@
 # Trailing Stop Orchestrator
 
-> Automated trailing stop-loss management with intelligent auto-close. Opens test positions, watches them in real time, and moves the stop-loss closer to price to lock in profit — while cutting positions that stall or lose.
+> স্বয়ংক্রিয় trailing stop-loss পরিচালনা এবং বুদ্ধিমান auto-close। পরীক্ষামূলক position খোলে, real time-এ সেগুলো পর্যবেক্ষণ করে, লাভ ধরে রাখতে stop-loss-কে price-এর কাছাকাছি সরায়—আর যেসব position এগোয় না বা লোকসানে যায়, সেগুলো বন্ধ করে।
 
-!!! warning "Demonstration only — not production ready"
-    This orchestrator shows the strategy idea and the API calls behind it. A real deployment needs proper position sizing, slippage control, logging, monitoring, and extensive testing. Run it on a **demo account** only.
+!!! warning "শুধু প্রদর্শনের জন্য — production ব্যবহারের উপযোগী নয়"
+    এই orchestrator-এ strategy-র ধারণা এবং এর পেছনের API call দেখানো হয়েছে। বাস্তবে চালাতে হলে সঠিক position sizing, slippage control, logging, monitoring এবং ব্যাপক testing দরকার। এটি কেবল **demo account**-এ চালান।
 
 → Source: [`examples/4_orchestrators/11_trailing_stop.py`](https://github.com/MetaRPC/PyMT5/blob/main/examples/4_orchestrators/11_trailing_stop.py)
 
 ---
 
-## What it does
+## এটি কী করে
 
-Keeps a protective stop-loss trailing behind a profitable position so that, once price reverses, you keep most of the gain instead of giving it all back. It also enforces two safety exits: a hard loss cap, and a "didn't work out in time" timeout.
+লাভজনক position-এর পেছনে protective stop-loss অনুসরণ করায়, যাতে price উল্টে গেলে অর্জিত লাভের বেশির ভাগ ধরে রাখা যায়। পাশাপাশি আরও দুটি নিরাপত্তামূলক exit কার্যকর করে: সর্বোচ্চ loss-এর কঠোর সীমা এবং নির্দিষ্ট সময়ে ফল না এলে position বন্ধ করার timeout।
 
-It manages **only the positions it opened** (tracked by ticket), so it leaves the rest of your account untouched.
+এটি **শুধু নিজের খোলা position-গুলোই** পরিচালনা করে (ticket দিয়ে শনাক্ত করা হয়), তাই account-এর বাকি position-এ হাত দেয় না।
 
-## How it works
+## কীভাবে কাজ করে
 
-1. Opens 2 test positions automatically (BUY + SELL, `0.01` lot each).
-2. Streams live P&L for them via `stream_position_profits()` every second.
-3. **Auto-close checks** (every update):
-   - loss exceeds `max_loss_pips` → close immediately;
-   - profit hasn't reached `activation_profit_pips` within `max_wait_minutes` → close.
-4. **Trailing activation** (profit ≥ `activation_profit_pips`):
-   - the stop starts following price at `trail_distance_pips` behind it;
-   - the stop only ever moves in the favorable direction (it never loosens).
-5. Prints a detailed status with countdown timers every 30 seconds.
-6. Runs for `duration_minutes`, then prints a summary with total P&L.
+1. স্বয়ংক্রিয়ভাবে দুটি পরীক্ষামূলক position খোলে (BUY + SELL, প্রতিটি `0.01` lot)।
+2. প্রতি সেকেন্ডে `stream_position_profits()` দিয়ে সেগুলোর live P&L stream করে।
+3. **Auto-close পরীক্ষা** (প্রতিটি update-এ):
+   - loss `max_loss_pips` ছাড়ালে → সঙ্গে সঙ্গে বন্ধ;
+   - `max_wait_minutes`-এর মধ্যে profit `activation_profit_pips`-এ না পৌঁছালে → বন্ধ।
+4. **Trailing চালু হয়** (profit ≥ `activation_profit_pips`):
+   - stop price-এর পেছনে `trail_distance_pips` দূরত্বে চলতে শুরু করে;
+   - stop কেবল অনুকূল দিকেই সরে (কখনো ঢিলা হয় না)।
+5. প্রতি ৩০ সেকেন্ডে countdown timer-সহ বিস্তারিত status দেখায়।
+6. `duration_minutes` সময় চলে, তারপর মোট P&L-সহ summary দেখায়।
 
-## Parameters
+## প্যারামিটার
 
 | Parameter | Type | Default | Meaning |
 | --- | --- | --- | --- |
-| `service` | `MT5Service` | — | Typed facade used for streaming, quotes and `modify_order`. |
-| `sugar` | `MT5Sugar` | — | High-level helpers (`buy_market`, `close_position`, `get_symbol_info`). |
-| `trail_distance_pips` | `float` | `20.0` | Distance kept between price and the stop once trailing is active. |
-| `activation_profit_pips` | `float` | `30.0` | Minimum profit before trailing switches on. |
-| `update_interval_ms` | `int` | `1000` | How often the position stream reports (ms). |
-| `symbols` | `list \| None` | `None` | Restrict to these symbols (`None` = all). |
-| `dry_run` | `bool` | `False` | Log intended actions without modifying orders. |
-| `max_wait_minutes` | `float` | `2.0` | Auto-close if trailing never activates within this time. |
-| `max_loss_pips` | `float` | `50.0` | Auto-close once loss exceeds this. |
-| `managed_tickets` | `list \| None` | `None` | Only manage these tickets (`None` = every position). |
+| `service` | `MT5Service` | — | Streaming, quote এবং `modify_order`-এর জন্য ব্যবহৃত typed facade। |
+| `sugar` | `MT5Sugar` | — | উচ্চ-স্তরের helper (`buy_market`, `close_position`, `get_symbol_info`)। |
+| `trail_distance_pips` | `float` | `20.0` | Trailing চালু হলে price ও stop-এর মধ্যে বজায় রাখা দূরত্ব। |
+| `activation_profit_pips` | `float` | `30.0` | Trailing চালুর আগে প্রয়োজনীয় সর্বনিম্ন profit। |
+| `update_interval_ms` | `int` | `1000` | Position stream কত ঘন ঘন report দেবে (ms)। |
+| `symbols` | `list \| None` | `None` | শুধু এই symbol-গুলোতে সীমাবদ্ধ রাখে (`None` = সব symbol)। |
+| `dry_run` | `bool` | `False` | Order পরিবর্তন না করে কী action নেওয়া হতো তা log করে। |
+| `max_wait_minutes` | `float` | `2.0` | এই সময়ের মধ্যে trailing চালু না হলে auto-close করে। |
+| `max_loss_pips` | `float` | `50.0` | Loss এই সীমা ছাড়ালে auto-close করে। |
+| `managed_tickets` | `list \| None` | `None` | শুধু এই ticket-গুলো পরিচালনা করে (`None` = সব position)। |
 
-`await start(duration_minutes=3.0, cancellation_event=None)` runs the loop.
+`await start(duration_minutes=3.0, cancellation_event=None)` loop চালায়।
 
-## Example scenario
+## উদাহরণ পরিস্থিতি
 
-BUY EURUSD at 1.2000 — trail 20 pips, activation 30 pips, max loss 50 pips, max wait 2 min.
+1.2000 দামে EURUSD BUY — trailing দূরত্ব 20 pips, activation 30 pips, সর্বোচ্চ loss 50 pips, সর্বোচ্চ অপেক্ষা 2 মিনিট।
 
-- **Profitable:** price → 1.2040 (+40p) activates trailing, SL set to 1.2020. Price → 1.2060 (+60p), SL → 1.2040. Price reverses to 1.2038 → SL at 1.2040 triggers = **+40 pips locked**.
-- **No activation:** price oscillates ±10p for 2 minutes (never reaches +30p) → auto-close around break-even.
-- **Big loss:** price drops to 1.1950 (−50p) → auto-close at the loss cap.
+- **লাভ হচ্ছে:** price → 1.2040 (+40p), trailing চালু হয়, SL নির্ধারিত হয় 1.2020-এ। Price → 1.2060 (+60p), SL → 1.2040। Price উল্টে 1.2038-এ এলে 1.2040-এর SL কার্যকর হয় = **40 pips লাভ সুরক্ষিত**।
+- **চালু হয়নি:** price ২ মিনিট ধরে ±10p ওঠানামা করে (+30p-এ পৌঁছায় না) → break-even-এর কাছাকাছি auto-close।
+- **বড় loss:** price 1.1950-এ নামে (−50p) → loss limit-এ auto-close।
 
-## Run it
+## চালান
 
 ```bash
 cd examples
-python main.py trailing      # or: trailingstop, or menu item [11]
+python main.py trailing      # অথবা: trailingstop, or menu item [11]
 ```
 
-## Minimal usage
+## ন্যূনতম ব্যবহার
 
 ```python
 import asyncio
@@ -88,19 +88,19 @@ async def main():
 asyncio.run(main())
 ```
 
-## API methods used
+## ব্যবহৃত API method
 
-- **MT5Service:** `stream_position_profits()` (core), `get_opened_orders()`, `modify_order()`, `get_symbol_tick()`.
-- **MT5Sugar:** `buy_market()`, `sell_market()`, `close_position()`, `get_symbol_info()`.
+- **MT5Service:** `stream_position_profits()` (মূল method), `get_opened_orders()`, `modify_order()`, `get_symbol_tick()`।
+- **MT5Sugar:** `buy_market()`, `sell_market()`, `close_position()`, `get_symbol_info()`।
 
-## Notes
+## নোট
 
-- Moves the stop **only** in the favorable direction — it locks profit, never widens risk.
-- Pip size is derived per symbol: on 3/5-digit symbols 1 pip = 10 points.
-- Streaming (1 s) keeps latency low; `Ctrl+C` triggers a graceful shutdown via the cancellation event.
-- `dry_run=True` logs every intended modify/close without touching the account — use it to watch the logic safely.
+- Stop কেবল অনুকূল দিকেই সরায়—লাভ সুরক্ষিত করে, ঝুঁকি কখনো বাড়ায় না।
+- Symbol অনুযায়ী pip-এর মাপ নির্ধারিত হয়: 3/5-digit symbol-এ 1 pip = 10 points।
+- ১ সেকেন্ডের streaming latency কম রাখে; `Ctrl+C` দিলে cancellation event-এর মাধ্যমে সুন্দরভাবে বন্ধ হয়।
+- `dry_run=True` account-এ কোনো পরিবর্তন না করে প্রতিটি সম্ভাব্য modify/close log করে—নিরাপদে logic পর্যবেক্ষণে এটি ব্যবহার করুন।
 
-## See also
+## আরও দেখুন
 
 - [Strategies — Master Overview](../Strategies.Master.Overview.md)
 - [Position Scaler](PositionScaler.md) · [Risk Manager](RiskManager.md)

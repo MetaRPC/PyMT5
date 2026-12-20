@@ -1,16 +1,16 @@
-# Place BUY LIMIT Order (`buy_limit`)
+# BUY LIMIT order দিন (`buy_limit`)
 
-> **Sugar method:** Places BUY LIMIT pending order to buy below current price.
+> **Sugar method:** বর্তমান price-এর নিচে কেনার জন্য BUY LIMIT pending order দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.buy_limit(symbol, volume, price, comment, magic)`
-* **Returns:** Order ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** order-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def buy_limit(
@@ -25,73 +25,73 @@ async def buy_limit(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Order volume in lots |
-| `price` | `float` | Yes | `0.0` | Limit price (must be BELOW current ASK) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ order-এর volume |
+| `price` | `float` | হ্যাঁ | `0.0` | limit price (বর্তমান ASK-এর নিচে হতে হবে) |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Order ticket number (unique identifier) |
+| `int` | order-এর ticket number (অনন্য identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order placement fails (returned_code != 10009)
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Creates pending BUY LIMIT order
-- Order triggers when ASK price falls to specified level
-- Automatically converts to BUY position when triggered
-- Order remains pending until triggered or cancelled
-
-**Key behaviors:**
-
-- BUY LIMIT price must be BELOW current ASK
-- Order executes only at specified price or better
-- Used to buy at lower price (buy the dip)
-- Does not use slippage (limit order fills at exact price)
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order দিতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- pending BUY LIMIT order তৈরি করে
+- ASK price নির্ধারিত level-এ নেমে এলে order কার্যকর হয়
+- কার্যকর হলে স্বয়ংক্রিয়ভাবে BUY position-এ রূপ নেয়
+- কার্যকর বা cancel না হওয়া পর্যন্ত order pending থাকে
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- BUY LIMIT price বর্তমান ASK-এর নিচে হতে হবে
+- নির্ধারিত price বা তার চেয়ে ভালো price-এ order execute হয়
+- কম price-এ কেনার জন্য ব্যবহৃত হয় (buy the dip)
+- slippage প্রয়োগ হয় না (limit order নির্ধারিত price-এই পূরণ হয়)
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.buy_limit()
-    ↓ builds OrderSendRequest
+    ↓ OrderSendRequest তৈরি করে
 MT5Service.place_order()
-    ↓ calls
+    ↓ call করে
 MT5Account.order_send()
-    ↓ gRPC protobuf
+    ↓ gRPC protobuf request পাঠায়
 TradingHelperService.OrderSend()
-    ↓ MT5 Terminal
+    ↓ MT5 Terminal-এ যায়
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar builds OrderSendRequest with TMT5_ORDER_TYPE_BUY_LIMIT
-2. Sugar calls Service.place_order() with request
-3. Service forwards to Account.order_send()
-4. Account sends gRPC request to terminal
-5. Sugar validates returned_code == 10009 (TRADE_RETCODE_DONE)
-6. Returns order ticket from result.order
-7. Order stays pending in terminal until price reached
+১. Sugar, TMT5_ORDER_TYPE_BUY_LIMIT-সহ OrderSendRequest তৈরি করে
+2. Sugar request-সহ Service.place_order() call করে
+3. Service request-টি Account.order_send()-এ পাঠায়
+4. Account terminal-এ gRPC request পাঠায়
+5. Sugar returned_code == 10009 (TRADE_RETCODE_DONE) কি না যাচাই করে
+6. result.order থেকে order ticket ফেরত দেয়
+7. price নির্ধারিত level-এ না পৌঁছানো পর্যন্ত order terminal-এ pending থাকে
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:658`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -99,26 +99,26 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `buy_limit()` when:**
+**`buy_limit()` ব্যবহার করুন, যখন:**
 
-- Want to buy at lower price (wait for pullback)
-- Planning entry before price reaches level
-- Avoid paying spread on immediate execution
-- Implementing buy the dip strategy
+- আরও কম price-এ কেনার জন্য pullback-এর অপেক্ষা করছেন
+- price নির্দিষ্ট level-এ পৌঁছানোর আগেই entry পরিকল্পনা করছেন
+- সঙ্গে সঙ্গে execute করে spread দিতে চান না
+- buy the dip strategy ব্যবহার করছেন
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need immediate position (use `buy_market()`)
-- Want to buy above current price (use `buy_stop()`)
-- Price may never reach limit level (consider market order)
+- সঙ্গে সঙ্গে position দরকার (`buy_market()` ব্যবহার করুন)
+- বর্তমান price-এর ওপরে কিনতে চান (`buy_stop()` ব্যবহার করুন)
+- price limit level-এ নাও পৌঁছাতে পারে (market order বিবেচনা করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic Buy Limit Order
+### উদাহরণ ১: Basic Buy Limit Order
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -134,21 +134,21 @@ async def buy_the_dip():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current ASK: 1.0850
-    # Place BUY LIMIT at 1.0840 (below current price)
+    # বর্তমান ASK: 1.0850
+    # বর্তমান price-এর নিচে 1.0840-এ BUY LIMIT দিন
     ticket = await sugar.buy_limit(
         price=1.0840,
         volume=0.1,
         comment="Buy dip at 1.0840"
     )
 
-    print(f"BUY LIMIT order placed: #{ticket}")
+    print(f"BUY LIMIT order দেওয়া হয়েছে: #{ticket}")
 
 # Output:
 # BUY LIMIT order placed: #123456791
 ```
 
-### Example 2: Multiple Limit Orders (Grid Trading)
+### উদাহরণ ২: একাধিক limit order (grid trading)
 
 ```python
 async def buy_grid():
@@ -162,8 +162,8 @@ async def buy_grid():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current price: 1.0850
-    # Place BUY LIMIT orders at multiple levels
+    # বর্তমান price: 1.0850
+    # একাধিক level-এ BUY LIMIT order দিন
     levels = [1.0840, 1.0830, 1.0820, 1.0810]
 
     tickets = []
@@ -174,12 +174,12 @@ async def buy_grid():
             comment=f"Grid buy at {price}"
         )
         tickets.append(ticket)
-        print(f"Order #{ticket} at {price}")
+        print(f"{price} দামে order #{ticket}")
 
-    print(f"Total orders placed: {len(tickets)}")
+    print(f"মোট {len(tickets)}টি order দেওয়া হয়েছে")
 ```
 
-### Example 3: Conditional Limit Order
+### উদাহরণ ৩: Conditional Limit Order
 
 ```python
 async def smart_limit():
@@ -193,60 +193,60 @@ async def smart_limit():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current price
+    # বর্তমান price নিন
     ask = await sugar.get_ask()
 
-    # Place limit 20 pips below current price
+    # বর্তমান price-এর ২০ pips নিচে limit order দিন
     symbol_info = await sugar.get_symbol_info()
     point = symbol_info.point
 
     limit_price = ask - (20 * point * 10)  # 20 pips below
 
-    # Ensure price is reasonable
+    # price যুক্তিসংগত কি না নিশ্চিত করুন
     if limit_price > 0:
         ticket = await sugar.buy_limit(
             price=limit_price,
             volume=0.1,
             comment=f"Limit 20 pips below"
         )
-        print(f"BUY LIMIT set at {limit_price}")
+        print(f"{limit_price} দামে BUY LIMIT set করা হয়েছে")
     else:
-        print("Invalid limit price calculated")
+        print("হিসাব করা limit price বৈধ নয়")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Price above current ASK**
+**সাধারণ ভুল ১: Price above current ASK**
 ```python
-# ERROR: BUY LIMIT must be BELOW current price
-# Current ASK: 1.0850
+# ERROR: BUY LIMIT বর্তমান price-এর নিচে হতে হবে
+# বর্তমান ASK: 1.0850
 try:
     ticket = await sugar.buy_limit(price=1.0860)  # Above current price
 except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for BUY LIMIT"
 ```
 
-**Solution:** Ensure limit price is below current ASK
+**সমাধান:** limit price যেন বর্তমান ASK-এর নিচে থাকে তা নিশ্চিত করুন
 ```python
 ask = await sugar.get_ask()  # 1.0850
 limit_price = ask - 0.0010   # 1.0840 (below current)
 ticket = await sugar.buy_limit(price=limit_price)
 ```
 
-**Pitfall 2: Wrong price format**
+**সাধারণ ভুল ২: Wrong price format**
 ```python
-# ERROR: Using pips instead of price
+# ERROR: price-এর বদলে pips ব্যবহার করা হয়েছে
 ticket = await sugar.buy_limit(price=20)  # WRONG: 20 is not a price
 ```
 
-**Solution:** Use actual price, not pips
+**সমাধান:** pips নয়, প্রকৃত price ব্যবহার করুন
 ```python
-# Get current price first
+# বর্তমান price নিন first
 ask = await sugar.get_ask()  # 1.0850
 
-# Calculate target price
+# হিসাব করুন target price
 target = ask - 0.0020  # 20 pips below for EURUSD
 
 ticket = await sugar.buy_limit(price=target)  # 1.0830
@@ -254,58 +254,58 @@ ticket = await sugar.buy_limit(price=target)  # 1.0830
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Use symbol digits for price precision**
+**পরামর্শ ১: price-এর precision ঠিক রাখতে symbol-এর digits ব্যবহার করুন**
 ```python
-# Ensure price has correct decimal places
+# price-এ সঠিক সংখ্যক decimal place আছে কি না নিশ্চিত করুন
 symbol_info = await sugar.get_symbol_info()
 digits = symbol_info.digits
 
-# Round limit price to symbol digits
+# symbol-এর digits অনুযায়ী limit price round করুন
 ask = await sugar.get_ask()
 limit_price = round(ask - 0.0020, digits)
 
 ticket = await sugar.buy_limit(price=limit_price)
 ```
 
-**Tip 2: Monitor pending orders**
+**পরামর্শ ২: Monitor pending orders**
 ```python
-# Place limit order
+# limit order দিন
 ticket = await sugar.buy_limit(price=1.0840)
 
-# Check if order is still pending or filled
+# order এখনও pending, নাকি পূরণ হয়েছে তা পরীক্ষা করুন
 orders = await sugar._service.get_opened_orders()
 
 for order in orders.order_infos:
     if order.ticket == ticket:
-        print(f"Order {ticket} still pending")
+        print(f"order {ticket} এখনও pending")
         break
 else:
-    print(f"Order {ticket} filled (became position)")
+    print(f"order {ticket} পূরণ হয়েছে (এখন position)")
 ```
 
-**Tip 3: Combine with Stop Loss**
+**পরামর্শ ৩: Combine with Stop Loss**
 ```python
-# Place limit order, then modify with SL once filled
+# limit order দিন; পূরণ হলে SL যোগ করুন বা পরিবর্তন করুন
 ticket = await sugar.buy_limit(price=1.0840, volume=0.1)
 
-# Wait for order to fill (becomes position)
-# Then add stop loss
+# order পূরণ হওয়া পর্যন্ত অপেক্ষা করুন (এরপর position হবে)
+# এরপর stop loss যোগ করুন
 try:
     await sugar.modify_position_sltp(
         ticket=ticket,
         sl=1.0820  # 20 pips SL
     )
 except ValueError:
-    print("Order not yet filled")
+    print("order এখনও পূরণ হয়নি")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [sell_limit](sell_limit.md) - Place SELL LIMIT pending order
-- [buy_stop](buy_stop.md) - Place BUY STOP pending order
-- [buy_market](buy_market.md) - Open BUY position immediately
-- [buy_limit_with_sltp](../5.%20Trading_With_SLTP/buy_limit_with_sltp.md) - BUY LIMIT with SL/TP
+- [sell_limit](sell_limit.md) — SELL LIMIT pending order দিন
+- [buy_stop](buy_stop.md) — BUY STOP pending order দিন
+- [buy_market](buy_market.md) - সঙ্গে সঙ্গে BUY position খুলুন
+- [buy_limit_with_sltp](../5.%20Trading_With_SLTP/buy_limit_with_sltp.md) - SL/TP-সহ BUY LIMIT

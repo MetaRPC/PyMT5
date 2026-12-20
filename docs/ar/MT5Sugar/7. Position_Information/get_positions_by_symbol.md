@@ -122,13 +122,13 @@ async def eurusd_positions():
 
         for pos in eurusd_positions:
             direction = "BUY" if pos.type == 0 else "SELL"
-            print(f"  #{pos.ticket}: {direction} {pos.volume} لوت، "
+            print(f"  #{pos.ticket}: {direction} {pos.volume} lots، "
                   f"${pos.profit:.2f}")
 
 # الناتج:
 # مراكز EURUSD: 2
-#   #123456: BUY 0.1 لوت، $12.50
-#   #123457: SELL، الحجم 0.05 لوت، الربح -$3.20
+#   #123456: BUY 0.1 lots، $12.50
+#   #123457: SELL، الحجم 0.05 lots، الربح -$3.20
 ```
 
 ### المثال 2: إغلاق جميع مراكز رمز معين
@@ -190,9 +190,9 @@ async def symbol_exposure():
         total_profit = sum(p.profit for p in positions)
 
         print(f"التعرض على {symbol}:")
-        print(f"  BUY: {buy_volume} لوت")
-        print(f"  SELL: {sell_volume} لوت")
-        print(f"  الصافي: {net_volume:+.2f} لوت")
+        print(f"  BUY: {buy_volume} lots")
+        print(f"  SELL: {sell_volume} lots")
+        print(f"  الصافي: {net_volume:+.2f} lots")
         print(f"  الربح والخسارة: ${total_profit:.2f}")
 ```
 
@@ -266,9 +266,9 @@ net = sum(
 )
 
 if net > 0:
-    print(f"صافي مراكز LONG: {net} لوت")
+    print(f"صافي مراكز LONG: {net} lots")
 elif net < 0:
-    print(f"صافي مراكز SHORT: {abs(net)} لوت")
+    print(f"صافي مراكز SHORT: {abs(net)} lots")
 else:
     print("متوازن (تحوط)")
 ```
@@ -279,7 +279,7 @@ positions = await sugar.get_positions_by_symbol("EURUSD")
 
 if positions:
     largest = max(positions, key=lambda p: p.volume)
-    print(f"أكبر مركز: #{largest.ticket} (حجمه {largest.volume} لوت)")
+    print(f"أكبر مركز: #{largest.ticket} (حجمه {largest.volume} lots)")
 ```
 
 **النصيحة 3: افحص جميع الرموز دفعة واحدة**
@@ -298,7 +298,7 @@ async def analyze_all_symbols(sugar):
         total_profit = sum(p.profit for p in symbol_positions)
 
         print(f"{symbol}: عدد المراكز {len(symbol_positions)}، "
-              f"{total_volume} لوت، ${total_profit:.2f}")
+              f"{total_volume} lots، ${total_profit:.2f}")
 ```
 
 ---

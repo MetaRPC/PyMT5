@@ -1,6 +1,6 @@
 # MT5Account - Posiciones y órdenes - Descripción general
 
-Gestiona posiciones abiertas, órdenes pendientes y datos históricos de trading. Consulta los valores de tick y analiza el rendimiento de las operaciones.
+> Gestiona posiciones abiertas, órdenes pendientes y datos históricos de trading. Consulta los valores de tick y analiza el rendimiento de las operaciones.
 
 ## 📁 Qué contiene esta sección
 
@@ -147,7 +147,7 @@ data = await account.positions_total()
 
 max_positions = 10
 if data.total_positions >= max_positions:
-    print("[ADVERTENCIA] ¡Se ha alcanzado el límite de posiciones!")
+    print("[WARNING] ¡Se ha alcanzado el límite de posiciones!")
 else:
     print(f"[OK] Se pueden abrir {max_positions - data.total_positions} posición(es) más")
 ```
@@ -160,7 +160,7 @@ total_profit = sum(pos.profit for pos in data.position_infos)
 print(f"P/L flotante total: ${total_profit:+.2f}")
 
 if total_profit < 0:
-    print("[ADVERTENCIA] La cuenta está en drawdown")
+    print("[WARNING] La cuenta está en drawdown")
 ```
 
 ```python

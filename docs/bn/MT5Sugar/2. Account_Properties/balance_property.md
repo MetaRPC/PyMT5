@@ -1,16 +1,16 @@
-# Balance Property (`balance`)
+# Balance property (`balance`)
 
-> **Async Property:** Alternative syntax for `get_balance()`.
+> **Async property:** `get_balance()`-এর বিকল্প syntax।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Property:** `await sugar.balance`
-* **Returns:** Current balance as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** বর্তমান balance `float` হিসেবে
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Property Signature
+## Property signature
 
 ```python
 @property
@@ -19,27 +19,27 @@ async def balance(self) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| *None* | - | No parameters required |
+| *None* | - | কোনো parameter লাগে না |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `balance` | `float` | Current account balance |
+| `balance` | `float` | account-এর বর্তমান balance |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-* **What it is:** Python property syntax for getting balance.
-* **Why use it:** Cleaner, more Pythonic syntax than `get_balance()`.
-* **Difference:** `await sugar.balance` vs `await sugar.get_balance()` - both are identical.
+* **এটি কী:** balance পেতে Python property syntax।
+* **কেন ব্যবহার করবেন:** `get_balance()`-এর তুলনায় পরিষ্কার ও Python-ধাঁচের syntax।
+* **পার্থক্য:** `await sugar.balance` ও `await sugar.get_balance()`—দুটির কাজ একই।
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 await sugar.balance
@@ -53,129 +53,129 @@ MT5Account.account_summary()
 MT5 Terminal
 ```
 
-**What happens:**
+**যা ঘটে:**
 
-1. **Property:** Forwards to `get_balance()` method
-2. **Same chain:** Identical to calling `get_balance()` directly
+1. **Property:** `get_balance()` method-এ পাঠায়
+2. **Same chain:** সরাসরি `get_balance()` call করার মতোই
 
-**Related files:**
+**সংশ্লিষ্ট file:**
 - Sugar: `src/pymt5/mt5_sugar.py:451`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Cleaner syntax** - When you prefer property style
+**পরিষ্কার syntax** — property style পছন্দ হলে
 
-**Quick access** - Shorter code for balance checks
+**দ্রুত access** — balance check-এর জন্য ছোট code
 
-**Pythonic code** - More natural Python syntax
+**Python-ধাঁচের code** — আরও স্বাভাবিক Python syntax
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Property vs method syntax
+### ১) property ও method syntax-এর তুলনা
 
 ```python
-# Using property (cleaner)
+# property ব্যবহার (আরও পরিষ্কার)
 balance = await sugar.balance
-print(f"Balance: ${balance:.2f}")
+print(f"ব্যালেন্স: ${balance:.2f}")
 
-# Using method (traditional)
+# method ব্যবহার (প্রচলিত)
 balance = await sugar.get_balance()
-print(f"Balance: ${balance:.2f}")
+print(f"ব্যালেন্স: ${balance:.2f}")
 
-# Both are IDENTICAL
+# দুটির কাজ একই
 ```
 
 ---
 
-### 2) Use in expressions
+### ২) expression-এ ব্যবহার
 
 ```python
-# Property syntax looks cleaner
+# property syntax দেখতে আরও পরিষ্কার
 if await sugar.balance < 1000:
-    print("Low balance")
+    print("ব্যালেন্স কম")
 
-# vs method syntax
+# method syntax-এর তুলনায়
 if await sugar.get_balance() < 1000:
-    print("Low balance")
+    print("ব্যালেন্স কম")
 ```
 
 ---
 
-### 3) Multiple properties together
+### ৩) একসঙ্গে একাধিক property ব্যবহার
 
 ```python
-# Very clean with properties
+# property ব্যবহার করলে code আরও গোছানো থাকে
 balance = await sugar.balance
 equity = await sugar.equity
 profit = await sugar.profit
 
-print(f"Balance: ${balance:.2f}")
-print(f"Equity:  ${equity:.2f}")
-print(f"Profit:  ${profit:+.2f}")
+print(f"ব্যালেন্স: ${balance:.2f}")
+print(f"ইকুইটি:  ${equity:.2f}")
+print(f"লাভ:  ${profit:+.2f}")
 ```
 
 ---
 
-## Related Properties
+## সংশ্লিষ্ট property
 
-**Other async properties:**
+**অন্যান্য async property:**
 
-* `equity` - Current equity
-* `margin` - Used margin
-* `free_margin` - Free margin
-* `margin_level` - Margin level %
-* `profit` - Floating profit/loss
+* `equity` — বর্তমান equity
+* `margin` — ব্যবহৃত margin
+* `free_margin` — free margin
+* `margin_level` — margin level %
+* `profit` — floating profit/loss
 
-**Equivalent methods:**
+**সমতুল্য method:**
 
-* `get_balance()` - Same result, different syntax
-* `get_account_info()` - Get all account data at once
+* `get_balance()` — একই result, ভিন্ন syntax
+* `get_account_info()` — একবারে account-এর সব data নিন
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Forgetting await
+### ১) await দিতে ভুলে যাওয়া
 
 ```python
-# WRONG - missing await
+# ভুল: await দেওয়া হয়নি
 balance = sugar.balance  # Returns coroutine!
 
-# CORRECT - always await properties
+# সঠিক: property-তে সব সময় await দিন
 balance = await sugar.balance
 ```
 
-### 2) Trying to set property
+### ২) property set করার চেষ্টা
 
 ```python
-# WRONG - properties are read-only
+# ভুল: property শুধু পড়ার জন্য
 sugar.balance = 10000  # Not allowed!
 
-# Properties are for READING only
+# property শুধু value পড়ার জন্য
 balance = await sugar.balance  # Correct
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **Choose your style** - Properties vs methods - both work identically
+1. **নিজের পছন্দমতো syntax বেছে নিন** - property ও method—দুটিই একইভাবে কাজ করে
 
-2. **Still async** - Must await properties just like methods
+2. **এটিও async** - method-এর মতো property-ও await করতে হয়
 
-3. **Read-only** - Cannot set values via properties
+3. **শুধু পড়ার জন্য** - property দিয়ে value set করা যায় না
 
-4. **IDE support** - Properties show up in auto-completion
+4. **IDE support** - IDE-র auto-completion-এ property দেখা যায়
 
-5. **Use get_account_info()** - More efficient for multiple values
+5. **`get_account_info()` ব্যবহার করুন** - একাধিক value পেতে আরও কার্যকর
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_balance](get_balance.md) - Method-style access to balance
-- [get_equity](get_equity.md) - Get equity (balance + floating P/L)
+- [get_balance](get_balance.md) — method syntax-এ balance নিন
+- [get_equity](get_equity.md) — equity নিন (balance + floating P/L)

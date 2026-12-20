@@ -1,122 +1,122 @@
-# MT5Account - Symbol Information - Overview
+# MT5Account — Symbol-এর তথ্য: সংক্ষিপ্ত পরিচিতি
 
-> Symbol prices, properties, parameters, and trading conditions. Query individual properties or get complete symbol data.
+> symbol-এর price, property, parameter ও trading condition দেখুন। নির্দিষ্ট property বা symbol-এর সম্পূর্ণ data সংগ্রহ করুন।
 
-## 📁 What lives here
+## 📁 এই বিভাগে যা রয়েছে
 
-* **[symbols_total](./symbols_total.md)** - **count** of available symbols.
-* **[symbol_exist](./symbol_exist.md)** - **check if symbol exists** on platform.
-* **[symbol_name](./symbol_name.md)** - **get symbol name** by index position.
-* **[symbol_select](./symbol_select.md)** - **add/remove symbol** from Market Watch.
-* **[symbol_is_synchronized](./symbol_is_synchronized.md)** - **check if symbol data** is synchronized.
-* **[symbol_info_double](./symbol_info_double.md)** - **single double property** (BID, ASK, POINT, etc.).
-* **[symbol_info_integer](./symbol_info_integer.md)** - **single integer property** (DIGITS, SPREAD, etc.).
-* **[symbol_info_string](./symbol_info_string.md)** - **single string property** (DESCRIPTION, CURRENCY_BASE, etc.).
-* **[symbol_info_tick](./symbol_info_tick.md)** - **current tick data** (BID, ASK, volume, time).
-* **[symbol_info_margin_rate](./symbol_info_margin_rate.md)** - **margin rates** for symbol and order type.
-* **[symbol_info_session_quote](./symbol_info_session_quote.md)** - **quote session times** for day of week.
-* **[symbol_info_session_trade](./symbol_info_session_trade.md)** - **trade session times** for day of week.
-* **[symbol_params_many](./symbol_params_many.md)** - **all symbol parameters at once** (RECOMMENDED for multiple properties).
-
----
-
-## 📚 Step-by-step tutorials
-
-Want detailed explanations with line-by-line code breakdown? Check these guides:
-
-* **[symbols_total - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbols_total_HOW.md)**
-* **[symbol_exist - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_exist_HOW.md)**
-* **[symbol_name - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_name_HOW.md)**
-* **[symbol_select - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_select_HOW.md)**
-* **[symbol_is_synchronized - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_is_synchronized_HOW.md)**
-* **[symbol_info_double - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_double_HOW.md)**
-* **[symbol_info_integer - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_integer_HOW.md)**
-* **[symbol_info_string - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_string_HOW.md)**
-* **[symbol_info_tick - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_tick_HOW.md)**
-* **[symbol_info_margin_rate - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_margin_rate_HOW.md)**
-* **[symbol_info_session_quote - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_quote_HOW.md)**
-* **[symbol_info_session_trade - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_trade_HOW.md)**
-* **[symbol_params_many - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_params_many_HOW.md)**
+* **[symbols_total](./symbols_total.md)** — উপলব্ধ symbol-এর **সংখ্যা**।
+* **[symbol_exist](./symbol_exist.md)** — platform-এ **symbol আছে কি না যাচাই**।
+* **[symbol_name](./symbol_name.md)** — index অনুযায়ী **symbol-এর নাম**।
+* **[symbol_select](./symbol_select.md)** — Market Watch-এ **symbol যোগ বা সরানো**।
+* **[symbol_is_synchronized](./symbol_is_synchronized.md)** — **symbol-এর data synchronize হয়েছে কি না যাচাই**।
+* **[symbol_info_double](./symbol_info_double.md)** — **একটি double property** (BID, ASK, POINT ইত্যাদি)।
+* **[symbol_info_integer](./symbol_info_integer.md)** — **একটি integer property** (DIGITS, SPREAD ইত্যাদি)।
+* **[symbol_info_string](./symbol_info_string.md)** — **একটি string property** (DESCRIPTION, CURRENCY_BASE ইত্যাদি)।
+* **[symbol_info_tick](./symbol_info_tick.md)** — **সর্বশেষ tick data** (BID, ASK, volume, সময়)।
+* **[symbol_info_margin_rate](./symbol_info_margin_rate.md)** — symbol ও order type অনুযায়ী **margin rate**।
+* **[symbol_info_session_quote](./symbol_info_session_quote.md)** — সপ্তাহের নির্দিষ্ট দিনের **quote session-এর সময়**।
+* **[symbol_info_session_trade](./symbol_info_session_trade.md)** — সপ্তাহের নির্দিষ্ট দিনের **trading session-এর সময়**।
+* **[symbol_params_many](./symbol_params_many.md)** — **একবারে symbol-এর সব parameter** (একাধিক property-এর জন্য সুপারিশকৃত)।
 
 ---
 
-## 🧭 Plain English
+## 📚 ধাপে ধাপে টিউটোরিয়াল
 
-* **symbols_total** - how many symbols are available (all or Market Watch only).
-* **symbol_exist** - check if symbol name is valid.
-* **symbol_name** - get symbol name by position number.
-* **symbol_select** - show/hide symbol in Market Watch.
-* **symbol_is_synchronized** - verify symbol data is up-to-date.
-* **symbol_info_double** - get one numeric value (price, spread, etc.).
-* **symbol_info_integer** - get one integer value (digits, spread points, etc.).
-* **symbol_info_string** - get one text value (description, currency, etc.).
-* **symbol_info_tick** - get current price snapshot.
-* **symbol_info_margin_rate** - get margin requirements.
-* **symbol_info_session_quote/trade** - get trading hours.
-* **symbol_params_many** - get ALL properties in one call (most efficient).
+কোডের প্রতিটি লাইনের বিস্তারিত ব্যাখ্যা চান? এই গাইডগুলো দেখুন:
 
-> Rule of thumb: need **all properties** - `symbol_params_many()` (RECOMMENDED); need **one property** - `symbol_info_*`; need **current price** - `symbol_info_tick()`.
+* **[symbols_total - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbols_total_HOW.md)**
+* **[symbol_exist - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_exist_HOW.md)**
+* **[symbol_name - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_name_HOW.md)**
+* **[symbol_select - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_select_HOW.md)**
+* **[symbol_is_synchronized - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_is_synchronized_HOW.md)**
+* **[symbol_info_double - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_double_HOW.md)**
+* **[symbol_info_integer - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_integer_HOW.md)**
+* **[symbol_info_string - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_string_HOW.md)**
+* **[symbol_info_tick - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_tick_HOW.md)**
+* **[symbol_info_margin_rate - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_margin_rate_HOW.md)**
+* **[symbol_info_session_quote - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_quote_HOW.md)**
+* **[symbol_info_session_trade - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_session_trade_HOW.md)**
+* **[symbol_params_many - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_params_many_HOW.md)**
 
 ---
 
-## Quick choose
+## 🧭 সহজভাবে বললে
 
-| If you need                                          | Use                           | Returns                    | Key inputs                          |
+* **symbols_total** — কতগুলো symbol আছে (সবগুলো, অথবা শুধু Market Watch-এ থাকা symbol)।
+* **symbol_exist** — কোনো নামে symbol আছে কি না যাচাই করা।
+* **symbol_name** — index অনুযায়ী symbol-এর নাম জানা।
+* **symbol_select** — Market Watch-এ symbol দেখানো বা সরানো।
+* **symbol_is_synchronized** — symbol-এর data হালনাগাদ হয়েছে কি না দেখা।
+* **symbol_info_double** — price বা Spread-এর মতো double value নেওয়া।
+* **symbol_info_integer** — DIGITS বা Spread points-এর মতো integer value নেওয়া।
+* **symbol_info_string** — description বা currency-র মতো string value নেওয়া।
+* **symbol_info_tick** — বর্তমান price-এর snapshot নেওয়া।
+* **symbol_info_margin_rate** — প্রয়োজনীয় margin rate জানা।
+* **symbol_info_session_quote/trade** — quote ও trading session-এর সময় জানা।
+* **symbol_params_many** — এক call-এ সব property নেওয়া (সবচেয়ে কার্যকর পদ্ধতি)।
+
+> সাধারণ নিয়ম: **সব property** দরকার হলে `symbol_params_many()` ব্যবহার করুন; **একটি property** দরকার হলে `symbol_info_*`; আর **বর্তমান price** দরকার হলে `symbol_info_tick()` ব্যবহার করুন।
+
+---
+
+## দ্রুত method বেছে নিন
+
+| কী দরকার | ব্যবহার করুন | Return value | প্রধান input |
 | ---------------------------------------------------- | ----------------------------- | -------------------------- | ----------------------------------- |
-| Count of symbols                                     | `symbols_total`               | SymbolsTotalData (count)   | selected_only (bool)                |
-| Check symbol exists                                  | `symbol_exist`                | SymbolExistData (bool)     | symbol name                         |
-| Symbol name by position                              | `symbol_name`                 | SymbolNameData (string)    | index, selected                     |
-| Add/remove from Market Watch                         | `symbol_select`               | SymbolSelectData (bool)    | symbol, select                      |
-| Check data synchronized                              | `symbol_is_synchronized`      | SymbolIsSynchronizedData   | symbol name                         |
-| Single double value                                  | `symbol_info_double`          | SymbolInfoDoubleData       | symbol, property enum               |
-| Single integer value                                 | `symbol_info_integer`         | SymbolInfoIntegerData      | symbol, property enum               |
-| Single string value                                  | `symbol_info_string`          | SymbolInfoStringData       | symbol, property enum               |
-| Current tick (BID/ASK/volume)                        | `symbol_info_tick`            | MrpcMqlTick                | symbol name                         |
-| Margin rates                                         | `symbol_info_margin_rate`     | SymbolInfoMarginRateData   | symbol, order_type                  |
-| Quote session times                                  | `symbol_info_session_quote`   | SymbolInfoSessionQuoteData | symbol, day, session_index          |
-| Trade session times                                  | `symbol_info_session_trade`   | SymbolInfoSessionTradeData | symbol, day, session_index          |
-| ALL symbol parameters (RECOMMENDED)                  | `symbol_params_many`          | SymbolParamsManyData       | symbol_name (optional), pagination  |
+| symbol-এর সংখ্যা | `symbols_total` | SymbolsTotalData (সংখ্যা) | selected_only (bool) |
+| symbol আছে কি না যাচাই | `symbol_exist` | SymbolExistData (bool) | symbol-এর নাম |
+| index অনুযায়ী symbol-এর নাম | `symbol_name` | SymbolNameData (string) | index, selected |
+| Market Watch-এ যোগ বা সরানো | `symbol_select` | SymbolSelectData (bool) | symbol, select |
+| data synchronize হয়েছে কি না যাচাই | `symbol_is_synchronized` | SymbolIsSynchronizedData | symbol-এর নাম |
+| একটি double মান | `symbol_info_double` | SymbolInfoDoubleData | symbol, property enum |
+| একটি integer মান | `symbol_info_integer` | SymbolInfoIntegerData | symbol, property enum |
+| একটি string মান | `symbol_info_string` | SymbolInfoStringData | symbol, property enum |
+| বর্তমান tick (BID/ASK/volume) | `symbol_info_tick` | MrpcMqlTick | symbol-এর নাম |
+| Margin rate | `symbol_info_margin_rate` | SymbolInfoMarginRateData | symbol, order_type |
+| quote session-এর সময় | `symbol_info_session_quote` | SymbolInfoSessionQuoteData | symbol, day, session_index |
+| trading session-এর সময় | `symbol_info_session_trade` | SymbolInfoSessionTradeData | symbol, day, session_index |
+| symbol-এর সব parameter (সুপারিশকৃত) | `symbol_params_many` | SymbolParamsManyData | symbol_name (ঐচ্ছিক), pagination |
 
 ---
 
-## ℹ️ Cross-refs & gotchas
+## ℹ️ সংশ্লিষ্ট তথ্য ও গুরুত্বপূর্ণ সতর্কতা
 
-* **symbol_params_many** - RECOMMENDED for getting multiple properties (single call instead of many).
-* **BID vs ASK** - BID is sell price, ASK is buy price. Spread = ASK - BID.
-* **DIGITS** - number of decimal places for symbol (e.g., 5 for EURUSD = 1.12345).
-* **SPREAD** - current spread in points, not pips (for 5-digit: 1 pip = 10 points).
-* **Market Watch** - symbols must be in Market Watch to get prices.
-* **Synchronization** - check `symbol_is_synchronized()` before trading.
-* **Session times** - returned in seconds from midnight (convert to hours:minutes).
-* **Tick data** - use `symbol_info_tick()` for real-time price snapshot.
+* **symbol_params_many** — অনেকগুলো property পেতে সুপারিশকৃত (একাধিক call-এর বদলে একটি call)।
+* **BID ও ASK** — BID হলো বিক্রির price, ASK হলো কেনার price। Spread = ASK - BID।
+* **DIGITS** — price-এ দশমিকের পর কয়টি ঘর থাকবে (যেমন EURUSD-এ 5 হলে 1.12345)।
+* **SPREAD** — Spread points-এ প্রকাশিত হয়, pips-এ নয় (5 decimal digit হলে: 1 pip = 10 points)।
+* **Market Watch** — price পেতে symbol-গুলো Market Watch-এ থাকতে হবে।
+* **Synchronization** — trading-এর আগে `symbol_is_synchronized()` দিয়ে যাচাই করুন।
+* **Session-এর সময়** — মধ্যরাত থেকে পেরোনো সেকেন্ড হিসেবে ফেরত আসে (ঘণ্টা:মিনিটে রূপান্তর করুন)।
+* **Tick data** — real-time price snapshot পেতে `symbol_info_tick()` ব্যবহার করুন।
 
 ---
 
-## 🟢 Minimal snippets
+## 🟢 সংক্ষিপ্ত কোড উদাহরণ
 
 ```python
 from MetaRpcMT5.mt5_account import MT5Account
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 
-# Get complete symbol parameters (RECOMMENDED)
+# symbol-এর সম্পূর্ণ parameter পান (সুপারিশকৃত)
 request = account_helper_pb2.SymbolParamsManyRequest(symbol_name="EURUSD")
 data = await account.symbol_params_many(request=request)
 if data.symbol_infos:
     info = data.symbol_infos[0]
     print(f"BID: {info.bid}, ASK: {info.ask}")
-    print(f"Spread: {info.spread}, Digits: {info.digits}")
-    print(f"Contract Size: {info.trade_contract_size}")
+    print(f"Spread: {info.spread}, দশমিক ঘরের সংখ্যা: {info.digits}")
+    print(f"contract size: {info.trade_contract_size}")
 ```
 
 ```python
-# Get current tick
+# বর্তমান tick পান
 tick = await account.symbol_info_tick(symbol="EURUSD")
 print(f"BID: {tick.bid}, ASK: {tick.ask}")
 print(f"Spread: {tick.ask - tick.bid}")
 ```
 
 ```python
-# Get specific properties
+# নির্দিষ্ট property-গুলো পান
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 bid_data = await account.symbol_info_double(
@@ -133,14 +133,14 @@ print(f"BID: {bid_data.value:.{digits_data.value}f}")
 ```
 
 ```python
-# Check if symbol exists
+# symbol বিদ্যমান কি না পরীক্ষা করুন
 data = await account.symbol_exist(symbol="EURUSD")
 if data.exists:
-    print(f"[OK] EURUSD exists ({'custom' if data.is_custom else 'standard'})")
+    print(f"[OK] EURUSD বিদ্যমান ({'custom' if data.is_custom else 'standard'})")
 ```
 
 ```python
-# Get all Market Watch symbols
+# Market Watch-এর সব symbol পান
 count_data = await account.symbols_total(selected_only=True)
 
 symbols = []
@@ -148,18 +148,18 @@ for i in range(count_data.total):
     name_data = await account.symbol_name(index=i, selected=True)
     symbols.append(name_data.name)
 
-print(f"Market Watch symbols: {symbols}")
+print(f"Market Watch-এর symbol-সমূহ: {symbols}")
 ```
 
 ```python
-# Add symbol to Market Watch
+# Market Watch-এ symbol যোগ করুন
 result = await account.symbol_select(symbol="EURUSD", select=True)
 if result.success:
-    print("[OK] Symbol added to Market Watch")
+    print("[OK] Market Watch-এ symbol যোগ করা হয়েছে")
 ```
 
 ```python
-# Calculate spread in pips
+# পিপসে Spread গণনা করুন
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 tick = await account.symbol_info_tick(symbol="EURUSD")
@@ -172,23 +172,23 @@ digits = digits_data.value
 spread_points = (tick.ask - tick.bid) * (10 ** digits)
 spread_pips = spread_points / 10 if digits == 5 else spread_points
 
-print(f"Spread: {spread_pips:.1f} pips")
+print(f"Spread: {spread_pips:.1f} পিপস")
 ```
 
 ```python
-# Get all symbols with parameters
+# parameter-সহ সব symbol পান
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 
 request = account_helper_pb2.SymbolParamsManyRequest(items_per_page=100)
 data = await account.symbol_params_many(request=request)
 
-print(f"Total symbols: {data.symbols_total}")
+print(f"মোট symbol: {data.symbols_total}")
 for info in data.symbol_infos:
     print(f"{info.name}: BID={info.bid}, ASK={info.ask}, Spread={info.spread}")
 ```
 
 ```python
-# Get margin rates
+# margin রেট পান
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 rates = await account.symbol_info_margin_rate(
@@ -196,12 +196,12 @@ rates = await account.symbol_info_margin_rate(
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-print(f"Initial margin: {rates.initial_margin_rate}")
-print(f"Maintenance margin: {rates.maintenance_margin_rate}")
+print(f"প্রাথমিক margin: {rates.initial_margin_rate}")
+print(f"রক্ষণাবেক্ষণ margin: {rates.maintenance_margin_rate}")
 ```
 
 ```python
-# Check trading hours
+# trading-এর সময় পরীক্ষা করুন
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 session = await account.symbol_info_session_trade(
@@ -215,13 +215,13 @@ from_mins = (getattr(session, 'from').seconds % 3600) // 60
 to_hours = session.to.seconds // 3600
 to_mins = (session.to.seconds % 3600) // 60
 
-print(f"Monday trading: {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
+print(f"সোমবারের trading: {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* **Account Information:** [Account_Information.Overview](../1. Account_Information/Account_Information.Overview.md) - get account balance, equity, leverage
-* **Positions & Orders:** [Positions_Orders.Overview](../3. Positions_Orders/Positions_Orders.Overview.md) - manage open positions and orders
-* **Trading Operations:** [Trading_Operations.Overview](../5. Trading_Operations/Trading_Operations.Overview.md) - place and manage trades
+* **অ্যাকাউন্ট সম্পর্কিত তথ্য:** [Account_Information.Overview](../1. Account_Information/Account_Information.Overview.md) - অ্যাকাউন্টের ব্যালেন্স, ইকুইটি এবং লিভারেজ পান
+* **position ও order:** [Positions_Orders.Overview](../3. Positions_Orders/Positions_Orders.Overview.md) - খোলা position এবং order পরিচালনা করুন
+* **trading operation:** [Trading_Operations.Overview](../5. Trading_Operations/Trading_Operations.Overview.md) - ট্রেড করুন এবং পরিচালনা করুন

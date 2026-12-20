@@ -55,6 +55,7 @@ cover/
 # Translations
 *.mo
 *.pot
+1.md
 
 # Django stuff:
 *.log
@@ -154,6 +155,8 @@ venv.bak/
 
 # mkdocs documentation
 /site
+/site_all
+/site_i18n_check
 
 # mypy
 .mypy_cache/
@@ -210,3 +213,4 @@ __marimo__/
 /package/.vs
 /package/bin
 /package/obj
+/MT5Service_Overview_translation_followup.md

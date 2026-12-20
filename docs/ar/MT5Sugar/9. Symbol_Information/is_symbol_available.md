@@ -229,7 +229,7 @@ exists = await sugar.is_symbol_available(symbol.upper())
 if await sugar.is_symbol_available("EURUSD"):
     # الرمز موجود، لكن قد تكون الحالة كما يلي:
     # - السوق مغلق
-    # - Trading disabled
+    # - التداول معطّل
     # - الهامش غير كافٍ
     await sugar.buy_market("EURUSD", volume=0.1)  # قد يفشل رغم ذلك
 ```

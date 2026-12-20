@@ -48,6 +48,7 @@ cd examples
 python main.py rebalancer    # también: portfolio o la opción [15] del menú
 ```
 
+
 ## Uso mínimo
 
 ```python
@@ -75,6 +76,7 @@ async def main():
 
 asyncio.run(main())
 ```
+
 
 ## Métodos de la API utilizados
 

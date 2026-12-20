@@ -373,19 +373,19 @@ async def log_ticket_changes():
 
                 # تسجيل المراكز الجديدة
                 for ticket in current_positions - prev_positions:
-                    logfile.write(f"{timestamp},فتح_مركز,{ticket}\n")
+                    logfile.write(f"{timestamp},POSITION_OPENED,{ticket}\n")
                     logfile.flush()
                     print(f"[{timestamp}] تم فتح المركز: {ticket}")
 
                 # تسجيل المراكز المغلقة
                 for ticket in prev_positions - current_positions:
-                    logfile.write(f"{timestamp},إغلاق_مركز,{ticket}\n")
+                    logfile.write(f"{timestamp},POSITION_CLOSED,{ticket}\n")
                     logfile.flush()
                     print(f"[{timestamp}] تم إغلاق المركز: {ticket}")
 
                 # تسجيل الأوامر الجديدة
                 for ticket in current_orders - prev_orders:
-                    logfile.write(f"{timestamp},إنشاء_أمر,{ticket}\n")
+                    logfile.write(f"{timestamp},ORDER_CREATED,{ticket}\n")
                     logfile.flush()
                     print(f"[{timestamp}] تم إنشاء الأمر: {ticket}")
 

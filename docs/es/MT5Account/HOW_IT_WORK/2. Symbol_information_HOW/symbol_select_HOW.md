@@ -68,7 +68,10 @@ total_data = await account.symbols_total(selected_only=True)
 total = total_data.total
 ```
 
-En este paso se solicita la cantidad de símbolos que hay en Observación del mercado y se utiliza como límite del recorrido.
+En este paso:
+
+* se solicita la cantidad de símbolos que hay en Observación del mercado;
+* se utiliza como límite del recorrido.
 
 ---
 
@@ -89,7 +92,10 @@ name_data = await account.symbol_name(index=i, selected=True)
 symbol = name_data.name
 ```
 
-En este paso se obtiene el nombre del símbolo por índice y se utiliza para decidir si se debe quitar.
+En este paso:
+
+* se obtiene el nombre del símbolo por índice;
+* se utiliza para decidir si se debe quitar.
 
 ---
 
@@ -99,7 +105,10 @@ En este paso se obtiene el nombre del símbolo por índice y se utiliza para dec
 data = await account.symbol_select(symbol=symbol, select=False)
 ```
 
-Si el símbolo no está en la lista `keep_symbols`, se llama a `symbol_select()` con `select=False` y se envía al terminal la instrucción de quitarlo de Observación del mercado.
+Si el símbolo no está en la lista `keep_symbols`:
+
+* se llama a `symbol_select()` con `select=False`;
+* se envía al terminal la instrucción de quitarlo de Observación del mercado.
 
 ---
 
@@ -120,9 +129,20 @@ El código de la aplicación decide cómo interpretar el resultado.
 
 ## Responsabilidad del método de bajo nivel
 
-**`symbol_select()`** añade o quita un símbolo de Observación del mercado, realiza una operación concreta y devuelve su resultado.
+La responsabilidad está claramente delimitada:
 
-**`cleanup_market_watch()`** determina qué símbolos conservar, recorre la lista, decide cuáles quitar y recopila el resultado.
+**`symbol_select()`:**
+
+* añade o quita un símbolo de Observación del mercado;
+* realiza una operación concreta;
+* devuelve el resultado de la operación.
+
+**`cleanup_market_watch()`:**
+
+* determina qué símbolos conservar;
+* recorre la lista;
+* decide cuáles quitar;
+* recopila el resultado.
 
 ---
 

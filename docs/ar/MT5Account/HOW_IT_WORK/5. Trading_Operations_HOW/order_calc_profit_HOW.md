@@ -164,7 +164,7 @@ risk = abs(loss_result.profit)
 
 * **لا تُفتح الصفقة**
 * نحسب ما سيحدث إذا تم بلوغ وقف الخسارة
-* `open_price=entry` and `close_price=stop_loss` تحاكي أسوأ سيناريو محتمل
+* يحاكي `open_price=entry` و`close_price=stop_loss` أسوأ سيناريو محتمل
 * `abs()` تُستخدم لأن الخسارة تُعاد بقيمة سالبة
 
 يصف الطلب عملية *مخططًا لها* لا عملية حقيقية.

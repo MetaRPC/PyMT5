@@ -277,7 +277,7 @@ if position:
     volume = position.volume
     profit = position.profit
 
-    print(f"{symbol}: الحجم {volume} لوت = ${profit:.2f}")
+    print(f"{symbol}: الحجم {volume} lots = ${profit:.2f}")
 ```
 
 **النصيحة 2: تتبع المركز عبر العمليات**

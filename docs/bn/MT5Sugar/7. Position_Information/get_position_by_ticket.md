@@ -1,16 +1,16 @@
-# Get Position by Ticket (`get_position_by_ticket`)
+# ticket দিয়ে position খুঁজুন (`get_position_by_ticket`)
 
-> **Sugar method:** Returns specific position by ticket number.
+> **Sugar method:** ticket number দিয়ে নির্দিষ্ট position ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_position_by_ticket(ticket)`
-* **Returns:** Position object or `None` if not found
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** position object; না পেলে `None`
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_position_by_ticket(self, ticket: int)
@@ -18,41 +18,41 @@ async def get_position_by_ticket(self, ticket: int)
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| প্যারামিটার | ধরন | আবশ্যক | ডিফল্ট | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `ticket` | `int` | Yes | - | Position ticket number to find |
+| `ticket` | `int` | হ্যাঁ | - | যে position খুঁজবেন তার ticket number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| ধরন | বিবরণ |
 |------|-------------|
-| `PositionInfo \| None` | Position object if found, `None` if not found |
+| `PositionInfo \| None` | পাওয়া গেলে Position object, না পেলে `None` |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Searches for position with specific ticket number
-- Returns full position information if found
-- Returns `None` if position not found
-- Searches through all open positions
+- নির্দিষ্ট ticket number-এর position খোঁজে
+- পেলে position-এর সম্পূর্ণ তথ্য ফেরত দেয়
+- position না পেলে `None` ফেরত দেয়
+- সব খোলা position খুঁজে দেখে
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Returns None (not exception) if not found
-- Only searches open positions (not closed)
-- Returns first match (tickets are unique)
-- Full position object with all fields
+- না পেলে exception না তুলে None ফেরত দেয়
+- শুধু খোলা position খোঁজে (বন্ধ position নয়)
+- প্রথম match ফেরত দেয় (ticket অনন্য)
+- সব field-সহ সম্পূর্ণ position object
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_position_by_ticket()
@@ -63,41 +63,41 @@ MT5Service.get_opened_orders(sort_mode=0)
     ↓ returns position or None
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_opened_orders()
-2. Sugar iterates through position_infos list
-3. Compares each pos.ticket with target ticket
-4. Returns position object on match
-5. Returns None if no match found
+1. Sugar, Service.get_opened_orders() কল করে
+২. Sugar position_infos list ধরে একে একে যায়
+৩. প্রতিটি pos.ticket-এর সঙ্গে দেওয়া ticket মেলায়
+৪. মিলে গেলে position object ফেরত দেয়
+৫. না মিললে None ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1343`
 - Service: `src/pymt5/mt5_service.py:742`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_position_by_ticket()` when:**
+**`get_position_by_ticket()` ব্যবহার করুন, যখন:**
 
-- Need details of specific position
-- Have ticket number from previous operation
-- Checking if specific position still open
+- নির্দিষ্ট position-এর তথ্য দরকার
+- আগের operation থেকে ticket number আছে
+- নির্দিষ্ট position এখনও খোলা কি না যাচাই
 - Monitoring specific trade
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need all positions (use `get_open_positions()`)
-- Only checking existence (use `has_open_position()`)
-- Need positions by symbol (use `get_positions_by_symbol()`)
+- সব position দরকার হলে (`get_open_positions()` ব্যবহার করুন)
+- শুধু আছে কি না দেখতে চাইলে (`has_open_position()` ব্যবহার করুন)
+- symbol অনুযায়ী position দরকার হলে (`get_positions_by_symbol()` ব্যবহার করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Check Position Status
+### উদাহরণ ১: Check Position Status
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -113,23 +113,23 @@ async def check_position():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Open position
+    # position খুলুন
     ticket = await sugar.buy_market(volume=0.1)
-    print(f"Opened position #{ticket}")
+    print(f"position খোলা হয়েছে #{ticket}")
 
-    # Later: get position details
+    # পরে position-এর বিস্তারিত তথ্য নিন
     position = await sugar.get_position_by_ticket(ticket)
 
     if position:
-        print(f"Position found:")
+        print(f"position পাওয়া গেছে:")
         print(f"  Symbol: {position.symbol}")
         print(f"  Volume: {position.volume}")
         print(f"  Profit: ${position.profit:.2f}")
     else:
-        print(f"Position #{ticket} not found (already closed?)")
+        print(f"#{ticket} নম্বরের position পাওয়া যায়নি (ইতিমধ্যে বন্ধ হয়েছে?)")
 ```
 
-### Example 2: Monitor Position Until Target
+### উদাহরণ ২: Monitor Position Until Target
 
 ```python
 import asyncio
@@ -145,30 +145,30 @@ async def monitor_until_target():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Open position
+    # position খুলুন
     ticket = await sugar.buy_market(volume=0.1)
     target_profit = 50.0
 
-    print(f"Monitoring position #{ticket} until ${target_profit} profit")
+    print(f"${target_profit} profit না হওয়া পর্যন্ত #{ticket} position পর্যবেক্ষণ করা হচ্ছে")
 
     while True:
         position = await sugar.get_position_by_ticket(ticket)
 
         if position is None:
-            print("Position closed (SL/TP hit or manually closed)")
+            print("position বন্ধ হয়েছে (SL/TP hit করেছে অথবা হাতে বন্ধ করা হয়েছে)")
             break
 
-        print(f"Current profit: ${position.profit:.2f}")
+        print(f"বর্তমান profit: ${position.profit:.2f}")
 
         if position.profit >= target_profit:
-            print("Target reached, closing position")
+            print("লক্ষ্যে পৌঁছেছে, position বন্ধ করা হচ্ছে")
             await sugar.close_position(ticket)
             break
 
         await asyncio.sleep(5)
 ```
 
-### Example 3: Verify Multiple Positions
+### উদাহরণ ৩: Verify Multiple Positions
 
 ```python
 async def verify_positions():
@@ -182,13 +182,13 @@ async def verify_positions():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Open several positions
+    # কয়েকটি position খুলুন
     tickets = []
     for _ in range(3):
         ticket = await sugar.buy_market(volume=0.01)
         tickets.append(ticket)
 
-    # Later: verify all still open
+    # পরে যাচাই করুন যে সবগুলো এখনো খোলা আছে
     still_open = []
     closed = []
 
@@ -200,61 +200,61 @@ async def verify_positions():
         else:
             closed.append(ticket)
 
-    print(f"Still open: {len(still_open)}")
+    print(f"এখনও খোলা: {len(still_open)}")
     print(f"Closed: {len(closed)}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Not checking for None**
+**সাধারণ ভুল ১: Not checking for None**
 ```python
-# ERROR: Crashes if position closed
+# ERROR: position বন্ধ হয়ে গেলে program crash করে
 position = await sugar.get_position_by_ticket(ticket)
 profit = position.profit  # AttributeError if None
 ```
 
-**Solution:** Always check for None
+**সমাধান:** Always check for None
 ```python
 position = await sugar.get_position_by_ticket(ticket)
 
 if position:
     profit = position.profit
 else:
-    print("Position not found")
+    print("position পাওয়া যায়নি")
 ```
 
-**Pitfall 2: Using wrong ticket**
+**সাধারণ ভুল ২: Using wrong ticket**
 ```python
-# Ticket from order placement (pending order)
+# order দেওয়ার সময় পাওয়া ticket (pending order)
 order_ticket = await sugar.buy_limit(price=1.0840)
 
-# ERROR: Pending order ticket != position ticket
+# ERROR: pending order-এর ticket ও position-এর ticket এক নয়
 position = await sugar.get_position_by_ticket(order_ticket)
-# Returns None until order fills
+# order পূরণ না হওয়া পর্যন্ত None ফেরত দেয়
 ```
 
-**Solution:** Distinguish between order and position tickets
+**সমাধান:** order ও position-এর ticket আলাদা করে শনাক্ত করুন
 ```python
-# When limit order fills, it becomes position with SAME ticket
+# limit order পূরণ হলে একই ticket-সহ position হয়ে যায়
 order_ticket = await sugar.buy_limit(price=1.0840)
 
-# Wait for order to fill...
-# Then it becomes position
+# order পূরণ হওয়া পর্যন্ত অপেক্ষা করুন...
+# এরপর এটি position-এ রূপ নেয়
 position = await sugar.get_position_by_ticket(order_ticket)
 ```
 
-**Pitfall 3: Repeated calls in tight loop**
+**সাধারণ ভুল ৩: tight loop-এ বারবার call করা**
 ```python
-# Inefficient: fetching all positions repeatedly
+# অদক্ষ: বারবার সব position আনা
 while True:
     pos = await sugar.get_position_by_ticket(ticket)
-    # Fetches ALL positions every iteration
+    # প্রতিটি iteration-এ সব position আনে
     await asyncio.sleep(0.1)  # 10 times per second!
 ```
 
-**Solution:** Use reasonable polling interval
+**সমাধান:** Use reasonable polling interval
 ```python
 while True:
     pos = await sugar.get_position_by_ticket(ticket)
@@ -263,16 +263,16 @@ while True:
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Cache position data**
+**পরামর্শ ১: Cache position data**
 
 ```python
-# Avoid repeated lookups
+# বারবার lookup করা এড়িয়ে চলুন
 position = await sugar.get_position_by_ticket(ticket)
 
 if position:
-    # Use cached data for multiple operations
+    # একাধিক কাজের জন্য cache করা data ব্যবহার করুন
     symbol = position.symbol
     volume = position.volume
     profit = position.profit
@@ -280,45 +280,45 @@ if position:
     print(f"{symbol}: {volume} lots = ${profit:.2f}")
 ```
 
-**Tip 2: Track position across operations**
+**পরামর্শ ২: Track position across operations**
 ```python
-# Open and track position
+# position খুলে সেটি track করুন
 ticket = await sugar.buy_market(volume=0.1)
 entry_price = (await sugar.get_position_by_ticket(ticket)).price_open
 
-# After some time
+# কিছুক্ষণ পর
 position = await sugar.get_position_by_ticket(ticket)
 
 if position:
     pips_moved = (position.price_current - entry_price) / 0.0001
-    print(f"Moved {pips_moved:.1f} pips from entry")
+    print(f"Moved {pips_moved:.1f} entry থেকে pips দূরত্ব")
 ```
 
-**Tip 3: Batch check multiple tickets**
+**পরামর্শ ৩: Batch check multiple tickets**
 
 ```python
 async def check_tickets(sugar, tickets):
     """Check multiple tickets efficiently."""
-    # Get all positions once
+    # সব position পান once
     all_positions = await sugar.get_open_positions()
     ticket_set = set(tickets)
 
-    # Filter in memory
+    # memory-তে filter করুন
     found = [p for p in all_positions if p.ticket in ticket_set]
 
     return found
 
-# Usage
+# ব্যবহার
 tickets = [123456, 123457, 123458]
 positions = await check_tickets(sugar, tickets)
-print(f"Found {len(positions)} of {len(tickets)} positions")
+print(f"{len(tickets)}টি ticket-এর মধ্যে {len(positions)}টি position পাওয়া গেছে")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_open_positions](get_open_positions.md) - Get all positions
+- [get_open_positions](get_open_positions.md) - সব position পান
 - [get_positions_by_symbol](get_positions_by_symbol.md) - Filter by symbol
-- [has_open_position](has_open_position.md) - Check if positions exist
+- [has_open_position](has_open_position.md) - position আছে কি না পরীক্ষা করুন
 - [close_position](../6.%20Position_Management/close_position.md) - Close position

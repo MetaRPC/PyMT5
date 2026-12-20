@@ -1,14 +1,12 @@
-
-
 # Obtener el número total de símbolos
 
-**Solicitud:** obtener el número total de símbolos disponibles en la plataforma de trading.
+> **Solicitud:** obtener el número total de símbolos disponibles en la plataforma de trading.
 
 **Información de la API:**
 
 - **API de bajo nivel:** `MT5Account.symbols_total(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolsTotal` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolsTotal` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -39,7 +37,6 @@ Utiliza este método para obtener el número de símbolos:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
 **-> [symbols_total - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbols_total_HOW.md)**
 
 ---
@@ -79,7 +76,6 @@ message SymbolsTotalData {
 ```
 
 **Correspondencia de parámetros:**
-
 - El parámetro de Python `selected_only` corresponde al campo protobuf `mode`.
 
 ---
@@ -116,9 +112,9 @@ data = await account.symbols_total(selected_only=True)
 
 ---
 
-## 🧱 Enums relacionados (de proto)
+## 🧱 Enumeraciones relacionadas (del proto)
 
-Este método no utiliza enums.
+Este método no utiliza enumeraciones.
 
 ---
 
@@ -142,7 +138,6 @@ import asyncio
 from datetime import datetime, timedelta
 from MetaRpcMT5.mt5_account import MT5Account
 
-
 async def main():
     account = MT5Account(
         account_number=12345678,
@@ -163,7 +158,6 @@ async def main():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(main())
 ```
@@ -188,7 +182,6 @@ async def compare_symbol_counts(account: MT5Account):
         "hidden": all_symbols.total - mw_symbols.total
     }
 
-
 # Uso:
 stats = await compare_symbol_counts(account)
 ```
@@ -204,9 +197,8 @@ async def has_symbols(account: MT5Account) -> bool:
         print(f"[OK] {data.total} símbolos disponibles")
         return True
     else:
-        print("[ADVERTENCIA] No hay símbolos disponibles")
+        print("[WARNING] No hay símbolos disponibles")
         return False
-
 
 # Uso:
 if await has_symbols(account):
@@ -240,7 +232,6 @@ async def monitor_symbol_count(account: MT5Account, interval: float = 60.0):
 
         await asyncio.sleep(interval)
 
-
 # Uso:
 # await monitor_symbol_count(account, interval=60.0)
 ```
@@ -254,7 +245,7 @@ async def iterate_symbols_safe(account: MT5Account):
     data = await account.symbols_total(selected_only=True)
 
     if data.total == 0:
-        print("[ADVERTENCIA] No hay símbolos en Market Watch")
+        print("[WARNING] No hay símbolos en Market Watch")
         return []
 
     print(f"[OK] Se encontraron {data.total} símbolos")
@@ -266,7 +257,6 @@ async def iterate_symbols_safe(account: MT5Account):
         symbols.append(symbol_name.name)
 
     return symbols
-
 
 # Uso:
 symbols = await iterate_symbols_safe(account)
@@ -295,7 +285,6 @@ async def calculate_mw_usage(account: MT5Account) -> dict:
     print(f"  Se utilizan {used} de {total} símbolos ({usage_pct:.1f}%)")
 
     return result
-
 
 # Uso:
 usage = await calculate_mw_usage(account)
@@ -333,7 +322,6 @@ async def wait_for_symbols(
         print(f"[INFO] Esperando... ({count} símbolos)")
         await asyncio.sleep(check_interval)
 
-
 # Uso:
 try:
     count = await wait_for_symbols(account, min_symbols=10)
@@ -345,7 +333,6 @@ except TimeoutError as e:
 
 ```python
 import logging
-
 
 async def log_symbol_statistics(account: MT5Account):
     """Registra estadísticas completas de los símbolos"""
@@ -361,7 +348,6 @@ async def log_symbol_statistics(account: MT5Account):
     logging.info(f"Símbolos de Market Watch: {mw_data.total}")
     logging.info(f"Símbolos ocultos: {all_data.total - mw_data.total}")
     logging.info("=" * 60)
-
 
 # Uso:
 await log_symbol_statistics(account)
@@ -397,4 +383,3 @@ async def symbols_loaded(account: MT5Account) -> bool:
 - [symbol_name](./symbol_name.md) - Obtener el nombre del símbolo por índice.
 - [symbol_exist](./symbol_exist.md) - Comprobar si existe un símbolo específico.
 - [symbol_select](./symbol_select.md) - Añadir o eliminar un símbolo de Market Watch.
-

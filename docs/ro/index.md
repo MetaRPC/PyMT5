@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">Învață</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">Primii pași</div>
       <p class="hx-gcDesc">Nou aici? Începe cu instalarea, configurarea și o privire de ansamblu asupra structurii SDK.</p>
       <div class="hx-gcCount">instalare · prezentare</div>
     </div>
@@ -46,7 +46,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">Arhitectură</div>
-      <div class="hx-gcTitle">Project Map</div>
+      <div class="hx-gcTitle">Harta proiectului</div>
       <p class="hx-gcDesc">Prezentare a arhitecturii — cum se îmbină straturile jos, mediu și sugar.</p>
       <div class="hx-gcCount">structură · straturi</div>
     </div>

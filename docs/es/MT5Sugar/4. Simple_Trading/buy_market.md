@@ -22,6 +22,7 @@ async def buy_market(
 ) -> int
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -81,6 +82,7 @@ MT5Account.order_send()
 TradingHelperService.OrderSend()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -144,6 +146,7 @@ async def simple_buy():
 # Posición abierta: #123456789
 ```
 
+
 ### Ejemplo 2: BUY con parámetros personalizados
 
 ```python
@@ -168,6 +171,7 @@ async def buy_with_params():
 
     print(f"GBPUSD BUY: ticket #{ticket}")
 ```
+
 
 ### Ejemplo 3: gestión de errores
 
@@ -196,6 +200,7 @@ async def safe_buy():
         # Gestiona el error (por ejemplo, margen insuficiente o mercado cerrado)
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -215,6 +220,7 @@ await sugar.quick_connect("YourBroker-Demo")
 ticket = await sugar.buy_market()  # Genera ValueError
 ```
 
+
 **Solución:** establece un símbolo predeterminado o pásalo explícitamente.
 ```python
 # Opción 1: establecer un valor predeterminado
@@ -225,6 +231,7 @@ ticket = await sugar.buy_market()
 ticket = await sugar.buy_market(symbol="EURUSD")
 ```
 
+
 **Error 2: margen insuficiente**
 ```python
 # ERROR: se intenta abrir una posición que supera el margen disponible
@@ -234,12 +241,14 @@ except RuntimeError as e:
     print(e)  # "Order failed: code=10019, comment=Insufficient margin"
 ```
 
+
 **Solución:** consulta el margen libre antes de operar.
 ```python
 free_margin = await sugar.get_free_margin()
 # Calcula un volumen prudente según el margen libre
 safe_volume = min(requested_volume, free_margin / margin_per_lot)
 ```
+
 
 **Error 3: mercado cerrado**
 ```python
@@ -249,6 +258,7 @@ try:
 except RuntimeError as e:
     print(e)  # "Order failed: code=10018, comment=Market is closed"
 ```
+
 
 **Solución:** consulta el horario del mercado o gestiona el error.
 ```python
@@ -260,6 +270,7 @@ except RuntimeError as e:
     else:
         raise
 ```
+
 
 ---
 
@@ -274,6 +285,7 @@ ticket = await sugar.buy_market(volume=0.1)
 await sugar.close_position(ticket)
 ```
 
+
 **Consejo 2: usa números mágicos para agrupar operaciones**
 ```python
 # Las operaciones de la estrategia 1 usan el número mágico 1000
@@ -284,6 +296,7 @@ ticket2 = await sugar.buy_market(magic=2000)
 
 # Cierra solo las operaciones de la estrategia 1 filtrando por el número mágico
 ```
+
 
 **Consejo 3: comprueba el precio antes de abrir la posición**
 ```python
@@ -298,6 +311,7 @@ if spread < 0.0005:  # 5 pips para EURUSD
 else:
     print(f"Spread demasiado amplio: {spread}")
 ```
+
 
 ---
 

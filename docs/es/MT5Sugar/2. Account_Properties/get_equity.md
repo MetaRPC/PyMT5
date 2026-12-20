@@ -16,6 +16,7 @@
 async def get_equity(self) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -50,6 +51,7 @@ MT5Account.account_summary()
 AccountHelperService.AccountSummary()
     ↓ terminal MT5
 ```
+
 
 **Qué ocurre:**
 
@@ -86,6 +88,7 @@ print(f"Capital: ${equity:.2f}")
 # Salida: Capital: $10250.50
 ```
 
+
 ### 2) Comparar el balance y el capital
 
 ```python
@@ -93,15 +96,16 @@ balance = await sugar.get_balance()
 equity = await sugar.get_equity()
 floating_pl = equity - balance
 
-print(f"Balance:       ${balance:.2f}")
+print(f"Saldo:       ${balance:.2f}")
 print(f"Capital:       ${equity:.2f}")
 print(f"P/L flotante:  ${floating_pl:+.2f}")
 
 # Salida:
-# Balance:       $10000.00
+# Saldo:       $10000.00
 # Capital:       $10250.50
 # P/L flotante:  +$250.50
 ```
+
 
 ### 3) Supervisar el nivel de margen
 
@@ -119,6 +123,7 @@ if margin > 0:
         print("ADVERTENCIA: el nivel de margen es bajo")
 ```
 
+
 ---
 
 ## Métodos relacionados
@@ -134,7 +139,7 @@ if margin > 0:
 **Diferencia principal:**
 
 ```python
-# Balance: fondos iniciales más resultados de operaciones cerradas
+# Saldo: fondos iniciales más resultados de operaciones cerradas
 balance = await sugar.get_balance()
 
 # Capital: balance más P/L flotante
@@ -144,6 +149,7 @@ equity = await sugar.get_equity()
 # La diferencia corresponde al P/L de las posiciones abiertas
 floating = equity - balance
 ```
+
 
 ---
 
@@ -163,6 +169,7 @@ if equity < 1000:
     print("Fondos bajos")
 ```
 
+
 ### 2) No tener en cuenta las pérdidas flotantes
 
 ```python
@@ -174,6 +181,7 @@ print(f"Tengo ${balance:.2f}")  # Puede ser engañoso si hay posiciones con pér
 equity = await sugar.get_equity()
 print(f"Valor actual: ${equity:.2f}")
 ```
+
 
 ---
 

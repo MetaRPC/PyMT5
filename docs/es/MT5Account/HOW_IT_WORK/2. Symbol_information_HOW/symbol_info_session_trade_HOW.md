@@ -83,6 +83,7 @@ Aquí se preparan los datos para la llamada a la API.
 
 * `datetime.weekday()` devuelve un número del `0` (lunes) al `6` (domingo).
 * El enum `DayOfWeek` de MT5 utiliza:
+
   * `0`: domingo;
   * `1`: lunes;
   * y así sucesivamente.
@@ -107,9 +108,14 @@ El método responde a la pregunta:
 
 > *¿Existe una sesión de trading con índice 0 para este símbolo y este día?*
 
-Si existe, se devuelve un objeto con las horas de inicio y fin de la sesión.
+Si existe:
 
-Si no existe, el servidor devuelve un error y la ejecución pasa al bloque `except`.
+* se devuelve un objeto con las horas de inicio y fin de la sesión.
+
+Si no existe:
+
+* el servidor devuelve un error;
+* la ejecución pasa al bloque `except`.
 
 ---
 
@@ -134,8 +140,10 @@ if getattr(session, "from").seconds <= current_seconds <= session.to.seconds:
 
 Esta es la comprobación principal del ejemplo:
 
-* si la hora actual está dentro de la sesión, se considera que se permite operar;
-* si está fuera del intervalo, el mercado está cerrado.
+* si la hora actual está dentro de la sesión;
+* se considera que se permite operar.
+
+Si la hora actual queda fuera del intervalo, el trading está cerrado.
 
 ---
 
@@ -146,7 +154,13 @@ except Exception:
     return False
 ```
 
-Si la sesión no existe, el día no es hábil o no está disponible el índice indicado, la función devuelve `False`.
+Si:
+
+* la sesión no existe;
+* el día no es hábil;
+* no está disponible el índice de la sesión.
+
+La función devuelve `False`.
 
 La ausencia de una sesión de trading se considera una situación normal.
 

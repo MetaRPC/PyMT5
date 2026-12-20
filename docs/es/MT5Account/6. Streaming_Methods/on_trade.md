@@ -1,5 +1,3 @@
-
-
 # Transmisión de eventos de trading
 
 > **Solicitud:** suscribirse a todos los eventos relacionados con el trading: órdenes, operaciones y posiciones.
@@ -19,7 +17,6 @@
 ```python
 from MetaRpcMT5 import MT5Account
 
-
 class MT5Account:
     # ...
 
@@ -30,7 +27,7 @@ class MT5Account:
         """
         Se suscribe a todos los eventos relacionados con el trading: órdenes, operaciones y posiciones.
 
-        Yields:
+        Produce:
             OnTradeData: Datos de eventos de trading.
         """
 ```
@@ -61,6 +58,7 @@ Utilízalo para:
 - Crear sistemas de registro de eventos de trading.
 - Implementar notificaciones de trading.
 - Sincronizar el estado local con MT5.
+
 
 ---
 
@@ -104,7 +102,7 @@ Devuelve un generador asíncrono que produce objetos `OnTradeData`.
 
 **Estructura y uso de ENUMs:**
 
-```text
+```
 OnTradeData
 ├── type (MT5_SUB_ENUM_EVENT_GROUP_TYPE) - Tipo de grupo de eventos
 ├── event_data (OnTradeEventData)
@@ -148,10 +146,8 @@ Se utiliza en el campo `OnTradeData.type`:
 | `OrderUpdate` | 1 | Evento de actualización de una orden |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.OrderProfit   # = 0
 ```
 
@@ -176,10 +172,8 @@ Los siguientes enums se utilizan en los tipos de mensajes anidados dentro de `On
 | `SUB_POSITION_TYPE_SELL` | 1 | Posición de venta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_POSITION_TYPE_BUY   # = 0
 ```
 
@@ -196,10 +190,8 @@ subscriptions_pb2.SUB_POSITION_TYPE_BUY   # = 0
 | `SUB_POSITION_REASON_SO` | 6 | Posición cerrada por Stop Out |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_POSITION_REASON_CLIENT  # = 0
 ```
 
@@ -218,10 +210,8 @@ subscriptions_pb2.SUB_POSITION_REASON_CLIENT  # = 0
 | `SUB_ORDER_TYPE_CLOSE_BY` | 8 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_TYPE_BUY   # = 0
 ```
 
@@ -241,10 +231,8 @@ subscriptions_pb2.SUB_ORDER_TYPE_BUY   # = 0
 | `SUB_ORDER_STATE_REQUEST_CANCEL` | 9 | Orden en proceso de eliminación |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_STATE_STARTED   # = 0
 ```
 
@@ -262,10 +250,8 @@ subscriptions_pb2.SUB_ORDER_STATE_STARTED   # = 0
 | `SUB_DEAL_TYPE_COMMISSION` | 7 | Comisión |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_DEAL_TYPE_BUY   # = 0
 ```
 
@@ -279,10 +265,8 @@ subscriptions_pb2.SUB_DEAL_TYPE_BUY   # = 0
 | `SUB_ORDER_TIME_SPECIFIED_DAY` | 3 | Válida hasta el día especificado |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_TIME_GTC   # = 0
 ```
 
@@ -296,10 +280,8 @@ subscriptions_pb2.SUB_ORDER_TIME_GTC   # = 0
 | `SUB_ORDER_FILLING_RETURN` | 3 | Devolver |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_FILLING_FOK   # = 0
 ```
 
@@ -316,10 +298,8 @@ subscriptions_pb2.SUB_ORDER_FILLING_FOK   # = 0
 | `SUB_ORDER_REASON_SO` | 7 | Orden activada por Stop Out |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_ORDER_REASON_CLIENT   # = 0
 ```
 
@@ -333,10 +313,8 @@ subscriptions_pb2.SUB_ORDER_REASON_CLIENT   # = 0
 | `SUB_DEAL_ENTRY_OUT_BY` | 3 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_DEAL_ENTRY_IN   # = 0
 ```
 
@@ -357,19 +335,17 @@ subscriptions_pb2.SUB_DEAL_ENTRY_IN   # = 0
 | `SUB_DEAL_REASON_CORPORATE_ACTION` | 10 | Operación causada por una acción corporativa |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_subscriptions_pb2 as subscriptions_pb2
-
 subscriptions_pb2.SUB_DEAL_REASON_CLIENT   # = 0
 ```
 
 ---
 
+
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[OnTrade - Cómo funciona](../HOW_IT_WORK/6. Streaming_Methods_HOW/on_trade_HOW.md)**
 
 ---
@@ -394,7 +370,6 @@ Para obtener una explicación detallada línea por línea con ejemplos, consulta
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-
 async def monitor_trades():
     account = MT5Account(
         user=12345,
@@ -413,32 +388,32 @@ async def monitor_trades():
             # Nuevas posiciones
             if event.new_positions:
                 for pos in event.new_positions:
-                    print(f"[NUEVA POSICIÓN] #{pos.index}")
+                    print(f"[NEW POSITION] #{pos.index}")
 
             # Posiciones cerradas
             if event.disappeared_positions:
                 for pos in event.disappeared_positions:
-                    print(f"[POSICIÓN CERRADA] #{pos.index}")
+                    print(f"[CLOSED POSITION] #{pos.index}")
 
             # Posiciones actualizadas
             if event.updated_positions:
                 for pos in event.updated_positions:
-                    print(f"[POSICIÓN ACTUALIZADA] #{pos.index}")
+                    print(f"[UPDATED POSITION] #{pos.index}")
 
             # Nuevas órdenes pendientes
             if event.new_orders:
                 for order in event.new_orders:
-                    print(f"[NUEVA ORDEN] #{order.index}")
+                    print(f"[NEW ORDER] #{order.index}")
 
             # Órdenes pendientes eliminadas
             if event.disappeared_orders:
                 for order in event.disappeared_orders:
-                    print(f"[ORDEN ELIMINADA] #{order.index}")
+                    print(f"[REMOVED ORDER] #{order.index}")
 
             # Información de la cuenta
             if trade_data.account_info:
                 acc = trade_data.account_info
-                print(f"[CUENTA] Saldo: ${acc.balance:.2f}, "
+                print(f"[ACCOUNT] Saldo: ${acc.balance:.2f}, "
                       f"Patrimonio: ${acc.equity:.2f}\n")
 
     except KeyboardInterrupt:
@@ -446,7 +421,6 @@ async def monitor_trades():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(monitor_trades())
 ```
@@ -457,7 +431,6 @@ asyncio.run(monitor_trades())
 import asyncio
 from datetime import datetime
 from MetaRpcMT5 import MT5Account
-
 
 async def log_trade_events():
     account = MT5Account(
@@ -516,7 +489,6 @@ async def log_trade_events():
     finally:
         await account.channel.close()
 
-
 asyncio.run(log_trade_events())
 ```
 
@@ -525,7 +497,6 @@ asyncio.run(log_trade_events())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def track_position_lifecycle():
     account = MT5Account(
@@ -550,7 +521,7 @@ async def track_position_lifecycle():
             for pos in event.new_positions:
                 active_positions.add(pos.index)
                 total_opened += 1
-                print(f"[ABIERTA] Posición #{pos.index}")
+                print(f"[OPENED] Posición #{pos.index}")
                 print(f"   Activas: {len(active_positions)}, "
                       f"Total abiertas: {total_opened}")
 
@@ -559,13 +530,13 @@ async def track_position_lifecycle():
                 if pos.index in active_positions:
                     active_positions.remove(pos.index)
                 total_closed += 1
-                print(f"[CERRADA] Posición #{pos.index}")
+                print(f"[CLOSED] Posición #{pos.index}")
                 print(f"   Activas: {len(active_positions)}, "
                       f"Total cerradas: {total_closed}")
 
             # Mostrar el estado actual
             if event.new_positions or event.disappeared_positions:
-                print(f"\n[ESTADÍSTICAS] Estado actual:")
+                print(f"\n[STATS] Estado actual:")
                 print(f"   Posiciones activas: {len(active_positions)}")
                 print(f"   Total abiertas: {total_opened}")
                 print(f"   Total cerradas: {total_closed}")
@@ -578,7 +549,6 @@ async def track_position_lifecycle():
     finally:
         await account.channel.close()
 
-
 asyncio.run(track_position_lifecycle())
 ```
 
@@ -587,7 +557,6 @@ asyncio.run(track_position_lifecycle())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def trade_notifications():
     account = MT5Account(
@@ -607,16 +576,16 @@ async def trade_notifications():
             # Notificar nuevas posiciones
             if event.new_positions:
                 count = len(event.new_positions)
-                print(f"\n[NOTIFICACIÓN] Se han abierto {count} nueva(s) posición(es)")
+                print(f"\n[NOTIFICATION] Se han abierto {count} nueva(s) posición(es)")
 
                 if trade_data.account_info:
                     print(f"   Saldo actual: ${trade_data.account_info.balance:.2f}")
-                    print(f"   Equity actual: ${trade_data.account_info.equity:.2f}")
+                    print(f"   Patrimonio actual: ${trade_data.account_info.equity:.2f}")
 
             # Notificar posiciones cerradas
             if event.disappeared_positions:
                 count = len(event.disappeared_positions)
-                print(f"\n[NOTIFICACIÓN] Se han cerrado {count} posición(es)")
+                print(f"\n[NOTIFICATION] Se han cerrado {count} posición(es)")
 
                 if trade_data.account_info:
                     print(f"   Saldo actual: ${trade_data.account_info.balance:.2f}")
@@ -625,19 +594,18 @@ async def trade_notifications():
             # Notificar órdenes pendientes
             if event.new_orders:
                 count = len(event.new_orders)
-                print(f"\n[NOTIFICACIÓN] Se han creado {count} orden(es) pendiente(s)")
+                print(f"\n[NOTIFICATION] Se han creado {count} orden(es) pendiente(s)")
 
             # Notificar la ejecución de órdenes
             if event.disappeared_orders:
                 count = len(event.disappeared_orders)
-                print(f"\n[NOTIFICACIÓN] Se han ejecutado/cancelado {count} orden(es) pendiente(s)")
+                print(f"\n[NOTIFICATION] Se han ejecutado/cancelado {count} orden(es) pendiente(s)")
 
     except KeyboardInterrupt:
         print("\nDeteniendo las notificaciones...")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(trade_notifications())
 ```
@@ -647,7 +615,6 @@ asyncio.run(trade_notifications())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def collect_trade_statistics(duration_seconds=300):
     account = MT5Account(
@@ -707,7 +674,6 @@ async def collect_trade_statistics(duration_seconds=300):
     finally:
         await account.channel.close()
 
-
 # Recopilar estadísticas durante 5 minutos
 asyncio.run(collect_trade_statistics(300))
 ```
@@ -717,7 +683,6 @@ asyncio.run(collect_trade_statistics(300))
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 class TradeSynchronizer:
     def __init__(self):
@@ -732,32 +697,31 @@ class TradeSynchronizer:
             # Sincronizar posiciones
             for pos in event.new_positions:
                 self.positions[pos.index] = pos
-                print(f"[SINCRONIZACIÓN] Posición añadida #{pos.index}")
+                print(f"[SYNC] Posición añadida #{pos.index}")
 
             for pos in event.disappeared_positions:
                 if pos.index in self.positions:
                     del self.positions[pos.index]
-                    print(f"[SINCRONIZACIÓN] Posición eliminada #{pos.index}")
+                    print(f"[SYNC] Posición eliminada #{pos.index}")
 
             for pos in event.updated_positions:
                 if pos.index in self.positions:
                     # Actualizar los datos de la posición
-                    print(f"[SINCRONIZACIÓN] Posición actualizada #{pos.index}")
+                    print(f"[SYNC] Posición actualizada #{pos.index}")
 
             # Sincronizar órdenes
             for order in event.new_orders:
                 self.orders[order.index] = order
-                print(f"[SINCRONIZACIÓN] Orden añadida #{order.index}")
+                print(f"[SYNC] Orden añadida #{order.index}")
 
             for order in event.disappeared_orders:
                 if order.index in self.orders:
                     del self.orders[order.index]
-                    print(f"[SINCRONIZACIÓN] Orden eliminada #{order.index}")
+                    print(f"[SYNC] Orden eliminada #{order.index}")
 
             # Mostrar el estado actual
-            print(f"\n[ESTADO] Estado local: {len(self.positions)} posiciones, "
+            print(f"\n[STATE] Estado local: {len(self.positions)} posiciones, "
                   f"{len(self.orders)} órdenes\n")
-
 
 async def main():
     account = MT5Account(
@@ -779,7 +743,6 @@ async def main():
     finally:
         await account.channel.close()
 
-
 asyncio.run(main())
 ```
 
@@ -791,4 +754,3 @@ asyncio.run(main())
 - [OnPositionProfit](./on_position_profit.md) - Flujo de actualizaciones del beneficio de las posiciones.
 - [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - Obtener una instantánea de las posiciones actuales.
 - [OrderHistory](../3.%20Positions_Orders/order_history.md) - Obtener las órdenes históricas.
-

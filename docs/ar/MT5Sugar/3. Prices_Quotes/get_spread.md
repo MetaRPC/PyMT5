@@ -81,11 +81,11 @@ MarketInfoService.SymbolInfoTick()
 
 ```python
 spread = await sugar.get_spread("EURUSD")
-spread_نقاط pip = spread * 10000  # Convert to نقاط pip
+spread_pips = spread * 10000  # Convert to pips
 
 print(f"EURUSD الفارق السعري: {spread:.5f}")
-print(f"الفارق السعري (نقاط): {spread_نقاط pip:.1f}")
-# الإخراج: الفارق السعري (نقاط pip): 1.2
+print(f"الفارق السعري (نقاط): {spread_pips:.1f}")
+# الإخراج: الفارق السعري (pips): 1.2
 ```
 
 ---
@@ -93,16 +93,16 @@ print(f"الفارق السعري (نقاط): {spread_نقاط pip:.1f}")
 ### 2) انتظار انخفاض الفارق السعري قبل التداول
 
 ```python
-max_spread_نقاط pip = 2.0
+max_spread_pips = 2.0
 
 spread = await sugar.get_spread("EURUSD")
-spread_نقاط pip = spread * 10000
+spread_pips = spread * 10000
 
-if spread_نقاط pip <= max_spread_نقاط pip:
-    print(f"الفارق السعري مناسب: {spread_نقاط pip:.1f} نقاط pip")
+if spread_pips <= max_spread_pips:
+    print(f"الفارق السعري مناسب: {spread_pips:.1f} pips")
     ticket = await sugar.buy_market("EURUSD", 0.1)
 else:
-    print(f"الفارق السعري مرتفع جدًا: {spread_نقاط pip:.1f} نقاط pip - waiting")
+    print(f"الفارق السعري مرتفع جدًا: {spread_pips:.1f} pips - جارٍ الانتظار")
 ```
 
 ---
@@ -119,7 +119,7 @@ breakeven = ask + spread
 print(f"الدخول (ASK):  {ask:.5f}")
 print(f"الفارق السعري:       {spread:.5f}")
 print(f"التعادل:   {breakeven:.5f}")
-print(f"الحركة المطلوبة:    {spread * 10000:.1f} نقاط pip to profit")
+print(f"الحركة المطلوبة:    {spread * 10000:.1f} pips لتحقيق الربح")
 ```
 
 ---
@@ -152,14 +152,14 @@ spread = await sugar.get_spread("EURUSD")
 ### 1) الخلط بين وحدات السعر ونقاط pip
 
 ```python
-# خطأ:  spread is in وحدات السعر, not نقاط pip
+# خطأ:  spread is in وحدات السعر, not pips
 spread = await sugar.get_spread("EURUSD")
-print(f"الفارق السعري: {spread} نقاط pip")  # Wrong! Shows 0.00012, not 1.2
+print(f"الفارق السعري: {spread} pips")  # Wrong! Shows 0.00012, not 1.2
 
-# صحيح:  convert to نقاط pip
+# صحيح:  convert to pips
 spread = await sugar.get_spread("EURUSD")
-spread_نقاط pip = spread * 10000
-print(f"الفارق السعري: {spread_نقاط pip:.1f} نقاط pip")
+spread_pips = spread * 10000
+print(f"الفارق السعري: {spread_pips:.1f} pips")
 ```
 
 ### 2) عدم احتساب الفارق السعري في حسابات الربح
@@ -168,28 +168,28 @@ print(f"الفارق السعري: {spread_نقاط pip:.1f} نقاط pip")
 # خطأ:  ignoring spread
 entry = await sugar.get_ask("EURUSD")
 current = await sugar.get_bid("EURUSD")
-profit_نقاط pip = (current - entry) * 10000  # Doesn't account for spread!
+profit_pips = (current - entry) * 10000  # Doesn't account for spread!
 
 # صحيح:  spread already factored in
 # عند الشراء بسعر ASK والبيع بسعر BID، تكون تكلفة الفارق محسوبة تلقائيًا
 entry_ask = await sugar.get_ask("EURUSD")
 current_bid = await sugar.get_bid("EURUSD")
-profit_نقاط pip = (current_bid - entry_ask) * 10000  # Includes spread cost
+profit_pips = (current_bid - entry_ask) * 10000  # Includes spread cost
 ```
 
 ---
 
 ## نصائح مفيدة
 
-1. **Varies by time** - يزداد الفارق السعري عندما تنخفض السيولة (news, السوق مفتوح/مغلق)
+1. **يتغير حسب الوقت** — يزداد Spread عندما تنخفض السيولة، مثل أوقات صدور الأخبار أو عند افتتاح السوق وإغلاقه.
 
-2. **Lower is better** - الفارق السعري المعتاد لزوج EURUSD: 0.5-2 نقاط pip
+2. **كلما انخفض كان أفضل** — يتراوح Spread المعتاد لزوج EURUSD بين 0.5 و2 pip.
 
-3. **Hidden cost** - تُدفع تكلفة الفارق السعري عند الدخول والخروج في كل صفقة
+3. **تكلفة غير ظاهرة** — تدفع Spread عند فتح كل صفقة وإغلاقها.
 
-4. **التداول السريع killer** - يجعل الفارق السعري المرتفع التداول قصير الأجل غير مربح
+4. **عائق أمام التداول السريع** — قد يجعل Spread المرتفع التداول قصير الأجل غير مربح.
 
-5. **Use get_price_info()** - Get BID, ASK, and spread in one call
+5. **استخدم `get_price_info()`** — لجلب BID وASK والـSpread في استدعاء واحد
 
 ---
 

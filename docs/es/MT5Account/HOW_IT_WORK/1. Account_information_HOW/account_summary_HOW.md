@@ -54,7 +54,7 @@ async def assess_trading_risk(account: MT5Account) -> str:
 
     print(f"Evaluación del riesgo: {risk}")
     print(f"  Apalancamiento: 1:{leverage}")
-    print(f"  Balance: ${balance:.2f}")
+    print(f"  Saldo: ${balance:.2f}")
     print(f"  Capital: ${equity:.2f}")
 
     return risk
@@ -161,4 +161,3 @@ El código que llama a esta función decide qué hacer después con el resultado
 En este ejemplo, `account_summary()` se utiliza para obtener **una instantánea del estado de la cuenta**.
 
 Una llamada a la API devuelve un conjunto de parámetros relacionados. Después, el análisis y la toma de decisiones se realizan localmente, sin solicitudes adicionales al servidor.
-

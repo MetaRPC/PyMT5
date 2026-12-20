@@ -16,6 +16,7 @@
 async def get_free_margin(self) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -50,6 +51,7 @@ MT5Account.account_info_double(property_id=ACCOUNT_MARGIN_FREE)
 AccountInformationService.AccountInfoDouble(property_id=11)
     ↓ terminal MT5
 ```
+
 
 **Qué ocurre:**
 
@@ -91,6 +93,7 @@ if free_margin < 100:
 ticket = await sugar.buy_market("EURUSD", 0.1)
 ```
 
+
 ### 2) Calcular el tamaño máximo de posición
 
 ```python
@@ -104,6 +107,7 @@ print(f"Lotes máximos:      {max_lots:.2f}")
 # Alternativa recomendada: utilizar calculate_position_size()
 lot_size = await sugar.calculate_position_size("EURUSD", 2.0, 50)
 ```
+
 
 ### 3) Supervisar el estado del margen
 
@@ -122,6 +126,7 @@ print(f"Nivel de margen:   {margin_level:.0f}%")
 if free_margin < 500:
     print("ADVERTENCIA: el margen libre es bajo")
 ```
+
 
 ---
 
@@ -150,6 +155,7 @@ if free_margin >= required_margin:
 can_trade = await sugar.can_open_position("EURUSD", 1.0)
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -166,6 +172,7 @@ if free_margin >= 1000:  # Estimación aproximada
     ticket = await sugar.buy_market("EURUSD", 1.0)
 ```
 
+
 ### 2) Utilizar un valor de margen desactualizado
 
 ```python
@@ -179,6 +186,7 @@ free_margin = await sugar.get_free_margin()
 if free_margin >= 100:
    ticket = await sugar.buy_market("EURUSD", 0.1)
 ```
+
 
 ---
 

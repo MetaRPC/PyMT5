@@ -91,7 +91,7 @@ MarketBookReleaseRequest {
 ## 📚 الشرح
 
 للاطلاع على شرح تفصيلي خطوة بخطوة مع أمثلة، راجع:
-**[MarketBookRelease - How it works](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_release_HOW.md)**
+**[MarketBookRelease - How it works](../HOW_IT_WORK/4.%20Market_Depth%28DOM%29_HOW/market_book_release_HOW.md)**
 
 ---
 
@@ -444,8 +444,8 @@ async def main():
                 buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
                 print(f"  المستويات: {len(dom_data.mql_book_infos)}")
-                print(f"  حجم الشراء: {buy_volume:.2f} لوت")
-                print(f"  حجم البيع: {sell_volume:.2f} لوت")
+                print(f"  حجم الشراء: {buy_volume:.2f} lots")
+                print(f"  حجم البيع: {sell_volume:.2f} lots")
 
             await asyncio.sleep(1)  # توقف قصير بين اللقطات
 
@@ -461,7 +461,7 @@ asyncio.run(main())
 
 * [MarketBookAdd](./market_book_add.md) — الاشتراك في تحديثات DOM
 * [MarketBookGet](./market_book_get.md) — جلب بيانات DOM
-* [الرمزSelect](../2.%20الرمز_Information/symbol_select.md) — إدارة رموز Market Watch
+* [symbol_select](../2.%20Symbol_Information/symbol_select.md) — إدارة رموز Market Watch
 
 
 

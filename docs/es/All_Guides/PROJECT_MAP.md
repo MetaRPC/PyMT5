@@ -18,6 +18,7 @@ PyMT5 se organiza en tres capas desacopladas. Tu código puede empezar en cualqu
 Tu código → MT5Sugar → MT5Service → MT5Account → gRPC → pasarela MetaRPC → terminal MT5
 ```
 
+
 ---
 
 ## 🌳 Árbol del repositorio

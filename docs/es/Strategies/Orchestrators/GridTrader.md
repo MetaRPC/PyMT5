@@ -47,7 +47,7 @@ Construye una cuadrícula de órdenes pendientes separadas por una distancia fij
 
 EURUSD, centro 1.2000, paso de 20 pips, 3 niveles arriba y abajo (hedging):
 
-```text
+```
 1.2060 → BUY_STOP  (TP 1.2080)
 1.2040 → BUY_STOP  (TP 1.2060)
 1.2020 → BUY_STOP  (TP 1.2040)
@@ -57,6 +57,7 @@ EURUSD, centro 1.2000, paso de 20 pips, 3 niveles arriba y abajo (hedging):
 1.1940 → SELL_STOP (TP 1.1920)
 ```
 
+
 Si la compra en 1.2020 se activa y cierra en su TP (1.2040), se vuelve a colocar un `BUY_STOP` en 1.2020.
 
 ## Ejecución
@@ -65,6 +66,7 @@ Si la compra en 1.2020 se activa y cierra en su TP (1.2040), se vuelve a colocar
 cd examples
 python main.py grid          # también: gridtrading o la opción [13] del menú
 ```
+
 
 ## Uso mínimo
 
@@ -90,6 +92,7 @@ async def main():
 
 asyncio.run(main())
 ```
+
 
 ## Métodos de la API utilizados
 

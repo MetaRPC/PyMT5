@@ -115,7 +115,13 @@ El análisis de la cadena se realiza íntegramente en el código de la aplicaci�
 print(f"Jerarquía: {' > '.join(folders)}")
 ```
 
-Este paso no está relacionado con la API. Solo sirve para mostrar visualmente la jerarquía, depurar o presentar los datos en una interfaz.
+Este paso no está relacionado con la API.
+
+Solo sirve para:
+
+* mostrar visualmente la jerarquía;
+* depurar;
+* presentar los datos en una interfaz.
 
 ---
 
@@ -131,7 +137,9 @@ Por ejemplo:
 Forex\\Majors\\EURUSD
 ```
 
-significa que el símbolo `EURUSD` está en el grupo `Majors`, que a su vez está dentro del grupo `Forex`.
+Significa que:
+
+> el símbolo `EURUSD` está en el grupo `Majors`, que a su vez está dentro del grupo `Forex`.
 
 ---
 

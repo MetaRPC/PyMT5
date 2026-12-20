@@ -1,73 +1,73 @@
-# MT5Account - Market Depth - Overview
+# MT5Account - Market Depth - সংক্ষিপ্ত বিবরণ
 
-> Subscribe to, retrieve, and manage Depth of Market (DOM) data: monitor order book, analyze liquidity, track bid/ask levels.
+> Depth of Market (DOM)-এর আপডেটে সাবস্ক্রাইব করুন, DOM ডেটা সংগ্রহ ও পরিচালনা করুন। order book পর্যবেক্ষণ, liquidity বিশ্লেষণ এবং Bid/Ask লেভেল ট্র্যাক করার কাজে এই method-গুলো ব্যবহার করুন।
 
-## 📁 What lives here
+## 📁 এখানে যা রয়েছে
 
-### DOM Operations
+### DOM-সংক্রান্ত কাজ
 
-* **[market_book_add](./market_book_add.md)** - subscribe to DOM updates for a symbol.
-* **[market_book_get](./market_book_get.md)** - retrieve current DOM data.
-* **[market_book_release](./market_book_release.md)** - unsubscribe from DOM updates.
-
----
-
-## 📚 Step-by-step tutorials
-
-**Note:** All DOM operations are async methods. Check individual method pages for detailed examples.
-
-* **[market_book_add](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_add_HOW.md)** - Subscription examples
-* **[market_book_get](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_get_HOW.md)** - DOM analysis patterns
-* **[market_book_release](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_release_HOW.md)** - Resource cleanup examples
+* **[market_book_add](./market_book_add.md)** - কোনো symbol-এর DOM আপডেটে সাবস্ক্রাইব করুন।
+* **[market_book_get](./market_book_get.md)** - বর্তমান DOM ডেটা পান।
+* **[market_book_release](./market_book_release.md)** - DOM আপডেটের সাবস্ক্রিপশন বাতিল করুন।
 
 ---
 
-## 🧭 Plain English
+## 📚 ধাপে ধাপে টিউটোরিয়াল
 
-* **market_book_add** -> **subscribe** to Level 2 market data (order book).
-* **market_book_get** -> **retrieve** current DOM snapshot with bid/ask levels.
-* **market_book_release** -> **unsubscribe** and free resources when done.
+**নোট:** DOM-সংক্রান্ত সব অপারেশন async method। বিস্তারিত উদাহরণের জন্য প্রতিটি method-এর পৃষ্ঠা দেখুন।
 
-> Rule of thumb: **subscribe once** with `market_book_add`, **poll repeatedly** with `market_book_get`, **cleanup** with `market_book_release`.
+* **[market_book_add](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_add_HOW.md)** - সাবস্ক্রিপশনের উদাহরণ
+* **[market_book_get](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_get_HOW.md)** - DOM বিশ্লেষণের pattern
+* **[market_book_release](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_release_HOW.md)** - Resource cleanup-এর উদাহরণ
 
 ---
 
-## Quick choose
+## 🧭 সহজ ভাষায়
 
-| If you need...                                   | Use                   | Returns                    | Key inputs                          |
+* **market_book_add** -> Level 2 মার্কেট ডেটায় (order book) **সাবস্ক্রাইব করুন**।
+* **market_book_get** -> Bid/Ask লেভেলসহ বর্তমান DOM snapshot **পান**।
+* **market_book_release** -> কাজ শেষ হলে **সাবস্ক্রিপশন বাতিল করুন** এবং resource মুক্ত করুন।
+
+> সাধারণ নিয়ম: `market_book_add` দিয়ে **একবার সাবস্ক্রাইব করুন**, `market_book_get` দিয়ে **বারবার ডেটা পান**, `market_book_release` দিয়ে **cleanup করুন**।
+
+---
+
+## দ্রুত method নির্বাচন
+
+| আপনার যা প্রয়োজন... | ব্যবহার করুন | যা ফেরত দেয় | প্রধান ইনপুট |
 | ------------------------------------------------ | --------------------- | -------------------------- | ----------------------------------- |
-| Subscribe to DOM updates                         | `market_book_add`     | MarketBookAddData          | symbol                              |
-| Get current order book snapshot                  | `market_book_get`     | MarketBookGetData          | symbol                              |
-| Unsubscribe from DOM                             | `market_book_release` | MarketBookReleaseData      | symbol                              |
-| Analyze bid/ask liquidity                        | `market_book_get`     | MarketBookGetData          | symbol                              |
-| Monitor order flow                               | `market_book_get`     | MarketBookGetData          | symbol (in loop)                    |
-| Find support/resistance levels                   | `market_book_get`     | MarketBookGetData          | symbol                              |
+| DOM আপডেটে সাবস্ক্রাইব করা | `market_book_add` | MarketBookAddData | symbol |
+| বর্তমান order book snapshot পাওয়া | `market_book_get` | MarketBookGetData | symbol |
+| DOM-এর সাবস্ক্রিপশন বাতিল করা | `market_book_release` | MarketBookReleaseData | symbol |
+| Bid/Ask liquidity বিশ্লেষণ করা | `market_book_get` | MarketBookGetData | symbol |
+| order flow পর্যবেক্ষণ করা | `market_book_get` | MarketBookGetData | symbol (loop-এর মধ্যে) |
+| support/resistance লেভেল খুঁজে পাওয়া | `market_book_get` | MarketBookGetData | symbol |
 
 ---
 
-## ℹ️ Cross-refs & gotchas
+## ℹ️ সংশ্লিষ্ট রেফারেন্স ও সতর্কতা
 
-* **Broker support:** Not all brokers provide DOM data - check with your broker.
-* **Subscription required:** Must call `market_book_add` before `market_book_get`.
-* **Symbol must be selected:** Ensure symbol is in Market Watch before subscribing.
-* **Always release:** Call `market_book_release` when done to free resources.
-* **Empty data:** Returns empty list if no DOM data available or not subscribed.
-* **Async methods:** All DOM operations are async - use `await`.
-* **Automatic reconnection:** All methods have built-in reconnection via `execute_with_reconnect`.
-* **Per-symbol basis:** Subscribe/unsubscribe each symbol separately.
-* **Type enum:** In `MrpcMqlBookInfo`, types 0 and 2 = SELL orders, types 1 and 3 = BUY orders.
-* **Volume fields:** Use `volume_real` (double) instead of `volume` (int64).
-* **Real-time data:** DOM is updated in real-time, call `market_book_get` repeatedly for monitoring.
+* **ব্রোকারের সাপোর্ট:** সব ব্রোকার DOM ডেটা প্রদান করে না - আপনার ব্রোকারের সঙ্গে যাচাই করুন।
+* **সাবস্ক্রিপশন আবশ্যক:** `market_book_get` কল করার আগে অবশ্যই `market_book_add` কল করতে হবে।
+* **সিম্বল অবশ্যই নির্বাচিত থাকতে হবে:** সাবস্ক্রাইব করার আগে নিশ্চিত করুন যে সিম্বলটি Market Watch-এ রয়েছে।
+* **সবসময় সাবস্ক্রিপশন বাতিল করুন:** কাজ শেষ হলে resource মুক্ত করতে `market_book_release` কল করুন।
+* **খালি ডেটা:** DOM ডেটা উপলব্ধ না থাকলে অথবা সাবস্ক্রাইব করা না থাকলে খালি তালিকা ফেরত দেয়।
+* **Async মেথড:** সব DOM অপারেশন async - `await` ব্যবহার করুন।
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব মেথডে `execute_with_reconnect`-এর মাধ্যমে বিল্ট-ইন পুনঃসংযোগের ব্যবস্থা রয়েছে।
+* **প্রতিটি সিম্বলের জন্য আলাদাভাবে:** প্রতিটি সিম্বলের সাবস্ক্রিপশন আলাদাভাবে সক্রিয়/বাতিল করুন।
+* **Type enum:** `MrpcMqlBookInfo`-তে টাইপ 0 এবং 2 = SELL অর্ডার, টাইপ 1 এবং 3 = BUY অর্ডার।
+* **ভলিউমের ফিল্ড:** `volume` (int64)-এর পরিবর্তে `volume_real` (double) ব্যবহার করুন।
+* **Real-time ডেটা:** DOM real-time-এ আপডেট হয়, পর্যবেক্ষণের জন্য বারবার `market_book_get` কল করুন।
 
 ---
 
-## 🟢 Minimal snippets
+## 🟢 সংক্ষিপ্ত কোড উদাহরণ
 
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-# Subscribe to DOM
+# DOM-এ সাবস্ক্রাইব করুন
 async def subscribe_dom():
     account = MT5Account(
         user=12345,
@@ -81,13 +81,13 @@ async def subscribe_dom():
     )
 
     try:
-        # Subscribe to EURUSD DOM
+        # EURUSD DOM-এ সাবস্ক্রাইব করুন
         result = await account.market_book_add("EURUSD")
 
         if result.opened_successfully:
-            print(f"[SUCCESS] Subscribed to EURUSD DOM")
+            print(f"[SUCCESS] EURUSD DOM-এ সাবস্ক্রাইব করা হয়েছে")
         else:
-            print(f"[FAILED] Could not subscribe")
+            print(f"[FAILED] সাবস্ক্রাইব করা যায়নি")
 
     finally:
         await account.channel.close()
@@ -96,7 +96,7 @@ asyncio.run(subscribe_dom())
 ```
 
 ```python
-# Get DOM data
+# DOM ডেটা পান
 async def get_dom():
     account = MT5Account(
         user=12345,
@@ -110,17 +110,17 @@ async def get_dom():
     )
 
     try:
-        # Subscribe first
+        # প্রথমে সাবস্ক্রাইব করুন
         await account.market_book_add("EURUSD")
 
-        # Get DOM snapshot
+        # DOM snapshot পান
         dom_data = await account.market_book_get("EURUSD")
 
-        print(f"[DOM] EURUSD has {len(dom_data.mql_book_infos)} levels")
+        print(f"[DOM] EURUSD-এ {len(dom_data.mql_book_infos)}টি লেভেল রয়েছে")
 
-        for entry in dom_data.mql_book_infos[:5]:  # Show first 5
+        for entry in dom_data.mql_book_infos[:5]:  # প্রথম 5টি দেখান
             entry_type = "SELL" if entry.type in [0, 2] else "BUY"
-            print(f"{entry_type:<6} {entry.price:.5f} Vol: {entry.volume_real:.2f}")
+            print(f"{entry_type:<6} {entry.price:.5f} ভলিউম: {entry.volume_real:.2f}")
 
     finally:
         await account.channel.close()
@@ -129,7 +129,7 @@ asyncio.run(get_dom())
 ```
 
 ```python
-# Unsubscribe from DOM
+# DOM-এর সাবস্ক্রিপশন বাতিল করুন
 async def unsubscribe_dom():
     account = MT5Account(
         user=12345,
@@ -143,18 +143,18 @@ async def unsubscribe_dom():
     )
 
     try:
-        # Subscribe
+        # সাবস্ক্রাইব করুন
         await account.market_book_add("EURUSD")
 
-        # Do analysis...
+        # বিশ্লেষণ করুন...
         dom_data = await account.market_book_get("EURUSD")
-        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} levels")
+        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)}টি লেভেল")
 
-        # Unsubscribe when done
+        # কাজ শেষ হলে সাবস্ক্রিপশন বাতিল করুন
         result = await account.market_book_release("EURUSD")
 
         if result.closed_successfully:
-            print(f"[SUCCESS] DOM released")
+            print(f"[SUCCESS] DOM-এর সাবস্ক্রিপশন বাতিল করা হয়েছে")
 
     finally:
         await account.channel.close()
@@ -163,7 +163,7 @@ asyncio.run(unsubscribe_dom())
 ```
 
 ```python
-# Complete DOM workflow
+# সম্পূর্ণ DOM workflow
 async def dom_workflow():
     account = MT5Account(
         user=12345,
@@ -179,33 +179,33 @@ async def dom_workflow():
     symbol = "EURUSD"
 
     try:
-        # 1. Subscribe to DOM
+        # 1. DOM-এ সাবস্ক্রাইব করুন
         add_result = await account.market_book_add(symbol)
         if not add_result.opened_successfully:
-            print(f"[ERROR] Could not subscribe to {symbol}")
+            print(f"[ERROR] সাবস্ক্রাইব করা যায়নি {symbol}-এ")
             return
 
-        print(f"[1] Subscribed to {symbol} DOM")
+        print(f"[1] সাবস্ক্রাইব করা হয়েছে {symbol} DOM-এ")
 
-        # 2. Monitor DOM for 10 seconds
-        print(f"[2] Monitoring DOM...")
+        # 2. 10 সেকেন্ড ধরে DOM পর্যবেক্ষণ করুন
+        print(f"[2] DOM পর্যবেক্ষণ করা হচ্ছে...")
 
         for i in range(10):
             dom_data = await account.market_book_get(symbol)
 
-            # Calculate liquidity
+            # liquidity গণনা করুন
             sell_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2])
             buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
-            print(f"  [{i+1}/10] Levels: {len(dom_data.mql_book_infos)}, "
+            print(f"  [{i+1}/10] লেভেল: {len(dom_data.mql_book_infos)}, "
                   f"BUY: {buy_volume:.2f}, SELL: {sell_volume:.2f}")
 
             await asyncio.sleep(1)
 
-        # 3. Unsubscribe
+        # 3. সাবস্ক্রিপশন বাতিল করুন
         release_result = await account.market_book_release(symbol)
         if release_result.closed_successfully:
-            print(f"[3] DOM released successfully")
+            print(f"[3] DOM-এর সাবস্ক্রিপশন সফলভাবে বাতিল করা হয়েছে")
 
     finally:
         await account.channel.close()
@@ -214,7 +214,7 @@ asyncio.run(dom_workflow())
 ```
 
 ```python
-# Analyze bid/ask spread
+# Bid/Ask Spread বিশ্লেষণ করুন
 async def analyze_spread():
     account = MT5Account(
         user=12345,
@@ -230,11 +230,11 @@ async def analyze_spread():
     try:
         symbol = "EURUSD"
 
-        # Subscribe and get DOM
+        # সাবস্ক্রাইব করুন এবং DOM ডেটা পান
         await account.market_book_add(symbol)
         dom_data = await account.market_book_get(symbol)
 
-        # Separate buy and sell orders
+        # BUY এবং SELL অর্ডার আলাদা করুন
         sell_orders = [e for e in dom_data.mql_book_infos if e.type in [0, 2]]
         buy_orders = [e for e in dom_data.mql_book_infos if e.type in [1, 3]]
 
@@ -246,11 +246,11 @@ async def analyze_spread():
             spread_pips = spread / 0.0001
 
             print(f"[SPREAD] {symbol}")
-            print(f"  Best Bid: {best_bid.price:.5f}")
-            print(f"  Best Ask: {best_ask.price:.5f}")
+            print(f"  সেরা Bid: {best_bid.price:.5f}")
+            print(f"  সেরা Ask: {best_ask.price:.5f}")
             print(f"  Spread: {spread_pips:.1f} pips")
 
-        # Cleanup
+        # resource মুক্ত করুন
         await account.market_book_release(symbol)
 
     finally:
@@ -260,7 +260,7 @@ asyncio.run(analyze_spread())
 ```
 
 ```python
-# Monitor multiple symbols
+# একাধিক সিম্বল পর্যবেক্ষণ করুন
 async def monitor_multiple_symbols():
     account = MT5Account(
         user=12345,
@@ -276,16 +276,16 @@ async def monitor_multiple_symbols():
     symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
     try:
-        # Subscribe to all symbols
+        # সব সিম্বলে সাবস্ক্রাইব করুন
         for symbol in symbols:
             result = await account.market_book_add(symbol)
             if result.opened_successfully:
                 print(f"[SUBSCRIBED] {symbol}")
 
-        # Monitor all symbols
-        print("\n[MONITORING] DOM for all symbols:")
+        # সব সিম্বল পর্যবেক্ষণ করুন
+        print("\n[MONITORING] সব সিম্বলের DOM:")
 
-        for _ in range(5):  # Monitor for 5 iterations
+        for _ in range(5):  # 5টি iteration ধরে পর্যবেক্ষণ করুন
             print("\n" + "="*50)
 
             for symbol in symbols:
@@ -294,13 +294,13 @@ async def monitor_multiple_symbols():
                 sell_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2])
                 buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
-                print(f"{symbol:<8} Levels: {len(dom_data.mql_book_infos):<4} "
+                print(f"{symbol:<8} লেভেল: {len(dom_data.mql_book_infos):<4} "
                       f"BUY: {buy_volume:>8.2f}  SELL: {sell_volume:>8.2f}")
 
             await asyncio.sleep(2)
 
-        # Unsubscribe from all symbols
-        print("\n[RELEASING] All subscriptions...")
+        # সব সিম্বলের সাবস্ক্রিপশন বাতিল করুন
+        print("\n[RELEASING] সব সাবস্ক্রিপশন বাতিল করা হচ্ছে...")
         for symbol in symbols:
             await account.market_book_release(symbol)
 
@@ -311,12 +311,12 @@ asyncio.run(monitor_multiple_symbols())
 ```
 
 ```python
-# Context manager for automatic cleanup
+# স্বয়ংক্রিয় cleanup-এর জন্য context manager
 from contextlib import asynccontextmanager
 
 @asynccontextmanager
 async def dom_subscription(account, symbol):
-    """Context manager for automatic DOM subscription cleanup"""
+    """DOM সাবস্ক্রিপশনের স্বয়ংক্রিয় cleanup-এর জন্য context manager"""
     try:
         result = await account.market_book_add(symbol)
         if not result.opened_successfully:
@@ -338,10 +338,10 @@ async def main():
     )
 
     try:
-        # DOM is automatically released on exit
+        # বের হওয়ার সময় DOM-এর সাবস্ক্রিপশন স্বয়ংক্রিয়ভাবে বাতিল হয়
         async with dom_subscription(account, "EURUSD"):
             dom_data = await account.market_book_get("EURUSD")
-            print(f"[DOM] {len(dom_data.mql_book_infos)} levels")
+            print(f"[DOM] {len(dom_data.mql_book_infos)}টি লেভেল")
 
     finally:
         await account.channel.close()
@@ -350,7 +350,7 @@ asyncio.run(main())
 ```
 
 ```python
-# Find key liquidity levels
+# গুরুত্বপূর্ণ liquidity লেভেল খুঁজুন
 async def find_key_levels():
     account = MT5Account(
         user=12345,
@@ -369,18 +369,18 @@ async def find_key_levels():
         await account.market_book_add(symbol)
         dom_data = await account.market_book_get(symbol)
 
-        # Find top 5 volume levels
+        # সর্বোচ্চ ভলিউমের 5টি লেভেল খুঁজুন
         sorted_levels = sorted(dom_data.mql_book_infos,
-                             key=lambda x: x.volume_real,
-                             reverse=True)
+                              key=lambda x: x.volume_real,
+                              reverse=True)
 
-        print(f"[KEY LEVELS] {symbol} - Top 5 volume levels:\n")
+        print(f"[KEY LEVELS] {symbol} - সর্বোচ্চ ভলিউমের 5টি লেভেল:\n")
 
         for i, entry in enumerate(sorted_levels[:5], 1):
             entry_type = "SELL" if entry.type in [0, 2] else "BUY"
-            print(f"{i}. {entry_type:<6} {entry.price:.5f} - {entry.volume_real:.2f} lots")
+            print(f"{i}. {entry_type:<6} {entry.price:.5f} - {entry.volume_real:.2f} লট")
 
-        # Cleanup
+        # resource মুক্ত করুন
         await account.market_book_release(symbol)
 
     finally:
@@ -391,8 +391,8 @@ asyncio.run(find_key_levels())
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* **Symbols:** [symbol_select](../2.%20Symbol_Information/symbol_select.md) - add symbol to Market Watch before subscribing
-* **Prices:** [symbol_info_tick](../2.%20Symbol_Information/symbol_info_tick.md) - get current tick prices
-* **Streaming:** [on_symbol_tick](../6.%20Streaming_Methods/on_symbol_tick.md) - real-time tick stream
+* **সিম্বল:** [symbol_select](../2.%20Symbol_Information/symbol_select.md) - সাবস্ক্রাইব করার আগে Market Watch-এ সিম্বল যোগ করুন
+* **মূল্য:** [symbol_info_tick](../2.%20Symbol_Information/symbol_info_tick.md) - বর্তমান tick-এর মূল্য পান
+* **স্ট্রিমিং:** [on_symbol_tick](../6.%20Streaming_Methods/on_symbol_tick.md) - real-time tick স্ট্রিম

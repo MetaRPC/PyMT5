@@ -1,16 +1,16 @@
-# Open SELL Position with SL/TP (`sell_market_with_sltp`)
+# SL/TP-সহ SELL position খুলুন (`sell_market_with_sltp`)
 
-> **Sugar method:** Opens SELL position at market with Stop Loss and Take Profit in one call.
+> **Sugar method:** একটি call-এ Stop Loss ও Take Profit-সহ market price-এ SELL position খোলে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.sell_market_with_sltp(symbol, volume, sl, tp, sl_pips, tp_pips, comment, magic)`
-* **Returns:** Position ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** position-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def sell_market_with_sltp(
@@ -28,54 +28,54 @@ async def sell_market_with_sltp(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Position volume in lots |
-| `sl` | `Optional[float]` | No | `None` | Stop Loss price (absolute price) |
-| `tp` | `Optional[float]` | No | `None` | Take Profit price (absolute price) |
-| `sl_pips` | `Optional[float]` | No | `None` | Stop Loss in pips (alternative to sl) |
-| `tp_pips` | `Optional[float]` | No | `None` | Take Profit in pips (alternative to tp) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ position-এর volume |
+| `sl` | `Optional[float]` | না | `None` | Stop Loss-এর নির্দিষ্ট price |
+| `tp` | `Optional[float]` | না | `None` | Take Profit-এর নির্দিষ্ট price |
+| `sl_pips` | `Optional[float]` | না | `None` | Stop Loss-এর দূরত্ব pips-এ (`sl`-এর বিকল্প) |
+| `tp_pips` | `Optional[float]` | না | `None` | Take Profit-এর দূরত্ব pips-এ (`tp`-এর বিকল্প) |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Position ticket number (unique identifier) |
+| `int` | position-এর ticket number (unique identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order execution fails (returned_code != 10009)
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order execute করতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Opens SELL position at current BID price
-- Sets Stop Loss and Take Profit automatically
-- Supports both absolute prices and pips notation
-- Calculates SL/TP from pips using symbol point value
+- বর্তমান BID price-এ SELL position খোলে
+- Stop Loss ও Take Profit স্বয়ংক্রিয়ভাবে set করে
+- নির্দিষ্ট price এবং pips—দুইভাবেই মান দেওয়া যায়
+- symbol-এর point value ব্যবহার করে pips থেকে SL/TP হিসাব করে
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- SELL: SL above entry, TP below entry
-- Can use absolute prices (sl, tp) OR pips (sl_pips, tp_pips)
-- Pips calculation: SL = bid + (pips × point × 10), TP = bid - (pips × point × 10)
-- Fetches symbol info if pips used
+- SELL: SL entry-এর ওপরে, TP entry-এর নিচে
+- নির্দিষ্ট price (`sl`, `tp`) অথবা pips (`sl_pips`, `tp_pips`)—দুইভাবেই মান দেওয়া যায়
+- pips-এর হিসাব: SL = bid + (pips × point × 10), TP = bid - (pips × point × 10)
+- pips দিলে symbol info সংগ্রহ করে
 - Default slippage: 10 points
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.sell_market_with_sltp()
@@ -93,16 +93,16 @@ TradingHelperService.OrderSend()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar fetches current tick (BID price)
-2. If sl_pips or tp_pips provided, fetches symbol info for point value
-3. Calculates SL/TP prices: SL = bid + (pips × point × 10), TP = bid - (pips × point × 10)
-4. Builds OrderSendRequest with stop_loss and take_profit fields
-5. Sends order through Service → Account → gRPC
-6. Returns ticket number on success
+১. Sugar বর্তমান tick (BID price) সংগ্রহ করে
+২. sl_pips বা tp_pips দিলে point value জানতে symbol info আনে
+৩. SL/TP price হিসাব করে: SL = bid + (pips × point × 10), TP = bid - (pips × point × 10)
+৪. stop_loss ও take_profit field-সহ OrderSendRequest তৈরি করে
+৫. Service → Account → gRPC পথে order পাঠায়
+৬. সফল হলে ticket number ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:903`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -110,26 +110,26 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `sell_market_with_sltp()` when:**
+**`sell_market_with_sltp()` ব্যবহার করুন, যখন:**
 
-- Need risk management from entry (SL/TP required)
-- Want to set SL/TP in pips (easier than calculating prices)
-- Implementing automated strategies with fixed risk/reward
-- Expecting price to fall with defined risk
+- entry থেকেই risk management দরকার (SL/TP আবশ্যক)
+- price হিসাব না করে pips-এ SL/TP set করতে চান
+- নির্দিষ্ট risk/reward-সহ automated strategy তৈরি করছেন
+- নির্দিষ্ট risk রেখে price কমবে বলে আশা করছেন
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Want to add SL/TP later (use `sell_market()` then `modify_position_sltp()`)
-- Need complex order modification logic
-- SL/TP not required initially
+- পরে SL/TP যোগ করতে চাইলে `sell_market()` চালিয়ে `modify_position_sltp()` ব্যবহার করুন
+- order পরিবর্তনের জটিল logic দরকার হলে
+- শুরুতে SL/TP দেওয়া বাধ্যতামূলক নয়
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Using Pips (Recommended)
+### উদাহরণ ১: Using Pips (Recommended)
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -145,7 +145,7 @@ async def sell_with_pips():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open SELL with 50 pips SL and 100 pips TP
+    # 50 pips SL ও 100 pips TP-সহ SELL খুলুন
     ticket = await sugar.sell_market_with_sltp(
         volume=0.1,
         sl_pips=50,   # Stop Loss 50 pips above entry
@@ -153,7 +153,7 @@ async def sell_with_pips():
         comment="1:2 risk/reward"
     )
 
-    print(f"SELL position opened: #{ticket}")
+    print(f"SELL position খোলা হয়েছে: #{ticket}")
     print(f"SL: 50 pips, TP: 100 pips (1:2 R/R)")
 
 # Output:
@@ -161,7 +161,7 @@ async def sell_with_pips():
 # SL: 50 pips, TP: 100 pips (1:2 R/R)
 ```
 
-### Example 2: Using Absolute Prices
+### উদাহরণ ২: Using Absolute Prices
 
 ```python
 async def sell_with_prices():
@@ -175,10 +175,10 @@ async def sell_with_prices():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Get current price
+    # বর্তমান price নিন
     bid = await sugar.get_bid()  # 1.0850
 
-    # Open SELL with specific SL/TP prices
+    # নির্দিষ্ট SL/TP price-সহ SELL position খুলুন
     ticket = await sugar.sell_market_with_sltp(
         volume=0.1,
         sl=1.0900,  # Stop Loss at 1.0900 (above entry)
@@ -186,11 +186,11 @@ async def sell_with_prices():
         comment="Resistance/Support levels"
     )
 
-    print(f"SELL at {bid}")
+    print(f"{bid} দামে SELL")
     print(f"SL: 1.0900, TP: 1.0750")
 ```
 
-### Example 3: Downtrend Strategy
+### উদাহরণ ৩: Downtrend Strategy
 
 ```python
 async def downtrend_trade():
@@ -204,10 +204,10 @@ async def downtrend_trade():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Check if in downtrend (simplified)
+    # downtrend চলছে কি না দেখুন (সরলীকৃত উদাহরণ)
     bid = await sugar.get_bid()
 
-    # Open SELL expecting continuation
+    # downtrend চলবে ধরে SELL position খুলুন
     ticket = await sugar.sell_market_with_sltp(
         volume=0.1,
         sl_pips=40,   # Tight stop
@@ -216,30 +216,30 @@ async def downtrend_trade():
     )
 
     print(f"SELL position: #{ticket}")
-    print(f"Risk/Reward: 1:3")
+    print(f"ঝুঁকি/মুনাফার অনুপাত: 1:3")
 
-    # Monitor position
+    # position পর্যবেক্ষণ করুন
     floating_profit = await sugar.get_floating_profit()
-    print(f"Current P&L: ${floating_profit:.2f}")
+    print(f"বর্তমান P&L: ${floating_profit:.2f}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Wrong SL/TP direction for SELL**
+**সাধারণ ভুল ১: SELL-এর জন্য SL/TP-এর দিক উল্টো রাখা
 ```python
-# ERROR: SL below entry, TP above entry (backwards!)
+# ERROR: SL entry-এর নিচে আর TP ওপরে (দিক উল্টো!)
 bid = await sugar.get_bid()  # 1.0850
 
 ticket = await sugar.sell_market_with_sltp(
     sl=1.0800,  # WRONG: SL below entry
     tp=1.0900   # WRONG: TP above entry
 )
-# Order will likely fail or trigger immediately
+# order ব্যর্থ হতে পারে অথবা সঙ্গে সঙ্গে কার্যকর হতে পারে
 ```
 
-**Solution:** Remember SELL: SL above, TP below
+**সমাধান:** মনে রাখুন, SELL হলে SL entry-এর ওপরে এবং TP নিচে দিন
 ```python
 bid = await sugar.get_bid()  # 1.0850
 
@@ -249,61 +249,61 @@ ticket = await sugar.sell_market_with_sltp(
 )
 ```
 
-**Pitfall 2: Confusing BUY and SELL SL/TP logic**
+**সাধারণ ভুল ২: BUY ও SELL-এর SL/TP logic গুলিয়ে ফেলা
 ```python
-# BUY: SL below, TP above
+# BUY: SL নিচে, TP ওপরে
 buy_ticket = await sugar.buy_market_with_sltp(
     sl_pips=50,  # 50 pips BELOW entry
     tp_pips=100  # 100 pips ABOVE entry
 )
 
-# SELL: SL above, TP below (opposite!)
+# SELL: SL ওপরে, TP নিচে (বিপরীত দিক!)
 sell_ticket = await sugar.sell_market_with_sltp(
     sl_pips=50,  # 50 pips ABOVE entry
     tp_pips=100  # 100 pips BELOW entry
 )
 ```
 
-**Pitfall 3: Using same absolute prices for multiple trades**
+**সাধারণ ভুল ৩: একাধিক trade-এ একই নির্দিষ্ট price ব্যবহার করা
 ```python
-# ERROR: Market moved, old SL/TP prices invalid
+# ERROR: market price বদলে যাওয়ায় আগের SL/TP price আর বৈধ নেই
 first_bid = await sugar.get_bid()  # 1.0850
 ticket1 = await sugar.sell_market_with_sltp(
     sl=1.0900,
     tp=1.0750
 )
 
-# 1 hour later, price at 1.0800
+# এক ঘণ্টা পরে price 1.0800-এ
 ticket2 = await sugar.sell_market_with_sltp(
     sl=1.0900,  # Still valid but very far (100 pips!)
     tp=1.0750   # Already hit! Order fails
 )
 ```
 
-**Solution:** Use pips for consistent behavior
+**সমাধান:** একই নিয়মে দূরত্ব রাখতে pips ব্যবহার করুন
 ```python
-# Works regardless of current price
+# বর্তমান price যাই হোক, এটি কাজ করবে
 ticket1 = await sugar.sell_market_with_sltp(sl_pips=50, tp_pips=100)
 
-# Later, still works correctly
+# পরেও সঠিকভাবে কাজ করবে
 ticket2 = await sugar.sell_market_with_sltp(sl_pips=50, tp_pips=100)
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Trailing SELL with improving entry**
+**পরামর্শ ১: entry আরও ভালো হলে SELL position-এ trailing করুন
 ```python
-# If price moving down, wait for better entry
+# price কমতে থাকলে আরও ভালো entry-এর জন্য অপেক্ষা করুন
 initial_bid = await sugar.get_bid()  # 1.0850
 
-# Wait 60 seconds
+# ৬০ সেকেন্ড অপেক্ষা করুন
 await asyncio.sleep(60)
 
 new_bid = await sugar.get_bid()  # 1.0840
 
-# Better entry (price dropped)
+# আরও ভালো entry (price কমেছে)
 if new_bid < initial_bid:
     ticket = await sugar.sell_market_with_sltp(
         volume=0.1,
@@ -313,13 +313,13 @@ if new_bid < initial_bid:
     )
 ```
 
-**Tip 2: Combine with resistance levels**
+**পরামর্শ ২: Combine with resistance levels**
 ```python
-# Sell at resistance with SL above resistance
+# resistance-এ sell করুন, SL রাখুন resistance-এর ওপরে
 resistance = 1.0900
 bid = await sugar.get_bid()
 
-# Only trade if near resistance
+# resistance-এর কাছাকাছি থাকলেই trade করুন
 if abs(bid - resistance) < 0.0010:  # Within 10 pips
     ticket = await sugar.sell_market_with_sltp(
         volume=0.1,
@@ -329,9 +329,9 @@ if abs(bid - resistance) < 0.0010:  # Within 10 pips
     )
 ```
 
-**Tip 3: Scale in with multiple positions**
+**পরামর্শ ৩: একাধিক position দিয়ে ধাপে ধাপে যোগ করুন
 ```python
-# Open multiple SELL positions with different TP levels
+# আলাদা TP level-সহ একাধিক SELL position খুলুন
 base_sl_pips = 50
 
 tickets = []
@@ -346,14 +346,14 @@ for i in range(3):
     )
     tickets.append(ticket)
 
-print(f"Opened {len(tickets)} scaled positions")
+print(f"ধাপে ধাপে মোট {len(tickets)}টি position খোলা হয়েছে")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [buy_market_with_sltp](buy_market_with_sltp.md) - Open BUY with SL/TP
-- [sell_limit_with_sltp](sell_limit_with_sltp.md) - SELL LIMIT with SL/TP
-- [sell_market](../4.%20Simple_Trading/sell_market.md) - Open SELL without SL/TP
-- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) - Modify SL/TP after opening
+- [buy_market_with_sltp](buy_market_with_sltp.md) - SL/TP-সহ BUY খুলুন
+- [sell_limit_with_sltp](sell_limit_with_sltp.md) — SL/TP-সহ SELL LIMIT
+- [sell_market](../4.%20Simple_Trading/sell_market.md) — SL/TP ছাড়া SELL position খুলুন
+- [modify_position_sltp](../6.%20Position_Management/modify_position_sltp.md) — position খোলার পর SL/TP পরিবর্তন করুন

@@ -6,7 +6,11 @@
 
 Este ejemplo muestra cómo utilizar el método de bajo nivel `order_close()` para **cerrar realmente una posición de trading que ya está abierta**.
 
-A diferencia de los métodos de cálculo y validación, `order_close()` inicia una **operación de trading real** que modifica el estado de la cuenta, cierra la posición y fija el resultado financiero.
+A diferencia de los métodos de cálculo y validación, `order_close()` inicia una **operación de trading real** que:
+
+* cambia el estado de la cuenta;
+* cierra la posición;
+* fija el resultado financiero.
 
 El método se utiliza cuando ya existe una posición y se conoce su `ticket`.
 
@@ -43,9 +47,9 @@ request = OrderCloseRequest(
 result = await account.order_close(request)
 
 if result.returned_code == 10009:
-    print("[ÉXITO] Posición cerrada")
+    print("[SUCCESS] Posición cerrada")
 else:
-    print(f"[ERROR] Código: {result.returned_code}")
+    print(f"[FAILED] Código: {result.returned_code}")
     print(f"Descripción: {result.returned_code_description}")
 ```
 
@@ -61,7 +65,11 @@ else:
 ticket=123456
 ```
 
-El ticket identifica la posición de forma única. El método no la busca automáticamente ni comprueba de antemano que exista; el usuario debe asegurarse de que el ticket sea correcto.
+El ticket identifica la posición de forma única. El método:
+
+* no busca la posición automáticamente;
+* no comprueba de antemano que exista;
+* deja al usuario la responsabilidad de verificar que el ticket sea correcto.
 
 Si el ticket no es válido, el servidor devolverá un error.
 
@@ -73,7 +81,11 @@ Si el ticket no es válido, el servidor devolverá un error.
 volume=0
 ```
 
-Este parámetro significa que se debe cerrar **toda la posición**. El servidor determina el volumen actual por sí mismo, por lo que no es necesario conocer su tamaño.
+Este parámetro significa que se debe cerrar **toda la posición**:
+
+* `0` significa cerrar la posición completa;
+* el servidor determina por sí mismo el volumen actual;
+* no es necesario conocer el tamaño real.
 
 Si se especifica `volume > 0`, se realiza un cierre parcial.
 
@@ -85,7 +97,11 @@ Si se especifica `volume > 0`, se realiza un cierre parcial.
 slippage=20
 ```
 
-Este parámetro establece la desviación máxima de precio aceptable, protege frente a una ejecución desfavorable y actúa como restricción de trading, no como lógica de la API.
+Este parámetro define:
+
+* la desviación máxima de precio aceptable;
+* la protección frente a una ejecución desfavorable;
+* una restricción de trading, no lógica de la API.
 
 Si el precio se mueve más allá del límite aceptable, el cierre puede ser rechazado.
 
@@ -97,7 +113,11 @@ Si el precio se mueve más allá del límite aceptable, el cierre puede ser rech
 result = await account.order_close(request)
 ```
 
-En esta etapa se envía una instrucción de trading al servidor y se intenta cerrar la posición al precio de mercado. El estado de la cuenta puede cambiar.
+En esta etapa:
+
+* se envía una instrucción de trading al servidor;
+* se intenta cerrar la posición al precio de mercado;
+* el estado de la cuenta puede cambiar.
 
 Es una operación que afecta al resultado de trading.
 
@@ -114,15 +134,29 @@ El código de retorno indica el resultado:
 * `10009`: ejecución correcta;
 * cualquier otro valor: rechazo.
 
-También se devuelve una descripción textual del motivo del rechazo. Comprobar el resultado es obligatorio para utilizar correctamente el método.
+También se devuelve una descripción textual del motivo del rechazo.
+
+Comprobar el resultado es obligatorio para utilizar correctamente el método.
 
 ---
 
 ## Responsabilidad del método de bajo nivel
 
-**`order_close()`** envía al servidor la instrucción de cierre de la posición, intenta ejecutarla y devuelve el resultado técnico.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación elige la posición que se va a cerrar, determina el volumen y el deslizamiento aceptable, analiza el resultado y toma las decisiones posteriores.
+**`order_close()`**:
+
+* envía al servidor la instrucción de cierre de la posición;
+* intenta ejecutarla;
+* devuelve el resultado técnico.
+
+**Código de la aplicación:**
+
+* elige la posición que se va a cerrar;
+* determina el volumen de cierre;
+* establece el deslizamiento aceptable;
+* analiza el resultado;
+* toma las decisiones posteriores.
 
 ---
 

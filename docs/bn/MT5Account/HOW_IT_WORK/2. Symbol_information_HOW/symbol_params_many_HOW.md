@@ -1,16 +1,16 @@
-## symbol_params_many — How it works
+## symbol_params_many — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `symbol_params_many()` to retrieve **parameters for all symbols** using pagination loading.
+এই উদাহরণে pagination ব্যবহার করে **সব symbol-এর parameter** আনতে low-level asynchronous method `symbol_params_many()` কীভাবে ব্যবহার করতে হয়, তা দেখানো হয়েছে।
 
-The `symbol_params_many()` method is designed for batch retrieval of information for multiple symbols at once. Since the number of symbols can be large, the API uses **pagination**.
+একসঙ্গে একাধিক symbol-এর তথ্য batch আনার জন্য `symbol_params_many()` তৈরি করা হয়েছে। symbol-এর সংখ্যা অনেক হতে পারে বলে API-তে **pagination** ব্যবহার হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_params_many(
@@ -20,16 +20,16 @@ async def symbol_params_many(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* Request parameters are passed through a `SymbolParamsManyRequest` object
-* Pagination settings are specified in the request
-* The method returns one page of data per call
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* request parameter `SymbolParamsManyRequest` object-এর মাধ্যমে পাঠানো হয়।
+* request-এ pagination-এর setting নির্দিষ্ট করা হয়।
+* প্রতিটি call-এ method-টি data-র একটি page ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Iterating through all pages
+## 🧩 কোডের উদাহরণ — সব page ধরে এগোনো
 
 ```python
 async def get_all_symbols(account):
@@ -45,7 +45,7 @@ async def get_all_symbols(account):
         data = await account.symbol_params_many(request)
 
         all_symbols.extend(data.symbol_infos)
-        print(f"Page {page_number}: Retrieved {len(data.symbol_infos)} symbols")
+        print(f"page {page_number}: {len(data.symbol_infos)}টি symbol পাওয়া গেছে")
 
         if len(all_symbols) >= data.symbols_total:
             break
@@ -55,33 +55,33 @@ async def get_all_symbols(account):
 
         page_number += 1
 
-    print(f"Total symbols retrieved: {len(all_symbols)}")
+    print(f"মোট {len(all_symbols)}টি symbol পাওয়া গেছে")
     return all_symbols
 ```
 
-In this example, the `symbol_params_many()` method is used inside a loop to sequentially retrieve all pages.
+এই উদাহরণে loop-এর ভেতরে `symbol_params_many()` ব্যবহার করে সব page একে একে আনা হয়।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Initializing Pagination Parameters
+### 1️⃣ Pagination parameter নির্ধারণ
 
 ```python
 page_number = 0
 items_per_page = 100
 ```
 
-* `page_number` specifies the page number (numbering starts from `0`)
-* `items_per_page` determines the maximum number of symbols per page
+* `page_number` page number নির্দিষ্ট করে (গণনা `0` থেকে শুরু)।
+* `items_per_page` প্রতি page-এ সর্বোচ্চ কতটি symbol থাকবে তা নির্ধারণ করে।
 
-The page size is chosen by the user based on the balance between speed and data volume.
+গতি ও data-র পরিমাণের ভারসাম্য দেখে user page size বেছে নেন।
 
 ---
 
-### 2️⃣ Forming the Request
+### 2️⃣ Request তৈরি
 
 ```python
 request = account_helper_pb2.SymbolParamsManyRequest()
@@ -89,54 +89,54 @@ request.page_number = page_number
 request.items_per_page = items_per_page
 ```
 
-At each step of the loop:
+loop-এর প্রতিটি ধাপে:
 
-* a new request object is created
-* current page parameters are set in it
+* নতুন request object তৈরি হয়;
+* তাতে বর্তমান page-এর parameter বসানো হয়।
 
-The method does not store pagination state — all page management is on the user code side.
+method-টি pagination state সংরক্ষণ করে না—page পরিচালনার সব কাজ user code-এ হয়।
 
 ---
 
-### 3️⃣ Retrieving One Page of Data
+### 3️⃣ এক page data আনা
 
 ```python
 data = await account.symbol_params_many(request)
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous call is performed
-* the server returns one page of symbols
-* the response contains:
+* একটি asynchronous call করা হয়;
+* server symbol-এর একটি page ফেরত দেয়;
+* response-এ থাকে:
 
-  * list of symbol parameters for the current page
-  * total number of symbols (`symbols_total`)
+    * বর্তমান page-এর symbol parameter-এর list;
+    * মোট symbol-এর সংখ্যা (`symbols_total`)।
 
 ---
 
-### 4️⃣ Accumulating Results
+### 4️⃣ ফল একত্র করা
 
 ```python
 all_symbols.extend(data.symbol_infos)
 ```
 
-The retrieved data is added to the overall list.
+পাওয়া data মূল list-এ যোগ করা হয়।
 
-The API does not aggregate pages automatically — this is done manually in user code.
+API page-গুলো স্বয়ংক্রিয়ভাবে একত্র করে না—user code-এ হাতে এই কাজ করতে হয়।
 
 ---
 
-### 5️⃣ Loop Exit Conditions
+### 5️⃣ Loop থামার শর্ত
 
 ```python
 if len(all_symbols) >= data.symbols_total:
     break
 ```
 
-The loop terminates when:
+নিচের শর্ত পূরণ হলে loop থামে:
 
-* the number of collected symbols reaches the total count
+* সংগ্রহ করা symbol-এর সংখ্যা মোট সংখ্যায় পৌঁছালে।
 
 ---
 
@@ -145,47 +145,47 @@ if len(data.symbol_infos) == 0:
     break
 ```
 
-Additional safety check:
+অতিরিক্ত safety check:
 
-* if the server returned an empty page
-* further requests make no sense
+* server খালি page ফেরত দিলে;
+* এরপর আর request পাঠানোর প্রয়োজন নেই।
 
 ---
 
-### 6️⃣ Moving to Next Page
+### 6️⃣ পরের page-এ যাওয়া
 
 ```python
 page_number += 1
 ```
 
-After processing the current page, the number is incremented and the loop continues.
+বর্তমান page process করার পর page number বাড়ানো হয়, তারপর loop চলতে থাকে।
 
 ---
 
-## The Role of Low-Level Method
+## Low-level method-এর ভূমিকা
 
-Clear boundary of responsibility:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-**`symbol_params_many()`**:
+**`symbol_params_many()`-এর কাজ:**
 
-* returns one page of symbol parameters
-* reports the total number of symbols
-* does not manage pagination
-* does not aggregate data
+* symbol parameter-এর একটি page ফেরত দেওয়া;
+* মোট symbol-এর সংখ্যা জানানো;
+* pagination পরিচালনা না করা;
+* data একত্র না করা।
 
-**`get_all_symbols()`**:
+**`get_all_symbols()`-এর কাজ:**
 
-* manages page numbers
-* accumulates results
-* determines termination conditions
-* forms the final list
+* page number পরিচালনা করা;
+* ফল একত্র করা;
+* loop থামার শর্ত নির্ধারণ করা;
+* চূড়ান্ত list তৈরি করা।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-This example demonstrates the standard pattern of working with paginated low-level methods:
+এই উদাহরণে pagination-সহ low-level method ব্যবহারের প্রচলিত ধাপ দেখানো হয়েছে:
 
-> **request page → process data → check conditions → request next page**
+> **page-এর request → data process → শর্ত পরীক্ষা → পরের page-এর request**
 
-The `symbol_params_many()` method provides access to data by pages, while all iteration and aggregation logic is implemented on the user code side.
+`symbol_params_many()` page অনুযায়ী data দেয়; iteration ও data একত্র করার সব logic user code-এ থাকে।

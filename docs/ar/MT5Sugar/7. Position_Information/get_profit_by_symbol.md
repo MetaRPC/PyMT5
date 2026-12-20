@@ -1,10 +1,10 @@
-# جلب الربح حسب الرمز (`get_ربح_by_symbol`)
+# جلب الربح حسب الرمز (`get_profit_by_symbol`)
 
 > **طريقة Sugar:** تعيد إجمالي الربح أو الخسارة غير المحققة لرمز محدد.
 
 **معلومات API:**
 
-* **الطريقة:** `sugar.get_ربح_by_symbol(symbol)`
+* **الطريقة:** `sugar.get_profit_by_symbol(symbol)`
 * **القيمة المعادة:** إجمالي الربح والخسارة العائمين للرمز بصيغة float
 * **الطبقة:** HIGH (MT5Sugar)
 
@@ -78,7 +78,7 @@ MT5Service.get_opened_orders(sort_mode=0)
 
 ## متى تستخدمها
 
-**استخدم `get_ربح_by_symbol()` في الحالات التالية:**
+**استخدم `get_profit_by_symbol()` في الحالات التالية:**
 
 - تريد مراقبة أداء رمز محدد
 - تريد إدارة المخاطر حسب الرمز
@@ -87,7 +87,7 @@ MT5Service.get_opened_orders(sort_mode=0)
 
 **لا تستخدمها في الحالات التالية:**
 
-- تحتاج إلى إجمالي الربح لجميع الرموز (استخدم `get_total_ربح()`)
+- تحتاج إلى إجمالي الربح لجميع الرموز (استخدم `get_total_profit()`)
 - تحتاج إلى ربح مركز محدد (استخدم position.ربح)
 - تحتاج إلى الربح المحقق (استخدم طرق السجل)
 
@@ -286,7 +286,7 @@ async def symbol_exposure(sugar, symbol):
 # طريقة الاستخدام
 exposure = await symbol_exposure(sugar, "EURUSD")
 print(f"{exposure['symbol']}: عدد المراكز {exposure['count']}، "
-      f"حجمها {exposure['volume']} لوت، ${exposure['ربح']:.2f}")
+      f"حجمها {exposure['volume']} lots، ${exposure['ربح']:.2f}")
 ```
 
 **النصيحة 3: أغلق مراكز الرمز إذا كانت خاسرة**
@@ -308,7 +308,7 @@ async def close_losing_symbols(sugar, max_loss=-20.0):
 
 ## 📚 انظر أيضًا
 
-- [get_total_ربح](get_total_ربح.md) - إجمالي الربح لجميع الرموز
+- [get_total_profit](get_total_profit.md) - إجمالي الربح لجميع الرموز
 - [get_positions_by_symbol](get_positions_by_symbol.md) - جلب مراكز الرمز
 - [count_open_positions](count_open_positions.md) - حساب عدد المراكز حسب الرمز
 - [close_all_positions](../6.%20Position_Management/close_all_positions.md) - إغلاق جميع مراكز الرمز

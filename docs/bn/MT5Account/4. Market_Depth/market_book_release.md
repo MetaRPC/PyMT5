@@ -1,19 +1,19 @@
-# Unsubscribe from Market Depth
+# Market Depth-এর সাবস্ক্রিপশন বাতিল করা
 
-> **Request:** Unsubscribe from Depth of Market (order book) updates for a symbol.
+> **Request:** একটি সিম্বলের Depth of Market (order book) আপডেটের সাবস্ক্রিপশন বাতিল করা।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Python API:** `MT5Account.market_book_release(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
-* **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `MarketBookRelease` (defined in `mt5-term-api-market-info.proto`)
-* **Enums in this method:** 0 enums (simple boolean result)
+* **Python API:** `MT5Account.market_book_release(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
+* **gRPC সার্ভিস:** `mt5_term_api.MarketInfo`
+* **Proto ডেফিনিশন:** `MarketBookRelease` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
+* **এই মেথডের enum:** 0টি enum (সাধারণ boolean ফলাফল)
 
 ### RPC
 
-* **Service:** `mt5_term_api.MarketInfo`
-* **Method:** `MarketBookRelease(MarketBookReleaseRequest) -> MarketBookReleaseReply`
-* **Low-level client (generated):** `MarketInfoStub.MarketBookRelease(request, metadata)`
+* **সার্ভিস:** `mt5_term_api.MarketInfo`
+* **মেথড:** `MarketBookRelease(MarketBookReleaseRequest) -> MarketBookReleaseReply`
+* **নিম্ন-স্তরের ক্লায়েন্ট (জেনারেট করা):** `MarketInfoStub.MarketBookRelease(request, metadata)`
 
 ```python
 from MetaRpcMT5 import MT5Account
@@ -28,88 +28,89 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ) -> market_info_pb2.MarketBookReleaseData:
         """
-        Closes the Depth of Market (DOM) for a symbol and unsubscribes from updates.
+        একটি সিম্বলের Depth of Market (DOM) বন্ধ করে এবং আপডেটের সাবস্ক্রিপশন বাতিল করে।
 
-        Returns:
-            MarketBookReleaseData: Unsubscription result.
+        ফেরত দেয়:
+            MarketBookReleaseData: সাবস্ক্রিপশন বাতিলের ফলাফল।
         """
 ```
 
-**Request message:**
+**Request মেসেজ:**
 
 ```protobuf
 MarketBookReleaseRequest {
-  string symbol = 1;  // Symbol name
+  string symbol = 1;  // সিম্বলের নাম
 }
 ```
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter            | Type                           | Description                                   |
+| প্যারামিটার | টাইপ | বিবরণ |
 | -------------------- | ------------------------------ | --------------------------------------------- |
-| `symbol`             | `str`                          | Symbol name (e.g., "EURUSD")                  |
-| `deadline`           | `Optional[datetime]`           | Deadline for the operation (optional)         |
-| `cancellation_event` | `Optional[asyncio.Event]`      | Event to cancel the request (optional)        |
+| `symbol` | `str` | সিম্বলের নাম (যেমন, "EURUSD") |
+| `deadline` | `Optional[datetime]` | অপারেশনের সময়সীমা (ঐচ্ছিক) |
+| `cancellation_event` | `Optional[asyncio.Event]` | request বাতিল করার জন্য ইভেন্ট (ঐচ্ছিক) |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-Returns `MarketBookReleaseData` object.
+`MarketBookReleaseData` অবজেক্ট ফেরত দেয়।
 
-**MarketBookReleaseData fields:**
+**MarketBookReleaseData-এর ফিল্ডসমূহ:**
 
-| Field                  | Type   | Description                          |
+| ফিল্ড | টাইপ | বিবরণ |
 | ---------------------- | ------ | ------------------------------------ |
-| `closed_successfully`  | `bool` | True if unsubscription was successful|
+| `closed_successfully` | `bool` | সাবস্ক্রিপশন সফলভাবে বাতিল হলে True |
 
 ---
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Unsubscribes from Level 2 market data (order book) for a symbol.
-* **Why you need it.** Clean up resources and stop receiving DOM updates when no longer needed.
-* **Best practice.** Always call when done monitoring DOM to free resources.
-
----
-
-## 🎯 Purpose
-
-Use it to:
-
-* Unsubscribe from DOM updates
-* Free system resources
-* Clean up after DOM analysis
-* Stop market depth monitoring
-* Manage subscription lifecycle
-* Reduce bandwidth usage
+* **এটি কী।** একটি সিম্বলের Level 2 মার্কেট ডেটার (order book) সাবস্ক্রিপশন বাতিল করে।
+* **কেন এটি প্রয়োজন।** আর প্রয়োজন না হলে resource মুক্ত করতে এবং DOM আপডেট গ্রহণ বন্ধ করতে।
+* **সর্বোত্তম অনুশীলন।** resource মুক্ত করার জন্য DOM পর্যবেক্ষণ শেষ হলে সবসময় এটি কল করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**[MarketBookRelease - How it works](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_release_HOW.md)**
+এটি ব্যবহার করুন:
 
----
-
-## 🧩 Notes & Tips
-
-* **Automatic reconnection:** All `MT5Account` methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Resource cleanup:** Always call this when done with DOM monitoring.
-* **No error if not subscribed:** Safe to call even if not currently subscribed.
-* **Per-symbol basis:** Each symbol must be released separately.
-* **Paired with add:** Every `market_book_add` should have a matching `market_book_release`.
-* **Session cleanup:** Subscriptions persist until explicitly released or session ends.
-* **Check success:** Always verify `closed_successfully == True`.
+* DOM আপডেটের সাবস্ক্রিপশন বাতিল করতে
+* সিস্টেমের resource মুক্ত করতে
+* DOM বিশ্লেষণের পরে resource পরিষ্কার করতে
+* Market Depth পর্যবেক্ষণ বন্ধ করতে
+* সাবস্ক্রিপশনের lifecycle পরিচালনা করতে
+* bandwidth-এর ব্যবহার কমাতে
 
 ---
 
-## 🔗 Usage Examples
+## 📚 টিউটোরিয়াল
 
-### 1) Basic unsubscribe
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**[MarketBookRelease - এটি কীভাবে কাজ করে](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_release_HOW.md)**
+
+---
+
+## 🧩 নোট ও পরামর্শ
+
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` মেথডে সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+* **Resource cleanup:** DOM পর্যবেক্ষণ শেষ হলে সবসময় এটি কল করুন।
+* **সাবস্ক্রিপশন না থাকলে কোনো error হয় না:** বর্তমানে সাবস্ক্রাইব করা না থাকলেও নিরাপদে কল করা যায়।
+* **প্রতিটি সিম্বলের জন্য আলাদাভাবে:** প্রতিটি সিম্বলের সাবস্ক্রিপশন আলাদাভাবে বাতিল করতে হবে।
+* **add-এর সঙ্গে জোড়ায় ব্যবহার:** প্রতিটি `market_book_add`-এর জন্য একটি সংশ্লিষ্ট `market_book_release` থাকা উচিত।
+* **Session cleanup:** স্পষ্টভাবে বাতিল করা না হলে অথবা সেশন শেষ না হওয়া পর্যন্ত সাবস্ক্রিপশন সক্রিয় থাকে।
+* **সফলতা পরীক্ষা করুন:** সবসময় `closed_successfully == True` যাচাই করুন।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) সাধারণ সাবস্ক্রিপশন বাতিল
 
 ```python
 import asyncio
@@ -130,19 +131,19 @@ async def unsubscribe_dom():
     try:
         symbol = "EURUSD"
 
-        # Subscribe to DOM
+        # DOM-এ সাবস্ক্রাইব করুন
         add_result = await account.market_book_add(symbol)
         if add_result.opened_successfully:
             print(f"[SUBSCRIBED] {symbol} DOM")
 
-        # Do some analysis...
+        # কিছু বিশ্লেষণ করুন...
         dom_data = await account.market_book_get(symbol)
-        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} DOM levels")
+        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)}টি DOM লেভেল")
 
-        # Unsubscribe when done
+        # কাজ শেষ হলে সাবস্ক্রিপশন বাতিল করুন
         release_result = await account.market_book_release(symbol)
         if release_result.closed_successfully:
-            print(f"[UNSUBSCRIBED] {symbol} DOM released")
+            print(f"[UNSUBSCRIBED] {symbol} DOM-এর সাবস্ক্রিপশন বাতিল করা হয়েছে")
 
     finally:
         await account.channel.close()
@@ -150,7 +151,7 @@ async def unsubscribe_dom():
 asyncio.run(unsubscribe_dom())
 ```
 
-### 2) Context manager pattern
+### 2) Context manager ব্যবহারের ধরন
 
 ```python
 import asyncio
@@ -159,9 +160,9 @@ from contextlib import asynccontextmanager
 
 @asynccontextmanager
 async def dom_subscription(account, symbol):
-    """Context manager for automatic DOM subscription cleanup"""
+    """DOM সাবস্ক্রিপশনের স্বয়ংক্রিয় cleanup-এর জন্য context manager"""
     try:
-        # Subscribe
+        # সাবস্ক্রাইব করুন
         result = await account.market_book_add(symbol)
         if not result.opened_successfully:
             raise Exception(f"Failed to subscribe to {symbol} DOM")
@@ -169,7 +170,7 @@ async def dom_subscription(account, symbol):
         print(f"[SUBSCRIBED] {symbol} DOM")
         yield
     finally:
-        # Always release on exit
+        # বের হওয়ার সময় সবসময় সাবস্ক্রিপশন বাতিল করুন
         await account.market_book_release(symbol)
         print(f"[RELEASED] {symbol} DOM")
 
@@ -187,10 +188,10 @@ async def main():
 
     try:
         async with dom_subscription(account, "EURUSD"):
-            # DOM is active here
+            # এখানে DOM সক্রিয় রয়েছে
             dom_data = await account.market_book_get("EURUSD")
-            print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} DOM levels")
-        # DOM automatically released here
+            print(f"[ANALYSIS] {len(dom_data.mql_book_infos)}টি DOM লেভেল")
+        # এখানে DOM-এর সাবস্ক্রিপশন স্বয়ংক্রিয়ভাবে বাতিল হয়
 
     finally:
         await account.channel.close()
@@ -198,7 +199,7 @@ async def main():
 asyncio.run(main())
 ```
 
-### 3) Release multiple symbols
+### 3) একাধিক সিম্বলের সাবস্ক্রিপশন বাতিল করুন
 
 ```python
 import asyncio
@@ -219,22 +220,22 @@ async def release_multiple_symbols():
     symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
     try:
-        # Subscribe to multiple symbols
-        print("[SUBSCRIBING] To multiple symbols...")
+        # একাধিক সিম্বলে সাবস্ক্রাইব করুন
+        print("[SUBSCRIBING] একাধিক সিম্বলে সাবস্ক্রাইব করা হচ্ছে...")
         for symbol in symbols:
             result = await account.market_book_add(symbol)
             if result.opened_successfully:
-                print(f"  [OK] {symbol} subscribed")
+                print(f"  [OK] {symbol}-এ সাবস্ক্রাইব করা হয়েছে")
 
-        # Do analysis...
+        # বিশ্লেষণ করুন...
         await asyncio.sleep(5)
 
-        # Release all symbols
-        print("\n[RELEASING] All subscriptions...")
+        # সব সিম্বলের সাবস্ক্রিপশন বাতিল করুন
+        print("\n[RELEASING] সব সাবস্ক্রিপশন বাতিল করা হচ্ছে...")
         for symbol in symbols:
             result = await account.market_book_release(symbol)
             if result.closed_successfully:
-                print(f"  [OK] {symbol} released")
+                print(f"  [OK] {symbol}-এর সাবস্ক্রিপশন বাতিল করা হয়েছে")
 
     finally:
         await account.channel.close()
@@ -242,7 +243,7 @@ async def release_multiple_symbols():
 asyncio.run(release_multiple_symbols())
 ```
 
-### 4) Error handling and cleanup
+### 4) Error handling এবং cleanup
 
 ```python
 import asyncio
@@ -264,34 +265,34 @@ async def safe_dom_usage():
     subscribed = False
 
     try:
-        # Subscribe
+        # সাবস্ক্রাইব করুন
         add_result = await account.market_book_add(symbol)
         if not add_result.opened_successfully:
-            print(f"[ERROR] Failed to subscribe to {symbol}")
+            print(f"[ERROR] সাবস্ক্রাইব করা যায়নি {symbol}-এ")
             return
 
         subscribed = True
         print(f"[SUBSCRIBED] {symbol} DOM")
 
-        # Perform analysis
+        # বিশ্লেষণ করুন
         dom_data = await account.market_book_get(symbol)
-        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)} levels")
+        print(f"[ANALYSIS] {len(dom_data.mql_book_infos)}টি লেভেল")
 
     except ApiExceptionMT5 as e:
         print(f"[API ERROR] {e}")
 
     except Exception as e:
-        print(f"[ERROR] Unexpected error: {e}")
+        print(f"[ERROR] অপ্রত্যাশিত error: {e}")
 
     finally:
-        # Always clean up if subscribed
+        # সাবস্ক্রাইব করা থাকলে সবসময় cleanup করুন
         if subscribed:
             try:
                 release_result = await account.market_book_release(symbol)
                 if release_result.closed_successfully:
-                    print(f"[CLEANUP] {symbol} DOM released successfully")
+                    print(f"[CLEANUP] {symbol} DOM-এর সাবস্ক্রিপশন সফলভাবে বাতিল করা হয়েছে")
                 else:
-                    print(f"[WARNING] Failed to release {symbol} DOM")
+                    print(f"[WARNING] {symbol} DOM-এর সাবস্ক্রিপশন বাতিল করা যায়নি")
             except Exception as e:
                 print(f"[CLEANUP ERROR] {e}")
 
@@ -300,7 +301,7 @@ async def safe_dom_usage():
 asyncio.run(safe_dom_usage())
 ```
 
-### 5) Subscription manager class
+### 5) সাবস্ক্রিপশন ম্যানেজার ক্লাস
 
 ```python
 import asyncio
@@ -312,44 +313,44 @@ class DOMSubscriptionManager:
         self.active_subscriptions = set()
 
     async def subscribe(self, symbol: str):
-        """Subscribe to DOM with tracking"""
+        """ট্র্যাকিংসহ DOM-এ সাবস্ক্রাইব করুন"""
         result = await self.account.market_book_add(symbol)
 
         if result.opened_successfully:
             self.active_subscriptions.add(symbol)
-            print(f"[SUBSCRIBED] {symbol} (Total: {len(self.active_subscriptions)})")
+            print(f"[SUBSCRIBED] {symbol} (মোট: {len(self.active_subscriptions)})")
             return True
         else:
-            print(f"[FAILED] Could not subscribe to {symbol}")
+            print(f"[FAILED] সাবস্ক্রাইব করা যায়নি {symbol}-এ")
             return False
 
     async def unsubscribe(self, symbol: str):
-        """Unsubscribe from DOM"""
+        """DOM-এর সাবস্ক্রিপশন বাতিল করুন"""
         if symbol not in self.active_subscriptions:
-            print(f"[WARNING] {symbol} not in active subscriptions")
+            print(f"[WARNING] {symbol} সক্রিয় সাবস্ক্রিপশনের তালিকায় নেই")
             return False
 
         result = await self.account.market_book_release(symbol)
 
         if result.closed_successfully:
             self.active_subscriptions.remove(symbol)
-            print(f"[UNSUBSCRIBED] {symbol} (Remaining: {len(self.active_subscriptions)})")
+            print(f"[UNSUBSCRIBED] {symbol} (অবশিষ্ট: {len(self.active_subscriptions)})")
             return True
         else:
-            print(f"[FAILED] Could not unsubscribe from {symbol}")
+            print(f"[FAILED] {symbol}-এর সাবস্ক্রিপশন বাতিল করা যায়নি")
             return False
 
     async def release_all(self):
-        """Release all active subscriptions"""
-        print(f"[RELEASING] All {len(self.active_subscriptions)} subscriptions...")
+        """সব সক্রিয় সাবস্ক্রিপশন বাতিল করুন"""
+        print(f"[RELEASING] সব {len(self.active_subscriptions)}টি সাবস্ক্রিপশন বাতিল করা হচ্ছে...")
 
         for symbol in list(self.active_subscriptions):
             await self.unsubscribe(symbol)
 
-        print(f"[DONE] All subscriptions released")
+        print(f"[DONE] সব সাবস্ক্রিপশন বাতিল করা হয়েছে")
 
     def list_active(self):
-        """List all active subscriptions"""
+        """সব সক্রিয় সাবস্ক্রিপশনের তালিকা পান"""
         return list(self.active_subscriptions)
 
 async def main():
@@ -367,20 +368,20 @@ async def main():
     manager = DOMSubscriptionManager(account)
 
     try:
-        # Subscribe to multiple symbols
+        # একাধিক সিম্বলে সাবস্ক্রাইব করুন
         await manager.subscribe("EURUSD")
         await manager.subscribe("GBPUSD")
         await manager.subscribe("USDJPY")
 
-        print(f"\n[ACTIVE] Subscriptions: {manager.list_active()}")
+        print(f"\n[ACTIVE] সাবস্ক্রিপশন: {manager.list_active()}")
 
-        # Do analysis...
+        # বিশ্লেষণ করুন...
         await asyncio.sleep(5)
 
-        # Release specific symbol
+        # নির্দিষ্ট সিম্বলের সাবস্ক্রিপশন বাতিল করুন
         await manager.unsubscribe("GBPUSD")
 
-        # Release all remaining
+        # অবশিষ্ট সব সাবস্ক্রিপশন বাতিল করুন
         await manager.release_all()
 
     finally:
@@ -389,7 +390,7 @@ async def main():
 asyncio.run(main())
 ```
 
-### 6) Temporary DOM snapshot helper
+### 6) অস্থায়ী DOM snapshot helper
 
 ```python
 import asyncio
@@ -397,27 +398,27 @@ from MetaRpcMT5 import MT5Account
 
 async def get_dom_snapshot(account, symbol: str):
     """
-    Helper function to get a quick DOM snapshot with automatic cleanup.
-    Subscribe -> Get data -> Release
+    স্বয়ংক্রিয় cleanup সহ দ্রুত DOM snapshot পাওয়ার জন্য helper ফাংশন।
+    সাবস্ক্রাইব করুন -> ডেটা পান -> সাবস্ক্রিপশন বাতিল করুন
     """
     try:
-        # Subscribe
+        # সাবস্ক্রাইব করুন
         add_result = await account.market_book_add(symbol)
         if not add_result.opened_successfully:
-            print(f"[ERROR] Failed to subscribe to {symbol}")
+            print(f"[ERROR] সাবস্ক্রাইব করা যায়নি {symbol}-এ")
             return None
 
-        # Get DOM data
+        # DOM ডেটা পান
         dom_data = await account.market_book_get(symbol)
 
         return dom_data
 
     finally:
-        # Always release
+        # সবসময় সাবস্ক্রিপশন বাতিল করুন
         try:
             await account.market_book_release(symbol)
         except Exception as e:
-            print(f"[WARNING] Cleanup error: {e}")
+            print(f"[WARNING] cleanup চলাকালে error: {e}")
 
 async def main():
     account = MT5Account(
@@ -435,7 +436,7 @@ async def main():
         symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
         for symbol in symbols:
-            print(f"\n[SNAPSHOT] Getting {symbol} DOM...")
+            print(f"\n[SNAPSHOT] {symbol} DOM পাওয়া হচ্ছে...")
 
             dom_data = await get_dom_snapshot(account, symbol)
 
@@ -443,11 +444,11 @@ async def main():
                 sell_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [0, 2])
                 buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
 
-                print(f"  Levels: {len(dom_data.mql_book_infos)}")
-                print(f"  BUY volume: {buy_volume:.2f} lots")
-                print(f"  SELL volume: {sell_volume:.2f} lots")
+                print(f"  লেভেল: {len(dom_data.mql_book_infos)}")
+                print(f"  BUY ভলিউম: {buy_volume:.2f} লট")
+                print(f"  SELL ভলিউম: {sell_volume:.2f} লট")
 
-            await asyncio.sleep(1)  # Brief pause between snapshots
+            await asyncio.sleep(1)  # snapshot-গুলোর মধ্যে সংক্ষিপ্ত বিরতি
 
     finally:
         await account.channel.close()
@@ -457,8 +458,8 @@ asyncio.run(main())
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [MarketBookAdd](./market_book_add.md) - Subscribe to DOM updates
-* [MarketBookGet](./market_book_get.md) - Get DOM data
-* [SymbolSelect](../2.%20Symbol_Information/symbol_select.md) - Manage Market Watch symbols
+* [MarketBookAdd](./market_book_add.md) - DOM আপডেটে সাবস্ক্রাইব করুন
+* [MarketBookGet](./market_book_get.md) - DOM ডেটা পান
+* [SymbolSelect](../2.%20Symbol_Information/symbol_select.md) - Market Watch-এর সিম্বল পরিচালনা করুন

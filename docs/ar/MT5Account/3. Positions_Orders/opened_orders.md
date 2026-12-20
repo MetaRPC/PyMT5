@@ -117,7 +117,7 @@ data = await account.opened_orders()
 
 ### `OpenedOrderInfo` (item of `opened_orders`) — أمر معلق
 
-| Field                  | Type                          | Description                                            |
+| الحقل                  | النوع                          | الوصف                                            |
 | ---------------------- | ----------------------------- | ------------------------------------------------------ |
 | `index`                | `uint32`                      | فهرس يبدأ من الصفر ضمن قائمة النتائج                    |
 | `ticket`               | `uint64`                      | تذكرة الأمر (معرّف فريد)                               |
@@ -149,7 +149,7 @@ data = await account.opened_orders()
 
 ### `PositionInfo` (item of `position_infos`) — مركز مفتوح
 
-| Field                   | Type                        | Description                                 |
+| الحقل                   | النوع                        | الوصف                                 |
 | ----------------------- | --------------------------- | ------------------------------------------- |
 | `index`                 | `uint32`                    | فهرس يبدأ من الصفر ضمن قائمة النتائج         |
 | `ticket`                | `uint64`                    | تذكرة المركز (معرّف فريد)                 |
@@ -184,7 +184,7 @@ data = await account.opened_orders()
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_OPENED_ORDER_SORT_BY_OPEN_TIME_ASC` | 0 | الترتيب حسب وقت الفتح (الأقدم أولًا) |
 | `BMT5_OPENED_ORDER_SORT_BY_OPEN_TIME_DESC` | 1 | الترتيب حسب وقت الفتح (الأحدث أولًا) |
@@ -204,7 +204,7 @@ data = await account.opened_orders(
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_ORDER_TYPE_BUY` | 0 | أمر شراء سوقي (مركز شراء) |
 | `BMT5_ORDER_TYPE_SELL` | 1 | أمر بيع سوقي (مركز بيع) |
@@ -230,7 +230,7 @@ for order in data.opened_orders:
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_ORDER_STATE_STARTED` | 0 | تم فحص الأمر، لكن الوسيط لم يقبله بعد |
 | `BMT5_ORDER_STATE_PLACED` | 1 | قُبل الأمر |
@@ -257,7 +257,7 @@ for order in data.opened_orders:
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_ORDER_FILLING_FOK` | 0 | التنفيذ الكامل أو الإلغاء: يُنفذ الأمر بالكامل أو يُلغى |
 | `BMT5_ORDER_FILLING_IOC` | 1 | التنفيذ الفوري أو الإلغاء: يُنفذ الحجم المتاح |
@@ -278,7 +278,7 @@ for order in data.opened_orders:
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_ORDER_TIME_GTC` | 0 | صالح حتى الإلغاء |
 | `BMT5_ORDER_TIME_DAY` | 1 | صالح حتى نهاية يوم التداول |
@@ -299,7 +299,7 @@ for order in data.opened_orders:
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_POSITION_TYPE_BUY` | 0 | مركز شراء (طويل) |
 | `BMT5_POSITION_TYPE_SELL` | 1 | مركز بيع (قصير) |
@@ -318,7 +318,7 @@ for pos in data.position_infos:
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_POSITION_REASON_CLIENT` | 0 | فتح العميل المركز يدويًا |
 | `BMT5_POSITION_REASON_MOBILE` | 1 | فُتح المركز عبر تطبيق الهاتف المحمول |
@@ -463,7 +463,7 @@ async def get_positions_by_symbol(
 # مثال الاستخدام:
 eurusd_positions = await get_positions_by_symbol(account, "EURUSD")
 for pos in eurusd_positions:
-    print(f"  #{pos.ticket}: {pos.volume} لوت، الربح/الخسارة: ${pos.profit:.2f}")
+    print(f"  #{pos.ticket}: {pos.volume} lots، الربح/الخسارة: ${pos.profit:.2f}")
 ```
 
 ### 5) عرض تفاصيل المراكز
@@ -478,7 +478,7 @@ async def display_positions(account: MT5Account):
         return
 
     print(f"\n{'='*80}")
-    print(f"OPEN POSITIONS ({len(data.position_infos)})")
+    print(f"المراكز المفتوحة ({len(data.position_infos)})")
     print(f"{'='*80}")
     print(f"{'Ticket':<12} {'Symbol':<10} {'Volume':<8} {'Price':<10} {'Current':<10} {'Profit':<12}")
     print(f"{'-'*80}")

@@ -1,22 +1,22 @@
-## symbol_info_session_quote — How it works
+## symbol_info_session_quote — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example demonstrates how to retrieve **quote sessions** for a trading symbol using the low-level asynchronous method `symbol_info_session_quote()`.
+এই উদাহরণে low-level asynchronous method `symbol_info_session_quote()` ব্যবহার করে trading symbol-এর **quote session** কীভাবে পাওয়া যায়, তা দেখানো হয়েছে।
 
-The method is used to determine **at what hours the terminal publishes quotes** for a specific symbol on a particular day of the week.
+সপ্তাহের নির্দিষ্ট দিনে terminal **কোন সময়ে একটি symbol-এর quote প্রকাশ করে**, তা জানতে method-টি ব্যবহার করা হয়।
 
-Important:
+মনে রাখুন:
 
-* This concerns *quotes*, not trading availability
-* Sessions may differ by day of the week
-* A single day can have multiple sessions
+* এটি *quote*-এর সময়সূচি; trading করা যাবে কি না, তা নয়।
+* সপ্তাহের দিনভেদে session আলাদা হতে পারে।
+* একই দিনে একাধিক session থাকতে পারে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_info_session_quote(
@@ -28,17 +28,17 @@ async def symbol_info_session_quote(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — trading symbol name (e.g., `"EURUSD"`)
-* `day_of_week` — specific day of the week
-* `session_index` — session index within the day (numbering starts from `0`)
-* The method returns an object with session start and end time
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `symbol` — trading symbol-এর নাম (যেমন `"EURUSD"`)।
+* `day_of_week` — সপ্তাহের নির্দিষ্ট দিন।
+* `session_index` — ওই দিনের session index (গণনা `0` থেকে শুরু)।
+* method-টি session-এর শুরুর ও শেষের সময়সহ object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Getting All Weekly Quote Sessions
+## 🧩 কোডের উদাহরণ — সপ্তাহের সব quote session নেওয়া
 
 ```python
 days = {
@@ -51,7 +51,7 @@ days = {
     market_info_pb2.SATURDAY: "Saturday"
 }
 
-print("EURUSD Quote Sessions:")
+print("EURUSD-এর quote session:")
 for day_enum, day_name in days.items():
     try:
         session = await account.symbol_info_session_quote(
@@ -67,33 +67,33 @@ for day_enum, day_name in days.items():
 
         print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
     except Exception:
-        print(f"  {day_name:10s} No session")
+        print(f"  {day_name:10s} কোনো session নেই")
 ```
 
-In this example, the **first quote session (`session_index = 0`)** is requested for each day of the week.
+এই উদাহরণে সপ্তাহের প্রতিটি দিনের **প্রথম quote session (`session_index = 0`)** চাওয়া হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Iterating Through Days of the Week
+### 1️⃣ সপ্তাহের দিনগুলো ধরে এগোনো
 
 ```python
 for day_enum, day_name in days.items():
 ```
 
-The code sequentially iterates through all days of the week.
+code-টি সপ্তাহের প্রতিটি দিন ধরে ক্রমানুসারে এগোয়।
 
-* `day_enum` is used when calling the API
-* `day_name` is used only for formatted output
+* API call করার সময় `day_enum` ব্যবহার হয়।
+* সাজানো output দেখানোর জন্য শুধু `day_name` ব্যবহার হয়।
 
-Each day is processed independently.
+প্রতিটি দিন আলাদাভাবে process করা হয়।
 
 ---
 
-### 2️⃣ Requesting Quote Session
+### 2️⃣ Quote session চাওয়া
 
 ```python
 session = await account.symbol_info_session_quote(
@@ -103,71 +103,71 @@ session = await account.symbol_info_session_quote(
 )
 ```
 
-At this step, one asynchronous call is executed.
+এই ধাপে একটি asynchronous call করা হয়।
 
-The method answers the question:
+method-টি এই প্রশ্নের উত্তর দেয়:
 
-> *Is there a quote session with index 0 for this symbol on this day?*
+> *এই দিনে এই symbol-এর জন্য index 0-তে কোনো quote session আছে কি?*
 
-If the session exists:
+session থাকলে:
 
-* An object with start and end time is returned
+* শুরুর ও শেষের সময়সহ object ফেরত আসে।
 
-If there is no session:
+session না থাকলে:
 
-* The server returns an error
-* Control passes to `except`
+* server error ফেরত দেয়;
+* control `except` block-এ যায়।
 
 ---
 
-### 3️⃣ Session Time Format
+### 3️⃣ Session time-এর format
 
 ```python
 from_hours = getattr(session, "from").seconds // 3600
 from_mins = (getattr(session, "from").seconds % 3600) // 60
 ```
 
-Session start and end time is returned as **number of seconds from the beginning of the day**.
+session-এর শুরুর ও শেষের সময় **দিনের শুরু থেকে মোট সেকেন্ড** হিসেবে ফেরত আসে।
 
-Conversion to `HH:MM` format is performed entirely on the user code side.
+`HH:MM` format-এ রূপান্তরের কাজ পুরোপুরি user code-এ করা হয়।
 
-The API returns only raw time values.
+API শুধু raw time value ফেরত দেয়।
 
 ---
 
-### 4️⃣ Displaying Session Information
+### 4️⃣ Session-এর তথ্য দেখানো
 
 ```python
 print(f"  {day_name:10s} {from_hours:02d}:{from_mins:02d} - {to_hours:02d}:{to_mins:02d}")
 ```
 
-If the session exists:
+session থাকলে:
 
-* Day of the week is displayed
-* Quote interval is displayed
+* সপ্তাহের দিন দেখানো হয়;
+* quote-এর সময়সীমা দেখানো হয়।
 
-This is purely a visual representation of data.
+এটি কেবল data দেখানোর একটি উপায়।
 
 ---
 
-### 5️⃣ Handling Missing Session
+### 5️⃣ Session না থাকার ক্ষেত্রে
 
 ```python
 except Exception:
-    print(f"  {day_name:10s} No session")
+    print(f"  {day_name:10s} কোনো session নেই")
 ```
 
-If there is no quote session with index `0` for the given day:
+নির্দিষ্ট দিনে index `0`-এর quote session না থাকলে:
 
-* The exception is caught
-* Message `No session` is displayed
+* exception ধরা হয়;
+* `কোনো session নেই` message দেখানো হয়।
 
-Absence of a session is treated as a normal situation.
+কোনো session না থাকাকে স্বাভাবিক পরিস্থিতি হিসেবে ধরা হয়।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-In this example, `symbol_info_session_quote()` is used to retrieve information about quote sessions for a trading symbol.
+এই উদাহরণে trading symbol-এর quote session-এর তথ্য পেতে `symbol_info_session_quote()` ব্যবহার করা হয়েছে।
 
-The method returns start and end time for one session for the specified day of the week and index, and all logic for iterating through days, formatting time, and handling missing sessions remains on the user code side.
+method-টি সপ্তাহের নির্দিষ্ট দিন ও index-এর একটি session-এর শুরুর ও শেষের সময় ফেরত দেয়। দিন ধরে এগোনো, সময় format করা এবং session না থাকার পরিস্থিতি সামলানোর logic user code-এই থাকে।

@@ -16,6 +16,7 @@
 async def get_bid(self, symbol: Optional[str] = None) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -50,6 +51,7 @@ MT5Account.symbol_info_tick(symbol)
 MarketInfoService.SymbolInfoTick()
     ↓ terminal MT5
 ```
+
 
 **Qué ocurre:**
 
@@ -86,6 +88,7 @@ print(f"BID de EURUSD: {bid:.5f}")
 # Salida: BID de EURUSD: 1.08530
 ```
 
+
 ### 2) Comprobar si el precio es favorable antes de cerrar una posición larga
 
 ```python
@@ -103,6 +106,7 @@ else:
     print(f"En espera... Beneficio actual: {profit_pips:.1f} pips")
 ```
 
+
 ### 3) Calcular el spread
 
 ```python
@@ -114,6 +118,7 @@ print(f"BID:    {bid:.5f}")
 print(f"ASK:    {ask:.5f}")
 print(f"Spread: {spread:.1f} pips")
 ```
+
 
 ---
 
@@ -139,6 +144,7 @@ ask = await sugar.get_ask("EURUSD")
 spread = ask - bid
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -155,6 +161,7 @@ ask = await sugar.get_ask("EURUSD")
 ticket = await sugar.buy_market("EURUSD", 0.1)
 ```
 
+
 ### 2) No indicar el símbolo
 
 ```python
@@ -168,6 +175,7 @@ bid = await sugar.get_bid()  # Funciona
 # O bien:
 bid = await sugar.get_bid("EURUSD")  # También funciona
 ```
+
 
 ---
 

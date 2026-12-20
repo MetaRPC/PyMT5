@@ -1,16 +1,16 @@
-# Calculate Required Margin (`calculate_required_margin`)
+# হিসাব করুন Required Margin (`calculate_required_margin`)
 
-> **Sugar method:** Calculates margin required to open a position with specified parameters.
+> **Sugar method:** নির্দিষ্ট parameter-সহ position খুলতে প্রয়োজনীয় margin হিসাব করে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.calculate_required_margin(symbol, volume, order_type)`
-* **Returns:** Required margin in account currency (float)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** account-এর মুদ্রায় প্রয়োজনীয় margin (float)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def calculate_required_margin(
@@ -23,42 +23,42 @@ async def calculate_required_margin(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
-| `volume` | `float` | Yes | - | Position volume in lots |
-| `order_type` | `Optional[int]` | No | `None` | Order type enum (defaults to BUY) |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol (e.g., "EURUSD") |
+| `volume` | `float` | হ্যাঁ | - | lot-এ position-এর volume |
+| `order_type` | `Optional[int]` | না | `None` | order type enum (ডিফল্ট BUY) |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `float` | Required margin in account currency (e.g., USD) |
+| `float` | account-এর মুদ্রায় প্রয়োজনীয় margin (e.g., USD) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Calculates margin needed to open position
-- Uses MT5's built-in margin calculation
-- Accounts for leverage and symbol specifications
-- Returns amount in account currency
+- position খুলতে প্রয়োজনীয় margin হিসাব করে
+- MT5-এর অন্তর্নির্মিত margin হিসাব ব্যবহার করে
+- leverage ও symbol-এর বৈশিষ্ট্য বিবেচনায় নেয়
+- account currency-তে পরিমাণ ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Defaults to BUY order if type not specified
-- Uses current market price (ASK for BUY, BID for SELL)
+- type উল্লেখ না করলে BUY order ধরে
+- বর্তমান market price ব্যবহার করে (BUY-এর জন্য ASK, SELL-এর জন্য BID)
 - Calculation: `margin = (volume × contract_size × price) / leverage`
-- Bypasses Service layer, calls Account directly
-- Returns actual margin requirement from MT5
+- Service layer এড়িয়ে সরাসরি Account call করে
+- MT5 থেকে প্রকৃত প্রয়োজনীয় margin ফেরত দেয়
 
-**Formula:**
+**সূত্র:**
 
 ```
 margin = (volume × contract_size × price) / leverage
@@ -66,7 +66,7 @@ margin = (volume × contract_size × price) / leverage
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.calculate_required_margin()
@@ -81,46 +81,46 @@ TradingService.OrderCalcMargin()
     ↓ returns result.margin
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_symbol_tick() for current price
-2. Sugar determines price based on order_type (ASK for BUY, BID for SELL)
-3. Sugar creates OrderCalcMarginRequest with symbol, type, volume, price
-4. Sugar gets Account instance from Service
-5. Sugar calls Account.order_calc_margin() directly
-6. Account sends gRPC margin calculation request
-7. Terminal calculates exact margin requirement
-8. Returns margin value as float
+1. বর্তমান price পেতে Sugar Service.get_symbol_tick() call করে
+2. Sugar order_type অনুযায়ী price নির্ধারণ করে (BUY-এর জন্য ASK, SELL-এর জন্য BID)
+3. Sugar symbol, type, volume ও price-সহ OrderCalcMarginRequest তৈরি করে
+4. Sugar Service থেকে Account instance নেয়
+5. Sugar সরাসরি Account.order_calc_margin() call করে
+6. Account margin হিসাবের gRPC request পাঠায়
+7. Terminal সঠিক margin requirement হিসাব করে
+8. float হিসেবে margin মান ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1841`
 - Account: `package/MetaRpcMT5/helpers/mt5_account.py:1892`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `calculate_required_margin()` when:**
+**`calculate_required_margin()()` ব্যবহার করুন, যখন:**
 
-- Checking if sufficient margin before trading
-- Calculating maximum affordable position size
+- trade-এর আগে যথেষ্ট margin আছে কি না পরীক্ষা করতে
+- সর্বোচ্চ কত বড় position নেওয়া সম্ভব তা হিসাব করতে
 - Risk management calculations
 - Pre-trade validation
 - Margin level monitoring
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Don't need exact margin (use estimate)
-- Already know approximate margin
+- সঠিক margin দরকার না হলে (আনুমানিক হিসাব ব্যবহার করুন)
+- আনুমানিক margin আগে থেকেই জানা
 - Not margin-constrained
 - Performance is critical
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Check Margin Before Trading
+### উদাহরণ ১: Check Margin Before Trading
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -139,23 +139,23 @@ async def check_margin():
     symbol = "EURUSD"
     volume = 1.0
 
-    # Calculate required margin
+    # হিসাব করুন required margin
     margin_needed = await sugar.calculate_required_margin(symbol, volume)
 
-    # Get available margin
+    # ব্যবহারযোগ্য margin দেখুন
     free_margin = await sugar.get_free_margin()
 
-    print(f"Required margin: ${margin_needed:.2f}")
-    print(f"Available margin: ${free_margin:.2f}")
+    print(f"প্রয়োজনীয় margin: ${margin_needed:.2f}")
+    print(f"উপলভ্য margin: ${free_margin:.2f}")
 
     if margin_needed <= free_margin:
-        print("Sufficient margin - opening position")
+        print("যথেষ্ট margin আছে — position খোলা হচ্ছে")
         ticket = await sugar.buy_market(symbol, volume=volume)
-        print(f"Order opened: {ticket}")
+        print(f"order খোলা হয়েছে: {ticket}")
     else:
-        print("Insufficient margin")
+        print("পর্যাপ্ত margin নেই")
         shortage = margin_needed - free_margin
-        print(f"Short by: ${shortage:.2f}")
+        print(f"ঘাটতি: ${shortage:.2f}")
 
 # Output:
 # Required margin: $1084.32
@@ -164,7 +164,7 @@ async def check_margin():
 # Order opened: 123456789
 ```
 
-### Example 2: Calculate Maximum Affordable Volume
+### উদাহরণ ২: Calculate Maximum Affordable Volume
 
 ```python
 async def max_affordable_volume():
@@ -180,12 +180,12 @@ async def max_affordable_volume():
 
     symbol = "EURUSD"
 
-    # Get available margin
+    # ব্যবহারযোগ্য margin দেখুন
     free_margin = await sugar.get_free_margin()
 
-    print(f"Available margin: ${free_margin:.2f}")
+    print(f"উপলভ্য margin: ${free_margin:.2f}")
 
-    # Binary search for maximum volume
+    # সর্বোচ্চ volume খুঁজতে binary search করুন
     min_vol = 0.01
     max_vol = 100.0
     best_volume = 0.01
@@ -201,14 +201,14 @@ async def max_affordable_volume():
         else:
             max_vol = test_vol
 
-    # Round to symbol step
+    # symbol-এর step অনুযায়ী round করুন
     info = await sugar.get_symbol_info(symbol)
     best_volume = round(best_volume / info.volume_step) * info.volume_step
 
     margin_for_best = await sugar.calculate_required_margin(symbol, best_volume)
 
-    print(f"Maximum affordable volume: {best_volume} lots")
-    print(f"Margin required: ${margin_for_best:.2f}")
+    print(f"সর্বোচ্চ সম্ভব volume: {best_volume} lots")
+    print(f"প্রয়োজনীয় margin: ${margin_for_best:.2f}")
 
 # Output:
 # Available margin: $5000.00
@@ -216,7 +216,7 @@ async def max_affordable_volume():
 # Margin required: $4998.23
 ```
 
-### Example 3: Compare Margin for Different Symbols
+### উদাহরণ ৩: বিভিন্ন symbol-এর margin তুলনা
 
 ```python
 async def compare_margin_requirements():
@@ -233,23 +233,23 @@ async def compare_margin_requirements():
     symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
     volume = 1.0
 
-    print(f"Margin required for {volume} lot:")
+    print(f"এর জন্য প্রয়োজনীয় margin:{volume} lot:")
 
     for symbol in symbols:
         margin = await sugar.calculate_required_margin(symbol, volume)
         print(f"  {symbol}: ${margin:.2f}")
 
-    # Get available margin
+    # ব্যবহারযোগ্য margin দেখুন
     free_margin = await sugar.get_free_margin()
-    print(f"\nAvailable margin: ${free_margin:.2f}")
+    print(f"\nউপলভ্য margin: ${free_margin:.2f}")
 
-    # Find cheapest symbol
+    # সবচেয়ে কম margin লাগে এমন symbol খুঁজুন
     margins = {}
     for symbol in symbols:
         margins[symbol] = await sugar.calculate_required_margin(symbol, volume)
 
     cheapest = min(margins, key=margins.get)
-    print(f"\nCheapest to trade: {cheapest} (${margins[cheapest]:.2f})")
+    print(f"\ntrade করতে সবচেয়ে কম খরচ: {cheapest} (${margins[cheapest]:.2f})")
 
 # Output:
 # Margin required for 1.0 lot:
@@ -265,63 +265,63 @@ async def compare_margin_requirements():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Not accounting for existing positions**
+**সাধারণ ভুল ১: Not accounting for existing positions**
 ```python
-# ERROR: Free margin already accounts for open positions
+# ERROR: free margin-এ খোলা position-এর margin আগে থেকেই বিবেচিত
 margin_needed = await sugar.calculate_required_margin("EURUSD", 1.0)
 free_margin = await sugar.get_free_margin()
 
-# This is correct - free_margin is already reduced by open positions
+# এটাই সঠিক — খোলা position-এর কারণে free_margin আগেই কমে গেছে
 if margin_needed <= free_margin:
-    # Safe to open
+    # খোলা নিরাপদ
 ```
 
-**Pitfall 2: Using old margin calculation**
+**সাধারণ ভুল ২: Using old margin calculation**
 ```python
-# ERROR: Price changes, margin changes
+# ERROR: price বদলালে margin-ও বদলায়
 margin = await sugar.calculate_required_margin("EURUSD", 1.0)
 
 await asyncio.sleep(60)
 
-# Margin calculation is now stale
+# margin-এর হিসাবটি এখন পুরোনো
 if margin <= free_margin:  # Old margin value
     await sugar.buy_market("EURUSD", volume=1.0)
 ```
 
-**Solution:** Calculate immediately before trading
+**সমাধান:** Calculate immediately before trading
 ```python
-# Calculate fresh margin right before trade
+# trade-এর ঠিক আগে নতুন করে margin হিসাব করুন
 margin = await sugar.calculate_required_margin("EURUSD", 1.0)
 free_margin = await sugar.get_free_margin()
 
 if margin <= free_margin:
-    # Immediately execute
+    # সঙ্গে সঙ্গে execute করুন
     await sugar.buy_market("EURUSD", volume=1.0)
 ```
 
-**Pitfall 3: Ignoring order_type parameter**
+**সাধারণ ভুল ৩: Ignoring order_type parameter**
 ```python
-# For most cases, BUY/SELL margin is same
-# But some symbols might have directional margin differences
+# বেশিরভাগ ক্ষেত্রে BUY/SELL-এর margin একই
+# তবে কিছু symbol-এ দিকভেদে margin আলাদা হতে পারে
 
 margin_buy = await sugar.calculate_required_margin("XAUUSD", 1.0)
-# Defaults to BUY
+# default হিসেবে BUY ব্যবহৃত হয়
 ```
 
-**Solution:** Specify order type if needed
+**সমাধান:** প্রয়োজন হলে order type উল্লেখ করুন
 ```python
 from MetaRpcMT5 import mt5_term_api_trade_functions_pb2 as trade_pb2
 
-# For BUY
+# BUY-এর ক্ষেত্রে
 margin_buy = await sugar.calculate_required_margin(
     "XAUUSD",
     1.0,
     order_type=trade_pb2.ORDER_TYPE_TF_BUY
 )
 
-# For SELL
+# SELL-এর ক্ষেত্রে
 margin_sell = await sugar.calculate_required_margin(
     "XAUUSD",
     1.0,
@@ -331,9 +331,9 @@ margin_sell = await sugar.calculate_required_margin(
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Margin checker helper**
+**পরামর্শ ১: Margin checker helper**
 ```python
 async def check_sufficient_margin(sugar, symbol, volume):
     """Check if sufficient margin for position."""
@@ -343,71 +343,71 @@ async def check_sufficient_margin(sugar, symbol, volume):
     if margin_needed > free_margin:
         shortage = margin_needed - free_margin
         raise ValueError(
-            f"Insufficient margin: need ${margin_needed:.2f}, "
-            f"have ${free_margin:.2f}, short ${shortage:.2f}"
+            f"পর্যাপ্ত margin নেই: need ${margin_needed:.2f}, "
+            f"আছে ${free_margin:.2f}, short ${shortage:.2f}"
         )
 
     return True
 
-# Usage
+# ব্যবহার
 try:
     await check_sufficient_margin(sugar, "EURUSD", 10.0)
     ticket = await sugar.buy_market("EURUSD", volume=10.0)
 except ValueError as e:
-    print(f"Cannot open: {e}")
+    print(f"খোলা যাচ্ছে না: {e}")
 ```
 
-**Tip 2: Calculate margin level after trade**
+**পরামর্শ ২: Calculate margin level after trade**
 ```python
 async def simulate_trade_impact(sugar, symbol, volume):
     """Show how margin level would change after trade."""
-    # Current state
+    # বর্তমান অবস্থা
     equity = await sugar.get_equity()
     margin = await sugar.get_margin()
     free_margin = await sugar.get_free_margin()
     margin_level = await sugar.get_margin_level()
 
-    # Calculate additional margin needed
+    # অতিরিক্ত প্রয়োজনীয় margin হিসাব করুন
     additional_margin = await sugar.calculate_required_margin(symbol, volume)
 
-    # Simulated state after trade
+    # trade-এর পরের state অনুকরণ করুন
     new_margin = margin + additional_margin
     new_free_margin = free_margin - additional_margin
     new_margin_level = (equity / new_margin) * 100 if new_margin > 0 else 0
 
-    print("Current state:")
+    print("বর্তমান state:")
     print(f"  Margin: ${margin:.2f}")
     print(f"  Free margin: ${free_margin:.2f}")
     print(f"  Margin level: {margin_level:.2f}%")
 
-    print(f"\nAfter opening {volume} lots of {symbol}:")
+    print(f"\nখোলার পর {volume} lot {symbol}:")
     print(f"  Margin: ${new_margin:.2f} (+${additional_margin:.2f})")
     print(f"  Free margin: ${new_free_margin:.2f}")
     print(f"  Margin level: {new_margin_level:.2f}%")
 
     if new_margin_level < 100:
-        print("\nWARNING: Margin level would drop below 100%!")
+        print("\nসতর্কতা: Margin Level 100%-এর নিচে নেমে যাবে!")
 
-# Usage
+# ব্যবহার
 await simulate_trade_impact(sugar, "EURUSD", 5.0)
 ```
 
-**Tip 3: Find optimal volume for target margin level**
+**পরামর্শ ৩: লক্ষ্য margin level বজায় রাখার উপযুক্ত volume বের করুন**
 ```python
 async def calculate_volume_for_margin_level(sugar, symbol, target_margin_level=200.0):
     """Calculate volume that maintains target margin level."""
     equity = await sugar.get_equity()
     current_margin = await sugar.get_margin()
 
-    # Calculate maximum additional margin allowed
+    # সর্বোচ্চ কত অতিরিক্ত margin ব্যবহার করা যাবে হিসাব করুন
     max_total_margin = equity / (target_margin_level / 100)
     max_additional_margin = max_total_margin - current_margin
 
     if max_additional_margin <= 0:
-        print(f"Already below target margin level")
+        print(f"margin level ইতিমধ্যে লক্ষ্যের নিচে")
         return 0.0
 
-    # Binary search for volume
+    # binary search পদ্ধতিতে volume খুঁজুন
     min_vol = 0.01
     max_vol = 100.0
     best_volume = 0.01
@@ -423,22 +423,22 @@ async def calculate_volume_for_margin_level(sugar, symbol, target_margin_level=2
         else:
             max_vol = test_vol
 
-    # Round to symbol step
+    # symbol-এর step অনুযায়ী round করুন
     info = await sugar.get_symbol_info(symbol)
     best_volume = round(best_volume / info.volume_step) * info.volume_step
 
     return best_volume
 
-# Usage
+# ব্যবহার
 volume = await calculate_volume_for_margin_level(sugar, "EURUSD", target_margin_level=200.0)
-print(f"Safe volume to maintain 200% margin level: {volume} lots")
+print(f"200% margin level বজায় রাখতে নিরাপদ volume: {volume} lots")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
 - [get_free_margin](../2.%20Account_Properties/get_free_margin.md) - Get available margin
-- [get_margin_level](../2.%20Account_Properties/get_margin_level.md) - Get margin level percentage
-- [can_open_position](can_open_position.md) - Validate if position can be opened
-- [calculate_position_size](calculate_position_size.md) - Calculate position size by risk
+- [get_margin_level](../2.%20Account_Properties/get_margin_level.md) - margin level-এর শতকরা হার দেখুন
+- [can_open_position](can_open_position.md) - position খোলা যাবে কি না যাচাই করুন
+- [calculate_position_size](calculate_position_size.md) - risk অনুযায়ী position size হিসাব করুন

@@ -63,7 +63,7 @@ async def check_multiple_volumes():
             )
         else:
             print(
-                f"[NO APROBADA] {volume:>6.2f} lotes - "
+                f"[FAIL] {volume:>6.2f} lotes - "
                 f"{result.mql_trade_check_result.comment}"
             )
 ```
@@ -80,7 +80,11 @@ async def check_multiple_volumes():
 volumes = [0.01, 0.05, 0.10, 0.50, 1.00]
 ```
 
-El código de la aplicación define los tamaños de posición posibles, aunque no sabe de antemano cuáles serán aceptables. Para comprobarlos, utiliza `order_check()`.
+El código de la aplicación:
+
+* define los tamaños de posición posibles;
+* no sabe de antemano cuáles serán aceptables;
+* utiliza `order_check()` como herramienta de comprobación.
 
 ---
 
@@ -107,7 +111,13 @@ Ten en cuenta que:
 result = await account.order_check(request)
 ```
 
-En esta etapa, el servidor comprueba la validez de los parámetros, la suficiencia de los fondos, las restricciones del bróker, las condiciones actuales del mercado y la posibilidad de ejecución (tipo de ejecución y desviación).
+En esta etapa, el servidor comprueba:
+
+* la validez de los parámetros;
+* si hay fondos suficientes;
+* las restricciones del bróker;
+* las condiciones actuales del mercado;
+* la posibilidad de ejecución (tipo de ejecución y desviación).
 
 El estado de la cuenta no cambia.
 
@@ -124,13 +134,21 @@ Interpretación:
 * `0`: la orden se puede ejecutar;
 * cualquier valor distinto de cero: la orden será rechazada.
 
-También se devuelven el margen calculado, el margen libre después de la operación y un comentario que explica el motivo del rechazo.
+También se devuelven:
+
+* el margen calculado;
+* el margen libre después de la operación;
+* un comentario que explica el motivo del rechazo.
 
 ---
 
 ### 5️⃣ Determinar el intervalo de volúmenes aceptables
 
-Al recorrer los volúmenes, el código de la aplicación encuentra el volumen máximo aceptable, identifica a partir de qué punto empiezan los rechazos y obtiene el motivo concreto de la limitación.
+Al recorrer los volúmenes, el código de la aplicación:
+
+* encuentra el volumen máximo aceptable;
+* identifica a partir de qué punto empiezan los rechazos;
+* obtiene el motivo concreto de la limitación.
 
 Esta es la última etapa antes de operar realmente.
 
@@ -138,9 +156,20 @@ Esta es la última etapa antes de operar realmente.
 
 ## Responsabilidad del método de bajo nivel
 
-**`order_check()`** valida la solicitud de trading en el servidor y devuelve el resultado técnico, pero no toma decisiones de trading.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación forma los parámetros, recorre los volúmenes, interpreta el resultado y decide si envía la orden.
+**`order_check()`**:
+
+* valida la solicitud de trading en el servidor;
+* devuelve el resultado técnico;
+* no toma decisiones de trading.
+
+**Código de la aplicación:**
+
+* forma los parámetros de trading;
+* recorre los volúmenes;
+* interpreta el resultado;
+* decide si envía la orden.
 
 ---
 

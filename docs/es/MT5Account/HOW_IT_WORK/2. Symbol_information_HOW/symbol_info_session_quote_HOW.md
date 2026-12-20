@@ -109,9 +109,14 @@ El método responde a la pregunta:
 
 > *¿Existe una sesión de cotización con índice 0 para este símbolo y este día?*
 
-Si la sesión existe, se devuelve un objeto con las horas de inicio y fin.
+Si la sesión existe:
 
-Si no existe, el servidor devuelve un error y la ejecución pasa al bloque `except`.
+* se devuelve un objeto con las horas de inicio y fin.
+
+Si no existe:
+
+* el servidor devuelve un error;
+* la ejecución pasa al bloque `except`.
 
 ---
 

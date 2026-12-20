@@ -1,16 +1,16 @@
-# Close All Positions (`close_all_positions`)
+# সব position বন্ধ করুন (`close_all_positions`)
 
-> **Sugar method:** Closes all open positions, optionally filtered by symbol.
+> **Sugar method:** সব খোলা position বন্ধ করে; চাইলে symbol অনুযায়ী filter করা যায়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.close_all_positions(symbol: Optional[str] = None)`
-* **Returns:** Number of positions closed (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** বন্ধ হওয়া position-এর সংখ্যা (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def close_all_positions(self, symbol: Optional[str] = None) -> int
@@ -18,41 +18,41 @@ async def close_all_positions(self, symbol: Optional[str] = None) -> int
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | If specified, close only positions for this symbol |
+| `symbol` | `Optional[str]` | না | `None` | উল্লেখ করলে, শুধু এই symbol-এর position বন্ধ হবে |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Number of positions successfully closed |
+| `int` | সফলভাবে বন্ধ হওয়া position-এর সংখ্যা |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Fetches all open positions from terminal
-- Closes each position one by one
-- Optionally filters by symbol
-- Continues closing even if some fail
+- terminal থেকে সব খোলা position আনে
+- একটি করে প্রতিটি position বন্ধ করে
+- চাইলে symbol দিয়ে filter করে
+- কিছু position বন্ধ না হলেও বাকিগুলো বন্ধ করার চেষ্টা চালায়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Returns count of successfully closed positions
-- Filters by symbol if provided
-- Continues on individual failures (error logged)
-- Safe for empty position list (returns 0)
+- সফলভাবে বন্ধ হওয়া position-এর সংখ্যা ফেরত দেয়
+- symbol দিলে সেই অনুযায়ী filter করে
+- একটি position বন্ধে ব্যর্থ হলেও চালিয়ে যায় (error log হয়)
+- position-এর তালিকা খালি হলেও নিরাপদে 0 ফেরত দেয়
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.close_all_positions()
@@ -67,17 +67,17 @@ TradingHelperService.OrderClose()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_opened_orders() to fetch all positions
-2. Sugar iterates through position_infos list
-3. If symbol filter provided, skips positions not matching symbol
-4. For each position, calls close_position() internally
-5. Counts successful closes (where close_position returned True)
-6. Continues even if individual closes fail (logs error)
-7. Returns total count of successful closes
+১. Sugar, Service.get_opened_orders() call করে সব position আনে
+২. Sugar position_infos list ধরে একে একে যায়
+৩. symbol filter থাকলে অন্য symbol-এর position বাদ দেয়
+৪. প্রতিটি position-এর জন্য ভেতরে close_position() call করে
+৫. close_position True ফেরত দিলে সেটিকে সফল close হিসেবে গোনে
+৬. কোনো close ব্যর্থ হলেও চালিয়ে যায় (error log করে)
+৭. সফলভাবে বন্ধ হওয়া position-এর মোট সংখ্যা ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1165`
 - Service: `src/pymt5/mt5_service.py:742`
@@ -85,26 +85,26 @@ TradingHelperService.OrderClose()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `close_all_positions()` when:**
+**`close_all_positions()` ব্যবহার করুন, যখন:**
 
-- End of trading day/session cleanup
-- Emergency exit all positions
-- Strategy reset or restart
-- Account-wide risk management
+- trading day/session শেষে position গুছিয়ে বন্ধ করতে
+- জরুরি অবস্থায় সব position থেকে বের হতে
+- strategy reset বা restart করতে
+- পুরো account-এর risk management করতে
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Want to close specific position (use `close_position()`)
-- Need partial closes (use `close_position_partial()`)
-- Want to keep some positions open
+- নির্দিষ্ট position বন্ধ করতে চাইলে (`close_position()` ব্যবহার করুন)
+- আংশিকভাবে বন্ধ করতে চাইলে (`close_position_partial()` ব্যবহার করুন)
+- কিছু position খোলা রাখতে চাইলে
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Close All Positions (No Filter)
+### উদাহরণ ১: Close All Positions (No Filter)
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -120,24 +120,24 @@ async def close_everything():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open several positions
+    # কয়েকটি position খুলুন
     ticket1 = await sugar.buy_market("EURUSD", volume=0.1)
     ticket2 = await sugar.sell_market("GBPUSD", volume=0.1)
     ticket3 = await sugar.buy_market("USDJPY", volume=0.1)
 
-    print(f"Opened positions: #{ticket1}, #{ticket2}, #{ticket3}")
+    print(f"খোলা position: #{ticket1}, #{ticket2}, #{ticket3}")
 
-    # Close all positions
+    # সব position বন্ধ করুন
     closed_count = await sugar.close_all_positions()
 
-    print(f"Closed {closed_count} positions")
+    print(f"{closed_count}টি position বন্ধ হয়েছে")
 
 # Output:
 # Opened positions: #123456, #123457, #123458
 # Closed 3 positions
 ```
 
-### Example 2: Close Positions for Specific Symbol
+### উদাহরণ ২: Close Positions for Specific Symbol
 
 ```python
 async def close_symbol_positions():
@@ -151,23 +151,23 @@ async def close_symbol_positions():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open positions on different symbols
+    # বিভিন্ন symbol-এ position খুলুন
     await sugar.buy_market("EURUSD", volume=0.1)
     await sugar.buy_market("EURUSD", volume=0.1)
     await sugar.sell_market("GBPUSD", volume=0.1)
 
-    # Close only EURUSD positions
+    # শুধু EURUSD-এর position বন্ধ করুন
     eurusd_closed = await sugar.close_all_positions(symbol="EURUSD")
 
-    print(f"Closed {eurusd_closed} EURUSD positions")
-    print("GBPUSD position still open")
+    print(f"EURUSD-এর {eurusd_closed}টি position বন্ধ হয়েছে")
+    print("GBPUSD-এর position এখনও খোলা")
 
 # Output:
 # Closed 2 EURUSD positions
 # GBPUSD position still open
 ```
 
-### Example 3: End of Day Cleanup
+### উদাহরণ ৩: End of Day Cleanup
 
 ```python
 import asyncio
@@ -184,23 +184,23 @@ async def end_of_day_close():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Trading logic during the day...
-    # (open positions, monitor, etc.)
+    # দিনের trading logic...
+    # (position খোলা, পর্যবেক্ষণ ইত্যাদি)
 
-    # At 5 PM, close all positions
+    # বিকেল ৫টায় সব position বন্ধ করুন
     while True:
         now = datetime.now().time()
         close_time = time(17, 0)  # 5:00 PM
 
         if now >= close_time:
-            print("End of day - closing all positions")
+            print("দিনের trading শেষ—সব position বন্ধ করা হচ্ছে")
 
             closed_count = await sugar.close_all_positions()
-            print(f"Closed {closed_count} positions")
+            print(f"{closed_count}টি position বন্ধ হয়েছে")
 
-            # Show final balance
+            # শেষ balance দেখান
             balance = await sugar.get_balance()
-            print(f"Final balance: ${balance}")
+            print(f"শেষ balance: ${balance}")
 
             break
 
@@ -209,58 +209,58 @@ async def end_of_day_close():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Expecting all positions to close**
+**সাধারণ ভুল ১: Expecting all positions to close**
 ```python
-# Some positions may fail to close
+# কিছু position বন্ধ নাও হতে পারে
 closed = await sugar.close_all_positions()
 
-# If you had 5 positions, closed might be 4 or 3
-# (some may fail due to market conditions, etc.)
+# ৫টি position থাকলেও হয়তো ৪টি বা ৩টি বন্ধ হবে
+# (market condition-এর কারণে কিছু close ব্যর্থ হতে পারে)
 ```
 
-**Solution:** Check return value and verify
+**সমাধান:** Check return value and verify
 ```python
-# Get count before closing
+# বন্ধ করার আগে position-এর সংখ্যা নিন
 positions_data = await sugar._service.get_opened_orders()
 initial_count = len(positions_data.position_infos)
 
-# Close all
+# সব position বন্ধ করুন
 closed_count = await sugar.close_all_positions()
 
 if closed_count < initial_count:
-    print(f"Warning: Only {closed_count}/{initial_count} closed")
-    # Retry or investigate
+    print(f"সতর্কতা: {initial_count}টির মধ্যে শুধু {closed_count}টি বন্ধ হয়েছে")
+    # আবার চেষ্টা করুন অথবা কারণ খুঁজুন
 ```
 
-**Pitfall 2: Closing positions with pending orders**
+**সাধারণ ভুল ২: Closing positions with pending orders**
 ```python
-# close_all_positions() only closes POSITIONS, not PENDING ORDERS
+# close_all_positions() শুধু খোলা position বন্ধ করে, PENDING ORDER নয়
 await sugar.buy_limit(price=1.0840)  # Pending order
-await sugar.buy_market()              # Open position
+await sugar.buy_market()              # position খুলুন
 
 closed = await sugar.close_all_positions()  # Only closes position
-# Pending order still active!
+# pending order এখনও active আছে!
 ```
 
-**Solution:** Cancel pending orders separately
+**সমাধান:** Cancel pending orders separately
 ```python
-# Close positions
+# position বন্ধ করুন
 await sugar.close_all_positions()
 
-# Note: close_all_positions() closes open positions only; pending orders
-# are not affected and must be cancelled through the service/account layer.
+# মনে রাখুন: close_all_positions() শুধু খোলা position বন্ধ করে; pending order
+# এতে প্রভাব পড়ে না; service/account layer দিয়ে cancel করতে হবে।
 ```
 
-**Pitfall 3: Not handling partial failures**
+**সাধারণ ভুল ৩: Not handling partial failures**
 ```python
-# If 1 out of 5 fails, you might not notice
+# ৫টির মধ্যে ১টি ব্যর্থ হলে আপনার চোখ এড়িয়ে যেতে পারে
 closed = await sugar.close_all_positions()
-# Silently continues, returns 4 instead of 5
+# কোনো বার্তা না দিয়ে চালিয়ে যায়; ৫-এর বদলে ৪ ফেরত দেয়
 ```
 
-**Solution:** Log and check
+**সমাধান:** Log and check
 ```python
 positions_before = await sugar._service.get_opened_orders()
 initial = len(positions_before.position_infos)
@@ -268,48 +268,48 @@ initial = len(positions_before.position_infos)
 closed = await sugar.close_all_positions()
 
 if closed < initial:
-    print(f"Failed to close {initial - closed} positions")
+    print(f"{initial - closed}টি position বন্ধ করা যায়নি")
 
-    # Check which positions remain
+    # কোন position এখনও খোলা আছে পরীক্ষা করুন
     positions_after = await sugar._service.get_opened_orders()
     for pos in positions_after.position_infos:
-        print(f"Position #{pos.ticket} still open")
+        print(f"Position #{pos.ticket} এখনও খোলা")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Get total profit before closing**
+**পরামর্শ ১: Get total profit before closing**
 ```python
-# Check total profit/loss before closing all
+# সব বন্ধ করার আগে মোট profit/loss পরীক্ষা করুন
 total_profit = await sugar.get_floating_profit()
 
-print(f"Total P&L: ${total_profit:.2f}")
+print(f"মোট P&L: ${total_profit:.2f}")
 
-# Close all positions
+# সব position বন্ধ করুন
 closed = await sugar.close_all_positions()
 
-print(f"Closed {closed} positions with ${total_profit:.2f} P&L")
+print(f"${total_profit:.2f} P&L-সহ {closed}টি position বন্ধ হয়েছে")
 ```
 
-**Tip 2: Close by symbol in sequence**
+**পরামর্শ ২: Close by symbol in sequence**
 ```python
-# Close positions symbol by symbol for better control
+# নিয়ন্ত্রণ সহজ করতে symbol ধরে position বন্ধ করুন
 symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
 total_closed = 0
 for symbol in symbols:
     count = await sugar.close_all_positions(symbol=symbol)
-    print(f"{symbol}: closed {count} positions")
+    print(f"{symbol}: {count}টি position বন্ধ হয়েছে")
     total_closed += count
 
-print(f"Total closed: {total_closed}")
+print(f"মোট বন্ধ হয়েছে: {total_closed}")
 ```
 
-**Tip 3: Retry on partial failure**
+**পরামর্শ ৩: Retry on partial failure**
 ```python
-# Retry closing remaining positions
+# বাকি position বন্ধ করার জন্য আবার চেষ্টা করুন
 max_retries = 3
 
 for attempt in range(max_retries):
@@ -317,14 +317,14 @@ for attempt in range(max_retries):
     remaining = len(positions_data.position_infos)
 
     if remaining == 0:
-        print("All positions closed")
+        print("সব position বন্ধ হয়েছে")
         break
 
-    print(f"Attempt {attempt + 1}: Closing {remaining} positions")
+    print(f"চেষ্টা {attempt + 1}: বাকি {remaining}টি position বন্ধ করা হচ্ছে")
     closed = await sugar.close_all_positions()
 
     if closed == remaining:
-        print("All positions closed")
+        print("সব position বন্ধ হয়েছে")
         break
 
     await asyncio.sleep(2)  # Wait before retry
@@ -332,8 +332,8 @@ for attempt in range(max_retries):
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [close_position](close_position.md) - Close specific position by ticket
-- [close_position_partial](close_position_partial.md) - Close position partially
-- [get_floating_profit](../2.%20Account_Properties/get_floating_profit.md) - Get total unrealized profit
+- [close_position](close_position.md) — ticket দিয়ে নির্দিষ্ট position বন্ধ করুন
+- [close_position_partial](close_position_partial.md) — position-এর অংশবিশেষ বন্ধ করুন
+- [get_floating_profit](../2.%20Account_Properties/get_floating_profit.md) — মোট unrealized profit নিন

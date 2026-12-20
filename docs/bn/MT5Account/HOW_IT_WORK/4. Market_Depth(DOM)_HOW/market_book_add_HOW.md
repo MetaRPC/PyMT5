@@ -1,23 +1,23 @@
-## market_book_add / market_book_get / market_book_release — How it works
+## market_book_add / market_book_get / market_book_release — এগুলো কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows **the complete lifecycle of working with Depth of Market (DOM)**:
+এই উদাহরণে Depth of Market (DOM) ব্যবহারের **সম্পূর্ণ lifecycle** দেখানো হয়েছে:
 
-1. subscribing to DOM for a symbol
-2. periodically retrieving the current order book state
-3. displaying order levels
-4. properly closing the subscription
+1. একটি symbol-এর DOM-এ subscribe করা;
+2. নির্দিষ্ট বিরতিতে order book-এর বর্তমান state নেওয়া;
+3. order level দেখানো;
+4. নিয়মমতো subscription বন্ধ করা।
 
-Here DOM is used as **a live market state** that updates over time, while low-level methods serve as data sources and control operations.
+এখানে DOM সময়ের সঙ্গে update হওয়া **live market state** হিসেবে ব্যবহৃত; low-level method-গুলো data source ও control operation হিসেবে কাজ করে।
 
 ---
 
-## Methods Used
+## ব্যবহৃত method-গুলো
 
-This example uses three low-level methods:
+এই উদাহরণে তিনটি low-level method ব্যবহার করা হয়েছে:
 
 ```python
 market_book_add(symbol)
@@ -25,15 +25,15 @@ market_book_get(symbol)
 market_book_release(symbol)
 ```
 
-Their roles:
+এগুলোর কাজ:
 
-* `market_book_add` — opens DOM and registers subscription
-* `market_book_get` — returns current order book snapshot
-* `market_book_release` — closes DOM and releases resources
+* `market_book_add` — DOM খোলে এবং subscription নিবন্ধন করে;
+* `market_book_get` — order book-এর বর্তমান snapshot ফেরত দেয়;
+* `market_book_release` — DOM বন্ধ করে এবং resource ছেড়ে দেয়।
 
 ---
 
-## 🧩 Code Example — Subscribe and Monitor DOM
+## 🧩 কোডের উদাহরণ — DOM-এ subscribe করে পর্যবেক্ষণ
 
 ```python
 import asyncio
@@ -54,27 +54,27 @@ async def monitor_dom(symbol: str, duration: int = 10):
     )
 
     try:
-        # 1. Subscribe to DOM
+        # 1. DOM-এ subscribe করুন
         result = await account.market_book_add(symbol)
 
         if not result.opened_successfully:
-            print(f"[FAILED] Could not subscribe to {symbol} DOM")
+            print(f"[FAILED] {symbol} DOM-এ subscribe করা যায়নি")
             return
 
-        print(f"[SUBSCRIBED] Monitoring {symbol} DOM for {duration} seconds\n")
+        print(f"[SUBSCRIBED] {duration} সেকেন্ড ধরে {symbol} DOM পর্যবেক্ষণ করা হচ্ছে\n")
 
         start_time = asyncio.get_event_loop().time()
 
-        # 2. Periodically read DOM snapshot
+        # 2. নির্দিষ্ট বিরতিতে DOM snapshot পড়ুন
         while (asyncio.get_event_loop().time() - start_time) < duration:
             dom_data = await account.market_book_get(symbol)
 
-            print("\033[2J\033[H")  # clear screen
+            print("\033[2J\033[H")  # screen পরিষ্কার করুন
 
-            print(f"=== {symbol} Market Depth ===")
-            print(f"Total levels: {len(dom_data.mql_book_infos)}\n")
+            print(f"=== {symbol} বাজারের গভীরতা ===")
+            print(f"মোট level: {len(dom_data.mql_book_infos)}\n")
 
-            print(f"{'Type':<10} {'Price':<15} {'Volume':<15}")
+            print(f"{'type':<10} {'price':<15} {'volume':<15}")
             print("-" * 45)
 
             for book_entry in dom_data.mql_book_infos[:10]:
@@ -87,9 +87,9 @@ async def monitor_dom(symbol: str, duration: int = 10):
 
             await asyncio.sleep(1)
 
-        # 3. Unsubscribe from DOM
+        # 3. DOM থেকে unsubscribe করুন
         await account.market_book_release(symbol)
-        print(f"\n[UNSUBSCRIBED] Stopped monitoring {symbol} DOM")
+        print(f"\n[UNSUBSCRIBED] {symbol} DOM পর্যবেক্ষণ বন্ধ হয়েছে")
 
     finally:
         await account.channel.close()
@@ -99,116 +99,116 @@ asyncio.run(monitor_dom("EURUSD", duration=10))
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Subscribing to DOM
+### 1️⃣ DOM-এ subscribe করা
 
 ```python
 result = await account.market_book_add(symbol)
 ```
 
-At this step:
+এই ধাপে:
 
-* the terminal opens the order book for the symbol
-* the server starts maintaining DOM state
-* an operation success flag is returned
+* terminal symbol-টির order book খোলে;
+* server DOM state ধরে রাখা শুরু করে;
+* operation সফল হয়েছে কি না, সেই flag ফেরত আসে।
 
-Without this step, `market_book_get` will not work.
+এই ধাপ ছাড়া `market_book_get` কাজ করবে না।
 
 ---
 
-### 2️⃣ Monitoring Loop
+### 2️⃣ পর্যবেক্ষণের loop
 
 ```python
 while (asyncio.get_event_loop().time() - start_time) < duration:
 ```
 
-The loop:
+loop-টি:
 
-* runs for the specified time
-* regularly requests the current DOM state
-* does not store history — only the current snapshot
+* নির্দিষ্ট সময় ধরে চলে;
+* নিয়মিত DOM-এর বর্তমান state চায়;
+* history সংরক্ষণ করে না—শুধু বর্তমান snapshot রাখে।
 
 ---
 
-### 3️⃣ Getting Current Order Book State
+### 3️⃣ Order book-এর বর্তমান state নেওয়া
 
 ```python
 dom_data = await account.market_book_get(symbol)
 ```
 
-The method returns:
+method-টি ফেরত দেয়:
 
-* a list of order levels
-* each level contains price, volume, and type
+* order level-এর একটি list;
+* প্রতিটি level-এ price, volume ও type থাকে।
 
-This is **a snapshot of the market state at the current moment in time**.
+এটি **এই মুহূর্তের market state-এর snapshot**।
 
 ---
 
-### 4️⃣ Displaying Levels
+### 4️⃣ Level দেখানো
 
 ```python
 for book_entry in dom_data.mql_book_infos[:10]:
 ```
 
-User code:
+user code:
 
-* chooses how many levels to display
-* interprets the order type (BUY / SELL)
-* formats the output
+* কয়টি level দেখানো হবে তা বেছে নেয়;
+* order type (BUY / SELL)-এর অর্থ নির্ধারণ করে;
+* output-এর format ঠিক করে।
 
-The API does not participate in visualization.
+data কীভাবে দেখানো হবে, API তা ঠিক করে না।
 
 ---
 
-### 5️⃣ Closing Subscription
+### 5️⃣ Subscription বন্ধ করা
 
 ```python
 await account.market_book_release(symbol)
 ```
 
-Important:
+মনে রাখুন:
 
-* DOM must be explicitly closed
-* this releases resources on the server and terminal
-* without this, the subscription will remain active
-
----
-
-## The Role of Low-Level Methods
-
-Clear boundary of responsibility:
-
-**`market_book_add`**:
-
-* opens DOM
-* registers subscription
-
-**`market_book_get`**:
-
-* returns current order book snapshot
-* does not stream data
-
-**`market_book_release`**:
-
-* closes DOM
-* releases resources
-
-**User code**:
-
-* determines polling frequency
-* formats data
-* decides how long to monitor the market
+* DOM স্পষ্টভাবে বন্ধ করতে হয়;
+* এতে server ও terminal-এর resource মুক্ত হয়;
+* তা না হলে subscription চালু থেকে যায়।
 
 ---
 
-## Summary
+## Low-level method-গুলোর ভূমিকা
 
-This example illustrates the standard DOM pattern:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **subscribe → regularly retrieve state → process → properly unsubscribe**
+**`market_book_add`-এর কাজ:**
 
-Low-level methods control DOM access, while all monitoring and data usage logic remains on the user side.
+* DOM খোলা;
+* subscription নিবন্ধন করা।
+
+**`market_book_get`-এর কাজ:**
+
+* order book-এর বর্তমান snapshot ফেরত দেওয়া;
+* data stream না করা।
+
+**`market_book_release`-এর কাজ:**
+
+* DOM বন্ধ করা;
+* resource মুক্ত করা।
+
+**user code-এর কাজ:**
+
+* polling কত ঘন ঘন হবে তা নির্ধারণ করা;
+* data format করা;
+* কতক্ষণ market পর্যবেক্ষণ করা হবে তা ঠিক করা।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে DOM ব্যবহারের প্রচলিত ধাপ দেখানো হয়েছে:
+
+> **subscribe → নিয়মিত state নেওয়া → process → নিয়মমতো unsubscribe**
+
+low-level method DOM ব্যবহারের নিয়ন্ত্রণ করে; পর্যবেক্ষণ ও data ব্যবহারের সব logic user code-এ থাকে।

@@ -1,46 +1,47 @@
-# Send Market or Pending Order
+# MARKET বা পেন্ডিং অর্ডার পাঠানো
 
-> **Request:** Send a market or pending order to the trading server.
+> **Request:** ট্রেডিং সার্ভারে একটি MARKET বা পেন্ডিং অর্ডার পাঠানো।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Python API:** `MT5Account.order_send(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
-* **gRPC service:** `mt5_term_api.TradingHelper`
-* **Proto definition:** `OrderSend` (defined in `mt5-term-api-trading-helper.proto`)
-* **Enums in this method:** 2 enums with 13 constants (2 input)
+- **Python API:** `MT5Account.order_send(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
+- **gRPC service:** `mt5_term_api.TradingHelper`
+- **Proto সংজ্ঞা:** `OrderSend` (`mt5-term-api-trading-helper.proto`-এ সংজ্ঞায়িত)
+- **এই method-এর enum:** 2টি enum এবং 13টি constant (2টি ইনপুট)
 
 ### RPC
 
-* **Service:** `mt5_term_api.TradingHelper`
-* **Method:** `OrderSend(OrderSendRequest) -> OrderSendReply`
-* **Low-level client (generated):** `TradingHelperStub.OrderSend(request, metadata)`
+- **service:** `mt5_term_api.TradingHelper`
+- **method:** `OrderSend(OrderSendRequest) -> OrderSendReply`
+- **নিম্ন-স্তরের client (জেনারেট করা):** `TradingHelperStub.OrderSend(request, metadata)`
 
 ---
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Sends market or pending orders to the MT5 trading server.
-* **Why you need it.** Primary method for opening positions and placing pending orders.
-* **Success code.** Return code 10009 means success.
-
----
-
-## 🎯 Purpose
-
-Use it to:
-
-* Open market positions (BUY or SELL)
-* Place pending orders (LIMIT, STOP, STOP_LIMIT)
-* Set Stop Loss and Take Profit levels
-* Specify order expiration
-* Add order comments and magic numbers
+- **এটি কী।** MT5 ট্রেডিং সার্ভারে MARKET বা পেন্ডিং অর্ডার পাঠায়।
+- **কেন এটি প্রয়োজন।** পজিশন খোলা এবং পেন্ডিং অর্ডার স্থাপনের প্রধান method।
+- **সফলতার কোড।** Return code 10009 সফলতা নির্দেশ করে।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**[OrderSend - How it works](../HOW_IT_WORK/5. Trading_Operations_HOW/order_send_HOW.md)**
+এটি ব্যবহার করুন:
+
+- মার্কেট পজিশন খুলতে (BUY অথবা SELL)
+- পেন্ডিং অর্ডার স্থাপন করতে (LIMIT, STOP, STOP_LIMIT)
+- Stop Loss এবং Take Profit লেভেল সেট করতে
+- অর্ডারের মেয়াদ নির্দিষ্ট করতে
+- অর্ডারের মন্তব্য এবং magic number যোগ করতে
+
+---
+
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**[OrderSend - এটি কীভাবে কাজ করে](../HOW_IT_WORK/5. Trading_Operations_HOW/order_send_HOW.md)**
 
 ```python
 from MetaRpcMT5 import MT5Account
@@ -56,10 +57,10 @@ class MT5Account:
         cancellation_event: Optional[asyncio.Event] = None,
     ) -> trading_pb2.OrderSendData:
         """
-        Sends a market or pending order to the trading server asynchronously.
+        ট্রেডিং সার্ভারে একটি MARKET বা পেন্ডিং অর্ডার asynchronously পাঠায়।
 
-        Returns:
-            OrderSendData: Response with deal/order confirmation data.
+        ফেরত দেয়:
+            OrderSendData: Deal/অর্ডার নিশ্চিতকরণের ডেটাসহ response।
         """
 ```
 
@@ -67,79 +68,80 @@ class MT5Account:
 
 ```protobuf
 message OrderSendRequest {
-  string symbol = 1;                             // Trading symbol
-  TMT5_ENUM_ORDER_TYPE operation = 2;            // Order type (BUY, SELL, BUY_LIMIT, etc.)
-  double volume = 3;                             // Order volume in lots
-  double price = 4;                              // Order price (for pending orders)
-  uint64 slippage = 5;                           // Max slippage in points
-  double stop_loss = 6;                          // Stop loss price (optional)
-  double take_profit = 7;                        // Take profit price (optional)
-  string comment = 8;                            // Order comment
+  string symbol = 1;                             // ট্রেডিং সিম্বল
+  TMT5_ENUM_ORDER_TYPE operation = 2;            // অর্ডারের ধরন (BUY, SELL, BUY_LIMIT ইত্যাদি)
+  double volume = 3;                             // লটে অর্ডারের ভলিউম
+  double price = 4;                              // অর্ডারের মূল্য (পেন্ডিং অর্ডারের জন্য)
+  uint64 slippage = 5;                           // পয়েন্টে সর্বাধিক slippage
+  double stop_loss = 6;                          // Stop Loss মূল্য (ঐচ্ছিক)
+  double take_profit = 7;                        // Take Profit মূল্য (ঐচ্ছিক)
+  string comment = 8;                            // অর্ডারের মন্তব্য
   uint64 expert_id = 9;                          // Expert Advisor ID (magic number)
-  double stop_limit_price = 10;                  // Stop limit price (for STOP_LIMIT orders)
-  TMT5_ENUM_ORDER_TYPE_TIME expiration_time_type = 11;  // Expiration type (GTC, DAY, etc.)
-  google.protobuf.Timestamp expiration_time = 12;       // Expiration time
+  double stop_limit_price = 10;                  // Stop Limit মূল্য (STOP_LIMIT অর্ডারের জন্য)
+  TMT5_ENUM_ORDER_TYPE_TIME expiration_time_type = 11;  // মেয়াদের ধরন (GTC, DAY ইত্যাদি)
+  google.protobuf.Timestamp expiration_time = 12;       // মেয়াদ শেষ হওয়ার সময়
 }
 ```
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter            | Type                           | Description                                   |
-| -------------------- | ------------------------------ | --------------------------------------------- |
-| `request`            | `OrderSendRequest`             | Order request (see fields above)              |
-| `deadline`           | `Optional[datetime]`           | Deadline for the operation (optional)         |
-| `cancellation_event` | `Optional[asyncio.Event]`      | Event to cancel the request (optional)        |
-
----
-
-## ⬆️ Output
-
-Returns `OrderSendData` object.
-
-**OrderSendData fields:**
-
-| Field                         | Type      | Description                          |
-| ----------------------------- | --------- | ------------------------------------ |
-| `returned_code`               | `uint32`  | Return code (10009 = success)        |
-| `deal`                        | `uint32`  | Deal ticket (for market orders)      |
-| `order`                       | `uint32`  | Order ticket (for pending orders)    |
-| `volume`                      | `double`  | Executed volume                      |
-| `price`                       | `double`  | Execution price                      |
-| `bid`                         | `double`  | Current Bid price                    |
-| `ask`                         | `double`  | Current Ask price                    |
-| `comment`                     | `string`  | Broker comment                       |
-| `request_id`                  | `uint32`  | Request ID                           |
-| `ret_code_external`           | `uint64`  | External return code                 |
-| `returned_string_code`        | `string`  | String return code                   |
-| `returned_code_description`   | `string`  | Description of return code           |
+| parameter          | type                      | বিবরণ                                    |
+| -------------------- | ------------------------- | ---------------------------------------- |
+| `request`            | `OrderSendRequest`        | অর্ডারের request (উপরের fields দেখুন) |
+| `deadline`           | `Optional[datetime]`      | অপারেশনের সময়সীমা (ঐচ্ছিক)              |
+| `cancellation_event` | `Optional[asyncio.Event]` | request বাতিল করার জন্য event (ঐচ্ছিক)  |
 
 ---
 
-## 🧱 Related enums (from proto)
+## ⬆️ আউটপুট
+
+`OrderSendData` object ফেরত দেয়।
+
+**OrderSendData-এর fields:**
+
+| field                       | type     | বিবরণ                                  |
+| --------------------------- | -------- | -------------------------------------- |
+| `returned_code`             | `uint32` | Return code (10009 = সফল)              |
+| `deal`                      | `uint32` | Deal-এর টিকিট (MARKET অর্ডারের জন্য)   |
+| `order`                     | `uint32` | অর্ডারের টিকিট (পেন্ডিং অর্ডারের জন্য) |
+| `volume`                    | `double` | Execute করা ভলিউম                      |
+| `price`                     | `double` | Execution মূল্য                        |
+| `bid`                       | `double` | বর্তমান Bid মূল্য                      |
+| `ask`                       | `double` | বর্তমান Ask মূল্য                      |
+| `comment`                   | `string` | ব্রোকারের মন্তব্য                      |
+| `request_id`                | `uint32` | Request ID                             |
+| `ret_code_external`         | `uint64` | External return code                   |
+| `returned_string_code`      | `string` | String return code                     |
+| `returned_code_description` | `string` | Return code-এর বিবরণ                   |
+
+---
+
+## 🧱 সংশ্লিষ্ট enum (proto থেকে)
 
 ### `TMT5_ENUM_ORDER_TYPE`
 
-Used in `OrderSendRequest` to specify order type.
+অর্ডারের ধরন নির্দিষ্ট করতে `OrderSendRequest`-এ ব্যবহৃত হয়।
 
-| Constant Name                     | Value | Description                          |
-| --------------------------------- | ----- | ------------------------------------ |
-| `TMT5_ORDER_TYPE_BUY`             | 0     | Market buy order                     |
-| `TMT5_ORDER_TYPE_SELL`            | 1     | Market sell order                    |
-| `TMT5_ORDER_TYPE_BUY_LIMIT`       | 2     | Buy limit pending order              |
-| `TMT5_ORDER_TYPE_SELL_LIMIT`      | 3     | Sell limit pending order             |
-| `TMT5_ORDER_TYPE_BUY_STOP`        | 4     | Buy stop pending order               |
-| `TMT5_ORDER_TYPE_SELL_STOP`       | 5     | Sell stop pending order              |
-| `TMT5_ORDER_TYPE_BUY_STOP_LIMIT`  | 6     | Buy stop limit pending order         |
-| `TMT5_ORDER_TYPE_SELL_STOP_LIMIT` | 7     | Sell stop limit pending order        |
-| `TMT5_ORDER_TYPE_CLOSE_BY`        | 8     | Close by opposite position           |
+| Constant-এর নাম                   | মান | বিবরণ                           |
+| --------------------------------- | --- | ------------------------------- |
+| `TMT5_ORDER_TYPE_BUY`             | 0   | MARKET BUY অর্ডার               |
+| `TMT5_ORDER_TYPE_SELL`            | 1   | MARKET SELL অর্ডার              |
+| `TMT5_ORDER_TYPE_BUY_LIMIT`       | 2   | BUY LIMIT পেন্ডিং অর্ডার        |
+| `TMT5_ORDER_TYPE_SELL_LIMIT`      | 3   | SELL LIMIT পেন্ডিং অর্ডার       |
+| `TMT5_ORDER_TYPE_BUY_STOP`        | 4   | BUY STOP পেন্ডিং অর্ডার         |
+| `TMT5_ORDER_TYPE_SELL_STOP`       | 5   | SELL STOP পেন্ডিং অর্ডার        |
+| `TMT5_ORDER_TYPE_BUY_STOP_LIMIT`  | 6   | BUY STOP LIMIT পেন্ডিং অর্ডার   |
+| `TMT5_ORDER_TYPE_SELL_STOP_LIMIT` | 7   | SELL STOP LIMIT পেন্ডিং অর্ডার  |
+| `TMT5_ORDER_TYPE_CLOSE_BY`        | 8   | বিপরীত পজিশনের মাধ্যমে বন্ধ করা |
 
-**Usage:**
+**ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
 
-# Access enum values
+# enum-এর মান অ্যাক্সেস করুন
 trading_pb2.TMT5_ORDER_TYPE_BUY             # = 0
 trading_pb2.TMT5_ORDER_TYPE_SELL            # = 1
 trading_pb2.TMT5_ORDER_TYPE_BUY_LIMIT       # = 2
@@ -153,20 +155,21 @@ trading_pb2.TMT5_ORDER_TYPE_CLOSE_BY        # = 8
 
 ### `TMT5_ENUM_ORDER_TYPE_TIME`
 
-Used in `OrderSendRequest` to specify order lifetime.
+অর্ডারের মেয়াদ নির্দিষ্ট করতে `OrderSendRequest`-এ ব্যবহৃত হয়।
 
-| Constant Name                   | Value | Description                          |
-| ------------------------------- | ----- | ------------------------------------ |
-| `TMT5_ORDER_TIME_GTC`           | 0     | Good till cancelled                  |
-| `TMT5_ORDER_TIME_DAY`           | 1     | Good till current trading day        |
-| `TMT5_ORDER_TIME_SPECIFIED`     | 2     | Good till specified date             |
-| `TMT5_ORDER_TIME_SPECIFIED_DAY` | 3     | Good till specified day              |
+| Constant-এর নাম                 | মান | বিবরণ                           |
+| ------------------------------- | --- | ------------------------------- |
+| `TMT5_ORDER_TIME_GTC`           | 0   | বাতিল না করা পর্যন্ত বৈধ        |
+| `TMT5_ORDER_TIME_DAY`           | 1   | বর্তমান ট্রেডিং দিন পর্যন্ত বৈধ |
+| `TMT5_ORDER_TIME_SPECIFIED`     | 2   | নির্দিষ্ট তারিখ পর্যন্ত বৈধ     |
+| `TMT5_ORDER_TIME_SPECIFIED_DAY` | 3   | নির্দিষ্ট দিন পর্যন্ত বৈধ       |
 
-**Usage:**
+**ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
 
-# Access enum values
+# enum-এর মান অ্যাক্সেস করুন
 trading_pb2.TMT5_ORDER_TIME_GTC            # = 0
 trading_pb2.TMT5_ORDER_TIME_DAY            # = 1
 trading_pb2.TMT5_ORDER_TIME_SPECIFIED      # = 2
@@ -175,23 +178,23 @@ trading_pb2.TMT5_ORDER_TIME_SPECIFIED_DAY  # = 3
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** All `MT5Account` methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Return code:** Always check `returned_code == 10009` to verify success.
-* **Market vs Pending:** Use operation 0 (BUY) or 1 (SELL) for market orders, other codes for pending orders.
-* **Slippage:** Set appropriate slippage for market orders to allow price movement.
-* **Volume:** Volume is specified in lots (e.g., 0.01 = 1 micro lot).
-* **SL/TP:** Can be set during order placement or modified later.
-* **Magic number:** Use `expert_id` to identify orders from your EA.
-* **Result (deal/order):** `order_send` returns `deal` (deal ID) and `order` (pending-order ticket). To modify or close the resulting **position**, don't use `deal` as a position ticket: get the ticket from `opened_orders().position_infos`.
-* **Validation:** Use `order_check` before sending to validate the order.
+- **স্বয়ংক্রিয় পুনঃসংযোগ:** সব `MT5Account` method-এ সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+- **Return code:** সফলতা যাচাই করতে সবসময় `returned_code == 10009` পরীক্ষা করুন।
+- **MARKET বনাম পেন্ডিং:** MARKET অর্ডারের জন্য operation 0 (BUY) অথবা 1 (SELL) ব্যবহার করুন, পেন্ডিং অর্ডারের জন্য অন্যান্য কোড ব্যবহার করুন।
+- **Slippage:** মূল্যের পরিবর্তন অনুমোদন করতে MARKET অর্ডারের জন্য উপযুক্ত slippage সেট করুন।
+- **ভলিউম:** ভলিউম লটে নির্দিষ্ট করা হয় (যেমন, 0.01 = 1 মাইক্রো লট)।
+- **SL/TP:** অর্ডার স্থাপন করার সময় সেট করা যায় অথবা পরে পরিবর্তন করা যায়।
+- **Magic number:** আপনার EA-এর অর্ডারগুলো শনাক্ত করতে `expert_id` ব্যবহার করুন।
+- **ফলাফল (deal/order):** `order_send` থেকে `deal` (Deal ID) এবং `order` (পেন্ডিং অর্ডারের টিকিট) ফেরত পাওয়া যায়। এর ফলে তৈরি হওয়া **পজিশন** পরিবর্তন বা বন্ধ করতে পজিশনের টিকিট হিসেবে `deal` ব্যবহার করবেন না: `opened_orders().position_infos` থেকে টিকিট পান।
+- **যাচাই:** অর্ডার পাঠানোর আগে সেটি যাচাই করতে `order_check` ব্যবহার করুন।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Send market BUY order
+### 1) MARKET BUY অর্ডার পাঠান
 
 ```python
 import asyncio
@@ -211,33 +214,33 @@ async def market_buy():
     )
 
     try:
-        # Create market BUY order request
+        # MARKET BUY অর্ডারের request তৈরি করুন
         request = trading_pb2.OrderSendRequest(
             symbol="EURUSD",
             operation=trading_pb2.TMT5_ORDER_TYPE_BUY,
-            volume=0.01,  # 0.01 lots (1 micro lot)
-            price=0,      # 0 for market orders
-            slippage=20,  # 20 points max slippage
-            stop_loss=0,  # No SL
-            take_profit=0,  # No TP
+            volume=0.01,  # 0.01 লট (1 মাইক্রো লট)
+            price=0,      # MARKET অর্ডারের জন্য 0
+            slippage=20,  # সর্বাধিক 20 পয়েন্ট slippage
+            stop_loss=0,  # SL নেই
+            take_profit=0,  # TP নেই
             comment="Market BUY",
             expert_id=12345
         )
 
-        # Send order
+        # অর্ডার পাঠান
         result = await account.order_send(request)
 
-        # Check result
+        # ফলাফল পরীক্ষা করুন
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Order executed!")
-            print(f"  Deal: #{result.deal}")
-            print(f"  Volume: {result.volume}")
-            print(f"  Price: {result.price}")
+            print(f"[SUCCESS] অর্ডার execute হয়েছে!")
+            print(f"  Deal ID: #{result.deal}")
+            print(f"  ভলিউম: {result.volume}")
+            print(f"  মূল্য: {result.price}")
             print(f"  Bid: {result.bid}, Ask: {result.ask}")
         else:
-            print(f"[FAILED] Code: {result.returned_code}")
-            print(f"  Description: {result.returned_code_description}")
-            print(f"  Comment: {result.comment}")
+            print(f"[FAILED] কোড: {result.returned_code}")
+            print(f"  বিবরণ: {result.returned_code_description}")
+            print(f"  মন্তব্য: {result.comment}")
 
     finally:
         await account.channel.close()
@@ -245,7 +248,7 @@ async def market_buy():
 asyncio.run(market_buy())
 ```
 
-### 2) Send market order with SL/TP
+### 2) SL/TP সহ MARKET অর্ডার পাঠান
 
 ```python
 import asyncio
@@ -265,18 +268,18 @@ async def market_order_with_sl_tp():
     )
 
     try:
-        # Get current price first
+        # প্রথমে বর্তমান মূল্য পান
         tick = await account.symbol_info_tick("EURUSD")
 
         current_ask = tick.ask
         current_bid = tick.bid
 
-        # Calculate SL/TP levels (50 pips)
+        # SL/TP লেভেল গণনা করুন (50 pip)
         pip_size = 0.0001
-        sl_price = current_ask - (50 * pip_size)  # 50 pips below
-        tp_price = current_ask + (50 * pip_size)  # 50 pips above
+        sl_price = current_ask - (50 * pip_size)  # 50 pip নিচে
+        tp_price = current_ask + (50 * pip_size)  # 50 pip উপরে
 
-        # Create BUY order with SL/TP
+        # SL/TP সহ BUY অর্ডার তৈরি করুন
         request = trading_pb2.OrderSendRequest(
             symbol="EURUSD",
             operation=trading_pb2.TMT5_ORDER_TYPE_BUY,
@@ -292,8 +295,8 @@ async def market_order_with_sl_tp():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] Order with SL/TP executed!")
-            print(f"  Entry: {result.price:.5f}")
+            print(f"[SUCCESS] SL/TP সহ অর্ডার execute হয়েছে!")
+            print(f"  প্রবেশের মূল্য: {result.price:.5f}")
             print(f"  SL: {sl_price:.5f}")
             print(f"  TP: {tp_price:.5f}")
         else:
@@ -305,7 +308,7 @@ async def market_order_with_sl_tp():
 asyncio.run(market_order_with_sl_tp())
 ```
 
-### 3) Place pending BUY LIMIT order
+### 3) পেন্ডিং BUY LIMIT অর্ডার স্থাপন করুন
 
 ```python
 import asyncio
@@ -325,22 +328,22 @@ async def buy_limit_order():
     )
 
     try:
-        # Get current price
+        # বর্তমান মূল্য পান
         tick = await account.symbol_info_tick("EURUSD")
 
         current_bid = tick.bid
 
-        # Place BUY LIMIT 20 pips below current price
+        # বর্তমান মূল্য থেকে 20 pip নিচে BUY LIMIT স্থাপন করুন
         pip_size = 0.0001
         limit_price = current_bid - (20 * pip_size)
 
-        # Create BUY LIMIT order
+        # BUY LIMIT অর্ডার তৈরি করুন
         request = trading_pb2.OrderSendRequest(
             symbol="EURUSD",
             operation=trading_pb2.TMT5_ORDER_TYPE_BUY_LIMIT,
             volume=0.01,
             price=limit_price,
-            slippage=0,  # Not used for pending orders
+            slippage=0,  # পেন্ডিং অর্ডারের জন্য ব্যবহৃত হয় না
             stop_loss=0,
             take_profit=0,
             comment="BUY LIMIT order",
@@ -350,10 +353,10 @@ async def buy_limit_order():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] BUY LIMIT order placed!")
-            print(f"  Order: #{result.order}")
-            print(f"  Price: {limit_price:.5f}")
-            print(f"  Current: {current_bid:.5f}")
+            print(f"[SUCCESS] BUY LIMIT অর্ডার স্থাপন করা হয়েছে!")
+            print(f"  অর্ডার: #{result.order}")
+            print(f"  মূল্য: {limit_price:.5f}")
+            print(f"  বর্তমান মূল্য: {current_bid:.5f}")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -363,7 +366,7 @@ async def buy_limit_order():
 asyncio.run(buy_limit_order())
 ```
 
-### 4) Place BUY STOP order with expiration
+### 4) মেয়াদসহ BUY STOP অর্ডার স্থাপন করুন
 
 ```python
 import asyncio
@@ -384,22 +387,22 @@ async def buy_stop_with_expiration():
     )
 
     try:
-        # Get current price
+        # বর্তমান মূল্য পান
         tick = await account.symbol_info_tick("EURUSD")
 
         current_ask = tick.ask
 
-        # Place BUY STOP 20 pips above current price
+        # বর্তমান মূল্য থেকে 20 pip উপরে BUY STOP স্থাপন করুন
         pip_size = 0.0001
         stop_price = current_ask + (20 * pip_size)
 
-        # Set expiration to 1 hour from now
+        # বর্তমান সময় থেকে 1 ঘণ্টা পরে মেয়াদ শেষ হওয়ার সময় সেট করুন
         from google.protobuf.timestamp_pb2 import Timestamp
         expiration = datetime.now(timezone.utc) + timedelta(hours=1)
         expiration_timestamp = Timestamp()
         expiration_timestamp.FromDatetime(expiration)
 
-        # Create BUY STOP order
+        # BUY STOP অর্ডার তৈরি করুন
         request = trading_pb2.OrderSendRequest(
             symbol="EURUSD",
             operation=trading_pb2.TMT5_ORDER_TYPE_BUY_STOP,
@@ -417,10 +420,10 @@ async def buy_stop_with_expiration():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[SUCCESS] BUY STOP order placed!")
-            print(f"  Order: #{result.order}")
-            print(f"  Price: {stop_price:.5f}")
-            print(f"  Expires: {expiration.strftime('%Y-%m-%d %H:%M:%S')}")
+            print(f"[SUCCESS] BUY STOP অর্ডার স্থাপন করা হয়েছে!")
+            print(f"  অর্ডার: #{result.order}")
+            print(f"  মূল্য: {stop_price:.5f}")
+            print(f"  মেয়াদ শেষ হবে: {expiration.strftime('%Y-%m-%d %H:%M:%S')}")
         else:
             print(f"[FAILED] {result.returned_code_description}")
 
@@ -430,7 +433,7 @@ async def buy_stop_with_expiration():
 asyncio.run(buy_stop_with_expiration())
 ```
 
-### 5) Multiple orders with error handling
+### 5) Error-handling সহ একাধিক অর্ডার
 
 ```python
 import asyncio
@@ -484,7 +487,7 @@ async def multiple_orders():
                 failed += 1
                 print(f"[ERROR] {symbol}: {e}")
 
-        print(f"\n[SUMMARY] Successful: {successful}, Failed: {failed}")
+        print(f"\n[SUMMARY] সফল: {successful}, ব্যর্থ: {failed}")
 
     finally:
         await account.channel.close()
@@ -492,7 +495,7 @@ async def multiple_orders():
 asyncio.run(multiple_orders())
 ```
 
-### 6) Order with retry logic
+### 6) Retry logic সহ অর্ডার
 
 ```python
 import asyncio
@@ -512,7 +515,7 @@ async def order_with_retry():
     )
 
     max_retries = 3
-    retry_delay = 1.0  # seconds
+    retry_delay = 1.0  # সেকেন্ড
 
     try:
         request = trading_pb2.OrderSendRequest(
@@ -531,19 +534,19 @@ async def order_with_retry():
             result = await account.order_send(request)
 
             if result.returned_code == 10009:
-                print(f"[SUCCESS] Order executed on attempt {attempt}!")
-                print(f"  Deal: #{result.deal}")
-                print(f"  Price: {result.price}")
+                print(f"[SUCCESS] অর্ডার execute হয়েছে {attempt} নম্বর চেষ্টায়!")
+                print(f"  Deal ID: #{result.deal}")
+                print(f"  মূল্য: {result.price}")
                 break
             else:
-                print(f"[FAILED] Code: {result.returned_code}")
-                print(f"  Description: {result.returned_code_description}")
+                print(f"[FAILED] কোড: {result.returned_code}")
+                print(f"  বিবরণ: {result.returned_code_description}")
 
                 if attempt < max_retries:
-                    print(f"  Retrying in {retry_delay} seconds...")
+                    print(f"  {retry_delay} সেকেন্ড পরে পুনরায় চেষ্টা করা হবে...")
                     await asyncio.sleep(retry_delay)
                 else:
-                    print(f"  Max retries reached. Giving up.")
+                    print(f"  পুনরায় চেষ্টার সর্বাধিক সীমায় পৌঁছেছে। আর চেষ্টা করা হবে না।")
 
     finally:
         await account.channel.close()
@@ -553,10 +556,10 @@ asyncio.run(order_with_retry())
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [OrderCheck](./order_check.md) - Validate order before sending
-* [OrderModify](./order_modify.md) - Modify existing orders
-* [OrderClose](./order_close.md) - Close positions
-* [OrderCalcMargin](./order_calc_margin.md) - Calculate required margin
-* [OrderCalcProfit](./order_calc_profit.md) - Calculate potential profit/loss
+* [OrderCheck](./order_check.md) - পাঠানোর আগে অর্ডার যাচাই করুন
+* [OrderModify](./order_modify.md) - বিদ্যমান অর্ডার পরিবর্তন করুন
+* [OrderClose](./order_close.md) - পজিশন বন্ধ করুন
+* [OrderCalcMargin](./order_calc_margin.md) - প্রয়োজনীয় মার্জিন গণনা করুন
+* [OrderCalcProfit](./order_calc_profit.md) - সম্ভাব্য লাভ/ক্ষতি গণনা করুন

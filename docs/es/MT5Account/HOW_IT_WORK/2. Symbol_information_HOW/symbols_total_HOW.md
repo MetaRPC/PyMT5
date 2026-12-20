@@ -66,7 +66,11 @@ En este ejemplo, el método se llama dos veces con distintos parámetros para co
 all_data = await account.symbols_total(selected_only=False)
 ```
 
-En este paso se realiza una llamada asíncrona. El servidor devuelve la cantidad de todos los símbolos disponibles en la plataforma, que se encuentra en `all_data.total`.
+En este paso:
+
+* se realiza una llamada asíncrona;
+* el servidor devuelve la cantidad total de símbolos disponibles en la plataforma;
+* el valor está en el campo `all_data.total`.
 
 ---
 
@@ -76,7 +80,10 @@ En este paso se realiza una llamada asíncrona. El servidor devuelve la cantidad
 mw_data = await account.symbols_total(selected_only=True)
 ```
 
-Aquí se vuelve a utilizar el método, pero para obtener otro subconjunto: solo se cuentan los símbolos añadidos a Observación del mercado. El resultado también está en el campo `mw_data.total`.
+Aquí se vuelve a utilizar el método para obtener otro subconjunto:
+
+* solo se cuentan los símbolos añadidos a Observación del mercado;
+* el resultado también está en el campo `mw_data.total`.
 
 ---
 
@@ -87,7 +94,10 @@ total = all_data.total
 used = mw_data.total
 ```
 
-En este punto ya no se utiliza la API; se trabaja localmente con números de Python.
+En este punto:
+
+* ya no se utiliza la API;
+* se trabaja localmente con números de Python.
 
 ---
 
@@ -97,7 +107,10 @@ En este punto ya no se utiliza la API; se trabaja localmente con números de Pyt
 usage_pct = (used / total * 100) if total > 0 else 0
 ```
 
-El código de la aplicación evita dividir entre cero y calcula el porcentaje de símbolos añadidos a Observación del mercado.
+El código de la aplicación:
+
+* evita dividir entre cero;
+* calcula el porcentaje de símbolos añadidos a Observación del mercado.
 
 ---
 
@@ -117,9 +130,21 @@ result = {
 
 ## Responsabilidad del método de bajo nivel
 
-**`symbols_total()`** devuelve la cantidad de símbolos, pero no compara valores, calcula porcentajes ni extrae conclusiones.
+La responsabilidad está claramente delimitada:
 
-**`calculate_mw_usage()`** llama al método con distintos parámetros, compara los resultados, realiza los cálculos y construye las estadísticas.
+**`symbols_total()`:**
+
+* devuelve la cantidad de símbolos;
+* no compara valores;
+* no calcula porcentajes;
+* no extrae conclusiones.
+
+**`calculate_mw_usage()`:**
+
+* llama al método con distintos parámetros;
+* compara los resultados;
+* realiza los cálculos;
+* construye las estadísticas.
 
 ---
 

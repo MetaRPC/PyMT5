@@ -147,6 +147,7 @@ Usos habituales:
 * controlar el margen y el margen libre;
 * aplicar condiciones de gestión del riesgo.
 
+
 ---
 
 ## Resumen

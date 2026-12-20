@@ -1,16 +1,16 @@
-# Get Historical Deals (`get_deals`)
+# ঐতিহাসিক deal সংগ্রহ করুন (`get_deals`)
 
-> **Sugar method:** Retrieves closed positions (deals) for specified time period.
+> **Sugar method:** নির্দিষ্ট সময়সীমার বন্ধ position (deal) ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_deals(period, from_date, to_date)`
-* **Returns:** List of closed position objects
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** বন্ধ position object-এর list
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_deals(
@@ -23,43 +23,43 @@ async def get_deals(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 ইনপুট প্যারামিটার
 
-| Parameter | Type | Required | Default | Description |
+| প্যারামিটার | ধরন | আবশ্যক | ডিফল্ট | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `period` | `Period` | No | `Period.TODAY` | Time period enum (TODAY, YESTERDAY, THIS_WEEK, THIS_MONTH, CUSTOM) |
-| `from_date` | `Optional[date]` | No | `None` | Start date (required if period=CUSTOM) |
-| `to_date` | `Optional[date]` | No | `None` | End date (required if period=CUSTOM) |
+| `period` | `Period` | না | `Period.TODAY` | সময়সীমার enum (TODAY, YESTERDAY, THIS_WEEK, THIS_MONTH, CUSTOM) |
+| `from_date` | `Optional[date]` | না | `None` | শুরুর তারিখ (period=CUSTOM হলে আবশ্যক) |
+| `to_date` | `Optional[date]` | না | `None` | শেষের তারিখ (period=CUSTOM হলে আবশ্যক) |
 
 ---
 
-## Return Value
+## ফেরত মান
 
-| Type | Description |
+| ধরন | বিবরণ |
 |------|-------------|
-| `List` | List of closed position objects (empty list if no deals) |
+| `List` | বন্ধ position object-এর list (কোনো deal না থাকলে খালি list) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Fetches closed positions from history
-- Supports predefined periods via Period enum
-- Returns full position details (ticket, symbol, profit, commission, swap, etc.)
-- Fetches up to 10,000 positions per request
+- history থেকে বন্ধ position আনে
+- Period enum দিয়ে আগে থেকে নির্ধারিত সময়সীমা সমর্থন করে
+- position-এর সম্পূর্ণ তথ্য ফেরত দেয় (ticket, symbol, profit, commission, swap ইত্যাদি)
+- সর্বোচ্চ ১০,০০০টি position আনে per request
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Uses positions_history (includes profit/commission/swap)
-- Sorted by open time ascending
-- Returns empty list if no deals
-- CUSTOM period requires from_date and to_date
+- positions_history ব্যবহার করে (এতে profit/commission/swap থাকে)
+- খোলার সময় অনুযায়ী ছোট থেকে বড় ক্রমে সাজানো
+- কোনো deal না থাকলে খালি list ফেরত দেয়
+- CUSTOM period-এর জন্য from_date ও to_date দিতে হয়
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_deals()
@@ -74,15 +74,15 @@ AccountHelperService.PositionsHistory()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar converts Period enum to datetime range
-2. Sugar calls Service.get_positions_history() with date range
-3. Service forwards to Account.positions_history()
-4. Account sends gRPC request to terminal
-5. Returns list of history_positions (up to 10,000)
+1. Sugar Period enum-কে datetime range-এ রূপান্তর করে
+2. Sugar তারিখের range দিয়ে Service.get_positions_history() call করে
+3. Service request-টি Account.positions_history()-এ পাঠায়
+4. Account terminal-এ gRPC request পাঠায়
+5. history_positions-এর list ফেরত দেয় (সর্বোচ্চ ১০,০০০টি)
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1437`
 - Service: `src/pymt5/mt5_service.py:810`
@@ -90,54 +90,54 @@ AccountHelperService.PositionsHistory()
 
 ---
 
-## Convenience Methods
+## সুবিধাজনক Method-গুলো
 
-All these methods internally call `get_deals()` with different periods:
+এই method-গুলো ভিন্ন ভিন্ন period দিয়ে ভেতরে `get_deals()` call করে:
 
 ```python
-# Today's deals
+# আজকের deal-গুলো
 deals = await sugar.get_deals_today()
-# Same as: await sugar.get_deals(Period.TODAY)
+# এর সমতুল্য: await sugar.get_deals(Period.TODAY)
 
-# Yesterday's deals
+# গতকালের deal-গুলো
 deals = await sugar.get_deals_yesterday()
-# Same as: await sugar.get_deals(Period.YESTERDAY)
+# এর সমতুল্য: await sugar.get_deals(Period.YESTERDAY)
 
-# This week's deals (Monday to today)
+# এই সপ্তাহের deal (সোমবার থেকে আজ পর্যন্ত)
 deals = await sugar.get_deals_this_week()
-# Same as: await sugar.get_deals(Period.THIS_WEEK)
+# এর সমতুল্য: await sugar.get_deals(Period.THIS_WEEK)
 
-# This month's deals
+# চলতি মাসের deal-গুলো
 deals = await sugar.get_deals_this_month()
-# Same as: await sugar.get_deals(Period.THIS_MONTH)
+# এর সমতুল্য: await sugar.get_deals(Period.THIS_MONTH)
 
-# Custom date range
+# নির্দিষ্ট date range
 deals = await sugar.get_deals_date_range(date(2024, 1, 1), date(2024, 1, 31))
-# Same as: await sugar.get_deals(Period.CUSTOM, date(2024, 1, 1), date(2024, 1, 31))
+# এর সমতুল্য: await sugar.get_deals(Period.CUSTOM, date(2024, 1, 1), date(2024, 1, 31))
 ```
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_deals()` when:**
+**`get_deals()()` ব্যবহার করুন, যখন:**
 
 - Analyzing trading history
-- Calculating statistics (win rate, avg profit, etc.)
+- পরিসংখ্যান হিসাব করতে (win rate, গড় profit ইত্যাদি)
 - Reviewing past trades
 - Building trading journal
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need only profit total (use `get_profit()`)
-- Need current open positions (use `get_open_positions()`)
-- Need real-time data (this is historical)
+- শুধু মোট profit দরকার হলে (`get_profit()` ব্যবহার করুন)
+- বর্তমানে খোলা position দরকার হলে (`get_open_positions()` ব্যবহার করুন)
+- real-time data দরকার হলে (এটি historical data)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Today's Deals
+### উদাহরণ ১: Today's Deals
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -154,23 +154,23 @@ async def todays_deals():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get today's deals
+    # আজকের deal-গুলো নিন
     deals = await sugar.get_deals(Period.TODAY)
-    # Or: deals = await sugar.get_deals_today()
+    # অথবা: deals = await sugar.get_deals_today()
 
-    print(f"Today's deals: {len(deals)}")
+    print(f"আজকের deal: {len(deals)}")
 
     for deal in deals:
         print(f"#{deal.ticket}: {deal.symbol} {deal.volume} lots, "
               f"Profit: ${deal.profit:.2f}")
 
 # Output:
-# Today's deals: 5
+# আজকের deal-গুলো: 5
 # #123456: EURUSD 0.1 lots, Profit: $12.50
 # #123457: GBPUSD 0.05 lots, Profit: -$3.20
 ```
 
-### Example 2: This Week's Performance
+### উদাহরণ ২: This Week's Performance
 
 ```python
 from datetime import date
@@ -186,11 +186,11 @@ async def weekly_performance():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get this week's deals
+    # এই সপ্তাহের deal নিন
     deals = await sugar.get_deals_this_week()
 
     if deals:
-        # Calculate statistics
+        # হিসাব করুন statistics
         total_trades = len(deals)
         winning = sum(1 for d in deals if d.profit > 0)
         losing = sum(1 for d in deals if d.profit < 0)
@@ -198,13 +198,13 @@ async def weekly_performance():
 
         total_profit = sum(d.profit for d in deals)
 
-        print(f"This Week's Performance:")
-        print(f"  Total trades: {total_trades}")
-        print(f"  Win rate: {win_rate:.1f}%")
-        print(f"  Total P&L: ${total_profit:.2f}")
+        print(f"এই সপ্তাহের ফলাফল:")
+        print(f"  মোট trade: {total_trades}")
+        print(f"  জয়ের হার: {win_rate:.1f}%")
+        print(f"  মোট P&L: ${total_profit:.2f}")
 ```
 
-### Example 3: Custom Date Range Analysis
+### উদাহরণ ৩: Custom Date Range Analysis
 
 ```python
 from datetime import date
@@ -220,41 +220,41 @@ async def january_analysis():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get January 2024 deals
+    # জানুয়ারি ২০২৪-এর deal-গুলো নিন
     deals = await sugar.get_deals(
         period=Period.CUSTOM,
         from_date=date(2024, 1, 1),
         to_date=date(2024, 1, 31)
     )
-    # Or: deals = await sugar.get_deals_date_range(date(2024, 1, 1), date(2024, 1, 31))
+    # অথবা: deals = await sugar.get_deals_date_range(date(2024, 1, 1), date(2024, 1, 31))
 
-    # Analyze by symbol
+    # symbol অনুযায়ী বিশ্লেষণ করুন
     from collections import defaultdict
     by_symbol = defaultdict(list)
 
     for deal in deals:
         by_symbol[deal.symbol].append(deal)
 
-    print("January 2024 by Symbol:")
+    print("symbol অনুযায়ী জানুয়ারি ২০২৪:")
     for symbol, symbol_deals in by_symbol.items():
         profit = sum(d.profit for d in symbol_deals)
-        print(f"  {symbol}: {len(symbol_deals)} trades, ${profit:.2f}")
+        print(f"  {symbol}: {len(symbol_deals)}টি trade, ${profit:.2f}")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Missing from_date/to_date for CUSTOM period**
+**সাধারণ ভুল ১: CUSTOM period-এর জন্য from_date/to_date না দেওয়া**
 ```python
-# ERROR: CUSTOM requires dates
+# ERROR: CUSTOM-এর জন্য তারিখ দিতে হয়
 try:
     deals = await sugar.get_deals(Period.CUSTOM)
 except ValueError as e:
     print(e)  # "from_date and to_date required for CUSTOM period"
 ```
 
-**Solution:** Always provide dates for CUSTOM
+**সমাধান:** CUSTOM-এর জন্য সব সময় তারিখ দিন
 ```python
 deals = await sugar.get_deals(
     Period.CUSTOM,
@@ -263,37 +263,37 @@ deals = await sugar.get_deals(
 )
 ```
 
-**Pitfall 2: Assuming list is never empty**
+**সাধারণ ভুল ২: list কখনো খালি হয় না ধরে নেওয়া
 ```python
-# ERROR: Crashes if no deals
+# ERROR: কোনো deal না থাকলে program crash করে
 deals = await sugar.get_deals_today()
 first_deal = deals[0]  # IndexError if empty
 ```
 
-**Solution:** Check if list is empty
+**সমাধান:** list খালি কি না পরীক্ষা করুন
 ```python
 deals = await sugar.get_deals_today()
 
 if deals:
     first_deal = deals[0]
 else:
-    print("No deals today")
+    print("আজ কোনো deal হয়নি")
 ```
 
-**Pitfall 3: Exceeding 10,000 position limit**
+**সাধারণ ভুল ৩: Exceeding 10,000 position limit**
 ```python
-# Get deals for entire year
+# পুরো বছরের deal নিন
 deals = await sugar.get_deals(
     Period.CUSTOM,
     from_date=date(2023, 1, 1),
     to_date=date(2023, 12, 31)
 )
-# Returns max 10,000 positions
+# সর্বোচ্চ ১০,০০০টি position ফেরত দেয়
 ```
 
-**Solution:** Split large date ranges
+**সমাধান:** Split large date ranges
 ```python
-# Get deals month by month for large ranges
+# বড় সময়সীমার জন্য মাস ধরে deal নিন
 from datetime import date, timedelta
 
 all_deals = []
@@ -313,9 +313,9 @@ while current <= end:
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Calculate win rate**
+**পরামর্শ ১: Calculate win rate**
 
 ```python
 deals = await sugar.get_deals_today()
@@ -325,10 +325,10 @@ if deals:
     losers = [d for d in deals if d.profit < 0]
 
     win_rate = (len(winners) / len(deals)) * 100
-    print(f"Win rate: {win_rate:.1f}%")
+    print(f"জয়ের হার: {win_rate:.1f}%")
 ```
 
-**Tip 2: Find best/worst trade**
+**পরামর্শ ২: Find best/worst trade**
 ```python
 deals = await sugar.get_deals_this_week()
 
@@ -336,11 +336,11 @@ if deals:
     best = max(deals, key=lambda d: d.profit)
     worst = min(deals, key=lambda d: d.profit)
 
-    print(f"Best trade: #{best.ticket} ${best.profit:.2f}")
-    print(f"Worst trade: #{worst.ticket} ${worst.profit:.2f}")
+    print(f"সেরা trade: #{best.ticket} ${best.profit:.2f}")
+    print(f"সবচেয়ে খারাপ trade: #{worst.ticket} ${worst.profit:.2f}")
 ```
 
-**Tip 3: Average profit per trade**
+**পরামর্শ ৩: Average profit per trade**
 ```python
 deals = await sugar.get_deals_this_month()
 
@@ -348,13 +348,13 @@ if deals:
     total_profit = sum(d.profit for d in deals)
     avg_profit = total_profit / len(deals)
 
-    print(f"Average per trade: ${avg_profit:.2f}")
+    print(f"প্রতি trade-এ গড়: ${avg_profit:.2f}")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_profit](get_profit.md) - Get total profit for period
+- [get_profit](get_profit.md) - সময়সীমার মোট profit পান
 - [get_daily_stats](get_daily_stats.md) - Comprehensive daily statistics
 - [get_open_positions](../7.%20Position_Information/get_open_positions.md) - Current positions

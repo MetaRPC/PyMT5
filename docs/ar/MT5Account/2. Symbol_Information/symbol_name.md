@@ -2,7 +2,7 @@
 
 > **الطلب:** استرجاع اسم الرمز وفق موضعه في الفهرس.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_name(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`

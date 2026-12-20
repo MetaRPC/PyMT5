@@ -1,16 +1,16 @@
-# Modify Position SL/TP (`modify_position_sltp`)
+# position-এর SL/TP পরিবর্তন করুন (`modify_position_sltp`)
 
-> **Sugar method:** Modifies Stop Loss and/or Take Profit of an open position.
+> **Sugar method:** খোলা position-এর Stop Loss এবং/অথবা Take Profit পরিবর্তন করে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.modify_position_sltp(ticket, sl, tp)`
-* **Returns:** `True` if modified successfully, `False` otherwise
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** পরিবর্তন সফল হলে `True`, নইলে `False`
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def modify_position_sltp(
@@ -23,46 +23,46 @@ async def modify_position_sltp(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `ticket` | `int` | Yes | - | Position ticket number |
-| `sl` | `Optional[float]` | No | `None` | New Stop Loss price (None to keep current) |
-| `tp` | `Optional[float]` | No | `None` | New Take Profit price (None to keep current) |
+| `ticket` | `int` | হ্যাঁ | - | position-এর ticket number |
+| `sl` | `Optional[float]` | না | `None` | নতুন Stop Loss price (বর্তমানটি রাখতে `None` দিন) |
+| `tp` | `Optional[float]` | না | `None` | নতুন Take Profit price (বর্তমানটি রাখতে `None` দিন) |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `bool` | `True` if modification successful (return_code == 10009), `False` otherwise |
+| `bool` | পরিবর্তন সফল হলে (return_code == 10009) `True`, নইলে `False` |
 
-**Raises:**
-- `ValueError` if position with given ticket not found
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Fetches current position by ticket
-- Modifies Stop Loss and/or Take Profit
-- Preserves unmodified values
-- Validates modification with terminal
-
-**Key behaviors:**
-
-- Pass `None` to keep current SL or TP unchanged
-- Must respect broker's minimum stop level
-- SL/TP must be valid for position direction
-- Returns False if modification failed
+**যে error হতে পারে:**
+- দেওয়া ticket-এর position না পাওয়া গেলে `ValueError`
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- ticket দিয়ে বর্তমান position খুঁজে আনে
+- Stop Loss এবং/অথবা Take Profit পরিবর্তন করে
+- যে value পরিবর্তন করা হয়নি, সেটি আগের মতো রাখে
+- terminal-এ পরিবর্তনটি যাচাই করে
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- বর্তমান SL বা TP অপরিবর্তিত রাখতে `None` দিন
+- broker-এর minimum stop level মানতে হবে
+- position-এর দিক অনুযায়ী SL/TP বৈধ হতে হবে
+- পরিবর্তন ব্যর্থ হলে False ফেরত দেয়
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.modify_position_sltp()
@@ -78,18 +78,18 @@ TradingHelperService.OrderModify()
     ↓ MT5 Terminal
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar fetches all positions via Service.get_opened_orders()
-2. Sugar searches for position with matching ticket
-3. If not found, raises ValueError
-4. Sugar preserves current SL/TP if new values are None
-5. Sugar creates OrderModifyRequest with ticket and new SL/TP
-6. Sugar calls Service.modify_order()
-7. Service forwards to Account.order_modify()
-8. Returns True if returned_code == 10009, False otherwise
+১. Sugar, Service.get_opened_orders() দিয়ে সব position আনে
+২. Sugar মিলে যাওয়া ticket-এর position খোঁজে
+৩. position না পেলে ValueError তোলে
+৪. নতুন value None হলে বর্তমান SL/TP রেখে দেয়
+৫. ticket ও নতুন SL/TP-সহ OrderModifyRequest তৈরি করে
+৬. Sugar Service.modify_order() call করে
+৭. Service request-টি Account.order_modify()-এ পাঠায়
+৮. returned_code == 10009 হলে True ফেরত দেয়, False otherwise
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1196`
 - Service: `src/pymt5/mt5_service.py:963`
@@ -97,26 +97,26 @@ TradingHelperService.OrderModify()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `modify_position_sltp()` when:**
+**`modify_position_sltp()` ব্যবহার করুন, যখন:**
 
-- Adjusting Stop Loss after position moves in profit
-- Setting Take Profit after opening position
-- Implementing trailing stop strategies
-- Risk management adjustments
+- position লাভে গেলে Stop Loss সমন্বয় করতে
+- position খোলার পর Take Profit set করতে
+- trailing stop strategy তৈরি করতে
+- risk management সমন্বয় করতে
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Want to modify only SL (use `modify_position_sl()` for clarity)
-- Want to modify only TP (use `modify_position_tp()` for clarity)
-- Position already closed
+- শুধু SL পরিবর্তন করতে চাইলে (`modify_position_sl()` ব্যবহার করুন)
+- শুধু TP পরিবর্তন করতে চাইলে (`modify_position_tp()` ব্যবহার করুন)
+- position আগে থেকেই বন্ধ
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Add SL/TP to Existing Position
+### উদাহরণ ১: Add SL/TP to Existing Position
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -132,11 +132,11 @@ async def add_stops():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open position without SL/TP
+    # position খুলুন without SL/TP
     ticket = await sugar.buy_market(volume=0.1)
-    print(f"Position opened: #{ticket}")
+    print(f"position খোলা হয়েছে: #{ticket}")
 
-    # Add SL/TP after opening
+    # খোলার পর SL/TP যোগ করুন
     success = await sugar.modify_position_sltp(
         ticket=ticket,
         sl=1.0800,  # Stop Loss at 1.0800
@@ -144,13 +144,13 @@ async def add_stops():
     )
 
     if success:
-        print("SL/TP added successfully")
+        print("SL/TP সফলভাবে যোগ হয়েছে")
     else:
-        print("Failed to add SL/TP")
+        print("SL/TP যোগ করা যায়নি")
 
 ```
 
-### Example 2: Move Stop Loss to Breakeven
+### উদাহরণ ২: Move Stop Loss to Breakeven
 
 ```python
 async def breakeven_stop():
@@ -164,7 +164,7 @@ async def breakeven_stop():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open BUY position at 1.0850
+    # 1.0850-এ BUY position খুলুন
     ticket = await sugar.buy_market_with_sltp(
         volume=0.1,
         sl_pips=50,   # Initial SL 50 pips
@@ -173,11 +173,11 @@ async def breakeven_stop():
 
     entry_price = await sugar.get_ask()  # 1.0850
 
-    # Monitor position
+    # position পর্যবেক্ষণ করুন
     while True:
         current_price = await sugar.get_bid()
 
-        # Move SL to breakeven when in 30 pips profit
+        # 30 pips profit হলে SL breakeven-এ সরান
         if current_price >= entry_price + 0.0030:
             success = await sugar.modify_position_sltp(
                 ticket=ticket,
@@ -186,14 +186,14 @@ async def breakeven_stop():
             )
 
             if success:
-                print("Stop Loss moved to breakeven")
+                print("Stop Loss breakeven-এ সরানো হয়েছে")
                 break
 
         await asyncio.sleep(5)
 
 ```
 
-### Example 3: Trailing Stop
+### উদাহরণ ৩: Trailing Stop
 
 ```python
 async def trailing_stop():
@@ -207,7 +207,7 @@ async def trailing_stop():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open BUY position
+    # BUY position খুলুন
     ticket = await sugar.buy_market(volume=0.1)
 
     entry_price = await sugar.get_ask()
@@ -216,21 +216,21 @@ async def trailing_stop():
     best_price = entry_price
     current_sl = entry_price - 0.0050  # Initial SL 50 pips
 
-    # Set initial SL
+    # প্রাথমিক SL set করুন
     await sugar.modify_position_sltp(ticket, sl=current_sl, tp=None)
 
-    # Trail the stop
+    # stop-কে price-এর সঙ্গে এগিয়ে নিন
     while True:
         current_price = await sugar.get_bid()
 
-        # Update best price
+        # সবচেয়ে অনুকূল price update করুন
         if current_price > best_price:
             best_price = current_price
 
-            # Calculate new SL
+            # নতুন SL হিসাব করুন
             new_sl = best_price - trailing_distance
 
-            # Only move SL up, never down
+            # SL শুধু ওপরে সরান, never down
             if new_sl > current_sl:
                 success = await sugar.modify_position_sltp(
                     ticket=ticket,
@@ -240,7 +240,7 @@ async def trailing_stop():
 
                 if success:
                     current_sl = new_sl
-                    print(f"SL trailed to {new_sl:.5f}")
+                    print(f"SL সরিয়ে নেওয়া হয়েছে: {new_sl:.5f}")
 
         await asyncio.sleep(5)
 
@@ -248,25 +248,25 @@ async def trailing_stop():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Wrong SL/TP direction**
+**সাধারণ ভুল ১: Wrong SL/TP direction**
 ```python
-# BUY position opened at 1.0850
+# 1.0850-এ BUY position খোলা হয়েছে
 ticket = await sugar.buy_market()
 
-# ERROR: SL above entry, TP below entry (backwards!)
+# ERROR: SL entry-এর ওপরে, TP নিচে (দিক উল্টো!)
 await sugar.modify_position_sltp(
     ticket=ticket,
     sl=1.0900,  # WRONG: SL above entry
     tp=1.0800   # WRONG: TP below entry
 )
-# Modification will likely fail
+# পরিবর্তনটি ব্যর্থ হওয়ার সম্ভাবনা আছে
 ```
 
-**Solution:** Remember BUY: SL below, TP above
+**সমাধান:** মনে রাখুন, BUY হলে SL entry-এর নিচে এবং TP ওপরে
 ```python
-# BUY position at 1.0850
+# 1.0850-এ BUY position
 await sugar.modify_position_sltp(
     ticket=ticket,
     sl=1.0800,  # Correct: SL below entry
@@ -274,16 +274,16 @@ await sugar.modify_position_sltp(
 )
 ```
 
-**Pitfall 2: Not handling position not found**
+**সাধারণ ভুল ২: Not handling position not found**
 ```python
-# Position already closed or invalid ticket
+# position আগেই বন্ধ হয়েছে অথবা ticket বৈধ নয়
 try:
     await sugar.modify_position_sltp(ticket=999999, sl=1.0800)
 except ValueError as e:
     print(e)  # "Position 999999 not found"
 ```
 
-**Solution:** Check position exists first
+**সমাধান:** Check position exists first
 ```python
 positions_data = await sugar._service.get_opened_orders()
 
@@ -292,27 +292,27 @@ position_exists = any(pos.ticket == ticket for pos in positions_data.position_in
 if position_exists:
     await sugar.modify_position_sltp(ticket, sl=1.0800)
 else:
-    print(f"Position {ticket} not found")
+    print(f"position {ticket} পাওয়া যায়নি")
 ```
 
-**Pitfall 3: SL/TP too close to current price**
+**সাধারণ ভুল ৩: SL/TP বর্তমান price-এর খুব কাছে রাখা
 ```python
-# Broker requires minimum 10 pips stop level
+# broker-এর stop level-এর ন্যূনতম দূরত্ব 10 pips
 bid = await sugar.get_bid()  # 1.0850
 
-# ERROR: SL only 2 pips away (broker minimum is 10)
+# ERROR: SL মাত্র 2 pips দূরে, broker-এর minimum হলো 10
 await sugar.modify_position_sltp(
     ticket=ticket,
     sl=bid - 0.0002  # Too close!
 )
-# Returns False
+# False ফেরত দেয়
 ```
 
-**Solution:** Respect broker's minimum stop level
+**সমাধান:** Respect broker's minimum stop level
 ```python
 bid = await sugar.get_bid()
 
-# Use at least broker minimum (e.g., 10 pips)
+# broker-এর minimum দূরত্ব অন্তত রাখুন (যেমন 10 pips)
 await sugar.modify_position_sltp(
     ticket=ticket,
     sl=bid - 0.0010  # 10 pips away
@@ -321,47 +321,47 @@ await sugar.modify_position_sltp(
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Modify only what you need**
+**পরামর্শ ১: Modify only what you need**
 ```python
-# Only modify SL, keep TP unchanged
+# শুধু SL পরিবর্তন করুন, TP অপরিবর্তিত রাখুন
 await sugar.modify_position_sltp(ticket, sl=1.0800, tp=None)
 
-# Only modify TP, keep SL unchanged
+# শুধু TP পরিবর্তন করুন, SL অপরিবর্তিত রাখুন
 await sugar.modify_position_sltp(ticket, sl=None, tp=1.0950)
 
-# Modify both
+# দুটিই পরিবর্তন করুন
 await sugar.modify_position_sltp(ticket, sl=1.0800, tp=1.0950)
 ```
 
-**Tip 2: Remove SL/TP by setting to 0**
+**পরামর্শ ২: Remove SL/TP by setting to 0**
 ```python
-# Remove Stop Loss and Take Profit
+# Stop Loss ও Take Profit সরিয়ে দিন
 await sugar.modify_position_sltp(ticket, sl=0.0, tp=0.0)
 ```
 
-**Tip 3: Batch modify multiple positions**
+**পরামর্শ ৩: Batch modify multiple positions**
 ```python
-# Modify SL for all positions
+# সব position-এর SL পরিবর্তন করুন
 positions_data = await sugar._service.get_opened_orders()
 
 for pos in positions_data.position_infos:
-    # Move SL to breakeven for all profitable positions
+    # লাভে থাকা সব position-এর SL breakeven-এ সরান
     if pos.profit > 0:
         await sugar.modify_position_sltp(
             ticket=pos.ticket,
             sl=pos.price_open,  # Entry price
             tp=None
         )
-        print(f"Position #{pos.ticket} moved to breakeven")
+        print(f"position #{pos.ticket}-এর stop breakeven-এ সরানো হয়েছে")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [modify_position_sl](modify_position_sl.md) - Modify only Stop Loss
-- [modify_position_tp](modify_position_tp.md) - Modify only Take Profit
-- [buy_market_with_sltp](../5.%20Trading_With_SLTP/buy_market_with_sltp.md) - Open with SL/TP
-- [close_position](close_position.md) - Close position completely
+- [modify_position_sl](modify_position_sl.md) — শুধু Stop Loss পরিবর্তন করুন
+- [modify_position_tp](modify_position_tp.md) — শুধু Take Profit পরিবর্তন করুন
+- [buy_market_with_sltp](../5.%20Trading_With_SLTP/buy_market_with_sltp.md) — SL/TP-সহ BUY position খুলুন
+- [close_position](close_position.md) — position বন্ধ করুন completely

@@ -1,6 +1,6 @@
 # PyMT5 es asíncrono (y cómo crear una interfaz síncrona)
 
-> **PyMT5 solo ofrece una API asíncrona.** Todos los métodos de `MT5Account`, `MT5Service` y `MT5Sugar` son corutinas que se llaman con `await`; no existen variantes síncronas. Esta guía explica el motivo y muestra cómo envolver la API asíncrona si el proyecto necesita una interfaz bloqueante.
+> **PyMT5 solo ofrece una API asíncrona.** Todos los métodos de `MT5Account`, `MT5Service` y `MT5Sugar` son corutinas que se llaman con `await`; no existen variantes síncronas. Esta guía explica el motivo y muestra cómo crear un wrapper para la API asíncrona si el proyecto necesita una interfaz bloqueante.
 
 ---
 
@@ -20,6 +20,7 @@ summary = await service.get_account_summary()  # ✅ Espera la respuesta
 summary = service.get_account_summary()        # ❌ Esto es un objeto corutina, no los datos
 ```
 
+
 ### Ejecutar código asíncrono desde un script normal
 
 No necesitas un framework: ejecuta la corutina principal con `asyncio.run(...)`.
@@ -35,20 +36,21 @@ async def main():
     service = MT5Service(account)
 
     summary = await service.get_account_summary()
-    print(f"Balance: {summary.balance}, Patrimonio: {summary.equity}")
+    print(f"Saldo: {summary.balance}, Patrimonio: {summary.equity}")
 
     await account.disconnect()
 
 asyncio.run(main())
 ```
 
+
 En Jupyter, el bucle ya está activo; puedes usar `await` directamente en una celda.
 
 ---
 
-## Crear una envoltura síncrona
+## Crear tu propio wrapper síncrono
 
-Puede que tengas que llamar desde código síncrono, por ejemplo, desde una aplicación heredada, un framework web síncrono, una consola sencilla o una biblioteca que expone una API bloqueante. Puedes crear tu propia envoltura; el SDK no lo impide.
+Puede que tengas que llamar desde código síncrono, por ejemplo, desde una aplicación heredada, un framework web síncrono, una consola sencilla o una biblioteca que expone una API bloqueante. Puedes crear tu propio wrapper; el SDK no lo impide.
 
 ### ⚠️ Por qué no conviene llamar a `asyncio.run()` en cada operación
 
@@ -72,6 +74,7 @@ def get_balance_once() -> float:
 
 balance = get_balance_once()
 ```
+
 
 ### ✅ Patrón reutilizable: bucle persistente en un hilo de fondo
 
@@ -110,7 +113,7 @@ service = MT5Service(account)
 sugar = MT5Sugar(service, default_symbol=config["test_symbol"])
 
 summary = mt5.run(service.get_account_summary())  # Llamada bloqueante
-print(f"Balance: {summary.balance}")
+print(f"Saldo: {summary.balance}")
 
 ticket = mt5.run(sugar.buy_market("EURUSD", 0.01))  # Otra llamada bloqueante
 print(f"Posición abierta: #{ticket}")
@@ -119,13 +122,14 @@ mt5.run(account.disconnect())
 mt5.close()
 ```
 
+
 Cada llamada a `mt5.run(...)` espera hasta que termine la corutina y devuelve su resultado (o vuelve a generar la excepción). El resto del programa puede usar código síncrono normal.
 
 ### Cuándo conviene y cuándo no
 
 - **Puede convenir:** para un script puntual, código de integración dentro de una aplicación síncrona o una pequeña función bloqueante para otros usuarios.
 - **Evítalo con streaming:** los streams son generadores que se recorren con `async for`. Forzarlos a una interfaz síncrona bloquearía al llamador en cada evento. Consúmelos desde código asíncrono.
-- **Evítalo si necesitas concurrencia de alto rendimiento:** la envoltura síncrona vuelve a serializar las llamadas. Si necesitas solapar operaciones, escribe código asíncrono.
+- **Evítalo si necesitas concurrencia de alto rendimiento:** el wrapper síncrono vuelve a serializar las llamadas. Si necesitas solapar operaciones, escribe código asíncrono.
 
 ---
 
@@ -133,7 +137,7 @@ Cada llamada a `mt5.run(...)` espera hasta que termine la corutina y devuelve su
 
 - El SDK solo ofrece una API **asíncrona**: usa `await`; no hay métodos síncronos.
 - En un script, usa **`asyncio.run(main())`**; dentro de una aplicación asíncrona o Jupyter, usa `await` directamente.
-- Si necesitas llamadas bloqueantes, crea tu propia envoltura: `asyncio.run()` para una operación autocontenida o un **bucle persistente en segundo plano** con `run_coroutine_threadsafe` para reutilizar la conexión.
+- Si necesitas llamadas bloqueantes, crea tu propio wrapper: `asyncio.run()` para una operación autocontenida o un **bucle persistente en segundo plano** con `run_coroutine_threadsafe` para reutilizar la conexión.
 - Mantén el streaming y la concurrencia alta en código asíncrono.
 
 ## Véase también

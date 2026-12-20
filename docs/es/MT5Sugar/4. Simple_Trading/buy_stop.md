@@ -23,6 +23,7 @@ async def buy_stop(
 ) -> int
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -80,6 +81,7 @@ MT5Account.order_send()
 TradingHelperService.OrderSend()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -150,6 +152,7 @@ async def breakout_buy():
 # Orden BUY STOP colocada: #123456793
 ```
 
+
 ### Ejemplo 2: varios niveles de ruptura
 
 ```python
@@ -183,6 +186,7 @@ async def tiered_breakout():
 
     print(f"Total de órdenes de ruptura: {len(tickets)}")
 ```
+
 
 ### Ejemplo 3: seguimiento de tendencia con BUY STOP
 
@@ -218,6 +222,7 @@ async def trend_following():
     print(f"Orden: #{ticket}")
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -232,12 +237,14 @@ except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for BUY STOP"
 ```
 
+
 **Solución:** comprueba que el precio stop esté por encima del ASK actual.
 ```python
 ask = await sugar.get_ask()  # 1.0850
 stop_price = ask + 0.0020    # 1.0870 (por encima del precio actual)
 ticket = await sugar.buy_stop(price=stop_price)
 ```
+
 
 **Error 2: confundir BUY STOP con BUY LIMIT**
 ```python
@@ -253,6 +260,7 @@ buy_limit = await sugar.buy_limit(price=1.0840)
 buy_stop = await sugar.buy_stop(price=1.0870)
 ```
 
+
 **Error 3: rupturas falsas**
 ```python
 # El precio alcanza el nivel stop y luego se da la vuelta
@@ -265,6 +273,7 @@ ticket = await sugar.buy_stop(price=1.0870)
 # Después vuelve a 1.0850
 ```
 
+
 **Solución:** coloca el nivel stop más allá de una zona relevante y considera un margen adicional.
 ```python
 # Añade un margen por encima de la resistencia
@@ -274,6 +283,7 @@ buffer = 0.0005  # 5 pips
 stop_price = resistance + buffer  # 1.0875
 ticket = await sugar.buy_stop(price=stop_price)
 ```
+
 
 ---
 
@@ -292,6 +302,7 @@ ticket = await sugar.buy_stop(price=stop_price)
 # Supervisa la cuenta y modifica la posición cuando se abra
 ```
 
+
 **Consejo 2: usa el máximo diario como referencia**
 ```python
 # Estrategia de ruptura: compra por encima del máximo del día anterior
@@ -306,6 +317,7 @@ ticket = await sugar.buy_stop(
     comment="Above yesterday high"
 )
 ```
+
 
 ---
 

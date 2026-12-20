@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_is_synchronized(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolIsSynchronized` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolIsSynchronized` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -38,7 +38,6 @@ Utiliza este método para verificar la disponibilidad de los datos del símbolo:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [symbol_is_synchronized - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_is_synchronized_HOW.md)**
 
 ---
@@ -102,7 +101,7 @@ message SymbolIsSynchronizedData {
 ## 🧩 Notas y consejos
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios mediante la reconexión automática a través de `execute_with_reconnect`.
-- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Acceso al valor:** el objeto devuelto tiene un campo `.synchronized` (no `.is_synchronized`).
 - **Selección del símbolo:** si `synchronized` es `False`, llama a `symbol_select(symbol, True)` para añadir el símbolo a Market Watch.
 - **Retraso de sincronización:** después de seleccionar un símbolo, la sincronización puede tardar entre 1 y 2 segundos.
@@ -157,13 +156,12 @@ async def get_synchronized_tick(account, symbol: str):
     tick = await account.symbol_info_tick(symbol)
     return tick
 
-
 # Uso
 tick = await get_synchronized_tick(account, "EURUSD")
 print(f"Bid: {tick.bid}, Ask: {tick.ask}")
 ```
 
-### 3) Esperar a que se complete la sincronización con un timeout
+### 3) Esperar a que se complete la sincronización con un tiempo de espera
 
 ```python
 import asyncio
@@ -186,7 +184,7 @@ async def wait_for_synchronization(
             print(f"{symbol} sincronizado")
             return True
 
-        # Comprobar el timeout
+        # Comprobar el tiempo de espera
         elapsed = asyncio.get_event_loop().time() - start_time
         if elapsed >= timeout:
             print(f"Se agotó el tiempo de espera para la sincronización de {symbol}")
@@ -194,7 +192,6 @@ async def wait_for_synchronization(
 
         # Esperar antes de la siguiente comprobación
         await asyncio.sleep(check_interval)
-
 
 # Uso
 if await wait_for_synchronization(account, "BTCUSD", timeout=10):
@@ -228,7 +225,6 @@ async def check_symbols_sync(account, symbols: list[str]):
         print(f"{symbol:<10} {status:<15}")
 
     return results
-
 
 # Uso
 symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
@@ -271,7 +267,6 @@ async def ensure_symbol_synchronized(
     print(f"No se pudo sincronizar {symbol} después de {max_retries} intentos")
     return False
 
-
 # Uso
 if await ensure_symbol_synchronized(account, "EURUSD"):
     tick = await account.symbol_info_tick("EURUSD")
@@ -297,7 +292,7 @@ try:
     else:
         print("El símbolo necesita sincronización")
 except Exception as e:
-    print(f"Timeout o error: {e}")
+    print(f"Tiempo de espera o error: {e}")
 ```
 
 ### 7) Validar el símbolo antes de realizar una operación de trading
@@ -348,7 +343,6 @@ async def validate_symbol_ready(account, symbol: str) -> bool:
 
     print(f"El símbolo {symbol} está listo para operar")
     return True
-
 
 # Uso
 if await validate_symbol_ready(account, "EURUSD"):

@@ -86,7 +86,7 @@ MarketInfoService.SymbolInfoTick()
 **الملفات ذات الصلة:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:545`
-- Internal call to get_price_info: `src/pymt5/mt5_sugar.py:530`
+- الاستدعاء الداخلي لـ`get_price_info()`: `src/pymt5/mt5_sugar.py:530`
 
 ---
 
@@ -276,11 +276,11 @@ except TimeoutError:
 # فحص سريع لتوفر السوق
 try:
     await sugar.wait_for_price(timeout=2.0)
-    market_مفتوح = True
+    market_open = True
 except TimeoutError:
-    market_مفتوح = False
+    market_open = False
 
-print(f"السوق {'مفتوح' if market_مفتوح else 'مغلق'}")
+print(f"السوق {'مفتوح' if market_open else 'مغلق'}")
 ```
 
 **النصيحة 3: دمجها مع تحديد الرمز**

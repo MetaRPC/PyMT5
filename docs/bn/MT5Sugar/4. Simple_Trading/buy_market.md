@@ -1,16 +1,16 @@
-# Open BUY Position at Market (`buy_market`)
+# market price-এ BUY position খুলুন (`buy_market`)
 
-> **Sugar method:** Opens BUY position at current market price in one call.
+> **Sugar method:** একটি call-এ বর্তমান market price-এ BUY position খোলে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.buy_market(symbol, volume, comment, magic)`
-* **Returns:** Position ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** position-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def buy_market(
@@ -24,75 +24,75 @@ async def buy_market(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Position volume in lots |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ position-এর volume |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Position ticket number (unique identifier) |
+| `int` | position-এর ticket number (অনন্য identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order execution fails (returned_code != 10009)
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order execute করতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Fetches current ASK price from terminal
-- Creates BUY market order request
-- Executes order with 10 points slippage tolerance
-- Returns ticket number on success
+- terminal থেকে বর্তমান ASK price সংগ্রহ করে
+- BUY market order-এর request তৈরি করে
+- ১০ points slippage tolerance-সহ order execute করে
+- সফল হলে ticket number ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- BUY = profit when price RISES
-- Uses ASK price (higher price)
+- price বাড়লে BUY-তে লাভ হয়
+- ASK price ব্যবহার করে (এটি তুলনামূলক বেশি)
 - Default slippage: 10 points
-- Raises exception if order fails
-- Position opens immediately at market
+- order ব্যর্থ হলে exception তোলে
+- market price-এ সঙ্গে সঙ্গে position খোলে
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.buy_market()
-    ↓ fetches price
+    ↓ price সংগ্রহ করে
 MT5Service.get_symbol_tick()
-    ↓ builds OrderSendRequest
+    ↓ OrderSendRequest তৈরি করে
 MT5Service.place_order()
-    ↓ calls
+    ↓ call করে
 MT5Account.order_send()
-    ↓ gRPC protobuf
+    ↓ gRPC protobuf request পাঠায়
 TradingHelperService.OrderSend()
-    ↓ MT5 Terminal
+    ↓ MT5 Terminal-এ যায়
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar fetches current tick via Service layer
-2. Sugar builds OrderSendRequest with TMT5_ORDER_TYPE_BUY
-3. Sugar calls Service.place_order() with request
-4. Service forwards to Account.order_send()
-5. Account sends gRPC request to terminal
-6. Sugar validates returned_code == 10009 (TRADE_RETCODE_DONE)
-7. Returns ticket number from result.order
+১. Sugar Service layer-এর মাধ্যমে বর্তমান tick সংগ্রহ করে
+২. Sugar TMT5_ORDER_TYPE_BUY-সহ OrderSendRequest তৈরি করে
+3. Sugar request-সহ Service.place_order() call করে
+4. Service request-টি Account.order_send()-এ পাঠায়
+5. Account terminal-এ gRPC request পাঠায়
+6. Sugar returned_code == 10009 (TRADE_RETCODE_DONE) কি না যাচাই করে
+7. result.order থেকে ticket number ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:568`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -100,27 +100,27 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `buy_market()` when:**
+**`buy_market()` ব্যবহার করুন, যখন:**
 
-- You expect price to go UP
-- Need immediate position execution
-- Don't need Stop Loss or Take Profit (simple entry)
-- Building basic trading strategies
+- price বাড়বে বলে আশা করছেন
+- সঙ্গে সঙ্গে position খুলতে চান
+- entry-তে Stop Loss বা Take Profit দরকার নেই (সাধারণ entry)
+- সাধারণ trading strategy তৈরি করছেন
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need SL/TP on entry (use `buy_market_with_sltp()`)
-- Want to enter at specific price (use `buy_limit()` or `buy_stop()`)
-- Market is closed or illiquid
-- Price is moving too fast (consider pending orders)
+- entry-র সময় SL/TP দরকার (`buy_market_with_sltp()` ব্যবহার করুন)
+- নির্দিষ্ট price-এ entry চান (`buy_limit()` বা `buy_stop()` ব্যবহার করুন)
+- market বন্ধ অথবা liquidity কম
+- price খুব দ্রুত বদলাচ্ছে (pending order বিবেচনা করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic BUY Position
+### উদাহরণ ১: Basic BUY Position
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -136,15 +136,15 @@ async def simple_buy():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open BUY position with default volume (0.01 lot)
+    # ডিফল্ট volume-এ (0.01 lot) BUY position খুলুন
     ticket = await sugar.buy_market()
-    print(f"Position opened: #{ticket}")
+    print(f"position খোলা হয়েছে: #{ticket}")
 
 # Output:
-# Position opened: #123456789
+# Position খোলা হয়েছে: #123456789
 ```
 
-### Example 2: BUY with Custom Parameters
+### উদাহরণ ২: BUY with Custom Parameters
 
 ```python
 async def buy_with_params():
@@ -158,7 +158,7 @@ async def buy_with_params():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open 0.1 lot BUY position on GBPUSD
+    # GBPUSD-এ 0.1 lot-এর BUY position খুলুন
     ticket = await sugar.buy_market(
         symbol="GBPUSD",
         volume=0.1,
@@ -169,7 +169,7 @@ async def buy_with_params():
     print(f"GBPUSD BUY: ticket #{ticket}")
 ```
 
-### Example 3: Error Handling
+### উদাহরণ ৩: Error Handling
 
 ```python
 async def safe_buy():
@@ -185,24 +185,24 @@ async def safe_buy():
 
     try:
         ticket = await sugar.buy_market(volume=0.1)
-        print(f"Success! Ticket: {ticket}")
+        print(f"সফল! Ticket: {ticket}")
 
-        # Get current balance after trade
+        # trade-এর পর বর্তমান balance নিন
         balance = await sugar.get_balance()
-        print(f"New balance: ${balance}")
+        print(f"নতুন balance: ${balance}")
 
     except RuntimeError as e:
-        print(f"Order failed: {e}")
-        # Handle failure (e.g., insufficient margin, market closed)
+        print(f"order ব্যর্থ: {e}")
+        # ব্যর্থতা সামলান (যেমন margin অপর্যাপ্ত বা market বন্ধ)
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: No symbol specified**
+**সাধারণ ভুল ১: No symbol specified**
 ```python
-# ERROR: No default symbol set
+# ERROR: default symbol set করা নেই
 account = MT5Account.create(
     user=123,
     password="pass",
@@ -215,96 +215,96 @@ await sugar.quick_connect("YourBroker-Demo")
 ticket = await sugar.buy_market()  # Raises ValueError
 ```
 
-**Solution:** Always set default or pass symbol explicitly
+**সমাধান:** সব সময় default set করুন অথবা symbol সরাসরি দিন
 ```python
-# Option 1: Set default
+# বিকল্প ১: default নির্ধারণ করুন
 sugar = MT5Sugar(..., default_symbol="EURUSD")
 ticket = await sugar.buy_market()
 
-# Option 2: Pass explicitly
+# বিকল্প ২: স্পষ্টভাবে মান পাঠান
 ticket = await sugar.buy_market(symbol="EURUSD")
 ```
 
-**Pitfall 2: Insufficient margin**
+**সাধারণ ভুল ২: Insufficient margin**
 ```python
-# ERROR: Trying to open position larger than account margin allows
+# ERROR: account-এর margin যতটা অনুমতি দেয় তার চেয়ে বড় position খোলার চেষ্টা
 try:
     ticket = await sugar.buy_market(volume=10.0)  # Too large
 except RuntimeError as e:
     print(e)  # "Order failed: code=10019, comment=Insufficient margin"
 ```
 
-**Solution:** Check free margin before trading
+**সমাধান:** trade করার আগে free margin পরীক্ষা করুন
 ```python
 free_margin = await sugar.get_free_margin()
-# Calculate safe volume based on free margin
+# free margin অনুযায়ী নিরাপদ volume হিসাব করুন
 safe_volume = min(requested_volume, free_margin / margin_per_lot)
 ```
 
-**Pitfall 3: Market closed**
+**সাধারণ ভুল ৩: Market closed**
 ```python
-# ERROR: Trying to trade during weekend or holidays
+# ERROR: weekend বা ছুটির দিনে trade করার চেষ্টা
 try:
     ticket = await sugar.buy_market()  # Market closed
 except RuntimeError as e:
     print(e)  # "Order failed: code=10018, comment=Market is closed"
 ```
 
-**Solution:** Check market hours or handle gracefully
+**সমাধান:** market hours পরীক্ষা করুন অথবা market বন্ধ থাকার অবস্থা ঠিকভাবে সামলান
 ```python
 try:
     ticket = await sugar.buy_market()
 except RuntimeError as e:
     if "Market is closed" in str(e):
-        print("Market closed, will retry later")
+        print("market বন্ধ, পরে আবার চেষ্টা হবে")
     else:
         raise
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Save ticket for later operations**
+**পরামর্শ ১: পরে ব্যবহারের জন্য ticket সংরক্ষণ করুন**
 ```python
-# Open position and save ticket
+# position খুলে ticket সংরক্ষণ করুন
 ticket = await sugar.buy_market(volume=0.1)
 
-# Later: close this specific position
+# পরে এই নির্দিষ্ট position বন্ধ করুন
 await sugar.close_position(ticket)
 ```
 
-**Tip 2: Use magic numbers to group trades**
+**পরামর্শ ২: trade group করতে magic number ব্যবহার করুন**
 ```python
-# Strategy 1 trades use magic 1000
+# Strategy 1-এর trade-এ magic 1000 ব্যবহার করুন
 ticket1 = await sugar.buy_market(magic=1000)
 
-# Strategy 2 trades use magic 2000
+# Strategy 2-এর trade-এ magic 2000 ব্যবহার করুন
 ticket2 = await sugar.buy_market(magic=2000)
 
-# Close only strategy 1 trades by filtering magic number
+# magic number filter করে শুধু Strategy 1-এর trade বন্ধ করুন
 ```
 
-**Tip 3: Check price before opening**
+**পরামর্শ ৩: Check price before opening**
 ```python
-# Validate entry price is reasonable
+# entry price যুক্তিসংগত কি না যাচাই করুন
 bid = await sugar.get_bid()
 ask = await sugar.get_ask()
 spread = ask - bid
 
-# Only trade if spread is reasonable
+# spread যুক্তিসংগত হলেই trade করুন
 if spread < 0.0005:  # 5 pips for EURUSD
     ticket = await sugar.buy_market()
 else:
-    print(f"Spread too wide: {spread}")
+    print(f"spread অনেক বেশি: {spread}")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [sell_market](sell_market.md) - Open SELL position at market
-- [buy_limit](buy_limit.md) - Place BUY LIMIT pending order
-- [buy_stop](buy_stop.md) - Place BUY STOP pending order
-- [buy_market_with_sltp](../5.%20Trading_With_SLTP/buy_market_with_sltp.md) - Open BUY with SL/TP
-- [close_position](../6.%20Position_Management/close_position.md) - Close position by ticket
+- [sell_market](sell_market.md) - market-এ SELL position খুলুন
+- [buy_limit](buy_limit.md) — BUY LIMIT pending order দিন
+- [buy_stop](buy_stop.md) — BUY STOP pending order দিন
+- [buy_market_with_sltp](../5.%20Trading_With_SLTP/buy_market_with_sltp.md) - SL/TP-সহ BUY position খুলুন
+- [close_position](../6.%20Position_Management/close_position.md) - ticket দিয়ে position বন্ধ করুন

@@ -152,13 +152,13 @@ if tx.order_ticket not in order_states:
 
 عند ظهور `order_ticket` لأول مرة:
 
-* a new record is created
+* يُنشأ سجل جديد
 * يبدأ جمع سجل الحالات
 * تُضاف الأحداث اللاحقة بالتتابع
 
 ---
 
-### 5️⃣ Recording Order State
+### 5️⃣ تسجيل حالة الأمر
 
 ```python
 order_states[tx.order_ticket].append({...})
@@ -174,7 +174,7 @@ order_states[tx.order_ticket].append({...})
 
 ---
 
-### 6️⃣ Reconstructing Lifecycle
+### 6️⃣ إعادة بناء دورة الحياة
 
 ```python
 for i, state in enumerate(order_states[tx.order_ticket], 1):

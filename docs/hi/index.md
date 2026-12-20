@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">सीखें</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">शुरुआत करें</div>
       <p class="hx-gcDesc">यहाँ नए हैं? सेटअप, कॉन्फ़िगरेशन और SDK की संरचना के अवलोकन से शुरू करें।</p>
       <div class="hx-gcCount">सेटअप · अवलोकन</div>
     </div>
@@ -46,7 +46,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">आर्किटेक्चर</div>
-      <div class="hx-gcTitle">Project Map</div>
+      <div class="hx-gcTitle">प्रोजेक्ट का नक्शा</div>
       <p class="hx-gcDesc">आर्किटेक्चर अवलोकन — निम्न, मध्य और sugar परतें कैसे मिलकर काम करती हैं।</p>
       <div class="hx-gcCount">संरचना · परतें</div>
     </div>

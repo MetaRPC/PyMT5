@@ -1,49 +1,50 @@
-# Get Historical Closed Positions
+# অতীতে বন্ধ হওয়া পজিশনের তথ্য পাওয়া
 
-> **Request:** historical closed positions within a time range with sorting and pagination support.
+> **Request:** sorting এবং pagination সাপোর্টসহ নির্দিষ্ট সময়সীমার মধ্যে অতীতে বন্ধ হওয়া পজিশনের তথ্য পাওয়া।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Low-level API:** `MT5Account.positions_history(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
-* **gRPC service:** `mt5_term_api.AccountHelper`
-* **Proto definition:** `PositionsHistory` (defined in `mt5-term-api-account-helper.proto`)
-* **Enums in this method:** 2 enums with 13 total constants (1 input, 1 output)
+* **নিম্ন-স্তরের API:** `MT5Account.positions_history(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
+* **gRPC সার্ভিস:** `mt5_term_api.AccountHelper`
+* **Proto ডেফিনিশন:** `PositionsHistory` (`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত)
+* **এই মেথডের enum:** 2টি enum এবং মোট 13টি constant (1টি ইনপুট, 1টি আউটপুট)
 
 ### RPC
 
-* **Service:** `mt5_term_api.AccountHelper`
-* **Method:** `PositionsHistory(PositionsHistoryRequest) -> PositionsHistoryReply`
-* **Low-level client (generated):** `AccountHelperStub.PositionsHistory(request, metadata, timeout)`
+* **সার্ভিস:** `mt5_term_api.AccountHelper`
+* **মেথড:** `PositionsHistory(PositionsHistoryRequest) -> PositionsHistoryReply`
+* **নিম্ন-স্তরের ক্লায়েন্ট (জেনারেট করা):** `AccountHelperStub.PositionsHistory(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Get historical closed positions filtered by open time range.
-* **Why you need it.** Analyze trading performance, calculate statistics on closed positions.
-* **When to use.** Use this for closed positions. Use `order_history()` for order/deal history.
-
----
-
-## 🎯 Purpose
-
-Use it to retrieve historical closed positions:
-
-* Get closed positions within date range
-* Analyze position performance
-* Calculate profit/loss by position
-* Review closed trades
-* Filter by open time
-* Pagination support for large datasets
+* **এটি কী।** পজিশন খোলার সময়সীমা অনুযায়ী ফিল্টার করা অতীতে বন্ধ হওয়া পজিশনের তথ্য পাওয়া।
+* **কেন এটি প্রয়োজন।** ট্রেডিং পারফরম্যান্স বিশ্লেষণ এবং বন্ধ হওয়া পজিশনের পরিসংখ্যান গণনা করার জন্য।
+* **কখন ব্যবহার করবেন।** বন্ধ হওয়া পজিশনের জন্য এটি ব্যবহার করুন। অর্ডার/ডিলের ইতিহাসের জন্য `order_history()` ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**-> [positions_history - How it works](../HOW_IT_WORK/3. Position_Orders_Information_HOW/positions_history_HOW.md)**
+অতীতে বন্ধ হওয়া পজিশনের তথ্য পাওয়ার জন্য এটি ব্যবহার করুন:
+
+* নির্দিষ্ট তারিখের সীমার মধ্যে বন্ধ হওয়া পজিশন পাওয়া
+* পজিশনের পারফরম্যান্স বিশ্লেষণ করা
+* পজিশন অনুযায়ী লাভ/ক্ষতি গণনা করা
+* বন্ধ হওয়া ট্রেড পর্যালোচনা করা
+* খোলার সময় অনুযায়ী ফিল্টার করা
+* বড় dataset-এর জন্য pagination সাপোর্ট
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**-> [positions_history - এটি কীভাবে কাজ করে](../HOW_IT_WORK/3. Position_Orders_Information_HOW/positions_history_HOW.md)**
+
+---
+
+## মেথড সিগনেচার
 
 ```python
 async def positions_history(
@@ -58,7 +59,7 @@ async def positions_history(
 ) -> account_helper_pb2.PositionsHistoryData
 ```
 
-**Request message:**
+**Request মেসেজ:**
 
 ```protobuf
 message PositionsHistoryRequest {
@@ -70,7 +71,7 @@ message PositionsHistoryRequest {
 }
 ```
 
-**Reply message:**
+**Reply মেসেজ:**
 
 ```protobuf
 message PositionsHistoryReply {
@@ -89,25 +90,25 @@ message PositionsHistoryData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter       | Type                                        | Description                                          |
+| প্যারামিটার | টাইপ | বিবরণ |
 | --------------- | ------------------------------------------- | ---------------------------------------------------- |
-| `sort_type`     | `AH_ENUM_POSITIONS_HISTORY_SORT_TYPE` (enum, required) | Sort mode for positions                 |
-| `open_from`     | `datetime` (optional)                       | Start of open time filter (UTC)                      |
-| `open_to`       | `datetime` (optional)                       | End of open time filter (UTC)                        |
-| `page`          | `int` (optional)                            | Page number for pagination (default 0)               |
-| `size`          | `int` (optional)                            | Items per page (default 0 = all)                     |
-| `deadline`      | `datetime` (optional)                       | Deadline for the gRPC call (UTC datetime)            |
-| `cancellation_event` | `asyncio.Event` (optional)             | Event to cancel the operation                        |
+| `sort_type` | `AH_ENUM_POSITIONS_HISTORY_SORT_TYPE` (enum, আবশ্যক) | পজিশন সাজানোর মোড |
+| `open_from` | `datetime` (ঐচ্ছিক) | পজিশন খোলার সময়ের ফিল্টারের শুরু (UTC) |
+| `open_to` | `datetime` (ঐচ্ছিক) | পজিশন খোলার সময়ের ফিল্টারের শেষ (UTC) |
+| `page` | `int` (ঐচ্ছিক) | pagination-এর জন্য পেজ নম্বর (ডিফল্ট 0) |
+| `size` | `int` (ঐচ্ছিক) | প্রতি পেজে আইটেমের সংখ্যা (ডিফল্ট 0 = সব) |
+| `deadline` | `datetime` (ঐচ্ছিক) | gRPC কলের সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (ঐচ্ছিক) | অপারেশন বাতিল করার জন্য ইভেন্ট |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 from datetime import datetime, timedelta, timezone
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 
-# Get positions opened in last 7 days
+# গত 7 দিনে খোলা পজিশনগুলো পান
 to_dt = datetime.now(timezone.utc)
 from_dt = to_dt - timedelta(days=7)
 
@@ -122,55 +123,56 @@ data = await account.positions_history(
 
 ---
 
-## ⬆️ Output - `PositionsHistoryData`
+## ⬆️ আউটপুট - `PositionsHistoryData`
 
-| Field               | Type                           | Python Type                  | Description                              |
+| ফিল্ড | টাইপ | Python টাইপ | বিবরণ |
 | ------------------- | ------------------------------ | ---------------------------- | ---------------------------------------- |
-| `history_positions` | `repeated PositionHistoryInfo` | `list[PositionHistoryInfo]`  | List of historical position records      |
-| `total_count`       | `int32`                        | `int`                        | Total matching positions across all pages |
-| `next_page_token`   | `string`                       | `str`                        | Cursor for the next page (empty if last) |
+| `history_positions` | `repeated PositionHistoryInfo` | `list[PositionHistoryInfo]` | ঐতিহাসিক পজিশনের রেকর্ডের তালিকা |
+| `total_count` | `int32` | `int` | সব পেজে ফিল্টারের সঙ্গে মিলে যাওয়া পজিশনের মোট সংখ্যা |
+| `next_page_token` | `string` | `str` | পরবর্তী পেজের জন্য cursor (শেষ পেজ হলে খালি) |
 
-**Each PositionHistoryInfo contains:**
+**প্রতিটি PositionHistoryInfo-তে রয়েছে:**
 
-| Field              | Type               | Description                                          |
+| ফিল্ড | টাইপ | বিবরণ |
 | ------------------ | ------------------ | ---------------------------------------------------- |
-| `index`            | `int32`            | Index in the result set                              |
-| `position_ticket`  | `uint64`           | Position ticket ID                                   |
-| `order_type`       | `AH_ENUM_POSITIONS_HISTORY_ORDER_TYPE` | Order type (BUY, SELL, etc.)          |
-| `open_time`        | `Timestamp`        | Position open time (server time)                     |
-| `open_time_utc`    | `Timestamp`        | Position open time (UTC)                             |
-| `close_time`       | `Timestamp`        | Position close time (server time)                    |
-| `close_time_utc`   | `Timestamp`        | Position close time (UTC)                            |
-| `volume`           | `double`           | Position volume in lots                              |
-| `open_price`       | `double`           | Open price                                           |
-| `close_price`      | `double`           | Close price                                          |
-| `stop_loss`        | `double`           | Stop loss level                                      |
-| `take_profit`      | `double`           | Take profit level                                    |
-| `market_value`     | `double`           | Market value                                         |
-| `commission`       | `double`           | Commission charged                                   |
-| `fee`              | `double`           | Additional fees                                      |
-| `profit`           | `double`           | Position profit/loss                                 |
-| `swap`             | `double`           | Swap (rollover)                                      |
-| `comment`          | `string`           | Comment                                              |
-| `symbol`           | `string`           | Symbol name                                          |
-| `magic`            | `int64`            | Magic number (EA identifier)                         |
+| `index` | `int32` | ফলাফলের set-এ index |
+| `position_ticket` | `uint64` | পজিশনের Ticket ID |
+| `order_type` | `AH_ENUM_POSITIONS_HISTORY_ORDER_TYPE` | অর্ডারের ধরন (BUY, SELL ইত্যাদি) |
+| `open_time` | `Timestamp` | পজিশন খোলার সময় (সার্ভারের সময়) |
+| `open_time_utc` | `Timestamp` | পজিশন খোলার সময় (UTC) |
+| `close_time` | `Timestamp` | পজিশন বন্ধ হওয়ার সময় (সার্ভারের সময়) |
+| `close_time_utc` | `Timestamp` | পজিশন বন্ধ হওয়ার সময় (UTC) |
+| `volume` | `double` | লটে পজিশনের ভলিউম |
+| `open_price` | `double` | ওপেন মূল্য |
+| `close_price` | `double` | ক্লোজ মূল্য |
+| `stop_loss` | `double` | Stop Loss লেভেল |
+| `take_profit` | `double` | Take Profit লেভেল |
+| `market_value` | `double` | মার্কেট মূল্য |
+| `commission` | `double` | ধার্য করা কমিশন |
+| `fee` | `double` | অতিরিক্ত ফি |
+| `profit` | `double` | পজিশনের লাভ/ক্ষতি |
+| `swap` | `double` | Swap (rollover) |
+| `comment` | `string` | মন্তব্য |
+| `symbol` | `string` | সিম্বলের নাম |
+| `magic` | `int64` | Magic number (EA identifier) |
 
 ---
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum (proto থেকে)
 
 ### `AH_ENUM_POSITIONS_HISTORY_SORT_TYPE`
 
-Defined in `mt5-term-api-account-helper.proto`.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত।
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `AH_POSITION_OPEN_TIME_ASC` | 0 | Sort by open time ascending |
-| `AH_POSITION_OPEN_TIME_DESC` | 1 | Sort by open time descending |
-| `AH_POSITION_TICKET_ASC` | 2 | Sort by ticket ID ascending |
-| `AH_POSITION_TICKET_DESC` | 3 | Sort by ticket ID descending |
+| `AH_POSITION_OPEN_TIME_ASC` | 0 | খোলার সময় অনুযায়ী ঊর্ধ্বক্রমে সাজানো |
+| `AH_POSITION_OPEN_TIME_DESC` | 1 | খোলার সময় অনুযায়ী নিম্নক্রমে সাজানো |
+| `AH_POSITION_TICKET_ASC` | 2 | Ticket ID অনুযায়ী ঊর্ধ্বক্রমে সাজানো |
+| `AH_POSITION_TICKET_DESC` | 3 | Ticket ID অনুযায়ী নিম্নক্রমে সাজানো |
 
-**Usage:**
+**ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
@@ -183,46 +185,47 @@ data = await account.positions_history(
 
 ### `AH_ENUM_POSITIONS_HISTORY_ORDER_TYPE`
 
-Defined in `mt5-term-api-account-helper.proto`. Used in `PositionHistoryInfo` to indicate order type.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত। অর্ডারের ধরন নির্দেশ করতে `PositionHistoryInfo`-তে ব্যবহৃত হয়।
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `AH_ORDER_TYPE_BUY` | 0 | Market Buy order |
-| `AH_ORDER_TYPE_SELL` | 1 | Market Sell order |
-| `AH_ORDER_TYPE_BUY_LIMIT` | 2 | Buy Limit pending order |
-| `AH_ORDER_TYPE_SELL_LIMIT` | 3 | Sell Limit pending order |
-| `AH_ORDER_TYPE_BUY_STOP` | 4 | Buy Stop pending order |
-| `AH_ORDER_TYPE_SELL_STOP` | 5 | Sell Stop pending order |
-| `AH_ORDER_TYPE_BUY_STOP_LIMIT` | 6 | Buy Stop Limit pending order |
-| `AH_ORDER_TYPE_SELL_STOP_LIMIT` | 7 | Sell Stop Limit pending order |
-| `AH_ORDER_TYPE_CLOSE_BY` | 8 | Close by opposite position |
+| `AH_ORDER_TYPE_BUY` | 0 | MARKET BUY অর্ডার |
+| `AH_ORDER_TYPE_SELL` | 1 | MARKET SELL অর্ডার |
+| `AH_ORDER_TYPE_BUY_LIMIT` | 2 | BUY LIMIT পেন্ডিং অর্ডার |
+| `AH_ORDER_TYPE_SELL_LIMIT` | 3 | SELL LIMIT পেন্ডিং অর্ডার |
+| `AH_ORDER_TYPE_BUY_STOP` | 4 | BUY STOP পেন্ডিং অর্ডার |
+| `AH_ORDER_TYPE_SELL_STOP` | 5 | SELL STOP পেন্ডিং অর্ডার |
+| `AH_ORDER_TYPE_BUY_STOP_LIMIT` | 6 | BUY STOP LIMIT পেন্ডিং অর্ডার |
+| `AH_ORDER_TYPE_SELL_STOP_LIMIT` | 7 | SELL STOP LIMIT পেন্ডিং অর্ডার |
+| `AH_ORDER_TYPE_CLOSE_BY` | 8 | বিপরীত পজিশনের মাধ্যমে বন্ধ করা |
 
-**Usage:**
+**ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
-# Filter buy positions
+# BUY পজিশন ফিল্টার করুন
 for pos in data.history_positions:
     if pos.order_type == pb2.AH_ORDER_TYPE_BUY:
-        print(f"Buy position: {pos.position_ticket}")
+        print(f"BUY পজিশন: {pos.position_ticket}")
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Filter by open time:** The `open_from` and `open_to` filter positions by when they were opened, not closed.
-* **Pagination:** Use `page` and `size` for large datasets. Set `size=0` to get all results.
-* **Automatic reconnection:** Built-in protection against transient gRPC errors.
-* **Connection required:** Call `connect_by_host_port()` or `connect_by_server_name()` first.
-* **Thread safety:** Safe to call concurrently from multiple asyncio tasks.
-* **UUID handling:** The terminal instance UUID is auto-generated by the server if not provided. For explicit control (e.g., in streaming scenarios), pass `id_=uuid4()` to constructor.
+* **খোলার সময় অনুযায়ী ফিল্টার:** `open_from` এবং `open_to` পজিশন কখন খোলা হয়েছিল তার ভিত্তিতে ফিল্টার করে, কখন বন্ধ হয়েছিল তার ভিত্তিতে নয়।
+* **Pagination:** বড় dataset-এর জন্য `page` এবং `size` ব্যবহার করুন। সব ফলাফল পেতে `size=0` সেট করুন।
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে।
+* **সংযোগ আবশ্যক:** প্রথমে `connect_by_host_port()` অথবা `connect_by_server_name()` কল করুন।
+* **Thread safety:** একাধিক asyncio task থেকে একই সময়ে নিরাপদে কল করা যায়।
+* **UUID handling:** টার্মিনাল instance-এর UUID প্রদান করা না হলে সার্ভার স্বয়ংক্রিয়ভাবে সেটি জেনারেট করে। সরাসরি নিয়ন্ত্রণের জন্য (যেমন, স্ট্রিমিং পরিস্থিতিতে), constructor-এ `id_=uuid4()` পাস করুন।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get last 30 days closed positions
+### 1) গত 30 দিনের বন্ধ হওয়া পজিশন পান
 
 ```python
 import asyncio
@@ -243,7 +246,7 @@ async def main():
     )
 
     try:
-        # Last 30 days
+        # গত 30 দিন
         to_dt = datetime.now(timezone.utc)
         from_dt = to_dt - timedelta(days=30)
 
@@ -254,7 +257,7 @@ async def main():
             size=100
         )
 
-        print(f"Closed positions: {len(data.history_positions)}")
+        print(f"বন্ধ হওয়া পজিশন: {len(data.history_positions)}")
 
         for pos in data.history_positions:
             open_time = pos.open_time.ToDatetime()
@@ -269,7 +272,7 @@ async def main():
 asyncio.run(main())
 ```
 
-### 2) Calculate total profit from closed positions
+### 2) বন্ধ হওয়া পজিশনের মোট লাভ গণনা করুন
 
 ```python
 async def calculate_closed_profit(
@@ -277,12 +280,12 @@ async def calculate_closed_profit(
     from_dt: datetime,
     to_dt: datetime
 ) -> float:
-    """Calculate total profit from closed positions"""
+    """বন্ধ হওয়া পজিশনের মোট লাভ গণনা করুন"""
     data = await account.positions_history(
         sort_type=account_helper_pb2.AH_POSITION_OPEN_TIME_ASC,
         open_from=from_dt,
         open_to=to_dt,
-        size=0  # Get all
+        size=0  # সব পজিশন পান
     )
 
     total_profit = sum(pos.profit for pos in data.history_positions)
@@ -291,22 +294,22 @@ async def calculate_closed_profit(
 
     net_profit = total_profit - total_commission + total_swap
 
-    print(f"Closed positions statistics:")
-    print(f"  Total positions: {len(data.history_positions)}")
-    print(f"  Gross profit: ${total_profit:+.2f}")
-    print(f"  Commission: ${total_commission:.2f}")
+    print(f"বন্ধ হওয়া পজিশনের পরিসংখ্যান:")
+    print(f"  মোট পজিশন: {len(data.history_positions)}")
+    print(f"  মোট লাভ: ${total_profit:+.2f}")
+    print(f"  কমিশন: ${total_commission:.2f}")
     print(f"  Swap: ${total_swap:+.2f}")
-    print(f"  Net profit: ${net_profit:+.2f}")
+    print(f"  নিট লাভ: ${net_profit:+.2f}")
 
     return net_profit
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
 profit = await calculate_closed_profit(account, from_dt, to_dt)
 ```
 
-### 3) Analyze win rate
+### 3) Win rate বিশ্লেষণ করুন
 
 ```python
 async def analyze_closed_positions(
@@ -314,7 +317,7 @@ async def analyze_closed_positions(
     from_dt: datetime,
     to_dt: datetime
 ) -> dict:
-    """Analyze closed positions performance"""
+    """বন্ধ হওয়া পজিশনের পারফরম্যান্স বিশ্লেষণ করুন"""
     data = await account.positions_history(
         sort_type=account_helper_pb2.AH_POSITION_OPEN_TIME_ASC,
         open_from=from_dt,
@@ -349,23 +352,23 @@ async def analyze_closed_positions(
         "profit_factor": abs(total_win_profit / total_loss_profit) if total_loss_profit != 0 else 0
     }
 
-    print(f"\nPosition Analysis:")
-    print(f"  Total: {total}")
-    print(f"  Wins: {wins} ({win_rate:.1f}%)")
-    print(f"  Losses: {losses}")
-    print(f"  Avg Win: ${avg_win:.2f}")
-    print(f"  Avg Loss: ${avg_loss:.2f}")
+    print(f"\nপজিশন বিশ্লেষণ:")
+    print(f"  মোট: {total}")
+    print(f"  লাভজনক পজিশন: {wins} ({win_rate:.1f}%)")
+    print(f"  ক্ষতিগ্রস্ত পজিশন: {losses}")
+    print(f"  গড় লাভ: ${avg_win:.2f}")
+    print(f"  গড় ক্ষতি: ${avg_loss:.2f}")
     print(f"  Profit Factor: {result['profit_factor']:.2f}")
 
     return result
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
 stats = await analyze_closed_positions(account, from_dt, to_dt)
 ```
 
-### 4) Get best and worst positions
+### 4) সেরা ও সবচেয়ে খারাপ পজিশন পান
 
 ```python
 async def get_best_worst_positions(
@@ -374,36 +377,36 @@ async def get_best_worst_positions(
     to_dt: datetime,
     limit: int = 5
 ):
-    """Get best and worst performing positions"""
+    """সেরা ও সবচেয়ে খারাপ পারফরম্যান্সের পজিশনগুলো পান"""
     data = await account.positions_history(
         sort_type=account_helper_pb2.AH_POSITION_OPEN_TIME_ASC,
         open_from=from_dt,
         open_to=to_dt
     )
 
-    # Sort by profit
+    # লাভ অনুযায়ী sort করুন
     sorted_positions = sorted(data.history_positions, key=lambda p: p.profit, reverse=True)
 
     best = sorted_positions[:limit]
     worst = sorted_positions[-limit:]
 
-    print(f"\nBest {limit} positions:")
+    print(f"\nসেরা {limit}টি পজিশন:")
     for i, pos in enumerate(best, 1):
         print(f"  {i}. #{pos.position_ticket} {pos.symbol}: ${pos.profit:+.2f}")
 
-    print(f"\nWorst {limit} positions:")
+    print(f"\nসবচেয়ে খারাপ {limit}টি পজিশন:")
     for i, pos in enumerate(worst, 1):
         print(f"  {i}. #{pos.position_ticket} {pos.symbol}: ${pos.profit:+.2f}")
 
     return {"best": best, "worst": worst}
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
 results = await get_best_worst_positions(account, from_dt, to_dt)
 ```
 
-### 5) Get positions by symbol
+### 5) সিম্বল অনুযায়ী পজিশন পান
 
 ```python
 async def get_symbol_closed_positions(
@@ -412,7 +415,7 @@ async def get_symbol_closed_positions(
     from_dt: datetime,
     to_dt: datetime
 ):
-    """Get closed positions for specific symbol"""
+    """নির্দিষ্ট সিম্বলের বন্ধ হওয়া পজিশন পান"""
     data = await account.positions_history(
         sort_type=account_helper_pb2.AH_POSITION_OPEN_TIME_DESC,
         open_from=from_dt,
@@ -426,18 +429,18 @@ async def get_symbol_closed_positions(
 
     total_profit = sum(pos.profit for pos in symbol_positions)
 
-    print(f"\n{symbol} closed positions: {len(symbol_positions)}")
-    print(f"Total profit: ${total_profit:+.2f}")
+    print(f"\n{symbol}-এর বন্ধ হওয়া পজিশন: {len(symbol_positions)}")
+    print(f"মোট লাভ: ${total_profit:+.2f}")
 
     return symbol_positions
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
 eurusd_positions = await get_symbol_closed_positions(account, "EURUSD", from_dt, to_dt)
 ```
 
-### 6) Export to CSV
+### 6) CSV-তে export করুন
 
 ```python
 import csv
@@ -448,7 +451,7 @@ async def export_positions_to_csv(
     to_dt: datetime,
     filename: str = "positions_history.csv"
 ):
-    """Export closed positions to CSV"""
+    """বন্ধ হওয়া পজিশন CSV-তে export করুন"""
     data = await account.positions_history(
         sort_type=account_helper_pb2.AH_POSITION_OPEN_TIME_ASC,
         open_from=from_dt,
@@ -482,9 +485,9 @@ async def export_positions_to_csv(
                 total
             ])
 
-    print(f"[OK] Exported {len(data.history_positions)} positions to {filename}")
+    print(f"[OK] {len(data.history_positions)}টি পজিশন export করা হয়েছে {filename}-এ")
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
 await export_positions_to_csv(account, from_dt, to_dt)
@@ -492,15 +495,15 @@ await export_positions_to_csv(account, from_dt, to_dt)
 
 ---
 
-## Common Patterns
+## প্রচলিত Pattern
 
-### Calculate daily profit
+### দৈনিক লাভ গণনা করা
 
 ```python
 from collections import defaultdict
 
 async def get_daily_profit(account: MT5Account, from_dt: datetime, to_dt: datetime):
-    """Calculate profit per day from closed positions"""
+    """বন্ধ হওয়া পজিশন থেকে প্রতিদিনের লাভ গণনা করুন"""
     data = await account.positions_history(
         sort_type=account_helper_pb2.AH_POSITION_OPEN_TIME_ASC,
         open_from=from_dt,
@@ -516,7 +519,7 @@ async def get_daily_profit(account: MT5Account, from_dt: datetime, to_dt: dateti
     return dict(daily_profit)
 ```
 
-### Get positions with pagination
+### Pagination সহ পজিশন পাওয়া
 
 ```python
 async def get_all_positions_paginated(
@@ -525,7 +528,7 @@ async def get_all_positions_paginated(
     to_dt: datetime,
     page_size: int = 100
 ):
-    """Get all positions using pagination"""
+    """Pagination ব্যবহার করে সব পজিশন পান"""
     all_positions = []
     page = 0
 
@@ -549,8 +552,8 @@ async def get_all_positions_paginated(
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [order_history](./order_history.md) - Get historical orders and deals
-* [opened_orders](./opened_orders.md) - Get currently open positions
-* [positions_total](./positions_total.md) - Get count of open positions
+* [order_history](./order_history.md) - ঐতিহাসিক অর্ডার ও ডিলের তথ্য পান
+* [opened_orders](./opened_orders.md) - বর্তমানে খোলা পজিশনের তথ্য পান
+* [positions_total](./positions_total.md) - খোলা পজিশনের সংখ্যা পান

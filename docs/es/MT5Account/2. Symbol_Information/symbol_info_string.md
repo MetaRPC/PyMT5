@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_info_string(...)` (definida en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolInfoString` (definida en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolInfoString` (definida en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -38,7 +38,6 @@ Utiliza este método para consultar propiedades específicas de tipo cadena de u
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **-> [symbol_info_string - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_string_HOW.md)**
 
 ---
@@ -81,7 +80,7 @@ message SymbolInfoStringData {
 
 ---
 
-## 🔽 Entrada
+## 🔽 Parámetros de entrada
 
 | Parámetro | Tipo | Descripción |
 | ----------- | -------------------------------- | ---------------------------------------------- |
@@ -94,7 +93,7 @@ message SymbolInfoStringData {
 
 ## ⬆️ Salida
 
-| Campo | Tipo | Tipo Python | Descripción |
+| Campo | Tipo | Tipo en Python | Descripción |
 | ------- | -------- | ----------- | ---------------------------------- |
 | `value` | `string` | `str` | Valor de cadena de la propiedad |
 
@@ -102,7 +101,7 @@ message SymbolInfoStringData {
 
 ---
 
-## 🧱 Enums relacionados (de proto)
+## 🧱 Enumeraciones relacionadas (del proto)
 
 > **Nota:** en el código Python, utiliza la ruta completa del enum del módulo `market_info`.
 
@@ -129,7 +128,6 @@ Definido en `mt5-term-api-market-info.proto`.
 | `SYMBOL_PATH` | 14 | Ruta del símbolo en el árbol de símbolos |
 
 **Uso en Python:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -148,7 +146,7 @@ print(f"Par: {base.value}/{profit.value}")
 ## 🧩 Notas y consejos
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios mediante la reconexión automática a través de `execute_with_reconnect`.
-- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Acceso al valor:** el objeto `SymbolInfoStringData` devuelto tiene un campo `.value` que contiene la cadena.
 - **Propiedades de divisa:** CURRENCY_BASE, CURRENCY_PROFIT y CURRENCY_MARGIN son esenciales para los cálculos de margen y beneficio.
 - **Formato de la ruta:** SYMBOL_PATH utiliza barras invertidas como separadores (por ejemplo, `Forex\Majors\EURUSD`).

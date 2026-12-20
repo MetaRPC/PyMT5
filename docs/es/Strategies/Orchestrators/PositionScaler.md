@@ -55,6 +55,7 @@ cd examples
 python main.py scaler        # también: positionscaler o la opción [12] del menú
 ```
 
+
 ## Uso mínimo
 
 ```python
@@ -79,6 +80,7 @@ async def main():
 
 asyncio.run(main())
 ```
+
 
 ## Métodos de la API utilizados
 

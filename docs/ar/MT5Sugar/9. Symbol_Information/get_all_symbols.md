@@ -228,7 +228,7 @@ symbols_cache = await sugar.get_all_symbols()
 
 # استخدم القائمة المخزنة مؤقتًا
 for i in range(10):
-    # Use symbols_cache
+# استخدم `symbols_cache`
     pass
 ```
 

@@ -52,7 +52,7 @@ async def export_positions_to_csv(
         open_to=to_dt
     )
 
-    with open(filename, 'w', newline='', الترميز='utf-8') as f:
+    with open(filename, 'w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f)
         writer.writerow([
             'التذكرة', 'الرمز', 'وقت الفتح', 'وقت الإغلاق',
@@ -113,7 +113,7 @@ data = await account.positions_history(
 ### 2️⃣ إعداد ملف CSV
 
 ```python
-with open(filename, 'w', newline='', الترميز='utf-8') as f:
+with open(filename, 'w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f)
 ```
 

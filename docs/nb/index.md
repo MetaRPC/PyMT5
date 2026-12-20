@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">Lær</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">Kom i gang</div>
       <p class="hx-gcDesc">Ny her? Start med installasjon, konfigurasjon og en oversikt over hvordan SDK-en er organisert.</p>
       <div class="hx-gcCount">oppsett · oversikt</div>
     </div>
@@ -46,7 +46,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">Arkitektur</div>
-      <div class="hx-gcTitle">Project Map</div>
+      <div class="hx-gcTitle">Prosjektkart</div>
       <p class="hx-gcDesc">Arkitekturoversikt — hvordan lav-, mellom- og sugar-lagene passer sammen.</p>
       <div class="hx-gcCount">struktur · lag</div>
     </div>

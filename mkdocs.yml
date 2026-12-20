@@ -51,6 +51,9 @@ extra_css:
 extra_javascript:
   - javascripts/ux.js
 
+hooks:
+  - hooks/prevnext.py
+
 markdown_extensions:
   - admonition
   - md_in_html
@@ -160,8 +163,688 @@ plugins:
             UserCode Sandbox: بيئة UserCode المعزولة
             SDK Ecosystem: منظومة SDK
             Master Overview: نظرة عامة شاملة
-        # ── Remaining target markets (enable as each is started; see LANGUAGES.md) ──
-        # zh ja ko vi th id zh-TW hi ar ms tl tr fa ur bn ta my km lo he pt-BR fr it pl
+        - locale: cs
+          name: Čeština
+          build: true
+          nav_translations:
+            Home: Domů
+            Guides: Návody
+            API Reference: Reference API
+            Strategies: Strategie
+            Getting Started: Začínáme
+            Your First Project: Váš první projekt
+            Project Map: Mapa projektu
+            Glossary: Slovník pojmů
+            MT5 for Beginners: MT5 pro začátečníky
+            gRPC Streaming: gRPC streaming
+            Return Codes: Návratové kódy
+            ENUMs Reference: Reference ENUM
+            Protobuf Inspector: Inspektor Protobuf
+            UserCode Sandbox: UserCode Sandbox
+            SDK Ecosystem: Ekosystém SDK
+            Master Overview: Souhrnný přehled
+        - locale: da
+          name: Dansk
+          build: true
+          nav_translations:
+            Home: Hjem
+            Guides: Vejledninger
+            API Reference: API-reference
+            Strategies: Strategier
+            Getting Started: Kom godt i gang
+            Your First Project: Dit første projekt
+            Project Map: Projektoversigt
+            Glossary: Ordliste
+            MT5 for Beginners: MT5 for begyndere
+            gRPC Streaming: gRPC-streaming
+            Return Codes: Returkoder
+            ENUMs Reference: ENUM-reference
+            Protobuf Inspector: Protobuf-inspektør
+            UserCode Sandbox: UserCode-sandbox
+            SDK Ecosystem: SDK-økosystem
+            Master Overview: Samlet oversigt
+        - locale: pt-BR
+          name: Português (BR)
+          build: true
+          nav_translations:
+            Home: Início
+            Guides: Guias
+            API Reference: Referência da API
+            Strategies: Estratégias
+            Getting Started: Primeiros passos
+            Your First Project: Seu primeiro projeto
+            Project Map: Mapa do projeto
+            Glossary: Glossário
+            MT5 for Beginners: MT5 para iniciantes
+            gRPC Streaming: Streaming gRPC
+            Return Codes: Códigos de retorno
+            ENUMs Reference: Referência de ENUMs
+            Protobuf Inspector: Inspetor Protobuf
+            UserCode Sandbox: Sandbox UserCode
+            SDK Ecosystem: Ecossistema do SDK
+            Master Overview: Visão geral
+        - locale: fr
+          name: Français
+          build: true
+          nav_translations:
+            Home: Accueil
+            Guides: Guides
+            API Reference: Référence de l'API
+            Strategies: Stratégies
+            Getting Started: Prise en main
+            Your First Project: Votre premier projet
+            Project Map: Plan du projet
+            Glossary: Glossaire
+            MT5 for Beginners: MT5 pour les débutants
+            gRPC Streaming: Streaming gRPC
+            Return Codes: Codes de retour
+            ENUMs Reference: Référence des ENUM
+            Protobuf Inspector: Inspecteur Protobuf
+            UserCode Sandbox: Sandbox UserCode
+            SDK Ecosystem: Écosystème du SDK
+            Master Overview: Vue d'ensemble
+        - locale: it
+          name: Italiano
+          build: true
+          nav_translations:
+            Home: Home
+            Guides: Guide
+            API Reference: Riferimento API
+            Strategies: Strategie
+            Getting Started: Per iniziare
+            Your First Project: Il tuo primo progetto
+            Project Map: Mappa del progetto
+            Glossary: Glossario
+            MT5 for Beginners: MT5 per principianti
+            gRPC Streaming: Streaming gRPC
+            Return Codes: Codici di ritorno
+            ENUMs Reference: Riferimento ENUM
+            Protobuf Inspector: Ispettore Protobuf
+            UserCode Sandbox: Sandbox UserCode
+            SDK Ecosystem: Ecosistema SDK
+            Master Overview: Panoramica generale
+        - locale: nl
+          name: Nederlands
+          build: true
+          nav_translations:
+            Home: Home
+            Guides: Handleidingen
+            API Reference: API-referentie
+            Strategies: Strategieën
+            Getting Started: Aan de slag
+            Your First Project: Je eerste project
+            Project Map: Projectoverzicht
+            Glossary: Woordenlijst
+            MT5 for Beginners: MT5 voor beginners
+            gRPC Streaming: gRPC-streaming
+            Return Codes: Retourcodes
+            ENUMs Reference: ENUM-referentie
+            Protobuf Inspector: Protobuf-inspector
+            UserCode Sandbox: UserCode-sandbox
+            SDK Ecosystem: SDK-ecosysteem
+            Master Overview: Algemeen overzicht
+        - locale: vi
+          name: Tiếng Việt
+          build: true
+          nav_translations:
+            Home: Trang chủ
+            Guides: Hướng dẫn
+            API Reference: Tham khảo API
+            Strategies: Chiến lược
+            Getting Started: Bắt đầu
+            Your First Project: Dự án đầu tiên của bạn
+            Project Map: Sơ đồ dự án
+            Glossary: Bảng thuật ngữ
+            MT5 for Beginners: MT5 cho người mới bắt đầu
+            gRPC Streaming: gRPC Streaming
+            Return Codes: Mã trả về
+            ENUMs Reference: Tham khảo ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: UserCode Sandbox
+            SDK Ecosystem: Hệ sinh thái SDK
+            Master Overview: Tổng quan
+        - locale: th
+          name: ไทย
+          build: true
+          nav_translations:
+            Home: หน้าแรก
+            Guides: คู่มือ
+            API Reference: การอ้างอิง API
+            Strategies: กลยุทธ์
+            Getting Started: เริ่มต้นใช้งาน
+            Your First Project: โปรเจกต์แรกของคุณ
+            Project Map: แผนผังโปรเจกต์
+            Glossary: อภิธานศัพท์
+            MT5 for Beginners: MT5 สำหรับผู้เริ่มต้น
+            gRPC Streaming: gRPC Streaming
+            Return Codes: รหัสส่งกลับ
+            ENUMs Reference: การอ้างอิง ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: UserCode Sandbox
+            SDK Ecosystem: ระบบนิเวศ SDK
+            Master Overview: ภาพรวม
+        - locale: sv
+          name: Svenska
+          build: true
+          nav_translations:
+            Home: Hem
+            Guides: Guider
+            API Reference: API-referens
+            Strategies: Strategier
+            Getting Started: Kom igång
+            Your First Project: Ditt första projekt
+            Project Map: Projektöversikt
+            Glossary: Ordlista
+            MT5 for Beginners: MT5 för nybörjare
+            gRPC Streaming: gRPC-streaming
+            Return Codes: Returkoder
+            ENUMs Reference: ENUM-referens
+            Protobuf Inspector: Protobuf-inspektör
+            UserCode Sandbox: UserCode-sandbox
+            SDK Ecosystem: SDK-ekosystem
+            Master Overview: Översikt
+        - locale: tr
+          name: Türkçe
+          build: true
+          nav_translations:
+            Home: Ana sayfa
+            Guides: Kılavuzlar
+            API Reference: API Başvurusu
+            Strategies: Stratejiler
+            Getting Started: Başlarken
+            Your First Project: İlk projeniz
+            Project Map: Proje haritası
+            Glossary: Sözlük
+            MT5 for Beginners: Yeni başlayanlar için MT5
+            gRPC Streaming: gRPC Streaming
+            Return Codes: Dönüş kodları
+            ENUMs Reference: ENUM Başvurusu
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: UserCode Sandbox
+            SDK Ecosystem: SDK Ekosistemi
+            Master Overview: Genel bakış
+        - locale: pl
+          name: Polski
+          build: true
+          nav_translations:
+            Home: Strona główna
+            Guides: Przewodniki
+            API Reference: Dokumentacja API
+            Strategies: Strategie
+            Getting Started: Pierwsze kroki
+            Your First Project: Twój pierwszy projekt
+            Project Map: Mapa projektu
+            Glossary: Słownik
+            MT5 for Beginners: MT5 dla początkujących
+            gRPC Streaming: gRPC Streaming
+            Return Codes: Kody zwrotne
+            ENUMs Reference: Dokumentacja ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: UserCode Sandbox
+            SDK Ecosystem: Ekosystem SDK
+            Master Overview: Przegląd ogólny
+        - locale: fi
+          name: Suomi
+          build: true
+          nav_translations:
+            Home: Etusivu
+            Guides: Oppaat
+            API Reference: API-viite
+            Strategies: Strategiat
+            Getting Started: Aloittaminen
+            Your First Project: Ensimmäinen projektisi
+            Project Map: Projektikartta
+            Glossary: Sanasto
+            MT5 for Beginners: MT5 aloittelijoille
+            gRPC Streaming: gRPC-suoratoisto
+            Return Codes: Paluukoodit
+            ENUMs Reference: ENUM-viite
+            Protobuf Inspector: Protobuf-tarkastin
+            UserCode Sandbox: UserCode-hiekkalaatikko
+            SDK Ecosystem: SDK-ekosysteemi
+            Master Overview: Yleiskatsaus
+        - locale: el
+          name: Ελληνικά
+          build: true
+          nav_translations:
+            Home: Αρχική
+            Guides: Οδηγοί
+            API Reference: Αναφορά API
+            Strategies: Στρατηγικές
+            Getting Started: Ξεκινώντας
+            Your First Project: Το πρώτο σας έργο
+            Project Map: Χάρτης έργου
+            Glossary: Γλωσσάρι
+            MT5 for Beginners: MT5 για αρχάριους
+            gRPC Streaming: Ροή gRPC
+            Return Codes: Κωδικοί επιστροφής
+            ENUMs Reference: Αναφορά ENUM
+            Protobuf Inspector: Επιθεωρητής Protobuf
+            UserCode Sandbox: Sandbox UserCode
+            SDK Ecosystem: Οικοσύστημα SDK
+            Master Overview: Γενική επισκόπηση
+        - locale: ja
+          name: 日本語
+          build: true
+          nav_translations:
+            Home: ホーム
+            Guides: ガイド
+            API Reference: APIリファレンス
+            Strategies: 戦略
+            Getting Started: はじめに
+            Your First Project: 最初のプロジェクト
+            Project Map: プロジェクトマップ
+            Glossary: 用語集
+            MT5 for Beginners: 初心者向けMT5
+            gRPC Streaming: gRPCストリーミング
+            Return Codes: リターンコード
+            ENUMs Reference: ENUMリファレンス
+            Protobuf Inspector: Protobufインスペクター
+            UserCode Sandbox: UserCode サンドボックス
+            SDK Ecosystem: SDKエコシステム
+            Master Overview: 全体概要
+        - locale: ko
+          name: 한국어
+          build: true
+          nav_translations:
+            Home: 홈
+            Guides: 가이드
+            API Reference: API 레퍼런스
+            Strategies: 전략
+            Getting Started: 시작하기
+            Your First Project: 첫 번째 프로젝트
+            Project Map: 프로젝트 맵
+            Glossary: 용어집
+            MT5 for Beginners: 초보자를 위한 MT5
+            gRPC Streaming: gRPC 스트리밍
+            Return Codes: 반환 코드
+            ENUMs Reference: ENUM 레퍼런스
+            Protobuf Inspector: Protobuf 인스펙터
+            UserCode Sandbox: UserCode 샌드박스
+            SDK Ecosystem: SDK 에코시스템
+            Master Overview: 전체 개요
+        - locale: id
+          name: Bahasa Indonesia
+          build: true
+          nav_translations:
+            Home: Beranda
+            Guides: Panduan
+            API Reference: Referensi API
+            Strategies: Strategi
+            Getting Started: Memulai
+            Your First Project: Proyek Pertama Anda
+            Project Map: Peta Proyek
+            Glossary: Glosarium
+            MT5 for Beginners: MT5 untuk Pemula
+            gRPC Streaming: Streaming gRPC
+            Return Codes: Kode Pengembalian
+            ENUMs Reference: Referensi ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: Sandbox UserCode
+            SDK Ecosystem: Ekosistem SDK
+            Master Overview: Gambaran Umum
+        - locale: zh-Hant
+          name: 繁體中文
+          build: true
+          nav_translations:
+            Home: 首頁
+            Guides: 指南
+            API Reference: API 參考
+            Strategies: 策略
+            Getting Started: 入門
+            Your First Project: 您的第一個專案
+            Project Map: 專案地圖
+            Glossary: 詞彙表
+            MT5 for Beginners: MT5 新手入門
+            gRPC Streaming: gRPC 串流
+            Return Codes: 回傳代碼
+            ENUMs Reference: ENUM 參考
+            Protobuf Inspector: Protobuf 檢視器
+            UserCode Sandbox: UserCode 沙箱
+            SDK Ecosystem: SDK 生態系
+            Master Overview: 總覽
+        # Cantonese (HK): mkdocs/BCP-47 use zh-HK; content folder is docs/zh-HK/ (was docs/yue/)
+        - locale: zh-HK
+          name: 粵語
+          build: true
+          nav_translations:
+            Home: 首頁
+            Guides: 指南
+            API Reference: API 參考
+            Strategies: 策略
+            Getting Started: 入門
+            Your First Project: 你嘅第一個專案
+            Project Map: 專案地圖
+            Glossary: 詞彙表
+            MT5 for Beginners: MT5 新手入門
+            gRPC Streaming: gRPC 串流
+            Return Codes: 回傳碼
+            ENUMs Reference: ENUM 參考
+            Protobuf Inspector: Protobuf 檢視器
+            UserCode Sandbox: UserCode 沙箱
+            SDK Ecosystem: SDK 生態系
+            Master Overview: 總覽
+        - locale: uk
+          name: Українська
+          build: true
+          nav_translations:
+            Home: Головна
+            Guides: Посібники
+            API Reference: Довідник API
+            Strategies: Стратегії
+            Getting Started: Початок роботи
+            Your First Project: Ваш перший проєкт
+            Project Map: Карта проєкту
+            Glossary: Глосарій
+            MT5 for Beginners: MT5 для початківців
+            gRPC Streaming: gRPC-стрімінг
+            Return Codes: Коди повернення
+            ENUMs Reference: Довідник ENUM
+            Protobuf Inspector: Інспектор Protobuf
+            UserCode Sandbox: Пісочниця UserCode
+            SDK Ecosystem: Екосистема SDK
+            Master Overview: Загальний огляд
+        - locale: hi
+          name: हिन्दी
+          build: true
+          nav_translations:
+            Home: होम
+            Guides: गाइड
+            API Reference: API संदर्भ
+            Strategies: रणनीतियाँ
+            Getting Started: शुरुआत करें
+            Your First Project: आपका पहला प्रोजेक्ट
+            Project Map: प्रोजेक्ट मैप
+            Glossary: शब्दावली
+            MT5 for Beginners: शुरुआती लोगों के लिए MT5
+            gRPC Streaming: gRPC स्ट्रीमिंग
+            Return Codes: रिटर्न कोड
+            ENUMs Reference: ENUM संदर्भ
+            Protobuf Inspector: Protobuf इंस्पेक्टर
+            UserCode Sandbox: UserCode सैंडबॉक्स
+            SDK Ecosystem: SDK इकोसिस्टम
+            Master Overview: मुख्य अवलोकन
+        - locale: ms
+          name: Bahasa Melayu
+          build: true
+          nav_translations:
+            Home: Laman Utama
+            Guides: Panduan
+            API Reference: Rujukan API
+            Strategies: Strategi
+            Getting Started: Bermula
+            Your First Project: Projek Pertama Anda
+            Project Map: Peta Projek
+            Glossary: Glosari
+            MT5 for Beginners: MT5 untuk Pemula
+            gRPC Streaming: Penstriman gRPC
+            Return Codes: Kod Pulangan
+            ENUMs Reference: Rujukan ENUM
+            Protobuf Inspector: Pemeriksa Protobuf
+            UserCode Sandbox: Kotak Pasir UserCode
+            SDK Ecosystem: Ekosistem SDK
+            Master Overview: Gambaran Keseluruhan Utama
+        - locale: fa
+          name: فارسی
+          build: true
+          nav_translations:
+            Home: خانه
+            Guides: راهنماها
+            API Reference: مرجع API
+            Strategies: استراتژی‌ها
+            Getting Started: شروع به کار
+            Your First Project: اولین پروژه شما
+            Project Map: نقشه پروژه
+            Glossary: واژه‌نامه
+            MT5 for Beginners: MT5 برای مبتدیان
+            gRPC Streaming: استریم gRPC
+            Return Codes: کدهای بازگشتی
+            ENUMs Reference: مرجع ENUM
+            Protobuf Inspector: بازرس Protobuf
+            UserCode Sandbox: سندباکس UserCode
+            SDK Ecosystem: اکوسیستم SDK
+            Master Overview: مرور کلی اصلی
+        - locale: ur
+          name: اردو
+          build: true
+          nav_translations:
+            Home: صفحہ اول
+            Guides: رہنمائی
+            API Reference: API حوالہ
+            Strategies: حکمت عملیاں
+            Getting Started: شروعات
+            Your First Project: آپ کا پہلا پروجیکٹ
+            Project Map: پروجیکٹ کا نقشہ
+            Glossary: لغت
+            MT5 for Beginners: ابتدائیوں کے لیے MT5
+            gRPC Streaming: gRPC سٹریمنگ
+            Return Codes: واپسی کے کوڈز
+            ENUMs Reference: ENUM حوالہ
+            Protobuf Inspector: Protobuf معائنہ
+            UserCode Sandbox: UserCode سینڈ باکس
+            SDK Ecosystem: SDK ماحولیاتی نظام
+            Master Overview: مرکزی جائزہ
+        - locale: ta
+          name: தமிழ்
+          build: true
+          nav_translations:
+            Home: முகப்பு
+            Guides: வழிகாட்டிகள்
+            API Reference: API குறிப்பு
+            Strategies: உத்திகள்
+            Getting Started: தொடங்குதல்
+            Your First Project: உங்கள் முதல் திட்டம்
+            Project Map: திட்ட வரைபடம்
+            Glossary: சொற்களஞ்சியம்
+            MT5 for Beginners: தொடக்கர்களுக்கான MT5
+            gRPC Streaming: gRPC ஸ்ட்ரீமிங்
+            Return Codes: திரும்பும் குறியீடுகள்
+            ENUMs Reference: ENUM குறிப்பு
+            Protobuf Inspector: Protobuf ஆய்வு
+            UserCode Sandbox: UserCode சாண்ட்பாக்ஸ்
+            SDK Ecosystem: SDK சூழல் அமைப்பு
+            Master Overview: முதன்மை மேற்பார்வை
+        - locale: my
+          name: မြန်မာ
+          build: true
+          nav_translations:
+            Home: ပင်မစာမျက်နှာ
+            Guides: လမ်းညွှန်
+            API Reference: API ကိုးကားချက်
+            Strategies: နည်းဗျူဟာ
+            Getting Started: စတင်အသုံးပြုခြင်း
+            Your First Project: ပထမဆုံး ပရောဂျက်
+            Project Map: ပရောဂျက် မြေပုံ
+            Glossary: ဝေါဟာရ
+            MT5 for Beginners: MT5 စတင်သူများ အတွက်
+            gRPC Streaming: gRPC stream
+            Return Codes: return code
+            ENUMs Reference: ENUM ကိုးကားချက်
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: UserCode Sandbox
+            SDK Ecosystem: SDK မိသားစု
+            Master Overview: အဓိက အကျဉ်းချုပ်
+        - locale: km
+          name: ខ្មែរ
+          build: true
+          nav_translations:
+            Home: ទំព័រដើម
+            Guides: មគ្គុទេសក៍
+            API Reference: ឯកសារយោង API
+            Strategies: យុទ្ធសាស្ត្រ
+            Getting Started: ចាប់ផ្តើម
+            Your First Project: គម្រោងដំបូងរបស់អ្នក
+            Project Map: ផែនទីគម្រោង
+            Glossary: សទ្ទានុក្រម
+            MT5 for Beginners: MT5 សម្រាប់អ្នកចាប់ផ្តើម
+            gRPC Streaming: gRPC streaming
+            Return Codes: កូដត្រឡប់
+            ENUMs Reference: ឯកសារយោង ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: UserCode Sandbox
+            SDK Ecosystem: ប្រព័ន្ធ SDK
+            Master Overview: ទិដ្ឋភាពទូទៅសំខាន់
+        - locale: lo
+          name: ລາວ
+          build: true
+          nav_translations:
+            Home: ໜ້າຫຼັກ
+            Guides: ຄູ່ມື
+            API Reference: ເອກະສານອ້າງອີງ API
+            Strategies: ຍຸດທະສາດ
+            Getting Started: ເລີ່ມຕົ້ນໃຊ້
+            Your First Project: ໂປຣເຈັກທຳອິດ
+            Project Map: ແຜນຜັງໂປຣເຈັກ
+            Glossary: ຄຳສັບ
+            MT5 for Beginners: MT5 ສຳລັບຜູ້ເລີ່ມຕົ້ນ
+            gRPC Streaming: gRPC Streaming
+            Return Codes: Return Codes
+            ENUMs Reference: ແຫຼ່ງອ້າງອີງ ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: User Code Sandbox
+            SDK Ecosystem: ຄອບຄົວ SDK
+            Master Overview: ພາບລວມຫຼັກ
+        - locale: he
+          name: עברית
+          build: true
+          nav_translations:
+            Home: דף הבית
+            Guides: מדריכים
+            API Reference: עזר API
+            Strategies: אסטרטגיות
+            Getting Started: תחילת העבודה
+            Your First Project: הפרויקט הראשון שלכם
+            Project Map: מפת הפרויקט
+            Glossary: מילון מונחים
+            MT5 for Beginners: MT5 למתחילים
+            gRPC Streaming: סטרימינג gRPC
+            Return Codes: קודי החזרה
+            ENUMs Reference: עזר ENUMs
+            Protobuf Inspector: בודק Protobuf
+            UserCode Sandbox: ארגז חול UserCode
+            SDK Ecosystem: אקוסיסטם SDK
+            Master Overview: סקירה ראשית
+        # Filipino / Tagalog: Material UI uses tl; content folder is docs/tl/ (was docs/fil/)
+        - locale: tl
+          name: Filipino
+          build: true
+          nav_translations:
+            Home: Home
+            Guides: Mga Gabay
+            API Reference: Sanggunian sa API
+            Strategies: Mga Estratehiya
+            Getting Started: Pagsisimula
+            Your First Project: Ang Iyong Unang Proyekto
+            Project Map: Mapa ng Proyekto
+            Glossary: Glosaryo
+            MT5 for Beginners: MT5 para sa mga Nagsisimula
+            gRPC Streaming: gRPC Streaming
+            Return Codes: Return Code
+            ENUMs Reference: Sanggunian sa ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: UserCode Sandbox
+            SDK Ecosystem: Ekosistema ng SDK
+            Master Overview: Pangunahing Buod
+        - locale: nb
+          name: Norsk bokmål
+          build: true
+          nav_translations:
+            Home: Hjem
+            Guides: Guider
+            API Reference: API-referanse
+            Strategies: Strategier
+            Getting Started: Kom i gang
+            Your First Project: Ditt første prosjekt
+            Project Map: Prosjektkart
+            Glossary: Ordliste
+            MT5 for Beginners: MT5 for nybegynnere
+            gRPC Streaming: gRPC-strøm
+            Return Codes: Returkoder
+            ENUMs Reference: ENUM-referanse
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: UserCode-sandkasse
+            SDK Ecosystem: SDK-familien
+            Master Overview: Oversikt
+        - locale: ro
+          name: Română
+          build: true
+          nav_translations:
+            Home: Acasă
+            Guides: Ghiduri
+            API Reference: Referință API
+            Strategies: Strategii
+            Getting Started: Primii pași
+            Your First Project: Primul tău proiect
+            Project Map: Harta proiectului
+            Glossary: Glosar
+            MT5 for Beginners: MT5 pentru începători
+            gRPC Streaming: Fluxuri gRPC
+            Return Codes: Coduri de rezultat
+            ENUMs Reference: Referință ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: Cod propriu
+            SDK Ecosystem: SDK-urile MetaRPC
+            Master Overview: Prezentare generală
+        - locale: hu
+          name: Magyar
+          build: true
+          nav_translations:
+            Home: Kezdőlap
+            Guides: Útmutatók
+            API Reference: API-referencia
+            Strategies: Stratégiák
+            Getting Started: Első lépések
+            Your First Project: Az első projekted
+            Project Map: Projekt-térkép
+            Glossary: Szójegyzék
+            MT5 for Beginners: MT5 kezdőknek
+            gRPC Streaming: gRPC streamelés
+            Return Codes: Visszatérési kódok
+            ENUMs Reference: ENUM-referencia
+            Protobuf Inspector: Protobuf-vizsgáló
+            UserCode Sandbox: UserCode-homokozó
+            SDK Ecosystem: SDK-ökoszisztéma
+            Master Overview: Fő áttekintés
+        - locale: zh-Hans
+          name: 简体中文
+          build: true
+          nav_translations:
+            Home: 首页
+            Guides: 指南
+            API Reference: API 参考
+            Strategies: 策略
+            Getting Started: 快速入门
+            Your First Project: 你的第一个项目
+            Project Map: 项目结构图
+            Glossary: 术语表
+            MT5 for Beginners: MT5 新手指南
+            gRPC Streaming: gRPC Streaming
+            Return Codes: 返回码
+            ENUMs Reference: ENUM 参考
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: User Code Sandbox
+            SDK Ecosystem: SDK 家族
+            Master Overview: 总览
+        - locale: bn
+          name: বাংলা
+          build: true
+          nav_translations:
+            Home: মূল পৃষ্ঠা
+            Guides: গাইড
+            API Reference: API রেফারেন্স
+            Strategies: কৌশল
+            Getting Started: শুরু করুন
+            Your First Project: প্রথম প্রজেক্ট
+            Project Map: প্রজেক্ট ম্যাপ
+            Glossary: গ্লসারি
+            MT5 for Beginners: MT5 নতুনদের জন্য
+            gRPC Streaming: gRPC স্ট্রিমিং
+            Return Codes: রিটার্ন কোড
+            ENUMs Reference: ENUM নির্দেশিকা
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: User Code Sandbox
+            SDK Ecosystem: SDK পরিবার
+            Master Overview: প্রধান পরিচিতি
 
 copyright: >
   Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp.

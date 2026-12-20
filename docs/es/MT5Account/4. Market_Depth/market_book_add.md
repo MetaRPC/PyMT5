@@ -4,10 +4,10 @@
 
 **Información de la API:**
 
-- **API de Python:** `MT5Account.market_book_add(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
+- **API de bajo nivel:** `MT5Account.market_book_add(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `MarketBookAdd` (definido en `mt5-term-api-market-info.proto`)
-- **Enums de este método:** 0 enums (resultado booleano simple)
+- **Definición de Proto:** `MarketBookAdd` (definido en `mt5-term-api-market-info.proto`)
+- **Enums de este método:** ningún enum (resultado booleano sencillo)
 
 ### RPC
 
@@ -17,7 +17,6 @@
 
 ```python
 from MetaRpcMT5 import MT5Account
-
 
 class MT5Account:
     # ...
@@ -51,7 +50,7 @@ MarketBookAddRequest {
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | `symbol` | `str` | Nombre del símbolo (por ejemplo, "EURUSD") |
-| `deadline` | `Optional[datetime]` | Fecha límite de la operación (opcional) |
+| `deadline` | `Optional[datetime]` | Límite de tiempo para la llamada gRPC (opcional) |
 | `cancellation_event` | `Optional[asyncio.Event]` | Evento para cancelar la solicitud (opcional) |
 
 ---
@@ -91,7 +90,6 @@ Utiliza este método para:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[market_book_add - Cómo funciona](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_add_HOW.md)**
 
 ---
@@ -116,7 +114,6 @@ Para obtener una explicación detallada línea por línea con ejemplos, consulta
 import asyncio
 from MetaRpcMT5 import MT5Account
 
-
 async def subscribe_dom():
     account = MT5Account(
         user=12345,
@@ -134,13 +131,12 @@ async def subscribe_dom():
         result = await account.market_book_add("EURUSD")
 
         if result.opened_successfully:
-            print(f"[ÉXITO] Suscripción al DOM de EURUSD realizada")
+            print(f"[SUCCESS] Suscripción al DOM de EURUSD realizada")
         else:
-            print(f"[ERROR] No se pudo suscribir al DOM")
+            print(f"[FAILED] No se pudo suscribir al DOM")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(subscribe_dom())
 ```
@@ -150,7 +146,6 @@ asyncio.run(subscribe_dom())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def subscribe_and_verify():
     account = MT5Account(
@@ -186,7 +181,6 @@ async def subscribe_and_verify():
     finally:
         await account.channel.close()
 
-
 asyncio.run(subscribe_and_verify())
 ```
 
@@ -195,7 +189,6 @@ asyncio.run(subscribe_and_verify())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def subscribe_multiple():
     account = MT5Account(
@@ -223,7 +216,6 @@ async def subscribe_multiple():
     finally:
         await account.channel.close()
 
-
 asyncio.run(subscribe_multiple())
 ```
 
@@ -232,7 +224,6 @@ asyncio.run(subscribe_multiple())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account, ApiExceptionMT5
-
 
 async def subscribe_with_error_handling():
     account = MT5Account(
@@ -253,14 +244,14 @@ async def subscribe_with_error_handling():
         result = await account.market_book_add(symbol)
 
         if result.opened_successfully:
-            print(f"[ÉXITO] Suscripción al DOM de {symbol} realizada")
+            print(f"[SUCCESS] Suscripción al DOM de {symbol} realizada")
             return True
         else:
-            print(f"[ADVERTENCIA] La suscripción devolvió False")
+            print(f"[WARNING] La suscripción devolvió False")
             return False
 
     except ApiExceptionMT5 as e:
-        print(f"[ERROR DE API] {e}")
+        print(f"[API ERROR] {e}")
         return False
 
     except Exception as e:
@@ -270,7 +261,6 @@ async def subscribe_with_error_handling():
     finally:
         await account.channel.close()
 
-
 asyncio.run(subscribe_with_error_handling())
 ```
 
@@ -279,7 +269,6 @@ asyncio.run(subscribe_with_error_handling())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def check_dom_support():
     account = MT5Account(
@@ -324,7 +313,6 @@ async def check_dom_support():
     finally:
         await account.channel.close()
 
-
 asyncio.run(check_dom_support())
 ```
 
@@ -333,7 +321,6 @@ asyncio.run(check_dom_support())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def monitor_dom(symbol: str, duration: int = 10):
     """Se suscribe y supervisa el DOM durante el tiempo especificado"""
@@ -353,10 +340,10 @@ async def monitor_dom(symbol: str, duration: int = 10):
         result = await account.market_book_add(symbol)
 
         if not result.opened_successfully:
-            print(f"[ERROR] No se pudo suscribir al DOM de {symbol}")
+            print(f"[FAILED] No se pudo suscribir al DOM de {symbol}")
             return
 
-        print(f"[SUSCRITO] Supervisando el DOM de {symbol} durante {duration} segundos\n")
+        print(f"[SUBSCRIBED] Supervisando el DOM de {symbol} durante {duration} segundos\n")
 
         start_time = asyncio.get_event_loop().time()
 
@@ -381,11 +368,10 @@ async def monitor_dom(symbol: str, duration: int = 10):
 
         # Cancelar la suscripción al terminar
         await account.market_book_release(symbol)
-        print(f"\n[CANCELADA LA SUSCRIPCIÓN] Se ha detenido la supervisión del DOM de {symbol}")
+        print(f"\n[UNSUBSCRIBED] Se ha detenido la supervisión del DOM de {symbol}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(monitor_dom("EURUSD", duration=10))
 ```

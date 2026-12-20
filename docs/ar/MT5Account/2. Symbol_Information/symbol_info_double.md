@@ -2,7 +2,7 @@
 
 > **الطلب:** استرجاع قيمة خاصية من نوع `double` لرمز معين.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_info_double(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`
@@ -278,9 +278,9 @@ async def get_volume_limits(account: MT5Account, symbol: str):
     )
 
     print(f"حدود الحجم لـ {symbol}:")
-    print(f"  الحد الأدنى: {min_vol_data.value:.2f} لوت")
-    print(f"  الحد الأقصى: {max_vol_data.value:.2f} لوت")
-    print(f"  الخطوة: {step_data.value:.2f} لوت")
+    print(f"  الحد الأدنى: {min_vol_data.value:.2f} lots")
+    print(f"  الحد الأقصى: {max_vol_data.value:.2f} lots")
+    print(f"  الخطوة: {step_data.value:.2f} lots")
 
     return {
         "min": min_vol_data.value,

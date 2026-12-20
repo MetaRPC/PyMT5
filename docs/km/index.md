@@ -6,12 +6,12 @@ hide:
 
 # ឯកសារ PyMT5 SDK
 
-> ℹ️ **Account ID / Session ID**: ពេលតភ្ជាប់តាមរយៈ `Connect` / `ConnectEx` MetaRPC បង្កើត GUID នៃសម័យស្ថានីយដោយស្វ័យប្រវត្តិ ហើយបញ្ជូនវាត្រឡប់ក្នុង `terminalInstanceGuid`។ មិនចាំបាច់ហៅ `GetId` ឬផ្តល់ header `id` មុនពេលតភ្ជាប់ឡើយ។ ការហៅបន្តបន្ទាប់ (ដូចជាការជាវ ឬសំណើបញ្ជាទិញ) ប្រើ ID សម័យនេះដោយស្វ័យប្រវត្តិ។
+> ℹ️ **Account ID / Session ID**: ពេលតភ្ជាប់តាមរយៈ `Connect` / `ConnectEx` MetaRPC បង្កើត GUID នៃសម័យស្ថានីយដោយស្វ័យប្រវត្តិ ហើយត្រឡប់វាក្នុង `terminalInstanceGuid`។ មិនចាំបាច់ហៅ `GetId` ឬផ្តល់ header `id` មុនពេលតភ្ជាប់ឡើយ។ ការហៅបន្ទាប់ (ដូចជាការជាវ ឬសំណើ order) ប្រើ ID សម័យនេះដោយស្វ័យប្រវត្តិ។
 
 <div class="hx-wrap" markdown="0">
 
 <div class="hx-hero">
-  <p class="hx-sub">Python SDK ពេញលេញសម្រាប់ស្វ័យប្រវត្តិកម្មនៃការជួញដូរ MetaTrader 5 តាមរយៈ gRPC &amp; REST — តភ្ជាប់ ស្ទ្រីម tick ផ្ទាល់ និងប្រតិបត្តិការជួញដូរពីកម្មវិធី Python ណាមួយ។</p>
+  <p class="hx-sub">Python SDK ពេញលេញសម្រាប់ស្វ័យប្រវត្តិកម្មនៃការជួញដូរ MetaTrader 5 តាមរយៈ gRPC &amp; REST — តភ្ជាប់ stream tick ភ្លាម និងដាក់ order ពីកម្មវិធី Python ណាមួយ។</p>
   <div class="hx-stats">
     <div class="hx-stat"><span class="hx-statV">3</span><span class="hx-statL">ស្រទាប់ API</span></div>
     <div class="hx-stat"><span class="hx-statV">gRPC</span><span class="hx-statL">+ ពិធីការ REST</span></div>
@@ -27,7 +27,7 @@ hide:
     <div class="hx-gcBody">
       <div class="hx-gcTag">ចាប់ផ្តើម</div>
       <div class="hx-gcTitle">ចាប់ផ្តើមរហ័ស</div>
-      <p class="hx-gcDesc">គម្រោងដំបូងរបស់អ្នកពីសូន្យក្នុង ១០ នាទី។ តភ្ជាប់ អានសមតុល្យ ដាក់ការជួញដូរ។</p>
+      <p class="hx-gcDesc">គម្រោងដំបូងរបស់អ្នកពីសូន្យក្នុង ១០ នាទី។ តភ្ជាប់ អានសមតុល្យ ដាក់ order។</p>
       <div class="hx-gcCount">១០ នាទី · អនុវត្ត</div>
     </div>
   </a>
@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">រៀន</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">ចាប់ផ្តើម</div>
       <p class="hx-gcDesc">ថ្មីនៅទីនេះ? ចាប់ផ្តើមជាមួយការដំឡើង ការកំណត់ និងទិដ្ឋភាពរួមនៃរចនាសម្ព័ន្ធ SDK។</p>
       <div class="hx-gcCount">ដំឡើង · ទិដ្ឋភាពរួម</div>
     </div>
@@ -46,7 +46,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">ស្ថាបត្យកម្ម</div>
-      <div class="hx-gcTitle">Project Map</div>
+      <div class="hx-gcTitle">ផែនទីគម្រោង</div>
       <p class="hx-gcDesc">ទិដ្ឋភាពរួមនៃស្ថាបត្យកម្ម — ស្រទាប់ទាប កណ្តាល និង sugar ភ្ជាប់គ្នាយ៉ាងណា។</p>
       <div class="hx-gcCount">រចនាសម្ព័ន្ធ · ស្រទាប់</div>
     </div>
@@ -81,7 +81,7 @@ hide:
     <div class="hx-gcBody">
       <div class="hx-gcTag">ឯកសារយោង · កម្រិតកណ្តាល</div>
       <div class="hx-gcTitle">MT5Service</div>
-      <p class="hx-gcDesc">wrapper ស្អាតនៅលើ MT5Account ជាមួយប្រភេទ Python ដើម និងវិធីសាស្ត្រងាយស្រួល។</p>
+      <p class="hx-gcDesc">wrapper ស្អាតលើ MT5Account ជាមួយប្រភេទ Python ដើម និងវិធីងាយស្រួល។</p>
       <div class="hx-gcCount">កូដតិច ៣០–៥០%</div>
     </div>
   </a>
@@ -91,7 +91,7 @@ hide:
     <div class="hx-gcBody">
       <div class="hx-gcTag">ឯកសារយោង · កម្រិតខ្ពស់</div>
       <div class="hx-gcTitle">MT5Sugar</div>
-      <p class="hx-gcDesc">ប្រតិបត្តិការមួយជួរ ការកំណត់ទំហំតាមហានិភ័យ និងលំនាំដើមឆ្លាតវៃ។</p>
+      <p class="hx-gcDesc">ប្រតិបត្តិការមួយជួរ ការកំណត់ទំហំតាមហានិភ័យ និងលំនាំដើមដែលគិតរួច សម្រាប់យុទ្ធសាស្ត្ររហ័ស។</p>
       <div class="hx-gcCount">មួយជួរ · តាមហានិភ័យ</div>
     </div>
   </a>

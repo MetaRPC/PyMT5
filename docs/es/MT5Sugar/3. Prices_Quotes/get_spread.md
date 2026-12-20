@@ -16,6 +16,7 @@
 async def get_spread(self, symbol: Optional[str] = None) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -51,6 +52,7 @@ MarketInfoService.SymbolInfoTick()
     ↓ terminal MT5
 ```
 
+
 La capa Sugar calcula `tick.ask - tick.bid`.
 
 **Archivos relacionados:**
@@ -84,6 +86,7 @@ print(f"Spread en pips: {spread_pips:.1f}")
 # Salida: Spread en pips: 1.2
 ```
 
+
 ### 2) Comprobar si el spread está dentro del límite antes de operar
 
 ```python
@@ -99,6 +102,7 @@ else:
     print(f"Spread demasiado alto: {spread_pips:.1f} pips; esperar")
 ```
 
+
 ### 3) Calcular el precio de equilibrio aproximado
 
 ```python
@@ -113,6 +117,7 @@ print(f"Spread:        {spread:.5f}")
 print(f"Equilibrio aprox.: {breakeven:.5f}")
 print(f"Movimiento del spread: {spread * 10000:.1f} pips")
 ```
+
 
 ---
 
@@ -137,6 +142,7 @@ spread = ask - bid
 spread = await sugar.get_spread("EURUSD")
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -154,6 +160,7 @@ spread_pips = spread * 10000
 print(f"Spread: {spread_pips:.1f} pips")
 ```
 
+
 ### 2) No tener en cuenta el spread al calcular el resultado
 
 ```python
@@ -162,6 +169,7 @@ entry_ask = await sugar.get_ask("EURUSD")
 current_bid = await sugar.get_bid("EURUSD")
 profit_pips = (current_bid - entry_ask) * 10000  # Incluye el coste del spread
 ```
+
 
 ---
 

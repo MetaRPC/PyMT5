@@ -2,7 +2,7 @@
 
 > **الطلب:** استرجاع خاصية محددة من نوع عدد صحيح من محطة **MT5** باستخدام معرّف الخاصية.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.account_info_integer(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.AccountInformation`

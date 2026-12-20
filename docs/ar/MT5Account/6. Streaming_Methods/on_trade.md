@@ -64,7 +64,7 @@ message OnTradeRequest {
 
 ## 🔽 المدخلات
 
-| Parameter            | Type                           | Description                                   |
+| المعامل            | النوع                           | الوصف                                   |
 | -------------------- | ------------------------------ | --------------------------------------------- |
 | `cancellation_event` | `Optional[asyncio.Event]`      | حدث لإلغاء تدفق البيانات (اختياري)          |
 
@@ -76,7 +76,7 @@ message OnTradeRequest {
 
 **حقول `OnTradeData`:**
 
-| Field                         | Type                      | Description                          |
+| الحقل                         | النوع                      | الوصف                          |
 | ----------------------------- | ------------------------- | ------------------------------------ |
 | `type`                        | `int`                     | نوع الحدث                           |
 | `event_data`                  | `OnTradeEventData`        | تفاصيل الحدث           |
@@ -85,7 +85,7 @@ message OnTradeRequest {
 
 **حقول `OnTradeEventData` (جميعها قوائم متكررة):**
 
-| Field                         | Type                              | Description                          |
+| الحقل                         | النوع                              | الوصف                          |
 | ----------------------------- | --------------------------------- | ------------------------------------ |
 | `new_orders`                  | `repeated OnTradeOrderInfo`       | أوامر معلّقة جديدة أُنشئت           |
 | `disappeared_orders`          | `repeated OnTradeOrderInfo`       | أوامر معلّقة أُزيلت               |
@@ -140,7 +140,7 @@ OnTradeData
 
 يُستخدم في الحقل `OnTradeData.type`:
 
-| Name           | Value | Description                          |
+| الاسم           | القيمة | الوصف                          |
 | -------------- | ----- | ------------------------------------ |
 | `OrderProfit`  | 0     | حدث ربح الأمر                   |
 | `OrderUpdate`  | 1     | حدث تحديث الأمر                   |
@@ -166,7 +166,7 @@ subscriptions_pb2.OrderProfit   # = 0
 
 **تعداد نوع المركز (`SUB_ENUM_POSITION_TYPE`):**
 
-| Name                       | Value | Description                          |
+| الاسم                       | القيمة | الوصف                          |
 | -------------------------- | ----- | ------------------------------------ |
 | `SUB_POSITION_TYPE_BUY`    | 0     | مركز شراء                         |
 | `SUB_POSITION_TYPE_SELL`   | 1     | مركز بيع                        |
@@ -179,7 +179,7 @@ subscriptions_pb2.SUB_POSITION_TYPE_BUY   # = 0
 
 **تعداد سبب المركز (`SUB_ENUM_POSITION_REASON`):**
 
-| Name                           | Value | Description                          |
+| الاسم                           | القيمة | الوصف                          |
 | ------------------------------ | ----- | ------------------------------------ |
 | `SUB_POSITION_REASON_CLIENT`   | 0     | مركز فُتح من منصة سطح المكتب|
 | `SUB_POSITION_REASON_MOBILE`   | 1     | مركز فُتح من تطبيق الهاتف المحمول      |
@@ -197,7 +197,7 @@ subscriptions_pb2.SUB_POSITION_REASON_CLIENT  # = 0
 
 **تعداد نوع الأمر (`SUB_ENUM_ORDER_TYPE`):**
 
-| Name                              | Value | Description                          |
+| الاسم                              | القيمة | الوصف                          |
 | --------------------------------- | ----- | ------------------------------------ |
 | `SUB_ORDER_TYPE_BUY`              | 0     | أمر شراء بسعر السوق                     |
 | `SUB_ORDER_TYPE_SELL`             | 1     | أمر بيع بسعر السوق                    |
@@ -217,7 +217,7 @@ subscriptions_pb2.SUB_ORDER_TYPE_BUY   # = 0
 
 **تعداد حالة الأمر (`SUB_ENUM_ORDER_STATE`):**
 
-| Name                              | Value | Description                          |
+| الاسم                              | القيمة | الوصف                          |
 | --------------------------------- | ----- | ------------------------------------ |
 | `SUB_ORDER_STATE_STARTED`         | 0     | تم فحص الأمر لكن لم يُقبل بعد  |
 | `SUB_ORDER_STATE_PLACED`          | 1     | تم قبول الأمر                       |
@@ -238,7 +238,7 @@ subscriptions_pb2.SUB_ORDER_STATE_STARTED   # = 0
 
 **تعداد نوع الصفقة (`SUB_ENUM_DEAL_TYPE`):**
 
-| Name                                  | Value | Description                          |
+| الاسم                                  | القيمة | الوصف                          |
 | ------------------------------------- | ----- | ------------------------------------ |
 | `SUB_DEAL_TYPE_BUY`                   | 0     | Buy deal                             |
 | `SUB_DEAL_TYPE_SELL`                  | 1     | صفقة بيع                            |
@@ -257,7 +257,7 @@ subscriptions_pb2.SUB_DEAL_TYPE_BUY   # = 0
 
 **تعداد مدة صلاحية الأمر (`SUB_ENUM_ORDER_TYPE_TIME`):**
 
-| Name                           | Value | Description                          |
+| الاسم                           | القيمة | الوصف                          |
 | ------------------------------ | ----- | ------------------------------------ |
 | `SUB_ORDER_TIME_GTC`           | 0     | صالح حتى الإلغاء                     |
 | `SUB_ORDER_TIME_DAY`           | 1     | صالح حتى نهاية يوم التداول الحالي        |
@@ -272,7 +272,7 @@ subscriptions_pb2.SUB_ORDER_TIME_GTC   # = 0
 
 **تعداد سياسة تنفيذ الأمر (`SUB_ENUM_ORDER_TYPE_FILLING`):**
 
-| Name                         | Value | Description                          |
+| الاسم                         | القيمة | الوصف                          |
 | ---------------------------- | ----- | ------------------------------------ |
 | `SUB_ORDER_FILLING_FOK`      | 0     | تنفيذ كامل أو إلغاء                         |
 | `SUB_ORDER_FILLING_IOC`      | 1     | تنفيذ فوري أو إلغاء المتبقي                  |
@@ -287,7 +287,7 @@ subscriptions_pb2.SUB_ORDER_FILLING_FOK   # = 0
 
 **تعداد سبب الأمر (`SUB_ENUM_ORDER_REASON`):**
 
-| Name                         | Value | Description                          |
+| الاسم                         | القيمة | الوصف                          |
 | ---------------------------- | ----- | ------------------------------------ |
 | `SUB_ORDER_REASON_CLIENT`    | 0     | أُرسل الأمر من منصة سطح المكتب   |
 | `SUB_ORDER_REASON_MOBILE`    | 2     | أُرسل الأمر من تطبيق الهاتف المحمول         |
@@ -305,7 +305,7 @@ subscriptions_pb2.SUB_ORDER_REASON_CLIENT   # = 0
 
 **تعداد اتجاه الصفقة (`SUB_ENUM_DEAL_ENTRY`):**
 
-| Name                       | Value | Description                          |
+| الاسم                       | القيمة | الوصف                          |
 | -------------------------- | ----- | ------------------------------------ |
 | `SUB_DEAL_ENTRY_IN`        | 0     | دخول إلى السوق                    |
 | `SUB_DEAL_ENTRY_OUT`       | 1     | خروج من السوق                     |
@@ -320,7 +320,7 @@ subscriptions_pb2.SUB_DEAL_ENTRY_IN   # = 0
 
 **تعداد سبب الصفقة (`SUB_ENUM_DEAL_REASON`):**
 
-| Name                                 | Value | Description                          |
+| الاسم                                 | القيمة | الوصف                          |
 | ------------------------------------ | ----- | ------------------------------------ |
 | `SUB_DEAL_REASON_CLIENT`             | 0     | صفقة نُفذت من منصة سطح المكتب           |
 | `SUB_DEAL_REASON_MOBILE`             | 1     | صفقة نُفذت من تطبيق الهاتف المحمول                 |
@@ -752,5 +752,5 @@ asyncio.run(main())
 
 * [OnTradeTransaction](./on_trade_transaction.md) - أحداث معاملات أكثر تفصيلًا
 * [OnPositionProfit](./on_position_profit.md) - بث تحديثات أرباح المراكز
-* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) - Get current positions snapshot
-* [OrderHistory](../3.%20Positions_Orders/order_history.md) - Get historical orders
+* [OpenedOrders](../3.%20Positions_Orders/opened_orders.md) — جلب لقطة بالحالة الحالية للمراكز
+* [OrderHistory](../3.%20Positions_Orders/order_history.md) — جلب الأوامر التاريخية

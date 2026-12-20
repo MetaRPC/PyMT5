@@ -26,6 +26,7 @@ Puntos clave:
 * El método es asíncrono y se llama con `await`.
 * `index`: índice del símbolo (empieza en `0`).
 * `selected` determina de qué lista se obtiene el símbolo:
+
   * `True`: solo símbolos de Observación del mercado (Market Watch);
   * `False`: todos los símbolos disponibles.
 * El método devuelve un objeto con el nombre del símbolo.
@@ -104,7 +105,11 @@ Los índices no son identificadores estables de los símbolos.
 symbol_data = await account.symbol_name(index=i, selected=selected_only)
 ```
 
-En este paso se realiza una llamada asíncrona y el servidor devuelve el nombre del símbolo correspondiente al índice indicado. El nombre está en el campo `symbol_data.name`.
+En este paso:
+
+* se realiza una llamada asíncrona;
+* el servidor devuelve el nombre del símbolo correspondiente al índice indicado;
+* el nombre está en el campo `symbol_data.name`.
 
 El método no devuelve información adicional sobre el símbolo.
 
@@ -118,7 +123,11 @@ except Exception as e:
     continue
 ```
 
-Esta lógica evita que un error al obtener un símbolo interrumpa todo el proceso: se omite el índice problemático y el bucle continúa.
+Aquí se aplica una lógica de protección importante:
+
+* un error al obtener un símbolo no interrumpe todo el proceso;
+* se omite el índice problemático;
+* el bucle continúa.
 
 Esto es especialmente útil con listas de símbolos grandes.
 
@@ -131,22 +140,29 @@ except Exception as e:
     print(f"Error al obtener la cantidad de símbolos: {e}")
 ```
 
-Si no se puede obtener la cantidad total de símbolos, no es posible continuar el recorrido y la función devuelve una lista vacía.
+Si no se puede obtener la cantidad total de símbolos:
+
+* no es posible continuar el recorrido;
+* la función devuelve una lista vacía.
 
 ---
 
 ## Responsabilidad del método de bajo nivel
 
+La responsabilidad está claramente delimitada:
+
 **`symbol_name()`**:
 
 * devuelve el nombre del símbolo por índice;
 * no conoce la cantidad total de símbolos;
-* no gestiona el recorrido de la lista ni los errores de iteración.
+* no gestiona el recorrido de la lista;
+* no gestiona los errores de iteración.
 
 **`get_symbols_safe()`**:
 
 * obtiene la cantidad de símbolos;
-* gestiona el bucle y los errores;
+* gestiona el bucle;
+* gestiona los errores;
 * construye la lista final.
 
 ---

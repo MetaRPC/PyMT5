@@ -113,7 +113,11 @@ data = await account.order_history(
 )
 ```
 
-En este paso se realiza una solicitud asíncrona. El servidor devuelve todos los registros históricos del intervalo indicado, sin filtrarlos, agregarlos ni clasificarlos.
+En este paso:
+
+* se realiza una solicitud asíncrona;
+* el servidor devuelve todos los registros históricos del intervalo indicado;
+* no se filtran, agregan ni clasifican los datos.
 
 El resultado contiene **datos históricos de trading sin procesar**.
 
@@ -128,7 +132,10 @@ total_win_profit = 0.0
 total_loss_profit = 0.0
 ```
 
-Estas variables forman parte de la lógica de la aplicación: la API no lleva estadísticas de ganancias y pérdidas, así que los contadores se inicializan manualmente.
+Estas variables forman parte de la lógica de la aplicación:
+
+* la API no lleva estadísticas de ganancias y pérdidas;
+* los contadores se inicializan manualmente.
 
 ---
 
@@ -138,7 +145,9 @@ Estas variables forman parte de la lógica de la aplicación: la API no lleva es
 for item in data.history_data:
 ```
 
-`history_data` es una lista de registros históricos. Cada registro puede representar una entidad distinta (una orden, una operación, etc.), así que el código de la aplicación decide qué procesar.
+`history_data` es una lista de registros históricos.
+
+Cada registro puede representar una entidad distinta (una orden, una operación, etc.), así que el código de la aplicación decide qué procesar.
 
 ---
 
@@ -148,7 +157,12 @@ for item in data.history_data:
 if item.history_deal:
 ```
 
-En este ejemplo solo se analizan las operaciones ejecutadas y se omiten los registros que no contienen una operación. Esta regla de filtrado es propia de la aplicación.
+En este ejemplo:
+
+* solo se analizan las operaciones ejecutadas;
+* se omiten los registros que no contienen una operación.
+
+Esta regla de filtrado es propia de la aplicación.
 
 ---
 
@@ -202,9 +216,21 @@ El resultado del análisis se construye íntegramente en el cliente.
 
 ## Responsabilidad del método de bajo nivel
 
-**`order_history()`** obtiene registros históricos, los filtra por intervalo de tiempo y admite ordenación y paginación, pero no analiza ni agrega los datos.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación elige qué registros procesar, define cómo clasificar ganancias y pérdidas, calcula las estadísticas y genera el resultado analítico.
+**`order_history()`:**
+
+* obtiene registros históricos;
+* filtra por intervalo de tiempo;
+* admite ordenación y paginación;
+* no analiza ni agrega los datos.
+
+**Código de la aplicación:**
+
+* elige qué registros procesar;
+* define cómo clasificar ganancias y pérdidas;
+* calcula las estadísticas;
+* genera el resultado analítico.
 
 ---
 

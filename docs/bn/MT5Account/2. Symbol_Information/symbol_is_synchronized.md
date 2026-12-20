@@ -1,48 +1,49 @@
-# Check if Symbol is Synchronized
+# Symbol synchronized হয়েছে কি না যাচাই করুন
 
-> **Request:** check if symbol data is synchronized with the server.
+> **Request:** symbol-এর data server-এর সঙ্গে synchronized হয়েছে কি না যাচাই করুন।
 
-**API Information:**
+**API information:**
 
-* **Low-level API:** `MT5Account.symbol_is_synchronized(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbol_is_synchronized(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolIsSynchronized` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolIsSynchronized` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
-* **Service:** `mt5_term_api.MarketInfo`
-* **Method:** `SymbolIsSynchronized(SymbolIsSynchronizedRequest) -> SymbolIsSynchronizedReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolIsSynchronized(request, metadata, timeout)`
+* **service:** `mt5_term_api.MarketInfo`
+* **method:** `SymbolIsSynchronized(SymbolIsSynchronizedRequest) -> SymbolIsSynchronizedReply`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolIsSynchronized(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 সংক্ষেপে
 
-* **What it is.** Check if a symbol's market data is currently synchronized with the broker's server.
-* **Why you need it.** Ensure symbol has valid, up-to-date data before querying prices or placing orders.
-* **When to use.** After selecting a symbol, before reading tick data, or when validating symbol availability.
-
----
-
-## 🎯 Purpose
-
-Use it to verify symbol data availability:
-
-* Check symbol synchronization status before trading
-* Validate symbol data after calling `symbol_select()`
-* Ensure tick data is current and valid
-* Diagnose missing or stale market data
-* Implement retry logic for symbol selection
-* Verify symbol connectivity before operations
+* **কাজ কী।** কোনো symbol-এর market data broker server-এর সঙ্গে synchronized হয়েছে কি না জানায়।
+* **কেন দরকার।** price পড়া বা order পাঠানোর আগে symbol-এর data সঠিক ও হালনাগাদ কি না নিশ্চিত করতে।
+* **কখন ব্যবহার করবেন।** symbol select করার পর tick data পড়ার আগে, অথবা symbol-এর data পাওয়া যাচ্ছে কি না যাচাই করতে।
 
 ---
 
-## 📚 Tutorial
+## 🎯 কী কাজে লাগে
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbol_is_synchronized - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_is_synchronized_HOW.md)**
+symbol-এর data ব্যবহারযোগ্য কি না যাচাই করতে এই method ব্যবহার করুন। যেমন:
+
+* trading শুরুর আগে symbol-এর synchronization status দেখা
+* `symbol_select()` call করার পর symbol-এর data যাচাই করা
+* tick data হালনাগাদ ও বৈধ কি না নিশ্চিত করা
+* market data না পাওয়া বা পুরোনো হওয়ার সমস্যা খুঁজে বের করা
+* symbol select করার জন্য retry logic যোগ করা
+* operation চালানোর আগে symbol-এর সংযোগ যাচাই করা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ ধাপে ধাপে ব্যাখ্যা দেখুন:
+
+**-> [symbol_is_synchronized - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_is_synchronized_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbol_is_synchronized(
@@ -78,90 +79,90 @@ message SymbolIsSynchronizedData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter     | Type                    | Description                                             |
+| Parameter | Type | বিবরণ |
 | ------------- | ----------------------- | ------------------------------------------------------- |
-| `symbol`      | `str` (required)        | Symbol name to check                                    |
-| `deadline`    | `datetime` (optional)   | Deadline for the gRPC call (UTC datetime)               |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation                    |
+| `symbol` | `str` (required) | যে symbol-এর status যাচাই করতে হবে |
+| `deadline` | `datetime` (optional) | gRPC call-এর সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (optional) | operation বাতিল করার event |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-| Field          | Type   | Python Type | Description                                |
+| Field | Type | Python type | বিবরণ |
 | -------------- | ------ | ----------- | ------------------------------------------ |
-| `synchronized` | `bool` | `bool`      | True if symbol data is synchronized        |
+| `synchronized` | `bool` | `bool` | symbol-এর data synchronized হলে `True` |
 
-**Return value:** The method returns `SymbolIsSynchronizedData` object with `synchronized` boolean field.
-
----
-
-## 🧩 Notes & Tips
-
-* **Automatic reconnection:** Built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Access the value:** The returned object has a `.synchronized` field (not `.is_synchronized`).
-* **Symbol selection:** If `synchronized` is `False`, call `symbol_select(symbol, True)` to add symbol to Market Watch.
-* **Synchronization delay:** After selecting a symbol, synchronization may take 1-2 seconds.
-* **Retry logic:** Implement polling with delays when waiting for synchronization.
-* **Tick data dependency:** If not synchronized, `symbol_info_tick()` may return zero or stale values.
-* **Not an error:** Returning `False` is a normal state, not an error condition.
+**Return value:** method-টি `synchronized` boolean field-সহ `SymbolIsSynchronizedData` object ফেরত দেয়।
 
 ---
 
-## 🔗 Usage Examples
+## 🧩 নোট ও পরামর্শ
 
-### 1) Check if symbol is synchronized
+* **Automatic reconnection:** সাময়িক gRPC error হলে `execute_with_reconnect` স্বয়ংক্রিয়ভাবে আবার সংযোগ স্থাপন করে।
+* **Default timeout:** `deadline`-এর মান `None` হলে method-টি অনির্দিষ্টকাল অপেক্ষা করবে, অথবা server timeout হওয়া পর্যন্ত।
+* **Value access:** ফেরত আসা object-এ `.synchronized` field থাকে (`.is_synchronized` নয়)।
+* **Symbol select করা:** `synchronized`-এর মান `False` হলে Market Watch-এ যোগ করতে `symbol_select(symbol, True)` call করুন।
+* **Synchronization-এ দেরি:** symbol select করার পর synchronize হতে 1–2 সেকেন্ড লাগতে পারে।
+* **Retry logic:** synchronization-এর জন্য অপেক্ষা করার সময় নির্দিষ্ট বিরতিতে polling করুন।
+* **Tick data-র নির্ভরতা:** symbol synchronized না হলে `symbol_info_tick()` শূন্য বা পুরোনো value দিতে পারে।
+* **এটি error নয়:** `False` একটি স্বাভাবিক state; এর মানে কোনো error ঘটেছে এমন নয়।
+
+---
+
+## 🔗 ব্যবহারের উদাহরণ
+
+### 1) symbol synchronized হয়েছে কি না যাচাই করুন
 
 ```python
 
-# Check synchronization status
+# synchronization status যাচাই করুন
 result = await account.symbol_is_synchronized(symbol="EURUSD")
 
 if result.synchronized:
-    print("Symbol is synchronized")
+    print("symbol synchronized হয়েছে")
 else:
-    print("Symbol is NOT synchronized")
+    print("symbol synchronized নয়")
 ```
 
-### 2) Ensure symbol is synchronized before getting tick
+### 2) tick নেওয়ার আগে symbol synchronized কি না নিশ্চিত করুন
 
 ```python
 
 async def get_synchronized_tick(account, symbol: str):
-    """Get tick data only if symbol is synchronized"""
+    """symbol synchronized থাকলে tick data ফেরত দেয়"""
 
-    # Check synchronization
+    # synchronization পরীক্ষা করুন
     sync_status = await account.symbol_is_synchronized(symbol)
 
     if not sync_status.synchronized:
-        print(f"Symbol {symbol} not synchronized, selecting...")
+        print(f"symbol {symbol} synchronized নয়, select করা হচ্ছে...")
 
-        # Select symbol
+        # symbol select করুন
         await account.symbol_select(symbol, True)
 
-        # Wait a moment for synchronization
+        # synchronization হওয়ার জন্য কিছুক্ষণ অপেক্ষা করুন
         import asyncio
         await asyncio.sleep(1)
 
-        # Re-check
+        # পুনরায় পরীক্ষা করুন
         sync_status = await account.symbol_is_synchronized(symbol)
 
         if not sync_status.synchronized:
-            raise RuntimeError(f"Failed to synchronize {symbol}")
+            raise RuntimeError(f"{symbol} synchronize করা যায়নি")
 
-    # Now safe to get tick
+    # এবার নিরাপদে tick নেওয়া যাবে
     tick = await account.symbol_info_tick(symbol)
     return tick
 
-# Usage
+# ব্যবহার
 tick = await get_synchronized_tick(account, "EURUSD")
 print(f"Bid: {tick.bid}, Ask: {tick.ask}")
 ```
 
-### 3) Wait for synchronization with timeout
+### 3) timeout দিয়ে synchronization-এর জন্য অপেক্ষা করুন
 
 ```python
 import asyncio
@@ -172,40 +173,40 @@ async def wait_for_synchronization(
     timeout: float = 10.0,
     check_interval: float = 0.5
 ) -> bool:
-    """Wait for symbol to synchronize with timeout"""
+    """timeout পর্যন্ত symbol synchronized হওয়ার জন্য অপেক্ষা করে"""
 
     start_time = asyncio.get_event_loop().time()
 
     while True:
-        # Check current status
+        # বর্তমান status পরীক্ষা করুন
         result = await account.symbol_is_synchronized(symbol)
 
         if result.synchronized:
-            print(f"{symbol} synchronized")
+            print(f"{symbol} synchronized হয়েছে")
             return True
 
-        # Check timeout
+        # timeout পরীক্ষা করুন
         elapsed = asyncio.get_event_loop().time() - start_time
         if elapsed >= timeout:
-            print(f"Timeout waiting for {symbol} synchronization")
+            print(f"{symbol} synchronize হওয়ার অপেক্ষায় timeout হয়েছে")
             return False
 
-        # Wait before next check
+        # পরবর্তী পরীক্ষার আগে অপেক্ষা করুন
         await asyncio.sleep(check_interval)
 
-# Usage
+# ব্যবহার
 if await wait_for_synchronization(account, "BTCUSD", timeout=10):
-    print("Ready to trade")
+    print("trading-এর জন্য প্রস্তুত")
 else:
-    print("Symbol not available")
+    print("symbol উপলব্ধ নয়")
 ```
 
-### 4) Batch check multiple symbols
+### 4) একসঙ্গে একাধিক symbol যাচাই করুন
 
 ```python
 
 async def check_symbols_sync(account, symbols: list[str]):
-    """Check synchronization status for multiple symbols"""
+    """একাধিক symbol-এর synchronization status যাচাই করে"""
 
     results = {}
 
@@ -214,24 +215,24 @@ async def check_symbols_sync(account, symbols: list[str]):
             sync_status = await account.symbol_is_synchronized(symbol)
             results[symbol] = sync_status.synchronized
         except Exception as e:
-            print(f"Error checking {symbol}: {e}")
+            print(f"{symbol} যাচাই করতে error হয়েছে: {e}")
             results[symbol] = False
 
-    # Display results
-    print(f"{'Symbol':<10} {'Status':<15}")
+    # ফলাফল দেখান
+    print(f"{'Symbol':<10} {'অবস্থা':<15}")
     print("=" * 25)
     for symbol, is_synced in results.items():
-        status = "Synchronized" if is_synced else "Not synced"
+        status = "Synchronized" if is_synced else "Not synchronized"
         print(f"{symbol:<10} {status:<15}")
 
     return results
 
-# Usage
+# ব্যবহার
 symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
 sync_results = await check_symbols_sync(account, symbols)
 ```
 
-### 5) Select and wait for synchronization
+### 5) symbol select করে synchronization-এর জন্য অপেক্ষা করুন
 
 ```python
 import asyncio
@@ -241,44 +242,44 @@ async def ensure_symbol_synchronized(
     symbol: str,
     max_retries: int = 5
 ) -> bool:
-    """Select symbol and wait for synchronization"""
+    """symbol select করে synchronization-এর জন্য অপেক্ষা করে"""
 
-    # First check if already synchronized
+    # আগে যাচাই করুন symbol ইতিমধ্যে synchronized কি না
     result = await account.symbol_is_synchronized(symbol)
     if result.synchronized:
-        print(f"{symbol} already synchronized")
+        print(f"{symbol} ইতিমধ্যে synchronized হয়েছে")
         return True
 
-    # Select symbol
-    print(f"Selecting {symbol}...")
+    # symbol select করুন
+    print(f"{symbol} select করা হচ্ছে...")
     await account.symbol_select(symbol, True)
 
-    # Retry with exponential backoff
+    # exponential backoff সহ পুনরায় চেষ্টা করুন
     for attempt in range(max_retries):
         await asyncio.sleep(0.5 * (attempt + 1))  # 0.5s, 1s, 1.5s, 2s, 2.5s
 
         result = await account.symbol_is_synchronized(symbol)
         if result.synchronized:
-            print(f"{symbol} synchronized after {attempt + 1} attempt(s)")
+            print(f"{attempt + 1} বার চেষ্টার পর {symbol} synchronized হয়েছে")
             return True
 
-        print(f"Attempt {attempt + 1}/{max_retries}: still waiting...")
+        print(f"চেষ্টা {attempt + 1}/{max_retries}: synchronization-এর জন্য অপেক্ষা চলছে...")
 
-    print(f"Failed to synchronize {symbol} after {max_retries} attempts")
+    print(f"{max_retries} বার চেষ্টা করেও {symbol} synchronize করা যায়নি")
     return False
 
-# Usage
+# ব্যবহার
 if await ensure_symbol_synchronized(account, "EURUSD"):
     tick = await account.symbol_info_tick("EURUSD")
-    print(f"Tick: {tick.bid}/{tick.ask}")
+    print(f"tick: {tick.bid}/{tick.ask}")
 ```
 
-### 6) Check synchronization with timeout parameter
+### 6) deadline দিয়ে synchronization যাচাই করুন
 
 ```python
 from datetime import datetime, timedelta, timezone
 
-# Set deadline for the call
+# call-এর deadline নির্ধারণ করুন
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
 try:
@@ -288,14 +289,14 @@ try:
     )
 
     if result.synchronized:
-        print("Symbol is synchronized")
+        print("symbol synchronized হয়েছে")
     else:
-        print("Symbol needs synchronization")
+        print("symbol-টি synchronized করতে হবে")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Timeout বা error: {e}")
 ```
 
-### 7) Validate before trading operation
+### 7) trading operation-এর আগে যাচাই করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -303,34 +304,34 @@ import asyncio
 
 async def validate_symbol_ready(account, symbol: str) -> bool:
     """
-    Comprehensive check that symbol is ready for trading.
-    Returns True only if symbol exists, is selected, and synchronized.
+    symbol trading-এর জন্য প্রস্তুত কি না তা বিস্তারিতভাবে পরীক্ষা করুন।
+    symbol বিদ্যমান, নির্বাচিত এবং synchronize করা থাকলেই True ফেরত দেয়।
     """
 
-    # Step 1: Check if symbol exists
+    # ধাপ 1: symbol বিদ্যমান কি না পরীক্ষা করুন
     exists = await account.symbol_exist(symbol)
     if not exists.exists:
-        print(f"Symbol {symbol} does not exist")
+        print(f"symbol {symbol} বিদ্যমান নয়")
         return False
-    print(f"Symbol exists")
+    print(f"symbol বিদ্যমান")
 
-    # Step 2: Check if selected
+    # ধাপ 2: symbol নির্বাচিত কি না পরীক্ষা করুন
     select_status = await account.symbol_info_integer(
         symbol=symbol,
         property=market_info_pb2.SYMBOL_SELECT
     )
 
     if not select_status.value:
-        print(f"Symbol not selected, adding to Market Watch...")
+        print(f"symbol নির্বাচিত নয়, Market Watch-এ যোগ করা হচ্ছে...")
         await account.symbol_select(symbol, True)
         await asyncio.sleep(1)
 
-    # Step 3: Check synchronization
+    # ধাপ 3: synchronization পরীক্ষা করুন
     sync_status = await account.symbol_is_synchronized(symbol)
     if not sync_status.synchronized:
-        print(f"Waiting for synchronization...")
+        print(f"synchronization-এর জন্য অপেক্ষা করা হচ্ছে...")
 
-        # Wait up to 5 seconds
+        # সর্বোচ্চ 5 সেকেন্ড অপেক্ষা করুন
         for i in range(10):
             await asyncio.sleep(0.5)
             sync_status = await account.symbol_is_synchronized(symbol)
@@ -338,25 +339,25 @@ async def validate_symbol_ready(account, symbol: str) -> bool:
                 break
 
         if not sync_status.synchronized:
-            print(f"Symbol {symbol} failed to synchronize")
+            print(f"symbol {symbol} synchronize করতে ব্যর্থ হয়েছে")
             return False
 
-    print(f"Symbol {symbol} is ready for trading")
+    print(f"symbol {symbol} trading-এর জন্য প্রস্তুত")
     return True
 
-# Usage
+# ব্যবহার
 if await validate_symbol_ready(account, "EURUSD"):
-    # Safe to place orders
-    print("Proceeding with trade...")
+    # নিরাপদে order দেওয়া যাবে
+    print("trading শুরু করা হচ্ছে...")
 else:
-    print("Cannot trade - symbol not ready")
+    print("ট্রেড করা যাবে না - symbol প্রস্তুত নয়")
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbol_select](./symbol_select.md) - Select/deselect symbol in Market Watch
-* [symbol_exist](./symbol_exist.md) - Check if symbol exists
-* [symbol_info_tick](./symbol_info_tick.md) - Get current tick data (requires synchronized symbol)
-* [symbol_info_integer](./symbol_info_integer.md) - Get symbol integer properties
+* [symbol_select](./symbol_select.md) - Market Watch-এ symbol নির্বাচন করুন অথবা নির্বাচন বাতিল করুন
+* [symbol_exist](./symbol_exist.md) - symbol বিদ্যমান কি না পরীক্ষা করুন
+* [symbol_info_tick](./symbol_info_tick.md) - বর্তমান tick data পান (synchronize করা symbol প্রয়োজন)
+* [symbol_info_integer](./symbol_info_integer.md) - symbol-এর integer type-ের property পান

@@ -40,13 +40,11 @@ Utiliza este método para:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
 **[OrderSend - Cómo funciona](../HOW_IT_WORK/5. Trading_Operations_HOW/order_send_HOW.md)**
 
 ```python
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 class MT5Account:
     # ...
@@ -138,7 +136,6 @@ Se utiliza en `OrderSendRequest` para especificar el tipo de orden.
 | `TMT5_ORDER_TYPE_CLOSE_BY` | 8 | Cierre mediante una posición opuesta |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
 
@@ -166,7 +163,6 @@ Se utiliza en `OrderSendRequest` para especificar el período de validez de la o
 | `TMT5_ORDER_TIME_SPECIFIED_DAY` | 3 | Válida hasta el día especificado |
 
 **Uso:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
 
@@ -202,7 +198,6 @@ import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
 
-
 async def market_buy():
     account = MT5Account(
         user=12345,
@@ -234,19 +229,18 @@ async def market_buy():
 
         # Comprobar el resultado
         if result.returned_code == 10009:
-            print(f"[ÉXITO] ¡Orden ejecutada!")
+            print(f"[SUCCESS] ¡Orden ejecutada!")
             print(f"  Operación: #{result.deal}")
             print(f"  Volumen: {result.volume}")
             print(f"  Precio: {result.price}")
             print(f"  Bid: {result.bid}, Ask: {result.ask}")
         else:
-            print(f"[ERROR] Código: {result.returned_code}")
+            print(f"[FAILED] Código: {result.returned_code}")
             print(f"  Descripción: {result.returned_code_description}")
             print(f"  Comentario: {result.comment}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(market_buy())
 ```
@@ -257,7 +251,6 @@ asyncio.run(market_buy())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def market_order_with_sl_tp():
     account = MT5Account(
@@ -299,16 +292,15 @@ async def market_order_with_sl_tp():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[ÉXITO] ¡Orden con SL/TP ejecutada!")
+            print(f"[SUCCESS] ¡Orden con SL/TP ejecutada!")
             print(f"  Entrada: {result.price:.5f}")
             print(f"  SL: {sl_price:.5f}")
             print(f"  TP: {tp_price:.5f}")
         else:
-            print(f"[ERROR] {result.returned_code_description}")
+            print(f"[FAILED] {result.returned_code_description}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(market_order_with_sl_tp())
 ```
@@ -319,7 +311,6 @@ asyncio.run(market_order_with_sl_tp())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def buy_limit_order():
     account = MT5Account(
@@ -359,16 +350,15 @@ async def buy_limit_order():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[ÉXITO] ¡Orden BUY LIMIT colocada!")
+            print(f"[SUCCESS] ¡Orden BUY LIMIT colocada!")
             print(f"  Orden: #{result.order}")
             print(f"  Precio: {limit_price:.5f}")
             print(f"  Precio actual: {current_bid:.5f}")
         else:
-            print(f"[ERROR] {result.returned_code_description}")
+            print(f"[FAILED] {result.returned_code_description}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(buy_limit_order())
 ```
@@ -380,7 +370,6 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def buy_stop_with_expiration():
     account = MT5Account(
@@ -428,16 +417,15 @@ async def buy_stop_with_expiration():
         result = await account.order_send(request)
 
         if result.returned_code == 10009:
-            print(f"[ÉXITO] ¡Orden BUY STOP colocada!")
+            print(f"[SUCCESS] ¡Orden BUY STOP colocada!")
             print(f"  Orden: #{result.order}")
             print(f"  Precio: {stop_price:.5f}")
             print(f"  Vence: {expiration.strftime('%Y-%m-%d %H:%M:%S')}")
         else:
-            print(f"[ERROR] {result.returned_code_description}")
+            print(f"[FAILED] {result.returned_code_description}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(buy_stop_with_expiration())
 ```
@@ -448,7 +436,6 @@ asyncio.run(buy_stop_with_expiration())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def multiple_orders():
     account = MT5Account(
@@ -488,20 +475,19 @@ async def multiple_orders():
 
                 if result.returned_code == 10009:
                     successful += 1
-                    print(f"[CORRECTO] {symbol}: Operación #{result.deal} @ {result.price}")
+                    print(f"[OK] {symbol}: Operación #{result.deal} @ {result.price}")
                 else:
                     failed += 1
-                    print(f"[FALLIDO] {symbol}: {result.returned_code_description}")
+                    print(f"[FAIL] {symbol}: {result.returned_code_description}")
 
             except Exception as e:
                 failed += 1
                 print(f"[ERROR] {symbol}: {e}")
 
-        print(f"\n[RESUMEN] Correctas: {successful}, Fallidas: {failed}")
+        print(f"\n[SUMMARY] Correctas: {successful}, Fallidas: {failed}")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(multiple_orders())
 ```
@@ -512,7 +498,6 @@ asyncio.run(multiple_orders())
 import asyncio
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_trading_helper_pb2 as trading_pb2
-
 
 async def order_with_retry():
     account = MT5Account(
@@ -546,12 +531,12 @@ async def order_with_retry():
             result = await account.order_send(request)
 
             if result.returned_code == 10009:
-                print(f"[ÉXITO] ¡Orden ejecutada en el intento {attempt}!")
+                print(f"[SUCCESS] ¡Orden ejecutada en el intento {attempt}!")
                 print(f"  Operación: #{result.deal}")
                 print(f"  Precio: {result.price}")
                 break
             else:
-                print(f"[ERROR] Código: {result.returned_code}")
+                print(f"[FAILED] Código: {result.returned_code}")
                 print(f"  Descripción: {result.returned_code_description}")
 
                 if attempt < max_retries:
@@ -562,7 +547,6 @@ async def order_with_retry():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(order_with_retry())
 ```

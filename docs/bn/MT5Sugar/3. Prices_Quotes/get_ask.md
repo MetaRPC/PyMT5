@@ -1,16 +1,16 @@
-# Get ASK Price (`get_ask`)
+# ASK price সংগ্রহ (`get_ask`)
 
-> **Sugar method:** Returns current ASK price for a symbol.
+> **Sugar method:** নির্দিষ্ট symbol-এর বর্তমান ASK price ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_ask(symbol)`
-* **Returns:** ASK price as `float`
-* **Layer:** HIGH (MT5Sugar)
+* **যা ফেরত দেয়:** `float` হিসেবে ASK price
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_ask(self, symbol: Optional[str] = None) -> float
@@ -18,27 +18,27 @@ async def get_ask(self, symbol: Optional[str] = None) -> float
 
 ---
 
-## ℹ️ Input / Output
+## ℹ️ ইনপুট / আউটপুট
 
-| Input | Type | Description |
+| Input | Type | বিবরণ |
 |-------|------|-------------|
-| `symbol` | `Optional[str]` | Trading symbol (e.g., "EURUSD"). Uses default_symbol if None |
+| `symbol` | `Optional[str]` | ট্রেডিংয়ের symbol (যেমন "EURUSD"); None হলে default_symbol ব্যবহার করে |
 
-| Output | Type | Description |
+| Output | Type | বিবরণ |
 |--------|------|-------------|
-| `ask` | `float` | Current ASK price |
+| `ask` | `float` | বর্তমান ASK price |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-* **What it is:** ASK price - the price at which you can BUY (open long / close short).
-* **Why you need it:** Open long positions, close short positions, check execution price.
-* **Remember:** ASK > BID always (you pay the spread)
+* **এটি কী:** ASK হলো কেনার price; এতে long position খোলা বা short position বন্ধ করা হয়।
+* **কেন দরকার:** long position খোলা, short position বন্ধ এবং execution price যাচাই করতে।
+* **মনে রাখুন:** ASK সব সময় BID-এর চেয়ে বেশি (spread আপনাকেই দিতে হয়)
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_ask(symbol)
@@ -51,7 +51,7 @@ MarketInfoService.SymbolInfoTick()
     ↓ MT5 Terminal
 ```
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:502`
 - Service: `src/pymt5/mt5_service.py:680`
@@ -59,35 +59,35 @@ MarketInfoService.SymbolInfoTick()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Open long positions** - Buy at ASK price
+**long position খুলতে** - ASK price-এ কিনুন
 
-**Close short positions** - Exit price for shorts
+**short position বন্ধ করতে** - short position বন্ধ করার price
 
-**Calculate entry cost** - ASK + spread
+**entry cost হিসাব করতে** - ASK + spread
 
-**Spread monitoring** - ASK - BID
+**spread পর্যবেক্ষণ করতে** - ASK - BID
 
-**Order validation** - Verify favorable price
+**order যাচাই করতে** - price অনুকূলে আছে কি না যাচাই করতে
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Open long position at current ASK
+### ১) বর্তমান ASK-এ long position খুলুন
 
 ```python
 ask = await sugar.get_ask("EURUSD")
-print(f"Opening long at ASK: {ask:.5f}")
+print(f"ASK-এ long position খোলা হচ্ছে: {ask:.5f}")
 
 ticket = await sugar.buy_market("EURUSD", 0.1)
-# Position opens at ASK price
+# position ASK price-এ খোলে
 ```
 
 ---
 
-### 2) Calculate total entry cost with spread
+### ২) spread-সহ মোট entry cost হিসাব করুন
 
 ```python
 bid = await sugar.get_bid("EURUSD")
@@ -97,12 +97,12 @@ spread = ask - bid
 print(f"BID:    {bid:.5f}")
 print(f"ASK:    {ask:.5f}")
 print(f"Spread: {spread:.5f}")
-print(f"Cost:   ASK + spread = {ask:.5f}")
+print(f"খরচ:   ASK + spread = {ask:.5f}")
 ```
 
 ---
 
-### 3) Wait for favorable ASK price
+### ৩) অনুকূল ASK price-এর জন্য অপেক্ষা করুন
 
 ```python
 max_ask = 1.09000
@@ -110,7 +110,7 @@ max_ask = 1.09000
 while True:
     ask = await sugar.get_ask("EURUSD")
     if ask <= max_ask:
-        print(f"Good price! ASK: {ask:.5f}")
+        print(f"দাম অনুকূলে! ASK: {ask:.5f}")
         ticket = await sugar.buy_market("EURUSD", 0.1)
         break
     await asyncio.sleep(1)
@@ -118,75 +118,75 @@ while True:
 
 ---
 
-## Related Methods
+## সংশ্লিষ্ট method
 
-**Price methods:**
+**দামের method:**
 
-* `get_bid()` - BID price (sell price)
-* `get_spread()` - Spread in points
-* `get_price_info()` - Complete price data
-* `wait_for_price()` - Wait for price update
+* `get_bid()` - BID price (বিক্রির দাম)
+* `get_spread()` - point-এ spread
+* `get_price_info()` - দামের সম্পূর্ণ তথ্য
+* `wait_for_price()` - price update-এর জন্য অপেক্ষা করুন
 
-**Price relationships:**
+**দামের সম্পর্ক:**
 ```python
-# ASK = price you BUY at
+# যে price-এ BUY করেন সেটিই ASK
 ask = await sugar.get_ask("EURUSD")
 
-# BID = price you SELL at
+# যে price-এ SELL করেন সেটিই BID
 bid = await sugar.get_bid("EURUSD")
 
-# Always true:
+# সব সময় সত্য:
 assert ask > bid
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-### 1) Using ASK when you need BID
+### ১) BID দরকার, কিন্তু ASK ব্যবহার করছেন
 
 ```python
-# WRONG - using ASK to close long
+# ভুল: long position বন্ধে ASK ব্যবহার করা হচ্ছে
 ask = await sugar.get_ask("EURUSD")
-# Long positions close at BID, not ASK!
+# long position ASK-এ নয়, BID-এ বন্ধ হয়!
 
-# CORRECT - close longs at BID
+# সঠিক: long position BID-এ বন্ধ করুন
 bid = await sugar.get_bid("EURUSD")
 ticket = await sugar.close_position(position_ticket)
 ```
 
-### 2) Forgetting spread cost
+### ২) Forgetting spread cost
 
 ```python
-# WRONG - not accounting for spread
+# ভুল: spread হিসাবের মধ্যে ধরা হয়নি
 ask = await sugar.get_ask("EURUSD")
-# To break even, price must move by spread amount!
+# break-even হতে price-কে spread-এর সমান দূরত্ব যেতে হবে!
 
-# CORRECT - factor in spread
+# সঠিক: spread হিসাবের মধ্যে ধরুন
 ask = await sugar.get_ask("EURUSD")
 bid = await sugar.get_bid("EURUSD")
 spread_pips = (ask - bid) * 10000
-print(f"Need {spread_pips:.1f} pips just to break even")
+print(f"break-even হতে price-কে {spread_pips:.1f} pips উঠতে হবে")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-1. **ASK for opening longs** - You buy at ASK price
+1. **long position খুলতে ASK ব্যবহার করুন** - ASK price-এ কিনবেন
 
-2. **ASK for closing shorts** - Short exit at ASK
+2. **short position বন্ধে ASK ব্যবহার করুন** - short position ASK-এ বন্ধ হয়
 
-3. **Always higher than BID** - ASK = BID + spread
+3. **সব সময় BID-এর চেয়ে বেশি** - ASK = BID + spread
 
-4. **Spread is your cost** - Must overcome spread to profit
+4. **spread আপনার খরচ** - লাভ করতে হলে spread-এর খরচ পুষিয়ে নিতে হবে
 
-5. **Use get_price_info()** - Get BID and ASK together
+5. **`get_price_info()` ব্যবহার করুন** - একসঙ্গে BID ও ASK নিন
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_bid](get_bid.md) - Get BID price
-- [get_spread](get_spread.md) - Get bid-ask spread
-- [get_price_info](get_price_info.md) - Get BID, ASK, and spread together
+- [get_bid](get_bid.md) - BID price নিন
+- [get_spread](get_spread.md) - bid-ask spread নিন
+- [get_price_info](get_price_info.md) - একসঙ্গে BID, ASK ও spread নিন

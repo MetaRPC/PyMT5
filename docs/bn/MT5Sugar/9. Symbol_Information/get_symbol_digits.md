@@ -1,16 +1,16 @@
-# Get Symbol Digits (`get_symbol_digits`)
+# Symbol-এর দশমিক ঘরসংখ্যা দেখুন (`get_symbol_digits`)
 
-> **Sugar method:** Returns number of decimal places in symbol price.
+> **Sugar method:** symbol price-এ দশমিক ঘরের সংখ্যা ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_symbol_digits(symbol)`
-* **Returns:** Number of digits after decimal point (integer)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** দশমিক বিন্দুর পরের ঘরের সংখ্যা (integer)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_symbol_digits(self, symbol: str) -> int
@@ -18,42 +18,42 @@ async def get_symbol_digits(self, symbol: str) -> int
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol (e.g., "EURUSD") |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol (e.g., "EURUSD") |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Number of decimal places (e.g., 5 for EURUSD, 3 for USDJPY, 2 for XAUUSD) |
+| `int` | দশমিক ঘরের সংখ্যা (যেমন EURUSD-এর জন্য 5, USDJPY-এর জন্য 3, XAUUSD-এর জন্য 2) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Gets decimal precision for symbol prices
-- Essential for price formatting
-- Used in price calculations
+- symbol price-এর দশমিক precision বের করে
+- price সঠিকভাবে দেখানোর জন্য গুরুত্বপূর্ণ
+- price হিসাব করতে ব্যবহৃত হয়
 - Broker-specific value
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Forex majors typically 5 digits (EURUSD: 1.08432)
-- JPY pairs typically 3 digits (USDJPY: 149.385)
-- Metals typically 2 digits (XAUUSD: 2043.50)
-- Required for proper price display
-- Used in rounding calculations
+- প্রধান forex pair-এ সাধারণত 5টি decimal digit থাকে (EURUSD: 1.08432)
+- JPY pair-এ সাধারণত 3টি decimal digit থাকে (USDJPY: 149.385)
+- ধাতব instrument-এ সাধারণত ২টি digit থাকে (XAUUSD: 2043.50)
+- price সঠিকভাবে দেখাতে এটি দরকার
+- round করার হিসাবেও ব্যবহৃত হয়
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_symbol_digits()
@@ -67,15 +67,15 @@ MarketInfoService.SymbolInfoInteger(property=SYMBOL_DIGITS)
     ↓ returns digits value
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_symbol_integer() with SYMBOL_DIGITS property
-2. Service forwards to Account.symbol_info_integer()
-3. Account sends gRPC request with property enum
-4. Terminal retrieves digits value for symbol
-5. Returns integer (number of decimal places)
+1. Sugar SYMBOL_DIGITS property-সহ Service.get_symbol_integer() call করে
+2. Service অনুরোধটি Account.symbol_info_integer()-এ পাঠায়
+3. Account property enum-সহ gRPC request পাঠায়
+4. Terminal symbol-এর digits মান আনে
+5. integer ফেরত দেয় (দশমিক ঘরের সংখ্যা)
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1697`
 - Service: `src/pymt5/mt5_service.py:497`
@@ -83,28 +83,28 @@ MarketInfoService.SymbolInfoInteger(property=SYMBOL_DIGITS)
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_symbol_digits()` when:**
+**`get_symbol_digits()()` ব্যবহার করুন, যখন:**
 
-- Formatting prices for display
-- Rounding prices to valid precision
+- দেখানোর জন্য price format করা
+- price-কে গ্রহণযোগ্য precision-এ round করতে
 - Calculating price differences
 - Logging price values
-- Building price input validation
+- price input যাচাইয়ের ব্যবস্থা তৈরি করা
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Already have SymbolInfo (use info.digits)
-- Hardcoded symbols with known digits
-- Don't need precise formatting
-- Working with volumes (not prices)
+- SymbolInfo আগে থেকেই থাকলে (info.digits ব্যবহার করুন)
+- digits জানা আছে এমন hardcode করা symbol
+- নির্ভুল formatting দরকার না হলে
+- volume নিয়ে কাজ করলে (price নয়)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Format Prices Correctly
+### উদাহরণ ১: Format Prices Correctly
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -123,13 +123,13 @@ async def format_prices():
     symbols = ["EURUSD", "USDJPY", "XAUUSD"]
 
     for symbol in symbols:
-        # Get digits
+        # digit-এর সংখ্যা দেখুন
         digits = await sugar.get_symbol_digits(symbol)
 
-        # Get current price
+        # বর্তমান price নিন
         bid = await sugar.get_bid(symbol)
 
-        # Format with correct precision
+        # সঠিক precision-এ format করুন
         formatted = f"{bid:.{digits}f}"
 
         print(f"{symbol}: {formatted} ({digits} digits)")
@@ -140,7 +140,7 @@ async def format_prices():
 # XAUUSD: 2043.50 (2 digits)
 ```
 
-### Example 2: Round Price to Valid Precision
+### উদাহরণ ২: price-কে গ্রহণযোগ্য precision-এ round করুন
 
 ```python
 async def round_price():
@@ -156,19 +156,19 @@ async def round_price():
 
     symbol = "EURUSD"
 
-    # User calculates custom price
+    # ব্যবহারকারী custom price হিসাব করেন
     calculated_price = 1.084567890123  # Too many decimals
 
-    # Get valid precision
+    # সঠিক precision নিন
     digits = await sugar.get_symbol_digits(symbol)
 
-    # Round to valid precision
+    # গ্রহণযোগ্য precision-এ round করুন
     valid_price = round(calculated_price, digits)
 
     print(f"Calculated: {calculated_price}")
-    print(f"Rounded ({digits} digits): {valid_price:.{digits}f}")
+    print(f"round করার পর ({digits} digits): {valid_price:.{digits}f}")
 
-    # Now safe to use in order
+    # এখন order-এ ব্যবহার করা নিরাপদ
     ticket = await sugar.buy_limit(
         symbol,
         volume=0.1,
@@ -176,11 +176,11 @@ async def round_price():
     )
 
 # Output:
-# Calculated: 1.084567890123
+# হিসাব করুনd: 1.084567890123
 # Rounded (5 digits): 1.08457
 ```
 
-### Example 3: Calculate Pip Value
+### উদাহরণ ৩: Calculate Pip Value
 
 ```python
 async def calculate_pips():
@@ -196,22 +196,22 @@ async def calculate_pips():
 
     symbol = "EURUSD"
 
-    # Get two prices
+    # দুটি price নিন
     price1 = 1.08432
     price2 = 1.08567
 
-    # Get digits to determine pip size
+    # pip size নির্ধারণ করতে digits নিন
     digits = await sugar.get_symbol_digits(symbol)
 
-    # Calculate difference
+    # হিসাব করুন difference
     diff = abs(price2 - price1)
 
-    # Convert to pips based on digits
+    # digits অনুযায়ী pips-এ রূপান্তর করুন
     if digits == 5 or digits == 3:
-        # 5-digit pricing: 1 pip = 10 points
+        # 5-digit price: 1 pip = 10 points
         pips = diff * (10 ** (digits - 1)) / 10
     elif digits == 4 or digits == 2:
-        # 4-digit pricing: 1 pip = 1 point
+        # 4-digit price: 1 pip = 1 point
         pips = diff * (10 ** digits)
     else:
         pips = 0
@@ -219,7 +219,7 @@ async def calculate_pips():
     print(f"{symbol} ({digits} digits):")
     print(f"Price 1: {price1:.{digits}f}")
     print(f"Price 2: {price2:.{digits}f}")
-    print(f"Difference: {pips:.1f} pips")
+    print(f"পার্থক্য: {pips:.1f} pips")
 
 # Output:
 # EURUSD (5 digits):
@@ -230,99 +230,99 @@ async def calculate_pips():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Hardcoding digits**
+**সাধারণ ভুল ১: Hardcoding digits**
 ```python
-# ERROR: Digits can vary by broker
+# ERROR: broker অনুযায়ী digits ভিন্ন হতে পারে
 price = 1.08432
 formatted = f"{price:.5f}"  # Assumes 5 digits
 
-# Works for some brokers, fails for others
+# কিছু broker-এ কাজ করে, অন্যগুলোতে ব্যর্থ হয়
 ```
 
-**Solution:** Always fetch dynamically
+**সমাধান:** Always fetch dynamically
 ```python
 digits = await sugar.get_symbol_digits(symbol)
 formatted = f"{price:.{digits}f}"
 ```
 
-**Pitfall 2: Confusing digits with point**
+**সাধারণ ভুল ২: Confusing digits with point**
 ```python
-# ERROR: digits != point value
+# ERROR: digits ও point value এক নয়
 digits = await sugar.get_symbol_digits("EURUSD")  # Returns 5
 
-# This is NOT the same as point (0.00001)
+# এটি point (0.00001)-এর সমান নয়
 point = 10 ** -digits  # 0.00001 ✓
 ```
 
-**Solution:** Use SymbolInfo for point
+**সমাধান:** Use SymbolInfo for point
 ```python
 info = await sugar.get_symbol_info("EURUSD")
 digits = info.digits  # 5
 point = info.point    # 0.00001
 ```
 
-**Pitfall 3: Using wrong decimal separator**
+**সাধারণ ভুল ৩: Using wrong decimal separator**
 ```python
-# System locale might use comma
+# system locale-এ comma ব্যবহৃত হতে পারে
 import locale
 locale.setlocale(locale.LC_ALL, 'de_DE')
 
 price = 1.08432
 formatted = f"{price:.5f}"  # Might print "1,08432" in some locales
 
-# MT5 expects dot, not comma
+# MT5 comma নয়, dot প্রত্যাশা করে
 ```
 
-**Solution:** Force dot separator
+**সমাধান:** Force dot separator
 ```python
-# Always use dot for MT5
+# MT5-এর জন্য সব সময় dot ব্যবহার করুন
 formatted = f"{price:.{digits}f}".replace(',', '.')
 
-# Or use explicit formatting
+# অথবা নির্দিষ্ট format ব্যবহার করুন
 formatted = "{:.{}f}".format(price, digits)
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Price formatter helper**
+**পরামর্শ ১: Price formatter helper**
 ```python
 async def format_price(sugar, symbol, price):
     """Format price with correct precision for symbol."""
     digits = await sugar.get_symbol_digits(symbol)
     return f"{price:.{digits}f}"
 
-# Usage
+# ব্যবহার
 bid = await sugar.get_bid("EURUSD")
 formatted = await format_price(sugar, "EURUSD", bid)
 print(f"BID: {formatted}")
 ```
 
-**Tip 2: Price validator**
+**পরামর্শ ২: Price validator**
 ```python
 async def validate_price_precision(sugar, symbol, price):
     """Check if price has valid precision."""
     digits = await sugar.get_symbol_digits(symbol)
 
-    # Round to valid precision
+    # গ্রহণযোগ্য precision-এ round করুন
     rounded = round(price, digits)
 
-    # Check if it changed
+    # পরিবর্তন হয়েছে কি না পরীক্ষা করুন
     if rounded != price:
-        print(f"Warning: Price {price} rounded to {rounded:.{digits}f}")
+        print(f"সতর্কতা: price {price}, {rounded:.{digits}f}-এ round হয়েছে")
         return rounded
 
     return price
 
-# Usage
+# ব্যবহার
 price = 1.084567890  # Too many decimals
 valid_price = await validate_price_precision(sugar, "EURUSD", price)
 ```
 
-**Tip 3: Multi-symbol price table**
+**পরামর্শ ৩: Multi-symbol price table**
 ```python
 async def price_table(sugar, symbols):
     """Display formatted prices for multiple symbols."""
@@ -340,7 +340,7 @@ async def price_table(sugar, symbols):
               f"{ask:<12.{digits}f} "
               f"{spread:.{digits}f}")
 
-# Usage
+# ব্যবহার
 await price_table(sugar, ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"])
 
 # Output:
@@ -354,8 +354,8 @@ await price_table(sugar, ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"])
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_symbol_info](get_symbol_info.md) - Get complete symbol info (includes digits)
-- [get_bid](../3.%20Prices_Quotes/get_bid.md) - Get current BID price
-- [get_ask](../3.%20Prices_Quotes/get_ask.md) - Get current ASK price
+- [get_symbol_info](get_symbol_info.md) - সম্পূর্ণ symbol info সংগ্রহ (includes digits)
+- [get_bid](../3.%20Prices_Quotes/get_bid.md) - বর্তমান BID price সংগ্রহ
+- [get_ask](../3.%20Prices_Quotes/get_ask.md) - বর্তমান ASK price সংগ্রহ

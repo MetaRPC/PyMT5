@@ -16,6 +16,7 @@
 async def get_ask(self, symbol: Optional[str] = None) -> float
 ```
 
+
 ---
 
 ## ℹ️ Entrada y salida
@@ -51,6 +52,7 @@ MarketInfoService.SymbolInfoTick()
     ↓ terminal MT5
 ```
 
+
 **Archivos relacionados:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:502`
@@ -81,6 +83,7 @@ ticket = await sugar.buy_market("EURUSD", 0.1)
 # La posición larga se abre al precio ASK
 ```
 
+
 ### 2) Comparar los precios BID y ASK
 
 ```python
@@ -93,6 +96,7 @@ print(f"ASK:    {ask:.5f}")
 print(f"Spread: {spread:.5f}")
 print(f"Precio de compra: {ask:.5f} (el spread ya está reflejado en ASK)")
 ```
+
 
 ### 3) Esperar a que el ASK alcance un nivel favorable
 
@@ -107,6 +111,7 @@ while True:
         break
     await asyncio.sleep(1)
 ```
+
 
 ---
 
@@ -132,6 +137,7 @@ bid = await sugar.get_bid("EURUSD")
 assert ask > bid
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -148,6 +154,7 @@ bid = await sugar.get_bid("EURUSD")
 ticket = await sugar.close_position(position_ticket)
 ```
 
+
 ### 2) No tener en cuenta el coste del spread
 
 ```python
@@ -157,6 +164,7 @@ bid = await sugar.get_bid("EURUSD")
 spread_pips = (ask - bid) * 10000
 print(f"El spread equivale a {spread_pips:.1f} pips")
 ```
+
 
 ---
 

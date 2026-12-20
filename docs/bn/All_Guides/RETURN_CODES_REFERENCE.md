@@ -8,7 +8,7 @@ RetCode **শুধু ট্রেডিং মেথড থেকেই ফে
 
 ### সংক্ষিপ্ত উদাহরণ: সঠিকভাবে RetCode পরিচালনা করা
 
-```
+```python
 from MetaRpcMT5.helpers.errors import TRADE_RETCODE_DONE, get_retcode_message
 
 # অর্ডার প্লেস করুন
@@ -47,7 +47,7 @@ RetCodes হলো **স্ট্যান্ডার্ড MQL5 কোড**, �
 
 ### ১. OrderSend (অর্ডার খোলা)
 
-```
+```python
 from MetaRpcMT5.helpers.errors import (
     ApiError,
     TRADE_RETCODE_DONE,
@@ -75,7 +75,7 @@ else:
 
 ### ২. OrderModify (SL/TP পরিবর্তন করা)
 
-```
+```python
 from MetaRpcMT5.helpers.errors import TRADE_RETCODE_DONE, is_retcode_success, get_retcode_message
 
 # Sugar API ব্যবহার করে
@@ -95,7 +95,7 @@ else:
 
 ### ৩. PositionClose (পজিশন বন্ধ করা)
 
-```
+```python
 from MetaRpcMT5.helpers.errors import ApiError, TRADE_RETCODE_DONE, TRADE_RETCODE_POSITION_CLOSED
 
 # Sugar API ব্যবহার করে
@@ -152,7 +152,7 @@ if result.returned_code == TRADE_RETCODE_DONE:
 
 **সহায়ক ফাংশন:**
 
-```
+```python
 from MetaRpcMT5.helpers.errors import is_retcode_requote
 
 if is_retcode_requote(retcode):
@@ -211,7 +211,7 @@ if is_retcode_requote(retcode):
 
 **সহায়ক ফাংশন:**
 
-```
+```python
 from MetaRpcMT5.helpers.errors import is_retcode_retryable
 import asyncio
 
@@ -269,7 +269,7 @@ if is_retcode_retryable(retcode):
 
 **অত্যন্ত গুরুত্বপূর্ণ:** প্রতিটি ট্রেডিং অপারেশনের পর আপনাকে অবশ্যই `returned_code` **সরাসরি পরীক্ষা করতে হবে**:
 
-```
+```python
 # ❌ ভুল - শুধু exception ক্যাচ করা যথেষ্ট নয়!
 try:
     result = await service.place_order(request)
@@ -307,7 +307,7 @@ except ApiError as e:
 
 RetCode সফল ট্রেড সম্পাদন নির্দেশ করে কি না তা পরীক্ষা করে।
 
-```
+```python
 from MetaRpcMT5.helpers.errors import is_retcode_success, TRADE_RETCODE_DONE
 
 # ব্যবহার
@@ -321,7 +321,7 @@ if is_retcode_success(result.returned_code):
 
 RetCode মূল্য পরিবর্তন (requote) নির্দেশ করে কি না তা পরীক্ষা করে — তাৎক্ষণিকভাবে পুনরায় চেষ্টা করা নিরাপদ।
 
-```
+```python
 from MetaRpcMT5.helpers.errors import is_retcode_requote, TRADE_RETCODE_REQUOTE, TRADE_RETCODE_PRICE_CHANGED
 
 # ব্যবহার
@@ -336,7 +336,7 @@ if is_retcode_requote(result.returned_code):
 
 RetCode একটি সাময়িক error নির্দেশ করে কি না তা পরীক্ষা করে — বিরতি দিয়ে পুনরায় চেষ্টা করা নিরাপদ।
 
-```
+```python
 from MetaRpcMT5.helpers.errors import (
     is_retcode_retryable,
     TRADE_RETCODE_TIMEOUT,
@@ -358,7 +358,7 @@ if is_retcode_retryable(result.returned_code):
 
 যেকোনো RetCode-এর জন্য একটি সহজবোধ্য বিবরণ ফেরত দেয়।
 
-```
+```python
 from MetaRpcMT5.helpers.errors import get_retcode_message, TRADE_RETCODE_DONE
 
 # ব্যবহার
@@ -372,7 +372,7 @@ if result.returned_code != TRADE_RETCODE_DONE:
 
 সহায়ক পরামর্শসহ ফরম্যাট করা বার্তা প্রিন্ট করে এবং সফল হলে `True` ফেরত দেয়।
 
-```
+```python
 from MetaRpcMT5.helpers.errors import check_retcode, TRADE_RETCODE_DONE
 
 # ব্যবহার
@@ -389,7 +389,7 @@ if check_retcode(result.returned_code, "অর্ডার প্লেসমে
 
 ### উদাহরণ ১: RetCode পরীক্ষা করে সাধারণ অর্ডার প্লেসমেন্ট
 
-```
+```python
 import asyncio
 from uuid import uuid4
 from MetaRpcMT5 import MT5Account
@@ -450,7 +450,7 @@ if __name__ == "__main__":
 
 ### উদাহরণ ২: সাধারণ error পরিচালনা করা (if/elif statement)
 
-```
+```python
 from MetaRpcMT5.helpers.errors import (
     ApiError,
     TRADE_RETCODE_NO_MONEY,
@@ -500,7 +500,7 @@ except ApiError as e:
 
 ### উদাহরণ ৩: সাময়িক error-এর জন্য পুনরায় চেষ্টা করার লজিক
 
-```
+```python
 import asyncio
 from MetaRpcMT5.helpers.errors import (
     ApiError,
@@ -560,7 +560,7 @@ except Exception as e:
 
 ### উদাহরণ ৪: check_retcode() ব্যবহার করা
 
-```
+```python
 from MetaRpcMT5.helpers.errors import check_retcode
 
 result = await service.place_order(request)
@@ -580,7 +580,7 @@ if check_retcode(result.returned_code, "অর্ডার প্লেসমে
 
 ### উদাহরণ ৫: যাচাইকরণসহ SL/TP পরিবর্তন করা
 
-```
+```python
 from MetaRpcMT5.helpers.errors import (
     TRADE_RETCODE_DONE,
     TRADE_RETCODE_NO_CHANGES,
@@ -619,24 +619,24 @@ except ApiError as e:
 ### যা করবেন:
 
 1. ট্রেডিং অপারেশনের পর **সর্বদা returned_code পরীক্ষা করুন**
-   ```
+   ```python
    if result.returned_code == TRADE_RETCODE_DONE:
        # সফলতা
        pass
    ```
 2. পরিচ্ছন্ন কোডের জন্য **সহায়ক ফাংশন ব্যবহার করুন**
-   ```
+   ```python
    if is_retcode_success(retcode): ...
    if is_retcode_requote(retcode): ...
    ```
 3. **Requote হলে পুনরায় চেষ্টা করুন** (10004, 10020)
-   ```
+   ```python
    if is_retcode_requote(retcode):
        # আপডেট করা মূল্য দিয়ে পুনরায় চেষ্টা করুন
        pass
    ```
 4. 10019 error এড়াতে **ট্রেডিংয়ের আগে মার্জিন পরীক্ষা করুন**
-   ```
+   ```python
    free_margin = await sugar.get_free_margin()
    required_margin = await sugar.calculate_required_margin("EURUSD", 0.01)
    if free_margin < required_margin:
@@ -646,7 +646,7 @@ except ApiError as e:
 ### ❌ যা করবেন না:
 
 1. **returned_code উপেক্ষা করবেন না** — শুধু exception ক্যাচ করা যথেষ্ট নয়!
-   ```
+   ```python
    # ❌ ভুল - বিপজ্জনক! এটি সফল মনে হলেও ট্রেড ব্যর্থ হয়ে থাকতে পারে!
    try:
        result = await service.place_order(request)
@@ -669,7 +669,7 @@ except ApiError as e:
        print(f"API error: {e}")
    ```
 2. **ম্যাজিক নম্বর ব্যবহার করবেন না** — constant ব্যবহার করুন
-   ```
+   ```python
    # ভুল:
    if retcode == 10009: ...
 
@@ -677,14 +677,14 @@ except ApiError as e:
    if retcode == TRADE_RETCODE_DONE: ...
    ```
 3. **স্থায়ী error-এর ক্ষেত্রে পুনরায় চেষ্টা করবেন না** (অপর্যাপ্ত মার্জিন, মার্কেট বন্ধ)
-   ```
+   ```python
    # পরীক্ষা করার জন্য is_retcode_retryable() ব্যবহার করুন
    if is_retcode_retryable(retcode):
        # নিরাপদে পুনরায় চেষ্টা করা যায়
        pass
    ```
 4. **কোনো exception না হওয়া মানেই সফলতা ধরে নেবেন না**
-   ```
+   ```python
    # exception এবং RetCode উভয়ই পরীক্ষা করতে হবে
    try:
        result = await service.place_order(request)
@@ -717,7 +717,7 @@ except ApiError as e:
 
 সব RetCode constant `package/MetaRpcMT5/helpers/errors.py`-এ সংজ্ঞায়িত রয়েছে:
 
-```
+```python
 # সফলতার কোড
 TRADE_RETCODE_SUCCESS = 0           # সফলতা (সাধারণ, খুব কম ব্যবহৃত - DONE ব্যবহার করা বাঞ্ছনীয়)
 TRADE_RETCODE_DONE = 10009          # request সফলভাবে সম্পন্ন হয়েছে
@@ -790,7 +790,7 @@ TRADE_RETCODE_REJECT_CANCEL = 10041     # পেন্ডিং অর্ডা�
 
 **যাচাই না করে request পুনরায় পাঠাবেন না।** অর্ডারটি সম্পাদিত হয়ে থাকতে পারে, আবার নাও হতে পারে। প্রথমে প্রকৃত অবস্থার সঙ্গে মিলিয়ে যাচাই করুন (`order_history`, `opened_orders`) এবং ট্রেডটি সম্পাদিত হয়নি বলে নিশ্চিত হওয়ার পরেই request পুনরায় পাঠান।
 
-```
+```python
 from MetaRpcMT5 import TradeOutcomeUnknownError
 
 try:
@@ -800,4 +800,3 @@ except TradeOutcomeUnknownError as e:
     # পুনরায় চেষ্টা করার আগে order_history / opened_orders-এর সঙ্গে মিলিয়ে যাচাই করুন।
     print(f"{e.operation}-এর ফলাফল অজানা: {e.code()} {e.details()}")
 ```
-

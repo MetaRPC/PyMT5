@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_info_tick(...)` (definida en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolInfoTick` (definida en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolInfoTick` (definida en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -38,14 +38,13 @@ Utiliza este método para obtener datos actuales del mercado:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea con ejemplos, consulta:
-
-**-> [symbol_info_tick - Cómo funciona]\(../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_tick_HOW\.md)**
+**-> [symbol_info_tick - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_tick_HOW.md)**
 
 ---
 
 ## Firma del método
 
-```
+```python
 async def symbol_info_tick(
     self,
     symbol: str,
@@ -56,7 +55,7 @@ async def symbol_info_tick(
 
 **Mensaje de solicitud:**
 
-```
+```protobuf
 message SymbolInfoTickRequest {
   string symbol = 1;
 }
@@ -64,7 +63,7 @@ message SymbolInfoTickRequest {
 
 **Mensaje de respuesta:**
 
-```
+```protobuf
 message SymbolInfoTickRequestReply {
   oneof response {
     MrpcMqlTick data = 1;
@@ -86,7 +85,7 @@ message MrpcMqlTick {
 
 ---
 
-## 🔽 Entrada
+## 🔽 Parámetros de entrada
 
 | Parámetro            | Tipo                       | Descripción                                              |
 | -------------------- | -------------------------- | -------------------------------------------------------- |
@@ -98,7 +97,7 @@ message MrpcMqlTick {
 
 ## ⬆️ Salida
 
-| Campo          | Tipo     | Tipo Python | Descripción                                                     |
+| Campo          | Tipo     | Tipo en Python | Descripción                                                     |
 | -------------- | -------- | ----------- | --------------------------------------------------------------- |
 | `time`         | `int64`  | `int`       | Hora del tick, Unix, en la zona horaria del servidor del bróker (segundos)                  |
 | `time_utc`     | `int64`  | `int`       | `time` expresado en UTC (el mismo instante)       |
@@ -118,7 +117,7 @@ message MrpcMqlTick {
 ## 🧩 Notas y consejos
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios mediante la reconexión automática a través de `execute_with_reconnect`.
-- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Sincronización del símbolo:** el símbolo debe estar seleccionado y sincronizado para que los datos sean válidos. Si bid/ask son cero, llama primero a `symbol_select()` y `symbol_is_synchronized()`.
 - **Campos de tiempo:** `time` (segundos) y `time_msc` (milisegundos) son marcas de tiempo Unix en la zona horaria del servidor del bróker. Usa `time_utc` / `time_msc_utc` para los mismos instantes en UTC.
 - **Cálculo del spread:** Spread = `ask - bid`. Precio medio = `(ask + bid) / 2`.
@@ -133,7 +132,7 @@ message MrpcMqlTick {
 
 ### 1) Obtener el bid/ask actual y el spread
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 # Obtener el tick actual
@@ -148,7 +147,7 @@ print(f"  Precio medio: {(tick.bid + tick.ask) / 2}")
 
 ### 2) Comprobar la actualidad del tick
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timezone
 
@@ -171,7 +170,7 @@ else:
 
 ### 3) Asegurarse de que el símbolo esté sincronizado antes de obtener el tick
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 symbol = "BTCUSD"
@@ -196,7 +195,7 @@ print(f"{symbol} - Bid: {tick.bid}, Ask: {tick.ask}")
 
 ### 4) Mostrar información sobre el volumen
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 # Obtener el tick con datos de volumen
@@ -210,7 +209,7 @@ print(f"  Precio de la última operación: {tick.last}")
 
 ### 5) Convertir las marcas de tiempo a un formato legible
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timezone
 
@@ -230,7 +229,7 @@ if tick.time_msc_utc > 0:
 
 ### 6) Obtener el tick con tiempo de espera
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timedelta, timezone
 import asyncio
@@ -254,7 +253,7 @@ except Exception as e:
 
 ### 7) Validar los datos del tick antes de operar
 
-```
+```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timezone
 
@@ -303,7 +302,5 @@ else:
 
 - symbol_is_synchronized - Comprobar el estado de sincronización del símbolo
 - symbol_select - Seleccionar o quitar un símbolo de Observación del mercado (Market Watch)
-- [on_symbol_tick]\(../6. Streaming_Methods/on_symbol_tick.md) - Suscribirse a las actualizaciones de ticks en tiempo real
+- [on_symbol_tick](../6. Streaming_Methods/on_symbol_tick.md) - Suscribirse a las actualizaciones de ticks en tiempo real
 - symbol_info_double - Obtener propiedades double del símbolo
-
-Corrige los campos de tiempo de salidaElimina imports no utilizados

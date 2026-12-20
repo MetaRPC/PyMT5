@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">Tanulás</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">Első lépések</div>
       <p class="hx-gcDesc">Új vagy itt? Kezdd a telepítéssel, konfigurációval és az SDK felépítésének áttekintésével.</p>
       <div class="hx-gcCount">telepítés · áttekintés</div>
     </div>
@@ -46,7 +46,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">Architektúra</div>
-      <div class="hx-gcTitle">Project Map</div>
+      <div class="hx-gcTitle">Projekt-térkép</div>
       <p class="hx-gcDesc">Architektúra-áttekintés — hogyan illeszkedik az alacsony, közepes és sugar réteg.</p>
       <div class="hx-gcCount">struktúra · rétegek</div>
     </div>

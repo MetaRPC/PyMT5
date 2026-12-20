@@ -1,4 +1,4 @@
-# Obtener una propiedad integer de un símbolo
+# Obtener una propiedad de tipo entero de un símbolo
 
 > **Solicitud:** obtener el valor de una propiedad de tipo entero de un símbolo.
 
@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.symbol_info_integer(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolInfoInteger` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolInfoInteger` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -40,7 +40,6 @@ Utiliza este método para consultar propiedades enteras específicas de un símb
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
 **-> [symbol_info_integer - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_integer_HOW.md)**
 
 ---
@@ -92,25 +91,11 @@ message SymbolInfoIntegerData {
 | `deadline` | `datetime` (opcional) | Fecha y hora límite de la llamada gRPC. Debe ser una fecha y hora UTC. |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento que permite cancelar la operación. |
 
-**Gestión de `deadline`:**
-
-Si necesitas establecer un límite de tiempo, utiliza un objeto `datetime` con zona horaria UTC explícita:
-
-```python
-from datetime import datetime, timedelta, timezone
-
-deadline = datetime.now(timezone.utc) + timedelta(seconds=10)
-```
-
-No utilices `datetime.now()` sin zona horaria, ya que genera un objeto `datetime` sin información de zona horaria.
-
-Si no necesitas establecer un límite de tiempo explícito, puedes omitir `deadline` y utilizar su valor predeterminado `None`.
-
 ---
 
 ## ⬆️ Parámetros de salida
 
-| Campo | Tipo | Tipo Python | Descripción |
+| Campo | Tipo | Tipo en Python | Descripción |
 |---|---|---|---|
 | `value` | `int64` | `int` | Valor entero de la propiedad. |
 
@@ -118,7 +103,7 @@ Si no necesitas establecer un límite de tiempo explícito, puedes omitir `deadl
 
 ---
 
-## 🧱 Enums relacionados (de Proto)
+## 🧱 Enumeraciones relacionadas (de Proto)
 
 > **Nota:** en el código Python, utiliza la ruta completa del enum del módulo `market_info`.
 
@@ -151,7 +136,7 @@ Definido en `mt5-term-api-market-info.proto`.
 |---|---:|---|
 | `SYMBOL_TIME` | 15 | Hora de la última cotización. |
 | `SYMBOL_TIME_MSC` | 16 | Hora de la última cotización en milisegundos. |
-| `SYMBOL_DIGITS` | 17 | Número de dígitos después del separador decimal. |
+| `SYMBOL_DIGITS` | 17 | Número de decimales. |
 | `SYMBOL_START_TIME` | 23 | Hora de inicio del símbolo. |
 | `SYMBOL_EXPIRATION_TIME` | 24 | Hora de vencimiento del símbolo. |
 
@@ -209,7 +194,6 @@ Definido en `mt5-term-api-market-info.proto`.
 | `SYMBOL_OPTION_RIGHT` | 36 | Derecho de la opción (Call/Put). |
 
 **Uso en Python:**
-
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
@@ -227,7 +211,7 @@ print(f"Spread: {spread_data.value} puntos")
 ## 🧩 Notas y consejos
 
 - **Reconexión automática:** protección integrada contra errores gRPC transitorios con reconexión automática mediante `execute_with_reconnect`.
-- **Timeout predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se produzca un timeout del servidor).
+- **Tiempo de espera predeterminado:** si `deadline` es `None`, el método esperará indefinidamente (o hasta que se agote el tiempo de espera del servidor).
 - **Acceso al valor:** el objeto `SymbolInfoIntegerData` devuelto contiene un campo `.value` con el valor entero.
 - **Modos de trading:** las propiedades de modo devuelven indicadores enteros. Consulta la documentación de MT5 para conocer el significado de cada indicador.
 - **Marcas de tiempo:** las propiedades TIME y TIME_MSC devuelven marcas de tiempo Unix (en segundos o milisegundos).
@@ -248,7 +232,6 @@ result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_DIGITS
 )
-
 print(f"Dígitos: {result.value}")  # Salida: Dígitos: 5
 
 # Obtener el spread en puntos
@@ -256,7 +239,6 @@ spread_result = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_SPREAD
 )
-
 print(f"Spread: {spread_result.value} puntos")  # Salida: Spread: 10 puntos
 ```
 
@@ -320,7 +302,6 @@ result_msc = await account.symbol_info_integer(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_TIME_MSC
 )
-
 quote_time_msc = datetime.fromtimestamp(result_msc.value / 1000, tz=timezone.utc)
 print(f"Hora de la última cotización (precisión de ms): {quote_time_msc}")
 ```
@@ -336,7 +317,6 @@ result = await account.symbol_info_integer(
 )
 
 stops_level = result.value
-
 print(f"Nivel mínimo de stops: {stops_level} puntos")
 print(f"SL/TP debe estar al menos a {stops_level} puntos del precio actual")
 ```
@@ -352,7 +332,6 @@ result = await account.symbol_info_integer(
 )
 
 freeze_level = result.value
-
 if freeze_level > 0:
     print(f"Nivel de freeze: {freeze_level} puntos")
     print(f"Las órdenes no se pueden modificar cuando el precio está a menos de {freeze_level} puntos")

@@ -90,7 +90,7 @@ MarketBookAddRequest {
 ## 📚 الشرح
 
 للاطلاع على شرح تفصيلي خطوة بخطوة مع أمثلة، راجع:
-**[market_book_add - How it works](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_add_HOW.md)**
+**[market_book_add - How it works](../HOW_IT_WORK/4.%20Market_Depth%28DOM%29_HOW/market_book_add_HOW.md)**
 
 ---
 
@@ -382,7 +382,7 @@ asyncio.run(monitor_dom("EURUSD", duration=10))
 
 * [MarketBookGet](./market_book_get.md) — جلب بيانات DOM الحالية
 * [MarketBookRelease](./market_book_release.md) — إلغاء الاشتراك في DOM
-* [الرمزSelect](../2.%20الرمز_Information/symbol_select.md) — إضافة رمز إلى Market Watch
+* [symbol_select](../2.%20Symbol_Information/symbol_select.md) — إضافة رمز إلى Market Watch
 
 
 

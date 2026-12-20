@@ -36,7 +36,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">ຮຽນຮູ້</div>
-      <div class="hx-gcTitle">Getting Started</div>
+      <div class="hx-gcTitle">ເລີ່ມຕົ້ນໃຊ້</div>
       <p class="hx-gcDesc">ມາໃໝ່ບໍ? ເລີ່ມຈາກການຕິດຕັ້ງ, ການຕັ້ງຄ່າ ແລະພາບລວມໂຄງສ້າງ SDK.</p>
       <div class="hx-gcCount">ຕິດຕັ້ງ · ພາບລວມ</div>
     </div>
@@ -46,7 +46,7 @@ hide:
     <div class="hx-gcTop"></div>
     <div class="hx-gcBody">
       <div class="hx-gcTag">ສະຖາປັດຕະຍະກຳ</div>
-      <div class="hx-gcTitle">Project Map</div>
+      <div class="hx-gcTitle">ແຜນຜັງໂປຣເຈັກ</div>
       <p class="hx-gcDesc">ພາບລວມສະຖາປັດຕະຍະກຳ — ຊັ້ນຕ່ຳ, ກາງ ແລະ sugar ປະກອບກັນແນວໃດ.</p>
       <div class="hx-gcCount">ໂຄງສ້າງ · ຊັ້ນ</div>
     </div>

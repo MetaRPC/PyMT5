@@ -24,7 +24,7 @@
 
 ## 🧭 En términos sencillos
 
-* **account_summary** - la **solución integral** para obtener una instantánea completa de la cuenta (saldo, patrimonio, apalancamiento, divisa, etc.).
+* **account_summary** - la **forma más sencilla de obtener una instantánea completa** de la cuenta (saldo, patrimonio, apalancamiento, divisa, etc.).
 * **account_info_double** - obtiene **una propiedad numérica** cuando solo necesitas el saldo o el margen.
 * **account_info_integer** - obtiene **una propiedad entera**, como el número de cuenta o el apalancamiento.
 * **account_info_string** - obtiene **una propiedad de texto**, como el nombre de la cuenta o la divisa.
@@ -51,9 +51,8 @@
 * **account_summary** incluye información básica (saldo, patrimonio, apalancamiento); para obtener el margen, utiliza `account_info_double`.
 * Los métodos **account_info_*** son más ligeros cuando solo necesitas una propiedad.
 * **Divisa** - afecta al cálculo de los beneficios; comprueba siempre la divisa de la cuenta.
-* **Apalancamiento** - determina los requisitos de margen: en igualdad de condiciones y para la misma posición, cuanto mayor sea el apalancamiento, menos margen se necesita.
+* **Apalancamiento** - determina los requisitos de margen: en igualdad de condiciones y para la misma posición, a mayor apalancamiento, menor margen se necesita.
 * **Plazo límite/tiempo de espera** - recuerda establecer un plazo adecuado para las llamadas asíncronas.
-* **Formato de moneda** - en los ejemplos el signo `$` es solo ilustrativo; la divisa real de la cuenta la indica `account_currency` (p. ej. EUR).
 
 ---
 
@@ -200,6 +199,6 @@ async def log_account_details():
 
 ## 📚 Véase también
 
-* **Información de símbolos:** [Symbol_Information.Overview](../2. Symbol_Information/Symbol_Information.Overview.md) - obtener datos de símbolos y del mercado.
-* **Posiciones y órdenes:** [Positions_Orders.Overview](../3. Positions_Orders/Positions_Orders.Overview.md) - gestionar posiciones y órdenes.
-* **Trading:** [Trading_Operations.Overview](../5. Trading_Operations/Trading_Operations.Overview.md) - ejecutar y gestionar operaciones.
+* **Información de símbolos:** [Symbol_Information.Overview](../2. Symbol_Information/Symbol_Information.Overview.md) - obtener datos de símbolos y del mercado
+* **Posiciones y órdenes:** [Positions_Orders.Overview](../3. Positions_Orders/Positions_Orders.Overview.md) - gestionar posiciones y órdenes
+* **Operaciones de trading:** [Trading_Operations.Overview](../5. Trading_Operations/Trading_Operations.Overview.md) - ejecutar y gestionar operaciones.

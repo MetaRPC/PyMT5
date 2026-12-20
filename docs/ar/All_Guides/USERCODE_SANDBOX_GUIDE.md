@@ -170,7 +170,7 @@ ticket = await sugar.sell_limit_with_sltp("EURUSD", 0.01, price=1.1050,
 positions = await sugar.get_open_positions()
 print(f"المراكز المفتوحة: {len(positions)}")
 for pos in positions:
-    print(f"  #{pos.ticket} {pos.symbol} {pos.volume:.2f} لوت، "
+    print(f"  #{pos.ticket} {pos.symbol} {pos.volume:.2f} lots، "
           f"الربح: {pos.profit:.2f}")
 
 # واجهة Service API مع عوامل تصفية
@@ -209,7 +209,7 @@ await sugar.modify_position_tp(ticket, tp=1.0950)
 ```python
 # حساب حجم المركز وفق مستوى المخاطرة
 volume = await sugar.calculate_position_size("EURUSD", risk_percent=2.0, sl_pips=20)
-print(f"الحجم لمخاطرة 2% ووقف خسارة 20 نقطة: {volume:.2f} لوت")
+print(f"الحجم لمخاطرة 2% ووقف خسارة 20 نقطة: {volume:.2f} lots")
 
 # استخدام الحجم المحسوب بعد ذلك
 ticket = await sugar.buy_market("EURUSD", volume)
@@ -432,7 +432,7 @@ async def run_user_code():
     try:
         ticket = await sugar.buy_market_with_pips("EURUSD", volume,
                                                    sl_pips=50, tp_pips=100)
-        print(f"[OK] تم فتح المركز: #{ticket} بحجم {volume:.2f} لوت")
+        print(f"[OK] تم فتح المركز: #{ticket} بحجم {volume:.2f} lots")
     except Exception as e:
         print(f"خطأ في الأمر: {e}")
         return

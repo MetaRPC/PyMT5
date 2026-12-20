@@ -2,7 +2,7 @@
 
 > **الطلب:** معرفة العدد الإجمالي للرموز المتاحة على منصة التداول.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbols_total(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`
@@ -151,7 +151,7 @@ async def main():
         data_all = await account.symbols_total(selected_only=False)
         print(f"إجمالي الرموز المتاحة: {data_all.total}")
 
-        # Count Market Watch symbols
+# عدّ الرموز في Market Watch
         data_mw = await account.symbols_total(selected_only=True)
         print(f"رموز Market Watch: {data_mw.total}")
 

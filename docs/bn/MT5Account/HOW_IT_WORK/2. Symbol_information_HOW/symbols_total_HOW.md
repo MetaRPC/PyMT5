@@ -1,16 +1,16 @@
-## symbols_total — How it works
+## symbols_total — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `symbols_total()` to get **the number of trading symbols** and calculate Market Watch usage based on it.
+এই উদাহরণে low-level asynchronous method `symbols_total()` দিয়ে **trading symbol-এর সংখ্যা** জানা এবং তার ভিত্তিতে Market Watch-এর ব্যবহার হিসাব করা দেখানো হয়েছে।
 
-The `symbols_total()` method returns only a numeric value — the total number of symbols. All analytics and interpretation are performed on the user code side.
+`symbols_total()` শুধু একটি numeric value—মোট symbol-এর সংখ্যা—ফেরত দেয়। সব analysis ও ব্যাখ্যা user code-এ করা হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbols_total(
@@ -20,16 +20,16 @@ async def symbols_total(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* `selected_only=True` — count only symbols from Market Watch
-* `selected_only=False` — count all available symbols on the server
-* The method returns an object with numeric value `total`
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `selected_only=True` — শুধু Market Watch-এর symbol গুনুন।
+* `selected_only=False` — server-এ থাকা সব উপলভ্য symbol গুনুন।
+* method-টি `total` numeric value-সহ object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Market Watch Usage Calculation
+## 🧩 কোডের উদাহরণ — Market Watch ব্যবহার হিসাব করা
 
 ```python
 async def calculate_mw_usage(account: MT5Account) -> dict:
@@ -46,75 +46,75 @@ async def calculate_mw_usage(account: MT5Account) -> dict:
         "usage_percent": usage_pct
     }
 
-    print(f"Market Watch Usage:")
-    print(f"  Using {used} of {total} symbols ({usage_pct:.1f}%)")
+    print(f"Market Watch-এর ব্যবহার:")
+    print(f"  {total}টি symbol-এর মধ্যে {used}টি ব্যবহৃত হচ্ছে ({usage_pct:.1f}%)")
 
     return result
 ```
 
-In this example, the method is called twice with different parameters to compare the total number of symbols and the number of symbols added to Market Watch.
+এই উদাহরণে আলাদা parameter দিয়ে method-টি দুইবার call করে মোট symbol-এর সংখ্যা এবং Market Watch-এ যোগ করা symbol-এর সংখ্যা তুলনা করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Getting Total Symbol Count
+### 1️⃣ মোট symbol-এর সংখ্যা জানা
 
 ```python
 all_data = await account.symbols_total(selected_only=False)
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous call is performed
-* the server returns the count of all symbols available on the platform
-* the value is available in the `all_data.total` field
+* একটি asynchronous call করা হয়;
+* server platform-এ থাকা সব symbol-এর সংখ্যা ফেরত দেয়;
+* value-টি `all_data.total` field-এ থাকে।
 
 ---
 
-### 2️⃣ Getting Market Watch Symbol Count
+### 2️⃣ Market Watch-এর symbol সংখ্যা জানা
 
 ```python
 mw_data = await account.symbols_total(selected_only=True)
 ```
 
-Here the method is used again, but for a different data slice:
+এখানে method-টি আবার ব্যবহার করা হয়, তবে data-র অন্য অংশের জন্য:
 
-* only symbols added to Market Watch are counted
-* the result is also returned in the `mw_data.total` field
+* শুধু Market Watch-এ যোগ করা symbol গোনা হয়;
+* result-টিও `mw_data.total` field-এ ফেরত আসে।
 
 ---
 
-### 3️⃣ Extracting Numeric Values
+### 3️⃣ Numeric value নেওয়া
 
 ```python
 total = all_data.total
 used = mw_data.total
 ```
 
-At this stage:
+এই ধাপে:
 
-* the API is no longer used
-* regular work with numbers in Python follows
+* API আর ব্যবহার করা হয় না;
+* এরপর Python-এ number নিয়ে সাধারণ কাজ করা হয়।
 
 ---
 
-### 4️⃣ Calculating Usage Percentage
+### 4️⃣ ব্যবহারের percentage হিসাব
 
 ```python
 usage_pct = (used / total * 100) if total > 0 else 0
 ```
 
-User code:
+user code:
 
-* protects against division by zero
-* calculates the percentage of symbols added to Market Watch
+* শূন্য দিয়ে ভাগ হওয়া ঠেকায়;
+* Market Watch-এ যোগ করা symbol-এর percentage হিসাব করে।
 
 ---
 
-### 5️⃣ Forming the Result
+### 5️⃣ ফলাফল তৈরি
 
 ```python
 result = {
@@ -124,34 +124,34 @@ result = {
 }
 ```
 
-The `symbols_total()` method returns only a number, while the result structure is entirely formed on the user side.
+`symbols_total()` শুধু একটি number ফেরত দেয়; result-এর structure পুরোপুরি user code-এ তৈরি হয়।
 
 ---
 
-## The Role of Low-Level Method
+## Low-level method-এর ভূমিকা
 
-Clear boundary of responsibility:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-**`symbols_total()`**:
+**`symbols_total()`-এর কাজ:**
 
-* returns the symbol count
-* does not compare values
-* does not calculate percentages
-* does not draw conclusions
+* symbol-এর সংখ্যা ফেরত দেওয়া;
+* value তুলনা না করা;
+* percentage হিসাব না করা;
+* কোনো সিদ্ধান্তে না আসা।
 
-**`calculate_mw_usage()`**:
+**`calculate_mw_usage()`-এর কাজ:**
 
-* calls the method with different parameters
-* compares results
-* performs calculations
-* forms statistics
+* আলাদা parameter দিয়ে method call করা;
+* result তুলনা করা;
+* হিসাব করা;
+* statistics তৈরি করা।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-This example illustrates a simple but important pattern of working with low-level API:
+এই উদাহরণে low-level API ব্যবহারের সহজ কিন্তু গুরুত্বপূর্ণ ধাপ দেখানো হয়েছে:
 
-> **get numeric values → perform calculation → interpret result**
+> **numeric value নেওয়া → হিসাব করা → result-এর অর্থ বোঝা**
 
-The `symbols_total()` method provides basic data, while all analytics and conclusions remain on the user code side.
+`symbols_total()` প্রাথমিক data দেয়; সব analysis ও সিদ্ধান্ত user code-এ থাকে।

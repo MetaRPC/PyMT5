@@ -7,7 +7,7 @@
 * **Low-level API:** `MT5Account.positions_history(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
 * **gRPC service:** `mt5_term_api.AccountHelper`
 * **Proto definition:** `PositionsHistory` (defined in `mt5-term-api-account-helper.proto`)
-* **Enums in this method:** 2 enums with 13 total constants (1 input, 1 output)
+* **Enums في هذه الطريقة:** قيمتا Enum تضمان 13 ثابتًا إجمالًا (قيمة إدخال واحدة وقيمة إخراج واحدة)
 
 ### RPC
 
@@ -28,11 +28,11 @@
 استخدمها لاسترجاع المراكز المغلقة من السجل التاريخي:
 
 * جلب المراكز المغلقة ضمن نطاق زمني
-* Analyze position performance
+* تحليل أداء المراكز
 * حساب الربح أو الخسارة لكل مركز
 * Review closed trades
 * التصفية حسب وقت الفتح
-* Pagination support for large datasets
+* دعم تقسيم الصفحات عند التعامل مع مجموعات بيانات كبيرة
 
 ---
 
@@ -163,7 +163,7 @@ data = await account.positions_history(
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `AH_POSITION_OPEN_TIME_ASC` | 0 | الترتيب حسب وقت الفتح تصاعديًا |
 | `AH_POSITION_OPEN_TIME_DESC` | 1 | الترتيب حسب وقت الفتح تنازليًا |
@@ -185,7 +185,7 @@ data = await account.positions_history(
 
 مُعرّف في `mt5-term-api-account-helper.proto`. يُستخدم في `PositionHistoryInfo` لتحديد نوع الأمر.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `AH_ORDER_TYPE_BUY` | 0 | أمر شراء سوقي |
 | `AH_ORDER_TYPE_SELL` | 1 | أمر بيع سوقي |

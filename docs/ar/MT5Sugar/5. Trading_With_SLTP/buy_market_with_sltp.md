@@ -209,7 +209,7 @@ async def fixed_risk_trade():
     risk_amount = balance * 0.01  # مخاطرة 1%
 
     # حساب الحجم بناءً على SL بمقدار 50 نقطة
-    # لزوج EURUSD: النقطة الواحدة ≈ 1 دولار لكل 0.1 لوت
+    # لزوج EURUSD: النقطة الواحدة ≈ 1 دولار لكل 0.1 lots
     sl_pips = 50
     volume = risk_amount / (sl_pips * 10)  # Simplified
 
@@ -223,7 +223,7 @@ async def fixed_risk_trade():
 
     print(f"الصفقة: #{ticket}")
     print(f"المخاطرة: ${risk_amount:.2f} (1% من ${balance})")
-    print(f"الحجم: {volume:.2f} لوت")
+    print(f"الحجم: {volume:.2f} lots")
 ```
 
 ---
@@ -329,10 +329,10 @@ for symbol in ["EURUSD", "GBPUSD", "USDJPY"]:
 sl_pips = 50
 volume = 0.1
 
-# لزوج EURUSD: النقطة الواحدة ≈ 1 دولار لكل 0.1 لوت
+# لزوج EURUSD: النقطة الواحدة ≈ 1 دولار لكل 0.1 lots
 risk_dollars = sl_pips * (volume / 0.1) * 1
 
-print(f"المخاطرة: ${risk_dollars} لحجم {volume} لوت مع SL بمقدار {sl_pips} نقطة")
+print(f"المخاطرة: ${risk_dollars} لحجم {volume} lots مع SL بمقدار {sl_pips} نقطة")
 
 if risk_dollars <= 100:  # فحص الحد الأقصى للمخاطرة
     ticket = await sugar.buy_market_with_sltp(

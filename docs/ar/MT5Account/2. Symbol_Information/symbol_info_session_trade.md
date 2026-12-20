@@ -2,7 +2,7 @@
 
 > **الطلب:** استرجاع وقتي بدء جلسة التداول وانتهائها لرمز معين.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_info_session_trade(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`
@@ -161,7 +161,7 @@ print(f"ساعات التداول: {getattr(session, 'from').seconds}s - {sessio
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get Monday trade session
+# جلب جلسة التداول ليوم الاثنين
 session = await account.symbol_info_session_trade(
     symbol="EURUSD",
     day_of_week=market_info_pb2.MONDAY,
@@ -212,14 +212,14 @@ for day_enum, day_name in days.items():
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get trade session
+# جلب جلسة التداول
 trade_session = await account.symbol_info_session_trade(
     symbol="XAUUSD",
     day_of_week=market_info_pb2.MONDAY,
     session_index=0
 )
 
-# Get quote session
+# جلب جلسة التسعير
 quote_session = await account.symbol_info_session_quote(
     symbol="XAUUSD",
     day_of_week=market_info_pb2.MONDAY,

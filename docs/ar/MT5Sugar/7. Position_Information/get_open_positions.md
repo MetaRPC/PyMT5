@@ -125,14 +125,14 @@ async def list_positions():
         print(f"المراكز المفتوحة: {len(positions)}")
 
         for pos in positions:
-            print(f"#{pos.ticket}: {pos.symbol}، الحجم {pos.volume} لوت، "
+            print(f"#{pos.ticket}: {pos.symbol}، الحجم {pos.volume} lots، "
                   f"الربح: ${pos.profit:.2f}")
 
 # الناتج:
 # المراكز المفتوحة: 3
-# #123456: EURUSD، الحجم 0.1 لوت، الربح: $12.50
-# #123457: GBPUSD، الحجم 0.05 لوت، الربح: -$5.30
-# #123458: USDJPY، الحجم 0.2 لوت، الربح: $25.80
+# #123456: EURUSD، الحجم 0.1 lots، الربح: $12.50
+# #123457: GBPUSD، الحجم 0.05 lots، الربح: -$5.30
+# #123458: USDJPY، الحجم 0.2 lots، الربح: $25.80
 ```
 
 ### المثال 2: حساب الإحصاءات
@@ -159,7 +159,7 @@ async def position_statistics():
         losing = sum(1 for pos in positions if pos.profit < 0)
 
         print(f"إجمالي المراكز: {len(positions)}")
-        print(f"إجمالي الحجم: {total_volume} لوت")
+        print(f"إجمالي الحجم: {total_volume} lots")
         print(f"إجمالي الربح: ${total_profit:.2f}")
         print(f"الرابحة: {profitable}, الخاسرة: {losing}")
 ```
@@ -283,7 +283,7 @@ for symbol, symbol_positions in by_symbol.items():
     total_volume = sum(p.volume for p in symbol_positions)
     total_profit = sum(p.profit for p in symbol_positions)
     print(f"{symbol}: عدد المراكز {len(symbol_positions)}، "
-          f"{total_volume} لوت، ${total_profit:.2f}")
+          f"{total_volume} lots، ${total_profit:.2f}")
 ```
 
 **النصيحة 3: رتّب حسب الربح**

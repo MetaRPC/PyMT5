@@ -16,6 +16,7 @@
 async def ping(self, timeout: float = 5.0) -> bool
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -64,6 +65,7 @@ MT5Account.symbols_total()
 MarketInfoService.SymbolsTotal()
     ↓ terminal MT5
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -129,6 +131,7 @@ async def test_connection():
 # El servidor responde
 ```
 
+
 ### Ejemplo 2: Ping con un tiempo de espera personalizado
 
 ```python
@@ -151,6 +154,7 @@ async def quick_ping():
     else:
         print("El servidor tarda demasiado o no responde")
 ```
+
 
 ### Ejemplo 3: Supervisar el estado de la conexión
 
@@ -191,6 +195,7 @@ async def health_monitor():
         await asyncio.sleep(30)
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -204,6 +209,7 @@ for _ in range(100):
     # ¡Demasiada carga!
 ```
 
+
 **Solución:** haz ping periódicamente, no antes de cada operación.
 ```python
 # Hacer ping una vez al inicio
@@ -215,6 +221,7 @@ for _ in range(100):
     balance = await sugar.get_balance()
 ```
 
+
 **Error 2: Usar un tiempo de espera demasiado corto**
 ```python
 # ERROR: un tiempo límite de 0,1 segundos es demasiado corto
@@ -222,11 +229,13 @@ responsive = await sugar.ping(timeout=0.1)
 # Puede fallar aunque la conexión funcione bien
 ```
 
+
 **Solución:** usa un intervalo razonable (2-5 segundos).
 ```python
 # Dar tiempo suficiente al viaje de ida y vuelta por la red
 responsive = await sugar.ping(timeout=3.0)
 ```
+
 
 **Error 3: No gestionar el resultado False**
 ```python
@@ -234,6 +243,7 @@ responsive = await sugar.ping(timeout=3.0)
 if not await sugar.ping():
     pass  # ¿Y ahora qué?
 ```
+
 
 **Solución:** implementar lógica de recuperación.
 ```python
@@ -244,6 +254,7 @@ if not await sugar.ping():
     except Exception as e:
         print(f"Falló la reconexión: {e}")
 ```
+
 
 ---
 
@@ -264,6 +275,7 @@ if await is_fully_connected(sugar):
     await sugar.buy_market(volume=1.0)
 ```
 
+
 **Consejo 2: Utilizar tiempos de espera progresivos**
 ```python
 # Probar primero un ping rápido y luego uno más largo
@@ -278,6 +290,7 @@ async def smart_ping(sugar):
 
     return False
 ```
+
 
 **Consejo 3: Registrar la latencia del ping**
 ```python
@@ -295,6 +308,7 @@ async def ping_with_latency(sugar):
 
     return responsive
 ```
+
 
 ---
 

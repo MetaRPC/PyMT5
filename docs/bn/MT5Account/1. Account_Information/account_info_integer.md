@@ -1,49 +1,50 @@
-# Getting Account Integer Properties
+# অ্যাকাউন্টের integer property-এর মান সংগ্রহ
 
-> **Request:** specific integer-type account property from **MT5** terminal using property identifier.
+> **Request:** property identifier ব্যবহার করে **MT5** terminal থেকে নির্দিষ্ট integer type-এর account property-এর মান সংগ্রহ।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Low-level API:** `MT5Account.account_info_integer(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.account_info_integer(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.AccountInformation`
-* **Proto definition:** `AccountInfoInteger` (defined in `mt5-term-api-account-information.proto`)
+* **Proto সংজ্ঞা:** `AccountInfoInteger` (`mt5-term-api-account-information.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
 * **Service:** `mt5_term_api.AccountInformation`
 * **Method:** `AccountInfoInteger(AccountInfoIntegerRequest) -> AccountInfoIntegerReply`
-* **Low-level client (generated):** `AccountInformationStub.AccountInfoInteger(request, metadata, timeout)`
+* **জেনারেট করা low-level client:** `AccountInformationStub.AccountInfoInteger(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Retrieve a specific integer-type account property by ID (login, leverage, trade mode, etc.).
-* **Why you need it.** Get individual account settings without fetching all data. Useful for configuration checks.
-* **When to use.** Use `account_summary()` for multiple properties. Use this method for single property queries.
-
----
-
-## 🎯 Purpose
-
-Use it to query specific integer account properties:
-
-* Get account login number
-* Check account leverage
-* Verify trading permissions (trade allowed, expert allowed)
-* Check account trade mode (demo/real/contest)
-* Get maximum pending orders limit
-* Verify margin calculation mode
-* Check FIFO close and hedge settings
+* **এটি কী।** ID ব্যবহার করে নির্দিষ্ট integer type-এর account property-এর মান নেওয়া (login, leverage, trade mode ইত্যাদি)।
+* **কেন এটি প্রয়োজন।** সব data সংগ্রহ না করেই অ্যাকাউন্টের পৃথক setting পাওয়া যায়। Configuration যাচাই করার জন্য উপযোগী।
+* **কখন ব্যবহার করবেন।** একাধিক property-এর জন্য `account_summary()` ব্যবহার করুন। একটি নির্দিষ্ট property-এর মান পেতে এই method ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**-> [account_info_integer - How it works](../HOW_IT_WORK/1. Account_information_HOW/account_info_integer_HOW.md)**
+অ্যাকাউন্টের নির্দিষ্ট integer property-এর মান পেতে এটি ব্যবহার করুন:
+
+* অ্যাকাউন্টের লগইন নম্বর পাওয়া
+* অ্যাকাউন্টের লিভারেজ পরীক্ষা করা
+* ট্রেডিংয়ের অনুমতি যাচাই করা (ট্রেডিং অনুমোদিত কি না, Expert Advisor অনুমোদিত কি না)
+* অ্যাকাউন্টের ট্রেড মোড পরীক্ষা করা (demo/real/contest)
+* পেন্ডিং অর্ডারের সর্বোচ্চ সীমা পাওয়া
+* মার্জিন গণনার মোড যাচাই করা
+* FIFO close এবং hedging সেটিংস পরীক্ষা করা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**-> [account_info_integer - এটি কীভাবে কাজ করে](../HOW_IT_WORK/1. Account_information_HOW/account_info_integer_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def account_info_integer(
@@ -79,35 +80,36 @@ message AccountInfoIntegerData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter     | Type                              | Description                                             |
+| Parameter | Type | বিবরণ |
 | ------------- | --------------------------------- | ------------------------------------------------------- |
-| `property_id` | `AccountInfoIntegerPropertyType` (enum) | Property identifier specifying which property to retrieve |
-| `deadline`    | `datetime` (optional)             | Deadline for the gRPC call (UTC datetime)              |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation                           |
+| `property_id` | `AccountInfoIntegerPropertyType` (enum) | কোন property সংগ্রহ করতে হবে তা নির্ধারণকারী property identifier |
+| `deadline` | `datetime` (ঐচ্ছিক) | gRPC কলের সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (ঐচ্ছিক) | অপারেশন বাতিল করার জন্য ইভেন্ট |
 
-**Deadline options:**
+**Deadline-এর বিকল্পসমূহ:**
 
 ```python
 from datetime import datetime, timedelta, timezone
 import MetaRpcMT5.mt5_term_api_account_information_pb2 as account_info_pb2
 
-# 1. With deadline (recommended)
+# 1. deadline সহ (প্রস্তাবিত)
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 value = await account.account_info_integer(
     property_id=account_info_pb2.ACCOUNT_LEVERAGE,
     deadline=deadline
 )
 
-# 2. With cancellation event
+# 2. cancellation event সহ
 cancel_event = asyncio.Event()
 value = await account.account_info_integer(
     property_id=account_info_pb2.ACCOUNT_LEVERAGE,
     cancellation_event=cancel_event
 )
 
-# 3. No deadline (uses default timeout if configured)
+
+# 3. deadline ছাড়া (কনফিগার করা থাকলে ডিফল্ট timeout ব্যবহার করে)
 value = await account.account_info_integer(
     property_id=account_info_pb2.ACCOUNT_LEVERAGE
 )
@@ -115,72 +117,73 @@ value = await account.account_info_integer(
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-| Field             | Type    | Python Type | Description                                      |
+| Field | Type | Python type | বিবরণ |
 | ----------------- | ------- | ----------- | ------------------------------------------------ |
-| `requested_value` | `int64` | `int`       | The value of the requested account property      |
+| `requested_value` | `int64` | `int` | request-এ নির্দিষ্ট করা account property-এর মান |
 
-**Return value:** The method directly returns `int` (extracted from `AccountInfoIntegerData.requested_value`).
+**Return value:** method সরাসরি `int` ফেরত দেয় (`AccountInfoIntegerData.requested_value` থেকে নেওয়া হয়)।
 
 ---
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum-সমূহ (proto থেকে)
 
-> **Note:** The tables show simplified constant names for readability.
-> In Python code, you can use either the full or short form:
+> **নোট:** সহজে পড়ার সুবিধার্থে টেবিলগুলোতে constant-এর সংক্ষিপ্ত নাম দেখানো হয়েছে।
+> Python কোডে আপনি পূর্ণ অথবা সংক্ষিপ্ত উভয় ফরম্যাটই ব্যবহার করতে পারেন:
 >
-> **Full format:** `account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_LEVERAGE`
-> **Short format:** `account_info_pb2.ACCOUNT_LEVERAGE`
+> **পূর্ণ ফরম্যাট:** `account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_LEVERAGE`
+> **সংক্ষিপ্ত ফরম্যাট:** `account_info_pb2.ACCOUNT_LEVERAGE`
 >
-> Both forms are valid in Python protobuf. We recommend the **short format** for simplicity.
+> Python protobuf-এ উভয় ফরম্যাটই বৈধ। সরলতার জন্য আমরা **সংক্ষিপ্ত ফরম্যাট** ব্যবহার করার পরামর্শ দিই।
 
 ### `AccountInfoIntegerPropertyType`
 
-Defined in `mt5-term-api-account-information.proto`.
+`mt5-term-api-account-information.proto`-এ সংজ্ঞায়িত।
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `ACCOUNT_LOGIN` | 0 | Account number |
-| `ACCOUNT_TRADE_MODE` | 1 | Account trade mode (demo/real/contest) |
-| `ACCOUNT_LEVERAGE` | 2 | Account leverage |
-| `ACCOUNT_LIMIT_ORDERS` | 3 | Maximum allowed number of active pending orders |
-| `ACCOUNT_MARGIN_SO_MODE` | 4 | Mode for setting the minimal allowed margin |
-| `ACCOUNT_TRADE_ALLOWED` | 5 | Allowed trade for the current account |
-| `ACCOUNT_TRADE_EXPERT` | 6 | Allowed trade for an Expert Advisor |
-| `ACCOUNT_MARGIN_MODE` | 7 | Margin calculation mode |
-| `ACCOUNT_CURRENCY_DIGITS` | 8 | Number of digits after decimal point for account currency |
-| `ACCOUNT_FIFO_CLOSE` | 9 | Flag that a position can be closed only by FIFO rule |
-| `ACCOUNT_HEDGE_ALLOWED` | 10 | Hedging is allowed |
+| `ACCOUNT_LOGIN` | 0 | অ্যাকাউন্ট নম্বর |
+| `ACCOUNT_TRADE_MODE` | 1 | অ্যাকাউন্টের ট্রেড মোড (demo/real/contest) |
+| `ACCOUNT_LEVERAGE` | 2 | অ্যাকাউন্টের লিভারেজ |
+| `ACCOUNT_LIMIT_ORDERS` | 3 | সক্রিয় পেন্ডিং অর্ডারের সর্বোচ্চ অনুমোদিত সংখ্যা |
+| `ACCOUNT_MARGIN_SO_MODE` | 4 | ন্যূনতম অনুমোদিত মার্জিন নির্ধারণের মোড |
+| `ACCOUNT_TRADE_ALLOWED` | 5 | বর্তমান অ্যাকাউন্টে ট্রেডিংয়ের অনুমতি |
+| `ACCOUNT_TRADE_EXPERT` | 6 | Expert Advisor-এর ট্রেডিংয়ের অনুমতি |
+| `ACCOUNT_MARGIN_MODE` | 7 | মার্জিন গণনার মোড |
+| `ACCOUNT_CURRENCY_DIGITS` | 8 | অ্যাকাউন্টের কারেন্সির জন্য দশমিক বিন্দুর পরের অঙ্কের সংখ্যা |
+| `ACCOUNT_FIFO_CLOSE` | 9 | পজিশন শুধুমাত্র FIFO নিয়ম অনুযায়ী বন্ধ করা যাবে কি না তা নির্দেশকারী flag |
+| `ACCOUNT_HEDGE_ALLOWED` | 10 | Hedging অনুমোদিত |
 
-**Usage in Python:**
+**Python-এ ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_account_information_pb2 as account_info_pb2
 
-# Access constants directly
+# সরাসরি constant অ্যাক্সেস করুন
 property_id = account_info_pb2.ACCOUNT_LEVERAGE  # = 2
-# or use full enum name
+# অথবা সম্পূর্ণ enum নাম ব্যবহার করুন
 property_id = account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_LEVERAGE  # = 2
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** All `MT5Account` methods have built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Prefer account_summary:** For multiple properties, use `account_summary()` instead to avoid multiple round-trips.
-* **Connection required:** You must call `connect_by_host_port()` or `connect_by_server_name()` before using this method.
-* **Boolean values:** Properties like `TRADE_ALLOWED`, `TRADE_EXPERT`, `FIFO_CLOSE`, `HEDGE_ALLOWED` return 1 (true) or 0 (false).
-* **Thread safety:** All async methods are safe to call concurrently from multiple asyncio tasks.
-* **UUID handling:** The terminal instance UUID is auto-generated by the server if not provided. 
-  For explicit control (e.g., in streaming scenarios), pass `id_=uuid4()` to constructor.
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** `MT5Account`-এর সব method-এ সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+* **ডিফল্ট timeout:** `deadline` যদি `None` হয়, তাহলে method অনির্দিষ্টকাল অপেক্ষা করবে (অথবা server timeout পর্যন্ত)।
+* **account_summary-কে অগ্রাধিকার দিন:** একাধিক property-এর জন্য `account_summary()` ব্যবহার করুন, যাতে server-এ একাধিকবার request পাঠানো এবং response পাওয়ার প্রয়োজন না হয়।
+* **সংযোগ আবশ্যক:** এই method ব্যবহার করার আগে আপনাকে `connect_by_host_port()` অথবা `connect_by_server_name()` কল করতে হবে।
+* **Boolean মান:** `TRADE_ALLOWED`, `TRADE_EXPERT`, `FIFO_CLOSE`, `HEDGE_ALLOWED`-এর মতো property-গুলো 1 (true) অথবা 0 (false) ফেরত দেয়।
+* **Thread safety:** সব async method একাধিক asyncio task থেকে সমসাময়িকভাবে নিরাপদে কল করা যায়।
+* **UUID handling:** টার্মিনাল ইনস্ট্যান্সের UUID প্রদান করা না হলে সার্ভার স্বয়ংক্রিয়ভাবে এটি তৈরি করে।  
+  সুস্পষ্ট নিয়ন্ত্রণের জন্য (যেমন স্ট্রিমিংয়ের ক্ষেত্রে), constructor-এ `id_=uuid4()` প্রদান করুন।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get account leverage
+### 1) অ্যাকাউন্টের লিভারেজ পান
 
 ```python
 import asyncio
@@ -189,27 +192,27 @@ from MetaRpcMT5.mt5_account import MT5Account
 import MetaRpcMT5.mt5_term_api_account_information_pb2 as account_info_pb2
 
 async def main():
-    # Create account instance
+    # অ্যাকাউন্ট ইনস্ট্যান্স তৈরি করুন
     account = MT5Account(
         user=12345678,
         password="your_password",
         grpc_server="your-server.com:443"
     )
 
-    # Connect first
+    # প্রথমে সংযোগ স্থাপন করুন
     await account.connect_by_server_name("MetaQuotes-Demo")
 
     try:
-        # Set deadline
+        # deadline নির্ধারণ করুন
         deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
-        # Get leverage
+        # লিভারেজ পান
         leverage = await account.account_info_integer(
             property_id=account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_LEVERAGE,
             deadline=deadline
         )
 
-        print(f"Account Leverage: 1:{leverage}")
+        print(f"অ্যাকাউন্টের লিভারেজ: 1:{leverage}")
 
     finally:
         await account.channel.close()
@@ -217,11 +220,11 @@ async def main():
 asyncio.run(main())
 ```
 
-### 2) Get account login number
+### 2) অ্যাকাউন্টের লগইন নম্বর পান
 
 ```python
 async def get_account_login(account: MT5Account) -> int:
-    """Get account login number"""
+    """অ্যাকাউন্টের লগইন নম্বর পান"""
     deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
     login = await account.account_info_integer(
@@ -231,20 +234,20 @@ async def get_account_login(account: MT5Account) -> int:
 
     return login
 
-# Usage:
+# ব্যবহার:
 login = await get_account_login(account)
-print(f"Account Login: {login}")
+print(f"অ্যাকাউন্টের লগইন: {login}")
 ```
 
-### 3) Check if trading is allowed
+### 3) ট্রেডিং অনুমোদিত কি না পরীক্ষা করুন
 
 ```python
 async def is_trading_allowed(account: MT5Account) -> bool:
     """
-    Check if trading is allowed for this account.
+    এই অ্যাকাউন্টে ট্রেডিং অনুমোদিত কি না পরীক্ষা করুন।
 
-    Returns:
-        True if trading is allowed, False otherwise
+    রিটার্ন:
+        ট্রেডিং অনুমোদিত হলে True, অন্যথায় False
     """
     deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
@@ -253,29 +256,29 @@ async def is_trading_allowed(account: MT5Account) -> bool:
         deadline=deadline
     )
 
-    # Returns 1 (true) or 0 (false)
+    # 1 (true) অথবা 0 (false) ফেরত দেয়
     is_allowed = bool(trade_allowed)
 
     if is_allowed:
-        print("[OK] Trading is allowed")
+        print("[OK] ট্রেডিং অনুমোদিত")
     else:
-        print("[ERROR] Trading is disabled")
+        print("[ERROR] ট্রেডিং নিষ্ক্রিয়")
 
     return is_allowed
 
-# Usage:
+# ব্যবহার:
 if await is_trading_allowed(account):
-    # Place orders
+    # অর্ডার স্থাপন করুন
     pass
 else:
-    print("Cannot trade on this account")
+    print("এই অ্যাকাউন্টে ট্রেড করা সম্ভব নয়")
 ```
 
-### 4) Check Expert Advisor permissions
+### 4) Expert Advisor-এর অনুমতি পরীক্ষা করুন
 
 ```python
 async def is_ea_allowed(account: MT5Account) -> bool:
-    """Check if Expert Advisors are allowed to trade"""
+    """Expert Advisor-গুলোর ট্রেডিংয়ের অনুমতি রয়েছে কি না পরীক্ষা করুন"""
     deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
     ea_allowed = await account.account_info_integer(
@@ -285,18 +288,18 @@ async def is_ea_allowed(account: MT5Account) -> bool:
 
     return bool(ea_allowed)
 
-# Usage:
+# ব্যবহার:
 if await is_ea_allowed(account):
-    print("[OK] Expert Advisors can trade")
+    print("[OK] Expert Advisor-গুলো ট্রেড করতে পারে")
 else:
-    print("[ERROR] Expert Advisors are disabled")
+    print("[ERROR] Expert Advisor-গুলো নিষ্ক্রিয়")
 ```
 
-### 5) Get maximum pending orders limit
+### 5) পেন্ডিং অর্ডারের সর্বোচ্চ সীমা পান
 
 ```python
 async def get_max_pending_orders(account: MT5Account) -> int:
-    """Get maximum allowed number of pending orders"""
+    """পেন্ডিং অর্ডারের সর্বোচ্চ অনুমোদিত সংখ্যা পান"""
     deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
     limit = await account.account_info_integer(
@@ -306,23 +309,23 @@ async def get_max_pending_orders(account: MT5Account) -> int:
 
     return limit
 
-# Usage:
+# ব্যবহার:
 max_orders = await get_max_pending_orders(account)
-print(f"Maximum pending orders: {max_orders}")
+print(f"পেন্ডিং অর্ডারের সর্বোচ্চ সংখ্যা: {max_orders}")
 
 if max_orders == 0:
-    print("[WARNING] No limit on pending orders (or unlimited)")
+    print("[WARNING] পেন্ডিং অর্ডারের কোনো সীমা নেই (অথবা সীমাহীন)")
 ```
 
-### 6) Check account type (demo/real/contest)
+### 6) অ্যাকাউন্টের type পরীক্ষা করুন (demo/real/contest)
 
 ```python
 async def get_account_type(account: MT5Account) -> str:
     """
-    Get account trade mode.
+    অ্যাকাউন্টের ট্রেড মোড পান।
 
-    Returns:
-        "DEMO", "CONTEST", or "REAL"
+    রিটার্ন:
+        "DEMO", "CONTEST", অথবা "REAL"
     """
     deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
@@ -331,7 +334,7 @@ async def get_account_type(account: MT5Account) -> str:
         deadline=deadline
     )
 
-    # Map to readable names
+    # সহজে পড়ার উপযোগী নামের সঙ্গে ম্যাপ করুন
     mode_map = {
         0: "DEMO",
         1: "CONTEST",
@@ -339,40 +342,40 @@ async def get_account_type(account: MT5Account) -> str:
     }
 
     mode_name = mode_map.get(trade_mode, f"UNKNOWN ({trade_mode})")
-    print(f"Account Type: {mode_name}")
+    print(f"অ্যাকাউন্টের type: {mode_name}")
 
     return mode_name
 
-# Usage:
+# ব্যবহার:
 account_type = await get_account_type(account)
 
 if account_type == "DEMO":
-    print("[WARNING] Running on demo account")
+    print("[WARNING] ডেমো অ্যাকাউন্টে চলছে")
 elif account_type == "REAL":
-    print("[CRITICAL] Running on real account - be careful!")
+    print("[CRITICAL] রিয়েল অ্যাকাউন্টে চলছে - সতর্ক থাকুন!")
 ```
 
-### 7) Check hedging settings
+### 7) Hedging সেটিংস পরীক্ষা করুন
 
 ```python
 async def check_hedging_settings(account: MT5Account):
-    """Check if hedging and FIFO close are enabled"""
+    """Hedging এবং FIFO close সক্রিয় কি না পরীক্ষা করুন"""
     deadline = datetime.now(timezone.utc) + timedelta(seconds=5)
 
-    # Check if hedging is allowed
+    # Hedging অনুমোদিত কি না পরীক্ষা করুন
     hedge_allowed = await account.account_info_integer(
         property_id=account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_HEDGE_ALLOWED,
         deadline=deadline
     )
 
-    # Check FIFO close rule
+    # FIFO close নিয়ম পরীক্ষা করুন
     fifo_close = await account.account_info_integer(
         property_id=account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_FIFO_CLOSE,
         deadline=deadline
     )
 
-    print(f"Hedging Settings:")
-    print(f"  Hedging allowed: {'Yes' if hedge_allowed else 'No'}")
+    print(f"Hedging সেটিংস:")
+    print(f"  Hedging অনুমোদিত: {'Yes' if hedge_allowed else 'No'}")
     print(f"  FIFO close: {'Enabled' if fifo_close else 'Disabled'}")
 
     return {
@@ -380,76 +383,76 @@ async def check_hedging_settings(account: MT5Account):
         "fifo_close": bool(fifo_close)
     }
 
-# Usage:
+# ব্যবহার:
 settings = await check_hedging_settings(account)
 
 if settings["hedge_allowed"]:
-    print("[OK] Can open opposite positions on same symbol")
+    print("[OK] একই সিম্বলে বিপরীতমুখী পজিশন খোলা সম্ভব")
 else:
-    print("[INFO] Cannot hedge - only netting mode")
+    print("[INFO] Hedging সম্ভব নয় - শুধুমাত্র netting মোড")
 ```
 
 ---
 
-## Common Patterns
+## প্রচলিত প্যাটার্নসমূহ
 
-### Pre-trade validation
+### ট্রেডিংয়ের আগে যাচাই
 
 ```python
 async def validate_account_for_trading(account: MT5Account) -> bool:
     """
-    Validate account is ready for trading.
+    অ্যাকাউন্টটি ট্রেডিংয়ের জন্য প্রস্তুত কি না যাচাই করুন।
 
-    Returns:
-        True if account is ready to trade
+    রিটার্ন:
+        অ্যাকাউন্ট ট্রেডিংয়ের জন্য প্রস্তুত থাকলে True
     """
     deadline = datetime.now(timezone.utc) + timedelta(seconds=5)
 
-    # Check trading is allowed
+    # ট্রেডিং অনুমোদিত কি না পরীক্ষা করুন
     trade_allowed = await account.account_info_integer(
         account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_TRADE_ALLOWED,
         deadline
     )
 
     if not trade_allowed:
-        print("[ERROR] Trading is disabled on this account")
+        print("[ERROR] এই অ্যাকাউন্টে ট্রেডিং নিষ্ক্রিয়")
         return False
 
-    # Check leverage is reasonable
+    # লিভারেজ গ্রহণযোগ্য কি না পরীক্ষা করুন
     leverage = await account.account_info_integer(
         account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_LEVERAGE,
         deadline
     )
 
     if leverage < 1:
-        print("[ERROR] Invalid leverage setting")
+        print("[ERROR] অবৈধ লিভারেজ সেটিং")
         return False
 
-    print(f"[OK] Account ready to trade (Leverage: 1:{leverage})")
+    print(f"[OK] অ্যাকাউন্ট ট্রেডিংয়ের জন্য প্রস্তুত (লিভারেজ: 1:{leverage})")
     return True
 ```
 
-### Account type checker
+### অ্যাকাউন্টের type যাচাই
 
 ```python
 async def require_demo_account(account: MT5Account):
-    """Ensure we're running on demo account (safety check)"""
+    """ডেমো অ্যাকাউন্টে চলছে কি না নিশ্চিত করুন (নিরাপত্তা যাচাই)"""
     trade_mode = await account.account_info_integer(
         account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_TRADE_MODE
     )
 
     if trade_mode != 0:  # 0 = DEMO
         raise RuntimeError(
-            f"[CRITICAL] This script requires DEMO account! Current mode: {trade_mode}"
+            f"[CRITICAL] এই স্ক্রিপ্টের জন্য DEMO অ্যাকাউন্ট আবশ্যক! বর্তমান মোড: {trade_mode}"
         )
 
-    print("[OK] Confirmed: Running on DEMO account")
+    print("[OK] নিশ্চিত করা হয়েছে: DEMO অ্যাকাউন্টে চলছে")
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [account_summary](./account_summary.md) - Get all account properties in one call (RECOMMENDED)
-* [account_info_double](./account_info_double.md) - Get specific double account properties
-* [account_info_string](./account_info_string.md) - Get specific string account properties
+* [account_summary](./account_summary.md) - একটি call-এই অ্যাকাউন্টের সব property পান (প্রস্তাবিত)
+* [account_info_double](./account_info_double.md) - অ্যাকাউন্টের নির্দিষ্ট double type-এর property-এর মান পান
+* [account_info_string](./account_info_string.md) - অ্যাকাউন্টের নির্দিষ্ট string type-এর property-এর মান পান

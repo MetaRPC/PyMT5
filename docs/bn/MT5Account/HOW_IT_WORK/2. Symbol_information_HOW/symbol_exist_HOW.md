@@ -1,20 +1,20 @@
-## symbol_exist — How it works
+## symbol_exist — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example demonstrates how to check **whether a trading symbol exists in the terminal** using the low-level asynchronous method `symbol_exist()`.
+এই উদাহরণে low-level asynchronous method `symbol_exist()` ব্যবহার করে **terminal-এ কোনো trading symbol আছে কি না** পরীক্ষা করা হয়েছে।
 
-The method is used for basic input data validation: before subscribing, before trading, or before loading symbol parameters.
+এই method প্রাথমিক input data validation-এর জন্য কাজে লাগে—কোনো symbol-এ subscribe করার, trade করার বা তার parameter load করার আগে।
 
-It answers only one question:
+এটি শুধু একটি প্রশ্নের উত্তর দেয়:
 
-> *Is a symbol with this name known to the terminal?*
+> *এই নামের symbol-টি terminal চেনে কি?*
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def symbol_exist(
@@ -24,16 +24,16 @@ async def symbol_exist(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and must be called with `await`
-* `symbol` — symbol name as a string (e.g., `"EURUSD"`)
-* `deadline` and `cancellation_event` control execution time
-* The method returns an object with information about symbol existence
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `symbol` — string হিসেবে symbol-এর নাম (যেমন `"EURUSD"`)।
+* `deadline` ও `cancellation_event` call-এর সময়সীমা ও বাতিলকরণ নিয়ন্ত্রণ করে।
+* method-টি symbol আছে কি না, সে তথ্যসহ একটি object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Checking Multiple Symbols
+## 🧩 কোডের উদাহরণ — একাধিক symbol পরীক্ষা
 
 ```python
 async def check_symbols(account: MT5Account, symbols: list[str]):
@@ -45,95 +45,95 @@ async def check_symbols(account: MT5Account, symbols: list[str]):
 
     for symbol, exists in results.items():
         status = "[OK]" if exists else "[ERROR]"
-        print(f"{status} {symbol}: {'exists' if exists else 'not found'}")
+        print(f"{status} {symbol}: {'আছে' if exists else 'পাওয়া যায়নি'}")
 
     return results
 ```
 
-In this example, `symbol_exist()` is used to sequentially check a list of symbols.
+এই উদাহরণে `symbol_exist()` দিয়ে তালিকার symbol-গুলো একে একে পরীক্ষা করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Iterating Through Symbol List
+### 1️⃣ Symbol-এর তালিকা ধরে এগোনো
 
 ```python
 for symbol in symbols:
 ```
 
-The function iterates through a list of strings, where each string is a trading symbol name.
+function-টি string-এর একটি তালিকা ধরে এগোয়; প্রতিটি string-এ একটি trading symbol-এর নাম থাকে।
 
-Checks are performed **sequentially**, for each symbol separately.
+প্রতিটি symbol আলাদাভাবে **ক্রম অনুযায়ী** পরীক্ষা করা হয়।
 
 ---
 
-### 2️⃣ Checking Symbol Existence
+### 2️⃣ Symbol আছে কি না পরীক্ষা
 
 ```python
 data = await account.symbol_exist(symbol=symbol)
 ```
 
-At this step, one asynchronous call is executed.
+এই ধাপে একটি asynchronous call করা হয়।
 
-* The symbol name is passed to the method
-* The terminal checks whether such a symbol is known
-* The result is returned as a response object
+* method-এ symbol-এর নাম পাঠানো হয়।
+* terminal পরীক্ষা করে এই symbol-টি তার কাছে পরিচিত কি না।
+* ফলাফল response object হিসেবে ফেরত আসে।
 
-The method does not throw an error if the symbol is not found — this information is returned in the response data.
+symbol না পেলে method-টি error throw করে না—response data-তেই সেই তথ্য ফেরত আসে।
 
 ---
 
-### 3️⃣ Extracting Check Result
+### 3️⃣ পরীক্ষার ফল নেওয়া
 
 ```python
 results[symbol] = data.exists
 ```
 
-The response object contains the `exists` field.
+response object-এ `exists` field থাকে।
 
-* `True` — symbol exists
-* `False` — symbol not found
+* `True` — symbol আছে।
+* `False` — symbol পাওয়া যায়নি।
 
-Only this fact is saved to the dictionary, without additional symbol information.
+অতিরিক্ত symbol information ছাড়াই শুধু এই ফলটি dictionary-তে রাখা হয়।
 
 ---
 
-### 4️⃣ Processing Results
+### 4️⃣ ফলাফল প্রক্রিয়াকরণ
 
 ```python
 for symbol, exists in results.items():
 ```
 
-After all checks are completed, results are processed separately.
+সব পরীক্ষা শেষ হলে ফলাফল আলাদাভাবে প্রক্রিয়া করা হয়।
 
-This allows:
+এতে সুবিধা হয়:
 
-* First collecting data
-* Then making decisions or displaying information
+* প্রথমে data সংগ্রহ করা যায়;
+* এরপর সিদ্ধান্ত নেওয়া বা তথ্য দেখানো যায়।
 
 ---
 
-### 5️⃣ Displaying Information
+### 5️⃣ তথ্য দেখানো
 
 ```python
 status = "[OK]" if exists else "[ERROR]"
-print(f"{status} {symbol}: {'exists' if exists else 'not found'}")
+print(f"{status} {symbol}: {'আছে' if exists else 'পাওয়া যায়নি'}")
 ```
 
-Regular application logic is used here:
+এখানে application-এর সাধারণ logic ব্যবহার করা হয়েছে:
 
-* A human-readable status is formed
-* Symbol name and check result are displayed
+* সহজে বোঝা যায় এমন status তৈরি হয়;
+* symbol-এর নাম ও পরীক্ষার ফল দেখানো হয়।
 
-This code does not affect the check itself — it's only for convenience.
+এই code পরীক্ষার ফলকে প্রভাবিত করে না—শুধু ব্যবহার সুবিধাজনক করে।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-In this example, `symbol_exist()` is used as a simple way to verify the correctness of symbol names.
+এই উদাহরণে symbol-এর নাম ঠিক আছে কি না যাচাই করার সহজ উপায় হিসেবে `symbol_exist()` ব্যবহার করা হয়েছে।
 
-The method is called for each symbol separately, returns information about its existence, and all result processing logic remains on the calling code side.
+প্রতিটি symbol-এর জন্য method-টি আলাদাভাবে call করা হয় এবং সেটি আছে কি না জানায়; ফলাফল প্রক্রিয়াকরণের সব logic call করা code-এই থাকে।

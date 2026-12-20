@@ -1,19 +1,19 @@
-## opened_orders — How it works
+## opened_orders — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `opened_orders()` to get **a current snapshot of the trading account state**:
+এই উদাহরণে low-level asynchronous method `opened_orders()` দিয়ে **trading account-এর বর্তমান state-এর snapshot** কীভাবে নেওয়া যায়, তা দেখানো হয়েছে:
 
-* list of pending orders
-* list of open positions
+* pending order-এর list;
+* খোলা position-এর list।
 
-The method is used for account monitoring, displaying trading state, and making subsequent decisions.
+account পর্যবেক্ষণ, trading state দেখানো এবং পরবর্তী সিদ্ধান্ত নিতে এই method ব্যবহার করা হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def opened_orders(
@@ -23,16 +23,16 @@ async def opened_orders(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* `sort_mode` affects **only the order of pending orders**
-* positions are returned without sorting
-* The method returns one aggregated state object
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `sort_mode` **শুধু pending order-এর ক্রমে** প্রভাব ফেলে।
+* position-গুলো sort না করেই ফেরত আসে।
+* method-টি একত্র করা state-সহ একটি object ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Getting Opened Orders and Positions
+## 🧩 কোডের উদাহরণ — খোলা order ও position নেওয়া
 
 ```python
 data = await account.opened_orders(
@@ -40,33 +40,33 @@ data = await account.opened_orders(
     deadline=deadline
 )
 
-print(f"Pending orders: {len(data.opened_orders)}")
-print(f"Open positions: {len(data.position_infos)}")
+print(f"pending order: {len(data.opened_orders)}")
+print(f"খোলা position: {len(data.position_infos)}")
 
-# Show positions
+# position দেখান
 for pos in data.position_infos:
     print(
-        f"Position #{pos.ticket} {pos.symbol}: "
-        f"{pos.volume} lots @ {pos.price_open}, P/L: ${pos.profit:.2f}"
+        f"position #{pos.ticket} {pos.symbol}: "
+        f"{pos.volume} lot @ {pos.price_open}, P/L: ${pos.profit:.2f}"
     )
 
-# Show orders
+# order দেখান
 for order in data.opened_orders:
     print(
-        f"Order #{order.ticket} {order.symbol}: "
-        f"{order.volume_initial} lots @ {order.price_open}"
+        f"order #{order.ticket} {order.symbol}: "
+        f"{order.volume_initial} lot @ {order.price_open}"
     )
 ```
 
-This example demonstrates working with the result without additional filtering or transformations.
+এই উদাহরণে অতিরিক্ত filtering বা transformation ছাড়াই result নিয়ে কাজ করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Calling the opened_orders Method
+### 1️⃣ opened_orders method call করা
 
 ```python
 data = await account.opened_orders(
@@ -75,127 +75,127 @@ data = await account.opened_orders(
 )
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous request is performed
-* the server forms the current trading state of the account
-* data is returned as one object
+* একটি asynchronous request পাঠানো হয়;
+* server account-এর বর্তমান trading state তৈরি করে;
+* data একটি object হিসেবে ফেরত আসে।
 
-This object represents **a snapshot of the state at a specific moment in time**.
+এই object-টি **নির্দিষ্ট একটি মুহূর্তের state-এর snapshot**।
 
 ---
 
-### 2️⃣ Result Structure
+### 2️⃣ Result-এর structure
 
-The response contains two independent lists:
+response-এ দুটি আলাদা list থাকে:
 
 ```python
 data.opened_orders     # pending orders
 data.position_infos    # open positions
 ```
 
-These are fundamentally different entities:
+এগুলো প্রকৃতিতে আলাদা entity:
 
-* positions — already opened trades
-* orders — instructions waiting for execution
+* position — আগে থেকেই খোলা trade;
+* order — execution-এর অপেক্ষায় থাকা instruction।
 
-They are returned together because they reflect the same account state.
+একই account state-এর অংশ বলে এগুলো একসঙ্গে ফেরত আসে।
 
 ---
 
-### 3️⃣ Counting Orders and Positions
+### 3️⃣ Order ও position গোনা
 
 ```python
 len(data.opened_orders)
 len(data.position_infos)
 ```
 
-Here:
+এখানে:
 
-* lists are already formed by the server
-* the client simply counts elements
+* server আগেই list তৈরি করেছে;
+* client শুধু element গোনে।
 
-The method does not filter or hide data.
+method-টি data filter বা লুকায় না।
 
 ---
 
-### 4️⃣ Iterating Through Open Positions
+### 4️⃣ খোলা position ধরে এগোনো
 
 ```python
 for pos in data.position_infos:
 ```
 
-Each element in the positions list contains a set of fields, such as:
+position list-এর প্রতিটি element-এ কয়েকটি field থাকে, যেমন:
 
-* `ticket` — position identifier
-* `symbol` — trading instrument
-* `volume` — position volume
-* `price_open` — opening price
-* `profit` — current profit or loss
+* `ticket` — position identifier;
+* `symbol` — trading instrument;
+* `volume` — position-এর volume;
+* `price_open` — খোলার price;
+* `profit` — বর্তমান profit বা loss।
 
-User code:
+user code:
 
-* selects needed fields
-* formats output
-* decides what to consider important
+* দরকারি field বেছে নেয়;
+* output-এর format ঠিক করে;
+* কোন তথ্য গুরুত্বপূর্ণ তা নির্ধারণ করে।
 
 ---
 
-### 5️⃣ Iterating Through Pending Orders
+### 5️⃣ Pending order ধরে এগোনো
 
 ```python
 for order in data.opened_orders:
 ```
 
-Pending orders:
+pending order:
 
-* do not have current profit
-* use `volume_initial` instead of `volume`
-* exist separately from positions
+* এর বর্তমান profit থাকে না;
+* `volume`-এর বদলে `volume_initial` ব্যবহার করে;
+* position থেকে আলাদা থাকে।
 
-This emphasizes why the method returns two different lists.
+এ কারণেই method-টি দুটি আলাদা list ফেরত দেয়।
 
 ---
 
-### 6️⃣ The Role of sort_mode Parameter
+### 6️⃣ sort_mode parameter-এর ভূমিকা
 
 ```python
 sort_mode=BMT5_OPENED_ORDER_SORT_BY_OPEN_TIME_ASC
 ```
 
-Important:
+মনে রাখুন:
 
-* sorting applies **only to pending orders**
-* positions are not sorted
-* sorting is performed on the server side
+* sorting **শুধু pending order-এর ক্ষেত্রে** হয়;
+* position sort করা হয় না;
+* server-এ sorting করা হয়।
 
-The client receives an already ordered list of orders.
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`opened_orders()`**:
-
-* returns the current state of orders and positions
-* aggregates data on the server side
-* does not filter or analyze them
-* does not make trading decisions
-
-**User code**:
-
-* decides which fields to use
-* how to display data
-* what actions to perform next
+client আগে থেকেই সাজানো order-এর list পায়।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-This example illustrates the basic pattern of working with aggregating low-level methods:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **get state snapshot → parse data → make decision**
+**`opened_orders()`-এর কাজ:**
 
-The `opened_orders()` method provides the current trading state, while all analysis logic and subsequent actions remain on the user code side.
+* order ও position-এর বর্তমান state ফেরত দেওয়া;
+* server side-এ data একত্র করা;
+* সেগুলো filter বা বিশ্লেষণ না করা;
+* trading-এর সিদ্ধান্ত না নেওয়া।
+
+**user code-এর কাজ:**
+
+* কোন field ব্যবহার হবে তা ঠিক করা;
+* data কীভাবে দেখানো হবে তা ঠিক করা;
+* এরপর কী action নেওয়া হবে তা ঠিক করা।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে data একত্র করা low-level method ব্যবহারের মূল ধাপ দেখানো হয়েছে:
+
+> **state snapshot নেওয়া → data parse করা → সিদ্ধান্ত নেওয়া**
+
+`opened_orders()` বর্তমান trading state দেয়; বিশ্লেষণ ও পরবর্তী action-এর সব logic user code-এ থাকে।

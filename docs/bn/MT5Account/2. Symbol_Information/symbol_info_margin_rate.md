@@ -1,48 +1,49 @@
-# Get Symbol Margin Rates
+# Symbol-এর margin rate সংগ্রহ করুন
 
-> **Request:** retrieve margin rates for symbol and order type.
+> **Request:** নির্দিষ্ট symbol ও order type-এর margin rate সংগ্রহ করুন।
 
-**API Information:**
+**API information:**
 
-* **Low-level API:** `MT5Account.symbol_info_margin_rate(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbol_info_margin_rate(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolInfoMarginRate` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolInfoMarginRate` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
 * **Service:** `mt5_term_api.MarketInfo`
 * **Method:** `SymbolInfoMarginRate(SymbolInfoMarginRateRequest) -> SymbolInfoMarginRateReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolInfoMarginRate(request, metadata, timeout)`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolInfoMarginRate(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 সংক্ষেপে
 
-* **What it is.** Retrieve initial and maintenance margin rates for a specific symbol and order type.
-* **Why you need it.** Calculate margin requirements before placing orders, understand leverage conditions.
-* **When to use.** Use before trading to estimate margin needs, especially for different order types (BUY/SELL).
-
----
-
-## 🎯 Purpose
-
-Use it to query margin requirements:
-
-* Calculate required margin before opening positions
-* Understand margin differences between BUY and SELL orders
-* Estimate leverage impact on margin
-* Validate available margin before trading
-* Compare margin requirements across symbols
-* Plan position sizing based on margin availability
+* **কাজ কী।** নির্দিষ্ট symbol ও order type-এর জন্য initial এবং maintenance margin rate দেয়।
+* **কেন দরকার।** order পাঠানোর আগে প্রয়োজনীয় margin হিসাব করতে এবং leverage-এর শর্ত বুঝতে এই তথ্য কাজে লাগে।
+* **কখন ব্যবহার করবেন।** trading-এর আগে margin-এর প্রয়োজন অনুমান করতে, বিশেষ করে BUY ও SELL order-এর জন্য, এই method ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 কী কাজে লাগে
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbol_info_margin_rate - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_margin_rate_HOW.md)**
+margin-এর প্রয়োজনীয়তা যাচাই করতে এই method ব্যবহার করুন। যেমন:
+
+* position খোলার আগে কত margin লাগবে তা হিসাব করা
+* BUY ও SELL order-এর margin-এর পার্থক্য দেখা
+* margin-এর ওপর leverage-এর প্রভাব বোঝা
+* trading শুরুর আগে available margin যাচাই করা
+* একাধিক symbol-এর margin-এর প্রয়োজন তুলনা করা
+* available margin অনুযায়ী position size ঠিক করা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+প্রতিটি ধাপের উদাহরণসহ ব্যাখ্যা দেখুন:
+
+**-> [symbol_info_margin_rate - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_margin_rate_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbol_info_margin_rate(
@@ -81,125 +82,125 @@ message SymbolInfoMarginRateData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter    | Type                     | Description                           |
+| Parameter | Type | বিবরণ |
 | ------------ | ------------------------ | ------------------------------------- |
-| `symbol`     | `str` (required)         | Symbol name                           |
-| `order_type` | `ENUM_ORDER_TYPE` (enum) | Order type (BUY, SELL, etc.)          |
-| `deadline`    | `datetime` (optional)   | Deadline for the gRPC call (UTC datetime) |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation |
+| `symbol` | `str` (required) | symbol-এর নাম |
+| `order_type` | `ENUM_ORDER_TYPE` (enum) | order type (BUY, SELL ইত্যাদি) |
+| `deadline` | `datetime` (optional) | gRPC call-এর সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (optional) | operation বাতিল করার event |
 
 ---
 
-## ⬆️ Output
+## ⬆️ আউটপুট
 
-| Field                     | Type     | Python Type | Description                     |
+| Field | Type | Python type | বিবরণ |
 | ------------------------- | -------- | ----------- | ------------------------------- |
-| `initial_margin_rate`     | `double` | `float`     | Initial margin rate             |
-| `maintenance_margin_rate` | `double` | `float`     | Maintenance margin rate         |
+| `initial_margin_rate` | `double` | `float` | প্রাথমিক মার্জিন রেট |
+| `maintenance_margin_rate` | `double` | `float` | রক্ষণাবেক্ষণ মার্জিন রেট |
 
-**Return value:** The method returns `SymbolInfoMarginRateData` object with margin rate fields.
+**Return value:** method-টি margin rate-এর field-সহ `SymbolInfoMarginRateData` object ফেরত দেয়।
 
 ---
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum-সমূহ (proto থেকে)
 
-> **Note:** In Python code, use the full enum path from the market_info module.
+> **Note:** Python code-এ `market_info` module থেকে enum-এর সম্পূর্ণ path ব্যবহার করুন।
 
 ### `ENUM_ORDER_TYPE`
 
-Defined in `mt5-term-api-market-info.proto`.
+`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত।
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `ORDER_TYPE_BUY` | 0 | Buy market order |
-| `ORDER_TYPE_SELL` | 1 | Sell market order |
-| `ORDER_TYPE_BUY_LIMIT` | 2 | Buy Limit pending order |
-| `ORDER_TYPE_SELL_LIMIT` | 3 | Sell Limit pending order |
-| `ORDER_TYPE_BUY_STOP` | 4 | Buy Stop pending order |
-| `ORDER_TYPE_SELL_STOP` | 5 | Sell Stop pending order |
-| `ORDER_TYPE_BUY_STOP_LIMIT` | 6 | Buy Stop Limit pending order |
-| `ORDER_TYPE_SELL_STOP_LIMIT` | 7 | Sell Stop Limit pending order |
-| `ORDER_TYPE_CLOSE_BY` | 8 | Close by opposite order |
+| `ORDER_TYPE_BUY` | 0 | BUY MARKET অর্ডার |
+| `ORDER_TYPE_SELL` | 1 | SELL MARKET অর্ডার |
+| `ORDER_TYPE_BUY_LIMIT` | 2 | BUY LIMIT পেন্ডিং অর্ডার |
+| `ORDER_TYPE_SELL_LIMIT` | 3 | SELL LIMIT পেন্ডিং অর্ডার |
+| `ORDER_TYPE_BUY_STOP` | 4 | BUY STOP পেন্ডিং অর্ডার |
+| `ORDER_TYPE_SELL_STOP` | 5 | SELL STOP পেন্ডিং অর্ডার |
+| `ORDER_TYPE_BUY_STOP_LIMIT` | 6 | BUY STOP LIMIT পেন্ডিং অর্ডার |
+| `ORDER_TYPE_SELL_STOP_LIMIT` | 7 | SELL STOP LIMIT পেন্ডিং অর্ডার |
+| `ORDER_TYPE_CLOSE_BY` | 8 | বিপরীত অর্ডারের মাধ্যমে বন্ধ করা |
 
-**Usage in Python:**
+**Python-এ ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get margin rates for BUY orders
+# BUY অর্ডারের জন্য মার্জিন রেট পান
 rates = await account.symbol_info_margin_rate(
     symbol="EURUSD",
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
-print(f"Initial margin rate: {rates.initial_margin_rate}")
-print(f"Maintenance margin rate: {rates.maintenance_margin_rate}")
+print(f"প্রাথমিক মার্জিন রেট: {rates.initial_margin_rate}")
+print(f"রক্ষণাবেক্ষণ মার্জিন রেট: {rates.maintenance_margin_rate}")
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** Built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Margin rates meaning:**
-  - **Initial margin rate:** The rate used when opening a position (multiplied by contract value)
-  - **Maintenance margin rate:** The rate used for maintaining an open position
-* **Rate differences:** BUY and SELL orders may have different margin rates for the same symbol.
-* **Hedge accounts:** On hedge accounts, margin rates are typically the same for BUY and SELL.
-* **Netting accounts:** On netting accounts, margin calculations may differ based on position direction.
-* **Calculation:** Required margin = (Contract Size × Volume × Price) × Margin Rate
-* **UUID handling:** The terminal instance UUID is auto-generated by the server if not provided. 
-  For explicit control (e.g., in streaming scenarios), pass `id_=uuid4()` to constructor.
-  
+* **Automatic reconnection:** সাময়িক gRPC error হলে `execute_with_reconnect` স্বয়ংক্রিয়ভাবে আবার সংযোগ স্থাপন করে।
+* **Default timeout:** `deadline`-এর মান `None` হলে method-টি অনির্দিষ্টকাল অপেক্ষা করবে, অথবা server-এর timeout হওয়া পর্যন্ত।
+* **Margin rate-এর অর্থ:**
+  - **Initial margin rate:** position খোলার সময় প্রযোজ্য rate (contract value-এর সঙ্গে গুণ করা হয়)
+  - **Maintenance margin rate:** খোলা position চালু রাখতে প্রযোজ্য rate
+* **Rate-এর পার্থক্য:** একই symbol-এ BUY ও SELL order-এর margin rate আলাদা হতে পারে।
+* **Hedge account:** Hedge account-এ সাধারণত BUY ও SELL-এর margin rate একই থাকে।
+* **Netting account:** Netting account-এ position কোন দিকে আছে, তার ওপর margin হিসাব নির্ভর করতে পারে।
+* **হিসাব:** প্রয়োজনীয় margin = (contract size × volume × price) × margin rate
+* **UUID handling:** terminal instance-এর UUID না দিলে server নিজেই UUID তৈরি করে। আরও নিয়ন্ত্রণের জন্য (যেমন streaming ব্যবহারের সময়) constructor-এ `id_=uuid4()` দিন।
+
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get margin rates for BUY order
+### 1) BUY order-এর margin rate নিন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get margin rates for BUY order
+# BUY order-এর margin rate নিন
 rates = await account.symbol_info_margin_rate(
     symbol="EURUSD",
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-print(f"BUY Order Margin Rates:")
-print(f"  Initial: {rates.initial_margin_rate}")
-print(f"  Maintenance: {rates.maintenance_margin_rate}")
+print(f"BUY order-এর margin rate:")
+print(f"  প্রাথমিক: {rates.initial_margin_rate}")
+print(f"  রক্ষণাবেক্ষণ: {rates.maintenance_margin_rate}")
 ```
 
-### 2) Compare BUY vs SELL margin rates
+### 2) BUY ও SELL-এর margin rate তুলনা করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get BUY margin rates
+# BUY-এর margin rate নিন
 buy_rates = await account.symbol_info_margin_rate(
     symbol="XAUUSD",
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-# Get SELL margin rates
+# SELL-এর margin rate নিন
 sell_rates = await account.symbol_info_margin_rate(
     symbol="XAUUSD",
     order_type=market_info_pb2.ORDER_TYPE_SELL
 )
 
-print(f"XAUUSD Margin Rates:")
-print(f"  BUY  - Initial: {buy_rates.initial_margin_rate}, Maintenance: {buy_rates.maintenance_margin_rate}")
-print(f"  SELL - Initial: {sell_rates.initial_margin_rate}, Maintenance: {sell_rates.maintenance_margin_rate}")
+print(f"XAUUSD-এর margin rate:")
+print(f"  BUY  - প্রাথমিক: {buy_rates.initial_margin_rate}, রক্ষণাবেক্ষণ: {buy_rates.maintenance_margin_rate}")
+print(f"  SELL - প্রাথমিক: {sell_rates.initial_margin_rate}, রক্ষণাবেক্ষণ: {sell_rates.maintenance_margin_rate}")
 
 if buy_rates.initial_margin_rate == sell_rates.initial_margin_rate:
-    print("  Same margin rates for both directions (hedge account)")
+    print("  দুই দিকেই একই margin rate (Hedge account)")
 else:
-    print("  Different margin rates (check account type)")
+    print("  margin rate আলাদা (account type যাচাই করুন)")
 ```
 
-### 3) Calculate required margin before trading
+### 3) trading-এর আগে প্রয়োজনীয় margin হিসাব করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -210,33 +211,33 @@ async def calculate_required_margin(
     volume: float,
     order_type: int = market_info_pb2.ORDER_TYPE_BUY
 ) -> float:
-    """Calculate required margin for opening a position"""
+    """position খোলার জন্য প্রয়োজনীয় margin হিসাব করুন"""
 
-    # Get margin rates
+    # margin rate নিন
     rates = await account.symbol_info_margin_rate(
         symbol=symbol,
         order_type=order_type
     )
 
-    # Get contract size
+    # contract size নিন
     contract_size_data = await account.symbol_info_double(
         symbol=symbol,
         property=market_info_pb2.SYMBOL_TRADE_CONTRACT_SIZE
     )
 
-    # Get current price (ASK for BUY, BID for SELL)
+    # বর্তমান price নিন (BUY-এর জন্য ASK, SELL-এর জন্য BID)
     if order_type in [market_info_pb2.ORDER_TYPE_BUY, market_info_pb2.ORDER_TYPE_BUY_LIMIT, market_info_pb2.ORDER_TYPE_BUY_STOP]:
         price_data = await account.symbol_info_double(symbol=symbol, property=market_info_pb2.SYMBOL_ASK)
     else:
         price_data = await account.symbol_info_double(symbol=symbol, property=market_info_pb2.SYMBOL_BID)
 
-    # Calculate margin
+    # margin হিসাব করুন
     contract_value = contract_size_data.value * volume * price_data.value
     required_margin = contract_value * rates.initial_margin_rate
 
     return required_margin
 
-# Usage
+# ব্যবহার
 margin = await calculate_required_margin(
     account=account,
     symbol="EURUSD",
@@ -244,10 +245,10 @@ margin = await calculate_required_margin(
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-print(f"Required margin for 1.0 lot EURUSD BUY: ${margin:.2f}")
+print(f"1.0 lot EURUSD BUY-এর জন্য প্রয়োজনীয় margin: ${margin:.2f}")
 ```
 
-### 4) Check if sufficient margin available
+### 4) পর্যাপ্ত margin আছে কি না যাচাই করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
@@ -259,41 +260,41 @@ async def can_open_position(
     volume: float,
     order_type: int = market_info_pb2.ORDER_TYPE_BUY
 ) -> bool:
-    """Check if account has sufficient margin to open position"""
+    """position খোলার জন্য account-এ যথেষ্ট margin আছে কি না যাচাই করুন"""
 
-    # Calculate required margin (from previous example)
+    # আগের উদাহরণ অনুযায়ী প্রয়োজনীয় margin হিসাব করুন
     required_margin = await calculate_required_margin(account, symbol, volume, order_type)
 
-    # Get free margin
+    # free margin নিন
     free_margin = await account.account_info_double(
         property_id=account_info_pb2.ACCOUNT_MARGIN_FREE
     )
 
-    # Check if sufficient
+    # margin যথেষ্ট কি না যাচাই করুন
     if free_margin >= required_margin:
-        print(f"[OK] Sufficient margin:")
-        print(f"  Required: ${required_margin:.2f}")
-        print(f"  Available: ${free_margin:.2f}")
+        print(f"[OK] যথেষ্ট margin আছে:")
+        print(f"  প্রয়োজনীয়: ${required_margin:.2f}")
+        print(f"  উপলব্ধ: ${free_margin:.2f}")
         return True
     else:
-        print(f"[ERROR] Insufficient margin:")
-        print(f"  Required: ${required_margin:.2f}")
-        print(f"  Available: ${free_margin:.2f}")
-        print(f"  Deficit: ${required_margin - free_margin:.2f}")
+        print(f"[ERROR] margin যথেষ্ট নয়:")
+        print(f"  প্রয়োজনীয়: ${required_margin:.2f}")
+        print(f"  উপলব্ধ: ${free_margin:.2f}")
+        print(f"  ঘাটতি: ${required_margin - free_margin:.2f}")
         return False
 
-# Usage
+# ব্যবহার
 if await can_open_position(account, "EURUSD", 2.0):
-    print("The account has enough free margin to open the 2.0 lot position (per this estimate)")
+    print("এই হিসাব অনুযায়ী, account-এ 2.0 lot-এর position খোলার মতো free margin আছে")
 ```
 
-### 5) Get margin rates with timeout
+### 5) timeout নির্ধারণ করে margin rate নিন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 from datetime import datetime, timedelta, timezone
 
-# Set deadline
+# deadline নির্ধারণ করুন
 deadline = datetime.now(timezone.utc) + timedelta(seconds=3)
 
 try:
@@ -302,20 +303,20 @@ try:
         order_type=market_info_pb2.ORDER_TYPE_BUY,
         deadline=deadline
     )
-    print(f"Margin rates retrieved: {rates.initial_margin_rate}")
+    print(f"Margin rate পাওয়া গেছে: {rates.initial_margin_rate}")
 except Exception as e:
-    print(f"Timeout or error: {e}")
+    print(f"Timeout বা error: {e}")
 ```
 
-### 6) Compare margin requirements across symbols
+### 6) বিভিন্ন symbol-এর margin-এর প্রয়োজন তুলনা করুন
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
 async def compare_symbol_margins(account, symbols: list[str]):
-    """Compare margin requirements for multiple symbols"""
+    """একাধিক symbol-এর margin-এর প্রয়োজন তুলনা করুন"""
 
-    print(f"{'Symbol':<10} {'Initial Rate':<15} {'Maintenance Rate':<20}")
+    print(f"{'Symbol':<10} {'প্রাথমিক হার':<15} {'রক্ষণাবেক্ষণ হার':<20}")
     print("=" * 45)
 
     for symbol in symbols:
@@ -328,14 +329,14 @@ async def compare_symbol_margins(account, symbols: list[str]):
         except Exception as e:
             print(f"{symbol:<10} ERROR: {e}")
 
-# Usage
+# ব্যবহার
 await compare_symbol_margins(account, ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"])
 ```
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbol_info_double](./symbol_info_double.md) - Get symbol double properties (contract size, prices)
-* [order_calc_margin](../5. Trading_Operations/order_calc_margin.md) - Calculate margin for specific order parameters
-* [account_info_double](../1. Account_Information/account_info_double.md) - Get account margin information
+* [symbol_info_double](./symbol_info_double.md) — symbol-এর double type property নিন (contract size, price)
+* [order_calc_margin](../5. Trading_Operations/order_calc_margin.md) — নির্দিষ্ট order parameter-এর জন্য margin হিসাব করুন
+* [account_info_double](../1. Account_Information/account_info_double.md) — account-এর margin-সংক্রান্ত তথ্য নিন

@@ -6,7 +6,7 @@
 
 - **API de bajo nivel:** `MT5Account.order_history(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.AccountHelper`
-- **Definición Proto:** `OrderHistory` (definido en `mt5-term-api-account-helper.proto`)
+- **Definición de Proto:** `OrderHistory` (definido en `mt5-term-api-account-helper.proto`)
 - **Enums en este método:** 8 enums con un total de 66 constantes (1 de entrada y 7 de salida).
 
 ### RPC
@@ -39,8 +39,7 @@ Utiliza este método para recuperar datos históricos de trading:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
-**-> [order_history - Cómo funciona](../HOW_IT_WORK/3. Position_Orders_Information_HOW/order_history_HOW\.md)**
+**-> [order_history - Cómo funciona](../HOW_IT_WORK/3. Position_Orders_Information_HOW/order_history_HOW.md)**
 
 ---
 
@@ -100,7 +99,7 @@ message OrdersHistoryData {
 | `sort_mode` | `BMT5_ENUM_ORDER_HISTORY_SORT_TYPE` (enum) | Modo de ordenación (por hora o por ID de ticket). |
 | `page_number` | `int` (opcional) | Número de página para la paginación (predeterminado: 0). |
 | `items_per_page` | `int` (opcional) | Elementos por página (predeterminado: 0 = todos). |
-| `deadline` | `datetime` (opcional) | Plazo límite para la llamada gRPC (fecha y hora UTC). |
+| `deadline` | `datetime` (opcional) | Límite de tiempo para la llamada gRPC (fecha y hora UTC). |
 | `cancellation_event` | `asyncio.Event` (opcional) | Evento para cancelar la operación. |
 
 **Uso:**
@@ -423,7 +422,6 @@ for item in data.history_data:
 - **Conexión necesaria:** llama primero a `connect_by_host_port()` o `connect_by_server_name()`.
 - **Seguridad de los hilos:** se puede llamar de forma segura y simultánea desde varias tareas de asyncio.
 - **Gestión de UUID:** el UUID de la instancia del terminal se genera automáticamente en el servidor si no se proporciona. 
-
   Para controlarlo explícitamente (por ejemplo, en escenarios de streaming), pasa `id_=uuid4()` al constructor.
 
 ---
@@ -437,7 +435,6 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 from MetaRpcMT5 import MT5Account
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
-
 
 async def main():
     account = MT5Account(
@@ -473,7 +470,6 @@ async def main():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(main())
 ```
@@ -513,7 +509,6 @@ async def get_all_history_paginated(
     print(f"[OK] Total de registros recuperados: {len(all_records)}")
     return all_records
 
-
 # Uso:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
@@ -542,7 +537,6 @@ async def calculate_period_profit(
 
     print(f"Beneficio total ({from_dt.date()} a {to_dt.date()}): ${total_profit:+.2f}")
     return total_profit
-
 
 # Uso:
 from_dt = datetime(2024, 1, 1)
@@ -576,7 +570,6 @@ async def get_today_history(account: MT5Account):
 
     return data
 
-
 # Uso:
 await get_today_history(account)
 ```
@@ -585,7 +578,6 @@ await get_today_history(account)
 
 ```python
 import csv
-
 
 async def export_history_to_csv(
     account: MT5Account,
@@ -624,7 +616,6 @@ async def export_history_to_csv(
                 ])
 
     print(f"[OK] Se exportaron {data.arrayTotal} registros a {filename}")
-
 
 # Uso:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
@@ -685,7 +676,6 @@ async def analyze_win_loss(
 
     return result
 
-
 # Uso:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
@@ -720,7 +710,6 @@ async def get_symbol_history(
 
 ```python
 from collections import defaultdict
-
 
 async def get_daily_profit(account: MT5Account, from_dt: datetime, to_dt: datetime):
     """Calcular el beneficio por día"""

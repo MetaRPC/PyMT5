@@ -2,7 +2,7 @@
 
 > **الطلب:** التحقق من مزامنة بيانات الرمز مع الخادم.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_is_synchronized(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`

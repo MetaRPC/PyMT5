@@ -7,7 +7,7 @@
 * **Low-level API:** `MT5Account.positions_total(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
 * **gRPC service:** `mt5_term_api.TradeFunctions`
 * **Proto definition:** `PositionsTotal` (defined in `mt5-term-api-trade-functions.proto`)
-* **Enums in this method:** 0 enums (simple count only)
+* **Enums في هذه الطريقة:** لا توجد (تُرجع الطريقة العدد فقط)
 
 ### RPC
 
@@ -79,7 +79,7 @@ message PositionsTotalData {
 
 ## 🔽 المدخلات
 
-| Parameter     | Type                    | Description                                             |
+| المعامل     | النوع                    | الوصف                                             |
 | ------------- | ----------------------- | ------------------------------------------------------- |
 | `deadline`    | `datetime` (optional)   | الموعد النهائي لاستدعاء gRPC (وقت UTC)              |
 | `cancellation_event` | `asyncio.Event` (optional) | حدث لإلغاء العملية                    |
@@ -107,11 +107,11 @@ result = await account.positions_total()
 
 ## ⬆️ المخرجات — `PositionsTotalData`
 
-| Field             | Type    | Python Type | Description                                      |
+| الحقل             | النوع   | نوع Python | الوصف                                            |
 | ----------------- | ------- | ----------- | ------------------------------------------------ |
 | `total_positions` | `int32` | `int`       | العدد الإجمالي للمراكز المفتوحة حاليًا         |
 
-**Return value:** The method returns `PositionsTotalData` object with `total_positions` field accessible as attribute.
+**القيمة المُعادة:** تُعيد الطريقة كائنًا من النوع `PositionsTotalData`، ويمكن الوصول إلى الحقل `total_positions` كسمة فيه.
 
 **الوصول إلى العدد:**
 

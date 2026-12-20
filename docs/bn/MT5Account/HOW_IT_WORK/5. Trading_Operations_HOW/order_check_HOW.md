@@ -1,20 +1,20 @@
-## order_check — How it works
+## order_check — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level method `order_check()` to **verify trade request executability** before actually sending it to the server.
+এই উদাহরণে server-এ পাঠানোর আগে **trade request execute করা যাবে কি না যাচাই** করতে low-level method `order_check()` ব্যবহার দেখানো হয়েছে।
 
-The method is used at the *pre-trade validation* stage and answers a key question:
+trade পাঠানোর আগের *pre-trade validation* ধাপে method-টি এই প্রশ্নের উত্তর দেয়:
 
-> "Will the server accept such a trade right now under current conditions?"
+> "বর্তমান পরিস্থিতিতে server কি এই trade গ্রহণ করবে?"
 
-Important: `order_check()` **does not open a trade** and **does not change account state**. It is used exclusively for verification.
+মনে রাখুন: `order_check()` **trade খোলে না** বা **account state বদলায় না**; এটি শুধু যাচাইয়ের জন্য।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def order_check(
@@ -24,22 +24,22 @@ async def order_check(
 ) -> OrderCheckData
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous
-* accepts an almost complete trade request
-* performs server-side validation
-* does not create an order and does not reserve funds
+* method-টি asynchronous;
+* প্রায় সম্পূর্ণ trade request নেয়;
+* server side-এ validation করে;
+* order তৈরি বা fund reserve করে না।
 
 ---
 
-## 🧩 Code Example — Checking multiple volumes
+## 🧩 কোডের উদাহরণ — একাধিক volume পরীক্ষা
 
 ```python
 async def check_multiple_volumes():
     volumes = [0.01, 0.05, 0.10, 0.50, 1.00]
 
-    print("Checking volumes for EURUSD BUY:")
+    print("EURUSD BUY-এর volume পরীক্ষা:")
     print("-" * 60)
 
     for volume in volumes:
@@ -70,25 +70,25 @@ async def check_multiple_volumes():
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Iterating Through Potential Volumes
+### 1️⃣ সম্ভাব্য volume পরীক্ষা
 
 ```python
 volumes = [0.01, 0.05, 0.10, 0.50, 1.00]
 ```
 
-Here user code:
+এখানে user code:
 
-* defines possible position sizes
-* does not know in advance which are acceptable
-* uses `order_check()` as a verification tool
+* সম্ভাব্য position size নির্ধারণ করে;
+* কোনটি গ্রহণযোগ্য তা আগে থেকে জানে না;
+* যাচাইয়ের tool হিসেবে `order_check()` ব্যবহার করে।
 
 ---
 
-### 2️⃣ Forming Trade Request
+### 2️⃣ Trade request তৈরি
 
 ```python
 request.mql_trade_request.action = TRADE_ACTION_DEAL
@@ -97,86 +97,86 @@ request.mql_trade_request.volume = volume
 request.mql_trade_request.order_type = ORDER_TYPE_TF_BUY
 ```
 
-Important:
+মনে রাখুন:
 
-* the request structure matches a real order
-* all critically important parameters are set
-* this is a *planned*, not an actual trade
+* request structure বাস্তব order-এর মতো;
+* গুরুত্বপূর্ণ parameter-গুলো নির্দিষ্ট করা হয়;
+* এটি *পরিকল্পিত* trade, বাস্তব trade নয়।
 
 ---
 
-### 3️⃣ Server-Side Order Validation
+### 3️⃣ Server side-এ order যাচাই
 
 ```python
 result = await account.order_check(request)
 ```
 
-At this stage the server checks:
+এই ধাপে server পরীক্ষা করে:
 
-* parameter correctness
-* fund sufficiency
-* broker trading restrictions
-* current market conditions
-* execution possibility (filling, deviation)
+* parameter সঠিক কি না;
+* পর্যাপ্ত fund আছে কি না;
+* broker-এর trading restriction;
+* বর্তমান market condition;
+* execution সম্ভব কি না (filling, deviation)।
 
-No account state changes occur.
+account state বদলায় না।
 
 ---
 
-### 4️⃣ Analyzing Validation Result
+### 4️⃣ Validation result বিশ্লেষণ
 
 ```python
 result.mql_trade_check_result.returned_code
 ```
 
-Interpretation:
+এর অর্থ:
 
-* `0` — order can be executed
-* non-zero value — order will be rejected
+* `0` — order execute করা যাবে;
+* শূন্য নয় এমন value — order reject হবে।
 
-Additionally returned:
+এ ছাড়াও ফেরত আসে:
 
-* calculated margin
-* free margin after the trade
-* text comment explaining rejection reason
-
----
-
-### 5️⃣ Identifying Acceptable Volume Range
-
-By iterating through volumes, user code:
-
-* finds the maximum acceptable volume
-* sees where rejection begins
-* gets the exact reason for the limitation
-
-This is the final stage before actual trading.
+* হিসাব করা margin;
+* trade-এর পর free margin;
+* reject হওয়ার কারণ জানানো text comment।
 
 ---
 
-## The Role of Low-Level Method
+### 5️⃣ গ্রহণযোগ্য volume-এর সীমা নির্ধারণ
 
-Clear boundary of responsibility:
+বিভিন্ন volume পরীক্ষা করে user code:
 
-**`order_check()`**:
+* সর্বোচ্চ গ্রহণযোগ্য volume খুঁজে পায়;
+* কোন volume থেকে reject হচ্ছে তা দেখে;
+* সীমাবদ্ধতার নির্দিষ্ট কারণ পায়।
 
-* validates trade request on the server
-* returns technical validation result
-* does not make trading decisions
-
-**User code**:
-
-* forms trade parameters
-* iterates through volumes
-* interprets the result
-* decides whether to send the order
+বাস্তব trade করার আগে এটিই শেষ ধাপ।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-This example illustrates the last safe step before trading:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-> **check executability → analyze result → make decision**
+**`order_check()`-এর কাজ:**
 
-The `order_check()` method is designed for strict pre-trade validation and should be used **before `order_send()`**, especially when dynamically selecting volume and in automated trading.
+* server-এ trade request validate করা;
+* validation-এর technical result ফেরত দেওয়া;
+* trading-এর সিদ্ধান্ত না নেওয়া।
+
+**user code-এর কাজ:**
+
+* trade parameter তৈরি করা;
+* বিভিন্ন volume পরীক্ষা করা;
+* result-এর অর্থ বোঝা;
+* order পাঠানো হবে কি না ঠিক করা।
+
+---
+
+## সারসংক্ষেপ
+
+এই উদাহরণে trade করার আগে শেষ নিরাপদ ধাপ দেখানো হয়েছে:
+
+> **execute করা যাবে কি না যাচাই → result বিশ্লেষণ → সিদ্ধান্ত**
+
+`order_check()` কঠোর pre-trade validation-এর জন্য তৈরি। dynamicভাবে volume বাছাই এবং automated trading-এ এটি **`order_send()`-এর আগে** ব্যবহার করুন।

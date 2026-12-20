@@ -57,13 +57,13 @@ async def check_multiple_volumes():
 
         if result.mql_trade_check_result.returned_code == 0:
             print(
-                f"[مقبول] {volume:>6.2f} لوت - "
+                f"[مقبول] {volume:>6.2f} lots - "
                 f"الهامش: ${result.mql_trade_check_result.margin:>10,.2f}, "
                 f"الهامش الحر: ${result.mql_trade_check_result.free_margin:>10,.2f}"
             )
         else:
             print(
-                f"[مرفوض] {volume:>6.2f} لوت - "
+                f"[مرفوض] {volume:>6.2f} lots - "
                 f"{result.mql_trade_check_result.comment}"
             )
 ```

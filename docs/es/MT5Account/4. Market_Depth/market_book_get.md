@@ -4,10 +4,10 @@
 
 **Información de la API:**
 
-- **API de Python:** `MT5Account.market_book_get(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
+- **API de bajo nivel:** `MT5Account.market_book_get(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `MarketBookGet` (definido en `mt5-term-api-market-info.proto`)
-- **Enums en este método:** 1 enum con 4 constantes (1 de salida)
+- **Definición de Proto:** `MarketBookGet` (definido en `mt5-term-api-market-info.proto`)
+- **Enums utilizados por este método:** 1 enum con 4 constantes (1 de salida)
 
 ### RPC
 
@@ -17,7 +17,6 @@
 
 ```python
 from MetaRpcMT5 import MT5Account
-
 
 class MT5Account:
     # ...
@@ -51,7 +50,7 @@ MarketBookGetRequest {
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | `symbol` | `str` | Nombre del símbolo (por ejemplo, "EURUSD") |
-| `deadline` | `Optional[datetime]` | Plazo límite de la operación (opcional) |
+| `deadline` | `Optional[datetime]` | Límite de tiempo para la llamada gRPC (opcional) |
 | `cancellation_event` | `Optional[asyncio.Event]` | Evento para cancelar la solicitud (opcional) |
 
 ---
@@ -91,13 +90,10 @@ Se utiliza en `MrpcMqlBookInfo` para indicar el tipo de entrada del libro de ór
 | `BOOK_TYPE_BUY_MARKET` | 3 | Orden de compra al precio de mercado |
 
 **Uso:**
-
 ```python
 from MetaRpcMT5 import mt5_term_api_market_info_pb2 as market_pb2
 
-
 # Acceder a los valores del enum
-
 market_pb2.BOOK_TYPE_SELL        # = 0
 market_pb2.BOOK_TYPE_BUY         # = 1
 ```
@@ -129,7 +125,6 @@ Utilízalo para:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada, línea por línea y con ejemplos, consulta:
-
 **[MarketBookGet - Cómo funciona](../HOW_IT_WORK/4. Market_Depth(DOM)_HOW/market_book_get_HOW.md)**
 
 ---
@@ -153,7 +148,6 @@ Para obtener una explicación detallada, línea por línea y con ejemplos, consu
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def get_dom():
     account = MT5Account(
@@ -187,7 +181,6 @@ async def get_dom():
     finally:
         await account.channel.close()
 
-
 asyncio.run(get_dom())
 ```
 
@@ -196,7 +189,6 @@ asyncio.run(get_dom())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def analyze_spread():
     account = MT5Account(
@@ -218,7 +210,7 @@ async def analyze_spread():
         dom_data = await account.market_book_get(symbol)
 
         if not dom_data.mql_book_infos:
-            print(f"[ADVERTENCIA] No hay datos DOM disponibles para {symbol}")
+            print(f"[WARNING] No hay datos DOM disponibles para {symbol}")
             return
 
         # Separar las órdenes de compra y venta
@@ -232,14 +224,13 @@ async def analyze_spread():
             spread = best_ask.price - best_bid.price
             spread_pips = spread / 0.0001
 
-            print(f"[ANÁLISIS DEL SPREAD] {symbol}")
+            print(f"[SPREAD ANALYSIS] {symbol}")
             print(f"  Mejor Bid: {best_bid.price:.5f} (Volumen: {best_bid.volume_real:.2f})")
             print(f"  Mejor Ask: {best_ask.price:.5f} (Volumen: {best_ask.volume_real:.2f})")
             print(f"  Spread: {spread:.5f} ({spread_pips:.1f} pips)")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(analyze_spread())
 ```
@@ -249,7 +240,6 @@ asyncio.run(analyze_spread())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def calculate_liquidity():
     account = MT5Account(
@@ -274,7 +264,7 @@ async def calculate_liquidity():
         buy_volume = sum(e.volume_real for e in dom_data.mql_book_infos if e.type in [1, 3])
         total_volume = sell_volume + buy_volume
 
-        print(f"[LIQUIDEZ] {symbol}")
+        print(f"[LIQUIDITY] {symbol}")
         print(f"  Niveles DOM totales: {len(dom_data.mql_book_infos)}")
         print(f"  Volumen del lado COMPRA: {buy_volume:.2f} lotes")
         print(f"  Volumen del lado VENTA: {sell_volume:.2f} lotes")
@@ -286,15 +276,14 @@ async def calculate_liquidity():
             print(f"\n  COMPRA: {buy_percent:.1f}% | VENTA: {sell_percent:.1f}%")
 
             if buy_percent > 60:
-                print("  [SEÑAL] Fuerte liquidez del lado de COMPRA")
+                print("  [SIGNAL] Fuerte liquidez del lado de COMPRA")
             elif sell_percent > 60:
-                print("  [SEÑAL] Fuerte liquidez del lado de VENTA")
+                print("  [SIGNAL] Fuerte liquidez del lado de VENTA")
             else:
-                print("  [SEÑAL] Liquidez equilibrada")
+                print("  [SIGNAL] Liquidez equilibrada")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(calculate_liquidity())
 ```
@@ -304,7 +293,6 @@ asyncio.run(calculate_liquidity())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def find_key_levels():
     account = MT5Account(
@@ -327,7 +315,7 @@ async def find_key_levels():
         # Encontrar los 5 niveles con mayor volumen
         sorted_levels = sorted(dom_data.mql_book_infos, key=lambda x: x.volume_real, reverse=True)
 
-        print(f"[NIVELES CLAVE] {symbol} - Niveles con mayor volumen:\n")
+        print(f"[KEY LEVELS] {symbol} - Niveles con mayor volumen:\n")
         print(f"{'Posición':<6} {'Tipo':<10} {'Precio':<15} {'Volumen':<15}")
         print("-" * 50)
 
@@ -335,11 +323,10 @@ async def find_key_levels():
             entry_type = "VENTA" if entry.type in [0, 2] else "COMPRA"
             print(f"{i:<6} {entry_type:<10} {entry.price:<15.5f} {entry.volume_real:<15.2f}")
 
-        print("\n[NOTA] Las concentraciones de gran volumen pueden actuar como niveles de soporte o resistencia")
+        print("\n[NOTE] Las concentraciones de gran volumen pueden actuar como niveles de soporte o resistencia")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(find_key_levels())
 ```
@@ -349,7 +336,6 @@ asyncio.run(find_key_levels())
 ```python
 import asyncio
 from MetaRpcMT5 import MT5Account
-
 
 async def monitor_imbalance(duration: int = 30):
     """Supervisa el desequilibrio del DOM durante el período especificado"""
@@ -368,7 +354,7 @@ async def monitor_imbalance(duration: int = 30):
         symbol = "EURUSD"
 
         await account.market_book_add(symbol)
-        print(f"[SUPERVISIÓN] Desequilibrio del DOM de {symbol} durante {duration} segundos\n")
+        print(f"[MONITORING] Desequilibrio del DOM de {symbol} durante {duration} segundos\n")
 
         start_time = asyncio.get_event_loop().time()
 
@@ -391,20 +377,19 @@ async def monitor_imbalance(duration: int = 30):
                 print(f"\nDesequilibrio: {imbalance:+.2f}%")
 
                 if imbalance > 20:
-                    print("\n[SEÑAL] Fuerte presión compradora")
+                    print("\n[SIGNAL] Fuerte presión compradora")
                 elif imbalance < -20:
-                    print("\n[SEÑAL] Fuerte presión vendedora")
+                    print("\n[SIGNAL] Fuerte presión vendedora")
                 else:
-                    print("\n[SEÑAL] Mercado equilibrado")
+                    print("\n[SIGNAL] Mercado equilibrado")
 
             await asyncio.sleep(1)
 
         await account.market_book_release(symbol)
-        print(f"\n[DETENIDO] La supervisión ha finalizado")
+        print(f"\n[STOPPED] La supervisión ha finalizado")
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(monitor_imbalance(duration=30))
 ```
@@ -415,7 +400,6 @@ asyncio.run(monitor_imbalance(duration=30))
 import asyncio
 from MetaRpcMT5 import MT5Account
 from collections import defaultdict
-
 
 async def volume_at_price():
     account = MT5Account(
@@ -450,7 +434,7 @@ async def volume_at_price():
         # Ordenar por precio
         sorted_bins = sorted(volume_bins.items(), key=lambda x: x[0])
 
-        print(f"[VOLUMEN POR PRECIO] {symbol} (intervalos de {pip_range} pips)\n")
+        print(f"[VOLUME AT PRICE] {symbol} (intervalos de {pip_range} pips)\n")
         print(f"{'Rango de precios':<20} {'Volumen':<15} {'Barra':<30}")
         print("-" * 70)
 
@@ -463,7 +447,6 @@ async def volume_at_price():
 
     finally:
         await account.channel.close()
-
 
 asyncio.run(volume_at_price())
 ```

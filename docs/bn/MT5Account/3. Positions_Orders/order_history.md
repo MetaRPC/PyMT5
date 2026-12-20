@@ -1,49 +1,50 @@
-# Get Historical Orders
+# ঐতিহাসিক অর্ডারের তথ্য পাওয়া
 
-> **Request:** historical order data within a specified time range with pagination support.
+> **Request:** pagination সাপোর্টসহ নির্দিষ্ট সময়সীমার মধ্যে ঐতিহাসিক অর্ডারের ডেটা পাওয়া।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Low-level API:** `MT5Account.order_history(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
-* **gRPC service:** `mt5_term_api.AccountHelper`
-* **Proto definition:** `OrderHistory` (defined in `mt5-term-api-account-helper.proto`)
-* **Enums in this method:** 8 enums with 66 total constants (1 input, 7 output)
+- **নিম্ন-স্তরের API:** `MT5Account.order_history(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
+- **gRPC সার্ভিস:** `mt5_term_api.AccountHelper`
+- **Proto ডেফিনিশন:** `OrderHistory` (`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত)
+- **এই মেথডের enum:** 8টি enum এবং মোট 66টি constant (1টি ইনপুট, 7টি আউটপুট)
 
 ### RPC
 
-* **Service:** `mt5_term_api.AccountHelper`
-* **Method:** `OrderHistory(OrderHistoryRequest) -> OrderHistoryReply`
-* **Low-level client (generated):** `AccountHelperStub.OrderHistory(request, metadata, timeout)`
+- **সার্ভিস:** `mt5_term_api.AccountHelper`
+- **মেথড:** `OrderHistory(OrderHistoryRequest) -> OrderHistoryReply`
+- **নিম্ন-স্তরের ক্লায়েন্ট (জেনারেট করা):** `AccountHelperStub.OrderHistory(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Get historical orders and deals within a time range with sorting and pagination.
-* **Why you need it.** Analyze trading history, calculate statistics, audit orders.
-* **When to use.** Use this for order history. Use `positions_history()` for closed positions.
-
----
-
-## 🎯 Purpose
-
-Use it to retrieve historical trading data:
-
-* Get past orders and deals within date range
-* Analyze trading performance
-* Calculate profit/loss statistics
-* Audit trading activity
-* Export trading history
-* Pagination support for large datasets
+- **এটি কী।** sorting এবং pagination সহ নির্দিষ্ট সময়সীমার মধ্যে ঐতিহাসিক অর্ডার ও ডিলের তথ্য পাওয়া।
+- **কেন এটি প্রয়োজন।** ট্রেডিং ইতিহাস বিশ্লেষণ, পরিসংখ্যান গণনা এবং অর্ডার audit করার জন্য।
+- **কখন ব্যবহার করবেন।** অর্ডারের ইতিহাসের জন্য এটি ব্যবহার করুন। বন্ধ হওয়া পজিশনের জন্য `positions_history()` ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**-> [order_history - How it works](../HOW_IT_WORK/3. Position_Orders_Information_HOW/order_history_HOW.md)**
+ঐতিহাসিক ট্রেডিং ডেটা পাওয়ার জন্য এটি ব্যবহার করুন:
+
+- নির্দিষ্ট তারিখের সীমার মধ্যে অতীতের অর্ডার ও ডিল পাওয়া
+- ট্রেডিং পারফরম্যান্স বিশ্লেষণ করা
+- লাভ/ক্ষতির পরিসংখ্যান গণনা করা
+- ট্রেডিং কার্যক্রম audit করা
+- ট্রেডিং ইতিহাস export করা
+- বড় dataset-এর জন্য pagination সাপোর্ট
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**-> [order_history - এটি কীভাবে কাজ করে](../HOW_IT_WORK/3. Position_Orders_Information_HOW/order_history_HOW.md)**
+
+---
+
+## মেথড সিগনেচার
 
 ```python
 async def order_history(
@@ -58,7 +59,7 @@ async def order_history(
 ) -> account_helper_pb2.OrdersHistoryData
 ```
 
-**Request message:**
+**Request মেসেজ:**
 
 ```protobuf
 message OrderHistoryRequest {
@@ -70,7 +71,7 @@ message OrderHistoryRequest {
 }
 ```
 
-**Reply message:**
+**Reply মেসেজ:**
 
 ```protobuf
 message OrderHistoryReply {
@@ -90,25 +91,25 @@ message OrdersHistoryData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter       | Type                                 | Description                                          |
-| --------------- | ------------------------------------ | ---------------------------------------------------- |
-| `from_dt`       | `datetime` (required)                | Start time for history query (server time)           |
-| `to_dt`         | `datetime` (required)                | End time for history query (server time)             |
-| `sort_mode`     | `BMT5_ENUM_ORDER_HISTORY_SORT_TYPE` (enum) | Sort mode (by time or ticket ID)           |
-| `page_number`   | `int` (optional)                     | Page number for pagination (default 0)               |
-| `items_per_page`| `int` (optional)                     | Items per page (default 0 = all)                     |
-| `deadline`      | `datetime` (optional)                | Deadline for the gRPC call (UTC datetime)            |
-| `cancellation_event` | `asyncio.Event` (optional)      | Event to cancel the operation                        |
+| প্যারামিটার          | টাইপ                                       | বিবরণ                                         |
+| -------------------- | ------------------------------------------ | --------------------------------------------- |
+| `from_dt`            | `datetime` (আবশ্যক)                        | ইতিহাস query করার শুরুর সময় (সার্ভারের সময়) |
+| `to_dt`              | `datetime` (আবশ্যক)                        | ইতিহাস query করার শেষ সময় (সার্ভারের সময়)   |
+| `sort_mode`          | `BMT5_ENUM_ORDER_HISTORY_SORT_TYPE` (enum) | সাজানোর মোড (সময় অথবা Ticket ID অনুযায়ী)    |
+| `page_number`        | `int` (ঐচ্ছিক)                             | pagination-এর জন্য পেজ নম্বর (ডিফল্ট 0)       |
+| `items_per_page`     | `int` (ঐচ্ছিক)                             | প্রতি পেজে আইটেমের সংখ্যা (ডিফল্ট 0 = সব)     |
+| `deadline`           | `datetime` (ঐচ্ছিক)                        | gRPC কলের সময়সীমা (UTC datetime)             |
+| `cancellation_event` | `asyncio.Event` (ঐচ্ছিক)                   | অপারেশন বাতিল করার জন্য ইভেন্ট                |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 from datetime import datetime, timedelta, timezone
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as account_helper_pb2
 
-# Get last 7 days history
+# গত 7 দিনের ইতিহাস পান
 to_dt = datetime.now(timezone.utc)
 from_dt = to_dt - timedelta(days=7)
 
@@ -123,93 +124,93 @@ data = await account.order_history(
 
 ---
 
-## ⬆️ Output - `OrdersHistoryData`
+## ⬆️ আউটপুট - `OrdersHistoryData`
 
-| Field           | Type                    | Python Type           | Description                              |
-| --------------- | ----------------------- | --------------------- | ---------------------------------------- |
-| `arrayTotal`    | `int32`                 | `int`                 | Total number of records (all pages)      |
-| `pageNumber`    | `int32`                 | `int`                 | Current page number                      |
-| `itemsPerPage`  | `int32`                 | `int`                 | Items per page                           |
-| `history_data`  | `repeated HistoryData`  | `list[HistoryData]`   | List of historical order/deal records    |
-| `next_page_token` | `string`              | `str`                 | Cursor for the next page (empty if last) |
+| ফিল্ড             | টাইপ                   | Python টাইপ         | বিবরণ                                        |
+| ----------------- | ---------------------- | ------------------- | -------------------------------------------- |
+| `arrayTotal`      | `int32`                | `int`               | রেকর্ডের মোট সংখ্যা (সব পেজ)                 |
+| `pageNumber`      | `int32`                | `int`               | বর্তমান পেজ নম্বর                            |
+| `itemsPerPage`    | `int32`                | `int`               | প্রতি পেজে আইটেমের সংখ্যা                    |
+| `history_data`    | `repeated HistoryData` | `list[HistoryData]` | ঐতিহাসিক অর্ডার/ডিলের রেকর্ডের তালিকা        |
+| `next_page_token` | `string`               | `str`               | পরবর্তী পেজের জন্য cursor (শেষ পেজ হলে খালি) |
 
-**Each HistoryData contains:**
+**প্রতিটি HistoryData-তে রয়েছে:**
 
-| Field           | Type               | Description                                          |
-| --------------- | ------------------ | ---------------------------------------------------- |
-| `index`         | `uint32`           | Index in the result set                              |
-| `history_order` | `OrderHistoryData` | Order details (if applicable)                        |
-| `history_deal`  | `DealHistoryData`  | Deal details (if applicable)                         |
+| ফিল্ড           | টাইপ               | বিবরণ                                  |
+| --------------- | ------------------ | -------------------------------------- |
+| `index`         | `uint32`           | ফলাফলের set-এ index                    |
+| `history_order` | `OrderHistoryData` | অর্ডারের বিস্তারিত তথ্য (প্রযোজ্য হলে) |
+| `history_deal`  | `DealHistoryData`  | ডিলের বিস্তারিত তথ্য (প্রযোজ্য হলে)    |
 
-**OrderHistoryData fields:**
+**OrderHistoryData-এর ফিল্ডসমূহ:**
 
-- `ticket` (uint64) - Order ticket number
-- `setup_time` (Timestamp) - Order setup time
-- `done_time` (Timestamp) - Order execution time
-- `state` (BMT5_ENUM_ORDER_STATE) - Order state
-- `price_current` (double) - Current price
-- `price_open` (double) - Order open price
-- `stop_limit` (double) - Stop limit price
-- `stop_loss` (double) - Stop loss level
-- `take_profit` (double) - Take profit level
-- `volume_current` (double) - Current volume
-- `volume_initial` (double) - Initial volume
-- `magic_number` (int64) - Expert Advisor ID
-- `type` (BMT5_ENUM_ORDER_TYPE) - Order type
-- `time_expiration` (Timestamp) - Order expiration time
-- `type_filling` (BMT5_ENUM_ORDER_TYPE_FILLING) - Filling type
-- `type_time` (BMT5_ENUM_ORDER_TYPE_TIME) - Order lifetime
-- `position_id` (uint64) - Position ticket
-- `symbol` (string) - Symbol name
+- `ticket` (uint64) - অর্ডারের Ticket নম্বর
+- `setup_time` (Timestamp) - অর্ডার স্থাপনের সময়
+- `done_time` (Timestamp) - অর্ডার execute করার সময়
+- `state` (BMT5_ENUM_ORDER_STATE) - অর্ডারের state
+- `price_current` (double) - বর্তমান মূল্য
+- `price_open` (double) - অর্ডারের ওপেন মূল্য
+- `stop_limit` (double) - STOP LIMIT মূল্য
+- `stop_loss` (double) - Stop Loss লেভেল
+- `take_profit` (double) - Take Profit লেভেল
+- `volume_current` (double) - বর্তমান ভলিউম
+- `volume_initial` (double) - প্রাথমিক ভলিউম
+- `magic_number` (int64) - Expert Advisor-এর ID
+- `type` (BMT5_ENUM_ORDER_TYPE) - অর্ডারের ধরন
+- `time_expiration` (Timestamp) - অর্ডারের মেয়াদ শেষ হওয়ার সময়
+- `type_filling` (BMT5_ENUM_ORDER_TYPE_FILLING) - অর্ডার পূরণের ধরন
+- `type_time` (BMT5_ENUM_ORDER_TYPE_TIME) - অর্ডারের বৈধতার সময়কাল
+- `position_id` (uint64) - পজিশনের Ticket
+- `symbol` (string) - সিম্বলের নাম
 - `external_id` (string) - External ID
-- `comment` (string) - Order comment
-- `account_login` (int64) - Account login
-- `setup_time_utc` (Timestamp) - Order setup time (UTC)
-- `done_time_utc` (Timestamp) - Order execution time (UTC)
-- `time_expiration_utc` (Timestamp) - Order expiration time (UTC)
+- `comment` (string) - অর্ডারের মন্তব্য
+- `account_login` (int64) - অ্যাকাউন্টের লগইন
+- `setup_time_utc` (Timestamp) - অর্ডার স্থাপনের সময় (UTC)
+- `done_time_utc` (Timestamp) - অর্ডার execute করার সময় (UTC)
+- `time_expiration_utc` (Timestamp) - অর্ডারের মেয়াদ শেষ হওয়ার সময় (UTC)
 
-**DealHistoryData fields:**
+**DealHistoryData-এর ফিল্ডসমূহ:**
 
-- `ticket` (uint64) - Deal ticket number
-- `profit` (double) - Deal profit
-- `commission` (double) - Commission
-- `fee` (double) - Additional fee
-- `price` (double) - Deal price
-- `stop_loss` (double) - Stop loss level at deal time
-- `take_profit` (double) - Take profit level at deal time
+- `ticket` (uint64) - ডিলের Ticket নম্বর
+- `profit` (double) - ডিলের লাভ
+- `commission` (double) - কমিশন
+- `fee` (double) - অতিরিক্ত ফি
+- `price` (double) - ডিলের মূল্য
+- `stop_loss` (double) - ডিলের সময় Stop Loss লেভেল
+- `take_profit` (double) - ডিলের সময় Take Profit লেভেল
 - `swap` (double) - Swap
-- `volume` (double) - Deal volume
-- `entry_type` (BMT5_ENUM_DEAL_ENTRY_TYPE) - Entry type
-- `time` (Timestamp) - Deal time
-- `type` (BMT5_ENUM_DEAL_TYPE) - Deal type
-- `reason` (BMT5_ENUM_DEAL_REASON) - Deal reason
-- `position_id` (uint64) - Position ID
-- `comment` (string) - Deal comment
-- `symbol` (string) - Symbol name
+- `volume` (double) - ডিলের ভলিউম
+- `entry_type` (BMT5_ENUM_DEAL_ENTRY_TYPE) - Entry-এর ধরন
+- `time` (Timestamp) - ডিলের সময়
+- `type` (BMT5_ENUM_DEAL_TYPE) - ডিলের ধরন
+- `reason` (BMT5_ENUM_DEAL_REASON) - ডিলের কারণ
+- `position_id` (uint64) - পজিশনের ID
+- `comment` (string) - ডিলের মন্তব্য
+- `symbol` (string) - সিম্বলের নাম
 - `external_id` (string) - External ID
-- `account_login` (int64) - Account login
-- `time_utc` (Timestamp) - Deal time (UTC)
-- `order` (uint64) - Order ticket that generated the deal
-- `magic` (int64) - Expert Advisor magic number
+- `account_login` (int64) - অ্যাকাউন্টের লগইন
+- `time_utc` (Timestamp) - ডিলের সময় (UTC)
+- `order` (uint64) - যে অর্ডার থেকে ডিলটি তৈরি হয়েছে, তার Ticket
+- `magic` (int64) - Expert Advisor-এর magic number
 
 ---
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum (proto থেকে)
 
 ### `BMT5_ENUM_ORDER_HISTORY_SORT_TYPE`
 
-Defined in `mt5-term-api-account-helper.proto`.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত।
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `BMT5_SORT_BY_OPEN_TIME_ASC` | 0 | Sort by open time ascending |
-| `BMT5_SORT_BY_OPEN_TIME_DESC` | 1 | Sort by open time descending |
-| `BMT5_SORT_BY_CLOSE_TIME_ASC` | 2 | Sort by close time ascending |
-| `BMT5_SORT_BY_CLOSE_TIME_DESC` | 3 | Sort by close time descending |
-| `BMT5_SORT_BY_ORDER_TICKET_ID_ASC` | 4 | Sort by ticket ID ascending |
-| `BMT5_SORT_BY_ORDER_TICKET_ID_DESC` | 5 | Sort by ticket ID descending |
+| Constant                            | মান | বিবরণ                                        |
+| ----------------------------------- | --- | -------------------------------------------- |
+| `BMT5_SORT_BY_OPEN_TIME_ASC`        | 0   | খোলার সময় অনুযায়ী ঊর্ধ্বক্রমে সাজানো       |
+| `BMT5_SORT_BY_OPEN_TIME_DESC`       | 1   | খোলার সময় অনুযায়ী নিম্নক্রমে সাজানো        |
+| `BMT5_SORT_BY_CLOSE_TIME_ASC`       | 2   | বন্ধ হওয়ার সময় অনুযায়ী ঊর্ধ্বক্রমে সাজানো |
+| `BMT5_SORT_BY_CLOSE_TIME_DESC`      | 3   | বন্ধ হওয়ার সময় অনুযায়ী নিম্নক্রমে সাজানো  |
+| `BMT5_SORT_BY_ORDER_TICKET_ID_ASC`  | 4   | Ticket ID অনুযায়ী ঊর্ধ্বক্রমে সাজানো        |
+| `BMT5_SORT_BY_ORDER_TICKET_ID_DESC` | 5   | Ticket ID অনুযায়ী নিম্নক্রমে সাজানো         |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
@@ -223,212 +224,212 @@ data = await account.order_history(
 
 ### `BMT5_ENUM_ORDER_STATE`
 
-Defined in `mt5-term-api-account-helper.proto`. Used in `OrderHistoryData` to indicate order state.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত। অর্ডারের state নির্দেশ করতে `OrderHistoryData`-তে ব্যবহৃত হয়।
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `BMT5_ORDER_STATE_STARTED` | 0 | Order checked, but not yet accepted by broker |
-| `BMT5_ORDER_STATE_PLACED` | 1 | Order accepted |
-| `BMT5_ORDER_STATE_CANCELED` | 2 | Order canceled by client |
-| `BMT5_ORDER_STATE_PARTIAL` | 3 | Order partially executed |
-| `BMT5_ORDER_STATE_FILLED` | 4 | Order fully executed |
-| `BMT5_ORDER_STATE_REJECTED` | 5 | Order rejected |
-| `BMT5_ORDER_STATE_EXPIRED` | 6 | Order expired |
-| `BMT5_ORDER_STATE_REQUEST_ADD` | 7 | Order is being registered (placing to trading system) |
-| `BMT5_ORDER_STATE_REQUEST_MODIFY` | 8 | Order is being modified (changing its parameters) |
-| `BMT5_ORDER_STATE_REQUEST_CANCEL` | 9 | Order is being deleted (deleting from trading system) |
+| Constant                          | মান | বিবরণ                                                         |
+| --------------------------------- | --- | ------------------------------------------------------------- |
+| `BMT5_ORDER_STATE_STARTED`        | 0   | অর্ডার যাচাই করা হয়েছে, কিন্তু ব্রোকার এখনও গ্রহণ করেনি      |
+| `BMT5_ORDER_STATE_PLACED`         | 1   | অর্ডার গ্রহণ করা হয়েছে                                       |
+| `BMT5_ORDER_STATE_CANCELED`       | 2   | ক্লায়েন্ট অর্ডার বাতিল করেছেন                                |
+| `BMT5_ORDER_STATE_PARTIAL`        | 3   | অর্ডার আংশিকভাবে execute করা হয়েছে                           |
+| `BMT5_ORDER_STATE_FILLED`         | 4   | অর্ডার সম্পূর্ণভাবে execute করা হয়েছে                        |
+| `BMT5_ORDER_STATE_REJECTED`       | 5   | অর্ডার প্রত্যাখ্যান করা হয়েছে                                |
+| `BMT5_ORDER_STATE_EXPIRED`        | 6   | অর্ডারের মেয়াদ শেষ হয়েছে                                    |
+| `BMT5_ORDER_STATE_REQUEST_ADD`    | 7   | অর্ডার নিবন্ধন করা হচ্ছে (ট্রেডিং সিস্টেমে স্থাপন করা হচ্ছে)  |
+| `BMT5_ORDER_STATE_REQUEST_MODIFY` | 8   | অর্ডার পরিবর্তন করা হচ্ছে (এর প্যারামিটার পরিবর্তন করা হচ্ছে) |
+| `BMT5_ORDER_STATE_REQUEST_CANCEL` | 9   | অর্ডার মুছে ফেলা হচ্ছে (ট্রেডিং সিস্টেম থেকে মুছে ফেলা হচ্ছে) |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
-# Check order state in history
+# ইতিহাসে অর্ডারের state পরীক্ষা করুন
 for item in data.history_data:
     if item.history_order.state == pb2.BMT5_ORDER_STATE_FILLED:
-        print(f"Order {item.history_order.ticket} was filled")
+        print(f"অর্ডার {item.history_order.ticket} সম্পূর্ণভাবে execute করা হয়েছে")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE`
 
-Defined in `mt5-term-api-account-helper.proto`. Used in `OrderHistoryData` to indicate order type.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত। অর্ডারের ধরন নির্দেশ করতে `OrderHistoryData`-তে ব্যবহৃত হয়।
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `BMT5_ORDER_TYPE_BUY` | 0 | Market Buy order |
-| `BMT5_ORDER_TYPE_SELL` | 1 | Market Sell order |
-| `BMT5_ORDER_TYPE_BUY_LIMIT` | 2 | Buy Limit pending order |
-| `BMT5_ORDER_TYPE_SELL_LIMIT` | 3 | Sell Limit pending order |
-| `BMT5_ORDER_TYPE_BUY_STOP` | 4 | Buy Stop pending order |
-| `BMT5_ORDER_TYPE_SELL_STOP` | 5 | Sell Stop pending order |
-| `BMT5_ORDER_TYPE_BUY_STOP_LIMIT` | 6 | Buy Stop Limit pending order |
-| `BMT5_ORDER_TYPE_SELL_STOP_LIMIT` | 7 | Sell Stop Limit pending order |
-| `BMT5_ORDER_TYPE_CLOSE_BY` | 8 | Close by opposite position |
+| Constant                          | মান | বিবরণ                           |
+| --------------------------------- | --- | ------------------------------- |
+| `BMT5_ORDER_TYPE_BUY`             | 0   | MARKET BUY অর্ডার               |
+| `BMT5_ORDER_TYPE_SELL`            | 1   | MARKET SELL অর্ডার              |
+| `BMT5_ORDER_TYPE_BUY_LIMIT`       | 2   | BUY LIMIT পেন্ডিং অর্ডার        |
+| `BMT5_ORDER_TYPE_SELL_LIMIT`      | 3   | SELL LIMIT পেন্ডিং অর্ডার       |
+| `BMT5_ORDER_TYPE_BUY_STOP`        | 4   | BUY STOP পেন্ডিং অর্ডার         |
+| `BMT5_ORDER_TYPE_SELL_STOP`       | 5   | SELL STOP পেন্ডিং অর্ডার        |
+| `BMT5_ORDER_TYPE_BUY_STOP_LIMIT`  | 6   | BUY STOP LIMIT পেন্ডিং অর্ডার   |
+| `BMT5_ORDER_TYPE_SELL_STOP_LIMIT` | 7   | SELL STOP LIMIT পেন্ডিং অর্ডার  |
+| `BMT5_ORDER_TYPE_CLOSE_BY`        | 8   | বিপরীত পজিশনের মাধ্যমে বন্ধ করা |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
-# Filter buy orders
+# BUY অর্ডার ফিল্টার করুন
 for item in data.history_data:
     if item.history_order.type == pb2.BMT5_ORDER_TYPE_BUY:
-        print(f"Buy order: {item.history_order.ticket}")
+        print(f"BUY অর্ডার: {item.history_order.ticket}")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE_FILLING`
 
-Defined in `mt5-term-api-account-helper.proto`. Used in `OrderHistoryData` to indicate order filling type.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত। অর্ডার পূরণের ধরন নির্দেশ করতে `OrderHistoryData`-তে ব্যবহৃত হয়।
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `BMT5_ORDER_FILLING_FOK` | 0 | Fill or Kill |
-| `BMT5_ORDER_FILLING_IOC` | 1 | Immediate or Cancel |
-| `BMT5_ORDER_FILLING_RETURN` | 2 | Return |
-| `BMT5_ORDER_FILLING_BOC` | 3 | Book or Cancel |
+| Constant                    | মান | বিবরণ               |
+| --------------------------- | --- | ------------------- |
+| `BMT5_ORDER_FILLING_FOK`    | 0   | Fill or Kill        |
+| `BMT5_ORDER_FILLING_IOC`    | 1   | Immediate or Cancel |
+| `BMT5_ORDER_FILLING_RETURN` | 2   | Return              |
+| `BMT5_ORDER_FILLING_BOC`    | 3   | Book or Cancel      |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
-# Check filling type
+# অর্ডার পূরণের ধরন পরীক্ষা করুন
 for item in data.history_data:
     if item.history_order.type_filling == pb2.BMT5_ORDER_FILLING_FOK:
-        print(f"FOK order: {item.history_order.ticket}")
+        print(f"FOK অর্ডার: {item.history_order.ticket}")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE_TIME`
 
-Defined in `mt5-term-api-account-helper.proto`. Used in `OrderHistoryData` to indicate order lifetime.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত। অর্ডারের বৈধতার সময়কাল নির্দেশ করতে `OrderHistoryData`-তে ব্যবহৃত হয়।
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `BMT5_ORDER_TIME_GTC` | 0 | Good till cancel |
-| `BMT5_ORDER_TIME_DAY` | 1 | Good till current trade day |
-| `BMT5_ORDER_TIME_SPECIFIED` | 2 | Good till specified date |
-| `BMT5_ORDER_TIME_SPECIFIED_DAY` | 3 | Good till specified day |
+| Constant                        | মান | বিবরণ                                 |
+| ------------------------------- | --- | ------------------------------------- |
+| `BMT5_ORDER_TIME_GTC`           | 0   | বাতিল না করা পর্যন্ত বৈধ              |
+| `BMT5_ORDER_TIME_DAY`           | 1   | বর্তমান ট্রেডিং দিনের শেষ পর্যন্ত বৈধ |
+| `BMT5_ORDER_TIME_SPECIFIED`     | 2   | নির্দিষ্ট তারিখ পর্যন্ত বৈধ           |
+| `BMT5_ORDER_TIME_SPECIFIED_DAY` | 3   | নির্দিষ্ট দিন পর্যন্ত বৈধ             |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
-# Check time type
+# সময়ের ধরন পরীক্ষা করুন
 for item in data.history_data:
     if item.history_order.type_time == pb2.BMT5_ORDER_TIME_GTC:
-        print(f"GTC order: {item.history_order.ticket}")
+        print(f"GTC অর্ডার: {item.history_order.ticket}")
 ```
 
 ### `BMT5_ENUM_DEAL_ENTRY_TYPE`
 
-Defined in `mt5-term-api-account-helper.proto`. Used in `DealHistoryData` to indicate deal entry type.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত। ডিলের entry-এর ধরন নির্দেশ করতে `DealHistoryData`-তে ব্যবহৃত হয়।
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `BMT5_DEAL_ENTRY_IN` | 0 | Entry in |
-| `BMT5_DEAL_ENTRY_OUT` | 1 | Entry out |
-| `BMT5_DEAL_ENTRY_INOUT` | 2 | Reverse |
-| `BMT5_DEAL_ENTRY_OUT_BY` | 3 | Close by |
+| Constant                 | মান | বিবরণ                |
+| ------------------------ | --- | -------------------- |
+| `BMT5_DEAL_ENTRY_IN`     | 0   | পজিশনে প্রবেশ        |
+| `BMT5_DEAL_ENTRY_OUT`    | 1   | পজিশন থেকে বের হওয়া |
+| `BMT5_DEAL_ENTRY_INOUT`  | 2   | পজিশনের দিক পরিবর্তন |
+| `BMT5_DEAL_ENTRY_OUT_BY` | 3   | Close by             |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
-# Check deal entry type
+# ডিলের entry-এর ধরন পরীক্ষা করুন
 for item in data.history_data:
     if item.history_deal.entry_type == pb2.BMT5_DEAL_ENTRY_IN:
-        print(f"Entry in deal: {item.history_deal.ticket}")
+        print(f"পজিশনে প্রবেশের ডিল: {item.history_deal.ticket}")
 ```
 
 ### `BMT5_ENUM_DEAL_TYPE`
 
-Defined in `mt5-term-api-account-helper.proto`. Used in `DealHistoryData` to indicate deal type.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত। ডিলের ধরন নির্দেশ করতে `DealHistoryData`-তে ব্যবহৃত হয়।
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `BMT5_DEAL_TYPE_BUY` | 0 | Buy |
-| `BMT5_DEAL_TYPE_SELL` | 1 | Sell |
-| `BMT5_DEAL_TYPE_BALANCE` | 2 | Balance |
-| `BMT5_DEAL_TYPE_CREDIT` | 3 | Credit |
-| `BMT5_DEAL_TYPE_CHARGE` | 4 | Additional charge |
-| `BMT5_DEAL_TYPE_CORRECTION` | 5 | Correction |
-| `BMT5_DEAL_TYPE_BONUS` | 6 | Bonus |
-| `BMT5_DEAL_TYPE_COMMISSION` | 7 | Additional commission |
-| `BMT5_DEAL_TYPE_COMMISSION_DAILY` | 8 | Daily commission |
-| `BMT5_DEAL_TYPE_COMMISSION_MONTHLY` | 9 | Monthly commission |
-| `BMT5_DEAL_TYPE_COMMISSION_AGENT_DAILY` | 10 | Daily agent commission |
-| `BMT5_DEAL_TYPE_COMMISSION_AGENT_MONTHLY` | 11 | Monthly agent commission |
-| `BMT5_DEAL_TYPE_INTEREST` | 12 | Interest rate |
-| `BMT5_DEAL_TYPE_BUY_CANCELED` | 13 | Canceled buy deal |
-| `BMT5_DEAL_TYPE_SELL_CANCELED` | 14 | Canceled sell deal |
-| `BMT5_DEAL_DIVIDEND` | 15 | Dividend |
-| `BMT5_DEAL_DIVIDEND_FRANKED` | 16 | Franked dividend |
-| `BMT5_DEAL_TAX` | 17 | Tax |
+| Constant                                  | মান | বিবরণ                |
+| ----------------------------------------- | --- | -------------------- |
+| `BMT5_DEAL_TYPE_BUY`                      | 0   | BUY                  |
+| `BMT5_DEAL_TYPE_SELL`                     | 1   | SELL                 |
+| `BMT5_DEAL_TYPE_BALANCE`                  | 2   | ব্যালেন্স            |
+| `BMT5_DEAL_TYPE_CREDIT`                   | 3   | ক্রেডিট              |
+| `BMT5_DEAL_TYPE_CHARGE`                   | 4   | অতিরিক্ত চার্জ       |
+| `BMT5_DEAL_TYPE_CORRECTION`               | 5   | সংশোধন               |
+| `BMT5_DEAL_TYPE_BONUS`                    | 6   | বোনাস                |
+| `BMT5_DEAL_TYPE_COMMISSION`               | 7   | অতিরিক্ত কমিশন       |
+| `BMT5_DEAL_TYPE_COMMISSION_DAILY`         | 8   | দৈনিক কমিশন          |
+| `BMT5_DEAL_TYPE_COMMISSION_MONTHLY`       | 9   | মাসিক কমিশন          |
+| `BMT5_DEAL_TYPE_COMMISSION_AGENT_DAILY`   | 10  | এজেন্টের দৈনিক কমিশন |
+| `BMT5_DEAL_TYPE_COMMISSION_AGENT_MONTHLY` | 11  | এজেন্টের মাসিক কমিশন |
+| `BMT5_DEAL_TYPE_INTEREST`                 | 12  | সুদের হার            |
+| `BMT5_DEAL_TYPE_BUY_CANCELED`             | 13  | বাতিল হওয়া BUY ডিল  |
+| `BMT5_DEAL_TYPE_SELL_CANCELED`            | 14  | বাতিল হওয়া SELL ডিল |
+| `BMT5_DEAL_DIVIDEND`                      | 15  | লভ্যাংশ              |
+| `BMT5_DEAL_DIVIDEND_FRANKED`              | 16  | Franked dividend     |
+| `BMT5_DEAL_TAX`                           | 17  | কর                   |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
-# Filter buy/sell deals
+# BUY/SELL ডিল ফিল্টার করুন
 for item in data.history_data:
     if item.history_deal.type == pb2.BMT5_DEAL_TYPE_BUY:
-        print(f"Buy deal: {item.history_deal.ticket}")
+        print(f"BUY ডিল: {item.history_deal.ticket}")
     elif item.history_deal.type == pb2.BMT5_DEAL_TYPE_BALANCE:
-        print(f"Balance operation: {item.history_deal.ticket}")
+        print(f"ব্যালেন্স অপারেশন: {item.history_deal.ticket}")
 ```
 
 ### `BMT5_ENUM_DEAL_REASON`
 
-Defined in `mt5-term-api-account-helper.proto`. Used in `DealHistoryData` to indicate deal reason.
+`mt5-term-api-account-helper.proto`-এ সংজ্ঞায়িত। ডিলের কারণ নির্দেশ করতে `DealHistoryData`-তে ব্যবহৃত হয়।
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `BMT5_DEAL_REASON_CLIENT` | 0 | Deal placed manually |
-| `BMT5_DEAL_REASON_MOBILE` | 1 | Deal placed from mobile |
-| `BMT5_DEAL_REASON_WEB` | 2 | Deal placed from web |
-| `BMT5_DEAL_REASON_EXPERT` | 3 | Deal placed by expert |
-| `BMT5_DEAL_REASON_SL` | 4 | Deal placed due to Stop Loss |
-| `BMT5_DEAL_REASON_TP` | 5 | Deal placed due to Take Profit |
-| `BMT5_DEAL_REASON_SO` | 6 | Deal placed due to Stop Out |
-| `BMT5_DEAL_REASON_ROLLOVER` | 7 | Deal due to rollover |
-| `BMT5_DEAL_REASON_VMARGIN` | 8 | Deal due to variation margin |
-| `BMT5_DEAL_REASON_SPLIT` | 9 | Deal due to split |
-| `BMT5_DEAL_REASON_CORPORATE_ACTION` | 10 | Deal due to corporate action |
+| Constant                            | মান | বিবরণ                                           |
+| ----------------------------------- | --- | ----------------------------------------------- |
+| `BMT5_DEAL_REASON_CLIENT`           | 0   | ম্যানুয়ালি ডিল স্থাপন করা হয়েছে               |
+| `BMT5_DEAL_REASON_MOBILE`           | 1   | মোবাইল থেকে ডিল স্থাপন করা হয়েছে               |
+| `BMT5_DEAL_REASON_WEB`              | 2   | ওয়েব থেকে ডিল স্থাপন করা হয়েছে                |
+| `BMT5_DEAL_REASON_EXPERT`           | 3   | Expert Advisor-এর মাধ্যমে ডিল স্থাপন করা হয়েছে |
+| `BMT5_DEAL_REASON_SL`               | 4   | Stop Loss-এর কারণে ডিল স্থাপন করা হয়েছে        |
+| `BMT5_DEAL_REASON_TP`               | 5   | Take Profit-এর কারণে ডিল স্থাপন করা হয়েছে      |
+| `BMT5_DEAL_REASON_SO`               | 6   | Stop Out-এর কারণে ডিল স্থাপন করা হয়েছে         |
+| `BMT5_DEAL_REASON_ROLLOVER`         | 7   | Rollover-এর কারণে ডিল                           |
+| `BMT5_DEAL_REASON_VMARGIN`          | 8   | Variation margin-এর কারণে ডিল                   |
+| `BMT5_DEAL_REASON_SPLIT`            | 9   | Split-এর কারণে ডিল                              |
+| `BMT5_DEAL_REASON_CORPORATE_ACTION` | 10  | Corporate action-এর কারণে ডিল                   |
 
-**Usage:**
+**ব্যবহার:**
 
 ```python
 import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 
-# Check deal reason
+# ডিলের কারণ পরীক্ষা করুন
 for item in data.history_data:
     if item.history_deal.reason == pb2.BMT5_DEAL_REASON_SL:
-        print(f"Stop Loss deal: {item.history_deal.ticket}")
+        print(f"Stop Loss ডিল: {item.history_deal.ticket}")
     elif item.history_deal.reason == pb2.BMT5_DEAL_REASON_EXPERT:
-        print(f"EA deal: {item.history_deal.ticket}")
+        print(f"EA ডিল: {item.history_deal.ticket}")
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Server time:** The `from_dt` and `to_dt` parameters use server time, not UTC.
-* **Pagination:** Use `page_number` and `items_per_page` for large datasets. Set `items_per_page=0` to get all results.
-* **Total count:** The `arrayTotal` field shows total records across all pages.
-* **Automatic reconnection:** Built-in protection against transient gRPC errors.
-* **Connection required:** Call `connect_by_host_port()` or `connect_by_server_name()` first.
-* **Thread safety:** Safe to call concurrently from multiple asyncio tasks.
-* **UUID handling:** The terminal instance UUID is auto-generated by the server if not provided. 
-  For explicit control (e.g., in streaming scenarios), pass `id_=uuid4()` to constructor.
-  
+- **সার্ভারের সময়:** `from_dt` এবং `to_dt` প্যারামিটার সার্ভারের সময় ব্যবহার করে, UTC নয়।
+- **Pagination:** বড় dataset-এর জন্য `page_number` এবং `items_per_page` ব্যবহার করুন। সব ফলাফল পেতে `items_per_page=0` সেট করুন।
+- **মোট সংখ্যা:** `arrayTotal` ফিল্ডটি সব পেজের রেকর্ডের মোট সংখ্যা দেখায়।
+- **স্বয়ংক্রিয় পুনঃসংযোগ:** সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে।
+- **সংযোগ আবশ্যক:** প্রথমে `connect_by_host_port()` অথবা `connect_by_server_name()` কল করুন।
+- **Thread safety:** একাধিক asyncio task থেকে একই সময়ে নিরাপদে কল করা যায়।
+- **UUID handling:** টার্মিনাল instance-এর UUID প্রদান করা না হলে সার্ভার স্বয়ংক্রিয়ভাবে সেটি জেনারেট করে।\
+  সরাসরি নিয়ন্ত্রণের জন্য (যেমন, স্ট্রিমিং পরিস্থিতিতে), constructor-এ `id_=uuid4()` পাস করুন।
+
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get last 7 days history
+### 1) গত 7 দিনের ইতিহাস পান
 
 ```python
 import asyncio
@@ -449,7 +450,7 @@ async def main():
     )
 
     try:
-        # Last 7 days
+        # গত 7 দিন
         to_dt = datetime.now(timezone.utc)
         from_dt = to_dt - timedelta(days=7)
 
@@ -460,13 +461,13 @@ async def main():
             items_per_page=100
         )
 
-        print(f"Total records: {data.arrayTotal}")
-        print(f"Returned: {len(data.history_data)} records")
+        print(f"মোট রেকর্ড: {data.arrayTotal}")
+        print(f"ফেরত দেওয়া হয়েছে: {len(data.history_data)}টি রেকর্ড")
 
         for item in data.history_data:
             if item.history_deal:
                 deal = item.history_deal
-                print(f"Deal #{deal.ticket}: ${deal.profit:.2f}")
+                print(f"ডিল #{deal.ticket}: ${deal.profit:.2f}")
 
     finally:
         await account.channel.close()
@@ -474,7 +475,7 @@ async def main():
 asyncio.run(main())
 ```
 
-### 2) Get history with pagination
+### 2) Pagination সহ ইতিহাস পান
 
 ```python
 async def get_all_history_paginated(
@@ -483,7 +484,7 @@ async def get_all_history_paginated(
     to_dt: datetime,
     page_size: int = 100
 ):
-    """Get all history records using pagination"""
+    """Pagination ব্যবহার করে ইতিহাসের সব রেকর্ড পান"""
     all_records = []
     page = 0
 
@@ -496,26 +497,26 @@ async def get_all_history_paginated(
             items_per_page=page_size
         )
 
-        print(f"[OK] Page {page + 1}: {len(data.history_data)} records")
+        print(f"[OK] পেজ {page + 1}: {len(data.history_data)}টি রেকর্ড")
 
         all_records.extend(data.history_data)
 
-        # Check if we got all records
+        # সব রেকর্ড পাওয়া গেছে কি না পরীক্ষা করুন
         if len(all_records) >= data.arrayTotal:
             break
 
         page += 1
 
-    print(f"[OK] Total records retrieved: {len(all_records)}")
+    print(f"[OK] প্রাপ্ত মোট রেকর্ড: {len(all_records)}")
     return all_records
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
 history = await get_all_history_paginated(account, from_dt, to_dt)
 ```
 
-### 3) Calculate total profit for period
+### 3) নির্দিষ্ট সময়ের মোট লাভ গণনা করুন
 
 ```python
 async def calculate_period_profit(
@@ -523,11 +524,11 @@ async def calculate_period_profit(
     from_dt: datetime,
     to_dt: datetime
 ) -> float:
-    """Calculate total profit for time period"""
+    """নির্দিষ্ট সময়সীমার মোট লাভ গণনা করুন"""
     data = await account.order_history(
         from_dt=from_dt,
         to_dt=to_dt,
-        items_per_page=0  # Get all
+        items_per_page=0  # সব রেকর্ড পান
     )
 
     total_profit = 0.0
@@ -535,20 +536,20 @@ async def calculate_period_profit(
         if item.history_deal:
             total_profit += item.history_deal.profit
 
-    print(f"Total profit ({from_dt.date()} to {to_dt.date()}): ${total_profit:+.2f}")
+    print(f"মোট লাভ ({from_dt.date()} থেকে {to_dt.date()} পর্যন্ত): ${total_profit:+.2f}")
     return total_profit
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime(2024, 1, 1)
 to_dt = datetime(2024, 1, 31)
 profit = await calculate_period_profit(account, from_dt, to_dt)
 ```
 
-### 4) Get today's trading history
+### 4) আজকের ট্রেডিং ইতিহাস পান
 
 ```python
 async def get_today_history(account: MT5Account):
-    """Get all trades from today"""
+    """আজকের সব ট্রেড পান"""
     now = datetime.now(timezone.utc)
     today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
 
@@ -558,8 +559,8 @@ async def get_today_history(account: MT5Account):
         sort_mode=account_helper_pb2.BMT5_SORT_BY_CLOSE_TIME_DESC
     )
 
-    print(f"\nToday's trading activity:")
-    print(f"Total records: {data.arrayTotal}")
+    print(f"\nআজকের ট্রেডিং কার্যক্রম:")
+    print(f"মোট রেকর্ড: {data.arrayTotal}")
 
     for item in data.history_data:
         if item.history_deal:
@@ -570,11 +571,11 @@ async def get_today_history(account: MT5Account):
 
     return data
 
-# Usage:
+# ব্যবহার:
 await get_today_history(account)
 ```
 
-### 5) Export history to CSV
+### 5) ইতিহাস CSV-তে export করুন
 
 ```python
 import csv
@@ -585,7 +586,7 @@ async def export_history_to_csv(
     to_dt: datetime,
     filename: str = "order_history.csv"
 ):
-    """Export order history to CSV file"""
+    """অর্ডারের ইতিহাস CSV ফাইলে export করুন"""
     data = await account.order_history(
         from_dt=from_dt,
         to_dt=to_dt,
@@ -615,15 +616,15 @@ async def export_history_to_csv(
                     deal.swap
                 ])
 
-    print(f"[OK] Exported {data.arrayTotal} records to {filename}")
+    print(f"[OK] {data.arrayTotal}টি রেকর্ড export করা হয়েছে {filename}-এ")
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
 await export_history_to_csv(account, from_dt, to_dt)
 ```
 
-### 6) Get winning vs losing trades
+### 6) লাভজনক ও ক্ষতিগ্রস্ত ট্রেডের তুলনামূলক তথ্য পান
 
 ```python
 async def analyze_win_loss(
@@ -631,7 +632,7 @@ async def analyze_win_loss(
     from_dt: datetime,
     to_dt: datetime
 ) -> dict:
-    """Analyze winning vs losing trades"""
+    """লাভজনক ও ক্ষতিগ্রস্ত ট্রেড বিশ্লেষণ করুন"""
     data = await account.order_history(
         from_dt=from_dt,
         to_dt=to_dt,
@@ -666,17 +667,17 @@ async def analyze_win_loss(
         "net_profit": total_win_profit + total_loss_profit
     }
 
-    print(f"\nTrading Statistics:")
-    print(f"  Total trades: {total_trades}")
-    print(f"  Wins: {wins} ({win_rate:.1f}%)")
-    print(f"  Losses: {losses}")
-    print(f"  Win profit: ${total_win_profit:.2f}")
-    print(f"  Loss profit: ${total_loss_profit:.2f}")
-    print(f"  Net profit: ${result['net_profit']:+.2f}")
+    print(f"\nট্রেডিং পরিসংখ্যান:")
+    print(f"  মোট ট্রেড: {total_trades}")
+    print(f"  লাভজনক ট্রেড: {wins} ({win_rate:.1f}%)")
+    print(f"  ক্ষতিগ্রস্ত ট্রেড: {losses}")
+    print(f"  লাভজনক ট্রেডের মোট লাভ: ${total_win_profit:.2f}")
+    print(f"  ক্ষতিগ্রস্ত ট্রেডের মোট ক্ষতি: ${total_loss_profit:.2f}")
+    print(f"  নিট লাভ: ${result['net_profit']:+.2f}")
 
     return result
 
-# Usage:
+# ব্যবহার:
 from_dt = datetime.now(timezone.utc) - timedelta(days=30)
 to_dt = datetime.now(timezone.utc)
 stats = await analyze_win_loss(account, from_dt, to_dt)
@@ -684,9 +685,9 @@ stats = await analyze_win_loss(account, from_dt, to_dt)
 
 ---
 
-## Common Patterns
+## প্রচলিত Pattern
 
-### Get history for specific symbol
+### নির্দিষ্ট সিম্বলের ইতিহাস পাওয়া
 
 ```python
 async def get_symbol_history(
@@ -695,7 +696,7 @@ async def get_symbol_history(
     from_dt: datetime,
     to_dt: datetime
 ):
-    """Filter history by symbol"""
+    """সিম্বল অনুযায়ী ইতিহাস ফিল্টার করুন"""
     data = await account.order_history(from_dt=from_dt, to_dt=to_dt)
 
     symbol_deals = [
@@ -706,13 +707,13 @@ async def get_symbol_history(
     return symbol_deals
 ```
 
-### Calculate daily profit
+### দৈনিক লাভ গণনা করা
 
 ```python
 from collections import defaultdict
 
 async def get_daily_profit(account: MT5Account, from_dt: datetime, to_dt: datetime):
-    """Calculate profit per day"""
+    """প্রতিদিনের লাভ গণনা করুন"""
     data = await account.order_history(from_dt=from_dt, to_dt=to_dt, items_per_page=0)
 
     daily_profit = defaultdict(float)
@@ -728,8 +729,8 @@ async def get_daily_profit(account: MT5Account, from_dt: datetime, to_dt: dateti
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [positions_history](./positions_history.md) - Get historical closed positions
-* [opened_orders](./opened_orders.md) - Get currently open orders
-* [positions_total](./positions_total.md) - Get count of open positions
+* [positions_history](./positions_history.md) - অতীতে বন্ধ হওয়া পজিশনের তথ্য পান
+* [opened_orders](./opened_orders.md) - বর্তমানে খোলা অর্ডারের তথ্য পান
+* [positions_total](./positions_total.md) - খোলা পজিশনের সংখ্যা পান

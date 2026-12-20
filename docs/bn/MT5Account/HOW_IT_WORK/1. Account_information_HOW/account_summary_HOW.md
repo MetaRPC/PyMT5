@@ -1,18 +1,18 @@
-## account_summary — How it works
+## account_summary — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example demonstrates how to retrieve a **trading account summary** using the low-level asynchronous method `account_summary()`.
+এই উদাহরণে low-level asynchronous method `account_summary()` ব্যবহার করে **trading account-এর সারসংক্ষেপ** কীভাবে পাওয়া যায়, তা দেখানো হয়েছে।
 
-Unlike `account_info_*` methods that return one specific value, `account_summary()` is used when you need **multiple related account parameters at once**.
+একটি নির্দিষ্ট value ফেরত দেওয়া `account_info_*` method-গুলোর বিপরীতে, একসঙ্গে **একাধিক সম্পর্কিত account parameter** দরকার হলে `account_summary()` ব্যবহার করা হয়।
 
-The method executes **one request** and returns an object with pre-collected account state data.
+method-টি **একটি request** পাঠায় এবং আগে থেকেই একত্র করা account state-এর data-সহ একটি object ফেরত দেয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def account_summary(
@@ -21,26 +21,26 @@ async def account_summary(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and must be called with `await`
-* Parameters `deadline` and `cancellation_event` control execution time
-* The method does not accept `property_id` because it returns **a set of values**, not a single field
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `deadline` ও `cancellation_event` execution-এর সময়সীমা ও বাতিলকরণ নিয়ন্ত্রণ করে।
+* method-টি `property_id` নেয় না, কারণ এটি একটি field নয়, **একগুচ্ছ value** ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Assessing Trading Risk
+## 🧩 কোডের উদাহরণ — trading risk মূল্যায়ন
 
 ```python
 async def assess_trading_risk(account: MT5Account) -> str:
     summary = await account.account_summary()
 
-    # Calculate risk factors
+    # risk-এর উপাদানগুলো হিসাব করুন
     balance = summary.account_balance
     equity = summary.account_equity
     leverage = summary.account_leverage
 
-    # Risk score
+    # risk score নির্ধারণ করুন
     if leverage > 200:
         risk = "HIGH"
     elif leverage > 100:
@@ -48,11 +48,11 @@ async def assess_trading_risk(account: MT5Account) -> str:
     else:
         risk = "LOW"
 
-    # Check current losses
+    # বর্তমান ক্ষতি পরীক্ষা করুন
     if equity < balance * 0.9:
         risk = "HIGH"
 
-    print(f"Risk Assessment: {risk}")
+    print(f"Risk মূল্যায়ন: {risk}")
     print(f"  Leverage: 1:{leverage}")
     print(f"  Balance: ${balance:.2f}")
     print(f"  Equity: ${equity:.2f}")
@@ -60,31 +60,31 @@ async def assess_trading_risk(account: MT5Account) -> str:
     return risk
 ```
 
-In this example, `account_summary()` is used to retrieve the current account state and subsequently assess the trading risk level.
+এই উদাহরণে account-এর বর্তমান state পেতে `account_summary()` ব্যবহার করা হয়েছে; এরপর trading risk-এর মাত্রা মূল্যায়ন করা হয়।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Retrieving Account Summary Data
+### 1️⃣ Account summary-এর data সংগ্রহ
 
 ```python
 summary = await account.account_summary()
 ```
 
-At this step, one asynchronous call is executed.
+এই ধাপে একটি asynchronous call করা হয়।
 
-* The method requests the entire account state
-* The result is a `summary` object
-* No repeated API calls are required to read individual fields
+* method-টি account-এর সম্পূর্ণ state চায়;
+* ফলাফলটি `summary` object;
+* আলাদা field পড়তে বারবার API call করার দরকার হয় না।
 
-After this line, all necessary data is already available locally.
+এই line-এর পর প্রয়োজনীয় সব data localভাবেই পাওয়া যায়।
 
 ---
 
-### 2️⃣ Extracting Values from Summary
+### 2️⃣ Summary থেকে value নেওয়া
 
 ```python
 balance = summary.account_balance
@@ -92,17 +92,17 @@ equity = summary.account_equity
 leverage = summary.account_leverage
 ```
 
-No server communication occurs here.
+এখানে server-এর সঙ্গে কোনো যোগাযোগ হয় না।
 
-* `summary` is a regular Python object
-* Values are accessible as attributes
-* Reading fields is a local operation
+* `summary` একটি সাধারণ Python object;
+* attribute হিসেবে value-গুলো পাওয়া যায়;
+* field পড়ার কাজটি localভাবেই হয়।
 
-Each line simply extracts the needed parameter from the already-retrieved account state snapshot.
+প্রতিটি line আগে থেকে পাওয়া account state snapshot থেকে দরকারি parameter-টি বের করে।
 
 ---
 
-### 3️⃣ Initial Risk Assessment by Leverage
+### 3️⃣ Leverage অনুযায়ী প্রাথমিক risk মূল্যায়ন
 
 ```python
 if leverage > 200:
@@ -113,51 +113,51 @@ else:
     risk = "LOW"
 ```
 
-Application logic for risk assessment begins.
+এখান থেকে risk মূল্যায়নের application logic শুরু হয়।
 
-* Only the leverage value is used
-* Threshold values are defined
-* A base risk level is selected
+* শুধু leverage value ব্যবহার করা হয়;
+* threshold নির্ধারণ করা হয়;
+* প্রাথমিক risk level বেছে নেওয়া হয়।
 
-These thresholds are part of user logic and are not related to API operation.
+এই threshold-গুলো application-এর নিজস্ব logic-এর অংশ; API কীভাবে কাজ করে তার সঙ্গে এগুলোর সম্পর্ক নেই।
 
 ---
 
-### 4️⃣ Additional Check for Current Losses
+### 4️⃣ বর্তমান ক্ষতির অতিরিক্ত যাচাই
 
 ```python
 if equity < balance * 0.9:
     risk = "HIGH"
 ```
 
-A second check complements the initial assessment.
+দ্বিতীয় এই যাচাইটি প্রাথমিক মূল্যায়নকে সম্পূরক করে।
 
-* Current equity is compared with balance
-* If losses exceed the specified threshold, risk is elevated
+* বর্তমান equity-এর সঙ্গে balance তুলনা করা হয়;
+* ক্ষতি নির্ধারিত threshold ছাড়ালে risk level বাড়ানো হয়।
 
-Regular arithmetic comparison is used here without any special rules.
+এখানে কোনো বিশেষ নিয়ম ছাড়াই সাধারণ গাণিতিক তুলনা করা হয়েছে।
 
 ---
 
-### 5️⃣ Output and Result Return
+### 5️⃣ Output দেখানো ও result ফেরত
 
 ```python
-print(f"Risk Assessment: {risk}")
+print(f"Risk মূল্যায়ন: {risk}")
 ...
 return risk
 ```
 
-At the end of the function:
+function-এর শেষে:
 
-* The final risk assessment is printed
-* A string value of the risk level is returned
+* চূড়ান্ত risk মূল্যায়ন দেখানো হয়;
+* risk level-এর string value ফেরত দেওয়া হয়।
 
-What to do with this result next is up to the calling code.
+এরপর এই result দিয়ে কী করা হবে, তা call করা code ঠিক করে।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-In this example, `account_summary()` is used as a source of an **account state snapshot**.
+এই উদাহরণে **account state snapshot** পাওয়ার উৎস হিসেবে `account_summary()` ব্যবহার করা হয়েছে।
 
-One API call returns a set of related parameters, after which all analysis and decision-making logic executes locally, without additional server requests.
+একটি API call-এ সম্পর্কিত একগুচ্ছ parameter ফেরত আসে। এরপর অতিরিক্ত server request ছাড়াই analysis ও সিদ্ধান্ত নেওয়ার logic localভাবে চলে।

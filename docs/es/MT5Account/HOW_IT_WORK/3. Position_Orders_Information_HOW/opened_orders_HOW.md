@@ -110,7 +110,12 @@ len(data.opened_orders)
 len(data.position_infos)
 ```
 
-Las listas ya las prepara el servidor; el cliente solo cuenta sus elementos. El método no filtra ni oculta datos.
+En este paso:
+
+* el servidor ya ha formado las listas;
+* el cliente solo cuenta sus elementos.
+
+El método no filtra ni oculta datos.
 
 ---
 
@@ -128,7 +133,11 @@ Cada elemento de la lista de posiciones contiene campos como:
 * `price_open`: precio de apertura;
 * `profit`: beneficio o pérdida actual.
 
-El código de la aplicación elige qué campos necesita, cómo mostrarlos y cuáles son importantes.
+El código de la aplicación:
+
+* elige los campos que necesita;
+* decide cómo mostrarlos;
+* decide cuáles son importantes.
 
 ---
 
@@ -166,9 +175,20 @@ El cliente recibe la lista de órdenes ya ordenada.
 
 ## Responsabilidad del método de bajo nivel
 
-**`opened_orders()`** devuelve el estado actual de las órdenes y posiciones y agrega los datos en el servidor, pero no los filtra ni analiza ni toma decisiones de trading.
+La responsabilidad está claramente delimitada:
 
-El código de la aplicación decide qué campos utilizar, cómo mostrar los datos y qué acciones realizar después.
+**`opened_orders()`:**
+
+* devuelve el estado actual de las órdenes y las posiciones;
+* agrega los datos en el servidor;
+* no filtra ni analiza los datos;
+* no toma decisiones de trading.
+
+**Código de la aplicación:**
+
+* decide qué campos utilizar;
+* decide cómo mostrar los datos;
+* decide qué acciones realizar después.
 
 ---
 

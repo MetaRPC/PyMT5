@@ -1,14 +1,12 @@
-
-
 # Añadir o eliminar un símbolo de Market Watch
 
-**Solicitud:** añadir o eliminar un símbolo de la ventana Market Watch para que esté disponible para operar y para las suscripciones de datos.
+> **Solicitud:** añadir o eliminar un símbolo de la ventana Market Watch para que esté disponible para operar y para las suscripciones de datos.
 
 **Información de la API:**
 
 - **API de bajo nivel:** `MT5Account.symbol_select(...)` (definido en `package/MetaRpcMT5/mt5_account.py`)
 - **Servicio gRPC:** `mt5_term_api.MarketInfo`
-- **Definición Proto:** `SymbolSelect` (definido en `mt5-term-api-market-info.proto`)
+- **Definición del mensaje Proto:** `SymbolSelect` (definido en `mt5-term-api-market-info.proto`)
 
 ### RPC
 
@@ -40,7 +38,6 @@ Utiliza este método para administrar Market Watch:
 ## 📚 Tutorial
 
 Para obtener una explicación detallada línea por línea, con ejemplos, consulta:
-
 **-> [symbol_select - Cómo funciona](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_select_HOW.md)**
 
 ---
@@ -104,7 +101,7 @@ message SymbolSelectData {
 
 ---
 
-## 🧱 Enums relacionados
+## 🧱 Enumeraciones relacionadas
 
 Este método no utiliza enums.
 
@@ -130,7 +127,6 @@ Este método no utiliza enums.
 ```python
 from MetaRpcMT5.mt5_account import MT5Account
 
-
 async def add_to_market_watch(account: MT5Account, symbol: str):
     """Añade un símbolo a Market Watch antes de operar"""
 
@@ -143,7 +139,6 @@ async def add_to_market_watch(account: MT5Account, symbol: str):
     else:
         print(f"No se pudo añadir {symbol} a Market Watch")
         return False
-
 
 # Uso
 success = await add_to_market_watch(account, "EURUSD")
@@ -164,7 +159,6 @@ async def remove_from_market_watch(account: MT5Account, symbol: str):
     else:
         print(f"No se pudo eliminar {symbol}")
         return False
-
 
 # Uso
 await remove_from_market_watch(account, "GBPJPY")
@@ -190,7 +184,6 @@ async def add_symbols_batch(account: MT5Account, symbols: list[str]):
 
     print(f"\nAñadidos: {len(results['added'])}, Fallidos: {len(results['failed'])}")
     return results
-
 
 # Uso
 symbols = ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD", "BTCUSD"]
@@ -222,7 +215,6 @@ async def setup_trading_symbols(account: MT5Account):
 
     print("¡Todos los símbolos están listos para operar!")
     return True
-
 
 # Uso
 if await setup_trading_symbols(account):
@@ -260,7 +252,6 @@ async def cleanup_market_watch(account: MT5Account, keep_symbols: list[str]):
     print(f"\nSe eliminaron {len(removed)} símbolos de Market Watch")
     return removed
 
-
 # Uso
 keep = ["EURUSD", "GBPUSD", "USDJPY"]
 await cleanup_market_watch(account, keep)
@@ -270,7 +261,6 @@ await cleanup_market_watch(account, keep)
 
 ```python
 from datetime import datetime, timedelta, timezone
-
 
 async def select_symbol_with_timeout(
     account: MT5Account,
@@ -302,7 +292,6 @@ async def select_symbol_with_timeout(
     except Exception as e:
         print(f"Tiempo de espera agotado o error al seleccionar {symbol}: {e}")
         return False
-
 
 # Uso
 success = await select_symbol_with_timeout(account, "EURUSD", True, timeout_seconds=3)
@@ -353,7 +342,6 @@ async def prepare_symbols_for_strategy(
 
     return True
 
-
 # Uso
 strategy_config = {
     "EURUSD": True,   # Añadir
@@ -375,4 +363,3 @@ if await prepare_symbols_for_strategy(account, strategy_config):
 - [symbol_name](./symbol_name.md) - Obtener el nombre del símbolo por índice.
 - [symbols_total](./symbols_total.md) - Obtener el número total de símbolos.
 - [symbol_info_tick](./symbol_info_tick.md) - Obtener los datos de ticks del símbolo (requiere que el símbolo esté seleccionado previamente).
-

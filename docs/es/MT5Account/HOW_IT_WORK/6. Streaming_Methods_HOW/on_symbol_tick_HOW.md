@@ -112,7 +112,9 @@ Se crea una estructura para acumular datos en la aplicación:
 cancel_event = asyncio.Event()
 ```
 
-El flujo no tiene un mecanismo de finalización propio. El usuario controla su duración mediante `cancellation_event`.
+El flujo no tiene un mecanismo de finalización propio.
+
+El usuario controla su duración mediante `cancellation_event`.
 
 ---
 
@@ -124,7 +126,11 @@ async def stop_after(seconds: int):
     cancel_event.set()
 ```
 
-Esta corrutina auxiliar se ejecuta en paralelo al procesamiento de ticks, espera el intervalo indicado y detiene el flujo de forma controlada, sin generar una excepción.
+Esta corrutina auxiliar:
+
+* se ejecuta en paralelo al procesamiento de ticks;
+* espera el intervalo indicado;
+* detiene el flujo de forma controlada, sin generar una excepción.
 
 ---
 
@@ -137,7 +143,11 @@ async for tick_data in account.on_symbol_tick(
 ):
 ```
 
-En esta etapa se crea una suscripción para los símbolos indicados y el servidor comienza a enviar actualizaciones. Cada iteración del bucle corresponde a un tick del mercado.
+En esta etapa:
+
+* se crea una suscripción para los símbolos indicados;
+* el servidor comienza a enviar actualizaciones;
+* cada iteración del bucle corresponde a un tick del mercado.
 
 El método devuelve un **flujo de eventos**, no el estado del mercado.
 
@@ -150,7 +160,11 @@ spread = tick.ask - tick.bid
 spreads[tick.symbol].append(spread)
 ```
 
-Aquí se ejecuta toda la lógica de la aplicación: se calculan valores derivados, se agregan los datos y se preparan los análisis.
+Aquí se ejecuta toda la lógica de la aplicación:
+
+* se calculan valores derivados;
+* se agregan los datos;
+* se preparan los análisis.
 
 La API actúa únicamente como fuente de datos.
 
@@ -158,7 +172,11 @@ La API actúa únicamente como fuente de datos.
 
 ### 6️⃣ Detener el flujo y procesar los datos
 
-Cuando se activa `cancel_event`, el flujo termina correctamente y el código de la aplicación continúa con el análisis y los cálculos necesarios.
+Cuando se activa `cancel_event`:
+
+* el flujo termina correctamente;
+* el código de la aplicación continúa con el análisis;
+* se realizan los cálculos necesarios.
 
 ---
 
@@ -175,7 +193,15 @@ for symbol, values in spreads.items():
     print(f"  Spread máximo: {max(values) * 10000:.1f} pips")
 ```
 
-En esta etapa, el flujo ya ha terminado y el código trabaja **solo con los datos acumulados**. Se recorren los símbolos con ticks recibidos, se analizan los spreads y se calculan métricas agregadas.
+En esta etapa, el flujo ya ha terminado y el código trabaja **solo con los datos acumulados**.
+
+A continuación, se realizan estas acciones:
+
+* se recorren los símbolos con ticks recibidos;
+* se analizan los spreads;
+* se calculan métricas agregadas.
+
+---
 
 #### Cantidad de ticks recibidos
 
@@ -183,7 +209,13 @@ En esta etapa, el flujo ya ha terminado y el código trabaja **solo con los dato
 len(values)
 ```
 
-Indica cuántos eventos de mercado se recibieron, la densidad efectiva del flujo y ofrece una valoración indirecta de la liquidez del símbolo durante el período seleccionado.
+Muestra:
+
+* cuántos eventos de mercado se recibieron;
+* la densidad efectiva del flujo;
+* una valoración indirecta de la liquidez del símbolo durante el período seleccionado.
+
+---
 
 #### Spread promedio
 
@@ -191,9 +223,21 @@ Indica cuántos eventos de mercado se recibieron, la densidad efectiva del flujo
 avg_spread = sum(values) / len(values)
 ```
 
-El promedio se calcula **después de terminar el flujo**. La API no proporciona agregados preparados; el cálculo se realiza en la aplicación y la fórmula se puede adaptar a cada necesidad.
+El promedio se calcula **después de terminar el flujo**:
 
-La conversión a pips mediante `avg_spread * 10000` es una convención de la aplicación, no una función de la API.
+* la API no proporciona agregados preparados;
+* el cálculo se realiza en la aplicación;
+* la fórmula se puede adaptar a cada necesidad.
+
+Conversión a pips:
+
+```python
+avg_spread * 10000
+```
+
+Es una convención de la aplicación, no una función de la API.
+
+---
 
 #### Spread mínimo y máximo
 
@@ -202,15 +246,29 @@ min(values)
 max(values)
 ```
 
-Estos valores permiten evaluar el rango de variación del spread, identificar extremos y comparar el comportamiento de distintos símbolos.
+Estos valores permiten:
+
+* evaluar el rango de variación del spread;
+* identificar extremos;
+* comparar el comportamiento de distintos símbolos.
 
 ---
 
 ## Modelo de responsabilidades
 
-**`on_symbol_tick()`** entrega eventos de mercado sin procesar, pero no los interpreta, no gestiona la duración del flujo ni conserva un historial.
+**`on_symbol_tick()`**:
 
-El código de la aplicación gestiona la suscripción y su duración, calcula las métricas y crea los análisis o las estrategias.
+* entrega eventos de mercado sin procesar;
+* no interpreta los datos;
+* no gestiona la duración del flujo;
+* no conserva un historial.
+
+**Código de la aplicación:**
+
+* gestiona la suscripción;
+* determina su duración;
+* calcula las métricas;
+* crea análisis o estrategias.
 
 ---
 
@@ -224,6 +282,10 @@ Puntos clave:
 
 * `on_symbol_tick()` entrega ticks de mercado sin procesar (bid/ask), no métricas derivadas;
 * cada tick es un evento de mercado individual;
-* el código de la aplicación se encarga de guardar el historial de ticks, calcular valores derivados (spread, promedios, mínimos y máximos), determinar la duración del flujo y procesar los datos acumulados.
+* el código de la aplicación se encarga de:
+  * guardar el historial de ticks;
+  * calcular valores derivados (spread, promedios, mínimos y máximos);
+  * determinar la duración del flujo;
+  * procesar los datos acumulados.
 
 La API actúa únicamente como fuente de datos; el análisis, la agregación y la interpretación corresponden a la aplicación.

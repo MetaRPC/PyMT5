@@ -1,16 +1,16 @@
-# Place SELL LIMIT Order (`sell_limit`)
+# SELL LIMIT order দিন (`sell_limit`)
 
-> **Sugar method:** Places SELL LIMIT pending order to sell above current price.
+> **Sugar method:** বর্তমান price-এর ওপরে বিক্রির জন্য SELL LIMIT pending order দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.sell_limit(symbol, volume, price, comment, magic)`
-* **Returns:** Order ticket number (`int`)
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** order-এর ticket number (`int`)
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def sell_limit(
@@ -25,73 +25,73 @@ async def sell_limit(
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Trading symbol (uses default if not specified) |
-| `volume` | `float` | No | `0.01` | Order volume in lots |
-| `price` | `float` | Yes | `0.0` | Limit price (must be ABOVE current BID) |
-| `comment` | `str` | No | `""` | Order comment (visible in terminal) |
-| `magic` | `int` | No | `0` | Magic number for order identification |
+| `symbol` | `Optional[str]` | না | `None` | ট্রেডিংয়ের symbol (উল্লেখ না করলে default ব্যবহৃত হয়) |
+| `volume` | `float` | না | `0.01` | lot-এ order-এর volume |
+| `price` | `float` | হ্যাঁ | `0.0` | limit price (বর্তমান BID-এর ওপরে হতে হবে) |
+| `comment` | `str` | না | `""` | order comment (terminal-এ দেখা যায়) |
+| `magic` | `int` | না | `0` | order শনাক্ত করার Magic number |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `int` | Order ticket number (unique identifier) |
+| `int` | order-এর ticket number (অনন্য identifier) |
 
-**Raises:**
+**যে error হতে পারে:**
 
-- `ValueError` if symbol not specified and no default set
-- `RuntimeError` if order placement fails (returned_code != 10009)
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Creates pending SELL LIMIT order
-- Order triggers when BID price rises to specified level
-- Automatically converts to SELL position when triggered
-- Order remains pending until triggered or cancelled
-
-**Key behaviors:**
-
-- SELL LIMIT price must be ABOVE current BID
-- Order executes only at specified price or better
-- Used to sell at higher price (sell the rally)
-- Does not use slippage (limit order fills at exact price)
+- `ValueError` symbol উল্লেখ না করলে এবং default set না থাকলে
+- `RuntimeError` order দিতে ব্যর্থ হলে (returned_code != 10009)
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- pending SELL LIMIT order তৈরি করে
+- BID price নির্ধারিত level-এ উঠলে order কার্যকর হয়
+- কার্যকর হলে স্বয়ংক্রিয়ভাবে SELL position-এ রূপ নেয়
+- কার্যকর বা cancel না হওয়া পর্যন্ত order pending থাকে
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- SELL LIMIT price বর্তমান BID-এর ওপরে হতে হবে
+- নির্ধারিত price বা তার চেয়ে ভালো price-এ order execute হয়
+- বেশি price-এ বিক্রির জন্য ব্যবহৃত হয় (sell the rally)
+- slippage প্রয়োগ হয় না (limit order নির্ধারিত price-এই পূরণ হয়)
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.sell_limit()
-    ↓ builds OrderSendRequest
+    ↓ OrderSendRequest তৈরি করে
 MT5Service.place_order()
-    ↓ calls
+    ↓ call করে
 MT5Account.order_send()
-    ↓ gRPC protobuf
+    ↓ gRPC protobuf request পাঠায়
 TradingHelperService.OrderSend()
-    ↓ MT5 Terminal
+    ↓ MT5 Terminal-এ যায়
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar builds OrderSendRequest with TMT5_ORDER_TYPE_SELL_LIMIT
-2. Sugar calls Service.place_order() with request
-3. Service forwards to Account.order_send()
-4. Account sends gRPC request to terminal
-5. Sugar validates returned_code == 10009 (TRADE_RETCODE_DONE)
-6. Returns order ticket from result.order
-7. Order stays pending in terminal until price reached
+১. Sugar, TMT5_ORDER_TYPE_SELL_LIMIT-সহ OrderSendRequest তৈরি করে
+2. Sugar request-সহ Service.place_order() call করে
+3. Service request-টি Account.order_send()-এ পাঠায়
+4. Account terminal-এ gRPC request পাঠায়
+5. Sugar returned_code == 10009 (TRADE_RETCODE_DONE) কি না যাচাই করে
+6. result.order থেকে order ticket ফেরত দেয়
+7. price নির্ধারিত level-এ না পৌঁছানো পর্যন্ত order terminal-এ pending থাকে
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:698`
 - Service: `src/pymt5/mt5_service.py:929`
@@ -99,26 +99,26 @@ TradingHelperService.OrderSend()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `sell_limit()` when:**
+**`sell_limit()` ব্যবহার করুন, যখন:**
 
-- Want to sell at higher price (wait for rally)
-- Planning entry before price reaches level
-- Expecting price to rise then fall (sell the top)
-- Implementing sell the rally strategy
+- আরও বেশি price-এ বিক্রির জন্য rally-এর অপেক্ষা করছেন
+- price নির্দিষ্ট level-এ পৌঁছানোর আগেই entry পরিকল্পনা করছেন
+- price আগে বাড়বে, পরে কমবে—এমন আশা করছেন (sell the top)
+- sell the rally strategy ব্যবহার করছেন
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need immediate position (use `sell_market()`)
-- Want to sell below current price (use `sell_stop()`)
-- Price may never reach limit level (consider market order)
+- সঙ্গে সঙ্গে position দরকার (`sell_market()` ব্যবহার করুন)
+- বর্তমান price-এর নিচে বিক্রি করতে চান (`sell_stop()` ব্যবহার করুন)
+- price limit level-এ নাও পৌঁছাতে পারে (market order বিবেচনা করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic Sell Limit Order
+### উদাহরণ ১: Basic Sell Limit Order
 
 ```python
 from pymt5 import MT5Account, MT5Service, MT5Sugar
@@ -134,21 +134,21 @@ async def sell_the_rally():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Current BID: 1.0850
-    # Place SELL LIMIT at 1.0860 (above current price)
+    # বর্তমান BID: 1.0850
+    # বর্তমান price-এর ওপরে 1.0860-এ SELL LIMIT দিন
     ticket = await sugar.sell_limit(
         price=1.0860,
         volume=0.1,
         comment="Sell rally at 1.0860"
     )
 
-    print(f"SELL LIMIT order placed: #{ticket}")
+    print(f"SELL LIMIT order দেওয়া হয়েছে: #{ticket}")
 
 # Output:
 # SELL LIMIT order placed: #123456792
 ```
 
-### Example 2: Take Profit Targets
+### উদাহরণ ২: Take Profit Targets
 
 ```python
 async def profit_targets():
@@ -162,12 +162,12 @@ async def profit_targets():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Open BUY position first
+    # আগে BUY position খুলুন
     buy_ticket = await sugar.buy_market(volume=0.3)
     print(f"BUY position: #{buy_ticket}")
 
-    # Set SELL LIMIT orders as profit targets
-    # Current price: 1.0850
+    # profit target হিসেবে SELL LIMIT order দিন
+    # বর্তমান price: 1.0850
     bid = await sugar.get_bid()
 
     targets = [
@@ -182,10 +182,10 @@ async def profit_targets():
             volume=volume,
             comment=f"TP at {price}"
         )
-        print(f"Profit target #{ticket} at {price}")
+        print(f"{price} দামে profit target #{ticket}")
 ```
 
-### Example 3: Resistance Level Selling
+### উদাহরণ ৩: Resistance Level Selling
 
 ```python
 async def sell_at_resistance():
@@ -199,91 +199,91 @@ async def sell_at_resistance():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # Known resistance level
+    # জানা resistance level
     resistance = 1.0900
 
-    # Current price
+    # বর্তমান price
     bid = await sugar.get_bid()
 
-    # Only place order if below resistance
+    # price resistance-এর নিচে থাকলেই order দিন
     if bid < resistance:
         ticket = await sugar.sell_limit(
             price=resistance,
             volume=0.1,
             comment="Sell at resistance"
         )
-        print(f"SELL LIMIT at resistance {resistance}: #{ticket}")
+        print(f"resistance {resistance}-এ SELL LIMIT: #{ticket}")
 
-        # Distance to resistance
+        # resistance পর্যন্ত দূরত্ব
         pips_away = (resistance - bid) / 0.0001
-        print(f"Resistance is {pips_away:.1f} pips away")
+        print(f"resistance {pips_away:.1f} pips দূরে")
     else:
-        print("Already above resistance level")
+        print("price ইতিমধ্যে resistance level-এর ওপরে")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Price below current BID**
+**সাধারণ ভুল ১: Price below current BID**
 ```python
-# ERROR: SELL LIMIT must be ABOVE current price
-# Current BID: 1.0850
+# ERROR: SELL LIMIT বর্তমান price-এর ওপরে হতে হবে
+# বর্তমান BID: 1.0850
 try:
     ticket = await sugar.sell_limit(price=1.0840)  # Below current price
 except RuntimeError as e:
     print(e)  # "Order failed: Invalid price for SELL LIMIT"
 ```
 
-**Solution:** Ensure limit price is above current BID
+**সমাধান:** limit price বর্তমান BID-এর ওপরে আছে কি না নিশ্চিত করুন
 ```python
 bid = await sugar.get_bid()  # 1.0850
 limit_price = bid + 0.0010   # 1.0860 (above current)
 ticket = await sugar.sell_limit(price=limit_price)
 ```
 
-**Pitfall 2: Confusing with BUY close**
+**সাধারণ ভুল ২: Confusing with BUY close**
 ```python
-# WRONG: Thinking SELL LIMIT will close a BUY position
+# ভুল: SELL LIMIT-কে BUY position বন্ধ করার order ভাবা
 buy_ticket = await sugar.buy_market()
 
-# This does NOT close the BUY position
-# It creates a NEW pending SELL LIMIT order
+# এতে BUY position বন্ধ হয় না
+# এটি নতুন pending SELL LIMIT order তৈরি করে
 sell_ticket = await sugar.sell_limit(price=1.0870)
 
-# To close BUY position, use:
+# BUY position বন্ধ করতে এটি ব্যবহার করুন:
 await sugar.close_position(buy_ticket)
 ```
 
-**Pitfall 3: Too far from current price**
+**সাধারণ ভুল ৩: বর্তমান price থেকে অনেক দূরে order দেওয়া**
 ```python
-# Order may never fill if price too far away
+# price অনেক দূরে হলে order কখনও পূরণ নাও হতে পারে
 bid = await sugar.get_bid()  # 1.0850
 
-# Placing 500 pips above (may never reach)
+# ৫০০ pips ওপরে order দিলে price সেখানে নাও পৌঁছাতে পারে
 ticket = await sugar.sell_limit(price=bid + 0.0500)  # 1.1350
-# Order sits pending indefinitely
+# order অনির্দিষ্টকাল pending থাকতে পারে
 ```
 
-**Solution:** Use realistic price targets
+**সমাধান:** Use realistic price targets
 ```python
 bid = await sugar.get_bid()
 
-# Reasonable target: 20-50 pips above
+# যুক্তিসংগত target: ২০–৫০ pips ওপরে
 realistic_target = bid + 0.0030  # 30 pips
 ticket = await sugar.sell_limit(price=realistic_target)
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Grid selling strategy**
+**পরামর্শ ১: Grid selling strategy**
 ```python
-# Place multiple SELL LIMIT orders above current price
+# বর্তমান price-এর ওপরে একাধিক SELL LIMIT order দিন
 bid = await sugar.get_bid()
 
-# Create grid every 10 pips
+# প্রতি ১০ pips অন্তর grid তৈরি করুন
 for i in range(1, 6):
     price = bid + (i * 0.0010)  # +10, +20, +30, +40, +50 pips
     ticket = await sugar.sell_limit(
@@ -294,14 +294,14 @@ for i in range(1, 6):
     print(f"Grid level {i}: {price}")
 ```
 
-**Tip 2: Combine with support/resistance**
+**পরামর্শ ২: Combine with support/resistance**
 ```python
-# Technical analysis: place order at resistance
+# technical analysis অনুযায়ী resistance-এ order দিন
 resistance_levels = [1.0900, 1.0950, 1.1000]
 
 bid = await sugar.get_bid()
 
-# Place SELL LIMIT at nearest resistance above
+# ওপরের সবচেয়ে কাছের resistance-এ SELL LIMIT দিন
 for level in resistance_levels:
     if level > bid:
         ticket = await sugar.sell_limit(
@@ -309,15 +309,15 @@ for level in resistance_levels:
             volume=0.1,
             comment=f"Resistance at {level}"
         )
-        print(f"Order placed at resistance: {level}")
+        print(f"resistance {level}-এ order দেওয়া হয়েছে")
         break
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [buy_limit](buy_limit.md) - Place BUY LIMIT pending order
-- [sell_stop](sell_stop.md) - Place SELL STOP pending order
-- [sell_market](sell_market.md) - Open SELL position immediately
-- [sell_limit_with_sltp](../5.%20Trading_With_SLTP/sell_limit_with_sltp.md) - SELL LIMIT with SL/TP
+- [buy_limit](buy_limit.md) — BUY LIMIT pending order দিন
+- [sell_stop](sell_stop.md) — SELL STOP pending order দিন
+- [sell_market](sell_market.md) - সঙ্গে সঙ্গে SELL position খুলুন
+- [sell_limit_with_sltp](../5.%20Trading_With_SLTP/sell_limit_with_sltp.md) - SL/TP-সহ SELL LIMIT

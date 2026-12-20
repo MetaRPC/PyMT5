@@ -1,16 +1,16 @@
-# Check if Positions Exist (`has_open_position`)
+# খোলা position আছে কি না পরীক্ষা (`has_open_position`)
 
-> **Sugar method:** Quick check if any positions are open (optionally filtered by symbol).
+> **Sugar method:** কোনো position খোলা আছে কি না দ্রুত পরীক্ষা করে; চাইলে symbol দিয়ে filter করা যায়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.has_open_position(symbol: Optional[str] = None)`
-* **Returns:** `True` if positions exist, `False` otherwise
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** position থাকলে `True`, নইলে `False`
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def has_open_position(self, symbol: Optional[str] = None) -> bool
@@ -18,41 +18,41 @@ async def has_open_position(self, symbol: Optional[str] = None) -> bool
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| প্যারামিটার | ধরন | আবশ্যক | ডিফল্ট | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `Optional[str]` | No | `None` | Filter by symbol (None = check any symbol) |
+| `symbol` | `Optional[str]` | না | `None` | symbol দিয়ে filter করুন (None হলে যেকোনো symbol পরীক্ষা হবে) |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| ধরন | বিবরণ |
 |------|-------------|
-| `bool` | `True` if positions exist (matching filter), `False` otherwise |
+| `bool` | filter-এর সঙ্গে মেলে এমন position থাকলে `True`, নইলে `False` |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Checks if any open positions exist
-- Optionally filters by symbol
-- Returns boolean (True/False)
-- Efficient check without retrieving full details
+- কোনো position খোলা আছে কি না পরীক্ষা করে
+- চাইলে symbol দিয়ে filter করে
+- boolean (True/False) ফেরত দেয়
+- সম্পূর্ণ তথ্য না এনেই কার্যকরভাবে পরীক্ষা করে
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- No symbol: checks ANY open position
-- With symbol: checks positions for that symbol only
-- Case-sensitive symbol matching
-- Returns False if no positions
+- symbol না দিলে যেকোনো খোলা position আছে কি না দেখে
+- symbol দিলে শুধু সেই symbol-এর position দেখে
+- symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর আলাদা করে বিবেচনা করা হয়
+- position না থাকলে False ফেরত দেয়
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.has_open_position()
@@ -63,40 +63,40 @@ MT5Service.get_opened_orders(sort_mode=0)
     ↓ returns boolean
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_opened_orders()
-2. If no symbol: checks if position_infos length > 0
-3. If symbol provided: checks if any position matches symbol
-4. Returns True if found, False otherwise
+1. Sugar, Service.get_opened_orders() কল করে
+২. symbol না দিলে position_infos-এর length > 0 কি না দেখে
+৩. symbol দিলে অন্তত একটি position মেলে কি না দেখে
+৪. পেলে True, নইলে False ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1359`
 - Service: `src/pymt5/mt5_service.py:742`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `has_open_position()` when:**
+**`has_open_position()` ব্যবহার করুন, যখন:**
 
-- Quick existence check before operations
-- Validating no positions before action
-- Conditional logic based on positions
+- operation-এর আগে position আছে কি না দ্রুত দেখতে
+- কোনো action-এর আগে position নেই কি না যাচাই করতে
+- position অনুযায়ী conditional logic চালাতে
 - Pre-flight checks
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Need position count (use `count_open_positions()`)
-- Need position details (use `get_open_positions()`)
-- Need specific position (use `get_position_by_ticket()`)
+- position-এর সংখ্যা দরকার হলে (`count_open_positions()` ব্যবহার করুন)
+- position-এর তথ্য দরকার হলে (`get_open_positions()` ব্যবহার করুন)
+- নির্দিষ্ট position দরকার হলে (`get_position_by_ticket()` ব্যবহার করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Check Before Opening
+### উদাহরণ ১: Check Before Opening
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -112,15 +112,15 @@ async def safe_open():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Only open if no positions
+    # কোনো position খোলা না থাকলেই শুধু নতুনটি খুলুন
     if not await sugar.has_open_position():
         ticket = await sugar.buy_market(volume=0.1)
-        print(f"Opened position #{ticket}")
+        print(f"position খোলা হয়েছে #{ticket}")
     else:
-        print("Already have open positions, skipping")
+        print("খোলা position আছে, তাই এ ধাপ বাদ দেওয়া হচ্ছে")
 ```
 
-### Example 2: Symbol-Specific Check
+### উদাহরণ ২: Symbol-Specific Check
 
 ```python
 async def symbol_check():
@@ -134,19 +134,19 @@ async def symbol_check():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Check specific symbol
+    # নির্দিষ্ট symbol পরীক্ষা করুন
     has_eurusd = await sugar.has_open_position("EURUSD")
     has_gbpusd = await sugar.has_open_position("GBPUSD")
 
-    print(f"EURUSD positions: {'Yes' if has_eurusd else 'No'}")
-    print(f"GBPUSD positions: {'Yes' if has_gbpusd else 'No'}")
+    print(f"EURUSD position: {'Yes' if has_eurusd else 'No'}")
+    print(f"GBPUSD position: {'Yes' if has_gbpusd else 'No'}")
 
-    # Open only if no EURUSD
+    # EURUSD position না থাকলেই শুধু খুলুন
     if not has_eurusd:
         await sugar.buy_market("EURUSD", volume=0.1)
 ```
 
-### Example 3: Wait Until All Closed
+### উদাহরণ ৩: Wait Until All Closed
 
 ```python
 import asyncio
@@ -162,57 +162,57 @@ async def wait_until_flat():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Close all positions
+    # সব বন্ধ করুন positions
     await sugar.close_all_positions()
 
-    print("Waiting for all positions to close...")
+    print("সব position বন্ধ হওয়ার জন্য অপেক্ষা করা হচ্ছে...")
 
-    # Wait until no positions remain
+    # কোনো position বাকি না থাকা পর্যন্ত অপেক্ষা করুন
     while await sugar.has_open_position():
-        print("Still have open positions...")
+        print("এখনো খোলা position আছে...")
         await asyncio.sleep(2)
 
-    print("All positions closed")
+    print("সব position বন্ধ হয়েছে")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Case-sensitive symbol**
+**সাধারণ ভুল ১: Case-sensitive symbol**
 ```python
-# ERROR: Symbol case matters
+# ERROR: symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর গুরুত্বপূর্ণ
 has_pos = await sugar.has_open_position("eurusd")
-# Returns False if positions are "EURUSD"
+# position-এর symbol "EURUSD" হলে False ফেরত দেয়
 ```
 
-**Solution:** Use uppercase symbols
+**সমাধান:** symbol বড় হাতের অক্ষরে লিখুন
 ```python
 has_pos = await sugar.has_open_position("EURUSD")
 ```
 
-**Pitfall 2: Confusing with count**
+**সাধারণ ভুল ২: Confusing with count**
 ```python
-# has_open_position returns bool, not count
+# has_open_position count নয়, bool ফেরত দেয়
 if await sugar.has_open_position():
-    # Don't know HOW MANY positions
+    # position-এর সংখ্যা জানা যায় না
     pass
 ```
 
-**Solution:** Use count if you need number
+**সমাধান:** সংখ্যা জানতে count ব্যবহার করুন
 ```python
 count = await sugar.count_open_positions()
-print(f"Have {count} positions")
+print(f"{count}টি position আছে")
 ```
 
-**Pitfall 3: Not awaiting (async method)**
+**সাধারণ ভুল ৩: Not awaiting (async method)**
 ```python
 # ERROR: Forgetting await
 if sugar.has_open_position():  # Missing await
     pass
 ```
 
-**Solution:** Always await async methods
+**সমাধান:** Always await async methods
 ```python
 if await sugar.has_open_position():
     pass
@@ -220,21 +220,21 @@ if await sugar.has_open_position():
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Quick pre-check pattern**
+**পরামর্শ ১: Quick pre-check pattern**
 ```python
-# Common pattern: check before action
+# কাজের আগে পরীক্ষা করা একটি প্রচলিত পদ্ধতি
 if await sugar.has_open_position("EURUSD"):
-    print("Already trading EURUSD")
+    print("EURUSD-এ ইতিমধ্যে ট্রেড চলছে")
 else:
-    # Safe to open new position
+    # নতুন position খোলা নিরাপদ
     await sugar.buy_market("EURUSD", volume=0.1)
 ```
 
-**Tip 2: Multiple symbol check**
+**পরামর্শ ২: Multiple symbol check**
 ```python
-# Check multiple symbols efficiently
+# একাধিক symbol দক্ষভাবে পরীক্ষা করুন
 symbols = ["EURUSD", "GBPUSD", "USDJPY"]
 
 for symbol in symbols:
@@ -244,23 +244,23 @@ for symbol in symbols:
         print(f"{symbol}: flat")
 ```
 
-**Tip 3: Use as assertion**
+**পরামর্শ ৩: Use as assertion**
 ```python
-# Ensure no positions before test
+# পরীক্ষা করার আগে নিশ্চিত করুন কোনো position খোলা নেই
 assert not await sugar.has_open_position(), "Must start with no positions"
 
-# Run test logic
+# পরীক্ষার logic চালান
 ticket = await sugar.buy_market(volume=0.01)
 
-# Verify position opened
+# position খোলা হয়েছে কি না নিশ্চিত করুন
 assert await sugar.has_open_position(), "Position should be open"
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
 - [count_open_positions](count_open_positions.md) - Get position count
-- [get_open_positions](get_open_positions.md) - Get all positions
-- [get_positions_by_symbol](get_positions_by_symbol.md) - Get symbol positions
-- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - Close all
+- [get_open_positions](get_open_positions.md) - সব position পান
+- [get_positions_by_symbol](get_positions_by_symbol.md) - symbol-এর position পান
+- [close_all_positions](../6.%20Position_Management/close_all_positions.md) - সব বন্ধ করুন

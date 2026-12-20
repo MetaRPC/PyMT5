@@ -1,22 +1,22 @@
-## order_close — How it works
+## order_close — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level method `order_close()` for **actually closing an already open trading position**.
+এই উদাহরণে low-level method `order_close()` দিয়ে **আগে থেকে খোলা trading position সত্যিই বন্ধ** করা দেখানো হয়েছে।
 
-Unlike calculation and validation methods, `order_close()` initiates an **actual trading operation** that:
+হিসাব ও validation method-এর মতো নয়, `order_close()` একটি **বাস্তব trading operation** শুরু করে, যা:
 
-* changes account state
-* closes the position
-* locks in the financial result
+* account state বদলায়;
+* position বন্ধ করে;
+* আর্থিক ফলাফল স্থির করে।
 
-The method is used when a position already exists and its `ticket` is known.
+position আগে থেকে খোলা এবং তার `ticket` জানা থাকলে এই method ব্যবহার হয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def order_close(
@@ -26,16 +26,16 @@ async def order_close(
 ) -> OrderCloseData
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous
-* executes a trading operation
-* works with a specific ticket
-* returns the execution result
+* method-টি asynchronous;
+* trading operation execute করে;
+* নির্দিষ্ট ticket নিয়ে কাজ করে;
+* execution result ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Closing entire position
+## 🧩 কোডের উদাহরণ — সম্পূর্ণ position বন্ধ করা
 
 ```python
 request = OrderCloseRequest(
@@ -47,125 +47,125 @@ request = OrderCloseRequest(
 result = await account.order_close(request)
 
 if result.returned_code == 10009:
-    print("[SUCCESS] Position closed")
+    print("[SUCCESS] position বন্ধ হয়েছে")
 else:
-    print(f"[FAILED] Code: {result.returned_code}")
-    print(f"Description: {result.returned_code_description}")
+    print(f"[FAILED] code: {result.returned_code}")
+    print(f"বিবরণ: {result.returned_code_description}")
 ```
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Specifying Position Ticket
+### 1️⃣ Position ticket নির্দিষ্ট করা
 
 ```python
 ticket=123456
 ```
 
-The ticket uniquely identifies the position:
+ticket দিয়ে নির্দিষ্ট position চেনা যায়:
 
-* the method does not search for the position automatically
-* does not check its existence beforehand
-* responsibility for ticket correctness lies with the user
+* method-টি নিজে position খোঁজে না;
+* position আছে কি না আগে পরীক্ষা করে না;
+* সঠিক ticket দেওয়ার দায়িত্ব user-এর।
 
-If the ticket is incorrect — the server will return an error.
+ticket ভুল হলে server error ফেরত দেয়।
 
 ---
 
-### 2️⃣ Full Position Close via `volume = 0`
+### 2️⃣ `volume = 0` দিয়ে পুরো position বন্ধ
 
 ```python
 volume=0
 ```
 
-Parameter feature:
+এই parameter-এর বৈশিষ্ট্য:
 
-* `0` means **close position completely**
-* the server determines the current position volume itself
-* no need to know the actual size
+* `0` মানে **পুরো position বন্ধ**;
+* বর্তমান position volume server নিজেই নির্ধারণ করে;
+* প্রকৃত size জানা দরকার হয় না।
 
-If you specify `volume > 0`, a **partial close** will be executed.
+`volume > 0` দিলে **আংশিক close** হবে।
 
 ---
 
-### 3️⃣ Slippage Control
+### 3️⃣ Slippage নিয়ন্ত্রণ
 
 ```python
 slippage=20
 ```
 
-This parameter sets:
+এই parameter নির্ধারণ করে:
 
-* maximum acceptable price deviation
-* protection against unfavorable execution
-* trading constraint, not API logic
+* সর্বোচ্চ গ্রহণযোগ্য price deviation;
+* প্রতিকূল execution থেকে সুরক্ষা;
+* trading constraint, API logic নয়।
 
-If the price moved beyond the acceptable range — the close may be rejected.
+price গ্রহণযোগ্য সীমার বাইরে চলে গেলে close request reject হতে পারে।
 
 ---
 
-### 4️⃣ Executing Trading Operation
+### 4️⃣ Trading operation execute
 
 ```python
 result = await account.order_close(request)
 ```
 
-At this stage:
+এই ধাপে:
 
-* a trading command is sent to the server
-* an attempt to close the position at market occurs
-* account state may change
+* server-এ trading command পাঠানো হয়;
+* market price-এ position বন্ধের চেষ্টা হয়;
+* account state বদলাতে পারে।
 
-This is an **unsafe operation** in the sense that it affects the trading result.
+trading result-এ প্রভাব ফেলে বলে এটি একটি **ঝুঁকিপূর্ণ operation**।
 
 ---
 
-### 5️⃣ Checking Execution Result
+### 5️⃣ Execution result পরীক্ষা
 
 ```python
 result.returned_code
 ```
 
-The return code determines the operation outcome:
+return code operation-এর ফল জানায়:
 
-* `10009` — successful execution
-* any other value — rejection
+* `10009` — সফল execution;
+* অন্য যেকোনো value — rejection।
 
-Additionally, a text description of the rejection reason is returned.
+rejection-এর কারণের text description-ও ফেরত আসে।
 
-Checking the result is a mandatory part of correct method usage.
-
----
-
-## The Role of Low-Level Method
-
-Clear boundary of responsibility:
-
-**`order_close()`**:
-
-* sends the position close command
-* attempts to execute it on the server
-* returns the technical result
-
-**User code**:
-
-* selects the position to close
-* determines the close volume
-* sets acceptable slippage
-* analyzes the result
-* makes further decisions
+result পরীক্ষা করা method-টির সঠিক ব্যবহারের আবশ্যিক অংশ।
 
 ---
 
-## Summary
+## Low-level method-এর ভূমিকা
 
-The `order_close()` method is used for **explicit and controlled position closing**.
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-Correct usage pattern:
+**`order_close()`-এর কাজ:**
 
-> **form request → send → check result → act further**
+* position বন্ধের command পাঠানো;
+* server-এ execute করার চেষ্টা করা;
+* technical result ফেরত দেওয়া;
 
-This is a basic building block for automated trading systems, risk management, and market exit strategies.
+**user code-এর কাজ:**
+
+* কোন position বন্ধ হবে তা বেছে নেওয়া;
+* close volume নির্ধারণ করা;
+* গ্রহণযোগ্য slippage নির্ধারণ করা;
+* result বিশ্লেষণ করা;
+* পরবর্তী সিদ্ধান্ত নেওয়া।
+
+---
+
+## সারসংক্ষেপ
+
+`order_close()` method **নিয়ন্ত্রিতভাবে নির্দিষ্ট position বন্ধ** করতে ব্যবহৃত হয়।
+
+সঠিক ব্যবহারের ধাপ:
+
+> **request তৈরি → পাঠানো → result পরীক্ষা → পরবর্তী ব্যবস্থা**
+
+automated trading system, risk management ও market exit strategy তৈরির এটি একটি মৌলিক building block।

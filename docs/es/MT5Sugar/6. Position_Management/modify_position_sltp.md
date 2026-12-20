@@ -15,6 +15,7 @@ async def modify_position_sltp(
 ) -> bool
 ```
 
+
 ## 🔽 Parámetros
 
 | Parámetro | Tipo | Obligatorio | Predeterminado | Descripción |
@@ -38,6 +39,21 @@ Devuelve `True` si `return_code == 10009` y `False` si la modificación falla. G
 
 Sugar obtiene las posiciones mediante `Service.get_opened_orders()`, busca el ticket, conserva los niveles omitidos, construye `OrderModifyRequest` y lo envía mediante `Service.modify_order()` y `Account.order_modify()` al terminal. Devuelve el resultado de la operación.
 
+```
+MT5Sugar.modify_position_sltp()
+    ↓ busca la posición
+MT5Service.get_opened_orders()
+    ↓ conserva los SL/TP actuales omitidos
+    ↓ crea OrderModifyRequest
+MT5Service.modify_order()
+    ↓ llama a
+MT5Account.order_modify()
+    ↓ llamada gRPC
+TradingHelperService.OrderModify()
+    ↓ terminal MT5
+```
+
+
 **Archivos relacionados:** `src/pymt5/mt5_sugar.py:1196`, `src/pymt5/mt5_service.py:963`, `package/MetaRpcMT5/helpers/mt5_account.py:1758`.
 
 ## Cuándo usarlo
@@ -46,53 +62,237 @@ Sugar obtiene las posiciones mediante `Service.get_opened_orders()`, busca el ti
 
 ## 🔗 Ejemplos
 
-### Cambiar ambos niveles
+### Ejemplo 1: añadir SL/TP a una posición abierta
 
 ```python
-ticket = await sugar.buy_market(volume=0.1)
-success = await sugar.modify_position_sltp(
+from pymt5 import MT5Account, MT5Service, MT5Sugar
+
+async def add_stops():
+    account = MT5Account.create(
+        user=591129415,
+        password="your_password",
+        grpc_server="mt5.mrpc.pro:443",
+    )
+    service = MT5Service(account)
+    sugar = MT5Sugar(service, default_symbol="EURUSD")
+    await sugar.quick_connect("YourBroker-Demo")
+
+    ticket = await sugar.buy_market(volume=0.1)
+    print(f"Posición abierta: #{ticket}")
+
+    success = await sugar.modify_position_sltp(
+        ticket=ticket,
+        sl=1.0800,  # Stop Loss en 1.0800
+        tp=1.0950   # Take Profit en 1.0950
+    )
+    if success:
+        print("SL/TP añadidos correctamente")
+    else:
+        print("No se pudieron añadir SL/TP")
+```
+
+
+### Ejemplo 2: mover el Stop Loss al punto de equilibrio
+
+```python
+import asyncio
+
+async def breakeven_stop():
+    account = MT5Account.create(
+        user=591129415,
+        password="your_password",
+        grpc_server="mt5.mrpc.pro:443",
+    )
+    service = MT5Service(account)
+    sugar = MT5Sugar(service, default_symbol="EURUSD")
+    await sugar.quick_connect("YourBroker-Demo")
+
+    ticket = await sugar.buy_market_with_sltp(
+        volume=0.1,
+        sl_pips=50,  # SL inicial de 50 pips
+        tp_pips=100
+    )
+    entry_price = await sugar.get_ask()  # 1.0850
+
+    while True:
+        current_price = await sugar.get_bid()
+        if current_price >= entry_price + 0.0030:
+            success = await sugar.modify_position_sltp(
+                ticket=ticket,
+                sl=entry_price,  # Mover SL a la entrada
+                tp=None          # Conservar el TP actual
+            )
+            if success:
+                print("Stop Loss movido al punto de equilibrio")
+                break
+        await asyncio.sleep(5)
+```
+
+
+### Ejemplo 3: trailing stop
+
+```python
+import asyncio
+
+async def trailing_stop():
+    account = MT5Account.create(
+        user=591129415,
+        password="your_password",
+        grpc_server="mt5.mrpc.pro:443",
+    )
+    service = MT5Service(account)
+    sugar = MT5Sugar(service, default_symbol="EURUSD")
+    await sugar.quick_connect("YourBroker-Demo")
+
+    ticket = await sugar.buy_market(volume=0.1)
+    entry_price = await sugar.get_ask()
+    trailing_distance = 0.0030  # 30 pips
+    best_price = entry_price
+    current_sl = entry_price - 0.0050  # SL inicial a 50 pips
+    await sugar.modify_position_sltp(ticket, sl=current_sl, tp=None)
+
+    while True:
+        current_price = await sugar.get_bid()
+        if current_price > best_price:
+            best_price = current_price
+            new_sl = best_price - trailing_distance
+            # Subir el SL, nunca bajarlo.
+            if new_sl > current_sl:
+                success = await sugar.modify_position_sltp(
+                    ticket=ticket,
+                    sl=new_sl,
+                    tp=None
+                )
+                if success:
+                    current_sl = new_sl
+                    print(f"SL actualizado a {new_sl:.5f}")
+        await asyncio.sleep(5)
+```
+
+
+## Errores frecuentes
+
+### Usar la dirección incorrecta para SL y TP
+
+```python
+# Posición BUY abierta a 1.0850.
+ticket = await sugar.buy_market()
+
+# INCORRECTO: SL por encima y TP por debajo de la entrada.
+await sugar.modify_position_sltp(
+    ticket=ticket,
+    sl=1.0900,
+    tp=1.0800
+)
+```
+
+
+En una posición BUY, coloca SL por debajo y TP por encima:
+
+```python
+await sugar.modify_position_sltp(
     ticket=ticket,
     sl=1.0800,
     tp=1.0950
 )
-print("Niveles actualizados" if success else "No se pudieron actualizar")
 ```
 
-### Cambiar solo el Stop Loss
+
+### No gestionar el caso en que no se encuentra la posición
 
 ```python
-# None conserva el Take Profit actual
-success = await sugar.modify_position_sltp(ticket, sl=1.0820, tp=None)
+try:
+    await sugar.modify_position_sltp(ticket=999999, sl=1.0800)
+except ValueError as e:
+    print(e)  # "Position 999999 not found"
 ```
 
-### Mover el Stop Loss al punto de entrada
+
+Comprueba primero que el ticket siga en las posiciones abiertas:
 
 ```python
-positions = await sugar._service.get_opened_orders()
-for pos in positions.position_infos:
-    if pos.ticket == ticket:
-        success = await sugar.modify_position_sltp(
-            ticket,
+positions_data = await sugar._service.get_opened_orders()
+position_exists = any(
+    pos.ticket == ticket for pos in positions_data.position_infos
+)
+if position_exists:
+    await sugar.modify_position_sltp(ticket, sl=1.0800)
+else:
+    print(f"No se encontró la posición {ticket}")
+```
+
+
+### Colocar SL/TP demasiado cerca del precio actual
+
+```python
+# El bróker exige una distancia mínima de 10 pips.
+bid = await sugar.get_bid()  # 1.0850
+
+# INCORRECTO: el SL queda a solo 2 pips.
+success = await sugar.modify_position_sltp(
+    ticket=ticket,
+    sl=bid - 0.0002
+)
+# La modificación puede devolver False.
+```
+
+
+Respeta la distancia mínima del bróker, por ejemplo, 10 pips:
+
+```python
+bid = await sugar.get_bid()
+success = await sugar.modify_position_sltp(
+    ticket=ticket,
+    sl=bid - 0.0010
+)
+```
+
+
+## Consejos prácticos
+
+### Modificar solo un nivel o ambos
+
+```python
+# Cambiar solo el SL y conservar el TP actual.
+await sugar.modify_position_sltp(ticket, sl=1.0800, tp=None)
+
+# Cambiar solo el TP y conservar el SL actual.
+await sugar.modify_position_sltp(ticket, sl=None, tp=1.1000)
+
+# Modificar ambos niveles.
+await sugar.modify_position_sltp(ticket, sl=1.0800, tp=1.1000)
+
+# Eliminar SL y TP.
+await sugar.modify_position_sltp(ticket, sl=0.0, tp=0.0)
+```
+
+
+### Modificar el SL de varias posiciones rentables
+
+```python
+positions_data = await sugar._service.get_opened_orders()
+for pos in positions_data.position_infos:
+    if pos.profit > 0:
+        await sugar.modify_position_sltp(
+            pos.ticket,
             sl=pos.price_open,
             tp=None
         )
-        print(f"Resultado de la modificación: {success}")
+        print(f"Posición #{pos.ticket} movida al punto de equilibrio")
+```
+
+
+### Consultar los niveles actuales antes de modificarlos
+
+```python
+positions_data = await sugar._service.get_opened_orders()
+for pos in positions_data.position_infos:
+    if pos.ticket == ticket:
+        print(f"SL actual: {pos.stop_loss}")
+        print(f"TP actual: {pos.take_profit}")
         break
 ```
 
-## Errores frecuentes
-
-**No comprobar el resultado:** `False` significa que el terminal no confirmó la modificación. Comprueba el valor devuelto y revisa la posición.
-
-**Indicar un nivel incorrecto:** en una posición BUY, el SL suele quedar por debajo y el TP por encima del precio actual; en una SELL, suele ser al contrario. Respeta también los límites del bróker.
-
-**Usar un ticket que no es de una posición abierta:** el método genera `ValueError` si no encuentra el ticket entre las posiciones abiertas.
-
-## Consejos
-
-- Consulta la posición y sus niveles antes de modificarlos.
-- Pasa `None` para conservar el nivel que no quieres cambiar.
-- Gestiona tanto `ValueError` como el resultado `False`.
 
 ## 📚 Véase también
 

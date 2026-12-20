@@ -211,25 +211,25 @@ async def calculate_pip_value():
     symbol = "EURUSD"
     info = await sugar.get_symbol_info(symbol)
 
-    # احسب قيمة البيب للوت واحد
+    # احسب قيمة البيب لlots واحد
     # في الفوركس: pip_value = point * 10 * contract_size
     pip_value = info.point * 10 * info.contract_size
 
-    print(f"قيمة البيب لـ {symbol} (لوت واحد):")
+    print(f"قيمة البيب لـ {symbol} (lots واحد):")
     print(f"  قيمة point: {info.point}")
     print(f"  حجم العقد: {info.contract_size}")
     print(f"  البيب الواحد = ${pip_value:.2f}")
 
-    # للوت بحجم 0.1
+    # لlots بحجم 0.1
     pip_value_mini = pip_value * 0.1
-    print(f"  لوت 0.1: ${pip_value_mini:.2f} لكل بيب")
+    print(f"  lots 0.1: ${pip_value_mini:.2f} لكل بيب")
 
 # الناتج:
-# EURUSD Pip Value (1 lot):
+# قيمة النقطة لرمز EURUSD (lots واحد):
 #   قيمة point: 1e-05
 #   حجم العقد: 100000.0
 #   البيب الواحد = $10.00
-#   لوت 0.1: $1.00 لكل بيب
+#   lots 0.1: $1.00 لكل بيب
 ```
 
 ---
@@ -326,7 +326,7 @@ async def get_cached_symbol_info(sugar, symbol):
 
     return symbol_cache[symbol]
 
-# Use cached info
+# استخدم المعلومات المخزنة مؤقتًا
 info = await get_cached_symbol_info(sugar, "EURUSD")
 ```
 

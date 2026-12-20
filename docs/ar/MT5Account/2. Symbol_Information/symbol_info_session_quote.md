@@ -2,7 +2,7 @@
 
 > **الطلب:** استرجاع وقتي بدء جلسة الأسعار وانتهائها لرمز معين.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_info_session_quote(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`

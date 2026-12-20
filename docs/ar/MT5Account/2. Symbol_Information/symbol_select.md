@@ -2,7 +2,7 @@
 
 > **الطلب:** إضافة رمز إلى نافذة Market Watch أو إزالته منها ليصبح متاحًا للتداول والاشتراك في البيانات.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_select(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`

@@ -1,18 +1,18 @@
-## account_info_integer — How it works
+## account_info_integer — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to retrieve **integer account properties** using the low-level asynchronous method `account_info_integer()`.
+এই উদাহরণে low-level asynchronous method `account_info_integer()` ব্যবহার করে account-এর **integer property** কীভাবে পাওয়া যায়, তা দেখানো হয়েছে।
 
-The method is used to request values that are represented in MetaTrader as integers: whether trading is allowed, leverage size, account login, trade mode, and other flags or parameters.
+MetaTrader-এ integer হিসেবে থাকা value চাইতে এই method ব্যবহার করা হয়—যেমন trading অনুমোদিত কি না, leverage-এর পরিমাণ, account login, trade mode এবং অন্যান্য flag বা parameter।
 
-Unlike `account_info_double()`, this method always returns an **integer (`int`)**.
+`account_info_double()`-এর মতো নয়; এই method সব সময় **integer (`int`)** ফেরত দেয়।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def account_info_integer(
@@ -22,54 +22,54 @@ async def account_info_integer(
 ) -> int
 ```
 
-**Key Points:**
+**মূল বিষয়গুলো:**
 
-* The method is asynchronous and called with `await`.
-* `property_id` specifies **which integer property** of the account to request.
-* `deadline` and `cancellation_event` control call execution time.
-* The result is returned as a regular Python `int`.
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `property_id` দিয়ে account-এর **কোন integer property** চাওয়া হবে তা নির্দিষ্ট করা হয়।
+* `deadline` ও `cancellation_event` call চলার সময়সীমা ও বাতিলকরণ নিয়ন্ত্রণ করে।
+* ফলাফল সাধারণ Python `int` হিসেবে ফেরত আসে।
 
 ---
 
-## 🧩 Code Example — Pre-validation of Account Before Trading
+## 🧩 কোডের উদাহরণ — ট্রেডের আগে account যাচাই
 
 ```python
 async def validate_account_for_trading(account: MT5Account) -> bool:
     deadline = datetime.now(timezone.utc) + timedelta(seconds=5)
 
-    # Check: is trading allowed on the account
+    # account-এ trading অনুমোদিত কি না পরীক্ষা করুন
     trade_allowed = await account.account_info_integer(
         account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_TRADE_ALLOWED,
         deadline
     )
 
     if not trade_allowed:
-        print("[ERROR] Trading is disabled on this account")
+        print("[ERROR] এই account-এ trading বন্ধ আছে")
         return False
 
-    # Check: is leverage configured correctly
+    # leverage সঠিকভাবে সেট করা আছে কি না পরীক্ষা করুন
     leverage = await account.account_info_integer(
         account_info_pb2.AccountInfoIntegerPropertyType.ACCOUNT_LEVERAGE,
         deadline
     )
 
     if leverage < 1:
-        print("[ERROR] Invalid leverage setting")
+        print("[ERROR] leverage-এর সেটিং সঠিক নয়")
         return False
 
-    print(f"[OK] Account ready to trade (Leverage: 1:{leverage})")
+    print(f"[OK] account ট্রেডের জন্য প্রস্তুত (leverage: 1:{leverage})")
     return True
 ```
 
-In this example, `account_info_integer()` is used as a source of **flags and parameters** needed for basic validation of account readiness for trading.
+এই উদাহরণে trading-এর জন্য account প্রস্তুত কি না, তা প্রাথমিকভাবে যাচাই করতে দরকারি **flag ও parameter** পাওয়ার উৎস হিসেবে `account_info_integer()` ব্যবহার করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Checking Trading Permission
+### 1️⃣ Trading-এর অনুমতি পরীক্ষা
 
 ```python
 trade_allowed = await account.account_info_integer(
@@ -78,38 +78,38 @@ trade_allowed = await account.account_info_integer(
 )
 ```
 
-Here, a request is made for a single integer account property — a flag that indicates whether trading is allowed.
+এখানে account-এর একটি integer property চেয়ে request করা হয়—এই flag-টি জানায় trading অনুমোদিত কি না।
 
-* the method performs an asynchronous call
-* the return value is an integer (`int`)
+* method-টি asynchronous call করে;
+* return value হলো integer (`int`)।
 
-In practice, this value is used as a boolean flag:
+বাস্তবে এই value boolean flag হিসেবে ব্যবহৃত হয়:
 
-* `0` — trading is disabled
-* non-zero value — trading is allowed
+* `0` — trading বন্ধ;
+* শূন্য নয় এমন value — trading অনুমোদিত।
 
-The method itself **does not interpret** this value — it only returns a number.
+method-টি নিজে এই value-র **অর্থ নির্ধারণ করে না**—শুধু number ফেরত দেয়।
 
 ---
 
-### 2️⃣ Using the Value in Application Logic
+### 2️⃣ Application logic-এ value ব্যবহার
 
 ```python
 if not trade_allowed:
-    print("[ERROR] Trading is disabled on this account")
+    print("[ERROR] এই account-এ trading বন্ধ আছে")
     return False
 ```
 
-At this stage, regular user logic begins:
+এই ধাপ থেকে application-এর সাধারণ logic শুরু হয়:
 
-* the value received from `account_info_integer()` is used in a condition
-* when trading is disabled, function execution terminates
+* `account_info_integer()` থেকে পাওয়া value-টি condition-এ ব্যবহার হয়;
+* trading বন্ধ থাকলে function-এর execution শেষ হয়ে যায়।
 
-This decision is completely **outside the responsibility of the low-level API**.
+এই সিদ্ধান্তের দায়িত্ব সম্পূর্ণভাবে **low-level API-এর বাইরে**।
 
 ---
 
-### 3️⃣ Checking Leverage
+### 3️⃣ Leverage পরীক্ষা
 
 ```python
 leverage = await account.account_info_integer(
@@ -118,44 +118,44 @@ leverage = await account.account_info_integer(
 )
 ```
 
-Here, a second call to the same method is performed, but with a different `property_id`.
+এখানে একই method-এ দ্বিতীয়বার call করা হয়েছে, তবে `property_id` আলাদা।
 
-Important:
+মনে রাখুন:
 
-* each call requests **exactly one property**
-* the method does not cache values
-* each value is retrieved independently
+* প্রতিটি call-এ **ঠিক একটি property** চাওয়া হয়;
+* method-টি value cache করে না;
+* প্রতিটি value আলাদাভাবে আনা হয়।
 
 ---
 
-### 4️⃣ Applying the Check
+### 4️⃣ শর্ত যাচাই
 
 ```python
 if leverage < 1:
-    print("[ERROR] Invalid leverage setting")
+    print("[ERROR] leverage-এর সেটিং সঠিক নয়")
     return False
 ```
 
-The received value is used directly:
+পাওয়া value সরাসরি ব্যবহার করা হয়:
 
-* compared against expected threshold
-* when value is incorrect, execution is interrupted
+* নির্ধারিত threshold-এর সঙ্গে তুলনা করা হয়;
+* value সঠিক না হলে execution থেমে যায়।
 
-As in the previous case:
+আগের ধাপের মতোই:
 
-* the method doesn't know which leverage is considered acceptable
-* value interpretation is the calling code's responsibility
+* কোন leverage গ্রহণযোগ্য, method-টি তা জানে না;
+* value-টির ব্যাখ্যা করার দায়িত্ব call করা code-এর।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-In this example, `account_info_integer()` is used as a simple source of integer account parameters.
+এই উদাহরণে account-এর integer parameter পাওয়ার সহজ উৎস হিসেবে `account_info_integer()` ব্যবহার করা হয়েছে।
 
-The method is called multiple times with different `property_id`, and all decision-making logic is built on top of the returned values.
+আলাদা `property_id` দিয়ে method-টি একাধিকবার call করা হয়; ফেরত আসা value-গুলোর ওপর ভিত্তি করেই সিদ্ধান্ত নেওয়ার logic চলে।
 
-This approach allows:
+এই পদ্ধতিতে:
 
-* separating data retrieval from interpretation
-* reusing low-level API in different strategies
-* explicitly controlling trading logic behavior
+* data আনা ও তার ব্যাখ্যাকে আলাদা রাখা যায়;
+* বিভিন্ন strategy-তে low-level API পুনরায় ব্যবহার করা যায়;
+* trading logic-এর আচরণ স্পষ্টভাবে নিয়ন্ত্রণ করা যায়।

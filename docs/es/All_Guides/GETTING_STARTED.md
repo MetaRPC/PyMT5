@@ -6,7 +6,7 @@
 
 ## 🎯 ¿Qué es PyMT5?
 
-**PyMT5** es una biblioteca cliente de Python de nivel industrial y con tipado seguro para interactuar con terminales **MetaTrader 5** mediante **gRPC** de alto rendimiento. Elimina los complejos envoltorios de DLL en C++ y ofrece un trading programático directo y fiable.
+**PyMT5** es una biblioteca cliente de Python de nivel industrial y con tipado seguro para interactuar con terminales **MetaTrader 5** mediante **gRPC** de alto rendimiento. Elimina los complejos wrappers de DLL en C++ y ofrece un trading programático directo y fiable.
 
 Está organizada en **tres capas** que puedes combinar libremente:
 
@@ -19,7 +19,7 @@ Consulta el [Mapa del proyecto](PROJECT_MAP.md) para ver cómo encajan.
 ### 🌟 Ventajas clave
 
 -  **Alto rendimiento**: streaming gRPC nativo para ticks de precio y ejecución de operaciones en menos de un milisegundo.
--  **Arquitectura de tres capas**: gRPC de bajo nivel (`MT5Account`), métodos envoltorio tipados (`MT5Service`) y comodidad de alto nivel (`MT5Sugar`).
+-  **Arquitectura de tres capas**: gRPC de bajo nivel (`MT5Account`), wrappers tipados (`MT5Service`) y comodidad de alto nivel (`MT5Sugar`).
 -  **Conexión resiliente**: reconexión automática, retroceso exponencial y recuperación transparente del canal.
 -  **Cobertura completa**: toda la API del terminal MT5 — cuenta, datos de mercado, trading y streaming en tiempo real — a través de las tres capas.
 
@@ -27,11 +27,11 @@ Consulta el [Mapa del proyecto](PROJECT_MAP.md) para ver cómo encajan.
 
 ## 📦 Instalación y descargas
 
-Dos formas de usar PyMT5: toma **nuestro proyecto listo para usar** o toma **solo los stubs de protobuf** y construye tu propio cliente.
+Hay dos formas de usar PyMT5: clona **nuestro proyecto listo para usar** o descarga **solo los stubs de protobuf** y construye tu propio cliente.
 
-### 1 · Toma nuestro proyecto (recomendado)
+### 1 · Clona nuestro proyecto (recomendado)
 
-Todo lo que construimos, completo: las tres capas (`MT5Sugar` / `MT5Service` / `MT5Account`), los envoltorios tipados y los stubs generados — todo conectado entre sí. El SDK de tres capas viene **con el repositorio**, así que clónalo e instala el cliente de bajo nivel desde `package/`:
+Todo lo que construimos, completo: las tres capas (`MT5Sugar` / `MT5Service` / `MT5Account`), los wrappers tipados y los stubs generados — todo conectado entre sí. El SDK de tres capas viene **con el repositorio**, así que clónalo e instala el cliente de bajo nivel desde `package/`:
 
 ```bash
 git clone https://github.com/MetaRPC/PyMT5.git
@@ -40,13 +40,14 @@ python -m pip install ./package     # instala MetaRpcMT5 (MT5Account + stubs de 
 python examples/read_account.py     # primera ejecución de solo lectura
 ```
 
+
 Esto te da `MT5Account` (bajo nivel) del paquete `MetaRpcMT5` instalado, **además de** `MT5Service` y `MT5Sugar` (las capas media/alta en `src/pymt5/`) y los `examples/` ejecutables.
 
-> 🎓 **¿Nuevo por aquí? Empieza con el repositorio completo (el `git clone` de arriba).** Es la mejor entrada: tienes las **tres capas** una al lado de la otra (`MT5Account` → `MT5Service` → `MT5Sugar`) y **ejemplos escritos sobre cada una** que puedes ejecutar y leer. Aprende el SDK así primero — solo cuando te sientas cómodo deberías plantearte construir el tuyo a partir de los protos en crudo (opción 2 abajo).
+> 🎓 **¿Nuevo por aquí? Empieza con el repositorio completo (el `git clone` de arriba).** Es la mejor forma de empezar: tienes las **tres capas** una al lado de la otra (`MT5Account` → `MT5Service` → `MT5Sugar`) y **ejemplos que usan cada una** y que puedes ejecutar y consultar. Familiarízate primero con el SDK; cuando lo conozcas bien, podrás plantearte crear tu propio cliente directamente a partir de los protos (opción 2).
 
 > Ambas formas de importación funcionan: `from MetaRpcMT5 import MT5Account` y `from pymt5 import MT5Account, MT5Service, MT5Sugar`.
 
-### 2 · Toma solo los protos y constrúyelo tú mismo (gRPC en crudo)
+### 2 · Descarga solo los protos y crea tu cliente (gRPC directo)
 
 **Para uso avanzado — después de conocer el SDK.** Sáltate nuestras capas y habla con el gateway directamente desde los stubs generados. Los stubs vienen en la carpeta **`package/MetaRpcMT5/`** (`mt5_term_api_*_pb2.py`, `*_pb2_grpc.py` y los helpers).
 
@@ -61,15 +62,17 @@ git clone --depth 1 --filter=blob:none --no-checkout https://github.com/MetaRPC/
 cd PyMT5 && git sparse-checkout set --no-cone 'package/**' && git checkout
 ```
 
+
 Luego instala el runtime de gRPC + protobuf junto a ella:
 
 ```bash
 pip install grpcio grpcio-tools googleapis-common-protos
 ```
 
+
 Las fuentes **`.proto`** en crudo (para regenerar los stubs para otro lenguaje o versión) están en el **[MT5 Client API Explorer](https://mrpc.pro/explorer/mt5-client)** → *Download MT5 Protos*.
 
-> ⚠️ **Los stubs no son autónomos — toma la carpeta `package/MetaRpcMT5/` entera, no archivos sueltos.** Cada `*_pb2.py` importa de forma cruzada a sus vecinos y la subcarpeta `helpers/`. Esta vía te da **gRPC en crudo sin el SDK de tres capas** — consulta el [Inspector de protobuf](PROTOBUF_INSPECTOR_GUIDE.md).
+> ⚠️ **Los stubs no funcionan de forma independiente: descarga la carpeta `package/MetaRpcMT5/` entera, no archivos sueltos.** Cada `*_pb2.py` importa de forma cruzada a sus vecinos y la subcarpeta `helpers/`. Esta vía te da acceso **directo a gRPC, sin el SDK de tres capas** — consulta el [Inspector de protobuf](PROTOBUF_INSPECTOR_GUIDE.md).
 
 ---
 
@@ -104,12 +107,13 @@ async def main():
     await account.connect_by_server_name("MetaQuotes-Demo", base_chart_symbol="EURUSD", timeout_seconds=30)
 
     summary = await account.account_summary()
-    print(f"Balance: {summary.account_balance}, Equity: {summary.account_equity}")
+    print(f"Saldo: {summary.account_balance}, Patrimonio: {summary.account_equity}")
 
     await account.disconnect()
 
 asyncio.run(main())
 ```
+
 
 ---
 
@@ -127,6 +131,7 @@ print("opened #", ticket)
 await sugar.close_position(ticket)
 ```
 
+
 Los ayudantes de trading lanzan una excepción si el bróker rechaza la operación — envuélvelos en `try/except`. Consulta [Códigos de retorno y el modelo de errores](RETURN_CODES_REFERENCE.md).
 
 ---
@@ -142,6 +147,7 @@ account = service.get_account()  # MT5Account — protobuf puro
 quote = await service.get_symbol_tick("EURUSD")   # tick tipado → .bid / .ask
 tick = await account.symbol_info_tick("EURUSD")   # *Data protobuf puro
 ```
+
 
 ---
 

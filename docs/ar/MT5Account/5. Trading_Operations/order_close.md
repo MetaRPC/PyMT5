@@ -253,7 +253,7 @@ async def partial_close():
     )
 
     try:
-        # إغلاق نصف مركز بحجم 0.10 لوت
+        # إغلاق نصف مركز بحجم 0.10 lots
         request = trading_pb2.OrderCloseRequest(
             ticket=123456,
             volume=0.05,  # Close 0.05 lots
@@ -264,8 +264,8 @@ async def partial_close():
 
         if result.returned_code == 10009:
             print(f"[نجاح] تم تنفيذ الإغلاق الجزئي!")
-            print(f"  الحجم المغلق: 0.05 لوت")
-            print(f"  المتبقي: 0.05 لوت")
+            print(f"  الحجم المغلق: 0.05 lots")
+            print(f"  المتبقي: 0.05 lots")
         else:
             print(f"[فشل] {result.returned_code_description}")
 

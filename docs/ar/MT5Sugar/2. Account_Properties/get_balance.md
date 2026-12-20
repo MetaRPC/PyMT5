@@ -121,7 +121,7 @@ print(f"المخاطرة (2%):   ${risk_amount:.2f}")
 
 # الأفضل: استخدم calculate_position_size()
 lot_size = await sugar.calculate_position_size("EURUSD", risk_percent, 50)
-print(f"حجم اللوت:    {lot_size:.2f}")
+print(f"حجم الlots:    {lot_size:.2f}")
 ```
 
 ---

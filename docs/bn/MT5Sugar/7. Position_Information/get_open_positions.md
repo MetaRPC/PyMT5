@@ -1,16 +1,16 @@
-# Get All Open Positions (`get_open_positions`)
+# সব খোলা position সংগ্রহ (`get_open_positions`)
 
-> **Sugar method:** Returns list of all currently open positions.
+> **Sugar method:** বর্তমানে খোলা সব position-এর list ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_open_positions()`
-* **Returns:** List of position objects
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** position object-এর list
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_open_positions(self)
@@ -18,39 +18,39 @@ async def get_open_positions(self)
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
 None
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| ধরন | বিবরণ |
 |------|-------------|
-| `list[PositionInfo]` | List of all open positions (empty list if none) |
+| `list[PositionInfo]` | সব খোলা position-এর list (না থাকলে খালি list) |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Fetches all currently open positions from terminal
-- Returns as Python list
-- Each position contains full information (ticket, symbol, volume, profit, etc.)
-- Returns empty list if no positions open
+- terminal থেকে বর্তমানে খোলা সব position আনে
+- Python list হিসেবে ফেরত দেয়
+- প্রতিটি position-এ ticket, symbol, volume, profit ইত্যাদির সম্পূর্ণ তথ্য থাকে
+- কোনো position খোলা না থাকলে খালি list ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Returns actual position objects (not summary)
-- List may be empty (no positions)
-- Each position has: ticket, symbol, type, volume, price_open, profit, sl, tp, etc.
-- Sorted by default sort mode (0)
+- সংক্ষিপ্ত তথ্য নয়, সম্পূর্ণ position object ফেরত দেয়
+- খোলা position না থাকলে list খালি হতে পারে
+- প্রতিটি position-এ ticket, symbol, type, volume, price_open, profit, sl, tp ইত্যাদি থাকে
+- ডিফল্ট sort mode (0) অনুযায়ী সাজানো
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_open_positions()
@@ -64,16 +64,16 @@ TradingHelperService.OpenedOrders()
     ↓ returns position_infos list
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.get_opened_orders() with sort_mode=0
-2. Service forwards to Account.opened_orders()
-3. Account sends gRPC request to terminal
-4. Terminal returns all open positions
-5. Sugar converts to Python list from position_infos
-6. Returns list (may be empty)
+১. Sugar, sort_mode=0 দিয়ে Service.get_opened_orders() call করে
+২. Service request-টি Account.opened_orders()-এ পাঠায়
+৩. Account terminal-এ gRPC request পাঠায়
+৪. terminal সব খোলা position ফেরত দেয়
+৫. Sugar position_infos-কে Python list-এ রূপান্তর করে
+৬. list ফেরত দেয় (খালি হতে পারে)
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1338`
 - Service: `src/pymt5/mt5_service.py:742`
@@ -81,26 +81,26 @@ TradingHelperService.OpenedOrders()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_open_positions()` when:**
+**`get_open_positions()` ব্যবহার করুন, যখন:**
 
-- Need to iterate through all positions
-- Checking position details
-- Building custom position filters
-- Monitoring all active trades
+- সব position ধরে কাজ করতে
+- position-এর বিস্তারিত তথ্য দেখা
+- নিজস্ব filter তৈরি করতে
+- সব active trade পর্যবেক্ষণ করতে
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Only need position count (use `count_open_positions()`)
-- Only checking if positions exist (use `has_open_position()`)
-- Only need specific position (use `get_position_by_ticket()`)
+- শুধু সংখ্যা দরকার হলে (`count_open_positions()` ব্যবহার করুন)
+- শুধু position আছে কি না দেখতে চাইলে (`has_open_position()` ব্যবহার করুন)
+- শুধু নির্দিষ্ট position দরকার হলে (`get_position_by_ticket()` ব্যবহার করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: List All Positions
+### উদাহরণ ১: List All Positions
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -116,26 +116,26 @@ async def list_positions():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get all positions
+    # সব position পান
     positions = await sugar.get_open_positions()
 
     if not positions:
-        print("No open positions")
+        print("কোনো খোলা position নেই")
     else:
-        print(f"Open positions: {len(positions)}")
+        print(f"খোলা position: {len(positions)}")
 
         for pos in positions:
             print(f"#{pos.ticket}: {pos.symbol} {pos.volume} lots, "
                   f"Profit: ${pos.profit:.2f}")
 
 # Output:
-# Open positions: 3
+# খোলা position: 3
 # #123456: EURUSD 0.1 lots, Profit: $12.50
 # #123457: GBPUSD 0.05 lots, Profit: -$5.30
 # #123458: USDJPY 0.2 lots, Profit: $25.80
 ```
 
-### Example 2: Calculate Statistics
+### উদাহরণ ২: Calculate Statistics
 
 ```python
 async def position_statistics():
@@ -152,19 +152,19 @@ async def position_statistics():
     positions = await sugar.get_open_positions()
 
     if positions:
-        # Calculate stats
+        # হিসাব করুন stats
         total_volume = sum(pos.volume for pos in positions)
         total_profit = sum(pos.profit for pos in positions)
         profitable = sum(1 for pos in positions if pos.profit > 0)
         losing = sum(1 for pos in positions if pos.profit < 0)
 
-        print(f"Total positions: {len(positions)}")
-        print(f"Total volume: {total_volume} lots")
-        print(f"Total profit: ${total_profit:.2f}")
-        print(f"Profitable: {profitable}, Losing: {losing}")
+        print(f"মোট position: {len(positions)}")
+        print(f"মোট Volume: {total_volume} lots")
+        print(f"মোট Profit: ${total_profit:.2f}")
+        print(f"লাভে আছে: {profitable}, ক্ষতিতে আছে: {losing}")
 ```
 
-### Example 3: Close All Profitable Positions
+### উদাহরণ ৩: Close All Profitable Positions
 
 ```python
 async def close_profitable():
@@ -189,41 +189,41 @@ async def close_profitable():
                 closed_count += 1
                 print(f"Closed #{pos.ticket} with ${pos.profit:.2f} profit")
 
-    print(f"Closed {closed_count} profitable positions")
+    print(f"লাভে থাকা {closed_count}টি position বন্ধ করা হয়েছে")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Assuming positions list is never empty**
+**সাধারণ ভুল ১: positions list কখনো খালি হয় না ধরে নেওয়া**
 ```python
-# ERROR: Crashes if no positions
+# ERROR: position না থাকলে program crash করে
 positions = await sugar.get_open_positions()
 first_position = positions[0]  # IndexError if empty
 ```
 
-**Solution:** Always check if list is empty
+**সমাধান:** list খালি কি না সব সময় পরীক্ষা করুন
 ```python
 positions = await sugar.get_open_positions()
 
 if positions:
     first_position = positions[0]
 else:
-    print("No positions open")
+    print("কোনো position খোলা নেই")
 ```
 
-**Pitfall 2: Modifying while iterating**
+**সাধারণ ভুল ২: Modifying while iterating**
 ```python
-# ERROR: Modifying list while iterating
+# ERROR: iterate করার সময় list পরিবর্তন করা
 positions = await sugar.get_open_positions()
 
 for pos in positions:
     await sugar.close_position(pos.ticket)
-    # List may change during iteration
+    # iteration চলাকালে list পরিবর্তিত হতে পারে
 ```
 
-**Solution:** Iterate over copy or collect tickets first
+**সমাধান:** list-এর copy-তে iterate করুন, অথবা আগে ticket-গুলো সংগ্রহ করুন
 ```python
 positions = await sugar.get_open_positions()
 tickets = [pos.ticket for pos in positions]
@@ -232,15 +232,15 @@ for ticket in tickets:
     await sugar.close_position(ticket)
 ```
 
-**Pitfall 3: Not handling position types**
+**সাধারণ ভুল ৩: Not handling position types**
 ```python
-# Treating all positions as BUY
+# সব position-কে BUY ধরে নেওয়া
 for pos in positions:
-    # pos.type might be SELL!
+    # pos.type, SELL-ও হতে পারে!
     pass
 ```
 
-**Solution:** Check position type
+**সমাধান:** Check position type
 ```python
 for pos in positions:
     if pos.type == 0:  # BUY
@@ -251,13 +251,13 @@ for pos in positions:
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Filter by multiple criteria**
+**পরামর্শ ১: Filter by multiple criteria**
 ```python
 positions = await sugar.get_open_positions()
 
-# Get large profitable EUR positions
+# EUR-এ লাভে থাকা বড় position খুঁজুন
 eur_profitable = [
     pos for pos in positions
     if 'EUR' in pos.symbol
@@ -265,16 +265,16 @@ eur_profitable = [
     and pos.volume >= 0.1
 ]
 
-print(f"Found {len(eur_profitable)} large profitable EUR positions")
+print(f"EUR-এ লাভে থাকা বড় {len(eur_profitable)}টি position পাওয়া গেছে")
 ```
 
-**Tip 2: Group by symbol**
+**পরামর্শ ২: Group by symbol**
 ```python
 from collections import defaultdict
 
 positions = await sugar.get_open_positions()
 
-# Group positions by symbol
+# symbol অনুযায়ী position-গুলো group করুন
 by_symbol = defaultdict(list)
 for pos in positions:
     by_symbol[pos.symbol].append(pos)
@@ -286,24 +286,24 @@ for symbol, symbol_positions in by_symbol.items():
           f"{total_volume} lots, ${total_profit:.2f}")
 ```
 
-**Tip 3: Sort by profit**
+**পরামর্শ ৩: Sort by profit**
 
 ```python
 positions = await sugar.get_open_positions()
 
-# Sort by profit (descending)
+# profit অনুযায়ী সাজান (বেশি থেকে কম)
 sorted_positions = sorted(positions, key=lambda p: p.profit, reverse=True)
 
-print("Best performers:")
+print("সেরা ফল করা symbol-গুলো:")
 for pos in sorted_positions[:3]:
     print(f"#{pos.ticket}: ${pos.profit:.2f}")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
 - [get_position_by_ticket](get_position_by_ticket.md) - Get specific position
 - [get_positions_by_symbol](get_positions_by_symbol.md) - Filter by symbol
 - [count_open_positions](count_open_positions.md) - Get position count
-- [has_open_position](has_open_position.md) - Check if positions exist
+- [has_open_position](has_open_position.md) - position আছে কি না পরীক্ষা করুন

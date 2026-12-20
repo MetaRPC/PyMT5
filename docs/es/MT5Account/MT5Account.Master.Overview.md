@@ -77,7 +77,7 @@ async def main():
         # Llamar a un método asíncrono mediante account_summary() (RECOMENDADO)
         summary = await account.account_summary()
         print(f"Saldo: ${summary.account_balance:.2f}")
-        print(f"Equity: ${summary.account_equity:.2f}")
+        print(f"Patrimonio: ${summary.account_equity:.2f}")
 
     finally:
         # Cerrar siempre la conexión
@@ -86,6 +86,7 @@ async def main():
 
 asyncio.run(main())
 ```
+
 
 ---
 

@@ -1,21 +1,21 @@
-## opened_orders_tickets — How it works
+## opened_orders_tickets — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `opened_orders_tickets()` to track **changes in the trading account state by identifiers (ticket IDs)**.
+এই উদাহরণে low-level asynchronous method `opened_orders_tickets()` দিয়ে **identifier (ticket ID) অনুযায়ী trading account-এর state পরিবর্তন** কীভাবে track করতে হয়, তা দেখানো হয়েছে।
 
-Unlike `opened_orders()`, which returns detailed information, this method is designed for **lightweight change monitoring**:
+বিস্তারিত তথ্য দেওয়া `opened_orders()`-এর বিপরীতে, এই method-টি **কম data-তে পরিবর্তন পর্যবেক্ষণের** জন্য তৈরি:
 
-* appearance of new orders or positions
-* closing of existing ones
+* নতুন order বা position তৈরি হওয়া;
+* আগের order বা position বন্ধ হওয়া।
 
-It is especially useful for background monitoring and reactive logic.
+background-এ পর্যবেক্ষণ ও পরিবর্তনের প্রতিক্রিয়ায় logic চালানোর জন্য এটি বিশেষভাবে উপযোগী।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def opened_orders_tickets(
@@ -24,16 +24,16 @@ async def opened_orders_tickets(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* the method is asynchronous and called with `await`
-* does not accept filtering parameters
-* returns only identifiers (tickets)
-* does not contain detailed information about orders or positions
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* filtering parameter নেয় না;
+* শুধু identifier (ticket) ফেরত দেয়;
+* order বা position-এর বিস্তারিত তথ্য দেয় না।
 
 ---
 
-## 🧩 Code Example — Monitoring Changes by Tickets
+## 🧩 কোডের উদাহরণ — ticket দিয়ে পরিবর্তন পর্যবেক্ষণ
 
 ```python
 async def monitor_tickets(account: MT5Account, interval: float = 5.0):
@@ -52,9 +52,9 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
                 closed = previous_tickets - current_tickets
 
                 for ticket in new:
-                    print(f"[+] New ticket: #{ticket}")
+                    print(f"[+] নতুন ticket: #{ticket}")
                 for ticket in closed:
-                    print(f"[-] Closed ticket: #{ticket}")
+                    print(f"[-] বন্ধ ticket: #{ticket}")
 
             previous_tickets = current_tickets
 
@@ -64,44 +64,44 @@ async def monitor_tickets(account: MT5Account, interval: float = 5.0):
         await asyncio.sleep(interval)
 ```
 
-This example implements a simple observation loop for tracking trading state changes.
+এই উদাহরণে trading state-এর পরিবর্তন track করতে একটি সাধারণ observation loop তৈরি করা হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Storing Previous State
+### 1️⃣ আগের state সংরক্ষণ
 
 ```python
 previous_tickets = set()
 ```
 
-* `set` is used for fast comparison
-* it stores tickets from the previous iteration
+* দ্রুত তুলনার জন্য `set` ব্যবহার করা হয়;
+* এতে আগের iteration-এর ticket রাখা হয়।
 
 ---
 
-### 2️⃣ Getting the Current Ticket List
+### 2️⃣ বর্তমান ticket-এর list নেওয়া
 
 ```python
 data = await account.opened_orders_tickets()
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous call is performed
-* the server returns:
+* একটি asynchronous call করা হয়;
+* server ফেরত দেয়:
 
   * `opened_orders_tickets`
   * `opened_position_tickets`
 
-These are two independent lists of numeric identifiers.
+এগুলো numeric identifier-এর দুটি আলাদা list।
 
 ---
 
-### 3️⃣ Merging Orders and Positions
+### 3️⃣ Order ও position একত্র করা
 
 ```python
 current_tickets = set(
@@ -109,77 +109,77 @@ current_tickets = set(
 )
 ```
 
-Here:
+এখানে:
 
-* lists are merged
-* converted into a `set`
-* the current state of account tickets is formed
+* list-দুটি একত্র করা হয়;
+* `set`-এ রূপান্তর করা হয়;
+* account-এর ticket-গুলোর বর্তমান state তৈরি হয়।
 
 ---
 
-### 4️⃣ Comparing States
+### 4️⃣ State তুলনা
 
 ```python
 new = current_tickets - previous_tickets
 closed = previous_tickets - current_tickets
 ```
 
-Standard set operation logic is used:
+set-এর সাধারণ operation ব্যবহার করা হয়:
 
-* `new` — tickets that appeared since the last poll
-* `closed` — tickets that have disappeared
+* `new` — শেষ poll-এর পর যোগ হওয়া ticket;
+* `closed` — তালিকা থেকে হারিয়ে যাওয়া ticket।
 
 ---
 
-### 5️⃣ Reacting to Changes
+### 5️⃣ পরিবর্তনের প্রতিক্রিয়া
 
 ```python
 for ticket in new:
-    print(f"[+] New ticket: #{ticket}")
+    print(f"[+] নতুন ticket: #{ticket}")
 ```
 
-User code:
+user code:
 
-* decides on its own how to react
-* can log, update UI, trigger logic
+* কীভাবে প্রতিক্রিয়া জানাবে তা নিজেই ঠিক করে;
+* log লিখতে, UI update করতে বা logic চালু করতে পারে।
 
-The API method does not interpret changes.
+API method পরিবর্তনের অর্থ ব্যাখ্যা করে না।
 
 ---
 
-### 6️⃣ Updating State
+### 6️⃣ State update
 
 ```python
 previous_tickets = current_tickets
 ```
 
-The current state is saved for the next loop iteration.
+পরের loop iteration-এর জন্য বর্তমান state সংরক্ষণ করা হয়।
 
 ---
 
-## The Role of Low-Level Method
+## Low-level method-এর ভূমিকা
 
-Clear boundary of responsibility:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-**`opened_orders_tickets()`**:
+**`opened_orders_tickets()`-এর কাজ:**
 
-* returns only order and position identifiers
-* does not contain prices, volumes, or profit
-* does not track changes over time
+* শুধু order ও position-এর identifier ফেরত দেওয়া;
+* price, volume বা profit না দেওয়া;
+* সময়ের সঙ্গে পরিবর্তন track না করা।
 
-**`monitor_tickets()`**:
+**`monitor_tickets()`-এর কাজ:**
 
-* implements the polling loop
-* compares states
-* determines what appeared and what disappeared
-* makes decisions
+* polling loop চালানো;
+* state তুলনা করা;
+* কী যোগ হয়েছে ও কী হারিয়েছে তা নির্ধারণ করা;
+* সিদ্ধান্ত নেওয়া।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-This example demonstrates the pattern of **lightweight state monitoring**:
+এই উদাহরণে **কম data-তে state পর্যবেক্ষণের** ধাপ দেখানো হয়েছে:
 
-> **get identifiers → compare states → react to changes**
+> **identifier নেওয়া → state তুলনা → পরিবর্তনে প্রতিক্রিয়া**
 
-The `opened_orders_tickets()` method provides the minimum set of data for tracking changes, while all monitoring and interpretation logic is implemented on the user code side.
+`opened_orders_tickets()` পরিবর্তন track করার জন্য প্রয়োজনীয় ন্যূনতম data দেয়; পর্যবেক্ষণ ও ব্যাখ্যার সব logic user code-এ থাকে।

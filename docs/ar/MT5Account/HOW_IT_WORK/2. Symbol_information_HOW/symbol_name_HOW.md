@@ -24,8 +24,8 @@ async def symbol_name(
 النقاط الأساسية:
 
 * الطريقة غير متزامنة وتُستدعى باستخدام `await`
-* `index` — symbol index (numbering starts from `0`)
-* `selected` determines where the symbol list is taken from:
+* `index` — رقم الرمز في القائمة، ويبدأ الترقيم من `0`
+* يحدد `selected` مصدر قائمة الرموز:
 
   * `True` — رموز نافذة مراقبة السوق فقط
   * `False` — جميع الرموز المتاحة

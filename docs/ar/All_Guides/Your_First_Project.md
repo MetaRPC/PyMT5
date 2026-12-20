@@ -98,7 +98,7 @@ async def main():
 
     # أمر BUY سوقي مع تحديد SL/TP بالبيب.
     ticket = await sugar.buy_market_with_pips(symbol, lots, sl_pips=20, tp_pips=40)
-    print(f"فُتحت الصفقة #{ticket} بحجم {lots} لوت")
+    print(f"فُتحت الصفقة #{ticket} بحجم {lots} lots")
 ```
 
 تعيد `can_open_position()` زوجًا `(can_open, reason)`؛ أما `buy_market_with_pips()` فتعيد **رقم تذكرة المركز**.

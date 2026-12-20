@@ -53,9 +53,9 @@ async for update in account.on_position_profit(
             result = await account.order_close(close_req)
 
             if result.returned_code == 10009:
-                print(f"[ÉXITO] Posición #{pos.ticket} cerrada")
+                print(f"[SUCCESS] Posición #{pos.ticket} cerrada")
             else:
-                print(f"[ERROR] Código: {result.returned_code}")
+                print(f"[FAILED] Código: {result.returned_code}")
                 print(f"Descripción: {result.returned_code_description}")
 ```
 
@@ -71,7 +71,11 @@ async for update in account.on_position_profit(
 async for update in account.on_position_profit(...):
 ```
 
-En esta etapa se crea una suscripción a las actualizaciones de beneficios. El servidor envía datos periódicamente y el bucle continúa hasta que se detiene explícitamente.
+En esta etapa:
+
+* se crea una suscripción a las actualizaciones de beneficios;
+* el servidor envía datos periódicamente;
+* el bucle continúa hasta que se detiene explícitamente.
 
 Se trata de un **flujo de datos**, no de una solicitud normal.
 
@@ -83,7 +87,10 @@ Se trata de un **flujo de datos**, no de una solicitud normal.
 interval_ms=500
 ```
 
-Este parámetro establece la frecuencia de consulta del servidor y permite equilibrar la actualidad de los datos con la carga.
+Este parámetro establece:
+
+* la frecuencia de consulta del servidor;
+* el equilibrio entre la actualidad de los datos y la carga.
 
 El método no se activa con cada evento de mercado, sino en el intervalo indicado.
 
@@ -95,7 +102,12 @@ El método no se activa con cada evento de mercado, sino en el intervalo indicad
 ignore_empty=True
 ```
 
-Si se habilita esta opción, se omiten las actualizaciones sin cambios. El código de la aplicación recibe solo datos relevantes, lo que simplifica el procesamiento y reduce el ruido.
+Si se habilita esta opción:
+
+* se omiten las actualizaciones sin cambios;
+* el código de la aplicación recibe solo datos relevantes.
+
+Esto simplifica el procesamiento y reduce el ruido.
 
 ---
 
@@ -133,7 +145,11 @@ Aquí se ejecuta **la lógica de negocio de la aplicación**:
 result = await account.order_close(close_req)
 ```
 
-Cuando se cumple la condición, se envía la instrucción de cierre de la posición. El estado de la cuenta puede cambiar porque se ejecuta una operación de trading real.
+Cuando se cumple la condición:
+
+* se envía la instrucción de cierre de la posición;
+* el estado de la cuenta puede cambiar;
+* se ejecuta una operación de trading real.
 
 ---
 
@@ -143,17 +159,35 @@ Cuando se cumple la condición, se envía la instrucción de cierre de la posici
 if result.returned_code == 10009:
 ```
 
-Incluso un cierre automático no se considera correcto por defecto: hay que comprobar el resultado. El código `10009` indica que la ejecución tuvo éxito; el servidor puede rechazar la operación.
+Incluso un cierre automático:
+
+* no se considera correcto por defecto;
+* requiere comprobar el resultado (`10009` indica que la ejecución tuvo éxito);
+* puede ser rechazado por el servidor.
 
 ---
 
 ## Responsabilidad de cada método
 
-**`on_position_profit()`** proporciona un flujo de actualizaciones del beneficio, pero no toma decisiones ni cierra posiciones.
+La responsabilidad está claramente delimitada:
 
-**`order_close()`** ejecuta la acción de trading, intenta cerrar la posición y devuelve el resultado.
+**`on_position_profit()`**:
 
-El código de la aplicación establece el objetivo de beneficio, decide cuándo cerrar y conecta el evento con la acción.
+* proporciona un flujo de actualizaciones del beneficio;
+* no toma decisiones;
+* no cierra posiciones.
+
+**`order_close()`**:
+
+* ejecuta la acción de trading;
+* intenta cerrar la posición;
+* devuelve el resultado.
+
+**Código de la aplicación:**
+
+* establece el objetivo de beneficio;
+* decide cuándo cerrar;
+* conecta el evento con la acción.
 
 ---
 
@@ -173,4 +207,10 @@ En términos de una estrategia de trading:
 
 `on_position_profit()` está pensado para **gestionar de forma reactiva el estado de las posiciones**.
 
-Permite crear estrategias personalizadas de gestión, como Take Profit, seguimiento dinámico o salidas según el riesgo, manteniendo el método como fuente de datos de bajo nivel y sin atribuirle la toma de decisiones.
+Permite crear estrategias personalizadas de gestión:
+
+* Take Profit;
+* seguimiento dinámico;
+* salidas según el riesgo.
+
+El método sigue siendo una fuente de datos de bajo nivel y no toma decisiones.

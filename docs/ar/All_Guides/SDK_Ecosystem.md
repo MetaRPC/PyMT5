@@ -104,7 +104,7 @@ async def main():
     svc = CopierService("copy.mrpc.pro:443", user_key=KEY)
     req = StartRequest(
         risk_type="LotMultiplier",     # أو "FixedLot" / "FixedBalanceMultiplier"
-        risk_value="1.0",              # سلسلة عشرية: عدد اللوتات أو معامل الضرب
+        risk_value="1.0",              # سلسلة عشرية: عدد الlotsات أو معامل الضرب
         copy_sl=True,
         copy_tp=True,
         master=Account(type="MT5", user=int(os.environ["MASTER_LOGIN"]),

@@ -2,7 +2,7 @@
 
 > **الطلب:** استرجاع معدلات الهامش لرمز ونوع أمر محددين.
 
-## معلومات API
+**معلومات API:**
 
 - **واجهة المستوى المنخفض:** `MT5Account.symbol_info_margin_rate(...)` (معرّفة في `package/MetaRpcMT5/mt5_account.py`)
 - **خدمة gRPC:** `mt5_term_api.MarketInfo`
@@ -177,13 +177,13 @@ print(f"  الصيانة: {rates.maintenance_margin_rate}")
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get BUY margin rates
+# جلب معدلات الهامش لأوامر BUY
 buy_rates = await account.symbol_info_margin_rate(
     symbol="XAUUSD",
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-# Get SELL margin rates
+# جلب معدلات الهامش لأوامر SELL
 sell_rates = await account.symbol_info_margin_rate(
     symbol="XAUUSD",
     order_type=market_info_pb2.ORDER_TYPE_SELL
@@ -244,7 +244,7 @@ margin = await calculate_required_margin(
     order_type=market_info_pb2.ORDER_TYPE_BUY
 )
 
-print(f"الهامش المطلوب لـ 1.0 لوت EURUSD BUY: ${margin:.2f}")
+print(f"الهامش المطلوب لـ 1.0 lots EURUSD BUY: ${margin:.2f}")
 ```
 
 ### 4) التحقق من كفاية الهامش المتاح
@@ -284,7 +284,7 @@ async def can_open_position(
 
 # مثال الاستخدام
 if await can_open_position(account, "EURUSD", 2.0):
-    print("يملك الحساب هامشًا حرًا كافيًا لفتح مركز 2.0 لوت (وفقًا لهذا التقدير)")
+    print("يملك الحساب هامشًا حرًا كافيًا لفتح مركز 2.0 lots (وفقًا لهذا التقدير)")
 ```
 
 ### 5) الحصول على معدلات الهامش مع تحديد مهلة
@@ -326,7 +326,7 @@ async def compare_symbol_margins(account, symbols: list[str]):
             )
             print(f"{symbol:<10} {rates.initial_margin_rate:<15.4f} {rates.maintenance_margin_rate:<20.4f}")
         except Exception as e:
-            print(f"{symbol:<10} ERROR: {e}")
+            print(f"{symbol:<10} خطأ: {e}")
 
 # مثال الاستخدام
 await compare_symbol_margins(account, ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"])

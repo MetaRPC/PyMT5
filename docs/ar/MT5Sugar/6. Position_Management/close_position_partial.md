@@ -130,9 +130,9 @@ async def take_half_profit():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # افتح مركزًا بحجم 0.1 لوت
+    # افتح مركزًا بحجم 0.1 lots
     ticket = await sugar.buy_market(volume=0.10)
-    print(f"تم فتح المركز: #{ticket}, 0.10 لوت")
+    print(f"تم فتح المركز: #{ticket}, 0.10 lots")
 
     # انتظر تحقق الربح (مثال مبسط)
     profit = await sugar.get_floating_profit()
@@ -144,7 +144,7 @@ async def take_half_profit():
     success = await sugar.close_position_partial(ticket, volume=0.05)
 
     if success:
-        print("أُغلق 0.05 لوت وبقي 0.05 لوت")
+        print("أُغلق 0.05 lots وبقي 0.05 lots")
     else:
         print("فشل الإغلاق الجزئي")
 
@@ -164,11 +164,11 @@ async def tiered_exit():
 
     await sugar.quick_connect("YourBroker-Demo")
 
-    # افتح مركزًا بحجم 0.3 لوت
+    # افتح مركزًا بحجم 0.3 lots
     ticket = await sugar.buy_market(volume=0.30)
     entry_price = await sugar.get_ask()
 
-    print(f"المركز: #{ticket}، حجمه 0.30 لوت عند السعر {entry_price}")
+    print(f"المركز: #{ticket}، حجمه 0.30 lots عند السعر {entry_price}")
 
     # اخرج من المركز على 3 مراحل
     targets = [
@@ -189,7 +189,7 @@ async def tiered_exit():
                 )
 
                 if success:
-                    print(f"{label} - أُغلق {close_volume} لوت")
+                    print(f"{label} - أُغلق {close_volume} lots")
                     break
 
             await asyncio.sleep(5)
@@ -222,7 +222,7 @@ async def reduce_risk_on_profit():
         profit_pips = (current_price - entry_price) / 0.0001
 
         if profit_pips >= 50:
-            # أغلق 0.15 لوت (75%) وأبقِ 0.05 لوت (25%)
+            # أغلق 0.15 lots (75%) وأبقِ 0.05 lots (25%)
             success = await sugar.close_position_partial(
                 ticket,
                 volume=0.15
@@ -231,7 +231,7 @@ async def reduce_risk_on_profit():
             if success:
                 print("أُغلق 75% وتُرك 25% مفتوحًا مع وقف متحرك")
 
-                # انقل الحجم المتبقي، 0.05 لوت، إلى نقطة التعادل
+                # انقل الحجم المتبقي، 0.05 lots، إلى نقطة التعادل
                 await sugar.modify_position_sltp(
                     ticket,
                     sl=entry_price,
@@ -249,10 +249,10 @@ async def reduce_risk_on_profit():
 
 **الخطأ 1: حجم الإغلاق أكبر من اللازم**
 ```python
-# حجم المركز 0.10 لوت
+# حجم المركز 0.10 lots
 ticket = await sugar.buy_market(volume=0.10)
 
-# خطأ: لا يمكن إغلاق 0.10 لوت أو أكثر
+# خطأ: لا يمكن إغلاق 0.10 lots أو أكثر
 try:
     await sugar.close_position_partial(ticket, volume=0.10)
 except ValueError as e:
@@ -268,13 +268,13 @@ await sugar.close_position_partial(ticket, volume=0.09)  # صحيح
 
 **الخطأ 2: عدم تتبع الحجم المتبقي**
 ```python
-# افتح مركزًا بحجم 0.10 لوت
+# افتح مركزًا بحجم 0.10 lots
 ticket = await sugar.buy_market(volume=0.10)
 
-# أغلق 0.05 لوت
+# أغلق 0.05 lots
 await sugar.close_position_partial(ticket, volume=0.05)
 
-# خطأ: لا يمكن إغلاق 0.06 لوت (المتبقي 0.05 لوت فقط)
+# خطأ: لا يمكن إغلاق 0.06 lots (المتبقي 0.05 lots فقط)
 await sugar.close_position_partial(ticket, volume=0.06)
 ```
 
@@ -295,7 +295,7 @@ for pos in positions_data.position_infos:
 
 **الخطأ 3: عدم تحديث الحجم بعد عمليات الإغلاق الجزئي المتكررة**
 ```python
-# افتح مركزًا بحجم 0.30 لوت
+# افتح مركزًا بحجم 0.30 lots
 ticket = await sugar.buy_market(volume=0.30)
 
 # أغلق المركز على مراحل
@@ -336,7 +336,7 @@ for pos in positions_data.position_infos:
         close_volume = pos.volume * 0.5
 
         await sugar.close_position_partial(ticket, close_volume)
-        print(f"أُغلق 50%: {close_volume} لوت")
+        print(f"أُغلق 50%: {close_volume} lots")
 ```
 
 **النصيحة 2: اجمع الإغلاق الجزئي مع تعديل SL**
@@ -366,7 +366,7 @@ for volume, label in exits:
     success = await sugar.close_position_partial(ticket, volume)
 
     if success:
-        print(f"أُغلق {label}: {volume} لوت")
+        print(f"أُغلق {label}: {volume} lots")
 
     await asyncio.sleep(60)  # انتظر بين عمليات الخروج
 ```

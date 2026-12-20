@@ -1,23 +1,23 @@
-## order_history — How it works
+## order_history — এটি কীভাবে কাজ করে
 
 ---
 
-## 📌 Overview
+## 📌 সংক্ষিপ্ত পরিচিতি
 
-This example shows how to use the low-level asynchronous method `order_history()` to retrieve **historical trading data for a given time range** and perform **custom trade analysis** on the client side.
+এই উদাহরণে low-level asynchronous method `order_history()` দিয়ে **নির্দিষ্ট সময়সীমার trading history** নেওয়া এবং client side-এ **নিজস্বভাবে trade বিশ্লেষণ** করা দেখানো হয়েছে।
 
-In this scenario, the method is used as a raw data source to calculate:
+এখানে method-টি raw data-এর উৎস হিসেবে ব্যবহৃত হয়েছে, যা দিয়ে হিসাব করা হয়:
 
-* number of winning trades
-* number of losing trades
-* win rate
-* total profit and loss
+* লাভজনক trade-এর সংখ্যা;
+* লোকসান হওয়া trade-এর সংখ্যা;
+* win rate;
+* মোট profit ও loss।
 
-All analytical logic is implemented in user code.
+analysis-এর সব logic user code-এ থাকে।
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def order_history(
@@ -31,16 +31,16 @@ async def order_history(
 ):
 ```
 
-Key points:
+মূল বিষয়গুলো:
 
-* The method is asynchronous and called with `await`
-* `from_dt` / `to_dt` define the time range for history retrieval
-* `items_per_page=0` disables pagination and returns all data at once
-* The method returns historical records without any analysis
+* method-টি asynchronous; `await` দিয়ে call করতে হয়।
+* `from_dt` / `to_dt` history আনার সময়সীমা নির্ধারণ করে।
+* `items_per_page=0` pagination বন্ধ করে এবং একবারে সব data ফেরত দেয়।
+* method-টি কোনো analysis ছাড়াই historical record ফেরত দেয়।
 
 ---
 
-## 🧩 Code Example — Winning vs Losing Trades Analysis
+## 🧩 কোডের উদাহরণ — লাভজনক ও লোকসান হওয়া trade বিশ্লেষণ
 
 ```python
 async def analyze_win_loss(
@@ -84,26 +84,26 @@ async def analyze_win_loss(
         "net_profit": total_win_profit + total_loss_profit
     }
 
-    print("Trading Statistics:")
-    print(f"  Total trades: {total_trades}")
-    print(f"  Wins: {wins} ({win_rate:.1f}%)")
-    print(f"  Losses: {losses}")
-    print(f"  Win profit: ${total_win_profit:.2f}")
-    print(f"  Loss profit: ${total_loss_profit:.2f}")
-    print(f"  Net profit: ${result['net_profit']:+.2f}")
+    print("trading statistics:")
+    print(f"  মোট trade: {total_trades}")
+    print(f"  জয়: {wins} ({win_rate:.1f}%)")
+    print(f"  লোকসান: {losses}")
+    print(f"  লাভজনক trade-এর profit: ${total_win_profit:.2f}")
+    print(f"  লোকসান হওয়া trade-এর profit: ${total_loss_profit:.2f}")
+    print(f"  net profit: ${result['net_profit']:+.2f}")
 
     return result
 ```
 
-This example demonstrates a complete user-level analysis workflow built on top of raw historical data.
+এই উদাহরণে raw history data-র ওপর ভিত্তি করে user code-এ সম্পূর্ণ analysis workflow দেখানো হয়েছে।
 
 ---
 
-## 🟢 Detailed Explanation
+## 🟢 বিস্তারিত ব্যাখ্যা
 
 ---
 
-### 1️⃣ Calling the order_history Method
+### 1️⃣ order_history method call করা
 
 ```python
 data = await account.order_history(
@@ -113,17 +113,17 @@ data = await account.order_history(
 )
 ```
 
-At this step:
+এই ধাপে:
 
-* one asynchronous request is performed
-* the server returns all historical records within the given time range
-* no filtering, aggregation, or classification is applied
+* একটি asynchronous request পাঠানো হয়;
+* server নির্দিষ্ট সময়সীমার সব historical record ফেরত দেয়;
+* কোনো filtering, aggregation বা classification করা হয় না।
 
-The result represents **raw historical trading data**.
+ফলাফলটি **raw historical trading data**।
 
 ---
 
-### 2️⃣ Initializing Counters and Accumulators
+### 2️⃣ Counter ও accumulator শুরু করা
 
 ```python
 wins = 0
@@ -132,47 +132,47 @@ total_win_profit = 0.0
 total_loss_profit = 0.0
 ```
 
-These variables are part of user logic:
+এই variable-গুলো user logic-এর অংশ:
 
-* the API does not track win/loss statistics
-* all counters are initialized manually
+* API win/loss statistics track করে না;
+* সব counter নিজে initialize করতে হয়।
 
 ---
 
-### 3️⃣ Iterating Through Historical Records
+### 3️⃣ Historical record ধরে এগোনো
 
 ```python
 for item in data.history_data:
 ```
 
-`history_data` is a list of history records.
+`history_data` হলো history record-এর একটি list।
 
-Each record may represent different entities (orders, deals, etc.), so user code must decide what to process.
+প্রতিটি record আলাদা entity (order, deal ইত্যাদি) বোঝাতে পারে, তাই কোনগুলো process হবে তা user code-কে ঠিক করতে হয়।
 
 ---
 
-### 4️⃣ Filtering Only Executed Deals
+### 4️⃣ শুধু সম্পন্ন deal filter করা
 
 ```python
 if item.history_deal:
 ```
 
-In this example:
+এই উদাহরণে:
 
-* only executed deals are analyzed
-* records without a deal are skipped
+* শুধু সম্পন্ন deal বিশ্লেষণ করা হয়;
+* deal নেই এমন record বাদ দেওয়া হয়।
 
-This filtering rule is entirely user-defined.
+এই filtering rule পুরোপুরি user code-এ নির্ধারিত।
 
 ---
 
-### 5️⃣ Classifying Trades by Profit
+### 5️⃣ Profit অনুযায়ী trade শ্রেণিবদ্ধ করা
 
 ```python
 profit = item.history_deal.profit
 ```
 
-The profit value is then classified:
+এরপর profit value অনুযায়ী শ্রেণিবিভাগ করা হয়।
 
 ```python
 if profit > 0:
@@ -183,22 +183,22 @@ elif profit < 0:
     total_loss_profit += profit
 ```
 
-The API does not define what constitutes a win or a loss.
+কোনটিকে win বা loss বলা হবে, API তা নির্ধারণ করে না।
 
 ---
 
-### 6️⃣ Calculating Final Statistics
+### 6️⃣ চূড়ান্ত statistics হিসাব
 
 ```python
 total_trades = wins + losses
 win_rate = (wins / total_trades * 100) if total_trades > 0 else 0
 ```
 
-All statistical calculations are performed in user code, including edge-case handling.
+edge case সামলানোসহ সব statistical calculation user code-এ করা হয়।
 
 ---
 
-### 7️⃣ Building the Result Object
+### 7️⃣ Result object তৈরি
 
 ```python
 result = {
@@ -210,34 +210,34 @@ result = {
 }
 ```
 
-The final analytical result is a pure client-side construct.
+চূড়ান্ত analysis result সম্পূর্ণ client side-এ তৈরি হয়।
 
 ---
 
-## The Role of Low-Level Method
+## Low-level method-এর ভূমিকা
 
-Clear boundary of responsibility:
+কোনটির দায়িত্ব কোথায় শেষ, তা স্পষ্ট:
 
-**`order_history()`**:
+**`order_history()`-এর কাজ:**
 
-* retrieves historical trading records
-* filters by time range
-* supports sorting and pagination
-* does not analyze or aggregate data
+* historical trading record আনা;
+* সময়সীমা অনুযায়ী filter করা;
+* sorting ও pagination সমর্থন করা;
+* data বিশ্লেষণ বা aggregate না করা।
 
-**User code**:
+**user code-এর কাজ:**
 
-* selects which records to process
-* defines win/loss logic
-* computes statistics
-* produces analytical output
+* কোন record process হবে তা বেছে নেওয়া;
+* win/loss logic নির্ধারণ করা;
+* statistics হিসাব করা;
+* analysis-এর output তৈরি করা।
 
 ---
 
-## Summary
+## সারসংক্ষেপ
 
-This example illustrates the standard pattern for working with historical data:
+এই উদাহরণে historical data নিয়ে কাজের প্রচলিত ধাপ দেখানো হয়েছে:
 
-> **retrieve raw history → filter records → analyze results → build statistics**
+> **raw history আনা → record filter → ফল বিশ্লেষণ → statistics তৈরি**
 
-The `order_history()` method provides historical data access, while all analytical and decision-making logic remains on the user side.
+`order_history()` historical data দেয়; analysis ও সিদ্ধান্ত নেওয়ার সব logic user code-এ থাকে।

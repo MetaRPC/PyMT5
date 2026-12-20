@@ -1,17 +1,17 @@
-# Check Connection Status (`is_connected`)
+# সংযোগের অবস্থা পরীক্ষা (`is_connected`)
 
-> **Sugar method:** Checks if gRPC connection to MT5 server is active.
+> **Sugar method:** MT5 server-এর সঙ্গে gRPC connection সক্রিয় কি না পরীক্ষা করে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.is_connected()`
-* **Returns:** `True` if connected, `False` otherwise
-* **Layer:** HIGH (MT5Sugar)
-* **Type:** Synchronous method (no async/await)
+* **ফেরত দেয়:** সংযুক্ত থাকলে `True`, অন্যথায় `False`
+* **স্তর:** উচ্চ (MT5Sugar)
+* **Type:** synchronous method (`async/await` লাগে না)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 def is_connected(self) -> bool
@@ -19,89 +19,89 @@ def is_connected(self) -> bool
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameter
 
-None
+কোনো input parameter নেই
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `bool` | `True` if gRPC channel is READY or IDLE, `False` otherwise |
+| `bool` | gRPC channel READY বা IDLE হলে `True`, অন্যথায় `False` |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Checks gRPC channel connectivity state
-- Returns True for READY or IDLE states
-- Returns False if channel unavailable or in error state
-- Does not attempt to connect (non-blocking check)
+- gRPC channel-এর connection state পরীক্ষা করে
+- READY বা IDLE state হলে True ফেরত দেয়
+- channel অনুপলভ্য বা error state-এ থাকলে False ফেরত দেয়
+- connection স্থাপনের চেষ্টা করে না (non-blocking check)
 
-**Key behaviors:**
+**মূল আচরণ:**
 
-- Synchronous method (no await needed)
-- Safe to call anytime (catches exceptions)
-- Does not modify connection state
-- Returns False on any exception
+- synchronous method (await দরকার নেই)
+- যেকোনো সময় call করা যায় (exception নিজেই সামলায়)
+- connection state বদলায় না
+- যেকোনো exception হলে False ফেরত দেয়
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.is_connected()
-    ↓ accesses
+    ↓ account সংগ্রহ করে
 MT5Service.get_account()
-    ↓ checks channel state
+    ↓ channel-এর state পরীক্ষা করে
 grpc.Channel.get_state(try_to_connect=False)
-    ↓ returns
+    ↓ state ফেরত দেয়
 ChannelConnectivity enum (READY/IDLE/...)
 ```
 
-**Call chain:**
+**ধাপে ধাপে কাজ:**
 
-1. Sugar accesses underlying MT5Account from service
-2. Checks if account has channel attribute
-3. Calls channel.get_state() with try_to_connect=False
-4. Compares state against READY or IDLE
-5. Returns True if connected, False otherwise
-6. Catches all exceptions and returns False
+1. Sugar service থেকে ভেতরের MT5Account নেয়
+2. account-এ channel attribute আছে কি না দেখে
+3. `try_to_connect=False` দিয়ে `channel.get_state()` call করে
+4. state READY বা IDLE কি না তুলনা করে
+5. সংযুক্ত থাকলে True, অন্যথায় False ফেরত দেয়
+6. সব exception ধরে False ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 - Sugar: `src/pymt5/mt5_sugar.py:291`
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `is_connected()` when:**
+**`is_connected()` ব্যবহার করুন যখন:**
 
-- Checking connection before operations
-- Implementing connection health monitoring
-- Validating state before critical operations
-- Building connection retry logic
+- operation চালানোর আগে connection পরীক্ষা করা
+- connection সচল আছে কি না পর্যবেক্ষণ করা
+- গুরুত্বপূর্ণ operation-এর আগে connection state যাচাই করা
+- connection পুনরায় চেষ্টার ব্যবস্থা তৈরি করা
 
-**Don't use when:**
+**ব্যবহার করবেন না যখন:**
 
-- You want to ping server (use `ping()`)
-- Need to test actual server responsiveness
-- Want to establish connection (use quick_connect())
+- server-এ ping করতে চাইলে (`ping()` ব্যবহার করুন)
+- server বাস্তবে সাড়া দিচ্ছে কি না যাচাই করা করতে চাইলে
+- connection তৈরি করতে চাইলে (`quick_connect()` ব্যবহার করুন)
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Basic Connection Check
+### উদাহরণ ১: সংযোগ পরীক্ষা
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
 
-# Create MT5Sugar instance
+# MT5Sugar instance তৈরি করুন
 account = MT5Account.create(
     user=591129415,
     password="your_password",
@@ -110,17 +110,17 @@ account = MT5Account.create(
 service = MT5Service(account)
 sugar = MT5Sugar(service)
 
-# Check connection (no await needed - synchronous)
+# connection পরীক্ষা করুন (await লাগবে না—method-টি synchronous)
 if sugar.is_connected():
-    print("Connected to MT5 server")
+    print("MT5 server-এ সংযুক্ত")
 else:
-    print("Not connected")
+    print("সংযুক্ত নয়")
 
 # Output:
 # Connected to MT5 server
 ```
 
-### Example 2: Conditional Operations
+### উদাহরণ ২: শর্তসাপেক্ষ operation
 
 ```python
 async def safe_get_balance():
@@ -132,18 +132,18 @@ async def safe_get_balance():
     service = MT5Service(account)
     sugar = MT5Sugar(service)
 
-    # Connect first
+    # আগে সংযোগ করুন
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Check before operation
+    # operation-এর আগে পরীক্ষা করুন
     if sugar.is_connected():
         balance = await sugar.get_balance()
         print(f"Balance: ${balance}")
     else:
-        print("Cannot get balance - not connected")
+        print("সংযোগ নেই, তাই balance নেওয়া যাচ্ছে না")
 ```
 
-### Example 3: Connection Monitoring Loop
+### উদাহরণ ৩: সংযোগ পর্যবেক্ষণের loop
 
 ```python
 import asyncio
@@ -159,12 +159,12 @@ async def monitor_connection():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Monitor connection every 10 seconds
+    # প্রতি 10 সেকেন্ডে connection পর্যবেক্ষণ
     while True:
         if sugar.is_connected():
-            print("Connection OK")
+            print("connection সচল আছে")
         else:
-            print("Connection lost - reconnecting...")
+            print("connection বিচ্ছিন্ন—আবার সংযোগের চেষ্টা চলছে...")
             await sugar.quick_connect("FxPro-MT5 Demo")
 
         await asyncio.sleep(10)
@@ -172,78 +172,78 @@ async def monitor_connection():
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Confusing with ping**
+**ভুল ১: ping-এর সঙ্গে গুলিয়ে ফেলা**
 ```python
-# is_connected() only checks channel state, not server health
+# is_connected() শুধু channel state পরীক্ষা করে, server-এর health নয়
 if sugar.is_connected():
-    # Channel is open, but server might not respond
+    # channel খোলা থাকলেও server সাড়া নাও দিতে পারে
     pass
 ```
 
-**Solution:** Use ping() for actual server health check
+**সমাধান:** server সত্যিই সাড়া দিচ্ছে কি না জানতে `ping()` ব্যবহার করুন
 ```python
-# Check channel state
+# channel state পরীক্ষা করুন
 channel_ok = sugar.is_connected()
 
-# Check server responsiveness
+# server সাড়া দিচ্ছে কি না পরীক্ষা করুন
 server_ok = await sugar.ping()
 
 if channel_ok and server_ok:
-    print("Fully connected and responsive")
+    print("সম্পূর্ণ সংযুক্ত; server সাড়া দিচ্ছে")
 ```
 
-**Pitfall 2: Using await (it's synchronous)**
+**ভুল ২: await ব্যবহার করা (method-টি synchronous)**
 ```python
-# ERROR: is_connected() is NOT async
+# ERROR: is_connected() async নয়
 connected = await sugar.is_connected()  # SyntaxError
 ```
 
-**Solution:** Call without await
+**সমাধান:** `await` ছাড়া call করুন
 ```python
-# Correct: synchronous call
+# সঠিক: synchronous call
 connected = sugar.is_connected()
 ```
 
-**Pitfall 3: Assuming False means permanent failure**
+**ভুল ৩: False মানেই স্থায়ী ব্যর্থতা ধরে নেওয়া**
 ```python
 if not sugar.is_connected():
-    print("Connection permanently lost")
-    # Not necessarily true - might just be initializing
+    print("connection স্থায়ীভাবে বিচ্ছিন্ন হয়েছে")
+    # এটি নিশ্চিত নয়—হয়তো শুধু initialize হচ্ছে
 ```
 
-**Solution:** Combine with retry logic
+**সমাধান:** retry logic-এর সঙ্গে ব্যবহার করুন
 ```python
 if not sugar.is_connected():
-    print("Not connected - attempting to connect")
+    print("সংযুক্ত নয়—সংযোগের চেষ্টা চলছে")
     await sugar.quick_connect("FxPro-MT5 Demo")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Quick pre-flight check**
+**পরামর্শ ১: operation-এর আগে দ্রুত পরীক্ষা**
 ```python
-# Check before critical operations
+# গুরুত্বপূর্ণ operation-এর আগে পরীক্ষা করুন
 if not sugar.is_connected():
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-# Proceed with operations
+# operation চালিয়ে যান
 balance = await sugar.get_balance()
 ```
 
-**Tip 2: Use in assertion for debugging**
+**পরামর্শ ২: debugging-এর জন্য assertion-এ ব্যবহার**
 ```python
-# Ensure connection in tests
+# test-এ connection নিশ্চিত করুন
 assert sugar.is_connected(), "Must be connected before test"
 
-# Run test operations
+# test operation চালান
 await sugar.buy_market(volume=0.01)
 ```
 
-**Tip 3: Log connection state changes**
+**পরামর্শ ৩: connection state বদলালে log করুন**
 ```python
 previous_state = sugar.is_connected()
 
@@ -252,9 +252,9 @@ while True:
 
     if current_state != previous_state:
         if current_state:
-            print("Connection restored")
+            print("connection পুনঃস্থাপিত হয়েছে")
         else:
-            print("Connection lost")
+            print("connection বিচ্ছিন্ন হয়েছে")
 
         previous_state = current_state
 
@@ -263,7 +263,7 @@ while True:
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [ping](ping.md) - Test server responsiveness
-- [quick_connect](quick_connect.md) - Connect to MT5 cluster
+- [ping](ping.md) - server সাড়া দিচ্ছে কি না পরীক্ষা
+- [quick_connect](quick_connect.md) - MT5 cluster-এ সংযোগ

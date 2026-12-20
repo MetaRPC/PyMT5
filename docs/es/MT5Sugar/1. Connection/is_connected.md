@@ -17,6 +17,7 @@
 def is_connected(self) -> bool
 ```
 
+
 ---
 
 ## 🔽 Parámetros de entrada
@@ -62,6 +63,7 @@ MT5Service.get_account()
     ↓ devuelve
 ChannelConnectivity enum (READY/IDLE/...)
 ```
+
 
 **Secuencia de llamadas:**
 
@@ -124,6 +126,7 @@ async def main():
 asyncio.run(main())
 ```
 
+
 ### Ejemplo 2: Operaciones condicionales
 
 ```python
@@ -142,10 +145,11 @@ async def safe_get_balance():
     # Comprobar antes de realizar la operación
     if sugar.is_connected():
         balance = await sugar.get_balance()
-        print(f"Balance: ${balance}")
+        print(f"Saldo: ${balance}")
     else:
         print("No se puede obtener el balance: no hay conexión")
 ```
+
 
 ### Ejemplo 3: Supervisar la conexión en un bucle
 
@@ -174,6 +178,7 @@ async def monitor_connection():
         await asyncio.sleep(10)
 ```
 
+
 ---
 
 ## Errores frecuentes
@@ -185,6 +190,7 @@ if sugar.is_connected():
     # El canal está abierto, pero es posible que el servidor no responda
     pass
 ```
+
 
 **Solución:** utiliza `ping()` para comprobar que el servidor responde.
 ```python
@@ -198,17 +204,20 @@ if channel_ok and server_ok:
     print("Conexión activa y servidor disponible")
 ```
 
+
 **Error 2: Utilizar await (el método es síncrono)**
 ```python
 # ERROR: is_connected() no es asíncrono
 connected = await sugar.is_connected()  # SyntaxError
 ```
 
+
 **Solución:** llama al método sin `await`.
 ```python
 # Correcto: llamada síncrona
 connected = sugar.is_connected()
 ```
+
 
 **Error 3: Suponer que False significa un fallo permanente**
 ```python
@@ -217,12 +226,14 @@ if not sugar.is_connected():
     # No necesariamente: quizá todavía se está inicializando
 ```
 
+
 **Solución:** combínalo con una lógica de reintento.
 ```python
 if not sugar.is_connected():
     print("Sin conexión; intentando conectar")
     await sugar.quick_connect("FxPro-MT5 Demo")
 ```
+
 
 ---
 
@@ -238,6 +249,7 @@ if not sugar.is_connected():
 balance = await sugar.get_balance()
 ```
 
+
 **Consejo 2: Utilizar una aserción para depurar**
 ```python
 # Asegurarse de que hay conexión durante las pruebas
@@ -246,6 +258,7 @@ assert sugar.is_connected(), "Debe haber conexión antes de la prueba"
 # Ejecutar las operaciones de prueba
 await sugar.buy_market(volume=0.01)
 ```
+
 
 **Consejo 3: Registrar los cambios en el estado de conexión**
 ```python
@@ -264,6 +277,7 @@ while True:
 
     await asyncio.sleep(5)
 ```
+
 
 ---
 

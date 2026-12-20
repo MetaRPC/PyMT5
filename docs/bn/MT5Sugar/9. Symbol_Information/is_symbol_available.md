@@ -1,16 +1,16 @@
-# Is Symbol Available (`is_symbol_available`)
+# Symbol ব্যবহারযোগ্য কি না যাচাই করুন (`is_symbol_available`)
 
-> **Sugar method:** Checks if trading symbol exists and is available.
+> **Sugar method:** trading symbol আছে এবং ব্যবহারযোগ্য কি না পরীক্ষা করে।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.is_symbol_available(symbol)`
-* **Returns:** Boolean indicating if symbol exists
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** symbol থাকলে তা জানানো boolean মান
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def is_symbol_available(self, symbol: str) -> bool
@@ -18,42 +18,42 @@ async def is_symbol_available(self, symbol: str) -> bool
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 Input parameters
 
-| Parameter | Type | Required | Default | Description |
+| Parameter | Type | Required | Default | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `symbol` | `str` | Yes | - | Trading symbol to check (e.g., "EURUSD") |
+| `symbol` | `str` | হ্যাঁ | - | ট্রেডিংয়ের symbol to check (e.g., "EURUSD") |
 
 ---
 
-## Return Value
+## Return value
 
-| Type | Description |
+| Type | বিবরণ |
 |------|-------------|
-| `bool` | `True` if symbol exists and is available, `False` otherwise |
+| `bool` | symbol থাকলে ও ব্যবহারযোগ্য হলে `True`, অন্যথায় `False` |
 
 ---
 
-## 🏛️ Essentials
+## 🏛️ মূল কথা
 
-**What it does:**
+**এটি যা করে:**
 
-- Checks if symbol exists on broker
-- Verifies symbol is currently available
-- Fast validation before trading
-- Returns boolean (True/False)
+- broker-এ symbol আছে কি না পরীক্ষা করে
+- symbol বর্তমানে উপলভ্য কি না যাচাই করে
+- trading-এর আগে দ্রুত যাচাই
+- boolean (True/False) ফেরত দেয়
 
-**Key behaviors:**
+**গুরুত্বপূর্ণ আচরণ:**
 
-- Returns False if symbol doesn't exist
-- Returns False if symbol is disabled
-- Case-sensitive symbol name
-- Fast single query (not batch)
-- Does NOT check if symbol is tradable (only if it exists)
+- symbol না থাকলে False ফেরত দেয়
+- symbol বন্ধ থাকলে False ফেরত দেয়
+- symbol-এর নাম case-sensitive
+- দ্রুত একক query (batch নয়)
+- symbol trade করা যায় কি না যাচাই করে না (শুধু আছে কি না দেখে)
 
 ---
 
-## ⚡ Under the Hood
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.is_symbol_available()
@@ -67,16 +67,16 @@ MarketInfoService.SymbolExist()
     ↓ returns (exists: bool, _)
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar calls Service.symbol_exist() with symbol name
-2. Service forwards to Account.symbol_exist()
-3. Account sends gRPC request to terminal
-4. Terminal checks if symbol exists
-5. Returns tuple (exists: bool, unknown)
-6. Sugar extracts and returns exists boolean
+1. Sugar symbol name-সহ Service.symbol_exist() call করে
+2. Service অনুরোধটি Account.symbol_exist()-এ পাঠায়
+3. Account terminal-এ gRPC request পাঠায়
+4. Terminal symbol আছে কি না পরীক্ষা করে
+5. tuple ফেরত দেয় (exists: bool, unknown)
+6. Sugar exists boolean বের করে ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:1672`
 - Service: `src/pymt5/mt5_service.py:567`
@@ -84,28 +84,28 @@ MarketInfoService.SymbolExist()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `is_symbol_available()` when:**
+**`is_symbol_available()()` ব্যবহার করুন, যখন:**
 
-- Validating user input before trading
-- Checking symbol existence before fetching info
-- Error prevention in trading loops
-- Symbol validation in configuration
-- Building safe trading applications
+- trade করার আগে user input যাচাই করতে
+- info আনার আগে symbol আছে কি না পরীক্ষা করতে
+- trading loop-এ error প্রতিরোধ করতে
+- configuration-এ symbol যাচাই করা
+- নিরাপদ trading application তৈরি করা
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Already know symbol exists (skip check)
-- Need full symbol info (use `get_symbol_info()`)
-- Listing all symbols (use `get_all_symbols()`)
-- Symbol is hardcoded and known valid
+- symbol আছে জানা থাকলে (পরীক্ষা বাদ দিন)
+- symbol-এর সম্পূর্ণ তথ্য দরকার হলে (`get_symbol_info()` ব্যবহার করুন)
+- সব symbol-এর তালিকা দরকার হলে (`get_all_symbols()` ব্যবহার করুন)
+- symbol hardcode করা এবং বৈধ বলে জানা আছে
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Validate Symbol Before Trading
+### উদাহরণ ১: trade করার আগে symbol যাচাই
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -123,22 +123,22 @@ async def safe_trade():
 
     symbol = "EURUSD"
 
-    # Check if symbol exists
+    # symbol আছে কি না পরীক্ষা করুন
     if await sugar.is_symbol_available(symbol):
-        print(f"{symbol} is available")
+        print(f"{symbol} উপলভ্য")
 
-        # Safe to trade
+        # trading করা নিরাপদ
         ticket = await sugar.buy_market(symbol, volume=0.1)
-        print(f"Order placed: {ticket}")
+        print(f"order দেওয়া হয়েছে: {ticket}")
     else:
-        print(f"{symbol} not available on this broker")
+        print(f"{symbol} এই broker-এ উপলভ্য নয়")
 
 # Output:
-# EURUSD is available
+# EURUSD উপলভ্য
 # Order placed: 123456789
 ```
 
-### Example 2: Validate User Input
+### উদাহরণ ২: Validate User Input
 
 ```python
 async def validate_user_symbol():
@@ -152,26 +152,26 @@ async def validate_user_symbol():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # User provides symbol
+    # ব্যবহারকারী symbol দেবেন
     user_symbol = input("Enter symbol: ").upper()
 
-    # Validate
+    # যাচাই করুন
     if not await sugar.is_symbol_available(user_symbol):
         print(f"Error: '{user_symbol}' is not available")
-        print("Please check the symbol name and try again")
+        print("symbol-এর নাম যাচাই করে আবার চেষ্টা করুন")
         return
 
-    # Continue with valid symbol
+    # বৈধ symbol নিয়ে এগিয়ে যান
     info = await sugar.get_symbol_info(user_symbol)
     print(f"{user_symbol}: BID={info.bid}, ASK={info.ask}")
 
 # Example interaction:
 # Enter symbol: FAKEUSD
 # Error: 'FAKEUSD' is not available
-# Please check the symbol name and try again
+# symbol-এর নাম যাচাই করে আবার চেষ্টা করুন
 ```
 
-### Example 3: Validate Symbol List
+### উদাহরণ ৩: Validate Symbol List
 
 ```python
 async def validate_watchlist():
@@ -188,7 +188,7 @@ async def validate_watchlist():
     # User's watchlist
     watchlist = ["EURUSD", "GBPUSD", "FAKEUSD", "USDJPY", "XAUUSD"]
 
-    # Validate all symbols
+    # যাচাই করুন all symbols
     valid_symbols = []
     invalid_symbols = []
 
@@ -198,54 +198,54 @@ async def validate_watchlist():
         else:
             invalid_symbols.append(symbol)
 
-    print(f"Valid symbols ({len(valid_symbols)}): {valid_symbols}")
-    print(f"Invalid symbols ({len(invalid_symbols)}): {invalid_symbols}")
+    print(f"বৈধ symbol ({len(valid_symbols)}): {valid_symbols}")
+    print(f"অবৈধ symbol ({len(invalid_symbols)}): {invalid_symbols}")
 
 # Output:
-# Valid symbols (4): ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD']
+# ব্যবহারযোগ্য symbol (4): ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD']
 # Invalid symbols (1): ['FAKEUSD']
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Case sensitivity**
+**সাধারণ ভুল ১: Case sensitivity**
 ```python
-# ERROR: Symbol case matters
+# ERROR: symbol-এর ক্ষেত্রে বড়–ছোট অক্ষর গুরুত্বপূর্ণ
 exists = await sugar.is_symbol_available("eurusd")
-# Returns False if broker uses "EURUSD"
+# broker "EURUSD" ব্যবহার করলে False ফেরত দেয়
 ```
 
-**Solution:** Always use uppercase
+**সমাধান:** Always use uppercase
 ```python
 symbol = "eurusd"
 exists = await sugar.is_symbol_available(symbol.upper())
 ```
 
-**Pitfall 2: Assuming available means tradable**
+**সাধারণ ভুল ২: Assuming available means tradable**
 ```python
-# Symbol exists but might not be tradable right now
+# symbol আছে, তবে এই মুহূর্তে trade করা নাও যেতে পারে
 if await sugar.is_symbol_available("EURUSD"):
-    # Symbol exists, but might be:
+    # symbol আছে, তবে এমন হতে পারে:
     # - Market closed
     # - Trading disabled
     # - Insufficient margin
     await sugar.buy_market("EURUSD", volume=0.1)  # May still fail
 ```
 
-**Solution:** Handle trade errors separately
+**সমাধান:** Handle trade errors separately
 ```python
 if await sugar.is_symbol_available("EURUSD"):
     try:
         ticket = await sugar.buy_market("EURUSD", volume=0.1)
     except Exception as e:
-        print(f"Trade failed: {e}")
+        print(f"trade ব্যর্থ হয়েছে: {e}")
 ```
 
-**Pitfall 3: Checking before every operation**
+**সাধারণ ভুল ৩: Checking before every operation**
 ```python
-# Redundant checks
+# অপ্রয়োজনীয় পুনরায় পরীক্ষা
 if await sugar.is_symbol_available("EURUSD"):
     info = await sugar.get_symbol_info("EURUSD")  # Already validates
 
@@ -253,36 +253,36 @@ if await sugar.is_symbol_available("EURUSD"):
     bid = await sugar.get_bid("EURUSD")  # Also validates
 ```
 
-**Solution:** Check once, then proceed
+**সমাধান:** Check once, then proceed
 ```python
-# Single validation
+# একবার যাচাই যথেষ্ট
 if await sugar.is_symbol_available("EURUSD"):
-    # All subsequent calls will work
+    # এরপরের সব call কাজ করবে
     info = await sugar.get_symbol_info("EURUSD")
     bid = await sugar.get_bid("EURUSD")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Validate with fallback**
+**পরামর্শ ১: Validate with fallback**
 ```python
 async def get_symbol_with_fallback(primary, fallback):
     """Try primary symbol, fall back if unavailable."""
     if await sugar.is_symbol_available(primary):
         return primary
     elif await sugar.is_symbol_available(fallback):
-        print(f"{primary} not available, using {fallback}")
+        print(f"{primary} উপলভ্য নয়, ব্যবহার করা হচ্ছে {fallback}")
         return fallback
     else:
         raise ValueError(f"Neither {primary} nor {fallback} available")
 
-# Usage
+# ব্যবহার
 symbol = await get_symbol_with_fallback("EURUSD", "EURUSD.a")
 ```
 
-**Tip 2: Batch validation helper**
+**পরামর্শ ২: Batch validation helper**
 ```python
 async def validate_symbols(symbols: List[str]) -> dict:
     """Validate multiple symbols efficiently."""
@@ -293,18 +293,18 @@ async def validate_symbols(symbols: List[str]) -> dict:
 
     return results
 
-# Usage
+# ব্যবহার
 symbols = ["EURUSD", "GBPUSD", "FAKEUSD"]
 results = await validate_symbols(symbols)
 
 valid = [s for s, exists in results.items() if exists]
 invalid = [s for s, exists in results.items() if not exists]
 
-print(f"Valid: {valid}")
-print(f"Invalid: {invalid}")
+print(f"বৈধ: {valid}")
+print(f"অবৈধ: {invalid}")
 ```
 
-**Tip 3: Safe symbol getter**
+**পরামর্শ ৩: Safe symbol getter**
 ```python
 async def get_symbol_info_safe(symbol: str):
     """Get symbol info with existence check."""
@@ -313,18 +313,18 @@ async def get_symbol_info_safe(symbol: str):
 
     return await sugar.get_symbol_info(symbol)
 
-# Usage
+# ব্যবহার
 try:
     info = await get_symbol_info_safe("EURUSD")
-    print(f"Got info: {info.name}")
+    print(f"info পাওয়া গেছে: {info.name}")
 except ValueError as e:
     print(f"Error: {e}")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
-- [get_symbol_info](get_symbol_info.md) - Get complete symbol information
-- [get_all_symbols](get_all_symbols.md) - List all available symbols
+- [get_symbol_info](get_symbol_info.md) - সম্পূর্ণ symbol info সংগ্রহrmation
+- [get_all_symbols](get_all_symbols.md) - সব উপলভ্য symbol-এর list দেখুন
 - [get_symbol_digits](get_symbol_digits.md) - Get decimal places

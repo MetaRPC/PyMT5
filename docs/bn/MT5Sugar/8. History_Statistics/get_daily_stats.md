@@ -1,16 +1,16 @@
-# Get Daily Statistics (`get_daily_stats`)
+# দিনের পরিসংখ্যান পান (`get_daily_stats`)
 
-> **Sugar method:** Returns comprehensive trading statistics for specific day.
+> **Sugar method:** নির্দিষ্ট দিনের ট্রেডিং-সংক্রান্ত পূর্ণাঙ্গ পরিসংখ্যান ফেরত দেয়।
 
-**API Information:**
+**API-এর তথ্য:**
 
 * **Method:** `sugar.get_daily_stats(target_date)`
-* **Returns:** `DailyStats` dataclass with complete statistics
-* **Layer:** HIGH (MT5Sugar)
+* **ফেরত দেয়:** সম্পূর্ণ পরিসংখ্যানসহ `DailyStats` dataclass
+* **স্তর:** উচ্চ (MT5Sugar)
 
 ---
 
-## Method Signature
+## Method signature
 
 ```python
 async def get_daily_stats(self, target_date: Optional[date] = None) -> DailyStats
@@ -18,53 +18,53 @@ async def get_daily_stats(self, target_date: Optional[date] = None) -> DailyStat
 
 ---
 
-## 🔽 Input Parameters
+## 🔽 ইনপুট প্যারামিটার
 
-| Parameter | Type | Required | Default | Description |
+| প্যারামিটার | ধরন | আবশ্যক | ডিফল্ট | বিবরণ |
 |-----------|------|----------|---------|-------------|
-| `target_date` | `Optional[date]` | No | `None` | Date to get stats for (None = today) |
+| `target_date` | `Optional[date]` | না | `None` | যে তারিখের পরিসংখ্যান চান (None হলে আজকের তারিখ) |
 
 ---
 
-## Return Value
+## ফেরত মান
 
-`DailyStats` dataclass with the following fields:
+`DailyStats` dataclass-এ নিচের field-গুলো থাকে:
 
-| Field | Type | Description |
+| Field | ধরন | বিবরণ |
 |-------|------|-------------|
-| `date` | `date` | The date for these statistics |
-| `deals_count` | `int` | Number of closed positions |
-| `profit` | `float` | Total gross profit/loss |
-| `commission` | `float` | Total commission paid |
-| `swap` | `float` | Total swap (rollover) |
-| `volume` | `float` | Total volume traded in lots |
+| `date` | `date` | এই পরিসংখ্যানের তারিখ |
+| `deals_count` | `int` | বন্ধ হওয়া position-এর সংখ্যা |
+| `profit` | `float` | মোট gross profit/loss |
+| `commission` | `float` | মোট দেওয়া commission |
+| `swap` | `float` | মোট swap (rollover) |
+| `volume` | `float` | trade করা মোট volume, lot-এ |
 
-**Calculated field:**
+**হিসাব করে বের করা field:**
 
-- `net_profit = profit + commission + swap` (calculate manually)
-
----
-
-## 🏛️ Essentials
-
-**What it does:**
-
-- Fetches all closed positions for specified day
-- Calculates comprehensive statistics
-- Returns structured DailyStats object
-- Includes commission and swap breakdown
-
-**Key behaviors:**
-
-- Defaults to today if no date specified
-- Fetches up to 10,000 positions
-- Commission is usually negative
-- Swap can be positive or negative
-- Returns stats even if no deals (all zeros)
+- `net_profit = profit + commission + swap` (নিজে হিসাব করুন)
 
 ---
 
-## ⚡ Under the Hood
+## 🏛️ মূল কথা
+
+**এটি যা করে:**
+
+- নির্দিষ্ট দিনের সব বন্ধ position আনে
+- পূর্ণাঙ্গ পরিসংখ্যান হিসাব করে
+- গোছানো DailyStats object ফেরত দেয়
+- commission ও swap-এর বিস্তারিত হিসাব অন্তর্ভুক্ত করে
+
+**গুরুত্বপূর্ণ আচরণ:**
+
+- তারিখ না দিলে আজকের তারিখ ধরে
+- সর্বোচ্চ ১০,০০০টি position আনে
+- commission সাধারণত ঋণাত্মক হয়
+- swap ধনাত্মক বা ঋণাত্মক হতে পারে
+- কোনো deal না থাকলেও পরিসংখ্যান ফেরত দেয় (সব মান শূন্য)
+
+---
+
+## ⚡ ভেতরে কীভাবে কাজ করে
 
 ```
 MT5Sugar.get_daily_stats()
@@ -76,15 +76,15 @@ MT5Service.get_positions_history()
     ↓ returns DailyStats dataclass
 ```
 
-**Call chain:**
+**কলের ধাপ:**
 
-1. Sugar converts date to datetime range (00:00:00 to 23:59:59)
-2. Sugar calls Service.get_positions_history() for day
-3. Sugar iterates through history_positions
-4. Sugar sums: profit, commission, swap, volume
-5. Returns DailyStats dataclass with results
+1. Sugar তারিখটিকে datetime range-এ রূপান্তর করে (00:00:00 থেকে 23:59:59)
+2. Sugar ওই দিনের জন্য Service.get_positions_history() call করে
+3. Sugar history_positions-এর প্রতিটি item ঘুরে দেখে
+৪. Sugar profit, commission, swap ও volume যোগ করে
+5. ফলাফলসহ DailyStats dataclass ফেরত দেয়
 
-**Related files:**
+**সংশ্লিষ্ট ফাইল:**
 
 - Sugar: `src/pymt5/mt5_sugar.py:2061`
 - DailyStats: `src/pymt5/mt5_sugar.py:209`
@@ -92,27 +92,27 @@ MT5Service.get_positions_history()
 
 ---
 
-## When to Use
+## কখন ব্যবহার করবেন
 
-**Use `get_daily_stats()` when:**
+**`get_daily_stats()()` ব্যবহার করুন, যখন:**
 
-- Need complete daily breakdown
+- দিনের সম্পূর্ণ হিসাব দরকার হলে
 - Tracking commission costs
-- Analyzing net profit after fees
+- fee বাদ দেওয়ার পর net profit বিশ্লেষণ করতে
 - Daily performance reports
 - Volume analysis
 
-**Don't use when:**
+**ব্যবহার করবেন না, যখন:**
 
-- Only need gross profit (use `get_profit()`)
-- Need deal details (use `get_deals()`)
-- Need multi-day statistics (call multiple times)
+- শুধু gross profit দরকার হলে (`get_profit()` ব্যবহার করুন)
+- deal-এর বিস্তারিত দরকার হলে (`get_deals()` ব্যবহার করুন)
+- একাধিক দিনের পরিসংখ্যান দরকার হলে একাধিকবার call করুন
 
 ---
 
-## 🔗 Examples
+## 🔗 উদাহরণ
 
-### Example 1: Today's Complete Stats
+### উদাহরণ ১: Today's Complete Stats
 
 ```python
 from pymt5 import MT5Sugar, MT5Service, MT5Account
@@ -128,19 +128,19 @@ async def daily_report():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get today's statistics
+    # আজকের পরিসংখ্যান নিন
     stats = await sugar.get_daily_stats()
 
-    # Calculate net profit
+    # হিসাব করুন net profit
     net_profit = stats.profit + stats.commission + stats.swap
 
-    print(f"Daily Report for {stats.date}:")
-    print(f"  Trades: {stats.deals_count}")
+    print(f"{stats.date}-এর দৈনিক রিপোর্ট:")
+    print(f"  Trade-এর সংখ্যা: {stats.deals_count}")
     print(f"  Volume: {stats.volume} lots")
-    print(f"  Gross Profit: ${stats.profit:.2f}")
+    print(f"  মোট Profit: ${stats.profit:.2f}")
     print(f"  Commission: ${stats.commission:.2f}")
     print(f"  Swap: ${stats.swap:.2f}")
-    print(f"  Net Profit: ${net_profit:.2f}")
+    print(f"  নিট Profit: ${net_profit:.2f}")
 
 # Output:
 # Daily Report for 2026-02-03:
@@ -152,7 +152,7 @@ async def daily_report():
 #   Net Profit: $163.10
 ```
 
-### Example 2: Compare Multiple Days
+### উদাহরণ ২: Compare Multiple Days
 
 ```python
 from datetime import date, timedelta
@@ -168,8 +168,8 @@ async def compare_days():
 
     await sugar.quick_connect("FxPro-MT5 Demo")
 
-    # Get last 5 days
-    print("Last 5 Days Performance:")
+    # গত ৫ দিনের তথ্য নিন
+    print("গত ৫ দিনের ফলাফল:")
 
     for i in range(5):
         target = date.today() - timedelta(days=i)
@@ -177,7 +177,7 @@ async def compare_days():
 
         net = stats.profit + stats.commission + stats.swap
 
-        print(f"{target}: {stats.deals_count} trades, "
+        print(f"{target}: {stats.deals_count}টি trade, "
               f"${net:+.2f} net P&L")
 
 # Output:
@@ -187,7 +187,7 @@ async def compare_days():
 # 2026-02-01: 15 trades, $+220.50 net P&L
 ```
 
-### Example 3: Cost Analysis
+### উদাহরণ ৩: Cost Analysis
 
 ```python
 async def cost_analysis():
@@ -204,41 +204,41 @@ async def cost_analysis():
     stats = await sugar.get_daily_stats()
 
     if stats.deals_count > 0:
-        # Calculate costs per trade
+        # প্রতি trade-এর খরচ হিসাব করুন
         avg_commission = abs(stats.commission) / stats.deals_count
         total_costs = abs(stats.commission) + abs(stats.swap)
         costs_pct = (total_costs / abs(stats.profit)) * 100 if stats.profit != 0 else 0
 
-        print(f"Cost Analysis:")
-        print(f"  Average commission per trade: ${avg_commission:.2f}")
-        print(f"  Total trading costs: ${total_costs:.2f}")
-        print(f"  Costs as % of gross profit: {costs_pct:.1f}%")
+        print(f"খরচের বিশ্লেষণ:")
+        print(f"  প্রতি trade-এ গড় commission: ${avg_commission:.2f}")
+        print(f"  ট্রেডিংয়ের মোট খরচ: ${total_costs:.2f}")
+        print(f"  gross profit-এর তুলনায় খরচের হার: {costs_pct:.1f}%")
 ```
 
 ---
 
-## Common Pitfalls
+## সাধারণ ভুল
 
-**Pitfall 1: Forgetting commission is negative**
+**সাধারণ ভুল ১: Forgetting commission is negative**
 ```python
 stats = await sugar.get_daily_stats()
 
-# ERROR: Commission is already negative, don't subtract again
+# ERROR: commission আগে থেকেই ঋণাত্মক, আবার বিয়োগ করবেন না
 net_profit = stats.profit - stats.commission  # WRONG!
 
-# CORRECT: Commission is negative, so add it
+# সঠিক: commission ঋণাত্মক, তাই এটি যোগ করুন
 net_profit = stats.profit + stats.commission  # RIGHT
 ```
 
-**Pitfall 2: Not checking deals_count**
+**সাধারণ ভুল ২: Not checking deals_count**
 ```python
 stats = await sugar.get_daily_stats()
 
-# Calculating average without checking for zero
+# শূন্য কি না যাচাই না করে গড় হিসাব করা
 avg_profit = stats.profit / stats.deals_count  # ZeroDivisionError if no deals
 ```
 
-**Solution:** Always check deals_count first
+**সমাধান:** Always check deals_count first
 ```python
 stats = await sugar.get_daily_stats()
 
@@ -248,26 +248,26 @@ else:
     avg_profit = 0.0
 ```
 
-**Pitfall 3: Expecting historical data to exist**
+**সাধারণ ভুল ৩: historical data থাকবেই ধরে নেওয়া**
 ```python
-# Asking for date before account existed
+# account খোলার আগের তারিখের data চাওয়া
 stats = await sugar.get_daily_stats(date(2020, 1, 1))
-# Returns all zeros, not an error
+# error না দিয়ে সব মান শূন্য ফেরত দেয়
 ```
 
-**Solution:** Check if data exists
+**সমাধান:** Check if data exists
 ```python
 stats = await sugar.get_daily_stats(date(2020, 1, 1))
 
 if stats.deals_count == 0:
-    print("No trades on this date")
+    print("এই তারিখে কোনো trade হয়নি")
 ```
 
 ---
 
-## Pro Tips
+## কার্যকর পরামর্শ
 
-**Tip 1: Calculate net profit helper**
+**পরামর্শ ১: Calculate net profit helper**
 ```python
 def calculate_net(stats):
     """Calculate net profit from DailyStats."""
@@ -275,10 +275,10 @@ def calculate_net(stats):
 
 stats = await sugar.get_daily_stats()
 net = calculate_net(stats)
-print(f"Net profit: ${net:.2f}")
+print(f"নিট Profit: ${net:.2f}")
 ```
 
-**Tip 2: Weekly summary**
+**পরামর্শ ২: Weekly summary**
 ```python
 from datetime import date, timedelta
 
@@ -290,7 +290,7 @@ async def weekly_summary():
     total_swap = 0.0
     total_volume = 0.0
 
-    # Get last 7 days
+    # গত ৭ দিনের তথ্য নিন
     for i in range(7):
         target = date.today() - timedelta(days=i)
         stats = await sugar.get_daily_stats(target)
@@ -303,13 +303,13 @@ async def weekly_summary():
 
     net_profit = total_profit + total_commission + total_swap
 
-    print(f"Weekly Summary:")
-    print(f"  Total trades: {total_deals}")
-    print(f"  Total volume: {total_volume} lots")
-    print(f"  Net profit: ${net_profit:.2f}")
+    print(f"সাপ্তাহিক সারাংশ:")
+    print(f"  মোট trade: {total_deals}")
+    print(f"  মোট volume: {total_volume} lots")
+    print(f"  নিট Profit: ${net_profit:.2f}")
 ```
 
-**Tip 3: Profit factor calculation**
+**পরামর্শ ৩: Profit factor calculation**
 ```python
 async def profit_factor():
     """Calculate profit factor (gross profit / gross loss)."""
@@ -318,7 +318,7 @@ async def profit_factor():
     gross_profit = 0.0
     gross_loss = 0.0
 
-    # Get this month
+    # চলতি মাসের তথ্য নিন
     for i in range(30):
         target = date.today() - timedelta(days=i)
         deals = await sugar.get_deals(Period.CUSTOM, target, target)
@@ -333,13 +333,13 @@ async def profit_factor():
         pf = gross_profit / gross_loss
         print(f"Profit Factor: {pf:.2f}")
     else:
-        print("No losing trades")
+        print("কোনো লোকসানের trade নেই")
 ```
 
 ---
 
-## 📚 See Also
+## 📚 আরও দেখুন
 
 - [get_deals](get_deals.md) - Get historical deals
-- [get_profit](get_profit.md) - Get gross profit for period
+- [get_profit](get_profit.md) - নির্দিষ্ট সময়ের gross profit পান
 - [get_total_profit](../7.%20Position_Information/get_total_profit.md) - Floating profit

@@ -7,7 +7,7 @@
 * **Low-level API:** `MT5Account.order_history(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
 * **gRPC service:** `mt5_term_api.AccountHelper`
 * **Proto definition:** `OrderHistory` (defined in `mt5-term-api-account-helper.proto`)
-* **Enums in this method:** 8 enums with 66 total constants (1 input, 7 output)
+* **Enums في هذه الطريقة:** 8 قيم Enum تضم 66 ثابتًا إجمالًا (قيمة إدخال واحدة و7 قيم إخراج)
 
 ### RPC
 
@@ -92,7 +92,7 @@ message OrdersHistoryData {
 
 ## 🔽 المدخلات
 
-| Parameter       | Type                                 | Description                                          |
+| المعامل       | النوع                                 | الوصف                                          |
 | --------------- | ------------------------------------ | ---------------------------------------------------- |
 | `from_dt`       | `datetime` (required)                | وقت بدء الاستعلام عن السجل (بتوقيت الخادم)           |
 | `to_dt`         | `datetime` (required)                | وقت انتهاء الاستعلام عن السجل (بتوقيت الخادم)             |
@@ -125,7 +125,7 @@ data = await account.order_history(
 
 ## ⬆️ المخرجات — `OrdersHistoryData`
 
-| Field           | Type                    | Python Type           | Description                              |
+| الحقل           | النوع                    | نوع Python           | الوصف                              |
 | --------------- | ----------------------- | --------------------- | ---------------------------------------- |
 | `arrayTotal`    | `int32`                 | `int`                 | إجمالي السجلات (في جميع الصفحات)      |
 | `pageNumber`    | `int32`                 | `int`                 | رقم الصفحة الحالية                      |
@@ -135,7 +135,7 @@ data = await account.order_history(
 
 **يحتوي كل كائن HistoryData على:**
 
-| Field           | Type               | Description                                          |
+| الحقل           | النوع               | الوصف                                          |
 | --------------- | ------------------ | ---------------------------------------------------- |
 | `index`         | `uint32`           | الفهرس ضمن مجموعة النتائج                              |
 | `history_order` | `OrderHistoryData` | تفاصيل الأمر (إن وجدت)                        |
@@ -200,7 +200,7 @@ data = await account.order_history(
 
 مُعرّف في `mt5-term-api-account-helper.proto`.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_SORT_BY_OPEN_TIME_ASC` | 0 | الترتيب حسب وقت الفتح تصاعديًا |
 | `BMT5_SORT_BY_OPEN_TIME_DESC` | 1 | الترتيب حسب وقت الفتح تنازليًا |
@@ -225,7 +225,7 @@ data = await account.order_history(
 
 مُعرّف في `mt5-term-api-account-helper.proto`. يُستخدم في `OrderHistoryData` لتحديد حالة الأمر.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_ORDER_STATE_STARTED` | 0 | تم فحص الأمر، لكن الوسيط لم يقبله بعد |
 | `BMT5_ORDER_STATE_PLACED` | 1 | قُبل الأمر |
@@ -253,7 +253,7 @@ for item in data.history_data:
 
 مُعرّف في `mt5-term-api-account-helper.proto`. يُستخدم في `OrderHistoryData` لتحديد نوع الأمر.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_ORDER_TYPE_BUY` | 0 | Market شراء order |
 | `BMT5_ORDER_TYPE_SELL` | 1 | أمر بيع سوقي |
@@ -273,14 +273,14 @@ import MetaRpcMT5.mt5_term_api_account_helper_pb2 as pb2
 # تصفية أوامر الشراء
 for item in data.history_data:
     if item.history_order.type == pb2.BMT5_ORDER_TYPE_BUY:
-        print(f"شراء order: {item.history_order.ticket}")
+        print(f"أمر شراء: {item.history_order.ticket}")
 ```
 
 ### `BMT5_ENUM_ORDER_TYPE_FILLING`
 
 مُعرّف في `mt5-term-api-account-helper.proto`. يُستخدم في `OrderHistoryData` لتحديد نوع تنفيذ الأمر.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_ORDER_FILLING_FOK` | 0 | التنفيذ الكامل أو الإلغاء |
 | `BMT5_ORDER_FILLING_IOC` | 1 | التنفيذ الفوري أو الإلغاء |
@@ -302,7 +302,7 @@ for item in data.history_data:
 
 مُعرّف في `mt5-term-api-account-helper.proto`. يُستخدم في `OrderHistoryData` لتحديد مدة صلاحية الأمر.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_ORDER_TIME_GTC` | 0 | صالح حتى الإلغاء |
 | `BMT5_ORDER_TIME_DAY` | 1 | صالح حتى نهاية يوم التداول الحالي |
@@ -324,7 +324,7 @@ for item in data.history_data:
 
 مُعرّف في `mt5-term-api-account-helper.proto`. يُستخدم في `DealHistoryData` لتحديد نوع دخول الصفقة.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_DEAL_ENTRY_IN` | 0 | دخول إلى مركز |
 | `BMT5_DEAL_ENTRY_OUT` | 1 | خروج من مركز |
@@ -346,7 +346,7 @@ for item in data.history_data:
 
 مُعرّف في `mt5-term-api-account-helper.proto`. يُستخدم في `DealHistoryData` لتحديد نوع الصفقة.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_DEAL_TYPE_BUY` | 0 | شراء |
 | `BMT5_DEAL_TYPE_SELL` | 1 | بيع |
@@ -384,7 +384,7 @@ for item in data.history_data:
 
 مُعرّف في `mt5-term-api-account-helper.proto`. يُستخدم في `DealHistoryData` لتحديد سبب الصفقة.
 
-| Constant | Value | Description |
+| الثابت | القيمة | الوصف |
 |----------|-------|-------------|
 | `BMT5_DEAL_REASON_CLIENT` | 0 | أُنشئت الصفقة يدويًا |
 | `BMT5_DEAL_REASON_MOBILE` | 1 | أُنشئت الصفقة من تطبيق الهاتف المحمول |

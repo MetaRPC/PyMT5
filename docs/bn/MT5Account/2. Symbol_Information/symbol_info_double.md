@@ -1,48 +1,49 @@
-# Get Symbol Double Property
+# Symbol-এর double property-এর মান সংগ্রহ করুন
 
-> **Request:** retrieve double-type property value for a symbol.
+> **Request:** কোনো symbol-এর নির্দিষ্ট double property-এর মান সংগ্রহ করুন।
 
-**API Information:**
+**API সম্পর্কিত তথ্য:**
 
-* **Low-level API:** `MT5Account.symbol_info_double(...)` (defined in `package/MetaRpcMT5/mt5_account.py`)
+* **low-level API:** `MT5Account.symbol_info_double(...)` (`package/MetaRpcMT5/mt5_account.py`-এ সংজ্ঞায়িত)
 * **gRPC service:** `mt5_term_api.MarketInfo`
-* **Proto definition:** `SymbolInfoDouble` (defined in `mt5-term-api-market-info.proto`)
+* **Proto সংজ্ঞা:** `SymbolInfoDouble` (`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত)
 
 ### RPC
 
 * **Service:** `mt5_term_api.MarketInfo`
 * **Method:** `SymbolInfoDouble(SymbolInfoDoubleRequest) -> SymbolInfoDoubleReply`
-* **Low-level client (generated):** `MarketInfoStub.SymbolInfoDouble(request, metadata, timeout)`
+* **জেনারেট করা low-level client:** `MarketInfoStub.SymbolInfoDouble(request, metadata, timeout)`
 
-## 💬 Just the essentials
+## 💬 শুধু প্রয়োজনীয় তথ্য
 
-* **What it is.** Retrieve a single double-type property value for a symbol (BID, ASK, VOLUME, etc.).
-* **Why you need it.** Get specific numeric symbol properties without fetching all symbol data.
-* **When to use.** Use `symbol_params_many()` for multiple properties. Use this method for single property queries.
-
----
-
-## 🎯 Purpose
-
-Use it to query specific double symbol properties:
-
-* Get current BID/ASK prices
-* Check trading volumes
-* Retrieve margin requirements
-* Get swap rates
-* Query tick values and contract sizes
-* Monitor session prices and limits
+* **এটি কী।** কোনো symbol-এর একটি double property-এর মান পাওয়া (BID, ASK, VOLUME ইত্যাদি)।
+* **কেন এটি প্রয়োজন।** symbol-এর সব data না এনেও নির্দিষ্ট numeric property-এর মান পাওয়া যায়।
+* **কখন ব্যবহার করবেন।** একাধিক property-এর জন্য `symbol_params_many()` ব্যবহার করুন। শুধু একটি property দরকার হলে এই method ব্যবহার করুন।
 
 ---
 
-## 📚 Tutorial
+## 🎯 উদ্দেশ্য
 
-For a detailed line-by-line explanation with examples, see:
-**-> [symbol_info_double - How it works](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_double_HOW.md)**
+symbol-এর নির্দিষ্ট double property-এর মান পেতে এই method ব্যবহার করুন:
+
+* বর্তমান BID/ASK price পাওয়া
+* trading volume পরীক্ষা করা
+* margin requirement জানা
+* swap rate জানা
+* tick value এবং contract size পাওয়া
+* session price এবং limit পর্যবেক্ষণ করা
 
 ---
 
-## Method Signature
+## 📚 টিউটোরিয়াল
+
+উদাহরণসহ প্রতিটি লাইনের বিস্তারিত ব্যাখ্যার জন্য দেখুন:
+
+**-> [symbol_info_double - এটি কীভাবে কাজ করে](../HOW_IT_WORK/2. Symbol_information_HOW/symbol_info_double_HOW.md)**
+
+---
+
+## Method signature
 
 ```python
 async def symbol_info_double(
@@ -80,204 +81,205 @@ message SymbolInfoDoubleData {
 
 ---
 
-## 🔽 Input
+## 🔽 ইনপুট
 
-| Parameter   | Type                            | Description                          |
+| Parameter | Type | বিবরণ |
 | ----------- | ------------------------------- | ------------------------------------ |
-| `symbol`    | `str` (required)                | Symbol name                          |
-| `property`  | `SymbolInfoDoubleProperty` (enum) | Property to retrieve (BID, ASK, etc.) |
-| `deadline`    | `datetime` (optional)   | Deadline for the gRPC call (UTC datetime)              |
-| `cancellation_event` | `asyncio.Event` (optional) | Event to cancel the operation                    |
+| `symbol` | `str` (আবশ্যক) | symbol-এর নাম |
+| `property` | `SymbolInfoDoubleProperty` (enum) | যে property-এর মান নিতে হবে (BID, ASK ইত্যাদি) |
+| `deadline` | `datetime` (ঐচ্ছিক) | gRPC কলের সময়সীমা (UTC datetime) |
+| `cancellation_event` | `asyncio.Event` (ঐচ্ছিক) | অপারেশন বাতিল করার জন্য ইভেন্ট |
 
 ---
 
-## ⬆️ Output - `SymbolInfoDoubleData`
+## ⬆️ আউটপুট — `SymbolInfoDoubleData`
 
-| Field   | Type     | Python Type | Description                          |
+| Field | Type | Python type | বিবরণ |
 | ------- | -------- | ----------- | ------------------------------------ |
-| `value` | `double` | `float`     | The value of the requested property  |
+| `value` | `double` | `float` | request-এ নির্দিষ্ট করা property-এর মান |
 
-**Return value:** The method returns `SymbolInfoDoubleData` object. Access the numeric value via the `.value` attribute.
+**Return value:** method একটি `SymbolInfoDoubleData` object ফেরত দেয়। `.value` attribute থেকে numeric value নিন।
 
-## 🧱 Related enums (from proto)
+## 🧱 সংশ্লিষ্ট enum-সমূহ (proto থেকে)
 
-> **Note:** In Python code, use the full enum path from the market_info module.
+> **নোট:** Python কোডে market_info মডিউল থেকে enum-এর সম্পূর্ণ পাথ ব্যবহার করুন।
 
 ### `SymbolInfoDoubleProperty`
 
-Defined in `mt5-term-api-market-info.proto`.
+`mt5-term-api-market-info.proto`-এ সংজ্ঞায়িত।
 
-### Price Properties
+### Price-সংক্রান্ত properties
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_BID` | 0 | Current Bid price |
-| `SYMBOL_BIDHIGH` | 1 | Maximal Bid for the day |
-| `SYMBOL_BIDLOW` | 2 | Minimal Bid for the day |
-| `SYMBOL_ASK` | 3 | Current Ask price |
-| `SYMBOL_ASKHIGH` | 4 | Maximal Ask for the day |
-| `SYMBOL_ASKLOW` | 5 | Minimal Ask for the day |
-| `SYMBOL_LAST` | 6 | Last deal price |
-| `SYMBOL_LASTHIGH` | 7 | Maximal Last for the day |
-| `SYMBOL_LASTLOW` | 8 | Minimal Last for the day |
+| `SYMBOL_BID` | 0 | বর্তমান Bid মূল্য |
+| `SYMBOL_BIDHIGH` | 1 | দিনের সর্বোচ্চ Bid মূল্য |
+| `SYMBOL_BIDLOW` | 2 | দিনের সর্বনিম্ন Bid মূল্য |
+| `SYMBOL_ASK` | 3 | বর্তমান Ask মূল্য |
+| `SYMBOL_ASKHIGH` | 4 | দিনের সর্বোচ্চ Ask মূল্য |
+| `SYMBOL_ASKLOW` | 5 | দিনের সর্বনিম্ন Ask মূল্য |
+| `SYMBOL_LAST` | 6 | সর্বশেষ deal-এর মূল্য |
+| `SYMBOL_LASTHIGH` | 7 | দিনের সর্বোচ্চ Last মূল্য |
+| `SYMBOL_LASTLOW` | 8 | দিনের সর্বনিম্ন Last মূল্য |
 
-### Volume Properties
+### Volume-সংক্রান্ত properties
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_VOLUME_REAL` | 9 | Real volume of the day |
-| `SYMBOL_VOLUMEHIGH_REAL` | 10 | Maximum real volume of the day |
-| `SYMBOL_VOLUMELOW_REAL` | 11 | Minimum real volume of the day |
-| `SYMBOL_VOLUME_MIN` | 22 | Minimal volume for a deal |
-| `SYMBOL_VOLUME_MAX` | 23 | Maximal volume for a deal |
-| `SYMBOL_VOLUME_STEP` | 24 | Minimal volume change step |
-| `SYMBOL_VOLUME_LIMIT` | 25 | Maximum allowed aggregate volume |
+| `SYMBOL_VOLUME_REAL` | 9 | দিনের প্রকৃত volume |
+| `SYMBOL_VOLUMEHIGH_REAL` | 10 | দিনের সর্বোচ্চ প্রকৃত volume |
+| `SYMBOL_VOLUMELOW_REAL` | 11 | দিনের সর্বনিম্ন প্রকৃত volume |
+| `SYMBOL_VOLUME_MIN` | 22 | একটি deal-এর সর্বনিম্ন volume |
+| `SYMBOL_VOLUME_MAX` | 23 | একটি deal-এর সর্বোচ্চ volume |
+| `SYMBOL_VOLUME_STEP` | 24 | volume পরিবর্তনের সর্বনিম্ন ধাপ |
+| `SYMBOL_VOLUME_LIMIT` | 25 | সর্বোচ্চ অনুমোদিত মোট volume |
 
-### Trading Properties
+### Trading-সংক্রান্ত properties
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_POINT` | 13 | Symbol point value |
-| `SYMBOL_TRADE_TICK_VALUE` | 14 | Calculated tick price for position |
-| `SYMBOL_TRADE_TICK_VALUE_PROFIT` | 15 | Calculated tick price for profit |
-| `SYMBOL_TRADE_TICK_VALUE_LOSS` | 16 | Calculated tick price for loss |
-| `SYMBOL_TRADE_TICK_SIZE` | 17 | Minimal price change |
-| `SYMBOL_TRADE_CONTRACT_SIZE` | 18 | Trade contract size |
-| `SYMBOL_TRADE_ACCRUED_INTEREST` | 19 | Accrued interest |
-| `SYMBOL_TRADE_FACE_VALUE` | 20 | Face value |
-| `SYMBOL_TRADE_LIQUIDITY_RATE` | 21 | Liquidity rate |
+| `SYMBOL_POINT` | 13 | symbol-এর point value |
+| `SYMBOL_TRADE_TICK_VALUE` | 14 | position-এর জন্য গণনা করা tick-এর মূল্য |
+| `SYMBOL_TRADE_TICK_VALUE_PROFIT` | 15 | লাভের জন্য গণনা করা tick-এর মূল্য |
+| `SYMBOL_TRADE_TICK_VALUE_LOSS` | 16 | ক্ষতির জন্য গণনা করা tick-এর মূল্য |
+| `SYMBOL_TRADE_TICK_SIZE` | 17 | মূল্যের সর্বনিম্ন পরিবর্তন |
+| `SYMBOL_TRADE_CONTRACT_SIZE` | 18 | trading কন্ট্রাক্টের সাইজ |
+| `SYMBOL_TRADE_ACCRUED_INTEREST` | 19 | সঞ্চিত সুদ |
+| `SYMBOL_TRADE_FACE_VALUE` | 20 | অভিহিত মূল্য |
+| `SYMBOL_TRADE_LIQUIDITY_RATE` | 21 | তারল্যের হার |
 
-### Swap Rates
+### Swap rate
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_SWAP_LONG` | 26 | Long swap value |
-| `SYMBOL_SWAP_SHORT` | 27 | Short swap value |
-| `SYMBOL_SWAP_SUNDAY` | 28 | Swap value for Sunday |
-| `SYMBOL_SWAP_MONDAY` | 29 | Swap value for Monday |
-| `SYMBOL_SWAP_TUESDAY` | 30 | Swap value for Tuesday |
-| `SYMBOL_SWAP_WEDNESDAY` | 31 | Swap value for Wednesday |
-| `SYMBOL_SWAP_THURSDAY` | 32 | Swap value for Thursday |
-| `SYMBOL_SWAP_FRIDAY` | 33 | Swap value for Friday |
-| `SYMBOL_SWAP_SATURDAY` | 34 | Swap value for Saturday |
+| `SYMBOL_SWAP_LONG` | 26 | Long position-এর swap-এর মান |
+| `SYMBOL_SWAP_SHORT` | 27 | Short position-এর swap-এর মান |
+| `SYMBOL_SWAP_SUNDAY` | 28 | রবিবারের swap-এর মান |
+| `SYMBOL_SWAP_MONDAY` | 29 | সোমবারের swap-এর মান |
+| `SYMBOL_SWAP_TUESDAY` | 30 | মঙ্গলবারের swap-এর মান |
+| `SYMBOL_SWAP_WEDNESDAY` | 31 | বুধবারের swap-এর মান |
+| `SYMBOL_SWAP_THURSDAY` | 32 | বৃহস্পতিবারের swap-এর মান |
+| `SYMBOL_SWAP_FRIDAY` | 33 | শুক্রবারের swap-এর মান |
+| `SYMBOL_SWAP_SATURDAY` | 34 | শনিবারের swap-এর মান |
 
-### Margin Requirements
+### Margin requirement
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_MARGIN_INITIAL` | 35 | Initial margin |
-| `SYMBOL_MARGIN_MAINTENANCE` | 36 | Maintenance margin |
+| `SYMBOL_MARGIN_INITIAL` | 35 | প্রাথমিক margin |
+| `SYMBOL_MARGIN_MAINTENANCE` | 36 | রক্ষণাবেক্ষণ margin |
 | `SYMBOL_MARGIN_HEDGED` | 48 | Hedged margin |
 
-### Session Properties
+### Session-সংক্রান্ত properties
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_SESSION_VOLUME` | 37 | Summary volume of the current session |
-| `SYMBOL_SESSION_TURNOVER` | 38 | Summary turnover of the current session |
-| `SYMBOL_SESSION_INTEREST` | 39 | Summary open interest |
-| `SYMBOL_SESSION_BUY_ORDERS_VOLUME` | 40 | Current volume of buy orders |
-| `SYMBOL_SESSION_SELL_ORDERS_VOLUME` | 41 | Current volume of sell orders |
-| `SYMBOL_SESSION_OPEN` | 42 | Open price of the current session |
-| `SYMBOL_SESSION_CLOSE` | 43 | Close price of the current session |
-| `SYMBOL_SESSION_AW` | 44 | Average weighted price |
-| `SYMBOL_SESSION_PRICE_SETTLEMENT` | 45 | Settlement price of the current session |
-| `SYMBOL_SESSION_PRICE_LIMIT_MIN` | 46 | Minimal price of the current session |
-| `SYMBOL_SESSION_PRICE_LIMIT_MAX` | 47 | Maximal price of the current session |
+| `SYMBOL_SESSION_VOLUME` | 37 | বর্তমান session-এর মোট volume |
+| `SYMBOL_SESSION_TURNOVER` | 38 | বর্তমান session-এর মোট turnover |
+| `SYMBOL_SESSION_INTEREST` | 39 | মোট open interest |
+| `SYMBOL_SESSION_BUY_ORDERS_VOLUME` | 40 | BUY orderের বর্তমান volume |
+| `SYMBOL_SESSION_SELL_ORDERS_VOLUME` | 41 | SELL orderের বর্তমান volume |
+| `SYMBOL_SESSION_OPEN` | 42 | বর্তমান session-এর ওপেন মূল্য |
+| `SYMBOL_SESSION_CLOSE` | 43 | বর্তমান session-এর ক্লোজ মূল্য |
+| `SYMBOL_SESSION_AW` | 44 | ভারিত গড় মূল্য |
+| `SYMBOL_SESSION_PRICE_SETTLEMENT` | 45 | বর্তমান session-এর নিষ্পত্তি মূল্য |
+| `SYMBOL_SESSION_PRICE_LIMIT_MIN` | 46 | বর্তমান session-এর সর্বনিম্ন মূল্য |
+| `SYMBOL_SESSION_PRICE_LIMIT_MAX` | 47 | বর্তমান session-এর সর্বোচ্চ মূল্য |
 
-### Price Analytics & Options
+### Price analysis ও options
 
-| Constant | Value | Description |
+| Constant | মান | বিবরণ |
 |----------|-------|-------------|
-| `SYMBOL_OPTION_STRIKE` | 12 | Option strike price |
-| `SYMBOL_PRICE_CHANGE` | 49 | Change of price in % |
-| `SYMBOL_PRICE_VOLATILITY` | 50 | Price volatility in % |
-| `SYMBOL_PRICE_THEORETICAL` | 51 | Theoretical option price |
-| `SYMBOL_PRICE_DELTA` | 52 | Option/warrant delta |
-| `SYMBOL_PRICE_THETA` | 53 | Option/warrant theta |
-| `SYMBOL_PRICE_GAMMA` | 54 | Option/warrant gamma |
-| `SYMBOL_PRICE_VEGA` | 55 | Option/warrant vega |
-| `SYMBOL_PRICE_RHO` | 56 | Option/warrant rho |
-| `SYMBOL_PRICE_OMEGA` | 57 | Option/warrant omega |
-| `SYMBOL_PRICE_SENSITIVITY` | 58 | Option/warrant sensitivity |
-| `SYMBOL_COUNT` | 59 | Total count of properties |
+| `SYMBOL_OPTION_STRIKE` | 12 | অপশনের স্ট্রাইক মূল্য |
+| `SYMBOL_PRICE_CHANGE` | 49 | শতাংশে মূল্যের পরিবর্তন |
+| `SYMBOL_PRICE_VOLATILITY` | 50 | শতাংশে মূল্যের অস্থিরতা |
+| `SYMBOL_PRICE_THEORETICAL` | 51 | অপশনের তাত্ত্বিক মূল্য |
+| `SYMBOL_PRICE_DELTA` | 52 | অপশন/ওয়ারেন্টের delta |
+| `SYMBOL_PRICE_THETA` | 53 | অপশন/ওয়ারেন্টের theta |
+| `SYMBOL_PRICE_GAMMA` | 54 | অপশন/ওয়ারেন্টের gamma |
+| `SYMBOL_PRICE_VEGA` | 55 | অপশন/ওয়ারেন্টের vega |
+| `SYMBOL_PRICE_RHO` | 56 | অপশন/ওয়ারেন্টের rho |
+| `SYMBOL_PRICE_OMEGA` | 57 | অপশন/ওয়ারেন্টের omega |
+| `SYMBOL_PRICE_SENSITIVITY` | 58 | অপশন/ওয়ারেন্টের সংবেদনশীলতা |
+| `SYMBOL_COUNT` | 59 | মোট property-এর সংখ্যা |
 
-**Usage in Python:**
+**Python-এ ব্যবহার:**
+
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Access price constants
+# Price-related constant access করুন
 bid_property = market_info_pb2.SYMBOL_BID  # = 0
 ask_property = market_info_pb2.SYMBOL_ASK  # = 3
 
-# Use in method call
+# Method call-এ ব্যবহার করুন
 bid_data = await account.symbol_info_double("EURUSD", market_info_pb2.SYMBOL_BID)
 print(f"BID: {bid_data.value}")
 ```
 
 ---
 
-## 🧩 Notes & Tips
+## 🧩 নোট ও পরামর্শ
 
-* **Automatic reconnection:** Built-in protection against transient gRPC errors with automatic reconnection via `execute_with_reconnect`.
-* **Default timeout:** If `deadline` is `None`, the method will wait indefinitely (or until server timeout).
-* **Property availability:** Not all properties are available for all symbols. Check broker documentation for symbol-specific properties.
-* **Tick values:** Use `SYMBOL_TRADE_TICK_VALUE` properties for accurate profit/loss calculations.
-* **Volume limits:** Always check `SYMBOL_VOLUME_MIN`, `SYMBOL_VOLUME_MAX`, and `SYMBOL_VOLUME_STEP` before placing orders.
+* **স্বয়ংক্রিয় পুনঃসংযোগ:** সাময়িক gRPC error-এর বিরুদ্ধে বিল্ট-ইন সুরক্ষা রয়েছে, যা `execute_with_reconnect`-এর মাধ্যমে স্বয়ংক্রিয়ভাবে পুনঃসংযোগ স্থাপন করে।
+* **ডিফল্ট timeout:** `deadline` যদি `None` হয়, method অনির্দিষ্টকাল অপেক্ষা করবে (অথবা server timeout পর্যন্ত)।
+* **Property-এর availability:** সব symbol-এর সব property পাওয়া যায় না। নির্দিষ্ট symbol-এর property সম্পর্কে জানতে broker-এর documentation দেখুন।
+* **Tick value:** নির্ভুল P/L হিসাবের জন্য `SYMBOL_TRADE_TICK_VALUE` property ব্যবহার করুন।
+* **volume-এর সীমা:** order স্থাপন করার আগে সবসময় `SYMBOL_VOLUME_MIN`, `SYMBOL_VOLUME_MAX` এবং `SYMBOL_VOLUME_STEP` পরীক্ষা করুন।
 
 ---
 
-## 🔗 Usage Examples
+## 🔗 ব্যবহারের উদাহরণ
 
-### 1) Get BID and ASK prices
+### 1) BID এবং ASK মূল্য পান
 
 ```python
 import MetaRpcMT5.mt5_term_api_market_info_pb2 as market_info_pb2
 
-# Get BID price (short format - recommended)
+# BID মূল্য পান (সংক্ষিপ্ত ফরম্যাট - প্রস্তাবিত)
 bid_data = await account.symbol_info_double("EURUSD", market_info_pb2.SYMBOL_BID)
 print(f"BID: {bid_data.value}")
 
-# Get ASK price
+# ASK মূল্য পান
 ask_data = await account.symbol_info_double(
     symbol="EURUSD",
     property=market_info_pb2.SYMBOL_ASK
 )
 print(f"ASK: {ask_data.value}")
 
-# Calculate spread
+# Spread গণনা করুন
 spread = ask_data.value - bid_data.value
 print(f"Spread: {spread:.5f}")
 ```
 
-### 2) Get volume limits for trading
+### 2) tradingয়ের জন্য volume-এর সীমা পান
 
 ```python
 async def get_volume_limits(account: MT5Account, symbol: str):
-    """Get volume constraints for a symbol"""
+    """কোনো symbol-এর volume limit দেখুন"""
 
-    # Get minimum volume
+    # সর্বনিম্ন volume পান
     min_vol_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_VOLUME_MIN
     )
 
-    # Get maximum volume
+    # সর্বোচ্চ volume পান
     max_vol_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_VOLUME_MAX
     )
 
-    # Get volume step
+    # volume পরিবর্তনের ধাপ পান
     step_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_VOLUME_STEP
     )
 
-    print(f"Volume limits for {symbol}:")
-    print(f"  Min: {min_vol_data.value:.2f} lots")
-    print(f"  Max: {max_vol_data.value:.2f} lots")
-    print(f"  Step: {step_data.value:.2f} lots")
+    print(f"{symbol}-এর volume-এর সীমা:")
+    print(f"  সর্বনিম্ন: {min_vol_data.value:.2f} লট")
+    print(f"  সর্বোচ্চ: {max_vol_data.value:.2f} লট")
+    print(f"  ধাপ: {step_data.value:.2f} লট")
 
     return {
         "min": min_vol_data.value,
@@ -285,29 +287,29 @@ async def get_volume_limits(account: MT5Account, symbol: str):
         "step": step_data.value
     }
 
-# Usage:
+# ব্যবহার:
 limits = await get_volume_limits(account, "EURUSD")
 ```
 
-### 3) Get swap rates
+### 3) swap রেট পান
 
 ```python
 async def get_swap_info(account: MT5Account, symbol: str):
-    """Get long and short swap rates"""
+    """Long এবং Short position-এর swap রেট পান"""
 
-    # Get long swap
+    # Long swap পান
     long_swap_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_SWAP_LONG
     )
 
-    # Get short swap
+    # Short swap পান
     short_swap_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_SWAP_SHORT
     )
 
-    print(f"Swap for {symbol}:")
+    print(f"{symbol}-এর swap:")
     print(f"  Long: {long_swap_data.value:.2f}")
     print(f"  Short: {short_swap_data.value:.2f}")
 
@@ -316,38 +318,38 @@ async def get_swap_info(account: MT5Account, symbol: str):
         "short": short_swap_data.value
     }
 
-# Usage:
+# ব্যবহার:
 swaps = await get_swap_info(account, "GBPUSD")
 ```
 
-### 4) Get tick size and contract size
+### 4) tick সাইজ এবং contract size পান
 
 ```python
 async def get_trading_specs(account: MT5Account, symbol: str):
-    """Get tick size and contract size for precise calculations"""
+    """নির্ভুল গণনার জন্য tick সাইজ এবং contract size পান"""
 
-    # Get tick size (minimal price change)
+    # tick সাইজ পান (মূল্যের সর্বনিম্ন পরিবর্তন)
     tick_size_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_TRADE_TICK_SIZE
     )
 
-    # Get contract size
+    # contract size পান
     contract_size_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_TRADE_CONTRACT_SIZE
     )
 
-    # Get point value
+    # point-এর মান পান
     point_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_POINT
     )
 
-    print(f"Trading specs for {symbol}:")
-    print(f"  Tick size: {tick_size_data.value}")
-    print(f"  Contract size: {contract_size_data.value}")
-    print(f"  Point value: {point_data.value}")
+    print(f"{symbol}-এর trading স্পেসিফিকেশন:")
+    print(f"  tick সাইজ: {tick_size_data.value}")
+    print(f"  contract size: {contract_size_data.value}")
+    print(f"  point-এর মান: {point_data.value}")
 
     return {
         "tick_size": tick_size_data.value,
@@ -355,17 +357,17 @@ async def get_trading_specs(account: MT5Account, symbol: str):
         "point": point_data.value
     }
 
-# Usage:
+# ব্যবহার:
 specs = await get_trading_specs(account, "EURUSD")
 ```
 
-### 5) Check if price is within session limits
+### 5) মূল্য session-এর সীমার মধ্যে রয়েছে কি না পরীক্ষা করুন
 
 ```python
 async def check_price_limits(account: MT5Account, symbol: str, price: float) -> bool:
-    """Check if price is within current session limits"""
+    """মূল্য বর্তমান session-এর সীমার মধ্যে রয়েছে কি না পরীক্ষা করুন"""
 
-    # Get session price limits
+    # session-এর মূল্যের সীমা পান
     min_price_data = await account.symbol_info_double(
         symbol,
         market_info_pb2.SYMBOL_SESSION_PRICE_LIMIT_MIN
@@ -380,25 +382,25 @@ async def check_price_limits(account: MT5Account, symbol: str, price: float) -> 
     max_price = max_price_data.value
 
     if min_price <= price <= max_price:
-        print(f"[OK] Price {price} is within limits [{min_price}, {max_price}]")
+        print(f"[OK] মূল্য {price} নির্ধারিত সীমার মধ্যে রয়েছে [{min_price}, {max_price}]")
         return True
     else:
-        print(f"[ERROR] Price {price} is outside limits [{min_price}, {max_price}]")
+        print(f"[ERROR] মূল্য {price} নির্ধারিত সীমার বাইরে রয়েছে [{min_price}, {max_price}]")
         return False
 
-# Usage:
+# ব্যবহার:
 is_valid = await check_price_limits(account, "EURUSD", 1.08500)
 ```
 
 ---
 
-## Common Patterns
+## প্রচলিত প্যাটার্নসমূহ
 
-### Validate volume before order
+### order স্থাপন করার আগে volume যাচাই করুন
 
 ```python
 async def validate_volume(account: MT5Account, symbol: str, volume: float) -> bool:
-    """Validate volume meets symbol requirements"""
+    """volume symbol-এর শর্ত পূরণ করে কি না যাচাই করুন"""
 
     min_data = await account.symbol_info_double(symbol, market_info_pb2.SYMBOL_VOLUME_MIN)
     max_data = await account.symbol_info_double(symbol, market_info_pb2.SYMBOL_VOLUME_MAX)
@@ -408,30 +410,30 @@ async def validate_volume(account: MT5Account, symbol: str, volume: float) -> bo
     max_vol = max_data.value
     step = step_data.value
 
-    # Check range
+    # volume-এর সীমা পরীক্ষা করুন
     if volume < min_vol or volume > max_vol:
-        print(f"[ERROR] Volume {volume} outside range [{min_vol}, {max_vol}]")
+        print(f"[ERROR] volume {volume} নির্ধারিত সীমার বাইরে রয়েছে [{min_vol}, {max_vol}]")
         return False
 
-    # Check step
+    # volume পরিবর্তনের ধাপ পরীক্ষা করুন
     if (volume - min_vol) % step != 0:
-        print(f"[ERROR] Volume {volume} doesn't match step {step}")
+        print(f"[ERROR] volume {volume} নির্ধারিত ধাপ {step}-এর সঙ্গে সামঞ্জস্যপূর্ণ নয়")
         return False
 
     return True
 ```
 
-### Get current market price
+### বর্তমান মার্কেট মূল্য পান
 
 ```python
 async def get_market_price(account: MT5Account, symbol: str, side: str) -> float:
-    """Get current market price for buy or sell"""
+    """BUY অথবা SELL-এর জন্য বর্তমান মার্কেট মূল্য পান"""
 
     if side.upper() == "BUY":
-        # For buy orders, use ASK price
+        # BUY orderের জন্য ASK মূল্য ব্যবহার করুন
         data = await account.symbol_info_double(symbol, market_info_pb2.SYMBOL_ASK)
     else:
-        # For sell orders, use BID price
+        # SELL orderের জন্য BID মূল্য ব্যবহার করুন
         data = await account.symbol_info_double(symbol, market_info_pb2.SYMBOL_BID)
 
     return data.value
@@ -439,8 +441,8 @@ async def get_market_price(account: MT5Account, symbol: str, side: str) -> float
 
 ---
 
-## 📚 See also
+## 📚 আরও দেখুন
 
-* [symbol_info_integer](./symbol_info_integer.md) - Get integer properties
-* [symbol_info_string](./symbol_info_string.md) - Get string properties
-* [symbol_params_many](./symbol_params_many.md) - Get all symbol parameters at once
+* [symbol_info_integer](./symbol_info_integer.md) — integer type-এর property-এর মান পান
+* [symbol_info_string](./symbol_info_string.md) — string type-এর property-এর মান পান
+* [symbol_params_many](./symbol_params_many.md) — এক call-এ symbol-এর সব parameter পান
