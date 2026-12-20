@@ -1,0 +1,3253 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/id/MT5Sugar/MT5Sugar.Master.Overview/">
+      
+      
+        <link rel="prev" href="../../MT5Service/MT5Service.Overview/">
+      
+      
+        <link rel="next" href="../../Strategies/Strategies.Master.Overview/">
+      
+      
+        
+          <link rel="alternate" href="../../../MT5Sugar/MT5Sugar.Master.Overview/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ko">
+        
+          <link rel="alternate" href="./" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5Sugar - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5sugar-ikhtisar-utama" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5Sugar
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="Pilih bahasa">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">ID</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../MT5Sugar/MT5Sugar.Master.Overview/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="id"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/MT5Sugar/MT5Sugar.Master.Overview/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="Ke repositori" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="Ke repositori" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panduan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panduan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memulai
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyek Pertama Anda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peta Proyek
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosarium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 untuk Pemula
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming gRPC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kode Pengembalian
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referensi ENUM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf Inspector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sandbox UserCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ekosistem SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referensi API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Referensi API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#navigasi-berdasarkan-kategori" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigasi berdasarkan Kategori
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Navigasi berdasarkan Kategori">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-koneksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔌 [01] KONEKSI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-properti-akun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💰 [02] PROPERTI AKUN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03-harga-dan-kuotasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💹 [03] HARGA DAN KUOTASI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#04-trading-sederhana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📦 [04] TRADING SEDERHANA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#05-trading-dengan-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 [05] TRADING DENGAN SL/TP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#06-manajemen-posisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚙️ [06] MANAJEMEN POSISI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#07-informasi-posisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 [07] INFORMASI POSISI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#08-riwayat-dan-statistik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 [08] RIWAYAT DAN STATISTIK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#09-informasi-simbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏷️ [09] INFORMASI SIMBOL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-manajemen-risiko" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ [10] MANAJEMEN RISIKO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kasus-penggunaan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kasus Penggunaan Umum
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kasus Penggunaan Umum">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-order-pasar-sederhana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Order pasar sederhana
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-order-pasar-dengan-sltp-dalam-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Order pasar dengan SL/TP dalam pip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-penentuan-ukuran-posisi-berbasis-risiko" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Penentuan ukuran posisi berbasis risiko
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-alur-kerja-trading-lengkap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Alur kerja trading lengkap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-memantau-posisi-dan-menutup-saat-drawdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Memantau posisi dan menutup saat drawdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-laporan-kinerja-harian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Laporan kinerja harian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-analisis-khusus-simbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Analisis khusus simbol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-order-tertunda-dengan-validasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Order tertunda dengan validasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-pelacakan-kinerja-mingguan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Pelacakan kinerja mingguan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-portofolio-multi-simbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Portofolio multi-simbol
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dokumentasi-terkait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dokumentasi Terkait
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arsitektur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arsitektur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konvensi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konvensi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praktik-terbaik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Praktik Terbaik
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Praktik Terbaik">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manajemen-risiko" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manajemen Risiko
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validasi-sebelum-trading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validasi Sebelum Trading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#penanganan-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penanganan Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gunakan-metode-berbasis-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gunakan Metode Berbasis Pip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manajemen-koneksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manajemen Koneksi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mulai-cepat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mulai Cepat
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gambaran Umum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#navigasi-berdasarkan-kategori" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigasi berdasarkan Kategori
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Navigasi berdasarkan Kategori">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-koneksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔌 [01] KONEKSI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-properti-akun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💰 [02] PROPERTI AKUN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03-harga-dan-kuotasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💹 [03] HARGA DAN KUOTASI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#04-trading-sederhana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📦 [04] TRADING SEDERHANA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#05-trading-dengan-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 [05] TRADING DENGAN SL/TP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#06-manajemen-posisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚙️ [06] MANAJEMEN POSISI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#07-informasi-posisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 [07] INFORMASI POSISI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#08-riwayat-dan-statistik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 [08] RIWAYAT DAN STATISTIK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#09-informasi-simbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏷️ [09] INFORMASI SIMBOL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-manajemen-risiko" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ [10] MANAJEMEN RISIKO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kasus-penggunaan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kasus Penggunaan Umum
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kasus Penggunaan Umum">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-order-pasar-sederhana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Order pasar sederhana
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-order-pasar-dengan-sltp-dalam-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Order pasar dengan SL/TP dalam pip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-penentuan-ukuran-posisi-berbasis-risiko" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Penentuan ukuran posisi berbasis risiko
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-alur-kerja-trading-lengkap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Alur kerja trading lengkap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-memantau-posisi-dan-menutup-saat-drawdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Memantau posisi dan menutup saat drawdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-laporan-kinerja-harian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Laporan kinerja harian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-analisis-khusus-simbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Analisis khusus simbol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-order-tertunda-dengan-validasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Order tertunda dengan validasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-pelacakan-kinerja-mingguan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Pelacakan kinerja mingguan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-portofolio-multi-simbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Portofolio multi-simbol
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dokumentasi-terkait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dokumentasi Terkait
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arsitektur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arsitektur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konvensi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konvensi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praktik-terbaik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Praktik Terbaik
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Praktik Terbaik">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manajemen-risiko" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manajemen Risiko
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validasi-sebelum-trading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validasi Sebelum Trading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#penanganan-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penanganan Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gunakan-metode-berbasis-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gunakan Metode Berbasis Pip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manajemen-koneksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manajemen Koneksi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mulai-cepat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mulai Cepat
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5sugar-ikhtisar-utama">MT5Sugar - Ikhtisar Utama<a class="headerlink" href="#mt5sugar-ikhtisar-utama" title="Permanent link">¶</a></h1>
+<blockquote>
+<p>Metode kemudahan tingkat tinggi untuk otomatisasi trading MetaTrader 5 di Python</p>
+</blockquote>
+<p><strong>MT5Sugar</strong> membungkus sebuah instance <code>MT5Service</code> (komposisi, bukan pewarisan) dan menambahkan metode praktis untuk:</p>
+<ul>
+<li>Penentuan ukuran posisi berbasis risiko (persentase risiko, SL/TP berbasis pip)</li>
+<li>Normalisasi volume dan harga secara otomatis</li>
+<li>Operasi massal (menutup semua posisi, mengelola banyak trade)</li>
+<li>Analisis historis dan statistik</li>
+<li>Validasi sebelum trading dan pemeriksaan margin</li>
+<li>Pemantauan P/L secara real-time dan pelacakan posisi</li>
+<li>Manajemen koneksi yang disederhanakan</li>
+</ul>
+<hr />
+<h2 id="navigasi-berdasarkan-kategori">Navigasi berdasarkan Kategori<a class="headerlink" href="#navigasi-berdasarkan-kategori" title="Permanent link">¶</a></h2>
+<h3 id="01-koneksi">🔌 [01] KONEKSI<a class="headerlink" href="#01-koneksi" title="Permanent link">¶</a></h3>
+<p><strong>Terhubung ke terminal MT5 dan periksa status koneksi</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quick_connect()</code></td>
+<td>Terhubung menggunakan nama cluster (DIREKOMENDASIKAN)</td>
+<td><a href="../1.%20Connection/quick_connect/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>is_connected()</code></td>
+<td>Periksa apakah terhubung ke MT5</td>
+<td><a href="../1.%20Connection/is_connected/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>ping()</code></td>
+<td>Verifikasi koneksi masih aktif</td>
+<td><a href="../1.%20Connection/ping/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="02-properti-akun">💰 [02] PROPERTI AKUN<a class="headerlink" href="#02-properti-akun" title="Permanent link">¶</a></h3>
+<p><strong>Akses cepat ke saldo akun dan metrik margin</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_balance()</code></td>
+<td>Saldo akun (hanya keuntungan yang terealisasi)</td>
+<td><a href="../2.%20Account_Properties/get_balance/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_equity()</code></td>
+<td>Equity saat ini (saldo + P/L mengambang)</td>
+<td><a href="../2.%20Account_Properties/get_equity/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_margin()</code></td>
+<td>Margin yang sedang digunakan</td>
+<td><a href="../2.%20Account_Properties/get_margin/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_free_margin()</code></td>
+<td>Margin bebas yang tersedia untuk posisi baru</td>
+<td><a href="../2.%20Account_Properties/get_free_margin/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_margin_level()</code></td>
+<td>Persentase level margin (Equity / Margin x 100)</td>
+<td><a href="../2.%20Account_Properties/get_margin_level/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_floating_profit()</code></td>
+<td>Total keuntungan/kerugian mengambang dari semua posisi terbuka</td>
+<td><a href="../2.%20Account_Properties/get_floating_profit/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_account_info()</code></td>
+<td>Snapshot akun lengkap dalam satu panggilan</td>
+<td><a href="../2.%20Account_Properties/get_account_info/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sintaks properti:</strong></p>
+<ul>
+<li><code>balance</code> -- properti async, setara dengan <code>get_balance()</code> | <a href="../2.%20Account_Properties/balance_property/">Dokumen</a></li>
+</ul>
+<p><strong>Struktur data:</strong></p>
+<ul>
+<li><code>AccountInfo</code> -- login, balance, equity, profit, margin, free_margin, margin_level, leverage, currency, company, trade_allowed, trade_expert, server_name, server_time</li>
+</ul>
+<hr />
+<h3 id="03-harga-dan-kuotasi">💹 [03] HARGA DAN KUOTASI<a class="headerlink" href="#03-harga-dan-kuotasi" title="Permanent link">¶</a></h3>
+<p><strong>Bekerja dengan harga pasar saat ini</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_bid()</code></td>
+<td>Harga BID simbol saat ini</td>
+<td><a href="../3.%20Prices_Quotes/get_bid/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_ask()</code></td>
+<td>Harga ASK simbol saat ini</td>
+<td><a href="../3.%20Prices_Quotes/get_ask/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_spread()</code></td>
+<td>Spread saat ini (ASK - BID) dalam satuan harga</td>
+<td><a href="../3.%20Prices_Quotes/get_spread/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_price_info()</code></td>
+<td>Snapshot harga lengkap (bid, ask, spread, time)</td>
+<td><a href="../3.%20Prices_Quotes/get_price_info/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>wait_for_price()</code></td>
+<td>Menunggu harga valid dengan timeout</td>
+<td><a href="../3.%20Prices_Quotes/wait_for_price/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Struktur data:</strong></p>
+<ul>
+<li><code>PriceInfo</code> -- symbol, bid, ask, spread, time</li>
+</ul>
+<hr />
+<h3 id="04-trading-sederhana">📦 [04] TRADING SEDERHANA<a class="headerlink" href="#04-trading-sederhana" title="Permanent link">¶</a></h3>
+<p><strong>Memasang order pasar dan order tertunda tanpa SL/TP</strong></p>
+<h4 id="order-pasar">Order Pasar<a class="headerlink" href="#order-pasar" title="Permanent link">¶</a></h4>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>buy_market()</code></td>
+<td>BUY pada harga ASK saat ini</td>
+<td><a href="../4.%20Simple_Trading/buy_market/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>sell_market()</code></td>
+<td>SELL pada harga BID saat ini</td>
+<td><a href="../4.%20Simple_Trading/sell_market/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="order-tertunda">Order Tertunda<a class="headerlink" href="#order-tertunda" title="Permanent link">¶</a></h4>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>buy_limit()</code></td>
+<td>Buy Limit -- beli di bawah harga saat ini</td>
+<td><a href="../4.%20Simple_Trading/buy_limit/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>sell_limit()</code></td>
+<td>Sell Limit -- jual di atas harga saat ini</td>
+<td><a href="../4.%20Simple_Trading/sell_limit/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>buy_stop()</code></td>
+<td>Buy Stop -- beli di atas harga saat ini (breakout)</td>
+<td><a href="../4.%20Simple_Trading/buy_stop/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>sell_stop()</code></td>
+<td>Sell Stop -- jual di bawah harga saat ini (breakdown)</td>
+<td><a href="../4.%20Simple_Trading/sell_stop/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="05-trading-dengan-sltp">🎯 [05] TRADING DENGAN SL/TP<a class="headerlink" href="#05-trading-dengan-sltp" title="Permanent link">¶</a></h3>
+<p><strong>Memasang order dengan Stop Loss dan Take Profit dalam satu panggilan</strong></p>
+<p>Mendukung nilai harga absolut maupun notasi berbasis pip melalui parameter <code>sl_pips</code> / <code>tp_pips</code>.</p>
+<h4 id="order-pasar-dengan-sltp">Order Pasar dengan SL/TP<a class="headerlink" href="#order-pasar-dengan-sltp" title="Permanent link">¶</a></h4>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>buy_market_with_sltp()</code></td>
+<td>BUY dengan SL/TP (harga atau pip)</td>
+<td><a href="../5.%20Trading_With_SLTP/buy_market_with_sltp/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>sell_market_with_sltp()</code></td>
+<td>SELL dengan SL/TP (harga atau pip)</td>
+<td><a href="../5.%20Trading_With_SLTP/sell_market_with_sltp/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="order-tertunda-dengan-sltp">Order Tertunda dengan SL/TP<a class="headerlink" href="#order-tertunda-dengan-sltp" title="Permanent link">¶</a></h4>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>buy_limit_with_sltp()</code></td>
+<td>Buy Limit dengan SL/TP</td>
+<td><a href="../5.%20Trading_With_SLTP/buy_limit_with_sltp/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>sell_limit_with_sltp()</code></td>
+<td>Sell Limit dengan SL/TP</td>
+<td><a href="../5.%20Trading_With_SLTP/sell_limit_with_sltp/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contoh:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># BUY EURUSD: SL 50 pip, TP 100 pip (R:R 1:2)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_sltp</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</code></pre></div></p>
+<hr />
+<h3 id="06-manajemen-posisi">⚙️ [06] MANAJEMEN POSISI<a class="headerlink" href="#06-manajemen-posisi" title="Permanent link">¶</a></h3>
+<p><strong>Modifikasi dan tutup posisi yang sudah ada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>close_position()</code></td>
+<td>Menutup seluruh posisi berdasarkan ticket</td>
+<td><a href="../6.%20Position_Management/close_position/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>close_position_partial()</code></td>
+<td>Penutupan sebagian dengan volume yang ditentukan</td>
+<td><a href="../6.%20Position_Management/close_position_partial/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>close_all_positions()</code></td>
+<td>Menutup semua posisi terbuka (opsional berdasarkan simbol)</td>
+<td><a href="../6.%20Position_Management/close_all_positions/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>modify_position_sltp()</code></td>
+<td>Modifikasi SL dan/atau TP (berikan None untuk mempertahankan)</td>
+<td><a href="../6.%20Position_Management/modify_position_sltp/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>modify_position_sl()</code></td>
+<td>Modifikasi hanya Stop Loss</td>
+<td><a href="../6.%20Position_Management/modify_position_sl/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>modify_position_tp()</code></td>
+<td>Modifikasi hanya Take Profit</td>
+<td><a href="../6.%20Position_Management/modify_position_tp/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="07-informasi-posisi">📋 [07] INFORMASI POSISI<a class="headerlink" href="#07-informasi-posisi" title="Permanent link">¶</a></h3>
+<p><strong>Query dan analisis posisi terbuka</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_open_positions()</code></td>
+<td>Mendapatkan semua posisi terbuka</td>
+<td><a href="../7.%20Position_Information/get_open_positions/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_position_by_ticket()</code></td>
+<td>Mendapatkan posisi tertentu berdasarkan ticket (None jika tidak ditemukan)</td>
+<td><a href="../7.%20Position_Information/get_position_by_ticket/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_positions_by_symbol()</code></td>
+<td>Mendapatkan semua posisi untuk simbol tertentu</td>
+<td><a href="../7.%20Position_Information/get_positions_by_symbol/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>has_open_position()</code></td>
+<td>Memeriksa apakah ada posisi (opsional berdasarkan simbol)</td>
+<td><a href="../7.%20Position_Information/has_open_position/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>count_open_positions()</code></td>
+<td>Jumlah total posisi terbuka</td>
+<td><a href="../7.%20Position_Information/count_open_positions/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_total_profit()</code></td>
+<td>Total P/L mengambang dari semua posisi</td>
+<td><a href="../7.%20Position_Information/get_total_profit/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_profit_by_symbol()</code></td>
+<td>P/L mengambang untuk simbol tertentu</td>
+<td><a href="../7.%20Position_Information/get_profit_by_symbol/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Struktur data:</strong></p>
+<ul>
+<li><code>PositionInfo</code> -- ticket, symbol, volume, type, profit, sl, tp, open_price, open_time</li>
+</ul>
+<hr />
+<h3 id="08-riwayat-dan-statistik">📊 [08] RIWAYAT DAN STATISTIK<a class="headerlink" href="#08-riwayat-dan-statistik" title="Permanent link">¶</a></h3>
+<p><strong>Mengambil riwayat trading dan analitik kinerja</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_deals()</code></td>
+<td>Posisi yang ditutup untuk periode tertentu</td>
+<td><a href="../8.%20History_Statistics/get_deals/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_profit()</code></td>
+<td>Total P/L terealisasi untuk periode tertentu</td>
+<td><a href="../8.%20History_Statistics/get_profit/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_daily_stats()</code></td>
+<td>Statistik harian yang komprehensif</td>
+<td><a href="../8.%20History_Statistics/get_daily_stats/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wrapper praktis untuk <code>get_deals()</code>:</strong></p>
+<ul>
+<li><code>get_deals_today()</code> -- Period.TODAY</li>
+<li><code>get_deals_yesterday()</code> -- Period.YESTERDAY</li>
+<li><code>get_deals_this_week()</code> -- Period.THIS_WEEK (Senin sampai sekarang)</li>
+<li><code>get_deals_this_month()</code> -- Period.THIS_MONTH</li>
+<li><code>get_deals_date_range(from_date, to_date)</code> -- Period.CUSTOM</li>
+</ul>
+<p><strong>Wrapper praktis untuk <code>get_profit()</code>:</strong></p>
+<ul>
+<li><code>get_profit_today()</code> -- Period.TODAY</li>
+<li><code>get_profit_this_week()</code> -- Period.THIS_WEEK</li>
+<li><code>get_profit_this_month()</code> -- Period.THIS_MONTH</li>
+</ul>
+<p><strong>Struktur data:</strong></p>
+<ul>
+<li><code>DailyStats</code> -- date, deals_count, profit, commission, swap, volume</li>
+</ul>
+<hr />
+<h3 id="09-informasi-simbol">🏷️ [09] INFORMASI SIMBOL<a class="headerlink" href="#09-informasi-simbol" title="Permanent link">¶</a></h3>
+<p><strong>Properti simbol dan kondisi trading</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_symbol_info()</code></td>
+<td>Parameter simbol lengkap dalam satu panggilan</td>
+<td><a href="../9.%20Symbol_Information/get_symbol_info/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_all_symbols()</code></td>
+<td>Daftar semua simbol yang tersedia di broker</td>
+<td><a href="../9.%20Symbol_Information/get_all_symbols/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>is_symbol_available()</code></td>
+<td>Memeriksa apakah simbol ada dan tersedia</td>
+<td><a href="../9.%20Symbol_Information/is_symbol_available/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_min_stop_level()</code></td>
+<td>Jarak SL/TP minimum dalam points</td>
+<td><a href="../9.%20Symbol_Information/get_min_stop_level/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_symbol_digits()</code></td>
+<td>Presisi desimal untuk harga simbol</td>
+<td><a href="../9.%20Symbol_Information/get_symbol_digits/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Struktur data:</strong></p>
+<ul>
+<li><code>SymbolInfo</code> -- name, bid, ask, spread, digits, point, volume_min, volume_max, volume_step, contract_size</li>
+</ul>
+<hr />
+<h3 id="10-manajemen-risiko">🛡️ [10] MANAJEMEN RISIKO<a class="headerlink" href="#10-manajemen-risiko" title="Permanent link">¶</a></h3>
+<p><strong>Penentuan ukuran posisi, perhitungan margin, dan validasi sebelum trading</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Deskripsi</th>
+<th>Dokumentasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>calculate_position_size()</code></td>
+<td>Menghitung ukuran lot secara otomatis berdasarkan persen risiko</td>
+<td><a href="../10.%20Risk_Management/calculate_position_size/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>calculate_required_margin()</code></td>
+<td>Margin yang dibutuhkan untuk posisi tertentu</td>
+<td><a href="../10.%20Risk_Management/calculate_required_margin/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>can_open_position()</code></td>
+<td>Validasi lengkap sebelum trading melalui MT5 order_check</td>
+<td><a href="../10.%20Risk_Management/can_open_position/">Dokumen</a></td>
+</tr>
+<tr>
+<td><code>get_max_lot_size()</code></td>
+<td>Volume maksimum yang dapat ditradingkan untuk simbol</td>
+<td><a href="../10.%20Risk_Management/get_max_lot_size/">Dokumen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contoh:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Hitung ukuran lot otomatis untuk risiko 2% dengan SL 50 pip</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">volume</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_position_size</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+</code></pre></div></p>
+<hr />
+<h2 id="kasus-penggunaan-umum">Kasus Penggunaan Umum<a class="headerlink" href="#kasus-penggunaan-umum" title="Permanent link">¶</a></h2>
+<h3 id="1-order-pasar-sederhana">1. Order pasar sederhana<a class="headerlink" href="#1-order-pasar-sederhana" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="mf">0.10</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Posisi dibuka: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="2-order-pasar-dengan-sltp-dalam-pip">2. Order pasar dengan SL/TP dalam pip<a class="headerlink" href="#2-order-pasar-dengan-sltp-dalam-pip" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_sltp</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">sl_pips</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">100</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"BUY #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> dibuka (R:R 1:2)"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="3-penentuan-ukuran-posisi-berbasis-risiko">3. Penentuan ukuran posisi berbasis risiko<a class="headerlink" href="#3-penentuan-ukuran-posisi-berbasis-risiko" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">risk_percent</span> <span class="o">=</span> <span class="mf">2.0</span>      <span class="c1"># Risiko 2% dari saldo</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">sl_pips</span> <span class="o">=</span> <span class="mi">50</span>            <span class="c1"># stop loss 50 pip</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Hitung ukuran lot secara otomatis</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">volume</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_position_size</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">risk_percent</span><span class="p">,</span> <span class="n">sl_pips</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c1"># Validasi sebelum trading</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">can_open</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">can_open_position</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">can_open</span><span class="p">:</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tidak dapat trading: </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_sltp</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Posisi #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> dibuka (risiko </span><span class="si">{</span><span class="n">risk_percent</span><span class="si">}</span><span class="s2">%)"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="4-alur-kerja-trading-lengkap">4. Alur kerja trading lengkap<a class="headerlink" href="#4-alur-kerja-trading-lengkap" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Langkah 1: Terhubung</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">quick_connect</span><span class="p">(</span><span class="s2">"FxPro-MT5 Demo"</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Langkah 2: Periksa simbol</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">is_symbol_available</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">):</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Simbol tidak tersedia"</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># Langkah 3: Hitung ukuran posisi (risiko 2%)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">volume</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_position_size</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="c1"># Langkah 4: Validasi</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">can_open</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">can_open_position</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">can_open</span><span class="p">:</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tidak dapat trading: </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="c1"># Langkah 5: Trading</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_sltp</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Posisi #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> dibuka"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="5-memantau-posisi-dan-menutup-saat-drawdown">5. Memantau posisi dan menutup saat drawdown<a class="headerlink" href="#5-memantau-posisi-dan-menutup-saat-drawdown" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">total_profit</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_total_profit</span><span class="p">()</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"P/L mengambang: $</span><span class="si">{</span><span class="n">total_profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">if</span> <span class="n">total_profit</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">500</span><span class="p">:</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Drawdown $500 -- menutup semua posisi"</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">closed_count</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">close_all_positions</span><span class="p">()</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Menutup </span><span class="si">{</span><span class="n">closed_count</span><span class="si">}</span><span class="s2"> posisi"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="6-laporan-kinerja-harian">6. Laporan kinerja harian<a class="headerlink" href="#6-laporan-kinerja-harian" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">info</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_account_info</span><span class="p">()</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Akun: #</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">login</span><span class="si">}</span><span class="s2">, Saldo: $</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">balance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, Equity: $</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">equity</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">stats</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_daily_stats</span><span class="p">()</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hari ini -- Deal: </span><span class="si">{</span><span class="n">stats</span><span class="o">.</span><span class="n">deals_count</span><span class="si">}</span><span class="s2">, Keuntungan: $</span><span class="si">{</span><span class="n">stats</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="7-analisis-khusus-simbol">7. Analisis khusus simbol<a class="headerlink" href="#7-analisis-khusus-simbol" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">has_pos</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">has_open_position</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> memiliki posisi terbuka: </span><span class="si">{</span><span class="n">has_pos</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">if</span> <span class="n">has_pos</span><span class="p">:</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">profit</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_profit_by_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> P/L mengambang: $</span><span class="si">{</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="k">if</span> <span class="n">profit</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">100</span><span class="p">:</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>        <span class="n">closed</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">close_all_positions</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Menutup </span><span class="si">{</span><span class="n">closed</span><span class="si">}</span><span class="s2"> posisi untuk </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="8-order-tertunda-dengan-validasi">8. Order tertunda dengan validasi<a class="headerlink" href="#8-order-tertunda-dengan-validasi" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">limit_price</span> <span class="o">=</span> <span class="mf">1.08500</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Dapatkan harga saat ini</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">price_info</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_price_info</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bid saat ini: </span><span class="si">{</span><span class="n">price_info</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">, ask: </span><span class="si">{</span><span class="n">price_info</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># Validasi margin</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">margin_needed</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_required_margin</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">free_margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_free_margin</span><span class="p">()</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="k">if</span> <span class="n">margin_needed</span> <span class="o">&gt;</span> <span class="n">free_margin</span><span class="p">:</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Margin tidak cukup"</span><span class="p">)</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="c1"># Pasang Buy Limit di bawah harga saat ini</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="k">if</span> <span class="n">limit_price</span> <span class="o">&lt;</span> <span class="n">price_info</span><span class="o">.</span><span class="n">ask</span><span class="p">:</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_limit_with_sltp</span><span class="p">(</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>        <span class="n">symbol</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">price</span><span class="o">=</span><span class="n">limit_price</span><span class="p">,</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>        <span class="n">sl</span><span class="o">=</span><span class="mf">1.08000</span><span class="p">,</span> <span class="n">tp</span><span class="o">=</span><span class="mf">1.09000</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="p">)</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Buy Limit dipasang: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="9-pelacakan-kinerja-mingguan">9. Pelacakan kinerja mingguan<a class="headerlink" href="#9-pelacakan-kinerja-mingguan" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">deals</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_deals_this_week</span><span class="p">()</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trade minggu ini: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">deals</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">if</span> <span class="n">deals</span><span class="p">:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">total_profit</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">profit</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">deals</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">winners</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">deals</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">profit</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="n">win_rate</span> <span class="o">=</span> <span class="p">(</span><span class="n">winners</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">deals</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tingkat kemenangan: </span><span class="si">{</span><span class="n">win_rate</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total keuntungan: $</span><span class="si">{</span><span class="n">total_profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="10-portofolio-multi-simbol">10. Portofolio multi-simbol<a class="headerlink" href="#10-portofolio-multi-simbol" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">symbols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="s2">"GBPUSD"</span><span class="p">,</span> <span class="s2">"USDJPY"</span><span class="p">]</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"STATUS PORTOFOLIO"</span><span class="p">)</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">total_floating</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">:</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">positions</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_positions_by_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>    <span class="n">profit</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>        <span class="n">profit</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_profit_by_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>        <span class="n">total_floating</span> <span class="o">+=</span> <span class="n">profit</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> posisi, P/L: $</span><span class="si">{</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Total P/L mengambang: $</span><span class="si">{</span><span class="n">total_floating</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="dokumentasi-terkait">Dokumentasi Terkait<a class="headerlink" href="#dokumentasi-terkait" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>MT5Account</strong> -- Metode gRPC/Proto tingkat rendah | <a href="../../MT5Account/MT5Account.Master.Overview/">Ikhtisar MT5Account</a></li>
+<li><strong>MT5Service</strong> -- Lapisan layanan tingkat menengah | <a href="../../MT5Service/MT5Service.Overview/">Ikhtisar MT5Service</a></li>
+<li><strong>MT5Sugar</strong> (dokumen ini) -- Metode kemudahan tingkat tinggi</li>
+</ul>
+<hr />
+<h2 id="arsitektur">Arsitektur<a class="headerlink" href="#arsitektur" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>MT5Sugar (Tingkat tinggi)  &lt;-- Anda di sini
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    |  Trading yang disederhanakan, manajemen risiko, analitik
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    v
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>MT5Service (Tingkat menengah)
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    |  Konversi tipe, manajemen timeout
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    v
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>MT5Account (Tingkat rendah)
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    |  Panggilan gRPC/Protobuf langsung
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    v
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>Terminal MetaTrader 5
+</code></pre></div>
+<p><strong>Perbandingan Lapisan:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>MT5Account</th>
+<th>MT5Service</th>
+<th>MT5Sugar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kompleksitas</td>
+<td>Proto tingkat rendah</td>
+<td>Tipe tingkat menengah</td>
+<td>Kemudahan tingkat tinggi</td>
+</tr>
+<tr>
+<td>Kurva pembelajaran</td>
+<td>Curam</td>
+<td>Sedang</td>
+<td>Landai</td>
+</tr>
+<tr>
+<td>Verbositas</td>
+<td>Tinggi</td>
+<td>Sedang</td>
+<td>Rendah</td>
+</tr>
+<tr>
+<td>Manajemen risiko</td>
+<td>Manual</td>
+<td>Manual</td>
+<td>Bawaan</td>
+</tr>
+<tr>
+<td>Penentuan ukuran posisi</td>
+<td>Manual</td>
+<td>Manual</td>
+<td>Otomatis</td>
+</tr>
+<tr>
+<td>SL/TP</td>
+<td>Hanya harga</td>
+<td>Hanya harga</td>
+<td>Pip atau harga</td>
+</tr>
+<tr>
+<td>Kasus penggunaan</td>
+<td>Wrapper kustom</td>
+<td>Aplikasi standar</td>
+<td>Bot trading</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="konvensi">Konvensi<a class="headerlink" href="#konvensi" title="Permanent link">¶</a></h2>
+<ul>
+<li>Semua metode bersifat async -- selalu gunakan <code>await</code></li>
+<li>Harga selalu absolut (mis. 1.08500), bukan relatif</li>
+<li>Volume selalu dalam lots (mis. 0.1), bukan satuan mata uang</li>
+<li><strong>Points</strong> -- kenaikan harga minimum (untuk 5 digit: 0.00001)</li>
+<li><strong>Pips</strong> -- satuan standar trader (untuk 5 digit: 1 pip = 10 points = 0.0001)</li>
+<li>Parameter <code>sl_pips</code> / <code>tp_pips</code> menerima pips</li>
+<li><code>get_min_stop_level()</code> mengembalikan points (bukan pips)</li>
+<li>Timeout sudah bawaan (biasanya 5 detik) -- tidak perlu ditentukan</li>
+<li>Semua waktu adalah waktu server MT5 (bukan waktu lokal)</li>
+<li>Nama simbol bersifat case-sensitive -- gunakan huruf besar (mis. "EURUSD")</li>
+<li><code>get_profit()</code> mengembalikan keuntungan kotor -- tidak mengurangi komisi/swap. Gunakan <code>get_daily_stats()</code> untuk nilai bersih</li>
+<li><code>get_deals()</code> mengembalikan hingga 10,000 posisi per permintaan -- bagi rentang tanggal yang besar</li>
+</ul>
+<hr />
+<h2 id="praktik-terbaik">Praktik Terbaik<a class="headerlink" href="#praktik-terbaik" title="Permanent link">¶</a></h2>
+<h3 id="manajemen-risiko">Manajemen Risiko<a class="headerlink" href="#manajemen-risiko" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># SELALU gunakan calculate_position_size untuk trading berbasis risiko</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">volume</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_position_size</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>  <span class="c1"># Bagus</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c1"># Jangan gunakan ukuran lot tetap -- tidak menyesuaikan dengan ukuran akun</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># volume = 0.1  # Buruk</span>
+</code></pre></div>
+<h3 id="validasi-sebelum-trading">Validasi Sebelum Trading<a class="headerlink" href="#validasi-sebelum-trading" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># SELALU validasi sebelum trading</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">can_open</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">can_open_position</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">can_open</span><span class="p">:</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tidak dapat trading: </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_sltp</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="penanganan-error">Penanganan Error<a class="headerlink" href="#penanganan-error" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># SELALU periksa error</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Berhasil: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trade gagal: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="gunakan-metode-berbasis-pip">Gunakan Metode Berbasis Pip<a class="headerlink" href="#gunakan-metode-berbasis-pip" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Utamakan notasi berbasis pip (lebih intuitif)</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_sltp</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>  <span class="c1"># Bagus</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># Daripada menghitung harga secara manual (rawan error)</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># ask = await sugar.get_ask("EURUSD")</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="c1"># sl = ask - 0.00050  # Buruk -- perhitungan manual</span>
+</code></pre></div>
+<h3 id="manajemen-koneksi">Manajemen Koneksi<a class="headerlink" href="#manajemen-koneksi" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Periksa koneksi sebelum trading</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">sugar</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>  <span class="c1"># is_connected() bersifat sinkron (tanpa await)</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">quick_connect</span><span class="p">(</span><span class="s2">"FxPro-MT5 Demo"</span><span class="p">)</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Verifikasi dengan ping</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">ping</span><span class="p">():</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Koneksi terputus"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="mulai-cepat">Mulai Cepat<a class="headerlink" href="#mulai-cepat" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Sugar</span><span class="p">,</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">MT5Account</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="c1"># 1. Buat instance</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="n">account</span> <span class="o">=</span> <span class="n">MT5Account</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>        <span class="n">user</span><span class="o">=</span><span class="mi">591129415</span><span class="p">,</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>        <span class="n">password</span><span class="o">=</span><span class="s2">"your_password"</span><span class="p">,</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>        <span class="n">grpc_server</span><span class="o">=</span><span class="s2">"mt5.mrpc.pro:443"</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="p">)</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>    <span class="n">service</span> <span class="o">=</span> <span class="n">MT5Service</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>    <span class="n">sugar</span> <span class="o">=</span> <span class="n">MT5Sugar</span><span class="p">(</span><span class="n">service</span><span class="p">)</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>    <span class="c1"># 2. Terhubung</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>    <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">quick_connect</span><span class="p">(</span><span class="s2">"FxPro-MT5 Demo"</span><span class="p">)</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>    <span class="c1"># 3. Hitung ukuran posisi (risiko 2%)</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>    <span class="n">volume</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_position_size</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>    <span class="c1"># 4. Validasi</span>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>    <span class="n">can_open</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">can_open_position</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">can_open</span><span class="p">:</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tidak dapat trading: </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>    <span class="c1"># 5. Trading dengan pip</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_sltp</span><span class="p">(</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>        <span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>        <span class="n">sl_pips</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">100</span>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>    <span class="p">)</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Posisi #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> dibuka"</span><span class="p">)</span>
+<a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Risiko: 2% | SL: 50 pips | TP: 100 pips | R:R 1:2"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<p>Mulailah dengan <code>buy_market_with_sltp()</code>, <code>calculate_position_size()</code>, dan <code>can_open_position()</code> -- tiga metode ini mencakup 80% kebutuhan trading.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../MT5Service/MT5Service.Overview/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: MT5Service">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                MT5Service
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Strategies/Strategies.Master.Overview/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Gambaran Umum">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Gambaran Umum
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3176 @@
+
+<!doctype html>
+<html lang="bn" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/bn/MT5Service/5.%20Trading_Operations/">
+      
+      
+        <link rel="prev" href="../4.%20Market_Depth/">
+      
+      
+        <link rel="next" href="../6.%20Streaming_Methods/">
+      
+      
+        
+          <link rel="alternate" href="../../../MT5Service/5.%20Trading_Operations/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/MT5Service/5.%20Trading_Operations/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/MT5Service/5.%20Trading_Operations/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/MT5Service/5.%20Trading_Operations/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/MT5Service/5.%20Trading_Operations/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/MT5Service/5.%20Trading_Operations/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/MT5Service/5.%20Trading_Operations/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/MT5Service/5.%20Trading_Operations/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/MT5Service/5.%20Trading_Operations/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/MT5Service/5.%20Trading_Operations/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/MT5Service/5.%20Trading_Operations/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/MT5Service/5.%20Trading_Operations/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/MT5Service/5.%20Trading_Operations/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/MT5Service/5.%20Trading_Operations/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/MT5Service/5.%20Trading_Operations/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/MT5Service/5.%20Trading_Operations/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/MT5Service/5.%20Trading_Operations/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/MT5Service/5.%20Trading_Operations/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/MT5Service/5.%20Trading_Operations/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/MT5Service/5.%20Trading_Operations/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/MT5Service/5.%20Trading_Operations/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/MT5Service/5.%20Trading_Operations/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/MT5Service/5.%20Trading_Operations/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/MT5Service/5.%20Trading_Operations/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/MT5Service/5.%20Trading_Operations/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/MT5Service/5.%20Trading_Operations/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/MT5Service/5.%20Trading_Operations/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/MT5Service/5.%20Trading_Operations/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/MT5Service/5.%20Trading_Operations/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/MT5Service/5.%20Trading_Operations/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/MT5Service/5.%20Trading_Operations/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/MT5Service/5.%20Trading_Operations/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/MT5Service/5.%20Trading_Operations/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/MT5Service/5.%20Trading_Operations/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/MT5Service/5.%20Trading_Operations/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/MT5Service/5.%20Trading_Operations/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/MT5Service/5.%20Trading_Operations/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/MT5Service/5.%20Trading_Operations/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="./" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5Service - Trading operation method (মধ্য-স্তরের API) - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5service-trading-operation-method-api" class="md-skip">
+          কনটেন্টে যান
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="হেডার">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5Service - Trading operation method (মধ্য-স্তরের API)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="ভাষা নির্বাচন করুণ">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">BD</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../MT5Service/5.%20Trading_Operations/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/MT5Service/5.%20Trading_Operations/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/MT5Service/5.%20Trading_Operations/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/MT5Service/5.%20Trading_Operations/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/MT5Service/5.%20Trading_Operations/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/MT5Service/5.%20Trading_Operations/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/MT5Service/5.%20Trading_Operations/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/MT5Service/5.%20Trading_Operations/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/MT5Service/5.%20Trading_Operations/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/MT5Service/5.%20Trading_Operations/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/MT5Service/5.%20Trading_Operations/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/MT5Service/5.%20Trading_Operations/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/MT5Service/5.%20Trading_Operations/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/MT5Service/5.%20Trading_Operations/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/MT5Service/5.%20Trading_Operations/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/MT5Service/5.%20Trading_Operations/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/MT5Service/5.%20Trading_Operations/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/MT5Service/5.%20Trading_Operations/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/MT5Service/5.%20Trading_Operations/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/MT5Service/5.%20Trading_Operations/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/MT5Service/5.%20Trading_Operations/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/MT5Service/5.%20Trading_Operations/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/MT5Service/5.%20Trading_Operations/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/MT5Service/5.%20Trading_Operations/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/MT5Service/5.%20Trading_Operations/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/MT5Service/5.%20Trading_Operations/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/MT5Service/5.%20Trading_Operations/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/MT5Service/5.%20Trading_Operations/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/MT5Service/5.%20Trading_Operations/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/MT5Service/5.%20Trading_Operations/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/MT5Service/5.%20Trading_Operations/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/MT5Service/5.%20Trading_Operations/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/MT5Service/5.%20Trading_Operations/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/MT5Service/5.%20Trading_Operations/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/MT5Service/5.%20Trading_Operations/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/MT5Service/5.%20Trading_Operations/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/MT5Service/5.%20Trading_Operations/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/MT5Service/5.%20Trading_Operations/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="bn"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="অনুসন্ধান করুন" placeholder="অনুসন্ধান করুন" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="অনুসন্ধান করুন">
+        
+        <button type="reset" class="md-search__icon md-icon" title="রিসেট" aria-label="রিসেট" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            অনুসন্ধান শুরু করা হচ্ছে
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="রিপোজিটরিতে যান" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ন্যাভিগেশন" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="রিপোজিটরিতে যান" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    মূল পৃষ্ঠা
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    গাইড
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    গাইড
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    শুরু করুন
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    প্রথম প্রজেক্ট
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    প্রজেক্ট ম্যাপ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    গ্লসারি
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 নতুনদের জন্য
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC স্ট্রিমিং
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    রিটার্ন কোড
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM নির্দেশিকা
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf Inspector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Code Sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK পরিবার
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API রেফারেন্স
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API রেফারেন্স
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    কৌশল
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    কৌশল
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    প্রধান পরিচিতি
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="সূচি তালিকা">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      সূচি তালিকা
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ গুরুত্বপূর্ণ: প্রথমে এটি পড়ুন
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ গুরুত্বপূর্ণ: প্রথমে এটি পড়ুন">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ৬টি method বুঝে নিন:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        এর অর্থ কী:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        এই method-গুলো কেন আছে
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="এই method-গুলো কেন আছে">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#protobuf-unpacking-dataclass-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        প্রকৃত সুবিধা: protobuf unpacking ও dataclass conversion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ৬টি method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        গুরুত্বপূর্ণ ধারণা
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="গুরুত্বপূর্ণ ধারণা">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#order-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        order-এর ধরন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#return-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trade-এর আগের validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dataclass-dto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ➕ Dataclass (DTO)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="➕ Dataclass (DTO)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#orderresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OrderResult
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordercheckresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OrderCheckResult
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method-signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method signature
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Method signature">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-place_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) place_order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-modify_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) modify_order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-close_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) close_order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-check_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) check_order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-calculate_margin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) calculate_margin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-calculate_profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6) calculate_profit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 ব্যবহারের উদাহরণ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 ব্যবহারের উদাহরণ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#market-buy-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ১: Market Buy order দিন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sltp-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ২: SL/TP-সহ order দিন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৩: order দেওয়ার আগে validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#position-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৪: position-এর SL/TP পরিবর্তন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৫: position বন্ধ করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#margin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৬: প্রয়োজনীয় margin হিসাব
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৭: সম্ভাব্য profit হিসাব
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trading-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৮: নিরাপদ trading-এর সম্পূর্ণ ধাপ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কোন ক্ষেত্রে কোন method ব্যবহার করবেন
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="কোন ক্ষেত্রে কোন method ব্যবহার করবেন">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#place_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        place_order() ব্যবহার করুন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modify_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        modify_order() ব্যবহার করুন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        close_order() ব্যবহার করুন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_order() ব্যবহার করুন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculate_margin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate_margin() ব্যবহার করুন
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculate_profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate_profit() ব্যবহার করুন
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        সুপারিশ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#return-code_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        প্রচলিত return code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 সংশ্লিষ্ট বিভাগ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        সারাংশ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="সারাংশ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        প্রকৃত সুবিধার মূল্যায়ন
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5service-trading-operation-method-api">MT5Service - Trading operation method (মধ্য-স্তরের API)<a class="headerlink" href="#mt5service-trading-operation-method-api" title="Permanent link">¶</a></h1>
+<h2 id="_1">⚠️ গুরুত্বপূর্ণ: প্রথমে এটি পড়ুন<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p><strong>MT5Service হলো architectural layer</strong>, যা high-level (Sugar) ও low-level (Account) API-এর মাঝে থাকে।</p>
+<h3 id="method">৬টি method বুঝে নিন:<a class="headerlink" href="#method" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>সরাসরি ব্যবহারের উপযোগিতা</th>
+<th>architecture-এ ভূমিকা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check_order()</code></td>
+<td>✅ <strong>VERY HIGH</strong> - জটিল nested protobuf থেকে OrderCheckResult dataclass তৈরি করে (৮টি field)</td>
+<td>✅ Sugar ব্যবহার করে</td>
+</tr>
+<tr>
+<td><code>place_order()</code></td>
+<td>✅ <strong>HIGH</strong> - protobuf-এর data সমতল করে OrderResult dataclass তৈরি করে (১০টি field)</td>
+<td>✅ Sugar ব্যবহার করে</td>
+</tr>
+<tr>
+<td><code>modify_order()</code></td>
+<td>✅ <strong>HIGH</strong> - protobuf-এর data সমতল করে OrderResult dataclass তৈরি করে (১০টি field)</td>
+<td>✅ Sugar ব্যবহার করে</td>
+</tr>
+<tr>
+<td><code>close_order()</code></td>
+<td>⚪ <strong>LOW</strong> - protobuf থেকে <code>data.returned_code</code> বের করে → int</td>
+<td>✅ Sugar ব্যবহার করে</td>
+</tr>
+<tr>
+<td><code>calculate_margin()</code></td>
+<td>⚪ <strong>LOW</strong> - protobuf থেকে <code>data.margin</code> বের করে → float</td>
+<td>✅ Sugar ব্যবহার করে</td>
+</tr>
+<tr>
+<td><code>calculate_profit()</code></td>
+<td>⚪ <strong>LOW</strong> - protobuf থেকে <code>data.profit</code> বের করে → float</td>
+<td>✅ Sugar ব্যবহার করে</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">এর অর্থ কী:<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<p><strong>Architecture (3 layers):</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>MT5Sugar (HIGH)     →  service.place_order()           ← Sugar uses Service methods
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>MT5Service (MID)    →  account.order_send()            ← Service unpacks protobuf + creates dataclasses
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>MT5Account (LOW)    →  gRPC call → protobuf Data objects
+</code></pre></div>
+<p><strong>Value breakdown:</strong></p>
+<ul>
+<li>✅ <strong>খুব বেশি</strong> (১টি method): <code>check_order()</code> - nested <code>mql_trade_check_result</code> structure থেকে তথ্য বের করে</li>
+<li>✅ <strong>বেশি</strong> (২টি method): <code>place_order()</code>, <code>modify_order()</code> - protobuf-এর ১০টি field থেকে পরিচ্ছন্ন dataclass তৈরি করে</li>
+<li>⚪ <strong>কম</strong> (৩টি method): protobuf-এর একটি field (<code>returned_code</code>, <code>margin</code>, <code>profit</code>) শুধু বের করে</li>
+</ul>
+<p><strong>যারা সরাসরি MT5Service ব্যবহার করেন:</strong></p>
+<ul>
+<li>✅ <strong>জোরালোভাবে সুপারিশ করা হয়</strong>: <code>check_order()</code>, <code>place_order()</code>, <code>modify_order()</code> ব্যবহার করুন - dataclass conversion-এর উল্লেখযোগ্য সুবিধা আছে</li>
+<li>⚪ <strong>ঐচ্ছিক</strong>: <code>close_order()</code>, <code>calculate_margin()</code>, <code>calculate_profit()</code> - সামান্য unpacking সুবিধা দেয়</li>
+</ul>
+<p><strong>যারা MT5Sugar ব্যবহার করেন:</strong></p>
+<ul>
+<li>✅ সব method ঠিকমতো কাজ করে; layer-টি architecture-এর উদ্দেশ্য পূরণ করে</li>
+</ul>
+<hr />
+<p><strong>API layer:</strong> <strong>মধ্য-স্তরের</strong> - MT5Account-এর wrapper, যা পরিচ্ছন্ন dataclass ফেরত দেয়</p>
+<p><strong>Implementation:</strong></p>
+<p>এই method-গুলো <code>src/pymt5/mt5_service.py</code>-এ বাস্তবায়িত। trading-এর ফলাফল dataclass-এ রূপান্তর করতে এটি <code>package/MetaRpcMT5/helpers/mt5_account.py</code>-এর low-level API wrap করে।</p>
+<p><strong>Example files:</strong></p>
+<ul>
+<li><code>examples/2_service/04_service_demo.py</code> - trading operation-সহ MT5Service-এর সব method-এর বিস্তারিত demo (STEP 5)</li>
+</ul>
+<hr />
+<h2 id="method-">এই method-গুলো কেন আছে<a class="headerlink" href="#method-" title="Permanent link">¶</a></h2>
+<h3 id="protobuf-unpacking-dataclass-conversion">প্রকৃত সুবিধা: protobuf unpacking ও dataclass conversion<a class="headerlink" href="#protobuf-unpacking-dataclass-conversion" title="Permanent link">¶</a></h3>
+<p>জটিল dataclass conversion-এর মাধ্যমে <strong>৩টি method অনেক বেশি/বেশি সুবিধা দেয়</strong>, আর সাধারণ unpacking-এর মাধ্যমে <strong>৩টি method সামান্য সুবিধা দেয়</strong>:</p>
+<p><strong>MT5Account-এর সীমাবদ্ধতা</strong> (low-level):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># MT5Account জটিল protobuf object ফেরত দেয়</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">request</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">OrderSendRequest</span><span class="p">()</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">request</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">TMT5_ORDER_TYPE_BUY</span>  <span class="c1"># order type/direction</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">result_data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">order_send</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># result_data হলো ১০টি nested field-সহ protobuf OrderSendData</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">if</span> <span class="n">result_data</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>  <span class="c1"># TRADE_RETCODE_DONE</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Deal: </span><span class="si">{</span><span class="n">result_data</span><span class="o">.</span><span class="n">deal</span><span class="si">}</span><span class="s2">, Order: </span><span class="si">{</span><span class="n">result_data</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="c1"># ১০টি protobuf field নিজে access করতে হয়</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># order যাচাই করতে nested structure থেকে তথ্য বের করতে হয়:</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">check_response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">order_check</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">result</span> <span class="o">=</span> <span class="n">check_response</span><span class="o">.</span><span class="n">mql_trade_check_result</span>  <span class="c1"># ← Deeply nested!</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"বৈধ! Margin: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">margin</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>MT5Service-এর সমাধান</strong> (mid-level):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Service নিজে পরিচ্ছন্ন dataclass তৈরি করে - field আলাদাভাবে বের করতে হয় না</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">request</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">OrderSendRequest</span><span class="p">()</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">request</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">TMT5_ORDER_TYPE_BUY</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># result হলো ১০টি স্পষ্ট field-সহ OrderResult dataclass</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Deal: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">deal</span><span class="si">}</span><span class="s2">, Order: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="c1"># type hint-সহ পরিচ্ছন্ন dataclass access</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1"># check_order nested নয়, পরিচ্ছন্ন dataclass ফেরত দেয়:</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">check</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">check_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="c1"># check হলো ৮টি field-সহ OrderCheckResult dataclass - তথ্য আগেই বের করা হয়েছে!</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"বৈধ! Margin: </span><span class="si">{</span><span class="n">check</span><span class="o">.</span><span class="n">margin</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>MT5Service যা দেয়:</strong></p>
+<ol>
+<li>
+<p><strong>জটিল dataclass conversion</strong> (বেশি/খুব বেশি সুবিধাসহ ৩টি method):</p>
+</li>
+<li>
+<p><code>check_order()</code>: nested <code>mql_trade_check_result</code> থেকে OrderCheckResult তৈরি করে (৮টি field)</p>
+</li>
+<li><code>place_order()</code>: protobuf-এর ১০টি field থেকে OrderResult dataclass তৈরি করে</li>
+<li>
+<p><code>modify_order()</code>: protobuf-এর ১০টি field থেকে OrderResult dataclass তৈরি করে</p>
+</li>
+<li>
+<p><strong>সাধারণ unpacking</strong> (সামান্য সুবিধাসহ ৩টি method):</p>
+</li>
+<li>
+<p><code>close_order()</code>: Unpacks <code>data.returned_code</code> → int</p>
+</li>
+<li><code>calculate_margin()</code>: Unpacks <code>data.margin</code> → float</li>
+<li>
+<p><code>calculate_profit()</code>: Unpacks <code>data.profit</code> → float</p>
+</li>
+<li>
+<p><strong>Cleaner API</strong>:</p>
+</li>
+<li>
+<p>nested protobuf structure নিজে access করতে হয় না</p>
+</li>
+<li>IDE-তে code autocomplete-এর জন্য type hint</li>
+<li>dataclass-এ field-এর নাম স্পষ্ট</li>
+</ol>
+<p><strong>Architectural purpose:</strong></p>
+<ul>
+<li>✅ layered architecture (Sugar → Service → Account) বজায় রাখতে <strong>MT5Sugar</strong> এই method-গুলো ব্যবহার করে</li>
+<li>✅ dataclass conversion থেকে <strong>সরাসরি ব্যবহারকারীরাও</strong> উপকৃত হন (বিশেষ করে check_order/place_order/modify_order)</li>
+</ul>
+<hr />
+<h2 id="method_1">৬টি method<a class="headerlink" href="#method_1" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>place_order()</code></strong></td>
+<td><code>OrderResult</code></td>
+<td>broker-এ market/pending order পাঠায়</td>
+</tr>
+<tr>
+<td><strong><code>modify_order()</code></strong></td>
+<td><code>OrderResult</code></td>
+<td>বিদ্যমান order বা position পরিবর্তন করে (SL/TP)</td>
+</tr>
+<tr>
+<td><strong><code>close_order()</code></strong></td>
+<td><code>int</code></td>
+<td>position বন্ধ করে অথবা pending order মুছে দেয়</td>
+</tr>
+<tr>
+<td><strong><code>check_order()</code></strong></td>
+<td><code>OrderCheckResult</code></td>
+<td>পাঠানোর আগে order যাচাই করে</td>
+</tr>
+<tr>
+<td><strong><code>calculate_margin()</code></strong></td>
+<td><code>float</code></td>
+<td>order-এর জন্য প্রয়োজনীয় margin হিসাব করে</td>
+</tr>
+<tr>
+<td><strong><code>calculate_profit()</code></strong></td>
+<td><code>float</code></td>
+<td>trade থেকে সম্ভাব্য profit হিসাব করে</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_3">গুরুত্বপূর্ণ ধারণা<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h3 id="order-">order-এর ধরন<a class="headerlink" href="#order-" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Market Order</strong>: বর্তমান market price-এ সঙ্গে সঙ্গে কার্যকর হয় (BUY/SELL)</li>
+<li><strong>Pending Order</strong>: price নির্দিষ্ট level-এ পৌঁছালে কার্যকর হয় (BUY_LIMIT, SELL_LIMIT, BUY_STOP, SELL_STOP)</li>
+</ul>
+<h3 id="return-code">Return code<a class="headerlink" href="#return-code" title="Permanent link">¶</a></h3>
+<p>সব trading operation সফল হয়েছে কি না জানাতে একটি <strong>return code</strong> ফেরত দেয়:</p>
+<ul>
+<li><strong>10009 (TRADE_RETCODE_DONE)</strong>: সফল - order স্থাপন/পরিবর্তন/বন্ধ হয়েছে</li>
+<li><strong>10004 (TRADE_RETCODE_REQUOTE)</strong>: Requote - price বদলেছে, আবার চেষ্টা করুন</li>
+<li><strong>10006 (TRADE_RETCODE_REJECT)</strong>: broker প্রত্যাখ্যান করেছে</li>
+<li><strong>10007 (TRADE_RETCODE_CANCEL)</strong>: trader বাতিল করেছেন</li>
+<li><strong>10013 (TRADE_RETCODE_INVALID_VOLUME)</strong>: অবৈধ volume</li>
+<li><strong>10014 (TRADE_RETCODE_INVALID_PRICE)</strong>: অবৈধ price</li>
+<li><strong>10015 (TRADE_RETCODE_INVALID_STOPS)</strong>: SL/TP সঠিক নয়</li>
+</ul>
+<p><strong>সফল হয়েছে কি না দেখতে সব সময় returned_code == 10009 যাচাই করুন!</strong></p>
+<h3 id="trade-validation">trade-এর আগের validation<a class="headerlink" href="#trade-validation" title="Permanent link">¶</a></h3>
+<p>order পাঠানোর আগে validation করতে <code>check_order()</code> ব্যবহার করুন:
+- Sufficient margin
+- volume/price/stop-এর মান সঠিক কি না
+- Trading allowed</p>
+<hr />
+<h2 id="dataclass-dto">➕ Dataclass (DTO)<a class="headerlink" href="#dataclass-dto" title="Permanent link">¶</a></h2>
+<h3 id="orderresult">OrderResult<a class="headerlink" href="#orderresult" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderResult</span><span class="p">:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="sd">    Result of a trading operation.</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="sd">    ADVANTAGE: Clean dataclass instead of protobuf OrderSendData/OrderModifyData.</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="sd">    """</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">returned_code</span><span class="p">:</span> <span class="nb">int</span>      <span class="c1"># operation-এর return code (10009 = TRADE_RETCODE_DONE)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">deal</span><span class="p">:</span> <span class="nb">int</span>               <span class="c1"># Deal ticket number (if executed)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span>              <span class="c1"># Order ticket number (if placed)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span>           <span class="c1"># Executed volume confirmed by broker</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="n">price</span><span class="p">:</span> <span class="nb">float</span>            <span class="c1"># Execution price confirmed by broker</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">bid</span><span class="p">:</span> <span class="nb">float</span>              <span class="c1"># Current Bid price</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">ask</span><span class="p">:</span> <span class="nb">float</span>              <span class="c1"># Current Ask price</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="n">comment</span><span class="p">:</span> <span class="nb">str</span>            <span class="c1"># Broker comment or error description</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="n">request_id</span><span class="p">:</span> <span class="nb">int</span>         <span class="c1"># Request ID set by terminal</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="n">ret_code_external</span><span class="p">:</span> <span class="nb">int</span>  <span class="c1"># External return code</span>
+</code></pre></div>
+<p><strong>Usage:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"সফল! Deal: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">deal</span><span class="si">}</span><span class="s2">, Order: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ব্যর্থ: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="ordercheckresult">OrderCheckResult<a class="headerlink" href="#ordercheckresult" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderCheckResult</span><span class="p">:</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="sd">"""Result of order validation."""</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">returned_code</span><span class="p">:</span> <span class="nb">int</span>      <span class="c1"># Validation code (0 = success)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">balance</span><span class="p">:</span> <span class="nb">float</span>          <span class="c1"># Balance after deal</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">equity</span><span class="p">:</span> <span class="nb">float</span>           <span class="c1"># Equity after deal</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">profit</span><span class="p">:</span> <span class="nb">float</span>           <span class="c1"># Profit</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span>           <span class="c1"># Required margin</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">margin_free</span><span class="p">:</span> <span class="nb">float</span>      <span class="c1"># Free margin after</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="n">margin_level</span><span class="p">:</span> <span class="nb">float</span>     <span class="c1"># Margin level after (%)</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="n">comment</span><span class="p">:</span> <span class="nb">str</span>            <span class="c1"># Error description</span>
+</code></pre></div>
+<p><strong>Usage:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">check</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">check_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Valid! প্রয়োজনীয় margin: $</span><span class="si">{</span><span class="n">check</span><span class="o">.</span><span class="n">margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"অবৈধ: </span><span class="si">{</span><span class="n">check</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="method-signature">Method signature<a class="headerlink" href="#method-signature" title="Permanent link">¶</a></h2>
+<h3 id="1-place_order">1) place_order<a class="headerlink" href="#1-place_order" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">place_order</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>  <span class="c1"># trading_helper_pb2.OrderSendRequest</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OrderResult</span>
+</code></pre></div>
+<p><strong>broker-এ market/pending order পাঠায়.</strong></p>
+<p><strong>Args:</strong></p>
+<ul>
+<li><code>request</code>: order parameter-সহ OrderSendRequest protobuf</li>
+</ul>
+<p><strong>ফেরত দেয়:</strong> deal/order ticket ও কার্যকর করার বিবরণসহ <code>OrderResult</code> dataclass</p>
+<p><strong>প্রযুক্তিগত বিবরণ:</strong> low-level API broker response-এর nested field-সহ OrderSendData protobuf ফেরত দেয়। এই wrapper তা থেকে ১০টি field-সহ OrderResult dataclass তৈরি করে।</p>
+<p><strong>সফলভাবে কার্যকর হয়েছে কি না জানতে returned_code == 10009 (TRADE_RETCODE_DONE) পরীক্ষা করুন।</strong></p>
+<p><strong>OrderSendRequest fields:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>           <span class="c1"># Symbol</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">request</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="mi">0</span>               <span class="c1"># TMT5_ORDER_TYPE_BUY (order-এর ধরন/দিক)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.1</span>                <span class="c1"># Volume in lots</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">0.0</span>                 <span class="c1"># 0 for market orders</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">request</span><span class="o">.</span><span class="n">stop_loss</span> <span class="o">=</span> <span class="mf">1.08000</span>         <span class="c1"># Stop Loss (optional)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">request</span><span class="o">.</span><span class="n">take_profit</span> <span class="o">=</span> <span class="mf">1.09000</span>       <span class="c1"># Take Profit (optional)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">request</span><span class="o">.</span><span class="n">slippage</span> <span class="o">=</span> <span class="mi">20</span>               <span class="c1"># Max price deviation in points</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">request</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s2">"My order"</span>        <span class="c1"># Optional comment</span>
+</code></pre></div>
+<hr />
+<h3 id="2-modify_order">2) modify_order<a class="headerlink" href="#2-modify_order" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">modify_order</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>  <span class="c1"># trading_helper_pb2.OrderModifyRequest</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OrderResult</span>
+</code></pre></div>
+<p><strong>বিদ্যমান order বা position পরিবর্তন করে (SL/TP).</strong></p>
+<p><strong>Args:</strong></p>
+<ul>
+<li><code>request</code>: পরিবর্তনের parameter-সহ OrderModifyRequest protobuf</li>
+</ul>
+<p><strong>ফেরত দেয়:</strong> পরিবর্তনের বিবরণসহ <code>OrderResult</code></p>
+<p><strong>প্রযুক্তিগত বিবরণ:</strong> low-level API OrderModifyData protobuf ফেরত দেয় (OrderSendData-এর মতো একই structure)। এই wrapper সেটিকে OrderResult-এ রূপান্তর করে।</p>
+<p><strong>Used to:</strong></p>
+<ul>
+<li>খোলা position-এর SL/TP পরিবর্তন করুন</li>
+<li>pending order-এর price/SL/TP পরিবর্তন করা</li>
+</ul>
+<p><strong>OrderModifyRequest fields:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">request</span><span class="o">.</span><span class="n">ticket</span> <span class="o">=</span> <span class="mi">12345678</span>           <span class="c1"># Ticket number to modify</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">request</span><span class="o">.</span><span class="n">stop_loss</span> <span class="o">=</span> <span class="mf">1.08500</span>         <span class="c1"># New Stop Loss</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">request</span><span class="o">.</span><span class="n">take_profit</span> <span class="o">=</span> <span class="mf">1.09500</span>       <span class="c1"># New Take Profit</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">1.08000</span>             <span class="c1"># নতুন order-এর price (শুধু pending order-এর ক্ষেত্রে)</span>
+</code></pre></div>
+<hr />
+<h3 id="3-close_order">3) close_order<a class="headerlink" href="#3-close_order" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close_order</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>  <span class="c1"># trading_helper_pb2.OrderCloseRequest</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p><strong>position বন্ধ করে অথবা pending order মুছে দেয়.</strong></p>
+<p><strong>Args:</strong></p>
+<ul>
+<li><code>request</code>: বন্ধ করার ticket-সহ OrderCloseRequest protobuf</li>
+</ul>
+<p><strong>ফেরত দেয়:</strong> সরাসরি <code>int</code> return code (10009 = সফল)</p>
+<p><strong>প্রযুক্তিগত বিবরণ:</strong> low-level API <code>data.returned_code</code> wrapper-সহ OrderCloseData ফেরত দেয়। এখান থেকে int return code স্বয়ংক্রিয়ভাবে বের করা হয়।</p>
+<p><strong>How it works:</strong></p>
+<ul>
+<li>position-এর ক্ষেত্রে: বিপরীতমুখী market order তৈরি করে</li>
+<li>pending order-এর ক্ষেত্রে: delete request পাঠায়</li>
+</ul>
+<p><strong>OrderCloseRequest fields:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">request</span><span class="o">.</span><span class="n">ticket</span> <span class="o">=</span> <span class="mi">12345678</span>           <span class="c1"># Ticket number to close</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.0</span>                <span class="c1"># 0 = close all, or partial volume</span>
+</code></pre></div>
+<hr />
+<h3 id="4-check_order">4) check_order<a class="headerlink" href="#4-check_order" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">check_order</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>  <span class="c1"># trade_functions_pb2.OrderCheckRequest</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OrderCheckResult</span>
+</code></pre></div>
+<p><strong>পাঠানোর আগে order যাচাই করে to broker.</strong></p>
+<p><strong>Args:</strong></p>
+<ul>
+<li><code>request</code>: OrderCheckRequest protobuf (MrpcMqlTradeRequest type-এর nested <code>mql_trade_request</code> wrap করে)</li>
+</ul>
+<p><strong>ফেরত দেয়:</strong> validation-এর বিবরণসহ <code>OrderCheckResult</code> dataclass</p>
+<p><strong>প্রযুক্তিগত বিবরণ:</strong> low-level API গভীরভাবে nested <code>mql_trade_check_result</code>-সহ OrderCheckResponse ফেরত দেয়। wrapper validation-এর ৮টি field বের করে।</p>
+<p>নিচের কাজগুলোর জন্য place_order()-এর আগে এটি ব্যবহার করুন:</p>
+<ul>
+<li>broker-এ request না পাঠিয়েই margin requirement আগে যাচাই করুন</li>
+<li>order parameter বৈধ কি না পরীক্ষা করুন</li>
+<li>account-এ (balance, equity, margin) কী প্রভাব পড়বে দেখুন</li>
+</ul>
+<p><strong>OrderCheckRequest fields:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">TRADE_ACTION_DEAL</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">ORDER_TYPE_TF_BUY</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="n">request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">0.0</span>
+</code></pre></div>
+<p><strong>returned_code = 0 হলে order বৈধ</strong></p>
+<hr />
+<h3 id="5-calculate_margin">5) calculate_margin<a class="headerlink" href="#5-calculate_margin" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">calculate_margin</span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>  <span class="c1"># trade_functions_pb2.OrderCalcMarginRequest</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span>
+</code></pre></div>
+<p><strong>order-এর জন্য প্রয়োজনীয় margin হিসাব করে.</strong></p>
+<p><strong>Args:</strong>
+- <code>request</code>: OrderCalcMarginRequest protobuf</p>
+<p><strong>ফেরত দেয়:</strong> সরাসরি <code>float</code> margin (Data struct নয়)</p>
+<p><strong>প্রযুক্তিগত বিবরণ:</strong> low-level API <code>data.margin</code> wrapper-সহ OrderCalcMarginResponse ফেরত দেয়। এখান থেকে float margin স্বয়ংক্রিয়ভাবে বের করা হয়।</p>
+<p><strong>Use to:</strong></p>
+<ul>
+<li>order দেওয়ার আগে margin requirement যাচাই করুন</li>
+<li>পর্যাপ্ত free margin আছে কি না যাচাই করুন</li>
+<li>Calculate position sizing</li>
+</ul>
+<p><strong>OrderCalcMarginRequest fields:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">ORDER_TYPE_TF_BUY</span>   <span class="c1"># Order direction</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">request</span><span class="o">.</span><span class="n">open_price</span> <span class="o">=</span> <span class="mf">1.08000</span>        <span class="c1"># যে price-এ order খুলবে</span>
+</code></pre></div>
+<hr />
+<h3 id="6-calculate_profit">6) calculate_profit<a class="headerlink" href="#6-calculate_profit" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">calculate_profit</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>  <span class="c1"># trade_functions_pb2.OrderCalcProfitRequest</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span>
+</code></pre></div>
+<p><strong>trade থেকে সম্ভাব্য profit হিসাব করে.</strong></p>
+<p><strong>Args:</strong></p>
+<ul>
+<li><code>request</code>: OrderCalcProfitRequest protobuf</li>
+</ul>
+<p><strong>ফেরত দেয়:</strong> সরাসরি <code>float</code> profit (Data struct নয়)</p>
+<p><strong>প্রযুক্তিগত বিবরণ:</strong> low-level API <code>data.profit</code> wrapper-সহ OrderCalcProfitResponse ফেরত দেয়। এখান থেকে float profit স্বয়ংক্রিয়ভাবে বের করা হয়।</p>
+<p><strong>Use to:</strong></p>
+<ul>
+<li>entry/exit price ও volume ধরে সম্ভাব্য trade-এর P&amp;L হিসাব করুন</li>
+<li>risk/reward ratio যাচাই করা</li>
+<li>TP-তে সম্ভাব্য profit হিসাব করা</li>
+</ul>
+<p><strong>OrderCalcProfitRequest fields:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="mi">0</span>              <span class="c1"># ORDER_TYPE_TF_BUY (order direction)</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="n">request</span><span class="o">.</span><span class="n">open_price</span> <span class="o">=</span> <span class="mf">1.08000</span>        <span class="c1"># Entry price</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">request</span><span class="o">.</span><span class="n">close_price</span> <span class="o">=</span> <span class="mf">1.09000</span>       <span class="c1"># Exit price</span>
+</code></pre></div>
+<hr />
+<h2 id="_4">🔗 ব্যবহারের উদাহরণ<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h3 id="market-buy-order">উদাহরণ ১: Market Buy order দিন<a class="headerlink" href="#market-buy-order" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Service</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">mt5_term_api_trading_helper_pb2</span> <span class="k">as</span> <span class="n">trading_helper_pb2</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">place_market_buy</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">    </span><span class="sd">"""Place a market BUY order."""</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="c1"># request তৈরি করুন</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">OrderSendRequest</span><span class="p">()</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>    <span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>    <span class="n">request</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">TMT5_ORDER_TYPE_BUY</span>  <span class="c1"># market BUY</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>    <span class="n">request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">0.0</span>             <span class="c1"># 0 for market orders</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>    <span class="n">request</span><span class="o">.</span><span class="n">slippage</span> <span class="o">=</span> <span class="mi">20</span>           <span class="c1"># Max 20 points deviation</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>    <span class="n">request</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s2">"Market BUY"</span>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>    <span class="c1"># order পাঠান</span>
+<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>
+<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a>    <span class="c1"># ফলাফল যাচাই করুন</span>
+<a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>  <span class="c1"># TRADE_RETCODE_DONE</span>
+<a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"সফল!"</span><span class="p">)</span>
+<a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Deal: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">deal</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Order: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Price: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Volume: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ব্যর্থ: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  রিটার্ন কোড: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a>
+<a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a>    <span class="k">return</span> <span class="n">result</span>
+</code></pre></div>
+<hr />
+<h3 id="sltp-order">উদাহরণ ২: SL/TP-সহ order দিন<a class="headerlink" href="#sltp-order" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">place_order_with_stops</span><span class="p">(</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="n">sl</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="n">tp</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="p">):</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">    </span><span class="sd">"""Place market order with Stop Loss and Take Profit."""</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">OrderSendRequest</span><span class="p">()</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>    <span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>    <span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>    <span class="n">request</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">TMT5_ORDER_TYPE_BUY</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>    <span class="n">request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>    <span class="n">request</span><span class="o">.</span><span class="n">stop_loss</span> <span class="o">=</span> <span class="n">sl</span>          <span class="c1"># Stop Loss</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>    <span class="n">request</span><span class="o">.</span><span class="n">take_profit</span> <span class="o">=</span> <span class="n">tp</span>        <span class="c1"># Take Profit</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>    <span class="n">request</span><span class="o">.</span><span class="n">slippage</span> <span class="o">=</span> <span class="mi">20</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>    <span class="n">request</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s2">"Order with SL/TP"</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a>
+<a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>
+<a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>
+<a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"order দেওয়া হয়েছে: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  SL: </span><span class="si">{</span><span class="n">sl</span><span class="si">}</span><span class="s2">, TP: </span><span class="si">{</span><span class="n">tp</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ব্যর্থ: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a>
+<a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a>    <span class="k">return</span> <span class="n">result</span>
+</code></pre></div>
+<hr />
+<h3 id="order-validation">উদাহরণ ৩: order দেওয়ার আগে validation<a class="headerlink" href="#order-validation" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">mt5_term_api_trade_functions_pb2</span> <span class="k">as</span> <span class="n">trade_functions_pb2</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">safe_place_order</span><span class="p">(</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">    </span><span class="sd">"""Validate order before placing."""</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    <span class="c1"># ধাপ ১: order যাচাই করুন</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    <span class="n">check_request</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">OrderCheckRequest</span><span class="p">()</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">TRADE_ACTION_DEAL</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">ORDER_TYPE_TF_BUY</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>    <span class="n">check_result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">check_order</span><span class="p">(</span><span class="n">check_request</span><span class="p">)</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>    <span class="k">if</span> <span class="n">check_result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Order validation ব্যর্থ: </span><span class="si">{</span><span class="n">check_result</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>        <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a>
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"order validation সফল:"</span><span class="p">)</span>
+<a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  প্রয়োজনীয় margin: $</span><span class="si">{</span><span class="n">check_result</span><span class="o">.</span><span class="n">margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  এরপরের free margin: $</span><span class="si">{</span><span class="n">check_result</span><span class="o">.</span><span class="n">margin_free</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-27" name="__codelineno-21-27" href="#__codelineno-21-27"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  এরপরের margin level: </span><span class="si">{</span><span class="n">check_result</span><span class="o">.</span><span class="n">margin_level</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<a id="__codelineno-21-28" name="__codelineno-21-28" href="#__codelineno-21-28"></a>
+<a id="__codelineno-21-29" name="__codelineno-21-29" href="#__codelineno-21-29"></a>    <span class="c1"># ধাপ ২: order দিন</span>
+<a id="__codelineno-21-30" name="__codelineno-21-30" href="#__codelineno-21-30"></a>    <span class="n">order_request</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">OrderSendRequest</span><span class="p">()</span>
+<a id="__codelineno-21-31" name="__codelineno-21-31" href="#__codelineno-21-31"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-21-32" name="__codelineno-21-32" href="#__codelineno-21-32"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-21-33" name="__codelineno-21-33" href="#__codelineno-21-33"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">TMT5_ORDER_TYPE_BUY</span>
+<a id="__codelineno-21-34" name="__codelineno-21-34" href="#__codelineno-21-34"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-21-35" name="__codelineno-21-35" href="#__codelineno-21-35"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">slippage</span> <span class="o">=</span> <span class="mi">20</span>
+<a id="__codelineno-21-36" name="__codelineno-21-36" href="#__codelineno-21-36"></a>
+<a id="__codelineno-21-37" name="__codelineno-21-37" href="#__codelineno-21-37"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">order_request</span><span class="p">)</span>
+<a id="__codelineno-21-38" name="__codelineno-21-38" href="#__codelineno-21-38"></a>
+<a id="__codelineno-21-39" name="__codelineno-21-39" href="#__codelineno-21-39"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>
+<a id="__codelineno-21-40" name="__codelineno-21-40" href="#__codelineno-21-40"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"order সফলভাবে দেওয়া হয়েছে: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-41" name="__codelineno-21-41" href="#__codelineno-21-41"></a>        <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-21-42" name="__codelineno-21-42" href="#__codelineno-21-42"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-21-43" name="__codelineno-21-43" href="#__codelineno-21-43"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"order দিতে ব্যর্থ: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-44" name="__codelineno-21-44" href="#__codelineno-21-44"></a>        <span class="k">return</span> <span class="kc">False</span>
+</code></pre></div>
+<hr />
+<h3 id="position-sltp">উদাহরণ ৪: position-এর SL/TP পরিবর্তন<a class="headerlink" href="#position-sltp" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">modify_position_stops</span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    <span class="n">ticket</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>    <span class="n">new_sl</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>    <span class="n">new_tp</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="p">):</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">    </span><span class="sd">"""Modify Stop Loss and Take Profit of existing position."""</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">OrderModifyRequest</span><span class="p">()</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="n">request</span><span class="o">.</span><span class="n">ticket</span> <span class="o">=</span> <span class="n">ticket</span>         <span class="c1"># Ticket to modify</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="n">request</span><span class="o">.</span><span class="n">stop_loss</span> <span class="o">=</span> <span class="n">new_sl</span>      <span class="c1"># New Stop Loss</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>    <span class="n">request</span><span class="o">.</span><span class="n">take_profit</span> <span class="o">=</span> <span class="n">new_tp</span>    <span class="c1"># New Take Profit</span>
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">modify_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>
+<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>
+<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position </span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> সফলভাবে পরিবর্তিত হয়েছে"</span><span class="p">)</span>
+<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  নতুন SL: </span><span class="si">{</span><span class="n">new_sl</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  নতুন TP: </span><span class="si">{</span><span class="n">new_tp</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"পরিবর্তন ব্যর্থ: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>
+<a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a>    <span class="k">return</span> <span class="n">result</span>
+</code></pre></div>
+<hr />
+<h3 id="position">উদাহরণ ৫: position বন্ধ করা<a class="headerlink" href="#position" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close_position</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">ticket</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="sd">"""Close an open position."""</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">OrderCloseRequest</span><span class="p">()</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    <span class="n">request</span><span class="o">.</span><span class="n">ticket</span> <span class="o">=</span> <span class="n">ticket</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>    <span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.0</span>            <span class="c1"># 0 = close entire position</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>    <span class="n">return_code</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">close_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>    <span class="k">if</span> <span class="n">return_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position </span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> সফলভাবে বন্ধ হয়েছে"</span><span class="p">)</span>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>        <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position </span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> বন্ধ করা যায়নি, code: </span><span class="si">{</span><span class="n">return_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>        <span class="k">return</span> <span class="kc">False</span>
+</code></pre></div>
+<hr />
+<h3 id="margin">উদাহরণ ৬: প্রয়োজনীয় margin হিসাব<a class="headerlink" href="#margin" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">check_margin_requirement</span><span class="p">(</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="p">):</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">    </span><span class="sd">"""Calculate required margin for a trade."""</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>    <span class="n">tick</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_symbol_tick</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">OrderCalcMarginRequest</span><span class="p">()</span>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>    <span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>    <span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>    <span class="n">request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">ORDER_TYPE_TF_BUY</span>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>    <span class="n">request</span><span class="o">.</span><span class="n">open_price</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span>
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>    <span class="n">margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">calculate_margin</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">-এর </span><span class="si">{</span><span class="n">volume</span><span class="si">}</span><span class="s2"> lot-এর জন্য প্রয়োজনীয় margin: $</span><span class="si">{</span><span class="n">margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a>
+<a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a>    <span class="c1"># পর্যাপ্ত free margin আছে কি না পরীক্ষা করুন</span>
+<a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">mt5_term_api_account_information_pb2</span> <span class="k">as</span> <span class="n">account_info_pb2</span>
+<a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a>    <span class="n">free_margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_account_double</span><span class="p">(</span>
+<a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a>        <span class="n">account_info_pb2</span><span class="o">.</span><span class="n">ACCOUNT_MARGIN_FREE</span>
+<a id="__codelineno-24-24" name="__codelineno-24-24" href="#__codelineno-24-24"></a>    <span class="p">)</span>
+<a id="__codelineno-24-25" name="__codelineno-24-25" href="#__codelineno-24-25"></a>
+<a id="__codelineno-24-26" name="__codelineno-24-26" href="#__codelineno-24-26"></a>    <span class="k">if</span> <span class="n">free_margin</span> <span class="o">&gt;=</span> <span class="n">margin</span><span class="p">:</span>
+<a id="__codelineno-24-27" name="__codelineno-24-27" href="#__codelineno-24-27"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ঠিক আছে: আপনার free margin $</span><span class="si">{</span><span class="n">free_margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-24-28" name="__codelineno-24-28" href="#__codelineno-24-28"></a>        <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-24-29" name="__codelineno-24-29" href="#__codelineno-24-29"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-24-30" name="__codelineno-24-30" href="#__codelineno-24-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"পর্যাপ্ত নয়: প্রয়োজন $</span><span class="si">{</span><span class="n">margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, কিন্তু আছে $</span><span class="si">{</span><span class="n">free_margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-24-31" name="__codelineno-24-31" href="#__codelineno-24-31"></a>        <span class="k">return</span> <span class="kc">False</span>
+</code></pre></div>
+<hr />
+<h3 id="profit">উদাহরণ ৭: সম্ভাব্য profit হিসাব<a class="headerlink" href="#profit" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">calculate_trade_profit</span><span class="p">(</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>    <span class="n">entry_price</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>    <span class="n">exit_price</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="p">):</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">    </span><span class="sd">"""trade থেকে সম্ভাব্য profit হিসাব করে."""</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">OrderCalcProfitRequest</span><span class="p">()</span>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a>    <span class="n">request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>    <span class="n">request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>    <span class="n">request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">ORDER_TYPE_TF_BUY</span>
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a>    <span class="n">request</span><span class="o">.</span><span class="n">open_price</span> <span class="o">=</span> <span class="n">entry_price</span>
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a>    <span class="n">request</span><span class="o">.</span><span class="n">close_price</span> <span class="o">=</span> <span class="n">exit_price</span>
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a>
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a>    <span class="n">profit</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">calculate_profit</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a>
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">-এর trade-এর হিসাব:"</span><span class="p">)</span>
+<a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Volume: </span><span class="si">{</span><span class="n">volume</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">)</span>
+<a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Entry: </span><span class="si">{</span><span class="n">entry_price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Exit: </span><span class="si">{</span><span class="n">exit_price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Profit: $</span><span class="si">{</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a>
+<a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a>    <span class="k">return</span> <span class="n">profit</span>
+</code></pre></div>
+<hr />
+<h3 id="trading-">উদাহরণ ৮: নিরাপদ trading-এর সম্পূর্ণ ধাপ<a class="headerlink" href="#trading-" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">safe_trade_with_validation</span><span class="p">(</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>    <span class="n">sl_points</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>    <span class="n">tp_points</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="p">):</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="w">    </span><span class="sd">"""Complete safe trading flow with all validations."""</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">mt5_term_api_market_info_pb2</span> <span class="k">as</span> <span class="n">market_info_pb2</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a>
+<a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a>    <span class="c1"># ধাপ ১: বর্তমান price নিন</span>
+<a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a>    <span class="n">tick</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_symbol_tick</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"বর্তমান price: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a>
+<a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a>    <span class="c1"># ধাপ ২: SL/TP price হিসাব করুন</span>
+<a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a>    <span class="n">point</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_symbol_double</span><span class="p">(</span>
+<a id="__codelineno-26-18" name="__codelineno-26-18" href="#__codelineno-26-18"></a>        <span class="n">symbol</span><span class="p">,</span> <span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_POINT</span>
+<a id="__codelineno-26-19" name="__codelineno-26-19" href="#__codelineno-26-19"></a>    <span class="p">)</span>
+<a id="__codelineno-26-20" name="__codelineno-26-20" href="#__codelineno-26-20"></a>    <span class="n">sl</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span> <span class="o">-</span> <span class="p">(</span><span class="n">sl_points</span> <span class="o">*</span> <span class="n">point</span><span class="p">)</span>
+<a id="__codelineno-26-21" name="__codelineno-26-21" href="#__codelineno-26-21"></a>    <span class="n">tp</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span> <span class="o">+</span> <span class="p">(</span><span class="n">tp_points</span> <span class="o">*</span> <span class="n">point</span><span class="p">)</span>
+<a id="__codelineno-26-22" name="__codelineno-26-22" href="#__codelineno-26-22"></a>
+<a id="__codelineno-26-23" name="__codelineno-26-23" href="#__codelineno-26-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"হিসাব করা SL: </span><span class="si">{</span><span class="n">sl</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, TP: </span><span class="si">{</span><span class="n">tp</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-24" name="__codelineno-26-24" href="#__codelineno-26-24"></a>
+<a id="__codelineno-26-25" name="__codelineno-26-25" href="#__codelineno-26-25"></a>    <span class="c1"># ধাপ ৩: প্রয়োজনীয় margin হিসাব করুন</span>
+<a id="__codelineno-26-26" name="__codelineno-26-26" href="#__codelineno-26-26"></a>    <span class="n">margin_request</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">OrderCalcMarginRequest</span><span class="p">()</span>
+<a id="__codelineno-26-27" name="__codelineno-26-27" href="#__codelineno-26-27"></a>    <span class="n">margin_request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-26-28" name="__codelineno-26-28" href="#__codelineno-26-28"></a>    <span class="n">margin_request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-26-29" name="__codelineno-26-29" href="#__codelineno-26-29"></a>    <span class="n">margin_request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">ORDER_TYPE_TF_BUY</span>
+<a id="__codelineno-26-30" name="__codelineno-26-30" href="#__codelineno-26-30"></a>    <span class="n">margin_request</span><span class="o">.</span><span class="n">open_price</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span>
+<a id="__codelineno-26-31" name="__codelineno-26-31" href="#__codelineno-26-31"></a>
+<a id="__codelineno-26-32" name="__codelineno-26-32" href="#__codelineno-26-32"></a>    <span class="n">required_margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">calculate_margin</span><span class="p">(</span><span class="n">margin_request</span><span class="p">)</span>
+<a id="__codelineno-26-33" name="__codelineno-26-33" href="#__codelineno-26-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"প্রয়োজনীয় margin: $</span><span class="si">{</span><span class="n">required_margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-34" name="__codelineno-26-34" href="#__codelineno-26-34"></a>
+<a id="__codelineno-26-35" name="__codelineno-26-35" href="#__codelineno-26-35"></a>    <span class="c1"># ধাপ ৪: free margin পরীক্ষা করুন</span>
+<a id="__codelineno-26-36" name="__codelineno-26-36" href="#__codelineno-26-36"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">mt5_term_api_account_information_pb2</span> <span class="k">as</span> <span class="n">account_info_pb2</span>
+<a id="__codelineno-26-37" name="__codelineno-26-37" href="#__codelineno-26-37"></a>    <span class="n">free_margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_account_double</span><span class="p">(</span>
+<a id="__codelineno-26-38" name="__codelineno-26-38" href="#__codelineno-26-38"></a>        <span class="n">account_info_pb2</span><span class="o">.</span><span class="n">ACCOUNT_MARGIN_FREE</span>
+<a id="__codelineno-26-39" name="__codelineno-26-39" href="#__codelineno-26-39"></a>    <span class="p">)</span>
+<a id="__codelineno-26-40" name="__codelineno-26-40" href="#__codelineno-26-40"></a>
+<a id="__codelineno-26-41" name="__codelineno-26-41" href="#__codelineno-26-41"></a>    <span class="k">if</span> <span class="n">free_margin</span> <span class="o">&lt;</span> <span class="n">required_margin</span><span class="p">:</span>
+<a id="__codelineno-26-42" name="__codelineno-26-42" href="#__codelineno-26-42"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"পর্যাপ্ত MARGIN নেই: প্রয়োজন $</span><span class="si">{</span><span class="n">required_margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, আছে $</span><span class="si">{</span><span class="n">free_margin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-43" name="__codelineno-26-43" href="#__codelineno-26-43"></a>        <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-26-44" name="__codelineno-26-44" href="#__codelineno-26-44"></a>
+<a id="__codelineno-26-45" name="__codelineno-26-45" href="#__codelineno-26-45"></a>    <span class="c1"># ধাপ ৫: সম্ভাব্য profit হিসাব করুন</span>
+<a id="__codelineno-26-46" name="__codelineno-26-46" href="#__codelineno-26-46"></a>    <span class="n">profit_request</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">OrderCalcProfitRequest</span><span class="p">()</span>
+<a id="__codelineno-26-47" name="__codelineno-26-47" href="#__codelineno-26-47"></a>    <span class="n">profit_request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-26-48" name="__codelineno-26-48" href="#__codelineno-26-48"></a>    <span class="n">profit_request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-26-49" name="__codelineno-26-49" href="#__codelineno-26-49"></a>    <span class="n">profit_request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">ORDER_TYPE_TF_BUY</span>
+<a id="__codelineno-26-50" name="__codelineno-26-50" href="#__codelineno-26-50"></a>    <span class="n">profit_request</span><span class="o">.</span><span class="n">open_price</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span>
+<a id="__codelineno-26-51" name="__codelineno-26-51" href="#__codelineno-26-51"></a>    <span class="n">profit_request</span><span class="o">.</span><span class="n">close_price</span> <span class="o">=</span> <span class="n">tp</span>
+<a id="__codelineno-26-52" name="__codelineno-26-52" href="#__codelineno-26-52"></a>
+<a id="__codelineno-26-53" name="__codelineno-26-53" href="#__codelineno-26-53"></a>    <span class="n">potential_profit</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">calculate_profit</span><span class="p">(</span><span class="n">profit_request</span><span class="p">)</span>
+<a id="__codelineno-26-54" name="__codelineno-26-54" href="#__codelineno-26-54"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"সম্ভাব্য TP profit: $</span><span class="si">{</span><span class="n">potential_profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-55" name="__codelineno-26-55" href="#__codelineno-26-55"></a>
+<a id="__codelineno-26-56" name="__codelineno-26-56" href="#__codelineno-26-56"></a>    <span class="c1"># ধাপ ৬: order যাচাই করুন</span>
+<a id="__codelineno-26-57" name="__codelineno-26-57" href="#__codelineno-26-57"></a>    <span class="n">check_request</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">OrderCheckRequest</span><span class="p">()</span>
+<a id="__codelineno-26-58" name="__codelineno-26-58" href="#__codelineno-26-58"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-26-59" name="__codelineno-26-59" href="#__codelineno-26-59"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-26-60" name="__codelineno-26-60" href="#__codelineno-26-60"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">TRADE_ACTION_DEAL</span>
+<a id="__codelineno-26-61" name="__codelineno-26-61" href="#__codelineno-26-61"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">order_type</span> <span class="o">=</span> <span class="n">trade_functions_pb2</span><span class="o">.</span><span class="n">ORDER_TYPE_TF_BUY</span>
+<a id="__codelineno-26-62" name="__codelineno-26-62" href="#__codelineno-26-62"></a>    <span class="n">check_request</span><span class="o">.</span><span class="n">mql_trade_request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-26-63" name="__codelineno-26-63" href="#__codelineno-26-63"></a>
+<a id="__codelineno-26-64" name="__codelineno-26-64" href="#__codelineno-26-64"></a>    <span class="n">check_result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">check_order</span><span class="p">(</span><span class="n">check_request</span><span class="p">)</span>
+<a id="__codelineno-26-65" name="__codelineno-26-65" href="#__codelineno-26-65"></a>
+<a id="__codelineno-26-66" name="__codelineno-26-66" href="#__codelineno-26-66"></a>    <span class="k">if</span> <span class="n">check_result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-26-67" name="__codelineno-26-67" href="#__codelineno-26-67"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"order validation ব্যর্থ: </span><span class="si">{</span><span class="n">check_result</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-68" name="__codelineno-26-68" href="#__codelineno-26-68"></a>        <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-26-69" name="__codelineno-26-69" href="#__codelineno-26-69"></a>
+<a id="__codelineno-26-70" name="__codelineno-26-70" href="#__codelineno-26-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"order validation সফল!"</span><span class="p">)</span>
+<a id="__codelineno-26-71" name="__codelineno-26-71" href="#__codelineno-26-71"></a>
+<a id="__codelineno-26-72" name="__codelineno-26-72" href="#__codelineno-26-72"></a>    <span class="c1"># ধাপ ৭: order দিন</span>
+<a id="__codelineno-26-73" name="__codelineno-26-73" href="#__codelineno-26-73"></a>    <span class="n">order_request</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">OrderSendRequest</span><span class="p">()</span>
+<a id="__codelineno-26-74" name="__codelineno-26-74" href="#__codelineno-26-74"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-26-75" name="__codelineno-26-75" href="#__codelineno-26-75"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>
+<a id="__codelineno-26-76" name="__codelineno-26-76" href="#__codelineno-26-76"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="n">trading_helper_pb2</span><span class="o">.</span><span class="n">TMT5_ORDER_TYPE_BUY</span>
+<a id="__codelineno-26-77" name="__codelineno-26-77" href="#__codelineno-26-77"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-26-78" name="__codelineno-26-78" href="#__codelineno-26-78"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">stop_loss</span> <span class="o">=</span> <span class="n">sl</span>
+<a id="__codelineno-26-79" name="__codelineno-26-79" href="#__codelineno-26-79"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">take_profit</span> <span class="o">=</span> <span class="n">tp</span>
+<a id="__codelineno-26-80" name="__codelineno-26-80" href="#__codelineno-26-80"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">slippage</span> <span class="o">=</span> <span class="mi">20</span>
+<a id="__codelineno-26-81" name="__codelineno-26-81" href="#__codelineno-26-81"></a>    <span class="n">order_request</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s2">"Safe validated order"</span>
+<a id="__codelineno-26-82" name="__codelineno-26-82" href="#__codelineno-26-82"></a>
+<a id="__codelineno-26-83" name="__codelineno-26-83" href="#__codelineno-26-83"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">order_request</span><span class="p">)</span>
+<a id="__codelineno-26-84" name="__codelineno-26-84" href="#__codelineno-26-84"></a>
+<a id="__codelineno-26-85" name="__codelineno-26-85" href="#__codelineno-26-85"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>
+<a id="__codelineno-26-86" name="__codelineno-26-86" href="#__codelineno-26-86"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">সফল! Order placed:"</span><span class="p">)</span>
+<a id="__codelineno-26-87" name="__codelineno-26-87" href="#__codelineno-26-87"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Ticket: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-88" name="__codelineno-26-88" href="#__codelineno-26-88"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Price: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-89" name="__codelineno-26-89" href="#__codelineno-26-89"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  SL: </span><span class="si">{</span><span class="n">sl</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, TP: </span><span class="si">{</span><span class="n">tp</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-90" name="__codelineno-26-90" href="#__codelineno-26-90"></a>        <span class="k">return</span> <span class="n">result</span>
+<a id="__codelineno-26-91" name="__codelineno-26-91" href="#__codelineno-26-91"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-26-92" name="__codelineno-26-92" href="#__codelineno-26-92"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">ব্যর্থ: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">comment</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-26-93" name="__codelineno-26-93" href="#__codelineno-26-93"></a>        <span class="k">return</span> <span class="kc">None</span>
+</code></pre></div>
+<hr />
+<h2 id="method_2">কোন ক্ষেত্রে কোন method ব্যবহার করবেন<a class="headerlink" href="#method_2" title="Permanent link">¶</a></h2>
+<h3 id="place_order">place_order() ব্যবহার করুন<a class="headerlink" href="#place_order" title="Permanent link">¶</a></h3>
+<p><strong>Use when:</strong></p>
+<ul>
+<li>নতুন position খুলতে (market বা pending order)</li>
+<li>order-এর সঙ্গে SL/TP উল্লেখ করতে</li>
+<li>broker-এ order পাঠানোর জন্য প্রস্তুত হলে</li>
+</ul>
+<p><strong>Important:</strong></p>
+<ul>
+<li>সফল হয়েছে কি না জানতে সব সময় <code>returned_code == 10009</code> পরীক্ষা করুন</li>
+<li>validation-এর জন্য আগে <code>check_order()</code> ব্যবহার করুন</li>
+</ul>
+<hr />
+<h3 id="modify_order">modify_order() ব্যবহার করুন<a class="headerlink" href="#modify_order" title="Permanent link">¶</a></h3>
+<p><strong>Use when:</strong></p>
+<ul>
+<li>খোলা position-এর SL/TP পরিবর্তন করতে</li>
+<li>pending order-এর price পরিবর্তন</li>
+<li>market condition অনুযায়ী stop সামঞ্জস্য করতে</li>
+</ul>
+<hr />
+<h3 id="close_order">close_order() ব্যবহার করুন<a class="headerlink" href="#close_order" title="Permanent link">¶</a></h3>
+<p><strong>Use when:</strong></p>
+<ul>
+<li>Closing open position</li>
+<li>Deleting pending order</li>
+<li>জরুরি অবস্থায় trade থেকে বের হওয়া</li>
+</ul>
+<hr />
+<h3 id="check_order">check_order() ব্যবহার করুন<a class="headerlink" href="#check_order" title="Permanent link">¶</a></h3>
+<p><strong>Use when:</strong></p>
+<ul>
+<li>order দেওয়ার আগে যাচাই করা</li>
+<li>Checking margin requirements</li>
+<li>trade-এর আগে account-এ সম্ভাব্য প্রভাব দেখতে</li>
+</ul>
+<p><strong>নিরাপত্তার জন্য place_order()-এর আগে অবশ্যই ব্যবহার করুন!</strong></p>
+<hr />
+<h3 id="calculate_margin">calculate_margin() ব্যবহার করুন<a class="headerlink" href="#calculate_margin" title="Permanent link">¶</a></h3>
+<p><strong>Use when:</strong></p>
+<ul>
+<li>Planning position size</li>
+<li>পর্যাপ্ত margin আছে কি না পরীক্ষা করতে</li>
+<li>সর্বোচ্চ position size হিসাব করা</li>
+</ul>
+<hr />
+<h3 id="calculate_profit">calculate_profit() ব্যবহার করুন<a class="headerlink" href="#calculate_profit" title="Permanent link">¶</a></h3>
+<p><strong>Use when:</strong></p>
+<ul>
+<li>risk/reward ratio হিসাব করা</li>
+<li>Setting TP targets</li>
+<li>Analyzing trade potential</li>
+</ul>
+<hr />
+<h2 id="_5">সুপারিশ<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>আগে validation করুন</strong> - <code>place_order()</code>-এর আগে <code>check_order()</code> ব্যবহার করুন</li>
+<li><strong>return code পরীক্ষা করুন</strong> - <code>returned_code == 10009</code> মানে সফল</li>
+<li><strong>margin হিসাব করুন</strong> - trade-এর আগে পর্যাপ্ত free margin নিশ্চিত করুন</li>
+<li><strong>SL/TP ব্যবহার করুন</strong> - সব সময় Stop Loss ও Take Profit নির্ধারণ করুন</li>
+<li><strong>error সামলান</strong> - error-এর বিবরণ জানতে <code>result.comment</code> দেখুন</li>
+<li><strong>volume যাচাই করুন</strong> - symbol-এর <code>VOLUME_MIN</code>, <code>VOLUME_MAX</code>, <code>VOLUME_STEP</code> পরীক্ষা করুন</li>
+</ol>
+<p><strong>Safe trading pattern:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># ১. margin হিসাব করুন</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">calculate_margin</span><span class="p">(</span><span class="n">margin_request</span><span class="p">)</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="c1"># ২. order যাচাই করুন</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="n">check</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">check_order</span><span class="p">(</span><span class="n">check_request</span><span class="p">)</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>    <span class="k">return</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="c1"># ৩. order দিন</span>
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">order_request</span><span class="p">)</span>
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span>
+<a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"সফল!"</span><span class="p">)</span>
+</code></pre></div></p>
+<hr />
+<h2 id="return-code_1">প্রচলিত return code<a class="headerlink" href="#return-code_1" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10009</td>
+<td>TRADE_RETCODE_DONE</td>
+<td>request সফলভাবে সম্পন্ন হয়েছে</td>
+</tr>
+<tr>
+<td>10004</td>
+<td>TRADE_RETCODE_REQUOTE</td>
+<td>Requote: price পরিবর্তিত হয়েছে</td>
+</tr>
+<tr>
+<td>10006</td>
+<td>TRADE_RETCODE_REJECT</td>
+<td>request প্রত্যাখ্যাত</td>
+</tr>
+<tr>
+<td>10013</td>
+<td>TRADE_RETCODE_INVALID_VOLUME</td>
+<td>অবৈধ volume</td>
+</tr>
+<tr>
+<td>10014</td>
+<td>TRADE_RETCODE_INVALID_PRICE</td>
+<td>অবৈধ price</td>
+</tr>
+<tr>
+<td>10015</td>
+<td>TRADE_RETCODE_INVALID_STOPS</td>
+<td>Invalid SL/TP</td>
+</tr>
+<tr>
+<td>10016</td>
+<td>TRADE_RETCODE_INVALID_FILL</td>
+<td>filling mode সঠিক নয়</td>
+</tr>
+<tr>
+<td>10018</td>
+<td>TRADE_RETCODE_MARKET_CLOSED</td>
+<td>বাজার বন্ধ</td>
+</tr>
+<tr>
+<td>10019</td>
+<td>TRADE_RETCODE_NO_MONEY</td>
+<td>পর্যাপ্ত অর্থ নেই</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_6">📚 সংশ্লিষ্ট বিভাগ<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../MT5Service.Overview/">MT5Service Overview</a> - মধ্য-স্তরের API পরিচিতি</li>
+<li><a href="../1.%20Account_Information/">Account Methods (Mid-Level)</a> - margin/balance যাচাই</li>
+<li><a href="../2.%20Symbol_Information/">Symbol Methods (Mid-Level)</a> - price ও symbol-এর specification নেওয়া</li>
+<li><a href="../3.%20Positions_Orders/">Positions &amp; Orders (Mid-Level)</a> - খোলা position পরীক্ষা</li>
+<li><a href="../../MT5Account/MT5Account.Master.Overview/">Trading Operations (Low-Level)</a> - নিম্ন-স্তরের trading API</li>
+<li><a href="../MT5Service.Overview/">MT5Service API Reference</a> - মধ্য-স্তরের API-এর সম্পূর্ণ reference</li>
+</ul>
+<hr />
+<h2 id="_7">সারাংশ<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h3 id="_8">প্রকৃত সুবিধার মূল্যায়ন<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
+<p><strong>৬টি method-এর উপযোগিতা একরকম নয়</strong> - ৩টি method অনেক/খুব বেশি সুবিধা দেয় (dataclass conversion), ৩টি সামান্য সুবিধা দেয় (সাধারণ unpacking):</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>উপযোগিতার মাত্রা</th>
+<th>কী করে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check_order()</code></td>
+<td>✅ <strong>VERY HIGH</strong></td>
+<td>nested <code>mql_trade_check_result</code> থেকে OrderCheckResult তৈরি করে (৮টি field)</td>
+</tr>
+<tr>
+<td><code>place_order()</code></td>
+<td>✅ <strong>HIGH</strong></td>
+<td>protobuf-এর ১০টি field থেকে OrderResult dataclass তৈরি করে</td>
+</tr>
+<tr>
+<td><code>modify_order()</code></td>
+<td>✅ <strong>HIGH</strong></td>
+<td>protobuf-এর ১০টি field থেকে OrderResult dataclass তৈরি করে</td>
+</tr>
+<tr>
+<td><code>close_order()</code></td>
+<td>⚪ <strong>LOW</strong></td>
+<td>protobuf থেকে <code>data.returned_code</code> বের করে → int</td>
+</tr>
+<tr>
+<td><code>calculate_margin()</code></td>
+<td>⚪ <strong>LOW</strong></td>
+<td>protobuf থেকে <code>data.margin</code> বের করে → float</td>
+</tr>
+<tr>
+<td><code>calculate_profit()</code></td>
+<td>⚪ <strong>LOW</strong></td>
+<td>protobuf থেকে <code>data.profit</code> বের করে → float</td>
+</tr>
+</tbody>
+</table>
+<p><strong>এই method-গুলো কেন উপকারী:</strong></p>
+<p>MT5Account protobuf object ফেরত দেয়:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># low-level API ফেরত দেয়:</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">result_data</span><span class="p">:</span> <span class="n">OrderSendData</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">order_send</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>  <span class="c1"># 10 protobuf fields</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="n">check_response</span><span class="p">:</span> <span class="n">OrderCheckResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">order_check</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>  <span class="c1"># Deeply nested!</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="n">close_data</span><span class="p">:</span> <span class="n">OrderCloseData</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">order_close</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>  <span class="c1"># data.returned_code wrapper</span>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="n">margin_response</span><span class="p">:</span> <span class="n">OrderCalcMarginResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">order_calc_margin</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>  <span class="c1"># data.margin</span>
+</code></pre></div></p>
+<p>MT5Service unpack করে রূপান্তর করে:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1"># মধ্য-স্তরের API ফেরত দেয়:</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="n">result</span><span class="p">:</span> <span class="n">OrderResult</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>              <span class="c1"># Flattened dataclass (10 fields)</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="n">check</span><span class="p">:</span> <span class="n">OrderCheckResult</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">check_order</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>          <span class="c1"># Extracted dataclass (8 fields)</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="n">code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">close_order</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>                        <span class="c1"># Unpacked int</span>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">calculate_margin</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>               <span class="c1"># Unpacked float</span>
+</code></pre></div></p>
+<p><strong>Key advantages:</strong></p>
+<ol>
+<li>
+<p><strong>জটিল dataclass conversion</strong> (বেশি/খুব বেশি সুবিধা):</p>
+</li>
+<li>
+<p><code>check_order()</code> - nested protobuf structure থেকে তথ্য বের করে (খুবই উপকারী!)</p>
+</li>
+<li>
+<p><code>place_order()</code>, <code>modify_order()</code> - ১০টি field থেকে পরিচ্ছন্ন OrderResult dataclass তৈরি করে</p>
+</li>
+<li>
+<p><strong>সাধারণ unpacking</strong> (কম value):</p>
+</li>
+<li>
+<p><code>close_order()</code>, <code>calculate_margin()</code>, <code>calculate_profit()</code> - একটি field সরাসরি বের করে</p>
+</li>
+<li>
+<p><strong>Type hint</strong> - dataclass-এর সব field-এর জন্য IDE autocomplete সুবিধা</p>
+</li>
+<li>
+<p><strong>স্পষ্ট return code</strong> - error-handling-এর জন্য সব method একই মানের code ফেরত দেয়</p>
+</li>
+</ol>
+<p><strong>Best practices:</strong></p>
+<ol>
+<li>✅ <strong>নিরাপত্তার জন্য</strong> <code>place_order()</code>-এর আগে অবশ্যই <code>check_order()</code> ব্যবহার করুন - এটি validation-এর জটিল data বের করে</li>
+<li>✅ সফলতার জন্য অবশ্যই <code>returned_code == 10009</code> পরীক্ষা করুন</li>
+<li>✅ trade-এর আগে অবশ্যই margin হিসাব করুন</li>
+<li>✅ সব সময় Stop Loss ও Take Profit ব্যবহার করুন</li>
+<li>✅ error অবশ্যই সামলান (<code>result.comment</code> পরীক্ষা করুন)</li>
+</ol>
+<p><strong>Bottom line:</strong></p>
+<ul>
+<li>✅ <strong>সরাসরি ব্যবহারকারীদের জন্য</strong>: <code>check_order()</code>, <code>place_order()</code>, <code>modify_order()</code> ব্যবহার করার জোরালো সুপারিশ - dataclass conversion-এর উল্লেখযোগ্য সুবিধা আছে</li>
+<li>⚪ <strong>ঐচ্ছিক</strong>: <code>close_order()</code>, <code>calculate_margin()</code>, <code>calculate_profit()</code> - সামান্য unpacking; সরাসরি Account call করাও যায়</li>
+<li>✅ <strong>Sugar ব্যবহারকারীদের জন্য</strong>: method-গুলো architecture-এর উদ্দেশ্য ঠিকভাবে পূরণ করে</li>
+<li>✅ <strong>MT5Account-এর তুলনায়</strong>: dataclass conversion-এ উল্লেখযোগ্য উন্নতি, বিশেষত check_order()</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  উপরে ফিরে যাও
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="ফুটার" >
+        
+          
+          <a href="../4.%20Market_Depth/" class="md-footer__link md-footer__link--prev" aria-label="পূর্ববর্তী: MT5Service - Market Depth method (মধ্য-স্তরের API)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                পূর্ববর্তী
+              </span>
+              <div class="md-ellipsis">
+                MT5Service - Market Depth method (মধ্য-স্তরের API)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../6.%20Streaming_Methods/" class="md-footer__link md-footer__link--next" aria-label="পরে: MT5Service - Streaming method (মধ্য-স্তরের API)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                পরে
+              </span>
+              <div class="md-ellipsis">
+                MT5Service - Streaming method (মধ্য-স্তরের API)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0995\u09cd\u09b2\u09bf\u09aa\u09ac\u09cb\u09b0\u09cd\u09a1\u09c7 \u0995\u09aa\u09bf \u09b9\u09df\u09c7\u099b\u09c7", "clipboard.copy": "\u0995\u09cd\u09b2\u09bf\u09aa\u09ac\u09cb\u09b0\u09cd\u09a1\u09c7 \u0995\u09aa\u09bf \u0995\u09b0\u09c1\u09a8", "search.result.more.one": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u0986\u09b0\u0993 \u09e7\u099f\u09bf \u0986\u099b\u09c7", "search.result.more.other": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u0986\u09b0\u0993 #\u099f\u09bf \u0986\u099b\u09c7", "search.result.none": "\u0995\u09bf\u099b\u09c1 \u09aa\u09be\u0993\u09df\u09be \u09af\u09be\u09df\u09a8\u09bf", "search.result.one": "\u09e7 \u099f\u09be \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f", "search.result.other": "# \u099f\u09be \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f", "search.result.placeholder": "\u09b8\u09be\u09b0\u09cd\u099a \u099f\u09be\u0987\u09aa \u0995\u09b0\u09c1\u09a8", "search.result.term.missing": "\u0985\u09a8\u09c1\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4", "select.version": "\u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a3"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

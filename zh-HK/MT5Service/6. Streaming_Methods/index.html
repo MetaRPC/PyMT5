@@ -1,0 +1,2990 @@
+
+<!doctype html>
+<html lang="zh-HK" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/zh-HK/MT5Service/6.%20Streaming_Methods/">
+      
+      
+        <link rel="prev" href="../5.%20Trading_Operations/">
+      
+      
+        <link rel="next" href="../../MT5Sugar/MT5Sugar.Master.Overview/">
+      
+      
+        
+          <link rel="alternate" href="../../../MT5Service/6.%20Streaming_Methods/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/MT5Service/6.%20Streaming_Methods/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/MT5Service/6.%20Streaming_Methods/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/MT5Service/6.%20Streaming_Methods/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/MT5Service/6.%20Streaming_Methods/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/MT5Service/6.%20Streaming_Methods/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/MT5Service/6.%20Streaming_Methods/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/MT5Service/6.%20Streaming_Methods/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/MT5Service/6.%20Streaming_Methods/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/MT5Service/6.%20Streaming_Methods/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/MT5Service/6.%20Streaming_Methods/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/MT5Service/6.%20Streaming_Methods/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/MT5Service/6.%20Streaming_Methods/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/MT5Service/6.%20Streaming_Methods/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/MT5Service/6.%20Streaming_Methods/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/MT5Service/6.%20Streaming_Methods/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/MT5Service/6.%20Streaming_Methods/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/MT5Service/6.%20Streaming_Methods/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/MT5Service/6.%20Streaming_Methods/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/MT5Service/6.%20Streaming_Methods/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/MT5Service/6.%20Streaming_Methods/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="./" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/MT5Service/6.%20Streaming_Methods/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/MT5Service/6.%20Streaming_Methods/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/MT5Service/6.%20Streaming_Methods/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/MT5Service/6.%20Streaming_Methods/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/MT5Service/6.%20Streaming_Methods/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/MT5Service/6.%20Streaming_Methods/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/MT5Service/6.%20Streaming_Methods/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/MT5Service/6.%20Streaming_Methods/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/MT5Service/6.%20Streaming_Methods/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/MT5Service/6.%20Streaming_Methods/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/MT5Service/6.%20Streaming_Methods/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/MT5Service/6.%20Streaming_Methods/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/MT5Service/6.%20Streaming_Methods/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/MT5Service/6.%20Streaming_Methods/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/MT5Service/6.%20Streaming_Methods/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5Service - 串流方法（中階 API） - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5service-api" class="md-skip">
+          跳轉至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5Service - 串流方法（中階 API）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="選擇語言">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">ZH-HK</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../MT5Service/6.%20Streaming_Methods/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/MT5Service/6.%20Streaming_Methods/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/MT5Service/6.%20Streaming_Methods/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/MT5Service/6.%20Streaming_Methods/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/MT5Service/6.%20Streaming_Methods/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/MT5Service/6.%20Streaming_Methods/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/MT5Service/6.%20Streaming_Methods/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/MT5Service/6.%20Streaming_Methods/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/MT5Service/6.%20Streaming_Methods/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/MT5Service/6.%20Streaming_Methods/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/MT5Service/6.%20Streaming_Methods/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/MT5Service/6.%20Streaming_Methods/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/MT5Service/6.%20Streaming_Methods/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/MT5Service/6.%20Streaming_Methods/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/MT5Service/6.%20Streaming_Methods/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/MT5Service/6.%20Streaming_Methods/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/MT5Service/6.%20Streaming_Methods/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/MT5Service/6.%20Streaming_Methods/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/MT5Service/6.%20Streaming_Methods/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/MT5Service/6.%20Streaming_Methods/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/MT5Service/6.%20Streaming_Methods/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="zh-HK"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/MT5Service/6.%20Streaming_Methods/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/MT5Service/6.%20Streaming_Methods/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/MT5Service/6.%20Streaming_Methods/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/MT5Service/6.%20Streaming_Methods/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/MT5Service/6.%20Streaming_Methods/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/MT5Service/6.%20Streaming_Methods/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/MT5Service/6.%20Streaming_Methods/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/MT5Service/6.%20Streaming_Methods/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/MT5Service/6.%20Streaming_Methods/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/MT5Service/6.%20Streaming_Methods/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/MT5Service/6.%20Streaming_Methods/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/MT5Service/6.%20Streaming_Methods/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/MT5Service/6.%20Streaming_Methods/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/MT5Service/6.%20Streaming_Methods/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/MT5Service/6.%20Streaming_Methods/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空" aria-label="清空" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導航" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    入門
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    你嘅第一個專案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    專案地圖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    詞彙表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 新手入門
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC 串流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    回傳碼
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM 參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf 檢視器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode 沙箱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK 生態系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 參考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API 參考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    策略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    策略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    總覽
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 重要：請先睇
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 重要：請先睇">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        認識呢 5 個串流方法：
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        呢個代表咩：
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        呢啲方法存在嘅原因
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="呢啲方法存在嘅原因">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        真正嘅價值：混合處理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全部 5 個串流方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心概念
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="核心概念">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#async-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        非同步產生器（Async Generator）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        取消
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自動重新連線
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方法簽章
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="方法簽章">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stream_ticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) stream_ticks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-stream_trade_updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) stream_trade_updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-stream_position_profits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) stream_position_profits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-stream_opened_tickets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) stream_opened_tickets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-stream_transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) stream_transactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 用範例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 用範例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ticktime-datetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        範例 1：串流 tick，time 自動轉換為 datetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        範例 2：監控多個商品
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-stream_trade_updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        範例 3：以 stream_trade_updates 偵測新部位
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-pl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        範例 4：即時 P&amp;L 監控
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        範例 5：輕量嘅票號監控
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        範例 6：詳細嘅事務監控
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        範例 7：合併監控儀表板
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        幾時用各個方法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="幾時用各個方法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stream_ticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 stream_ticks()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_trade_updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 stream_trade_updates()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_position_profits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 stream_position_profits()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_opened_tickets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 stream_opened_tickets()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 stream_transactions()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        建議
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        效能比較
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 相關章節
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        總結
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="總結">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        真正價值評估
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5service-api">MT5Service - 串流方法（中階 API）<a class="headerlink" href="#mt5service-api" title="Permanent link">¶</a></h1>
+<h2 id="_1">⚠️ 重要：請先睇<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p><strong>MT5Service 係一個架構層</strong>，喺高階（Sugar）同低階（Account）API 之間。</p>
+<h3 id="5">認識呢 5 個串流方法：<a class="headerlink" href="#5" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>直接用嘅價值</th>
+<th>架構角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stream_ticks()</code></td>
+<td>✅ <strong>高</strong> - 將 protobuf Timestamp 轉換為 datetime + 建立 SymbolTick dataclass（8 個欄位）</td>
+<td>✅ 畀 Sugar 用</td>
+</tr>
+<tr>
+<td><code>stream_trade_updates()</code></td>
+<td>⚪ <strong>無</strong> - 直接直通（<code>yield data</code>），不做轉換</td>
+<td>✅ 畀 Sugar 用</td>
+</tr>
+<tr>
+<td><code>stream_position_profits()</code></td>
+<td>⚪ <strong>無</strong> - 直接直通（<code>yield data</code>），不做轉換</td>
+<td>✅ 畀 Sugar 用</td>
+</tr>
+<tr>
+<td><code>stream_opened_tickets()</code></td>
+<td>⚪ <strong>無</strong> - 直接直通（<code>yield data</code>），不做轉換</td>
+<td>✅ 畀 Sugar 用</td>
+</tr>
+<tr>
+<td><code>stream_transactions()</code></td>
+<td>⚪ <strong>無</strong> - 直接直通（<code>yield data</code>），不做轉換</td>
+<td>✅ 畀 Sugar 用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">呢個代表咩：<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<p><strong>架構（3 層）：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>MT5Sugar (HIGH)     →  service.stream_ticks()          ← Sugar 用 Service 方法
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>MT5Service (MID)    →  account.on_symbol_tick()        ← Service 轉換 datetime + 建立 dataclass
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>MT5Account (LOW)    →  gRPC stream → protobuf objects
+</code></pre></div>
+<p><strong>價值細分：</strong></p>
+<ul>
+<li>✅ <strong>高</strong>（1 個方法）：<code>stream_ticks()</code> - protobuf Timestamp → datetime + SymbolTick dataclass 轉換</li>
+<li>⚪ <strong>無</strong>（4 個方法）：直接直通 - 淨係從 Account 層 <code>yield data</code></li>
+</ul>
+<p><strong>直接用 MT5Service 時：</strong></p>
+<ul>
+<li>✅ <strong>用</strong> <code>stream_ticks()</code> - 省去你手動轉換 Timestamp</li>
+<li>⚪ <strong>選用</strong>：其他 4 個方法 - 不做轉換，可直接呼叫 Account</li>
+</ul>
+<p><strong>用 MT5Sugar 嘅用家：</strong></p>
+<ul>
+<li>✅ 所有方法都運作正常 - 呢層做到佢嘅架構目的</li>
+</ul>
+<hr />
+<p><strong>API 層級：</strong> <strong>中階</strong> - 以自動 datetime 轉換包裝 MT5Account</p>
+<p><strong>實作：</strong></p>
+<p>呢啲方法實作喺 <code>src/pymt5/mt5_service.py</code>，佢以 dataclass 轉換同自動重新連線包裝咗 <code>package/MetaRpcMT5/helpers/mt5_account.py</code> 低階 API。</p>
+<p><strong>範例檔案：</strong></p>
+<ul>
+<li><code>examples/2_service/05_service_streaming.py</code> - 全面示範所有 MT5Service 串流方法</li>
+</ul>
+<hr />
+<h2 id="_3">呢啲方法存在嘅原因<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h3 id="_4">真正嘅價值：混合處理<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
+<p><strong>只有 1 個方法經 datetime 轉換 + 建立 dataclass 增加價值，4 個方法係直接直通：</strong></p>
+<p><strong>MT5Account 嘅問題</strong>（低階）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># stream_ticks() - MT5Account 回傳帶有 Timestamp 的 protobuf</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_symbol_tick</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="c1"># data.symbol_tick.time 係 protobuf Timestamp - 需要手動轉換！</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">tick_time</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">ToDatetime</span><span class="p">()</span>  <span class="c1"># ← 手動 datetime 轉換</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">bid</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">ask</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">ask</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="c1"># ... 從 protobuf 手動取出欄位</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># 其他串流 - 已係乾淨嘅 protobuf 物件：</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_trade</span><span class="p">(</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="c1"># data 係 OnTradeData：type + event_data（分組集合）+ account_info</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"新部位: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, 新訂單: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>MT5Service 的解決方案</strong>（中階）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># stream_ticks() - 自動 datetime 轉換 + dataclass：</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="c1"># tick 係 SymbolTick dataclass，其 time 已經係 datetime！</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: Bid=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">, Ask=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="c1"># ✅ 價值：不需手動 ToDatetime()，乾淨嘅 dataclass</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># 其他串流 - 直接直通（不做轉換）：</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="c1"># ⚪ 無價值：同 Account 層相同嘅 OnTradeData protobuf</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"新部位: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, 新訂單: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>MT5Service 提供咩：</strong></p>
+<ol>
+<li>
+<p><strong>datetime 轉換 + dataclass</strong>（1 個具高價值嘅方法）：</p>
+</li>
+<li>
+<p><code>stream_ticks()</code>：將 protobuf Timestamp 轉換為 Python datetime + 建立 SymbolTick dataclass（8 個欄位）</p>
+</li>
+<li>
+<p>實作：<code>tick_time = data.symbol_tick.time.ToDatetime()</code> + <code>yield SymbolTick(...)</code></p>
+</li>
+<li>
+<p><strong>直接直通</strong>（4 個無價值嘅方法）：</p>
+</li>
+<li>
+<p><code>stream_trade_updates()</code>：<code>async for data in account.on_trade(): yield data</code></p>
+</li>
+<li><code>stream_position_profits()</code>：<code>async for data in account.on_position_profit(): yield data</code></li>
+<li><code>stream_opened_tickets()</code>：<code>async for data in account.on_positions_and_pending_orders_tickets(): yield data</code></li>
+<li><code>stream_transactions()</code>：<code>async for data in account.on_trade_transaction(): yield data</code></li>
+<li>
+<p>呢些名副其實只係轉傳 protobuf 物件，不做任何處理</p>
+</li>
+<li>
+<p><strong>自動重新連線</strong>（所有方法）：</p>
+</li>
+<li>
+<p>所有串流方法都受益於 <code>execute_stream_with_reconnect()</code> 基礎設施</p>
+</li>
+<li>但呢喺 Account 層也同樣可用</li>
+</ol>
+<p><strong>架構目的：</strong></p>
+<ul>
+<li>✅ <strong>MT5Sugar</strong> 用呢啲方法以保持分層架構（Sugar → Service → Account）</li>
+<li>✅ <strong>stream_ticks()</strong> 經 datetime 轉換增加真正嘅價值</li>
+<li>⚪ <strong>其他 4 個方法</strong> - 淨係為架構一致性，不做處理</li>
+</ul>
+<hr />
+<h2 id="5_1">全部 5 個串流方法<a class="headerlink" href="#5_1" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>產出（Yields）</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>stream_ticks()</code></strong></td>
+<td><code>SymbolTick</code></td>
+<td>即時 tick 資料串流（time 自動轉換）</td>
+</tr>
+<tr>
+<td><strong><code>stream_trade_updates()</code></strong></td>
+<td><code>OnTradeData</code></td>
+<td>交易事件（新開/已平倉部位）</td>
+</tr>
+<tr>
+<td><strong><code>stream_position_profits()</code></strong></td>
+<td><code>OnPositionProfitData</code></td>
+<td>即時部位 P&amp;L 更新</td>
+</tr>
+<tr>
+<td><strong><code>stream_opened_tickets()</code></strong></td>
+<td><code>OnPositionsAndPendingOrdersTicketsData</code></td>
+<td>部位/訂單票號更新（輕量）</td>
+</tr>
+<tr>
+<td><strong><code>stream_transactions()</code></strong></td>
+<td><code>OnTradeTransactionData</code></td>
+<td>詳細嘅交易事務事件</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_5">核心概念<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h3 id="async-generator">非同步產生器（Async Generator）<a class="headerlink" href="#async-generator" title="Permanent link">¶</a></h3>
+<p>所有串流方法都係<strong>非同步產生器</strong> - 用 <code>async for</code> 嚟迭代：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>  <span class="c1"># 在每個 tick 抵達時加以處理</span>
+</code></pre></div>
+<h3 id="_6">取消<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<p>用 <code>cancellation_event</code>（asyncio.Event）以停止串流：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">tick</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">if</span> <span class="n">some_condition</span><span class="p">:</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>  <span class="c1"># 停止串流</span>
+</code></pre></div>
+<h3 id="_7">自動重新連線<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<p>所有串流方法在內部都用 <code>execute_stream_with_reconnect()</code> - 連線中斷時自動重新連線！</p>
+<hr />
+<h2 id="_8">方法簽章<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<h3 id="1-stream_ticks">1) stream_ticks<a class="headerlink" href="#1-stream_ticks" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_ticks</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">symbols</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">SymbolTick</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>即時 tick 資料串流。</strong></p>
+<p><strong>參數：</strong></p>
+<ul>
+<li><code>symbols</code>：要串流嘅商品名稱清單（例如 <code>["EURUSD", "GBPUSD"]</code>）</li>
+<li><code>cancellation_event</code>：選填的 asyncio.Event，用於停止串流</li>
+</ul>
+<p><strong>產出：</strong> <code>SymbolTick</code> dataclass，含有：</p>
+<ul>
+<li><code>time</code>：<strong>datetime</strong>（已從 protobuf Timestamp 轉換！）</li>
+<li><code>bid</code>、<code>ask</code>、<code>last</code>：float 價格</li>
+<li><code>volume</code>、<code>time_ms</code>、<code>flags</code>、<code>volume_real</code>：tick 明細</li>
+</ul>
+<p><strong>技術說明：</strong> 低階串流 OnSymbolTickData，其 <code>symbol_tick.time</code> 為 protobuf Timestamp。此包裝器對每個 tick 透過 <code>ToDatetime()</code> 將每個 Timestamp 轉換為 Python datetime。</p>
+<p><strong>自動重新連線：</strong> 串流持續做，直到 <code>cancellation_event.set()</code> 或連線中斷（透過 <code>execute_stream_with_reconnect</code> 自動重新連線）。</p>
+<p><strong>用法：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="2-stream_trade_updates">2) stream_trade_updates<a class="headerlink" href="#2-stream_trade_updates" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_trade_updates</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>即時交易事件串流（新開/已平倉部位）。</strong></p>
+<p><strong>參數：</strong></p>
+<ul>
+<li><code>cancellation_event</code>：選填的 asyncio.Event，用於停止串流</li>
+</ul>
+<p><strong>產出：</strong> <code>OnTradeData</code> protobuf 事件，含有：</p>
+<ul>
+<li><code>position_info</code>：部位開倉/平倉時的部位明細</li>
+<li><code>order_info</code>：掛單下單/刪除時的訂單明細</li>
+</ul>
+<p><strong>技術說明：</strong> 伺服器以下情況推送 OnTradeData：</p>
+<ul>
+<li>部位開倉或平倉</li>
+<li>掛單下單或刪除</li>
+</ul>
+<p>每個事件攜帶一個分組的 <code>event_data</code> 結構，其中含有多組變動集合：
+<code>new_orders</code>、<code>disappeared_orders</code>、<code>state_changed_orders</code>、<code>new_positions</code>、
+<code>disappeared_positions</code>、<code>updated_positions</code>，同歷史訂單/成交 — 每一項都係具完整明細
+（ticket、symbol、volume、type 等）的 repeated 項目清單。</p>
+<p><strong>薄包裝器：</strong> 直通 protobuf OnTradeData 而不做轉換（額外負擔極小）。</p>
+<p><strong>用法：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"事件類型: </span><span class="si">{</span><span class="n">trade</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"新部位: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"新訂單: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="3-stream_position_profits">3) stream_position_profits<a class="headerlink" href="#3-stream_position_profits" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">ignore_empty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>即時部位盈利更新串流。</strong></p>
+<p><strong>參數：</strong></p>
+<ul>
+<li><code>interval_ms</code>：輪詢間隔（毫秒）（預設：1000ms = 1 秒）</li>
+<li><code>ignore_empty</code>：跳過無變動的畫面（預設：True）</li>
+<li><code>cancellation_event</code>：選填的 asyncio.Event，用於停止串流</li>
+</ul>
+<p><strong>產出：</strong> <code>OnPositionProfitData</code> protobuf，含有：</p>
+<ul>
+<li><code>new_positions</code>、<code>updated_positions</code>、<code>deleted_positions</code>：
+  OnPositionProfitPositionInfo（<code>ticket</code>、<code>profit</code>、<code>position_symbol</code>）的 repeated 清單</li>
+<li><code>account_info</code>：帳戶餘額/equity/保證金/盈利的快照</li>
+</ul>
+<p><strong>技術說明：</strong> 伺服器每隔 <code>interval_ms</code> 輪詢部位，並在盈利變動時推送更新。</p>
+<p><strong>ignore_empty=True</strong> 會濾除冇任何部位 P&amp;L 變動的畫面，以降低頻寬用。</p>
+<p>每個 OnPositionProfitData 將變動分組為 <code>new_positions</code> / <code>updated_positions</code> / <code>deleted_positions</code>。</p>
+<p><strong>用法：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">500</span><span class="p">):</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">:</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"票號 </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">position_symbol</span><span class="si">}</span><span class="s2">): $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="4-stream_opened_tickets">4) stream_opened_tickets<a class="headerlink" href="#4-stream_opened_tickets" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_opened_tickets</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>即時部位/訂單票號更新串流（輕量）。</strong></p>
+<p><strong>參數：</strong></p>
+<ul>
+<li><code>interval_ms</code>：輪詢間隔（毫秒）（預設：1000ms = 1 秒）</li>
+<li><code>cancellation_event</code>：選填的 asyncio.Event，用於停止串流</li>
+</ul>
+<p><strong>產出：</strong> <code>OnPositionsAndPendingOrdersTicketsData</code> protobuf，含有：</p>
+<ul>
+<li><code>position_tickets</code>：部位票號清單（repeated int64）</li>
+<li><code>pending_order_tickets</code>：掛單票號清單（repeated int64）</li>
+</ul>
+<p><strong>技術說明：</strong> 伺服器每隔 <code>interval_ms</code> 輪詢並推送 OnPositionsAndPendingOrdersTicketsData。</p>
+<p><strong>優勢：</strong> 比 <code>stream_trade_updates()</code> 少 10-20 倍頻寬 - 當你只需要追蹤票號變動時用。</p>
+<p><strong>用法：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">2000</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"部位: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"訂單: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">pending_order_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="5-stream_transactions">5) stream_transactions<a class="headerlink" href="#5-stream_transactions" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_transactions</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>即時交易事務串流（詳細）。</strong></p>
+<p><strong>參數：</strong></p>
+<ul>
+<li><code>cancellation_event</code>：選填的 asyncio.Event，用於停止串流</li>
+</ul>
+<p><strong>產出：</strong> <code>OnTradeTransactionData</code> protobuf 事件，含有：</p>
+<ul>
+<li><code>type</code>：事件分組類型</li>
+<li><code>trade_transaction</code>：MqlTradeTransaction（其 <code>type</code> 欄位係事務類型 — DEAL_ADD、ORDER_DELETE 等）</li>
+<li><code>trade_request</code>：MqlTradeRequest（原始請求）</li>
+<li><code>trade_result</code>：MqlTradeResult（經紀商回覆）</li>
+</ul>
+<p><strong>技術說明：</strong> 伺服器對每個交易操作步驟（請求 → 經紀商 → 結果）推送 OnTradeTransactionData。</p>
+<p><strong>比 stream_trade_updates() 更詳細：</strong> 包括完整嘅 <code>trade_transaction</code>（含其事務類型）、<code>trade_request</code> 同 <code>trade_result</code>。</p>
+<p><strong>薄包裝器：</strong> 直通 protobuf OnTradeTransactionData 而不做轉換。</p>
+<p><strong>用法：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">transaction</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>        <span class="n">tx</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_transaction</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"事務類型: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">, order=</span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">order_ticket</span><span class="si">}</span><span class="s2">, deal=</span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">deal_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_9">🔗 用範例<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<h3 id="1-ticktime-datetime">範例 1：串流 tick，time 自動轉換為 datetime<a class="headerlink" href="#1-ticktime-datetime" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Service</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_eurusd_ticks</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">duration_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">):</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="sd">"""在指定時間內串流 EURUSD tick。"""</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="c1"># 時間到後自動停止</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">auto_stop</span><span class="p">():</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">duration_seconds</span><span class="p">)</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">auto_stop</span><span class="p">())</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"串流 EURUSD tick 達 </span><span class="si">{</span><span class="n">duration_seconds</span><span class="si">}</span><span class="s2"> 秒..."</span><span class="p">)</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>            <span class="c1"># tick.time 已經係 datetime - 不需轉換！</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>            <span class="n">timestamp</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%H:%M:%S.</span><span class="si">%f</span><span class="s1">'</span><span class="p">)[:</span><span class="o">-</span><span class="mi">3</span><span class="p">]</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>            <span class="n">spread</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span> <span class="o">-</span> <span class="n">tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">] Bid: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | "</span>
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a>                  <span class="sa">f</span><span class="s2">"Ask: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | "</span>
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>                  <span class="sa">f</span><span class="s2">"Spread: </span><span class="si">{</span><span class="n">spread</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>    <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"串流已取消"</span><span class="p">)</span>
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"串流已停止"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="2">範例 2：監控多個商品<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_multiple_symbols</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">duration_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">):</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span><span class="sd">"""同時串流多個商品嘅 tick。"""</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="c1"># 時間到後自動停止</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">auto_cancel</span><span class="p">(</span><span class="n">cancel_event</span><span class="p">,</span> <span class="n">duration_seconds</span><span class="p">))</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"監控 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span><span class="si">}</span><span class="s2"> 個商品: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>    <span class="n">tick_counts</span> <span class="o">=</span> <span class="p">{</span><span class="n">symbol</span><span class="p">:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">}</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>    <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="n">symbols</span><span class="p">,</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>        <span class="c1"># 追蹤此 tick 屬於哪個商品</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>        <span class="c1"># 注意：tick 冇 symbol 欄位，需透過訂閱嚟追蹤</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>        <span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># 簡化版</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>        <span class="k">if</span> <span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"已收到 </span><span class="si">{</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> 的 </span><span class="si">{</span><span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2"> 個 tick"</span><span class="p">)</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">收到的 tick 總數: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">tick_counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>
+<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">auto_cancel</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
+<a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a>    <span class="n">event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h3 id="3-stream_trade_updates">範例 3：以 stream_trade_updates 偵測新部位<a class="headerlink" href="#3-stream_trade_updates" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_trades</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="sd">"""監控新部位同已平倉部位。"""</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"監控交易事件（Ctrl+C 停止）..."</span><span class="p">)</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>                <span class="k">continue</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>            <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>            <span class="c1"># 新開 / 變動的部位</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>            <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">部位更新:"</span><span class="p">)</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  票號: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  類型: </span><span class="si">{</span><span class="s1">'BUY'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">pos</span><span class="o">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'SELL'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  成交量: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  開倉價: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">price_open</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  盈利: $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>            <span class="c1"># 新訂單</span>
+<a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a>            <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">訂單更新:"</span><span class="p">)</span>
+<a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  票號: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  狀態: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">state</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  目前價格: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">price_current</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a>
+<a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">監控已停止"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="4-pl">範例 4：即時 P&amp;L 監控<a class="headerlink" href="#4-pl" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_position_profits</span><span class="p">(</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="n">update_interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">):</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="sd">"""即時監控部位盈利。"""</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"監控部位盈利（每 </span><span class="si">{</span><span class="n">update_interval_ms</span><span class="si">}</span><span class="s2">ms 更新）..."</span><span class="p">)</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"按 Ctrl+C 停止</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>    <span class="n">total_profit</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>            <span class="n">interval_ms</span><span class="o">=</span><span class="n">update_interval_ms</span><span class="p">,</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>            <span class="n">ignore_empty</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># 只在盈利變動時顯示</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>        <span class="p">):</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>            <span class="c1"># 計算所有部位嘅總盈利</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>            <span class="n">current_total</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"部位盈利:"</span><span class="p">)</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>            <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">:</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>                <span class="n">current_total</span> <span class="o">+=</span> <span class="n">pos</span><span class="o">.</span><span class="n">profit</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"票號 #</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">position_symbol</span><span class="si">}</span><span class="s2">): $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"總盈利: $</span><span class="si">{</span><span class="n">current_total</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a>
+<a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a>            <span class="c1"># 重大變動時發出警示</span>
+<a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a>            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">current_total</span> <span class="o">-</span> <span class="n">total_profit</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">10.0</span><span class="p">:</span>
+<a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a>                <span class="nb">print</span><span class="p">(</span><span class="s2">"警示：P&amp;L 有重大變動！"</span><span class="p">)</span>
+<a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a>
+<a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a>            <span class="n">total_profit</span> <span class="o">=</span> <span class="n">current_total</span>
+<a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a>
+<a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">監控已停止"</span><span class="p">)</span>
+<a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"最終總盈利: $</span><span class="si">{</span><span class="n">total_profit</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="5_2">範例 5：輕量嘅票號監控<a class="headerlink" href="#5_2" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_opened_tickets</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="sd">"""用輕量嘅票號串流嚟監控新開/已平倉部位。"""</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="n">known_position_tickets</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="n">known_order_tickets</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"監控未平倉票號（輕量）..."</span><span class="p">)</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>            <span class="c1"># 轉換為 set 以便於比較</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>            <span class="n">current_positions</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>            <span class="n">current_orders</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">pending_order_tickets</span><span class="p">)</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>            <span class="c1"># 偵測新部位</span>
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>            <span class="n">new_positions</span> <span class="o">=</span> <span class="n">current_positions</span> <span class="o">-</span> <span class="n">known_position_tickets</span>
+<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>            <span class="k">if</span> <span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"新部位: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>
+<a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>            <span class="c1"># 偵測已平倉部位</span>
+<a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>            <span class="n">closed_positions</span> <span class="o">=</span> <span class="n">known_position_tickets</span> <span class="o">-</span> <span class="n">current_positions</span>
+<a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>            <span class="k">if</span> <span class="n">closed_positions</span><span class="p">:</span>
+<a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">closed_positions</span><span class="p">:</span>
+<a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"已平倉部位: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a>
+<a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>            <span class="c1"># 偵測新掛單</span>
+<a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a>            <span class="n">new_orders</span> <span class="o">=</span> <span class="n">current_orders</span> <span class="o">-</span> <span class="n">known_order_tickets</span>
+<a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a>            <span class="k">if</span> <span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"新訂單: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-32" name="__codelineno-19-32" href="#__codelineno-19-32"></a>
+<a id="__codelineno-19-33" name="__codelineno-19-33" href="#__codelineno-19-33"></a>            <span class="c1"># 偵測已刪除訂單</span>
+<a id="__codelineno-19-34" name="__codelineno-19-34" href="#__codelineno-19-34"></a>            <span class="n">deleted_orders</span> <span class="o">=</span> <span class="n">known_order_tickets</span> <span class="o">-</span> <span class="n">current_orders</span>
+<a id="__codelineno-19-35" name="__codelineno-19-35" href="#__codelineno-19-35"></a>            <span class="k">if</span> <span class="n">deleted_orders</span><span class="p">:</span>
+<a id="__codelineno-19-36" name="__codelineno-19-36" href="#__codelineno-19-36"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">deleted_orders</span><span class="p">:</span>
+<a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"已刪除訂單: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a>
+<a id="__codelineno-19-39" name="__codelineno-19-39" href="#__codelineno-19-39"></a>            <span class="c1"># 更新已知票號</span>
+<a id="__codelineno-19-40" name="__codelineno-19-40" href="#__codelineno-19-40"></a>            <span class="n">known_position_tickets</span> <span class="o">=</span> <span class="n">current_positions</span>
+<a id="__codelineno-19-41" name="__codelineno-19-41" href="#__codelineno-19-41"></a>            <span class="n">known_order_tickets</span> <span class="o">=</span> <span class="n">current_orders</span>
+<a id="__codelineno-19-42" name="__codelineno-19-42" href="#__codelineno-19-42"></a>
+<a id="__codelineno-19-43" name="__codelineno-19-43" href="#__codelineno-19-43"></a>            <span class="c1"># 顯示目前狀態</span>
+<a id="__codelineno-19-44" name="__codelineno-19-44" href="#__codelineno-19-44"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Status] 部位: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">current_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-19-45" name="__codelineno-19-45" href="#__codelineno-19-45"></a>                  <span class="sa">f</span><span class="s2">"訂單: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">current_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-46" name="__codelineno-19-46" href="#__codelineno-19-46"></a>
+<a id="__codelineno-19-47" name="__codelineno-19-47" href="#__codelineno-19-47"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-19-48" name="__codelineno-19-48" href="#__codelineno-19-48"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">監控已停止"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="6">範例 6：詳細嘅事務監控<a class="headerlink" href="#6" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_transactions</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="sd">"""監控詳細嘅交易事務。"""</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"監控交易事務（詳細）..."</span><span class="p">)</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">transaction</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">事務:"</span><span class="p">)</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  事件類型: </span><span class="si">{</span><span class="n">transaction</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>                <span class="n">tx</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_transaction</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  事務類型: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  訂單: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">order_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  成交: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">deal_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  商品: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  成交量: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  價格: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a>
+<a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_request"</span><span class="p">):</span>
+<a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>                <span class="n">req</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_request</span>
+<a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  請求: </span><span class="si">{</span><span class="n">req</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a>
+<a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_result"</span><span class="p">):</span>
+<a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  結果碼: </span><span class="si">{</span><span class="n">transaction</span><span class="o">.</span><span class="n">trade_result</span><span class="o">.</span><span class="n">trade_return_int_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a>
+<a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">監控已停止"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="7">範例 7：合併監控儀表板<a class="headerlink" href="#7" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">trading_dashboard</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">    </span><span class="sd">"""結合多個串流嘅全面交易儀表板。"""</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>    <span class="c1"># 任務 1：監控 tick</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">tick_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>            <span class="n">spread</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span> <span class="o">-</span> <span class="n">tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[TICK] </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%H:%M:%S'</span><span class="p">)</span><span class="si">}</span><span class="s2">: "</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>                  <span class="sa">f</span><span class="s2">"Bid=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, Ask=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, Spread=</span><span class="si">{</span><span class="n">spread</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>    <span class="c1"># 任務 2：監控交易</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">trade_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">(</span><span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>            <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>                <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[TRADE] 部位 </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">: "</span>
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>                          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'BUY'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">pos</span><span class="o">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'SELL'</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">)</span>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a>
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a>    <span class="c1"># 任務 3：監控盈利</span>
+<a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">profit_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-21-27" name="__codelineno-21-27" href="#__codelineno-21-27"></a>            <span class="n">interval_ms</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
+<a id="__codelineno-21-28" name="__codelineno-21-28" href="#__codelineno-21-28"></a>            <span class="n">ignore_empty</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-21-29" name="__codelineno-21-29" href="#__codelineno-21-29"></a>            <span class="n">cancellation_event</span><span class="o">=</span><span class="n">cancel_event</span>
+<a id="__codelineno-21-30" name="__codelineno-21-30" href="#__codelineno-21-30"></a>        <span class="p">):</span>
+<a id="__codelineno-21-31" name="__codelineno-21-31" href="#__codelineno-21-31"></a>            <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">profit</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">)</span>
+<a id="__codelineno-21-32" name="__codelineno-21-32" href="#__codelineno-21-32"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[PROFIT] 總 P&amp;L: $</span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-33" name="__codelineno-21-33" href="#__codelineno-21-33"></a>
+<a id="__codelineno-21-34" name="__codelineno-21-34" href="#__codelineno-21-34"></a>    <span class="c1"># 同時執行所有監控器</span>
+<a id="__codelineno-21-35" name="__codelineno-21-35" href="#__codelineno-21-35"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"啟動交易儀表板..."</span><span class="p">)</span>
+<a id="__codelineno-21-36" name="__codelineno-21-36" href="#__codelineno-21-36"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"按 Ctrl+C 停止</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-37" name="__codelineno-21-37" href="#__codelineno-21-37"></a>
+<a id="__codelineno-21-38" name="__codelineno-21-38" href="#__codelineno-21-38"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-21-39" name="__codelineno-21-39" href="#__codelineno-21-39"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span>
+<a id="__codelineno-21-40" name="__codelineno-21-40" href="#__codelineno-21-40"></a>            <span class="n">tick_monitor</span><span class="p">(),</span>
+<a id="__codelineno-21-41" name="__codelineno-21-41" href="#__codelineno-21-41"></a>            <span class="n">trade_monitor</span><span class="p">(),</span>
+<a id="__codelineno-21-42" name="__codelineno-21-42" href="#__codelineno-21-42"></a>            <span class="n">profit_monitor</span><span class="p">()</span>
+<a id="__codelineno-21-43" name="__codelineno-21-43" href="#__codelineno-21-43"></a>        <span class="p">)</span>
+<a id="__codelineno-21-44" name="__codelineno-21-44" href="#__codelineno-21-44"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-21-45" name="__codelineno-21-45" href="#__codelineno-21-45"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">正在關閉儀表板..."</span><span class="p">)</span>
+<a id="__codelineno-21-46" name="__codelineno-21-46" href="#__codelineno-21-46"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-21-47" name="__codelineno-21-47" href="#__codelineno-21-47"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 畀串流時間關閉</span>
+<a id="__codelineno-21-48" name="__codelineno-21-48" href="#__codelineno-21-48"></a>
+<a id="__codelineno-21-49" name="__codelineno-21-49" href="#__codelineno-21-49"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"儀表板已停止"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_10">幾時用各個方法<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<h3 id="stream_ticks">用 stream_ticks()<a class="headerlink" href="#stream_ticks" title="Permanent link">¶</a></h3>
+<p><strong>用時機：</strong></p>
+<ul>
+<li>需要即時價格更新</li>
+<li>建立價格圖表或指標</li>
+<li>監控市場波動</li>
+<li>時間精度很重要</li>
+</ul>
+<p><strong>優勢：</strong> time 已轉換為 datetime！</p>
+<p><strong>範例：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="stream_trade_updates">用 stream_trade_updates()<a class="headerlink" href="#stream_trade_updates" title="Permanent link">¶</a></h3>
+<p><strong>用時機：</strong></p>
+<ul>
+<li>監控部位開倉/平倉</li>
+<li>追蹤新訂單</li>
+<li>建立交易通知</li>
+<li>需要完整嘅部位/訂單明細</li>
+</ul>
+<p><strong>範例：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>        <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"新部位: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="stream_position_profits">用 stream_position_profits()<a class="headerlink" href="#stream_position_profits" title="Permanent link">¶</a></h3>
+<p><strong>用時機：</strong></p>
+<ul>
+<li>即時 P&amp;L 監控</li>
+<li>自動停損觸發</li>
+<li>盈利警示</li>
+<li>建立 P&amp;L 儀表板</li>
+</ul>
+<p><strong>範例：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">():</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">profit</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">)</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">100</span><span class="p">:</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"警示：大額虧損！"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="stream_opened_tickets">用 stream_opened_tickets()<a class="headerlink" href="#stream_opened_tickets" title="Permanent link">¶</a></h3>
+<p><strong>用時機：</strong></p>
+<ul>
+<li>輕量嘅部位監控</li>
+<li>只需要票號（而非完整明細）</li>
+<li>頻寬有限</li>
+<li>高頻監控</li>
+</ul>
+<p><strong>優勢：</strong> 比 stream_trade_updates() 少 10-20 倍頻寬</p>
+<p><strong>範例：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">():</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"未平倉部位: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="stream_transactions">用 stream_transactions()<a class="headerlink" href="#stream_transactions" title="Permanent link">¶</a></h3>
+<p><strong>用時機：</strong></p>
+<ul>
+<li>需要詳細嘅事務歷史</li>
+<li>偵錯交易執行</li>
+<li>記錄所有交易活動</li>
+<li>建立稽核軌跡</li>
+</ul>
+<p><strong>比 stream_trade_updates() 更詳細</strong></p>
+<p><strong>範例：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tx</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="k">if</span> <span class="n">tx</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"事務: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">trade_transaction</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_11">建議<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>用 cancellation_event</strong> - 務必提供方法以優雅地停止串流</li>
+<li><strong>處理 KeyboardInterrupt</strong> - 用 try/except 以乾淨地關閉</li>
+<li><strong>勿阻塞迴圈</strong> - 喺 async for 迴圈中快速處理資料</li>
+<li><strong>監控時用 stream_opened_tickets()</strong> - 效率高 10-20 倍</li>
+<li><strong>取得價格時用 stream_ticks()</strong> - time 已經係 datetime！</li>
+<li><strong>設定適當嘅間隔</strong> - 在延遲同效能之間取得平衡</li>
+<li><strong>用 ignore_empty=True</strong> - 為盈利串流降低頻寬</li>
+</ol>
+<p><strong>取消模式：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>    <span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>        <span class="k">if</span> <span class="n">should_stop</span><span class="p">:</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>            <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>    <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h2 id="_12">效能比較<a class="headerlink" href="#_12" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>頻寬</th>
+<th>更新頻率</th>
+<th>用情境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stream_ticks()</td>
+<td>高</td>
+<td>每個 tick</td>
+<td>價格監控</td>
+</tr>
+<tr>
+<td>stream_trade_updates()</td>
+<td>中</td>
+<td>事件發生時</td>
+<td>部位變動</td>
+</tr>
+<tr>
+<td>stream_position_profits()</td>
+<td>低</td>
+<td>可設定</td>
+<td>P&amp;L 監控</td>
+</tr>
+<tr>
+<td>stream_opened_tickets()</td>
+<td>極低</td>
+<td>可設定</td>
+<td>輕量監控</td>
+</tr>
+<tr>
+<td>stream_transactions()</td>
+<td>高</td>
+<td>每筆事務</td>
+<td>詳細記錄</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最適合監控：</strong> <code>stream_opened_tickets()</code>（極低頻寬，間隔可設定）</p>
+<p><strong>最適合取得價格：</strong> <code>stream_ticks()</code>（即時，datetime 自動轉換）</p>
+<p><strong>最適合 P&amp;L：</strong> 搭配 <code>ignore_empty=True</code> 的 <code>stream_position_profits()</code></p>
+<hr />
+<h2 id="_13">📚 相關章節<a class="headerlink" href="#_13" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../MT5Service.Overview/">MT5Service 總覽</a> - 中階 API 總覽</li>
+<li><a href="../2.%20Symbol_Information/">商品方法（中階）</a> - 取得 tick 快照</li>
+<li><a href="../3.%20Positions_Orders/">部位同訂單（中階）</a> - 取得部位快照</li>
+<li><a href="../5.%20Trading_Operations/">交易方法（中階）</a> - 下單</li>
+<li><a href="../../MT5Account/MT5Account.Master.Overview/">串流方法（低階）</a> - 低階串流 API</li>
+<li><a href="../MT5Service.Overview/">MT5Service API 參考</a> - 完整嘅中階 API 參考</li>
+</ul>
+<hr />
+<h2 id="_14">總結<a class="headerlink" href="#_14" title="Permanent link">¶</a></h2>
+<h3 id="_15">真正價值評估<a class="headerlink" href="#_15" title="Permanent link">¶</a></h3>
+<p><strong>5 個串流方法淨係做極少處理</strong> - 只有 1 個增加價值，4 個係直接直通：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>價值等級</th>
+<th>佢做咩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stream_ticks()</code></td>
+<td>✅ <strong>高</strong></td>
+<td>將 protobuf Timestamp 轉換為 datetime + 建立 SymbolTick dataclass（8 個欄位）</td>
+</tr>
+<tr>
+<td><code>stream_trade_updates()</code></td>
+<td>⚪ <strong>無</strong></td>
+<td>直接直通：<code>async for data in account.on_trade(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_position_profits()</code></td>
+<td>⚪ <strong>無</strong></td>
+<td>直接直通：<code>async for data in account.on_position_profit(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_opened_tickets()</code></td>
+<td>⚪ <strong>無</strong></td>
+<td>直接直通：<code>async for data in account.on_positions_and_pending_orders_tickets(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_transactions()</code></td>
+<td>⚪ <strong>無</strong></td>
+<td>直接直通：<code>async for data in account.on_trade_transaction(): yield data</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>呢啲方法為何有價值（或冇）：</strong></p>
+<p>MT5Account 串流 protobuf 物件：
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># 低階串流：</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_symbol_tick</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># 帶有 protobuf Timestamp 的 OnSymbolTickData</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_trade</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># OnTradeData protobuf（已可直接存取）</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_position_profit</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># OnPositionProfitData protobuf（已可直接存取）</span>
+</code></pre></div></p>
+<p>MT5Service 嘅處理：
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1"># 只有 stream_ticks() 有處理：</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>    <span class="c1"># ✅ 轉換：data.symbol_tick.time.ToDatetime() + SymbolTick dataclass</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="c1"># 其他 4 個方法 - 不做處理：</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>    <span class="c1"># ⚪ 淨係產出：同 Account 相同嘅 OnTradeData protobuf</span>
+</code></pre></div></p>
+<p><strong>關鍵洞見：</strong></p>
+<ol>
+<li>
+<p><strong>只有 1 個方法增加價值</strong>（stream_ticks）：</p>
+</li>
+<li>
+<p>自動 datetime 轉換省去手動呼叫 <code>.ToDatetime()</code></p>
+</li>
+<li>具 8 個欄位嘅 SymbolTick dataclass 比 protobuf 存取更乾淨</li>
+<li>
+<p>真正的功能改善</p>
+</li>
+<li>
+<p><strong>4 個方法「不」增加價值</strong>（直接直通）：</p>
+</li>
+<li>
+<p>名副其實只係 <code>async for data in account.method(): yield data</code></p>
+</li>
+<li>不做轉換、不做處理、不做解開</li>
+<li>同 Account 層相同嘅 protobuf 物件</li>
+<li>
+<p>淨係為架構一致性而存在（MT5Sugar 需要佢哋）</p>
+</li>
+<li>
+<p><strong>所有方法都具自動重新連線</strong>：</p>
+</li>
+<li>
+<p>但呢喺 Account 層也可透過 <code>execute_stream_with_reconnect()</code> 用</p>
+</li>
+</ol>
+<p><strong>效能提示：</strong></p>
+<ul>
+<li>頻繁監控時用 <code>stream_opened_tickets()</code>（效率高 - 低頻寬）</li>
+<li>盈利串流用 <code>ignore_empty=True</code>（降低頻寬）</li>
+<li>設定適當的 <code>interval_ms</code>（在延遲同效能之間取得平衡）</li>
+<li>務必提供 <code>cancellation_event</code> 以優雅地關閉</li>
+</ul>
+<p><strong>取消模式：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="n">symbols</span><span class="p">,</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>    <span class="k">if</span> <span class="n">should_stop</span><span class="p">:</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>結論：</strong></p>
+<ul>
+<li>✅ <strong>對直接用嘅用家</strong>：只有 <code>stream_ticks()</code> 增加價值 - 其他 4 個方法可直接呼叫 Account</li>
+<li>⚪ <strong>其他 4 個方法</strong>：不做處理 - 呢些可考慮直接呼叫 Account 層</li>
+<li>✅ <strong>對 Sugar 用者</strong>：所有方法都完美達成架構目的</li>
+<li>✅ <strong>同 MT5Account 比</strong>：只有 <code>stream_ticks()</code> 經 datetime 轉換，改善好明顯</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁脚" >
+        
+          
+          <a href="../5.%20Trading_Operations/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: MT5Service - 交易操作方法（中階 API）">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                MT5Service - 交易操作方法（中階 API）
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-footer__link md-footer__link--next" aria-label="下一頁: MT5Sugar">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                MT5Sugar
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u62f7\u8c9d", "clipboard.copy": "\u62f7\u8c9d", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u627e\u5230\u7b26\u5408\u689d\u4ef6\u7684\u7d50\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u689d\u4ef6\u7684\u7d50\u679c", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u689d\u4ef6\u7684\u7d50\u679c", "search.result.placeholder": "\u9375\u5165\u4ee5\u958b\u59cb\u6aa2\u7d22", "search.result.term.missing": "\u7f3a\u5931", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

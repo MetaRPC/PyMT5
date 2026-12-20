@@ -1,0 +1,3107 @@
+
+<!doctype html>
+<html lang="de" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/de/All_Guides/MT5_For_Beginners/">
+      
+      
+        <link rel="prev" href="../GLOSSARY/">
+      
+      
+        <link rel="next" href="../GRPC_STREAM_MANAGEMENT/">
+      
+      
+        
+          <link rel="alternate" href="../../../All_Guides/MT5_For_Beginners/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/All_Guides/MT5_For_Beginners/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/All_Guides/MT5_For_Beginners/" hreflang="es">
+        
+          <link rel="alternate" href="./" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/All_Guides/MT5_For_Beginners/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/All_Guides/MT5_For_Beginners/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/All_Guides/MT5_For_Beginners/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/All_Guides/MT5_For_Beginners/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/All_Guides/MT5_For_Beginners/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/All_Guides/MT5_For_Beginners/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/All_Guides/MT5_For_Beginners/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/All_Guides/MT5_For_Beginners/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/All_Guides/MT5_For_Beginners/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/All_Guides/MT5_For_Beginners/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/All_Guides/MT5_For_Beginners/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/All_Guides/MT5_For_Beginners/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/All_Guides/MT5_For_Beginners/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/All_Guides/MT5_For_Beginners/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/All_Guides/MT5_For_Beginners/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/All_Guides/MT5_For_Beginners/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/All_Guides/MT5_For_Beginners/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/All_Guides/MT5_For_Beginners/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/All_Guides/MT5_For_Beginners/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/All_Guides/MT5_For_Beginners/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/All_Guides/MT5_For_Beginners/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/All_Guides/MT5_For_Beginners/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/All_Guides/MT5_For_Beginners/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/All_Guides/MT5_For_Beginners/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/All_Guides/MT5_For_Beginners/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/All_Guides/MT5_For_Beginners/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/All_Guides/MT5_For_Beginners/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/All_Guides/MT5_For_Beginners/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/All_Guides/MT5_For_Beginners/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/All_Guides/MT5_For_Beginners/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/All_Guides/MT5_For_Beginners/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/All_Guides/MT5_For_Beginners/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/All_Guides/MT5_For_Beginners/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/All_Guides/MT5_For_Beginners/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/All_Guides/MT5_For_Beginners/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5 für Einsteiger - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5-fur-einsteiger-ihre-ersten-schritte-im-trading" class="md-skip">
+          Zum Inhalt
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Kopfzeile">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5 für Einsteiger
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="Sprache wechseln">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">DE</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../All_Guides/MT5_For_Beginners/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/All_Guides/MT5_For_Beginners/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/All_Guides/MT5_For_Beginners/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="de"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/All_Guides/MT5_For_Beginners/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/All_Guides/MT5_For_Beginners/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/All_Guides/MT5_For_Beginners/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/All_Guides/MT5_For_Beginners/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/All_Guides/MT5_For_Beginners/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/All_Guides/MT5_For_Beginners/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/All_Guides/MT5_For_Beginners/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/All_Guides/MT5_For_Beginners/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/All_Guides/MT5_For_Beginners/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/All_Guides/MT5_For_Beginners/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/All_Guides/MT5_For_Beginners/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/All_Guides/MT5_For_Beginners/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/All_Guides/MT5_For_Beginners/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/All_Guides/MT5_For_Beginners/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/All_Guides/MT5_For_Beginners/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/All_Guides/MT5_For_Beginners/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/All_Guides/MT5_For_Beginners/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/All_Guides/MT5_For_Beginners/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/All_Guides/MT5_For_Beginners/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/All_Guides/MT5_For_Beginners/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/All_Guides/MT5_For_Beginners/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/All_Guides/MT5_For_Beginners/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/All_Guides/MT5_For_Beginners/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/All_Guides/MT5_For_Beginners/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/All_Guides/MT5_For_Beginners/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/All_Guides/MT5_For_Beginners/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/All_Guides/MT5_For_Beginners/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/All_Guides/MT5_For_Beginners/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/All_Guides/MT5_For_Beginners/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/All_Guides/MT5_For_Beginners/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/All_Guides/MT5_For_Beginners/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/All_Guides/MT5_For_Beginners/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/All_Guides/MT5_For_Beginners/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/All_Guides/MT5_For_Beginners/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/All_Guides/MT5_For_Beginners/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Suche" placeholder="Suche" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Suche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Zurücksetzen" aria-label="Zurücksetzen" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Suche wird initialisiert
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="Zum Repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="Zum Repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Startseite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anleitungen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anleitungen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erste Schritte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dein erstes Projekt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projektübersicht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 für Einsteiger
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 für Einsteiger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhaltsverzeichnis">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhaltsverzeichnis
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-ist-metatrader-5-mt5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Was ist MetaTrader 5 (MT5)?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demo-vs-live-konto-sicher-starten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demo- vs. Live-Konto: Sicher starten
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Demo- vs. Live-Konto: Sicher starten">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#warum-mit-einem-demo-konto-beginnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warum mit einem Demo-Konto beginnen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#live-konto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live-Konto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schnellstart-ein-demo-konto-erstellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schnellstart: Ein Demo-Konto erstellen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schnellstart: Ein Demo-Konto erstellen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#am-schnellsten-ein-klick-auf-mrpcpro-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚡ Am schnellsten — ein Klick auf mrpc.pro ($1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kostenlos-eine-demo-im-mt5-terminal-erstellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🖥️ Kostenlos — eine Demo im MT5-Terminal erstellen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-1-das-mt5-terminal-herunterladen-und-installieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 1️⃣: Das MT5-Terminal herunterladen und installieren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-2-mt5-starten-und-das-navigator-fenster-finden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 2️⃣: MT5 starten und das Navigator-Fenster finden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-3-ein-neues-demo-konto-eroffnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 3️⃣: Ein neues Demo-Konto eröffnen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-4-den-metaquotes-demo-server-auswahlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 4️⃣: Den MetaQuotes-Demo-Server auswählen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-5-auswahl-des-kontotyps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 5️⃣: Auswahl des Kontotyps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-6-ihre-personlichen-daten-eingeben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 6️⃣: Ihre persönlichen Daten eingeben
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-7-ihre-konto-zugangsdaten-speichern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 7️⃣: Ihre Konto-Zugangsdaten speichern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-8-pymt5-mit-ihren-zugangsdaten-konfigurieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 8️⃣: PyMT5 mit Ihren Zugangsdaten konfigurieren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-9-die-mt5-verbindung-uberprufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 9️⃣: Die MT5-Verbindung überprüfen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-mit-dem-testen-von-pymt5-beginnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 🔟: Mit dem Testen von PyMT5 beginnen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grundlegende-handelskonzepte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 Grundlegende Handelskonzepte
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💡 Grundlegende Handelskonzepte">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#die-geld-begriffe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Die Geld-Begriffe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kaufen-und-verkaufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaufen und verkaufen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#einen-trade-absichern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Einen Trade absichern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orders-positionen-deals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders, Positionen, Deals
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#die-mt5-passworttypen-verstehen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Die MT5-Passworttypen verstehen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Die MT5-Passworttypen verstehen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#master-passwort-hauptpasswort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master-Passwort (Hauptpasswort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#investor-passwort-schreibgeschutztes-passwort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investor-Passwort (schreibgeschütztes Passwort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#einen-broker-auswahlen-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Einen Broker auswählen (optional)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Einen Broker auswählen (optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beliebte-mt5-broker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beliebte MT5-Broker:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worauf-sie-achten-sollten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worauf Sie achten sollten:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wie-geht-es-weiter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wie geht es weiter?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wie geht es weiter?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pymt5-einrichten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. PyMT5 einrichten
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-die-api-architektur-verstehen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Die API-Architektur verstehen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wichtige-erinnerungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wichtige Erinnerungen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wichtige Erinnerungen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sicherheit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ Sicherheit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#risikomanagement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Risikomanagement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧪 Testen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weiterbildung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Weiterbildung
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nutzliche-python-befehle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nützliche Python-Befehle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nützliche Python-Befehle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiele-ausfuhren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiele ausführen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#umgebung-prufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Umgebung prüfen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC-Streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rückgabecodes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM-Referenz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf-Inspektor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode-Sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK-Ökosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API-Referenz
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API-Referenz
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gesamtübersicht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhaltsverzeichnis">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhaltsverzeichnis
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-ist-metatrader-5-mt5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Was ist MetaTrader 5 (MT5)?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demo-vs-live-konto-sicher-starten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demo- vs. Live-Konto: Sicher starten
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Demo- vs. Live-Konto: Sicher starten">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#warum-mit-einem-demo-konto-beginnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warum mit einem Demo-Konto beginnen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#live-konto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live-Konto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schnellstart-ein-demo-konto-erstellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schnellstart: Ein Demo-Konto erstellen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schnellstart: Ein Demo-Konto erstellen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#am-schnellsten-ein-klick-auf-mrpcpro-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚡ Am schnellsten — ein Klick auf mrpc.pro ($1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kostenlos-eine-demo-im-mt5-terminal-erstellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🖥️ Kostenlos — eine Demo im MT5-Terminal erstellen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-1-das-mt5-terminal-herunterladen-und-installieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 1️⃣: Das MT5-Terminal herunterladen und installieren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-2-mt5-starten-und-das-navigator-fenster-finden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 2️⃣: MT5 starten und das Navigator-Fenster finden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-3-ein-neues-demo-konto-eroffnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 3️⃣: Ein neues Demo-Konto eröffnen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-4-den-metaquotes-demo-server-auswahlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 4️⃣: Den MetaQuotes-Demo-Server auswählen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-5-auswahl-des-kontotyps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 5️⃣: Auswahl des Kontotyps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-6-ihre-personlichen-daten-eingeben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 6️⃣: Ihre persönlichen Daten eingeben
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-7-ihre-konto-zugangsdaten-speichern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 7️⃣: Ihre Konto-Zugangsdaten speichern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-8-pymt5-mit-ihren-zugangsdaten-konfigurieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 8️⃣: PyMT5 mit Ihren Zugangsdaten konfigurieren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-9-die-mt5-verbindung-uberprufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 9️⃣: Die MT5-Verbindung überprüfen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schritt-mit-dem-testen-von-pymt5-beginnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schritt 🔟: Mit dem Testen von PyMT5 beginnen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grundlegende-handelskonzepte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 Grundlegende Handelskonzepte
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💡 Grundlegende Handelskonzepte">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#die-geld-begriffe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Die Geld-Begriffe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kaufen-und-verkaufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaufen und verkaufen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#einen-trade-absichern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Einen Trade absichern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orders-positionen-deals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders, Positionen, Deals
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#die-mt5-passworttypen-verstehen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Die MT5-Passworttypen verstehen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Die MT5-Passworttypen verstehen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#master-passwort-hauptpasswort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master-Passwort (Hauptpasswort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#investor-passwort-schreibgeschutztes-passwort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investor-Passwort (schreibgeschütztes Passwort)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#einen-broker-auswahlen-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Einen Broker auswählen (optional)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Einen Broker auswählen (optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beliebte-mt5-broker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beliebte MT5-Broker:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worauf-sie-achten-sollten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worauf Sie achten sollten:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wie-geht-es-weiter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wie geht es weiter?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wie geht es weiter?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pymt5-einrichten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. PyMT5 einrichten
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-die-api-architektur-verstehen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Die API-Architektur verstehen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wichtige-erinnerungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wichtige Erinnerungen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wichtige Erinnerungen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sicherheit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ Sicherheit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#risikomanagement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Risikomanagement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧪 Testen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weiterbildung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Weiterbildung
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nutzliche-python-befehle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nützliche Python-Befehle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nützliche Python-Befehle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiele-ausfuhren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiele ausführen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#umgebung-prufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Umgebung prüfen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5-fur-einsteiger-ihre-ersten-schritte-im-trading">MT5 für Einsteiger: Ihre ersten Schritte im Trading<a class="headerlink" href="#mt5-fur-einsteiger-ihre-ersten-schritte-im-trading" title="Permanent link">¶</a></h1>
+<p>Willkommen! Dieser Leitfaden richtet sich an absolute Anfänger, die noch nie mit MetaTrader 5 oder dem Trading gearbeitet haben. Wir führen Sie durch alles, was Sie wissen müssen, um loszulegen.</p>
+<hr />
+<h2 id="was-ist-metatrader-5-mt5">Was ist MetaTrader 5 (MT5)?<a class="headerlink" href="#was-ist-metatrader-5-mt5" title="Permanent link">¶</a></h2>
+<p><strong>MetaTrader 5</strong> ist eine leistungsstarke Handelsplattform, die von Millionen Tradern weltweit genutzt wird. Sie ermöglicht Ihnen:</p>
+<ul>
+<li>Mit Forex, Aktien, Rohstoffen und Kryptowährungen zu handeln</li>
+<li>Märkte mit Charts und Indikatoren zu analysieren</li>
+<li>Automatisierte Handelsstrategien auszuführen</li>
+<li>Ihre Positionen in Echtzeit zu überwachen</li>
+</ul>
+<p>Stellen Sie sich MT5 als Ihr „Cockpit" für den Zugang zu den Finanzmärkten vor. PyMT5 ermöglicht es Ihnen, dieses Cockpit programmatisch mit Python zu steuern.</p>
+<hr />
+<h2 id="demo-vs-live-konto-sicher-starten">Demo- vs. Live-Konto: Sicher starten<a class="headerlink" href="#demo-vs-live-konto-sicher-starten" title="Permanent link">¶</a></h2>
+<h3 id="warum-mit-einem-demo-konto-beginnen">Warum mit einem Demo-Konto beginnen?<a class="headerlink" href="#warum-mit-einem-demo-konto-beginnen" title="Permanent link">¶</a></h3>
+<p>Ein <strong>Demo-Konto</strong> ist ein risikofreies Übungskonto mit virtuellem Geld. Wir <strong>empfehlen dringend</strong>, aus mehreren Gründen mit dem Demo-Konto zu beginnen:</p>
+<ul>
+<li>✅ <strong>Kein Risiko</strong> - üben Sie mit virtuellen Mitteln (typischerweise $10.000 - $100.000)</li>
+<li>✅ <strong>Echte Marktbedingungen</strong> - Live-Preise und Marktverhalten</li>
+<li>✅ <strong>Die Plattform lernen</strong> - verstehen Sie, wie MT5 funktioniert, bevor Sie echtes Geld riskieren</li>
+<li>✅ <strong>Ihren Code testen</strong> - perfekt für die Entwicklung und das Testen Ihrer PyMT5-Anwendungen</li>
+</ul>
+<h3 id="live-konto">Live-Konto<a class="headerlink" href="#live-konto" title="Permanent link">¶</a></h3>
+<p>Ein <strong>Live-Konto</strong> verwendet Ihr echtes Geld. Wechseln Sie erst dann zum Live-Trading, wenn Sie:</p>
+<ul>
+<li>Verstehen, wie MT5 funktioniert</li>
+<li>Ihre Strategien gründlich auf dem Demo-Konto getestet haben</li>
+<li>Sich der damit verbundenen Risiken bewusst sind</li>
+</ul>
+<hr />
+<h2 id="schnellstart-ein-demo-konto-erstellen">Schnellstart: Ein Demo-Konto erstellen<a class="headerlink" href="#schnellstart-ein-demo-konto-erstellen" title="Permanent link">¶</a></h2>
+<p>Ein MT5-Demo-Konto bekommen Sie auf zwei Wegen — <strong>sofort für $1</strong> über den MetaRPC Explorer oder <strong>kostenlos</strong>, indem Sie eines im MT5-Terminal erstellen (der Schritt-für-Schritt-Weg unten).</p>
+<h3 id="am-schnellsten-ein-klick-auf-mrpcpro-1">⚡ Am schnellsten — ein Klick auf mrpc.pro ($1)<a class="headerlink" href="#am-schnellsten-ein-klick-auf-mrpcpro-1" title="Permanent link">¶</a></h3>
+<p>Der <strong><a href="https://mrpc.pro/explorer/mt5-client">MT5 Client API Explorer</a></strong> (eine Live-API-Spielwiese) erstellt sofort ein Demo-Konto — ohne Terminal-Installation:</p>
+<ol>
+<li>Öffnen Sie den <strong><a href="https://mrpc.pro/explorer/mt5-client">MT5 Client API Explorer</a></strong> (melden Sie sich zuerst an). Ihr <strong>API-Schlüssel</strong> wird oben bereits angezeigt (<em>Active</em> · <strong>Copy key</strong>).</li>
+<li>Der Demo-<strong>Server ist auf <code>MetaQuotes-Demo</code> festgelegt</strong>. Klicken Sie auf <strong>Open demo account ($1)</strong>. Der <strong>$1 wird Ihrem MetaRPC-Guthaben belastet</strong> (dem Konto, dem Ihr API-Schlüssel gehört) — <em>nicht</em> einem Broker.</li>
+<li>Die Demo wird <strong>sofort</strong> mit fertigem <strong>Login / Passwort / Server</strong> erstellt — Sie können sogar echte API-Aufrufe direkt auf dieser Seite ausführen (der Schlüssel wird automatisch angehängt).</li>
+</ol>
+<p>Kopieren Sie <strong>Login / Passwort / Server</strong> der Demo und gehen Sie direkt zu <a href="../GETTING_STARTED/">Erste Schritte</a>, um sich aus Python zu verbinden.</p>
+<h3 id="kostenlos-eine-demo-im-mt5-terminal-erstellen">🖥️ Kostenlos — eine Demo im MT5-Terminal erstellen<a class="headerlink" href="#kostenlos-eine-demo-im-mt5-terminal-erstellen" title="Permanent link">¶</a></h3>
+<p>Der kostenlose Weg: Erstellen Sie ein MetaQuotes-Demo-Konto direkt in der MT5-Terminal-Anwendung. Der Rest dieses Abschnitts führt Sie Schritt für Schritt hindurch.</p>
+<h3 id="schritt-1-das-mt5-terminal-herunterladen-und-installieren">Schritt 1️⃣: Das MT5-Terminal herunterladen und installieren<a class="headerlink" href="#schritt-1-das-mt5-terminal-herunterladen-und-installieren" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Besuchen Sie die offizielle MetaTrader-Website: <a href="https://www.metatrader5.com/en/download">https://www.metatrader5.com/en/download</a></p>
+</li>
+<li>
+<p>Laden Sie die Version für Ihr Betriebssystem herunter (Windows/Mac/Linux)</p>
+</li>
+<li>
+<p>Installieren Sie die Anwendung</p>
+</li>
+</ol>
+<hr />
+<h3 id="schritt-2-mt5-starten-und-das-navigator-fenster-finden">Schritt 2️⃣: MT5 starten und das Navigator-Fenster finden<a class="headerlink" href="#schritt-2-mt5-starten-und-das-navigator-fenster-finden" title="Permanent link">¶</a></h3>
+<p>Wenn Sie die MetaTrader-5-Anwendung öffnen, erscheint üblicherweise ein Popup-Fenster, das Ihnen anbietet:</p>
+<ul>
+<li>
+<p>Sich für die MQL-Community zu registrieren</p>
+</li>
+<li>
+<p>Ein neues Konto zu eröffnen oder sich in ein bestehendes einzuloggen</p>
+</li>
+</ul>
+<p>Falls dieses Popup nicht automatisch erscheint, müssen Sie das <strong>Navigator</strong>-Fenster finden.</p>
+<p><img alt="Position des Navigator-Fensters" src="../../../Guide_Images/1.%20NAV.png" /></p>
+<p><strong>Das Navigator-Fenster finden:</strong></p>
+<p>Das <strong>Navigator</strong>-Fenster befindet sich normalerweise auf der <strong>linken Seite</strong> des Bildschirms, unterhalb des <strong>Market Watch</strong>-Fensters.</p>
+<p><strong>Im Navigator-Fenster</strong> sehen Sie mehrere Abschnitte:</p>
+<ul>
+<li>Accounts</li>
+<li>Subscriptions</li>
+<li>Indicators</li>
+<li>Expert Advisors</li>
+<li>Und weitere</li>
+</ul>
+<hr />
+<h3 id="schritt-3-ein-neues-demo-konto-eroffnen">Schritt 3️⃣: Ein neues Demo-Konto eröffnen<a class="headerlink" href="#schritt-3-ein-neues-demo-konto-eroffnen" title="Permanent link">¶</a></h3>
+<ol>
+<li>Suchen Sie im <strong>Navigator</strong>-Fenster den Abschnitt <strong>Accounts</strong></li>
+<li><strong>Rechtsklicken</strong> Sie auf „Accounts"</li>
+<li>Wählen Sie <strong>„Open an account"</strong> aus dem Kontextmenü</li>
+</ol>
+<p>Dadurch öffnet sich das Suchfenster für Broker-Server.</p>
+<hr />
+<h3 id="schritt-4-den-metaquotes-demo-server-auswahlen">Schritt 4️⃣: Den MetaQuotes-Demo-Server auswählen<a class="headerlink" href="#schritt-4-den-metaquotes-demo-server-auswahlen" title="Permanent link">¶</a></h3>
+<p>Im Broker-Suchfenster sehen Sie eine Liste der verfügbaren MT5-Server.</p>
+<p><strong>Für Ihr erstes Demo-Konto verwenden wir die einfachste Option:</strong></p>
+<ul>
+<li>Suchen Sie <strong>„MetaQuotes-Demo"</strong> oder <strong>„MetaQuotes Ltd"</strong> in der Liste</li>
+<li>Dies ist der von den MetaTrader-Entwicklern bereitgestellte Standard-Demo-Server</li>
+<li>Falls Sie ihn nicht sofort sehen, nutzen Sie das Suchfeld oben</li>
+</ul>
+<p><strong>Wählen Sie den MetaQuotes-Server</strong> und klicken Sie auf <strong>Next</strong>.</p>
+<p><img alt="Auswahl des MetaQuotes-Servers" src="../../../Guide_Images/2.%20META.png" /></p>
+<hr />
+<h3 id="schritt-5-auswahl-des-kontotyps">Schritt 5️⃣: Auswahl des Kontotyps<a class="headerlink" href="#schritt-5-auswahl-des-kontotyps" title="Permanent link">¶</a></h3>
+<p>Auf dem nächsten Bildschirm haben Sie die Optionen:</p>
+<ul>
+<li><strong>Open a new demo account</strong> (obere Option)</li>
+<li>Sich in ein bestehendes Konto einloggen (Demo oder Live)</li>
+</ul>
+<p><strong>Wählen Sie „Open a new demo account"</strong> und klicken Sie auf <strong>Next</strong>.</p>
+<p><img alt="Neues Demo-Konto eröffnen" src="../../../Guide_Images/3.%20OPEN.png" /></p>
+<hr />
+<h3 id="schritt-6-ihre-personlichen-daten-eingeben">Schritt 6️⃣: Ihre persönlichen Daten eingeben<a class="headerlink" href="#schritt-6-ihre-personlichen-daten-eingeben" title="Permanent link">¶</a></h3>
+<p>Nun sehen Sie ein Formular, das Ihre Angaben abfragt:</p>
+<ul>
+<li><strong>Name</strong>: Ihr Vorname</li>
+<li><strong>Last Name</strong>: Ihr Nachname</li>
+<li><strong>Email</strong>: Ihre E-Mail-Adresse</li>
+<li><strong>Phone</strong>: Optional (für das Demo-Konto überspringbar)</li>
+<li><strong>Account Type</strong>: Wählen Sie Ihre bevorzugten Kontoeinstellungen</li>
+<li><strong>Deposit</strong>: Virtueller Betrag (z. B. $10.000)</li>
+<li><strong>Leverage</strong>: 1:100 ist ein guter Ausgangspunkt</li>
+<li><strong>Currency</strong>: USD, EUR usw.</li>
+</ul>
+<p><strong>Setzen Sie das Häkchen</strong>, um den Allgemeinen Geschäftsbedingungen zuzustimmen, und klicken Sie dann auf <strong>Next</strong>.</p>
+<p><img alt="Formular für persönliche Daten" src="../../../Guide_Images/4.%20creator.png" /></p>
+<hr />
+<h3 id="schritt-7-ihre-konto-zugangsdaten-speichern">Schritt 7️⃣: Ihre Konto-Zugangsdaten speichern<a class="headerlink" href="#schritt-7-ihre-konto-zugangsdaten-speichern" title="Permanent link">¶</a></h3>
+<p>MT5 erstellt nun Ihr Demo-Konto und zeigt Ihre Zugangsdaten an:</p>
+<p><strong>Angezeigte wichtige Zugangsdaten:</strong></p>
+<ul>
+<li><strong>Login</strong>: Ihre Kontonummer (z. B. 591129415)</li>
+<li><strong>Password</strong>: Ihr Master-Passwort für den Handel</li>
+<li><strong>Investor Password</strong>: schreibgeschütztes Passwort (zur Überwachung)</li>
+<li><strong>Server</strong>: Servername (z. B. „MetaQuotes-Demo")</li>
+</ul>
+<p><strong>⚠️ ÄUSSERST WICHTIG</strong>: <strong>Speichern Sie diese Zugangsdaten sofort!</strong> Sie benötigen sie für:</p>
+<ul>
+<li>Das erneute Einloggen in MT5</li>
+<li>Die Konfiguration von PyMT5 in <code>examples/0_common/settings.json</code></li>
+</ul>
+<p>Klicken Sie auf <strong>Finish</strong>, um die Kontoerstellung abzuschließen.</p>
+<p><img alt="Konto-Zugangsdaten" src="../../../Guide_Images/5.%20OKK.png" /></p>
+<hr />
+<h3 id="schritt-8-pymt5-mit-ihren-zugangsdaten-konfigurieren">Schritt 8️⃣: PyMT5 mit Ihren Zugangsdaten konfigurieren<a class="headerlink" href="#schritt-8-pymt5-mit-ihren-zugangsdaten-konfigurieren" title="Permanent link">¶</a></h3>
+<p>Da Sie nun ein MT5-Demo-Konto haben, müssen Sie PyMT5 so konfigurieren, dass es sich damit verbindet.</p>
+<ol>
+<li>Öffnen Sie Ihr PyMT5-Projekt</li>
+<li>Navigieren Sie zu <strong><code>examples/0_common/settings.json</code></strong></li>
+<li>Tragen Sie die gerade gespeicherten Zugangsdaten ein:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="mi">591129415</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"YourPasswordHere"</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mt5.mrpc.pro"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">443</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">"grpc_server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mt5.mrpc.pro:443"</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">"mt_cluster"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MetaQuotes-Demo"</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="nt">"test_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="nt">"test_volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nt">"api_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TRIAL"</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Wichtige Hinweise:</strong></p>
+<ul>
+<li><strong>user</strong>: Ersetzen Sie dies durch Ihre Login-Nummer</li>
+<li><strong>password</strong>: Ersetzen Sie dies durch Ihr Passwort</li>
+<li><strong>mt_cluster</strong>: Verwenden Sie den genauen Servernamen aus MT5 (z. B. „MetaQuotes-Demo")</li>
+<li><strong>host, port, grpc_server</strong>: Vom MetaRPC-Team bereitgestellt (unverändert lassen)</li>
+<li><strong>api_key</strong>: Ihr MetaRPC-Schlüssel; <code>"TRIAL"</code> funktioniert zum Ausprobieren (oder setzen Sie stattdessen <code>MRPC_API_KEY</code>)</li>
+</ul>
+<hr />
+<h3 id="schritt-9-die-mt5-verbindung-uberprufen">Schritt 9️⃣: Die MT5-Verbindung überprüfen<a class="headerlink" href="#schritt-9-die-mt5-verbindung-uberprufen" title="Permanent link">¶</a></h3>
+<p>Zurück im MT5-Terminal:</p>
+<ol>
+<li>MT5 sollte Sie automatisch in Ihr neues Demo-Konto einloggen</li>
+<li>Prüfen Sie die <strong>untere rechte Ecke</strong> des Terminalfensters - Sie sollten sehen:</li>
+<li><strong>Grüner Verbindungsindikator</strong> (bedeutet mit dem Server verbunden)</li>
+<li><strong>Ihren Kontostand</strong> (z. B. $10.000)</li>
+</ol>
+<p><strong>Sie sind jetzt bereit zum Testen!</strong></p>
+<hr />
+<h3 id="schritt-mit-dem-testen-von-pymt5-beginnen">Schritt 🔟: Mit dem Testen von PyMT5 beginnen<a class="headerlink" href="#schritt-mit-dem-testen-von-pymt5-beginnen" title="Permanent link">¶</a></h3>
+<p>Nachdem Ihr MT5-Demo-Konto erstellt und <code>settings.json</code> konfiguriert ist, können Sie Beispiele ausführen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># In den examples-Ordner navigieren</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>examples
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Ihr erstes Beispiel ausführen</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>python<span class="w"> </span>main.py<span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Oder interaktiv ausführen</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>python<span class="w"> </span>main.py
+</code></pre></div>
+<p>Wenn Handelsoperationen stattfinden, erhöht oder verringert sich der Kontostand Ihres Demo-Kontos entsprechend. <strong>Experimentieren Sie frei</strong> - es ist virtuelles Geld, also besteht kein Risiko!</p>
+<p>Alle von PyMT5 ausgeführten Trades erscheinen in Echtzeit in Ihrem MT5-Terminal.</p>
+<hr />
+<h2 id="grundlegende-handelskonzepte">💡 Grundlegende Handelskonzepte<a class="headerlink" href="#grundlegende-handelskonzepte" title="Permanent link">¶</a></h2>
+<p>Bevor Sie etwas automatisieren, sind dies die wenigen Ideen, die den Rest der Dokumentation verständlich machen.</p>
+<h3 id="die-geld-begriffe">Die Geld-Begriffe<a class="headerlink" href="#die-geld-begriffe" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>In einer Zeile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Balance (Saldo)</strong></td>
+<td>Ihr abgerechnetes Geld (offene Trades nicht mitgezählt).</td>
+</tr>
+<tr>
+<td><strong>Equity (Eigenkapital)</strong></td>
+<td>Der Saldo <strong>plus</strong> Gewinn/Verlust der gerade offenen Trades.</td>
+</tr>
+<tr>
+<td><strong>Margin (Marge)</strong></td>
+<td>Geld, das während eines offenen Trades „reserviert" ist.</td>
+</tr>
+<tr>
+<td><strong>Free margin (Freie Marge)</strong></td>
+<td>Was zum Eröffnen neuer Trades übrig bleibt.</td>
+</tr>
+</tbody>
+</table>
+<p>Wenn Sie einen Trade eröffnen, bewegt sich das Eigenkapital Tick für Tick. Wenn Sie ihn schließen, fließt das Ergebnis in den Saldo ein. In PyMT5 sind das <code>sugar.get_balance()</code>, <code>sugar.get_equity()</code>, <code>sugar.get_margin()</code> und <code>sugar.get_free_margin()</code>.</p>
+<h3 id="kaufen-und-verkaufen">Kaufen und verkaufen<a class="headerlink" href="#kaufen-und-verkaufen" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Buy</strong> (long gehen) — Sie profitieren, wenn der Kurs <strong>steigt</strong>.</li>
+<li><strong>Sell</strong> (short gehen) — Sie profitieren, wenn der Kurs <strong>fällt</strong>.</li>
+</ul>
+<p>Sie handeln in <strong>Lots</strong> (Volumen). <code>0.01</code> ist ein Mikro-Lot — die kleinste übliche Größe, ideal zum Lernen.</p>
+<p>Zwei Wege einzusteigen:</p>
+<ul>
+<li><strong>Market-Order</strong> — wird <strong>jetzt</strong> zum aktuellen Kurs ausgeführt (<code>sugar.buy_market</code> / <code>sugar.sell_market</code>).</li>
+<li><strong>Pending-Order</strong> — wartet auf einen Kurs. Ein <strong>LIMIT</strong> wartet auf einen besseren Kurs; ein <strong>STOP</strong> wartet auf einen Ausbruch (<code>sugar.buy_limit</code> / <code>sugar.sell_stop</code>, …).</li>
+</ul>
+<h3 id="einen-trade-absichern">Einen Trade absichern<a class="headerlink" href="#einen-trade-absichern" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Stop-Loss (SL)</strong> — schließt automatisch, wenn der Kurs so weit gegen Sie läuft. Begrenzt den Verlust.</li>
+<li><strong>Take-Profit (TP)</strong> — schließt automatisch, sobald Ihr Ziel erreicht ist.</li>
+</ul>
+<p>Setzen Sie sie als Kurse, oder lassen Sie das SDK sie aus <strong>Pip</strong>-Abständen berechnen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 20-Pip-Stop, 40-Pip-Ziel, Größe automatisch bestimmt (1 % des Guthabens riskieren)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">lots</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_position_size</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">risk_percent</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_pips</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">lots</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="orders-positionen-deals">Orders, Positionen, Deals<a class="headerlink" href="#orders-positionen-deals" title="Permanent link">¶</a></h3>
+<p>Das verwirrt Einsteiger, also merken Sie sich:</p>
+<ul>
+<li>Eine <strong>Order</strong> ist die <em>Anweisung</em>.</li>
+<li>Eine <strong>Position</strong> ist der resultierende <em>offene Trade</em>.</li>
+<li>Ein <strong>Deal</strong> ist jede <em>Ausführung</em> (Fill), die eine Position aufbaut.</li>
+</ul>
+<p>In MT5 sind das <strong>getrennte</strong> Dinge (anders als in MT4). Ein ausgeführter Market-BUY gibt Ihnen eine <strong>Position</strong>, gekennzeichnet durch ein <strong>Ticket</strong> — die Zahl, die <code>buy_market()</code> zurückgibt und die <code>close_position(ticket)</code> entgegennimmt.</p>
+<hr />
+<h2 id="die-mt5-passworttypen-verstehen">🧩 Die MT5-Passworttypen verstehen<a class="headerlink" href="#die-mt5-passworttypen-verstehen" title="Permanent link">¶</a></h2>
+<p>MT5 verwendet aus Sicherheits- und Flexibilitätsgründen <strong>zwei Arten von Passwörtern</strong>:</p>
+<h3 id="master-passwort-hauptpasswort">Master-Passwort (Hauptpasswort)<a class="headerlink" href="#master-passwort-hauptpasswort" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Voller Zugriff</strong> auf Ihr Handelskonto</li>
+<li>Kann Trades öffnen/schließen, Mittel ein-/auszahlen, Einstellungen ändern</li>
+<li><strong>Dies ist das Passwort, das Sie erstellt haben</strong> bei der Kontoregistrierung</li>
+<li>Verwenden Sie dieses Passwort für:</li>
+<li>Den Handel (einschließlich PyMT5-Anwendungen)</li>
+<li>Das Ändern von Kontoeinstellungen</li>
+<li>Das Auszahlen von Mitteln (Live-Konten)</li>
+</ul>
+<h3 id="investor-passwort-schreibgeschutztes-passwort">Investor-Passwort (schreibgeschütztes Passwort)<a class="headerlink" href="#investor-passwort-schreibgeschutztes-passwort" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Nur-Lese-Zugriff</strong> auf Ihr Konto</li>
+<li>Kann Trades, Kontostand, Verlauf sehen - <strong>aber nicht handeln</strong></li>
+<li>Nützlich für:</li>
+<li>Das Teilen Ihrer Handelsergebnisse mit anderen (Investoren, Freunden)</li>
+<li>Die Überwachung Ihres Kontos ohne Risiko</li>
+<li>Audit- und Analysewerkzeuge</li>
+</ul>
+<p><strong>So erhalten Sie Ihr Investor-Passwort:</strong></p>
+<ol>
+<li>Gehen Sie in MT5 zu <strong>Tools → Options</strong></li>
+<li>Wählen Sie die Registerkarte <strong>Server</strong></li>
+<li>Klicken Sie auf <strong>Change</strong> neben „Investor Password"</li>
+<li>Legen Sie ein neues Investor-Passwort fest</li>
+</ol>
+<hr />
+<h2 id="einen-broker-auswahlen-optional">Einen Broker auswählen (optional)<a class="headerlink" href="#einen-broker-auswahlen-optional" title="Permanent link">¶</a></h2>
+<p>Zum Üben können Sie zwar den MetaQuotes-Demo-Server verwenden, aber Sie möchten möglicherweise einen bestimmten Broker auswählen für:</p>
+<ul>
+<li>Späteres Live-Trading</li>
+<li>Bessere Demo-Bedingungen (Spreads, Instrumente)</li>
+<li>Spezifische regionale Unterstützung</li>
+</ul>
+<h3 id="beliebte-mt5-broker">Beliebte MT5-Broker:<a class="headerlink" href="#beliebte-mt5-broker" title="Permanent link">¶</a></h3>
+<p><strong>Hinweis</strong>: Dies ist keine Finanzberatung. Recherchieren Sie immer selbst, bevor Sie einen Broker auswählen.</p>
+<ul>
+<li><strong>IC Markets</strong> - Beliebt für Forex und niedrige Spreads</li>
+<li><strong>Pepperstone</strong> - Gut reguliert, einsteigerfreundlich</li>
+<li><strong>OANDA</strong> - Guter Ruf, akzeptiert US-Kunden</li>
+<li><strong>XM</strong> - Einfache Kontoeröffnung, viele Kontotypen</li>
+<li><strong>RoboForex</strong> - Gut für automatisierten Handel</li>
+<li><strong>FxPro</strong> - Hervorragende Demo-Handelsbedingungen (in den PyMT5-Beispielen verwendet)</li>
+</ul>
+<h3 id="worauf-sie-achten-sollten">Worauf Sie achten sollten:<a class="headerlink" href="#worauf-sie-achten-sollten" title="Permanent link">¶</a></h3>
+<ul>
+<li>
+<p>✅ <strong>Regulierung</strong> - Prüfen Sie, ob durch FCA, ASIC, CySEC usw. reguliert.</p>
+</li>
+<li>
+<p>✅ <strong>MT5-Unterstützung</strong> - Stellen Sie sicher, dass MT5 angeboten wird (nicht nur MT4).</p>
+</li>
+<li>
+<p>✅ <strong>Demo-Konto</strong> - Kostenloses Demo ohne Ablaufdatum (obwohl Demo-Konten in der Regel 30 Tage halten und dann inaktiv werden).</p>
+</li>
+<li>
+<p>✅ <strong>Gute Spreads</strong> - Niedrigere Spreads = niedrigere Handelskosten.</p>
+</li>
+<li>
+<p>✅ <strong>Kundensupport</strong> - Reaktionsschneller Support in Ihrer Sprache.</p>
+</li>
+</ul>
+<hr />
+<h2 id="wie-geht-es-weiter">Wie geht es weiter?<a class="headerlink" href="#wie-geht-es-weiter" title="Permanent link">¶</a></h2>
+<p>Da Sie nun ein Demo-Konto haben und die Grundlagen verstehen, sind Sie bereit für:</p>
+<h3 id="1-pymt5-einrichten">1. PyMT5 einrichten<a class="headerlink" href="#1-pymt5-einrichten" title="Permanent link">¶</a></h3>
+<p>Folgen Sie unserem Haupt-Einstiegsleitfaden, um PyMT5 mit Ihrem MT5-Konto zu verbinden:</p>
+<p>👉 <strong><a href="../GETTING_STARTED/">Erste Schritte mit PyMT5</a></strong></p>
+<h3 id="2-die-api-architektur-verstehen">2. Die API-Architektur verstehen<a class="headerlink" href="#2-die-api-architektur-verstehen" title="Permanent link">¶</a></h3>
+<p>PyMT5 ist in <strong>drei Ebenen</strong> aufgebaut, von Low-Level bis High-Level. Sie können je nach Bedarf wählen, wo Sie beginnen:</p>
+<h4 id="ebene-1-mt5account-low-level-grpc-fundament">Ebene 1: MT5Account (Low-Level-gRPC-Fundament)<a class="headerlink" href="#ebene-1-mt5account-low-level-grpc-fundament" title="Permanent link">¶</a></h4>
+<p>👉 <strong><a href="../../MT5Account/MT5Account.Master.Overview/">MT5Account-Übersicht</a></strong></p>
+<ul>
+<li><strong>Direkte gRPC-Aufrufe</strong> an das MT5-Terminal</li>
+<li><strong>Fundament von allem</strong> - alle anderen Ebenen nutzen es intern</li>
+<li>Maximale Kontrolle und Flexibilität</li>
+<li>Am besten für: Fortgeschrittene Anwender, die feingranulare Kontrolle benötigen</li>
+</ul>
+<h4 id="ebene-2-mt5service-komfortable-wrapper">Ebene 2: MT5Service (komfortable Wrapper)<a class="headerlink" href="#ebene-2-mt5service-komfortable-wrapper" title="Permanent link">¶</a></h4>
+<p>👉 <strong><a href="../../MT5Service/MT5Service.Overview/">MT5Service-Übersicht</a></strong></p>
+<ul>
+<li><strong>Wrapper-Methoden</strong> über den gRPC-Aufrufen von MT5Account</li>
+<li>Vereinfachte Fehlerbehandlung und Antwort-Parsing</li>
+<li>Einfacher zu handhaben als rohes gRPC</li>
+<li>Am besten für: Die meisten gängigen Handelsszenarien</li>
+</ul>
+<h4 id="ebene-3-mt5sugar-high-level-helfer">Ebene 3: MT5Sugar (High-Level-Helfer)<a class="headerlink" href="#ebene-3-mt5sugar-high-level-helfer" title="Permanent link">¶</a></h4>
+<p>👉 <strong><a href="../../MT5Sugar/MT5Sugar.Master.Overview/">MT5Sugar-API-Übersicht</a></strong></p>
+<ul>
+<li><strong>Syntaktischer Zucker</strong> und Komfortmethoden</li>
+<li>Verkettbare Operationen, sinnvolle Standardwerte</li>
+<li>Am intuitivsten und einsteigerfreundlichsten</li>
+<li>Am besten für: Schnelles Prototyping und einfache Strategien</li>
+</ul>
+<hr />
+<h2 id="wichtige-erinnerungen">Wichtige Erinnerungen<a class="headerlink" href="#wichtige-erinnerungen" title="Permanent link">¶</a></h2>
+<h3 id="sicherheit">🛡️ Sicherheit<a class="headerlink" href="#sicherheit" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Geben Sie Ihr Master-Passwort niemals</strong> an jemanden weiter</li>
+<li>Verwenden Sie das Investor-Passwort für Überwachungs-/Analysewerkzeuge</li>
+<li>Bewahren Sie Ihre Zugangsdaten sicher auf (verwenden Sie Passwortmanager)</li>
+</ul>
+<h3 id="risikomanagement">📊 Risikomanagement<a class="headerlink" href="#risikomanagement" title="Permanent link">¶</a></h3>
+<ul>
+<li>Demo-Konten sind <strong>risikofrei</strong>, aber entwickeln Sie gute Gewohnheiten:</li>
+<li>Verwenden Sie immer einen Stop Loss</li>
+<li>Riskieren Sie nicht mehr als 1-2% pro Trade</li>
+<li>Verstehen Sie die Berechnungen zur Positionsgröße</li>
+</ul>
+<h3 id="testen">🧪 Testen<a class="headerlink" href="#testen" title="Permanent link">¶</a></h3>
+<ul>
+<li>Testen Sie Ihren gesamten PyMT5-Code <strong>zuerst auf dem Demo-Konto</strong></li>
+<li>Überprüfen Sie Strategien über Wochen/Monate, nicht Tage</li>
+<li>Paper-Trading (Demo) garantiert keine Live-Ergebnisse</li>
+</ul>
+<h3 id="weiterbildung">📚 Weiterbildung<a class="headerlink" href="#weiterbildung" title="Permanent link">¶</a></h3>
+<ul>
+<li>Trading hat eine steile Lernkurve</li>
+<li>Konzentrieren Sie sich aufs Lernen, nicht aufs Verdienen</li>
+<li>Ziehen Sie Kurse, Bücher und Communities in Betracht</li>
+</ul>
+<hr />
+<h2 id="nutzliche-python-befehle">Nützliche Python-Befehle<a class="headerlink" href="#nutzliche-python-befehle" title="Permanent link">¶</a></h2>
+<h3 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># PyMT5-Paket mit allen Abhängigkeiten installieren</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pip<span class="w"> </span>install<span class="w"> </span>MetaRpcMT5
+</code></pre></div>
+<h3 id="beispiele-ausfuhren">Beispiele ausführen<a class="headerlink" href="#beispiele-ausfuhren" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Zuerst in den examples-Ordner navigieren</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">cd</span><span class="w"> </span>examples
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Option 1: Bestimmtes Beispiel nach Nummer ausführen</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>python<span class="w"> </span>main.py<span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Option 2: Interaktives Menü</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>python<span class="w"> </span>main.py
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># Option 3: Beispieldatei direkt ausführen</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>python<span class="w"> </span>1_lowlevel/01_general_operations.py
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>python<span class="w"> </span>3_sugar/06_sugar_basics.py
+</code></pre></div>
+<h3 id="umgebung-prufen">Umgebung prüfen<a class="headerlink" href="#umgebung-prufen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Python-Version überprüfen (erfordert 3.8+)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>--version
+</code></pre></div>
+<hr />
+<p><strong>Bereit, mit dem Programmieren zu beginnen?</strong> Gehen Sie zu <a href="../GETTING_STARTED/">Erste Schritte</a>, um PyMT5 mit Ihrem MT5-Konto zu verbinden!</p>
+<p><strong>Viel Erfolg auf Ihrer Trading-Reise! 🚀</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Zurück zum Seitenanfang
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Fußzeile" >
+        
+          
+          <a href="../GLOSSARY/" class="md-footer__link md-footer__link--prev" aria-label="Zurück: Glossar">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Zurück
+              </span>
+              <div class="md-ellipsis">
+                Glossar
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../GRPC_STREAM_MANAGEMENT/" class="md-footer__link md-footer__link--next" aria-label="Weiter: gRPC-Streaming">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Weiter
+              </span>
+              <div class="md-ellipsis">
+                gRPC-Streaming
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

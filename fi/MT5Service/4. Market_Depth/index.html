@@ -1,0 +1,2815 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/fi/MT5Service/4.%20Market_Depth/">
+      
+      
+        <link rel="prev" href="../3.%20Positions_Orders/">
+      
+      
+        <link rel="next" href="../5.%20Trading_Operations/">
+      
+      
+        
+          <link rel="alternate" href="../../../MT5Service/4.%20Market_Depth/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/MT5Service/4.%20Market_Depth/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/MT5Service/4.%20Market_Depth/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/MT5Service/4.%20Market_Depth/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/MT5Service/4.%20Market_Depth/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/MT5Service/4.%20Market_Depth/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/MT5Service/4.%20Market_Depth/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/MT5Service/4.%20Market_Depth/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/MT5Service/4.%20Market_Depth/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/MT5Service/4.%20Market_Depth/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/MT5Service/4.%20Market_Depth/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/MT5Service/4.%20Market_Depth/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/MT5Service/4.%20Market_Depth/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/MT5Service/4.%20Market_Depth/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/MT5Service/4.%20Market_Depth/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/MT5Service/4.%20Market_Depth/" hreflang="pl">
+        
+          <link rel="alternate" href="./" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/MT5Service/4.%20Market_Depth/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/MT5Service/4.%20Market_Depth/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/MT5Service/4.%20Market_Depth/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/MT5Service/4.%20Market_Depth/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/MT5Service/4.%20Market_Depth/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/MT5Service/4.%20Market_Depth/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/MT5Service/4.%20Market_Depth/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/MT5Service/4.%20Market_Depth/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/MT5Service/4.%20Market_Depth/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/MT5Service/4.%20Market_Depth/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/MT5Service/4.%20Market_Depth/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/MT5Service/4.%20Market_Depth/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/MT5Service/4.%20Market_Depth/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/MT5Service/4.%20Market_Depth/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/MT5Service/4.%20Market_Depth/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/MT5Service/4.%20Market_Depth/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/MT5Service/4.%20Market_Depth/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/MT5Service/4.%20Market_Depth/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/MT5Service/4.%20Market_Depth/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/MT5Service/4.%20Market_Depth/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/MT5Service/4.%20Market_Depth/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/MT5Service/4.%20Market_Depth/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5Service - Markkinasyvyyden metodit (keskitason API) - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5service-markkinasyvyyden-metodit-keskitason-api" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5Service - Markkinasyvyyden metodit (keskitason API)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="Valitse kieli">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">FI</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../MT5Service/4.%20Market_Depth/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/MT5Service/4.%20Market_Depth/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/MT5Service/4.%20Market_Depth/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/MT5Service/4.%20Market_Depth/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/MT5Service/4.%20Market_Depth/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/MT5Service/4.%20Market_Depth/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/MT5Service/4.%20Market_Depth/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/MT5Service/4.%20Market_Depth/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/MT5Service/4.%20Market_Depth/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/MT5Service/4.%20Market_Depth/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/MT5Service/4.%20Market_Depth/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/MT5Service/4.%20Market_Depth/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/MT5Service/4.%20Market_Depth/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/MT5Service/4.%20Market_Depth/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/MT5Service/4.%20Market_Depth/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/MT5Service/4.%20Market_Depth/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="fi"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/MT5Service/4.%20Market_Depth/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/MT5Service/4.%20Market_Depth/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/MT5Service/4.%20Market_Depth/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/MT5Service/4.%20Market_Depth/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/MT5Service/4.%20Market_Depth/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/MT5Service/4.%20Market_Depth/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/MT5Service/4.%20Market_Depth/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/MT5Service/4.%20Market_Depth/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/MT5Service/4.%20Market_Depth/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/MT5Service/4.%20Market_Depth/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/MT5Service/4.%20Market_Depth/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/MT5Service/4.%20Market_Depth/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/MT5Service/4.%20Market_Depth/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/MT5Service/4.%20Market_Depth/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/MT5Service/4.%20Market_Depth/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/MT5Service/4.%20Market_Depth/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/MT5Service/4.%20Market_Depth/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/MT5Service/4.%20Market_Depth/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/MT5Service/4.%20Market_Depth/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/MT5Service/4.%20Market_Depth/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/MT5Service/4.%20Market_Depth/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/MT5Service/4.%20Market_Depth/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Etusivu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oppaat
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Oppaat
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aloittaminen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ensimmäinen projektisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projektikartta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sanasto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 aloittelijoille
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC-suoratoisto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paluukoodit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM-viite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf-tarkastin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode-hiekkalaatikko
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK-ekosysteemi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API-viite
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API-viite
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategiat
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategiat
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yleiskatsaus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tarkeaa-lue-tama-ensin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Tärkeää: lue tämä ensin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ Tärkeää: lue tämä ensin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kolmen-metodin-ymmartaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kolmen metodin ymmärtäminen:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mita-tama-tarkoittaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitä tämä tarkoittaa:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#miksi-nama-metodit-ovat-olemassa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miksi nämä metodit ovat olemassa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Miksi nämä metodit ovat olemassa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#todellinen-arvo-protobufin-purku-muunnos-dataluokiksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Todellinen arvo: protobufin purku + muunnos dataluokiksi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kaikki-3-metodia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaikki 3 metodia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keskeiset-kasitteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keskeiset käsitteet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keskeiset käsitteet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mita-markkinasyvyys-dom-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitä markkinasyvyys (DOM) on?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miten-se-toimii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miten se toimii:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarkeita-huomautuksia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tärkeitä huomautuksia:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dataluokka-dto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ➕ Dataluokka (DTO)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="➕ Dataluokka (DTO)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bookinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BookInfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metodien-signatuurit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metodien signatuurit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metodien signatuurit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-subscribe_market_depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) subscribe_market_depth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-unsubscribe_market_depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) unsubscribe_market_depth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-get_market_depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) get_market_depth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kayttoesimerkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 Käyttöesimerkit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 Käyttöesimerkit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esimerkki-1-perus-dom-tilaus-ja-datan-haku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimerkki 1: Perus-DOM-tilaus ja datan haku
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esimerkki-2-parhaan-bidin-ja-askin-hakeminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimerkki 2: Parhaan Bidin ja Askin hakeminen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esimerkki-3-kummankin-puolen-kokonaisvolyymin-laskeminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimerkki 3: Kummankin puolen kokonaisvolyymin laskeminen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esimerkki-4-dom-taulukon-nayttaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimerkki 4: DOM-taulukon näyttäminen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esimerkki-5-dom-muutosten-valvonta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimerkki 5: DOM-muutosten valvonta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esimerkki-6-useiden-symbolien-dom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimerkki 6: Useiden symbolien DOM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esimerkki-7-suurten-toimeksiantojen-etsiminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimerkki 7: Suurten toimeksiantojen etsiminen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#milloin-kayttaa-kutakin-metodia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milloin käyttää kutakin metodia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milloin käyttää kutakin metodia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kayta-subscribe_market_depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Käytä subscribe_market_depth()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kayta-get_market_depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Käytä get_market_depth()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kayta-unsubscribe_market_depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Käytä unsubscribe_market_depth()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suositukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suositukset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yleiset-sudenkuopat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yleiset sudenkuopat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiheeseen-liittyvat-osiot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Aiheeseen liittyvät osiot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yhteenveto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Yhteenveto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#todellisen-arvon-arviointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Todellisen arvon arviointi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5service-markkinasyvyyden-metodit-keskitason-api">MT5Service - Markkinasyvyyden metodit (keskitason API)<a class="headerlink" href="#mt5service-markkinasyvyyden-metodit-keskitason-api" title="Permanent link">¶</a></h1>
+<h2 id="tarkeaa-lue-tama-ensin">⚠️ Tärkeää: lue tämä ensin<a class="headerlink" href="#tarkeaa-lue-tama-ensin" title="Permanent link">¶</a></h2>
+<p><strong>MT5Service on arkkitehtoninen kerros</strong> korkean tason (Sugar) ja matalan tason (Account) API:en välissä.</p>
+<h3 id="kolmen-metodin-ymmartaminen">Kolmen metodin ymmärtäminen:<a class="headerlink" href="#kolmen-metodin-ymmartaminen" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Direct Use Value</th>
+<th>Architectural Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_market_depth()</code></td>
+<td>✅ <strong>KORKEA</strong> - Muuntaa protobuf repeated → List[BookInfo]-dataluokaksi</td>
+<td>✅ Sugarin käyttämä</td>
+</tr>
+<tr>
+<td><code>subscribe_market_depth()</code></td>
+<td>✅ <strong>KESKITASO</strong> - Purkaa <code>data.opened_successfully</code> protobufista</td>
+<td>✅ Sugarin käyttämä</td>
+</tr>
+<tr>
+<td><code>unsubscribe_market_depth()</code></td>
+<td>✅ <strong>KESKITASO</strong> - Purkaa <code>data.closed_successfully</code> protobufista</td>
+<td>✅ Sugarin käyttämä</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mita-tama-tarkoittaa">Mitä tämä tarkoittaa:<a class="headerlink" href="#mita-tama-tarkoittaa" title="Permanent link">¶</a></h3>
+<p><strong>Arkkitehtuuri (3 kerrosta):</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>MT5Sugar (HIGH)     →  service.get_market_depth()      ← Sugar uses Service methods
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>MT5Service (MID)    →  account.market_book_get()       ← Service purkaa protobufin + luo dataluokat
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>MT5Account (LOW)    →  gRPC call → protobuf Data objects
+</code></pre></div></p>
+<p><strong>Keskeinen ero Account-metodeihin:</strong></p>
+<ul>
+<li>✅ <strong>KAIKILLA 3 metodilla on arvoa</strong> - MT5Account palauttaa protobuf Data -objekteja, jotka on purettava</li>
+<li>✅ <strong>Protobufin purku</strong> - Service muuntaa <code>data.mql_book_infos</code> repeated -kentän Python-listaksi</li>
+<li>✅ <strong>Dataluokkien luonti</strong> - <code>BookInfo</code>-dataluokka protobuf <code>MrpcMqlBookInfo</code> -viestien sijaan</li>
+<li>✅ <strong>Siistimpi API</strong> - Suorat bool/list-palautukset manuaalisen Data-rakenteen poiminnan sijaan</li>
+</ul>
+<p><strong>MT5Servicen suoraan käyttöön:</strong></p>
+<ul>
+<li>✅ <strong>Käytä kaikkia 3 metodia</strong> - ne kaikki tuovat arvoa protobufin purun kautta</li>
+<li>✅ <strong>Korkea arvo</strong>: <code>get_market_depth()</code> - muuntaa protobuf repeated -kentän siistiksi List[BookInfo]:ksi</li>
+<li>✅ <strong>Keskitason arvo</strong>: tilausmetodit - purkavat bool-arvon Data-rakenteesta</li>
+</ul>
+<p><strong>MT5Sugar-käyttäjille:</strong></p>
+<ul>
+<li>✅ Kaikki metodit toimivat täydellisesti - kerros palvelee arkkitehtonista tarkoitustaan</li>
+</ul>
+<hr />
+<p><strong>API-kerros:</strong> <strong>KESKITASO</strong> - wrapperit MT5Accountin päällä Pythonin natiivityypeillä</p>
+<p><strong>Toteutus:</strong></p>
+<p>Nämä metodit on toteutettu tiedostossa <code>src/pymt5/mt5_service.py</code>, joka käärii matalan tason API:n <code>package/MetaRpcMT5/helpers/mt5_account.py</code> ja muuntaa tilauskirjan merkinnät dataluokiksi.</p>
+<p><strong>Esimerkkitiedostot:</strong></p>
+<ul>
+<li><code>examples/2_service/04_service_demo.py</code> - kattava demo kaikista MT5Service-metodeista mukaan lukien markkinasyvyys (VAIHE 4)</li>
+</ul>
+<hr />
+<h2 id="miksi-nama-metodit-ovat-olemassa">Miksi nämä metodit ovat olemassa<a class="headerlink" href="#miksi-nama-metodit-ovat-olemassa" title="Permanent link">¶</a></h2>
+<h3 id="todellinen-arvo-protobufin-purku-muunnos-dataluokiksi">Todellinen arvo: protobufin purku + muunnos dataluokiksi<a class="headerlink" href="#todellinen-arvo-protobufin-purku-muunnos-dataluokiksi" title="Permanent link">¶</a></h3>
+<p><strong>KAIKKI 3 metodia tuovat todellista arvoa</strong>, koska MT5Account palauttaa protobuf Data -objekteja, jotka vaativat manuaalisen purun:</p>
+<p><strong>Ongelma MT5Accountin kanssa</strong> (matala taso):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># MT5Account palauttaa protobuf Data -objekteja - vaativat manuaalisen purun</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Tilaus</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">add_data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">market_book_add</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">success</span> <span class="o">=</span> <span class="n">add_data</span><span class="o">.</span><span class="n">opened_successfully</span>  <span class="c1"># ← Manuaalinen poiminta protobuf-wrapperista</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Hae DOM</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">dom_data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">market_book_get</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">books</span> <span class="o">=</span> <span class="n">dom_data</span><span class="o">.</span><span class="n">mql_book_infos</span>  <span class="c1"># ← Protobuf repeated -kenttä (ei Python-lista!)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">for</span> <span class="n">book</span> <span class="ow">in</span> <span class="n">books</span><span class="p">:</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="c1"># book on protobuf MrpcMqlBookInfo, ei siisti dataluokka</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">price</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># Peru tilaus</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">release_data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">market_book_release</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">success</span> <span class="o">=</span> <span class="n">release_data</span><span class="o">.</span><span class="n">closed_successfully</span>  <span class="c1"># ← Taas manuaalinen poiminta</span>
+</code></pre></div>
+<p><strong>Ratkaisu MT5Servicellä</strong> (keskitaso):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Service purkaa protobufin automaattisesti - siistit Python-tyypit</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># Tilaus</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">success</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>  <span class="c1"># ← Jo bool, ei Data!</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Hae DOM - palauttaa List[BookInfo]-dataluokan</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>  <span class="c1"># ← Python-lista, ei protobuf repeated!</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">for</span> <span class="n">book</span> <span class="ow">in</span> <span class="n">books</span><span class="p">:</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="c1"># Siisti dataluokka tyyppivihjeillä</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">price</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">volume_real</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># Peru tilaus</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">success</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>  <span class="c1"># ← Jo bool!</span>
+</code></pre></div>
+<p><strong>Mitä MT5Service tarjoaa:</strong></p>
+<ol>
+<li>
+<p><strong>Protobufin purku</strong> (kaikki 3 metodia):</p>
+</li>
+<li>
+<p>MT5Account: <code>return res.data</code> (protobuf Data -objektit)</p>
+</li>
+<li>
+<p>MT5Service: <code>return data.opened_successfully</code> / <code>data.closed_successfully</code> tai <code>List[BookInfo]</code> (Pythonin natiivityypit)</p>
+</li>
+<li>
+<p><strong>Muunnos dataluokaksi</strong> (1 metodi):</p>
+</li>
+<li>
+<p><code>get_market_depth()</code>: Muuntaa protobuf repeated <code>MrpcMqlBookInfo</code> → siistiksi <code>List[BookInfo]</code>-dataluokaksi</p>
+</li>
+<li>
+<p><strong>Siistimpi API</strong>:</p>
+</li>
+<li>
+<p>Ei tarvetta poimia <code>.success</code> manuaalisesti Data-wrappereista</p>
+</li>
+<li>Ei tarvetta työskennellä protobuf repeated -kenttien kanssa</li>
+<li>Tyyppivihjeet IDE:n automaattitäydennykseen</li>
+</ol>
+<p><strong>Arkkitehtoninen tarkoitus:</strong></p>
+<ul>
+<li>✅ <strong>MT5Sugar</strong> käyttää näitä metodeja kerrosarkkitehtuurin ylläpitämiseen (Sugar → Service → Account)</li>
+<li>✅ <strong>Suorat käyttäjät</strong> hyötyvät myös - kaikki metodit tuovat arvoa purun ja muunnoksen kautta</li>
+</ul>
+<hr />
+<h2 id="kaikki-3-metodia">Kaikki 3 metodia<a class="headerlink" href="#kaikki-3-metodia" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>subscribe_market_depth()</code></strong></td>
+<td><code>bool</code></td>
+<td>Tilaa symbolin DOM-päivitykset</td>
+</tr>
+<tr>
+<td><strong><code>unsubscribe_market_depth()</code></strong></td>
+<td><code>bool</code></td>
+<td>Peru DOM-päivitysten tilaus</td>
+</tr>
+<tr>
+<td><strong><code>get_market_depth()</code></strong></td>
+<td><code>List[BookInfo]</code></td>
+<td>Hae nykyinen DOM-tilannekuva (tilauskirja)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="keskeiset-kasitteet">Keskeiset käsitteet<a class="headerlink" href="#keskeiset-kasitteet" title="Permanent link">¶</a></h2>
+<h3 id="mita-markkinasyvyys-dom-on">Mitä markkinasyvyys (DOM) on?<a class="headerlink" href="#mita-markkinasyvyys-dom-on" title="Permanent link">¶</a></h3>
+<p><strong>Markkinasyvyys</strong> (Depth of Market, DOM, Order Book) näyttää:
+- <strong>Bid-tasot</strong>: Ostotoimeksiannot, jotka odottavat eri hintatasoilla
+- <strong>Ask-tasot</strong>: Myyntitoimeksiannot, jotka odottavat eri hintatasoilla
+- <strong>Volyymi</strong>: Kuinka paljon volyymia on saatavilla kullakin hintatasolla</p>
+<h3 id="miten-se-toimii">Miten se toimii:<a class="headerlink" href="#miten-se-toimii" title="Permanent link">¶</a></h3>
+<ol>
+<li><strong>Tilaa</strong> symboli (<code>subscribe_market_depth</code>)</li>
+<li><strong>Hae tilannekuvat</strong> aina tarvittaessa (<code>get_market_depth</code>)</li>
+<li><strong>Peru tilaus</strong> kun valmis (<code>unsubscribe_market_depth</code>)</li>
+</ol>
+<h3 id="tarkeita-huomautuksia">Tärkeitä huomautuksia:<a class="headerlink" href="#tarkeita-huomautuksia" title="Permanent link">¶</a></h3>
+<ul>
+<li>Sinun TÄYTYY tilata ennen <code>get_market_depth()</code>-kutsua</li>
+<li>Peru tilaus aina valmistuttuasi vapauttaaksesi terminaalin resurssit</li>
+<li>Brokerit voivat rajoittaa samanaikaisia DOM-tilauksia (tyypillisesti 5-10 symbolia)</li>
+<li>Kaikki symbolit eivät tue DOM:ia (tarkista brokerilta)</li>
+</ul>
+<hr />
+<h2 id="dataluokka-dto">➕ Dataluokka (DTO)<a class="headerlink" href="#dataluokka-dto" title="Permanent link">¶</a></h2>
+<h3 id="bookinfo">BookInfo<a class="headerlink" href="#bookinfo" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">BookInfo</span><span class="p">:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="sd">"""Yksittäinen markkinasyvyyden (DOM) hintatason merkintä."""</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="nb">type</span><span class="p">:</span> <span class="n">Any</span>           <span class="c1"># SELL (ask) tai BUY (bid)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">price</span><span class="p">:</span> <span class="nb">float</span>        <span class="c1"># Hintataso</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">int</span>         <span class="c1"># Volyymi loteissa (kokonaisluku)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">volume_real</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># Volyymi desimaalitarkkuudella</span>
+</code></pre></div>
+<p><strong>Kenttien selitykset:</strong></p>
+<ul>
+<li><strong>type</strong>: <code>1</code> = BUY (bid-taso), <code>2</code> = SELL (ask-taso)</li>
+<li><strong>price</strong>: Hintataso (esim. 1.08550 EURUSD:lle)</li>
+<li><strong>volume</strong>: Volyymi kokonaislukuloteissa (esim. 5 lots)</li>
+<li><strong>volume_real</strong>: Volyymi desimaaleilla (esim. 5.75 lots)</li>
+</ul>
+<p><strong>Kirjan järjestys:</strong></p>
+<ul>
+<li>Bid-tasot: lajiteltu korkeimmasta matalimpaan (paras bid ensin)</li>
+<li>Ask-tasot: lajiteltu matalimmasta korkeimpaan (paras ask ensin)</li>
+</ul>
+<hr />
+<h2 id="metodien-signatuurit">Metodien signatuurit<a class="headerlink" href="#metodien-signatuurit" title="Permanent link">¶</a></h2>
+<h3 id="1-subscribe_market_depth">1) subscribe_market_depth<a class="headerlink" href="#1-subscribe_market_depth" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">subscribe_market_depth</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p><strong>Tilaa markkinasyvyyden (DOM) päivitykset.</strong></p>
+<p><strong>Argumentit:</strong></p>
+<ul>
+<li><code>symbol</code>: Tilattavan symbolin nimi (esim. "EURUSD", "BTCUSD")</li>
+</ul>
+<p><strong>Palauttaa:</strong> <code>bool</code> - <code>True</code>, jos tilaus onnistui, muuten <code>False</code></p>
+<p><strong>Tekninen:</strong> Matala taso palauttaa MarketBookAddData-objektin wrapperilla <code>data.opened_successfully</code>. Tämä poimii bool-arvon automaattisesti.</p>
+<p><strong>Tärkeää:</strong></p>
+<ul>
+<li>Vaaditaan ennen <code>get_market_depth()</code>-kutsua DOM-tilannekuvien saamiseksi</li>
+<li>Terminaali ylläpitää tilausta - kutsu <code>unsubscribe_market_depth()</code> kun valmis</li>
+<li>Brokerit rajoittavat samanaikaisia tilauksia (tyypillisesti enintään 5-10 symbolia)</li>
+</ul>
+<p><strong>Käyttömalli:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Tilaa ensin</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">if</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">):</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="c1"># Nyt voit hakea DOM-dataa</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="2-unsubscribe_market_depth">2) unsubscribe_market_depth<a class="headerlink" href="#2-unsubscribe_market_depth" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">unsubscribe_market_depth</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p><strong>Peru DOM-päivitysten tilaus.</strong></p>
+<p><strong>Argumentit:</strong></p>
+<ul>
+<li><code>symbol</code>: Symbolin nimi, jonka tilaus perutaan</li>
+</ul>
+<p><strong>Palauttaa:</strong> <code>bool</code> - <code>True</code>, jos tilauksen peruutus onnistui, muuten <code>False</code></p>
+<p><strong>Tekninen:</strong> Matala taso palauttaa MarketBookReleaseData-objektin wrapperilla <code>data.closed_successfully</code>. Tämä poimii bool-arvon automaattisesti.</p>
+<p><strong>Tärkeää:</strong></p>
+<ul>
+<li>Peru tilaus aina valmistuttuasi vapauttaaksesi terminaalin resurssit</li>
+<li>Brokerit voivat rajoittaa samanaikaisia DOM-tilauksia</li>
+<li>Tilauksen peruuttamatta jättäminen voi estää muiden symbolien tilaamisen</li>
+</ul>
+<p><strong>Käyttömalli:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="c1"># Työskentele DOM:n kanssa</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="c1"># ... käsittele data ...</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="c1"># Siivoa aina</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="3-get_market_depth">3) get_market_depth<a class="headerlink" href="#3-get_market_depth" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_market_depth</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">BookInfo</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>Hae nykyinen DOM-tilannekuva (tilauskirja).</strong></p>
+<p><strong>Argumentit:</strong></p>
+<ul>
+<li><code>symbol</code>: Symbolin nimi</li>
+</ul>
+<p><strong>Palauttaa:</strong> <code>List[BookInfo]</code> - Lista tilauskirjan merkinnöistä (bid- ja ask-tasot)</p>
+<p><strong>Tekninen:</strong> Matala taso palauttaa MarketBookGetData-objektin kentällä <code>data.mql_book_infos</code> (repeated MrpcMqlBookInfo protobuf). Tämä wrapper purkaa kunkin MrpcMqlBookInfon BookInfo-dataluokaksi.</p>
+<p><strong>Tärkeää:</strong></p>
+<ul>
+<li>Vaatii aiemman <code>subscribe_market_depth()</code>-tilauksen</li>
+<li>Palauttaa nykyisen tilannekuvan (ei striimausta)</li>
+<li>BookInfo.type: <code>1</code> = BUY (bid), <code>2</code> = SELL (ask)</li>
+</ul>
+<p><strong>Kirjan rakenne:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>SELL-tasot (asks) - lajiteltu matalasta korkeaan:
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  1.08570 x 10.0 lots (type=2)
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  1.08560 x 15.5 lots (type=2)
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  1.08550 x 8.0 lots  (type=2)  &lt;- Paras ask
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>--------------------
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  1.08540 x 12.0 lots (type=1) &lt;- Paras bid
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>  1.08530 x 20.0 lots (type=1)
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>  1.08520 x 5.0 lots  (type=1)
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>BUY-tasot (bids) - lajiteltu korkeasta matalaan
+</code></pre></div>
+<hr />
+<h2 id="kayttoesimerkit">🔗 Käyttöesimerkit<a class="headerlink" href="#kayttoesimerkit" title="Permanent link">¶</a></h2>
+<h3 id="esimerkki-1-perus-dom-tilaus-ja-datan-haku">Esimerkki 1: Perus-DOM-tilaus ja datan haku<a class="headerlink" href="#esimerkki-1-perus-dom-tilaus-ja-datan-haku" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Service</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_dom</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="sd">"""Perus-DOM-käyttömalli."""</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="c1"># Vaihe 1: Tilaa</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>        <span class="n">success</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">success</span><span class="p">:</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Symbolin </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> DOM-tilaus epäonnistui"</span><span class="p">)</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>            <span class="k">return</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tilattu symbolin </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> DOM"</span><span class="p">)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>        <span class="c1"># Vaihe 2: Hae DOM-data</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>        <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Symbolin </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> markkinasyvyys:"</span><span class="p">)</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>        <span class="c1"># Erota bidit ja askit</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>        <span class="n">bids</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>        <span class="n">asks</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">]</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>
+<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>        <span class="c1"># Näytä askit (käännettynä, jotta paras ask näkyy viimeisenä)</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">ASKS (myyntitoimeksiannot):"</span><span class="p">)</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>        <span class="k">for</span> <span class="n">book</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">asks</span><span class="p">):</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">)</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>
+<a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>
+<a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a>        <span class="c1"># Näytä bidit</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">BIDS (ostotoimeksiannot):"</span><span class="p">)</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>        <span class="k">for</span> <span class="n">book</span> <span class="ow">in</span> <span class="n">bids</span><span class="p">:</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">)</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a>
+<a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a>        <span class="c1"># Vaihe 3: Peru tilaus aina</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Peruttu symbolin </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> DOM-tilaus"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="esimerkki-2-parhaan-bidin-ja-askin-hakeminen">Esimerkki 2: Parhaan Bidin ja Askin hakeminen<a class="headerlink" href="#esimerkki-2-parhaan-bidin-ja-askin-hakeminen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_best_prices</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="sd">"""Hae paras bid ja ask DOM:sta."""</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>        <span class="c1"># Tilaa</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">):</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>            <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>        <span class="c1"># Hae DOM</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>        <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>        <span class="c1"># Erota bidit ja askit</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>        <span class="n">bids</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>        <span class="n">asks</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">]</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>        <span class="c1"># Paras bid = korkein bid-hinta (ensimmäinen lajitellussa listassa)</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>        <span class="n">best_bid</span> <span class="o">=</span> <span class="n">bids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">bids</span> <span class="k">else</span> <span class="kc">None</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>        <span class="c1"># Paras ask = matalin ask-hinta (ensimmäinen lajitellussa listassa)</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>        <span class="n">best_ask</span> <span class="o">=</span> <span class="n">asks</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">asks</span> <span class="k">else</span> <span class="kc">None</span>
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>        <span class="k">if</span> <span class="n">best_bid</span> <span class="ow">and</span> <span class="n">best_ask</span><span class="p">:</span>
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+<a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Paras Bid: </span><span class="si">{</span><span class="n">best_bid</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">best_bid</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots)"</span><span class="p">)</span>
+<a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Paras Ask: </span><span class="si">{</span><span class="n">best_ask</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">best_ask</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots)"</span><span class="p">)</span>
+<a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Spread: </span><span class="si">{</span><span class="p">(</span><span class="n">best_ask</span><span class="o">.</span><span class="n">price</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">best_bid</span><span class="o">.</span><span class="n">price</span><span class="p">)</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a>
+<a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a>            <span class="k">return</span> <span class="n">best_bid</span><span class="p">,</span> <span class="n">best_ask</span>
+<a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a>
+<a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a>
+<a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a>    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+</code></pre></div>
+<hr />
+<h3 id="esimerkki-3-kummankin-puolen-kokonaisvolyymin-laskeminen">Esimerkki 3: Kummankin puolen kokonaisvolyymin laskeminen<a class="headerlink" href="#esimerkki-3-kummankin-puolen-kokonaisvolyymin-laskeminen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">analyze_dom_liquidity</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="sd">"""Analysoi DOM:n bid-/ask-kokonaisvolyymi."""</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="c1"># Laske kokonaismäärät</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>        <span class="n">total_bid_volume</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">volume_real</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>        <span class="n">total_ask_volume</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">volume_real</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>        <span class="n">bid_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">([</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>        <span class="n">ask_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">([</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">])</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> DOM-likviditeetti:"</span><span class="p">)</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Bid-puoli: </span><span class="si">{</span><span class="n">total_bid_volume</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots </span><span class="si">{</span><span class="n">bid_count</span><span class="si">}</span><span class="s2"> tasolla"</span><span class="p">)</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Ask-puoli: </span><span class="si">{</span><span class="n">total_ask_volume</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots </span><span class="si">{</span><span class="n">ask_count</span><span class="si">}</span><span class="s2"> tasolla"</span><span class="p">)</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Bid/Ask-suhde: </span><span class="si">{</span><span class="n">total_bid_volume</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">total_ask_volume</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>        <span class="c1"># Epätasapainon analyysi</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>        <span class="k">if</span> <span class="n">total_bid_volume</span> <span class="o">&gt;</span> <span class="n">total_ask_volume</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">:</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"  Tila: Vahva ostopaine"</span><span class="p">)</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>        <span class="k">elif</span> <span class="n">total_ask_volume</span> <span class="o">&gt;</span> <span class="n">total_bid_volume</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">:</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"  Tila: Vahva myyntipaine"</span><span class="p">)</span>
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"  Tila: Tasapainossa"</span><span class="p">)</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="esimerkki-4-dom-taulukon-nayttaminen">Esimerkki 4: DOM-taulukon näyttäminen<a class="headerlink" href="#esimerkki-4-dom-taulukon-nayttaminen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">display_dom_table</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">levels</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="sd">"""Näytä DOM muotoiltuna taulukkona."""</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>        <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>        <span class="n">bids</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][:</span><span class="n">levels</span><span class="p">]</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>        <span class="n">asks</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">][:</span><span class="n">levels</span><span class="p">]</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> - Markkinasyvyys (Top </span><span class="si">{</span><span class="n">levels</span><span class="si">}</span><span class="s2"> tasoa)"</span><span class="p">)</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'BID-volyymi'</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'BID-hinta'</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'ASK-hinta'</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'ASK-volyymi'</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>        <span class="c1"># Käännä askit näyttääksesi parhaan askin alhaalla</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>        <span class="n">asks_reversed</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">asks</span><span class="p">))</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>        <span class="n">max_levels</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bids</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">asks_reversed</span><span class="p">))</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_levels</span><span class="p">):</span>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>            <span class="n">bid_vol</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">bids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">bids</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>            <span class="n">bid_price</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">bids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">bids</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>            <span class="n">ask_price</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">asks_reversed</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">asks_reversed</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>            <span class="n">ask_vol</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">asks_reversed</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">asks_reversed</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">bid_vol</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">bid_price</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ask_price</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ask_vol</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="esimerkki-5-dom-muutosten-valvonta">Esimerkki 5: DOM-muutosten valvonta<a class="headerlink" href="#esimerkki-5-dom-muutosten-valvonta" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_dom_changes</span><span class="p">(</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">interval_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">duration_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="p">):</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="sd">"""Valvo DOM:n muutoksia ajan myötä."""</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>        <span class="c1"># Tilaa</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">):</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Symbolin </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> tilaus epäonnistui"</span><span class="p">)</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>            <span class="k">return</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Valvotaan symbolin </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> DOM:ia </span><span class="si">{</span><span class="n">duration_seconds</span><span class="si">}</span><span class="s2"> sekuntia..."</span><span class="p">)</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>        <span class="n">start_time</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>            <span class="n">elapsed</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>            <span class="k">if</span> <span class="n">elapsed</span> <span class="o">&gt;=</span> <span class="n">duration_seconds</span><span class="p">:</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>                <span class="k">break</span>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>
+<a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a>            <span class="c1"># Hae nykyinen DOM</span>
+<a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>            <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a>
+<a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a>            <span class="n">bids</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a>            <span class="n">asks</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">]</span>
+<a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a>
+<a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a>            <span class="k">if</span> <span class="n">bids</span> <span class="ow">and</span> <span class="n">asks</span><span class="p">:</span>
+<a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a>                <span class="n">best_bid</span> <span class="o">=</span> <span class="n">bids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a>                <span class="n">best_ask</span> <span class="o">=</span> <span class="n">asks</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a>
+<a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s] Bid: </span><span class="si">{</span><span class="n">best_bid</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">best_bid</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">) | "</span>
+<a id="__codelineno-14-37" name="__codelineno-14-37" href="#__codelineno-14-37"></a>                      <span class="sa">f</span><span class="s2">"Ask: </span><span class="si">{</span><span class="n">best_ask</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">best_ask</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">) | "</span>
+<a id="__codelineno-14-38" name="__codelineno-14-38" href="#__codelineno-14-38"></a>                      <span class="sa">f</span><span class="s2">"Spread: </span><span class="si">{</span><span class="p">(</span><span class="n">best_ask</span><span class="o">.</span><span class="n">price</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">best_bid</span><span class="o">.</span><span class="n">price</span><span class="p">)</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-39" name="__codelineno-14-39" href="#__codelineno-14-39"></a>
+<a id="__codelineno-14-40" name="__codelineno-14-40" href="#__codelineno-14-40"></a>            <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">interval_seconds</span><span class="p">)</span>
+<a id="__codelineno-14-41" name="__codelineno-14-41" href="#__codelineno-14-41"></a>
+<a id="__codelineno-14-42" name="__codelineno-14-42" href="#__codelineno-14-42"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-14-43" name="__codelineno-14-43" href="#__codelineno-14-43"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-14-44" name="__codelineno-14-44" href="#__codelineno-14-44"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Lopetettiin symbolin </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> valvonta"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="esimerkki-6-useiden-symbolien-dom">Esimerkki 6: Useiden symbolien DOM<a class="headerlink" href="#esimerkki-6-useiden-symbolien-dom" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_multiple_symbols</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">):</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="sd">"""Valvo useiden symbolien DOM:ia (brokerin rajoja noudattaen)."""</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">subscribed</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>        <span class="c1"># Tilaa kaikki symbolit</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>        <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">:</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>            <span class="n">success</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>            <span class="k">if</span> <span class="n">success</span><span class="p">:</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>                <span class="n">subscribed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tilattu: </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>            <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epäonnistui: </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> (brokerin raja saavutettu?)"</span><span class="p">)</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Tilattu onnistuneesti </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">subscribed</span><span class="p">)</span><span class="si">}</span><span class="s2"> symbolia"</span><span class="p">)</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>        <span class="c1"># Hae DOM kaikille tilatuille symboleille</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>        <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">subscribed</span><span class="p">:</span>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>            <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>            <span class="n">bids</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>            <span class="n">asks</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">]</span>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a>            <span class="k">if</span> <span class="n">bids</span> <span class="ow">and</span> <span class="n">asks</span><span class="p">:</span>
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Paras Bid: </span><span class="si">{</span><span class="n">bids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">bids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Paras Ask: </span><span class="si">{</span><span class="n">asks</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">asks</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Tasoja yhteensä: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bids</span><span class="p">)</span><span class="si">}</span><span class="s2"> bidiä, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">asks</span><span class="p">)</span><span class="si">}</span><span class="s2"> askia"</span><span class="p">)</span>
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-15-32" name="__codelineno-15-32" href="#__codelineno-15-32"></a>        <span class="c1"># Peru kaikkien tilaus</span>
+<a id="__codelineno-15-33" name="__codelineno-15-33" href="#__codelineno-15-33"></a>        <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">subscribed</span><span class="p">:</span>
+<a id="__codelineno-15-34" name="__codelineno-15-34" href="#__codelineno-15-34"></a>            <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-15-35" name="__codelineno-15-35" href="#__codelineno-15-35"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tilaus peruttu: </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="esimerkki-7-suurten-toimeksiantojen-etsiminen">Esimerkki 7: Suurten toimeksiantojen etsiminen<a class="headerlink" href="#esimerkki-7-suurten-toimeksiantojen-etsiminen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">find_large_orders</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">min_volume</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">):</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span><span class="sd">"""Etsi suuret toimeksiannot DOM:sta (mahdollinen vastus/tuki)."""</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>        <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>        <span class="c1"># Etsi suuret toimeksiannot</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>        <span class="n">large_bids</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">b</span><span class="o">.</span><span class="n">volume_real</span> <span class="o">&gt;=</span> <span class="n">min_volume</span><span class="p">]</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>        <span class="n">large_asks</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">b</span><span class="o">.</span><span class="n">volume_real</span> <span class="o">&gt;=</span> <span class="n">min_volume</span><span class="p">]</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> - Suuret toimeksiannot (&gt;= </span><span class="si">{</span><span class="n">min_volume</span><span class="si">}</span><span class="s2"> lots):"</span><span class="p">)</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>        <span class="k">if</span> <span class="n">large_bids</span><span class="p">:</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Suuret BID-toimeksiannot (mahdollinen tuki):"</span><span class="p">)</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>            <span class="k">for</span> <span class="n">book</span> <span class="ow">in</span> <span class="n">large_bids</span><span class="p">:</span>
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">)</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>        <span class="k">if</span> <span class="n">large_asks</span><span class="p">:</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Suuret ASK-toimeksiannot (mahdollinen vastus):"</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>            <span class="k">for</span> <span class="n">book</span> <span class="ow">in</span> <span class="n">large_asks</span><span class="p">:</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">book</span><span class="o">.</span><span class="n">volume_real</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">)</span>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a>
+<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">large_bids</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">large_asks</span><span class="p">:</span>
+<a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Suuria toimeksiantoja ei löytynyt (min: </span><span class="si">{</span><span class="n">min_volume</span><span class="si">}</span><span class="s2"> lots)"</span><span class="p">)</span>
+<a id="__codelineno-16-31" name="__codelineno-16-31" href="#__codelineno-16-31"></a>
+<a id="__codelineno-16-32" name="__codelineno-16-32" href="#__codelineno-16-32"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-16-33" name="__codelineno-16-33" href="#__codelineno-16-33"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="milloin-kayttaa-kutakin-metodia">Milloin käyttää kutakin metodia<a class="headerlink" href="#milloin-kayttaa-kutakin-metodia" title="Permanent link">¶</a></h2>
+<h3 id="kayta-subscribe_market_depth">Käytä subscribe_market_depth()<a class="headerlink" href="#kayta-subscribe_market_depth" title="Permanent link">¶</a></h3>
+<p><strong>Käytä kun:</strong></p>
+<ul>
+<li>Aloitat symbolin DOM-valvonnan</li>
+<li>Sinun on vastaanotettava tilauskirjan päivityksiä</li>
+<li>Ennen <code>get_market_depth()</code>-kutsua</li>
+</ul>
+<p><strong>Tärkeää:</strong></p>
+<ul>
+<li>Kutsu aina ENNEN <code>get_market_depth()</code></li>
+<li>Tarkista paluuarvo (False = tilaus epäonnistui)</li>
+</ul>
+<p><strong>Esimerkki:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">if</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">):</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="c1"># Nyt voit hakea DOM-dataa</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="k">pass</span>
+</code></pre></div>
+<hr />
+<h3 id="kayta-get_market_depth">Käytä get_market_depth()<a class="headerlink" href="#kayta-get_market_depth" title="Permanent link">¶</a></h3>
+<p><strong>Käytä kun:</strong></p>
+<ul>
+<li>Tarvitset nykyisen tilauskirjan tilannekuvan</li>
+<li>Analysoit markkinalikviditeettiä</li>
+<li>Etsit parhaita bid-/ask-hintoja</li>
+<li>Etsit suuria toimeksiantoja</li>
+</ul>
+<p><strong>Tärkeää:</strong></p>
+<ul>
+<li>Vaatii aiemman tilauksen</li>
+<li>Palauttaa tilannekuvan (ei striimausta)</li>
+<li>Kutsu toistuvasti valvontaa varten</li>
+</ul>
+<p><strong>Esimerkki:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">best_bid</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">books</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+</code></pre></div>
+<hr />
+<h3 id="kayta-unsubscribe_market_depth">Käytä unsubscribe_market_depth()<a class="headerlink" href="#kayta-unsubscribe_market_depth" title="Permanent link">¶</a></h3>
+<p><strong>Käytä kun:</strong></p>
+<ul>
+<li>Olet lopettanut symbolin valvonnan</li>
+<li>Siivoat resursseja</li>
+<li>Haluat tilata toisen symbolin</li>
+</ul>
+<p><strong>Tärkeää:</strong></p>
+<ul>
+<li>Kutsu AINA kun valmis</li>
+<li>Vapauta tilauspaikka muille symboleille</li>
+<li>Käytä <code>finally</code>-lohkossa taatun siivouksen varmistamiseksi</li>
+</ul>
+<p><strong>Esimerkki:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="c1"># ... työskentele DOM:n kanssa ...</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="suositukset">Suositukset<a class="headerlink" href="#suositukset" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Peru tilaus aina</strong> - Käytä <code>try/finally</code> varmistaaksesi siivouksen</li>
+<li><strong>Tarkista tilausrajat</strong> - Brokerit sallivat tyypillisesti 5-10 samanaikaista tilausta</li>
+<li><strong>Tarkista paluuarvot</strong> - <code>subscribe_market_depth()</code> palauttaa False, jos epäonnistui</li>
+<li><strong>Kaikki symbolit eivät tue DOM:ia</strong> - Tarkista brokeriltasi</li>
+<li><strong>DOM on tilannekuva</strong> - Kutsu <code>get_market_depth()</code> toistuvasti valvontaa varten</li>
+<li><strong>Käytä context manager -mallia</strong> - Varmistaa asianmukaisen siivouksen</li>
+</ol>
+<p><strong>Esimerkkimalli:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">with_dom</span><span class="p">(</span><span class="n">service</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">):</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>            <span class="k">return</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>        <span class="c1"># Työskentele DOM:n kanssa</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>        <span class="n">books</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        <span class="c1"># ... käsittele ...</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>        <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="yleiset-sudenkuopat">Yleiset sudenkuopat<a class="headerlink" href="#yleiset-sudenkuopat" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Tilauksen unohtaminen</strong> - <code>get_market_depth()</code> epäonnistuu ilman tilausta</li>
+<li><strong>Tilauksen peruuttamatta jättäminen</strong> - Tuhlaa resursseja, voi estää muita tilauksia</li>
+<li><strong>Brokerin rajojen ylittäminen</strong> - Useimmat brokerit rajoittavat samanaikaisia DOM-tilauksia</li>
+<li><strong>Olettamus, että kaikki symbolit tukevat DOM:ia</strong> - Kaikilla symboleilla ei ole markkinasyvyysdataa</li>
+</ol>
+<hr />
+<h2 id="aiheeseen-liittyvat-osiot">📚 Aiheeseen liittyvät osiot<a class="headerlink" href="#aiheeseen-liittyvat-osiot" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../MT5Service.Overview/">MT5Service – yleiskatsaus</a> - keskitason API:n yleiskatsaus</li>
+<li><a href="../2.%20Symbol_Information/">Symbolimetodit (keskitaso)</a> - symbolitietojen metodit</li>
+<li><a href="../6.%20Streaming_Methods/">Striimausmetodit (keskitaso)</a> - reaaliaikainen tickien striimaus</li>
+<li><a href="../../MT5Account/MT5Account.Master.Overview/">Markkinasyvyys (matala taso)</a> - matalan tason DOM-API</li>
+<li><a href="../MT5Service.Overview/">MT5Service API -referenssi</a> - täydellinen keskitason API-referenssi</li>
+</ul>
+<hr />
+<h2 id="yhteenveto">Yhteenveto<a class="headerlink" href="#yhteenveto" title="Permanent link">¶</a></h2>
+<h3 id="todellisen-arvon-arviointi">Todellisen arvon arviointi<a class="headerlink" href="#todellisen-arvon-arviointi" title="Permanent link">¶</a></h3>
+<p><strong>KAIKKI 3 metodia tuovat todellista arvoa</strong> protobufin purun ja dataluokkamuunnoksen kautta:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Value Level</th>
+<th>What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_market_depth()</code></td>
+<td>✅ <strong>KORKEA</strong></td>
+<td>Muuntaa protobuf repeated <code>MrpcMqlBookInfo</code> → siistiksi <code>List[BookInfo]</code>-dataluokaksi</td>
+</tr>
+<tr>
+<td><code>subscribe_market_depth()</code></td>
+<td>✅ <strong>KESKITASO</strong></td>
+<td>Purkaa <code>data.opened_successfully</code> protobuf <code>MarketBookAddData</code> -objektista → bool</td>
+</tr>
+<tr>
+<td><code>unsubscribe_market_depth()</code></td>
+<td>✅ <strong>KESKITASO</strong></td>
+<td>Purkaa <code>data.closed_successfully</code> protobuf <code>MarketBookReleaseData</code> -objektista → bool</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Miksi näillä metodeilla on arvoa:</strong></p>
+<p>MT5Account palauttaa protobuf Data -objekteja:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Matalan tason palautukset:</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">add_data</span><span class="p">:</span> <span class="n">MarketBookAddData</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">market_book_add</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="n">dom_data</span><span class="p">:</span> <span class="n">MarketBookGetData</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">market_book_get</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="n">release_data</span><span class="p">:</span> <span class="n">MarketBookReleaseData</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">market_book_release</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</code></pre></div></p>
+<p>MT5Service purkaa Pythonin natiivityypeiksi:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Keskitason palautukset:</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">success</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">subscribe_market_depth</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>           <span class="c1"># Purkaa data.opened_successfully</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="n">books</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BookInfo</span><span class="p">]</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_market_depth</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>         <span class="c1"># Purkaa + muuntaa data.mql_book_infos</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="n">success</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">unsubscribe_market_depth</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>         <span class="c1"># Purkaa data.closed_successfully</span>
+</code></pre></div></p>
+<p><strong>Keskeiset edut:</strong></p>
+<ol>
+<li><strong>Protobufin purku</strong> - Ei tarvetta iteroida <code>.mql_book_infos</code> manuaalisesti</li>
+<li><strong>Muunnos dataluokaksi</strong> - <code>BookInfo</code>-dataluokka protobuf <code>MrpcMqlBookInfo</code> -viestien sijaan</li>
+<li><strong>Siistit Python-tyypit</strong> - <code>bool</code> ja <code>List[BookInfo]</code> Data-wrappereiden sijaan</li>
+<li><strong>Tyyppivihjeet</strong> - Täysi IDE-automaattitäydennyksen tuki</li>
+<li><strong>Helpompi käyttää</strong> - Protobuf-osaamista ei vaadita</li>
+</ol>
+<p><strong>Parhaat käytännöt:</strong></p>
+<ul>
+<li>Käytä aina <code>try/finally</code> taatun siivouksen varmistamiseksi</li>
+<li>Tarkista tilausten paluuarvot</li>
+<li>Noudata brokerin tilausrajoja (tyypillisesti 5-10 symbolia)</li>
+<li>Kaikki symbolit eivät tue DOM:ia - varmista brokerilta</li>
+</ul>
+<p><strong>Ydinajatus:</strong></p>
+<ul>
+<li>✅ <strong>Suorille käyttäjille</strong>: Kaikki 3 metodia tuovat arvoa - käytä niitä siistimpään API:in</li>
+<li>✅ <strong>Sugar-käyttäjille</strong>: Metodit palvelevat arkkitehtonista tarkoitusta täydellisesti</li>
+<li>✅ <strong>vs. MT5Account</strong>: Merkittävä parannus purun ja dataluokkamuunnoksen kautta</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Takaisin ylös
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+        
+          
+          <a href="../3.%20Positions_Orders/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: MT5Service - Positioiden ja toimeksiantojen metodit (keskitason API)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Edellinen
+              </span>
+              <div class="md-ellipsis">
+                MT5Service - Positioiden ja toimeksiantojen metodit (keskitason API)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../5.%20Trading_Operations/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: MT5Service - Kaupankäyntioperaatioiden metodit (keskitason API)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Seuraava
+              </span>
+              <div class="md-ellipsis">
+                MT5Service - Kaupankäyntioperaatioiden metodit (keskitason API)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

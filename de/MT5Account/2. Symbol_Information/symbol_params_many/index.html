@@ -1,0 +1,3962 @@
+
+<!doctype html>
+<html lang="de" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/de/MT5Account/2.%20Symbol_Information/symbol_params_many/">
+      
+      
+        <link rel="prev" href="../symbol_name/">
+      
+      
+        <link rel="next" href="../symbol_select/">
+      
+      
+        
+          <link rel="alternate" href="../../../../MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ru/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../../es/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="es">
+        
+          <link rel="alternate" href="./" hreflang="de">
+        
+          <link rel="alternate" href="../../../../ar/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../cs/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../../da/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="da">
+        
+          <link rel="alternate" href="../../../../pt-BR/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../../fr/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../../it/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="it">
+        
+          <link rel="alternate" href="../../../../nl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../../vi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../../th/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="th">
+        
+          <link rel="alternate" href="../../../../sv/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../../tr/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../../pl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../../fi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../../el/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="el">
+        
+          <link rel="alternate" href="../../../../ja/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../../ko/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../../id/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="id">
+        
+          <link rel="alternate" href="../../../../zh-Hant/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../../zh-HK/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../../uk/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../../hi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../../ms/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../../fa/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../../ur/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../../ta/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../../my/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="my">
+        
+          <link rel="alternate" href="../../../../km/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="km">
+        
+          <link rel="alternate" href="../../../../lo/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../../he/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="he">
+        
+          <link rel="alternate" href="../../../../tl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../../nb/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../../ro/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../../hu/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../../zh-Hans/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../../bn/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Vollständigen Satz von Symbol-Parametern abrufen - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vollstandigen-satz-von-symbol-parametern-abrufen" class="md-skip">
+          Zum Inhalt
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Kopfzeile">
+    <a href="../../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Vollständigen Satz von Symbol-Parametern abrufen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="Sprache wechseln">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">DE</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ru/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../es/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="de"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ar/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../cs/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../da/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../pt-BR/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fr/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../it/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../nl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../vi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../th/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../sv/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../tr/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../pl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../el/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ja/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ko/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../id/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-Hant/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-HK/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../uk/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../hi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ms/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fa/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ur/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ta/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../my/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../km/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../lo/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../he/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../tl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../nb/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ro/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../hu/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-Hans/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../bn/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Suche" placeholder="Suche" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Suche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Zurücksetzen" aria-label="Zurücksetzen" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Suche wird initialisiert
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="Zum Repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="Zum Repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Startseite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anleitungen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anleitungen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erste Schritte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dein erstes Projekt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projektübersicht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 für Einsteiger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC-Streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rückgabecodes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM-Referenz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf-Inspektor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode-Sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK-Ökosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API-Referenz
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API-Referenz
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gesamtübersicht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhaltsverzeichnis">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhaltsverzeichnis
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nur-das-wesentliche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 Nur das Wesentliche
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zweck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Zweck
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anleitung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Anleitung
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methoden-signatur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methoden-Signatur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eingabe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔽 Eingabe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔽 Eingabe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anfrage-felder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anfrage-Felder:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ausgabe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⬆️ Ausgabe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zugehorige-enums-aus-proto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Zugehörige Enums (aus proto)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧱 Zugehörige Enums (aus proto)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ah_symbol_params_many_sort_type-anfrage-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AH_SYMBOL_PARAMS_MANY_SORT_TYPE (Anfrage-Parameter)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_chart_mode-fur-feld-chart_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_CHART_MODE (für Feld chart_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_order_type_filling-fur-feld-filling_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_ORDER_TYPE_FILLING (für Feld filling_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_industry-fur-feld-industry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_INDUSTRY (für Feld industry)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_option_mode-fur-feld-option_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_OPTION_MODE (für Feld option_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_option_right-fur-feld-option_right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_OPTION_RIGHT (für Feld option_right)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_order_gtc_mode-fur-feld-order_gtc_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_ORDER_GTC_MODE (für Feld order_gtc_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_order_type-fur-feld-order_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_ORDER_TYPE (für Feld order_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_sector-fur-feld-sector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_SECTOR (für Feld sector)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_swap_mode-fur-feld-swap_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_SWAP_MODE (für Feld swap_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_day_of_week-fur-feld-swap_rollover_3days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_DAY_OF_WEEK (für Feld swap_rollover_3days)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_calc_mode-fur-feld-trade_calc_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_CALC_MODE (für Feld trade_calc_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_trade_execution-fur-feld-trade_exe_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_TRADE_EXECUTION (für Feld trade_exe_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_trade_mode-fur-feld-trade_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_TRADE_MODE (für Feld trade_mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hinweise-tipps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Hinweise &amp; Tipps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anwendungsbeispiele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 Anwendungsbeispiele
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 Anwendungsbeispiele">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-alle-parameter-fur-ein-symbol-abrufen-empfohlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) Alle Parameter für ein Symbol abrufen (EMPFOHLEN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-alle-symbole-mit-paginierung-abrufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) Alle Symbole mit Paginierung abrufen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-alle-seiten-durchlaufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) Alle Seiten durchlaufen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-spreads-uber-symbole-hinweg-vergleichen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) Spreads über Symbole hinweg vergleichen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-handelbare-symbole-nach-bestimmten-kriterien-finden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) Handelbare Symbole nach bestimmten Kriterien finden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-symbol-vergleichstabelle-erstellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6) Symbol-Vergleichstabelle erstellen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-symbole-mit-timeout-abrufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7) Symbole mit Timeout abrufen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-handelskosten-aus-den-symbol-parametern-berechnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8) Handelskosten aus den Symbol-Parametern berechnen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#siehe-auch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Siehe auch
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="vollstandigen-satz-von-symbol-parametern-abrufen">Vollständigen Satz von Symbol-Parametern abrufen<a class="headerlink" href="#vollstandigen-satz-von-symbol-parametern-abrufen" title="Permanent link">¶</a></h1>
+<blockquote>
+<p><strong>Anfrage:</strong> alle Symbol-Parameter in einem Aufruf abrufen (EMPFOHLEN, um mehrere Eigenschaften effizient abzurufen).</p>
+</blockquote>
+<p><strong>API-Informationen:</strong></p>
+<ul>
+<li><strong>Low-Level-API:</strong> <code>MT5Account.symbol_params_many(...)</code> (definiert in <code>package/MetaRpcMT5/mt5_account.py</code>)</li>
+<li><strong>gRPC-Service:</strong> <code>mt5_term_api.AccountHelper</code></li>
+<li><strong>Proto-Definition:</strong> <code>SymbolParamsMany</code> (definiert in <code>mt5-term-api-account-helper.proto</code>)</li>
+</ul>
+<h3 id="rpc">RPC<a class="headerlink" href="#rpc" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Service:</strong> <code>mt5_term_api.AccountHelper</code></li>
+<li><strong>Methode:</strong> <code>SymbolParamsMany(SymbolParamsManyRequest) -&gt; SymbolParamsManyReply</code></li>
+<li><strong>Low-Level-Client (generiert):</strong> <code>AccountHelperStub.SymbolParamsMany(request, metadata, timeout)</code></li>
+</ul>
+<h2 id="nur-das-wesentliche">💬 Nur das Wesentliche<a class="headerlink" href="#nur-das-wesentliche" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Worum es geht.</strong> Den vollständigen Satz von Symbol-Parametern in einem Aufruf abrufen (100+ Felder: Kurse, Spreads, Margin, Swaps, Volumina).</li>
+<li><strong>Wozu es dient.</strong> Die effizienteste Methode, um mehrere Symbol-Eigenschaften abzurufen - ein Aufruf statt Dutzender <code>symbol_info_*</code>-Aufrufe.</li>
+<li><strong>Wann verwenden.</strong> Verwenden Sie dies, um vollständige Symbolinformationen abzurufen. Verwenden Sie <code>symbol_info_*</code> nur für einzelne bestimmte Eigenschaften.</li>
+</ul>
+<hr />
+<h2 id="zweck">🎯 Zweck<a class="headerlink" href="#zweck" title="Permanent link">¶</a></h2>
+<p>Verwenden Sie es zum effizienten Abrufen von Symboldaten:</p>
+<ul>
+<li>Alle Symbol-Parameter in einem effizienten Aufruf abrufen</li>
+<li>Daten für ein bestimmtes Symbol oder alle Symbole abrufen</li>
+<li>Vollständige Symbol-Vergleichstabellen erstellen</li>
+<li>Handelskosten und Margin effizient berechnen</li>
+<li>Symbole nach verschiedenen Kriterien filtern und sortieren</li>
+<li>Große Symbollisten seitenweise verarbeiten</li>
+<li>Mehrfache RPC-Aufrufe für dasselbe Symbol vermeiden</li>
+</ul>
+<hr />
+<h2 id="anleitung">📚 Anleitung<a class="headerlink" href="#anleitung" title="Permanent link">¶</a></h2>
+<p>Eine detaillierte zeilenweise Erklärung mit Beispielen siehe:
+<strong>-&gt; <a href="../../HOW_IT_WORK/2.%20Symbol_information_HOW/symbol_params_many_HOW/">symbol_params_many - How it works</a></strong></p>
+<hr />
+<h2 id="methoden-signatur">Methoden-Signatur<a class="headerlink" href="#methoden-signatur" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">symbol_params_many</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyData</span>
+</code></pre></div>
+<p><strong>Anfrage-Nachricht:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolParamsManyRequest</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">symbol_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="n">AH_SYMBOL_PARAMS_MANY_SORT_TYPE</span><span class="w"> </span><span class="na">sort_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">page_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">items_per_page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Antwort-Nachricht:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolParamsManyReply</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="k">oneof</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">SymbolParamsManyData</span><span class="w"> </span><span class="na">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">Error</span><span class="w"> </span><span class="na">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolParamsManyData</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">SymbolParameters</span><span class="w"> </span><span class="na">symbol_infos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span><span class="kt">int32</span><span class="w"> </span><span class="na">symbols_total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">page_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">items_per_page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Struktur SymbolParameters:</strong></p>
+<p>Die Nachricht <code>SymbolParameters</code> enthält <strong>116 Felder</strong>, gruppiert nach Kategorien:</p>
+<p><strong>1. Kursdaten (9 Felder)</strong></p>
+<ul>
+<li><code>bid</code>, <code>ask</code>, <code>last</code> - Aktuelle Kurse</li>
+<li><code>bid_high</code>, <code>bid_low</code> - Bereich des Bid-Kurses</li>
+<li><code>ask_high</code>, <code>ask_low</code> - Bereich des Ask-Kurses</li>
+<li><code>last_high</code>, <code>last_low</code> - Bereich des letzten Kurses</li>
+</ul>
+<p><strong>2. Volumendaten (10 Felder)</strong></p>
+<ul>
+<li><code>volume</code>, <code>volume_high</code>, <code>volume_low</code> - Volumen in Lot</li>
+<li><code>volume_real</code>, <code>volume_high_real</code>, <code>volume_low_real</code> - Reales Volumen</li>
+<li><code>volume_min</code>, <code>volume_max</code>, <code>volume_step</code>, <code>volume_limit</code> - Volumen-Einschränkungen</li>
+</ul>
+<p><strong>3. Spread und Genauigkeit (4 Felder)</strong></p>
+<ul>
+<li><code>spread</code> - Aktueller Spread in Points</li>
+<li><code>spread_float</code> - Flag für variablen Spread</li>
+<li><code>digits</code> - Anzahl der Nachkommastellen</li>
+<li><code>point</code> - Point-Wert</li>
+</ul>
+<p><strong>4. Kontrakt- und Handelsparameter (10 Felder)</strong></p>
+<ul>
+<li><code>trade_contract_size</code> - Kontraktgröße</li>
+<li><code>trade_tick_size</code> - Tick-Größe</li>
+<li>
+<p><code>trade_tick_value</code>, <code>trade_tick_value_profit</code>, <code>trade_tick_value_loss</code> - Tick-Werte</p>
+</li>
+<li>
+<p><code>trade_accrued_interest</code> - Aufgelaufene Zinsen</p>
+</li>
+<li><code>trade_face_value</code> - Nennwert</li>
+<li><code>trade_liquidity_rate</code> - Liquiditätsrate</li>
+<li><code>trade_stops_level</code>, <code>trade_freeze_level</code> - Stop-Level</li>
+</ul>
+<p><strong>5. Margin-Anforderungen (4 Felder)</strong></p>
+<ul>
+<li><code>margin_initial</code>, <code>margin_maintenance</code> - Initiale und Erhaltungsmargin</li>
+<li><code>margin_hedged</code> - Margin für Hedging</li>
+<li><code>margin_hedged_use_leg</code> - Leg für die Hedging-Margin verwenden</li>
+</ul>
+<p><strong>6. Swap-Daten (11 Felder)</strong></p>
+<ul>
+<li><code>swap_long</code>, <code>swap_short</code> - Swap für Long-/Short-Positionen</li>
+<li><code>swap_sunday</code>, <code>swap_monday</code>, <code>swap_tuesday</code>, <code>swap_wednesday</code>, <code>swap_thursday</code>, <code>swap_friday</code>, <code>swap_saturday</code> - Tägliche Swaps</li>
+<li><code>swap_mode</code> - Modus der Swap-Berechnung</li>
+<li><code>swap_rollover_3days</code> - Tag des dreifachen Swaps</li>
+</ul>
+<p><strong>7. Session-Statistik (14 Felder)</strong></p>
+<ul>
+<li><code>session_volume</code>, <code>session_turnover</code>, <code>session_interest</code> - Session-Summen</li>
+<li><code>session_buy_orders_volume</code>, <code>session_sell_orders_volume</code> - Order-Volumina</li>
+<li><code>session_open</code>, <code>session_close</code>, <code>session_aw</code> - Session-Kurse</li>
+<li><code>session_price_settlement</code> - Abrechnungskurs</li>
+<li><code>session_price_limit_min</code>, <code>session_price_limit_max</code> - Kurslimits</li>
+<li><code>session_deals</code> - Anzahl der Deals</li>
+<li><code>session_buy_orders</code>, <code>session_sell_orders</code> - Anzahl der Orders</li>
+</ul>
+<p><strong>8. Optionsdaten (3 Felder)</strong></p>
+<ul>
+<li><code>option_strike</code> - Strike-Kurs</li>
+<li><code>option_mode</code> - Options-Modus</li>
+<li><code>option_right</code> - Options-Recht (call/put)</li>
+</ul>
+<p><strong>9. Griechen und Preisbildung (8 Felder)</strong></p>
+<ul>
+<li><code>price_theoretical</code> - Theoretischer Kurs</li>
+<li><code>price_delta</code>, <code>price_theta</code>, <code>price_gamma</code>, <code>price_vega</code>, <code>price_rho</code>, <code>price_omega</code> - Griechen</li>
+<li><code>price_sensitivity</code> - Kurssensitivität</li>
+</ul>
+<p><strong>10. Marktstatistik (2 Felder)</strong></p>
+<ul>
+<li><code>price_change</code> - Kursänderung</li>
+<li><code>price_volatility</code> - Volatilität</li>
+</ul>
+<p><strong>11. Zeitstempel (8 Felder)</strong></p>
+<ul>
+<li><code>time</code>, <code>time_msc</code> - Zeit der letzten Aktualisierung (in der Zeitzone des Broker-Servers)</li>
+<li><code>start_time</code> - Startzeit des Handels</li>
+<li><code>expiration_time</code> - Verfallszeit</li>
+<li><code>time_utc</code>, <code>time_msc_utc</code> - Zeit der letzten Aktualisierung in UTC</li>
+<li><code>start_time_utc</code>, <code>expiration_time_utc</code> - Startzeit des Handels / Verfallszeit in UTC</li>
+</ul>
+<p><strong>12. Handelsmodi (9 Felder)</strong></p>
+<ul>
+<li><code>trade_calc_mode</code> - Berechnungsmodus</li>
+<li><code>trade_mode</code> - Handelsmodus</li>
+<li><code>trade_exe_mode</code> - Ausführungsmodus</li>
+<li><code>expiration_mode</code> - Verfallsmodus der Order</li>
+<li><code>filling_mode</code> - Füllmodus der Order</li>
+<li><code>order_mode</code> - Order-Modus</li>
+<li><code>order_gtc_mode</code> - GTC-Modus</li>
+<li><code>chart_mode</code> - Chart-Modus</li>
+<li><code>ticks_book_depth</code> - Markttiefe (Book Depth)</li>
+</ul>
+<p><strong>13. Identifikatoren und Beschreibung (11 Felder)</strong></p>
+<ul>
+<li><code>name</code> - Symbolname</li>
+<li><code>sym_description</code> - Symbolbeschreibung (Hinweis: der Feldname ist <code>sym_description</code>, nicht <code>description</code>)</li>
+<li><code>path</code> - Symbolpfad</li>
+<li><code>currency_base</code>, <code>currency_profit</code>, <code>currency_margin</code> - Währungen</li>
+<li><code>isin</code> - ISIN-Code</li>
+<li><code>basis</code> - Basis</li>
+<li><code>category</code> - Kategorie</li>
+<li><code>page</code> - Seite</li>
+<li><code>formula</code> - Formel</li>
+</ul>
+<p><strong>14. Klassifizierung (6 Felder)</strong></p>
+<ul>
+<li><code>sector</code>, <code>sector_name</code> - Sektor</li>
+<li><code>industry</code>, <code>industry_name</code> - Branche</li>
+<li><code>country</code> - Land</li>
+<li><code>bank</code> - Bank</li>
+</ul>
+<p><strong>15. Anzeige und Status (6 Felder)</strong></p>
+<ul>
+<li><code>exist</code> - Symbol existiert</li>
+<li><code>select</code> - Symbol ausgewählt</li>
+<li><code>visible</code> - Symbol sichtbar</li>
+<li><code>subscription_delay</code> - Abonnement-Verzögerung</li>
+<li><code>background_color</code> - Hintergrundfarbe</li>
+<li><code>custom</code> - Benutzerdefinierte Daten</li>
+</ul>
+<p><strong>16. Börse (1 Feld)</strong></p>
+<ul>
+<li><code>exchange</code> - Name der Börse</li>
+</ul>
+<p><strong>Insgesamt: 116 Felder</strong>, die vollständige Symbolinformationen in einem einzigen effizienten Aufruf liefern.</p>
+<hr />
+<h2 id="eingabe">🔽 Eingabe<a class="headerlink" href="#eingabe" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request</code></td>
+<td><code>SymbolParamsManyRequest</code> (erforderlich)</td>
+<td>Anfrage-Objekt mit Filter-/Paginierungsparametern</td>
+</tr>
+<tr>
+<td><code>deadline</code></td>
+<td><code>datetime</code> (optional)</td>
+<td>Deadline für den gRPC-Aufruf (UTC datetime)</td>
+</tr>
+<tr>
+<td><code>cancellation_event</code></td>
+<td><code>asyncio.Event</code> (optional)</td>
+<td>Event zum Abbrechen der Operation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="anfrage-felder">Anfrage-Felder:<a class="headerlink" href="#anfrage-felder" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>symbol_name</code></td>
+<td><code>string</code> (optional)</td>
+<td>Filter nach Symbolname (fehlt oder leer = alle Symbole)</td>
+</tr>
+<tr>
+<td><code>sort_type</code></td>
+<td><code>AH_SYMBOL_PARAMS_MANY_SORT_TYPE</code> (optional)</td>
+<td>Sortierreihenfolge der Ergebnisse</td>
+</tr>
+<tr>
+<td><code>page_number</code></td>
+<td><code>int32</code> (optional)</td>
+<td>Seitennummer für die Paginierung (nullbasiert, Standard 0)</td>
+</tr>
+<tr>
+<td><code>items_per_page</code></td>
+<td><code>int32</code> (optional)</td>
+<td>Elemente pro Seite (0 oder fehlt = alle Elemente)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ausgabe">⬆️ Ausgabe<a class="headerlink" href="#ausgabe" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Python-Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>symbol_infos</code></td>
+<td><code>repeated SymbolParameters</code></td>
+<td><code>list[SymbolParameters]</code></td>
+<td>Liste von Symbol-Parameter-Objekten</td>
+</tr>
+<tr>
+<td><code>symbols_total</code></td>
+<td><code>int32</code></td>
+<td><code>int</code></td>
+<td>Gesamtzahl der Symbole</td>
+</tr>
+<tr>
+<td><code>page_number</code></td>
+<td><code>int32</code> (optional)</td>
+<td><code>int</code></td>
+<td>Aktuelle Seitennummer</td>
+</tr>
+<tr>
+<td><code>items_per_page</code></td>
+<td><code>int32</code> (optional)</td>
+<td><code>int</code></td>
+<td>Elemente pro Seite</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rückgabewert:</strong> Die Methode gibt ein <code>SymbolParamsManyData</code>-Objekt mit einer Liste von Symbol-Parametern und Paginierungsinformationen zurück.</p>
+<hr />
+<h2 id="zugehorige-enums-aus-proto">🧱 Zugehörige Enums (aus proto)<a class="headerlink" href="#zugehorige-enums-aus-proto" title="Permanent link">¶</a></h2>
+<blockquote>
+<p><strong>Hinweis:</strong> Alle Enums sind über das Modul <code>mt5_term_api_account_helper_pb2</code> zugänglich. Diese Methode verwendet <strong>14 Enums</strong> mit insgesamt <strong>231 Konstanten</strong>.</p>
+</blockquote>
+<h3 id="ah_symbol_params_many_sort_type-anfrage-parameter"><code>AH_SYMBOL_PARAMS_MANY_SORT_TYPE</code> (Anfrage-Parameter)<a class="headerlink" href="#ah_symbol_params_many_sort_type-anfrage-parameter" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AH_PARAMS_MANY_SORT_TYPE_SYMBOL_NAME_ASC</code></td>
+<td>0</td>
+<td>Symbolname aufsteigend (A-Z)</td>
+</tr>
+<tr>
+<td><code>AH_PARAMS_MANY_SORT_TYPE_SYMBOL_NAME_DESC</code></td>
+<td>1</td>
+<td>Symbolname absteigend (Z-A)</td>
+</tr>
+<tr>
+<td><code>AH_PARAMS_MANY_SORT_TYPE_MQL_INDEX_ASC</code></td>
+<td>2</td>
+<td>MQL-Index aufsteigend</td>
+</tr>
+<tr>
+<td><code>AH_PARAMS_MANY_SORT_TYPE_MQL_INDEX_DESC</code></td>
+<td>3</td>
+<td>MQL-Index absteigend</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_chart_mode-fur-feld-chart_mode"><code>BMT5_ENUM_SYMBOL_CHART_MODE</code> (für Feld <code>chart_mode</code>)<a class="headerlink" href="#bmt5_enum_symbol_chart_mode-fur-feld-chart_mode" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_CHART_MODE_BID</code></td>
+<td>0</td>
+<td>Bars basierend auf Bid-Kursen</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CHART_MODE_LAST</code></td>
+<td>1</td>
+<td>Bars basierend auf Last-Kursen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_order_type_filling-fur-feld-filling_mode"><code>BMT5_ENUM_ORDER_TYPE_FILLING</code> (für Feld <code>filling_mode</code>)<a class="headerlink" href="#bmt5_enum_order_type_filling-fur-feld-filling_mode" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_ORDER_FILLING_FOK</code></td>
+<td>0</td>
+<td>Fill or Kill - vollständig ausführen oder stornieren</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_FILLING_IOC</code></td>
+<td>1</td>
+<td>Immediate or Cancel - verfügbares Volumen ausführen</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_FILLING_RETURN</code></td>
+<td>2</td>
+<td>Ausführungsmodus Return</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_FILLING_BOC</code></td>
+<td>3</td>
+<td>Book or Cancel - Order ins Orderbuch stellen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_industry-fur-feld-industry"><code>BMT5_ENUM_SYMBOL_INDUSTRY</code> (für Feld <code>industry</code>)<a class="headerlink" href="#bmt5_enum_symbol_industry-fur-feld-industry" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_INDUSTRY_UNDEFINED</code></td>
+<td>0</td>
+<td>Nicht definiert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AGRICULTURAL_INPUTS</code></td>
+<td>1</td>
+<td>Landwirtschaftliche Betriebsmittel</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ALUMINIUM</code></td>
+<td>2</td>
+<td>Aluminium</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BUILDING_MATERIALS</code></td>
+<td>3</td>
+<td>Baustoffe</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CHEMICALS</code></td>
+<td>4</td>
+<td>Chemische Produkte</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_COKING_COAL</code></td>
+<td>5</td>
+<td>Kokskohle</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_COPPER</code></td>
+<td>6</td>
+<td>Kupfer</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_GOLD</code></td>
+<td>7</td>
+<td>Gold</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_LUMBER_WOOD</code></td>
+<td>8</td>
+<td>Schnittholz und Holz</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INDUSTRIAL_METALS</code></td>
+<td>9</td>
+<td>Industriemetalle</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PRECIOUS_METALS</code></td>
+<td>10</td>
+<td>Edelmetalle</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PAPER</code></td>
+<td>11</td>
+<td>Papier</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SILVER</code></td>
+<td>12</td>
+<td>Silber</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SPECIALTY_CHEMICALS</code></td>
+<td>13</td>
+<td>Spezialchemie</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_STEEL</code></td>
+<td>14</td>
+<td>Stahl</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ADVERTISING</code></td>
+<td>15</td>
+<td>Werbung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BROADCASTING</code></td>
+<td>16</td>
+<td>Rundfunk</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_GAMING_MULTIMEDIA</code></td>
+<td>17</td>
+<td>Gaming und Multimedia</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ENTERTAINMENT</code></td>
+<td>18</td>
+<td>Unterhaltung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INTERNET_CONTENT</code></td>
+<td>19</td>
+<td>Internet-Content</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PUBLISHING</code></td>
+<td>20</td>
+<td>Verlagswesen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TELECOM</code></td>
+<td>21</td>
+<td>Telekommunikation</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_APPAREL_MANUFACTURING</code></td>
+<td>22</td>
+<td>Bekleidungsherstellung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_APPAREL_RETAIL</code></td>
+<td>23</td>
+<td>Bekleidungseinzelhandel</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AUTO_MANUFACTURERS</code></td>
+<td>24</td>
+<td>Automobilhersteller</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AUTO_PARTS</code></td>
+<td>25</td>
+<td>Autoteile</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AUTO_DEALERSHIP</code></td>
+<td>26</td>
+<td>Autohändler</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DEPARTMENT_STORES</code></td>
+<td>27</td>
+<td>Kaufhäuser</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FOOTWEAR_ACCESSORIES</code></td>
+<td>28</td>
+<td>Schuhe und Accessoires</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FURNISHINGS</code></td>
+<td>29</td>
+<td>Möbel und Einrichtungsgegenstände</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_GAMBLING</code></td>
+<td>30</td>
+<td>Glücksspiel</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_HOME_IMPROV_RETAIL</code></td>
+<td>31</td>
+<td>Einzelhandel für Heimwerkerbedarf</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INTERNET_RETAIL</code></td>
+<td>32</td>
+<td>Internet-Handel</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_LEISURE</code></td>
+<td>33</td>
+<td>Freizeit</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_LODGING</code></td>
+<td>34</td>
+<td>Beherbergung/Unterkunft</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_LUXURY_GOODS</code></td>
+<td>35</td>
+<td>Luxusgüter</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PACKAGING_CONTAINERS</code></td>
+<td>36</td>
+<td>Verpackungen und Behälter</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PERSONAL_SERVICES</code></td>
+<td>37</td>
+<td>Persönliche Dienstleistungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RECREATIONAL_VEHICLES</code></td>
+<td>38</td>
+<td>Freizeitfahrzeuge</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RESIDENT_CONSTRUCTION</code></td>
+<td>39</td>
+<td>Wohnungsbau</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RESORTS_CASINOS</code></td>
+<td>40</td>
+<td>Resorts und Casinos</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RESTAURANTS</code></td>
+<td>41</td>
+<td>Restaurants</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SPECIALTY_RETAIL</code></td>
+<td>42</td>
+<td>Spezialisierter Einzelhandel</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TEXTILE_MANUFACTURING</code></td>
+<td>43</td>
+<td>Textilherstellung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TRAVEL_SERVICES</code></td>
+<td>44</td>
+<td>Reisedienstleistungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BEVERAGES_BREWERS</code></td>
+<td>45</td>
+<td>Getränke - Brauereien</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BEVERAGES_NON_ALCO</code></td>
+<td>46</td>
+<td>Getränke - alkoholfrei</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BEVERAGES_WINERIES</code></td>
+<td>47</td>
+<td>Getränke - Weingüter</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CONFECTIONERS</code></td>
+<td>48</td>
+<td>Süßwarenhersteller</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DISCOUNT_STORES</code></td>
+<td>49</td>
+<td>Discounter</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_EDUCATION_TRAINIG</code></td>
+<td>50</td>
+<td>Bildung und Ausbildung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FARM_PRODUCTS</code></td>
+<td>51</td>
+<td>Landwirtschaftliche Erzeugnisse</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FOOD_DISTRIBUTION</code></td>
+<td>52</td>
+<td>Lebensmittelvertrieb</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_GROCERY_STORES</code></td>
+<td>53</td>
+<td>Lebensmittelgeschäfte</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_HOUSEHOLD_PRODUCTS</code></td>
+<td>54</td>
+<td>Haushaltswaren</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PACKAGED_FOODS</code></td>
+<td>55</td>
+<td>Verpackte Lebensmittel</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TOBACCO</code></td>
+<td>56</td>
+<td>Tabak</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_DRILLING</code></td>
+<td>57</td>
+<td>Öl- und Gasbohrungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_EP</code></td>
+<td>58</td>
+<td>Öl und Gas: Exploration und Förderung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_EQUIPMENT</code></td>
+<td>59</td>
+<td>Öl- und Gasausrüstung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_INTEGRATED</code></td>
+<td>60</td>
+<td>Öl und Gas: integriert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_MIDSTREAM</code></td>
+<td>61</td>
+<td>Öl und Gas: Transport</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_REFINING</code></td>
+<td>62</td>
+<td>Öl und Gas: Raffinierung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_THERMAL_COAL</code></td>
+<td>63</td>
+<td>Kraftwerkskohle</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_URANIUM</code></td>
+<td>64</td>
+<td>Uran</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_EXCHANGE_TRADED_FUND</code></td>
+<td>65</td>
+<td>Börsengehandelter Fonds (ETF)</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ASSETS_MANAGEMENT</code></td>
+<td>66</td>
+<td>Vermögensverwaltung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BANKS_DIVERSIFIED</code></td>
+<td>67</td>
+<td>Banken - diversifiziert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BANKS_REGIONAL</code></td>
+<td>68</td>
+<td>Banken - regional</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CAPITAL_MARKETS</code></td>
+<td>69</td>
+<td>Kapitalmärkte</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CLOSE_END_FUND_DEBT</code></td>
+<td>70</td>
+<td>Geschlossener Fonds - Anleihen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CLOSE_END_FUND_EQUITY</code></td>
+<td>71</td>
+<td>Geschlossener Fonds - Aktien</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CLOSE_END_FUND_FOREIGN</code></td>
+<td>72</td>
+<td>Geschlossener Fonds - ausländisch</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CREDIT_SERVICES</code></td>
+<td>73</td>
+<td>Kreditdienstleistungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FINANCIAL_CONGLOMERATE</code></td>
+<td>74</td>
+<td>Finanzkonglomerat</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FINANCIAL_DATA_EXCHANGE</code></td>
+<td>75</td>
+<td>Finanzdaten und Börsen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_BROKERS</code></td>
+<td>76</td>
+<td>Versicherungsmakler</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_DIVERSIFIED</code></td>
+<td>77</td>
+<td>Versicherung - diversifiziert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_LIFE</code></td>
+<td>78</td>
+<td>Versicherung - Leben</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_PROPERTY</code></td>
+<td>79</td>
+<td>Versicherung - Sach- und Schadenversicherung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_REINSURANCE</code></td>
+<td>80</td>
+<td>Versicherung - Rückversicherung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_SPECIALTY</code></td>
+<td>81</td>
+<td>Versicherung - spezialisiert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MORTGAGE_FINANCE</code></td>
+<td>82</td>
+<td>Hypothekenfinanzierung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SHELL_COMPANIES</code></td>
+<td>83</td>
+<td>Mantelgesellschaften</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BIOTECHNOLOGY</code></td>
+<td>84</td>
+<td>Biotechnologie</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DIAGNOSTICS_RESEARCH</code></td>
+<td>85</td>
+<td>Diagnostik und Forschung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DRUGS_MANUFACTURERS</code></td>
+<td>86</td>
+<td>Arzneimittelhersteller - allgemein</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DRUGS_MANUFACTURERS_SPEC</code></td>
+<td>87</td>
+<td>Arzneimittelhersteller - spezialisiert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_HEALTHCARE_PLANS</code></td>
+<td>88</td>
+<td>Krankenversicherungspläne</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_HEALTH_INFORMATION</code></td>
+<td>89</td>
+<td>Informationsdienste im Gesundheitswesen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MEDICAL_FACILITIES</code></td>
+<td>90</td>
+<td>Medizinische Einrichtungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MEDICAL_DEVICES</code></td>
+<td>91</td>
+<td>Medizingeräte</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MEDICAL_DISTRIBUTION</code></td>
+<td>92</td>
+<td>Medizinvertrieb</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MEDICAL_INSTRUMENTS</code></td>
+<td>93</td>
+<td>Medizinische Instrumente und Verbrauchsmaterialien</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PHARM_RETAILERS</code></td>
+<td>94</td>
+<td>Pharma-Einzelhändler</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AEROSPACE_DEFENSE</code></td>
+<td>95</td>
+<td>Luft- und Raumfahrt und Verteidigung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AIRLINES</code></td>
+<td>96</td>
+<td>Fluggesellschaften</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AIRPORTS_SERVICES</code></td>
+<td>97</td>
+<td>Flughäfen und Flugdienste</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BUILDING_PRODUCTS</code></td>
+<td>98</td>
+<td>Bauprodukte und Ausrüstung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BUSINESS_EQUIPMENT</code></td>
+<td>99</td>
+<td>Geschäftsausrüstung und Verbrauchsmaterialien</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CONGLOMERATES</code></td>
+<td>100</td>
+<td>Konglomerate</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CONSULTING_SERVICES</code></td>
+<td>101</td>
+<td>Beratungsdienstleistungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ELECTRICAL_EQUIPMENT</code></td>
+<td>102</td>
+<td>Elektroausrüstung und Komponenten</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ENGINEERING_CONSTRUCTION</code></td>
+<td>103</td>
+<td>Ingenieurwesen und Bau</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FARM_HEAVY_MACHINERY</code></td>
+<td>104</td>
+<td>Landwirtschafts- und Schwermaschinen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INDUSTRIAL_DISTRIBUTION</code></td>
+<td>105</td>
+<td>Industrievertrieb</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INFRASTRUCTURE_OPERATIONS</code></td>
+<td>106</td>
+<td>Infrastrukturbetrieb</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FREIGHT_LOGISTICS</code></td>
+<td>107</td>
+<td>Fracht- und Logistikdienstleistungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MARINE_SHIPPING</code></td>
+<td>108</td>
+<td>Seetransport</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_METAL_FABRICATION</code></td>
+<td>109</td>
+<td>Metallverarbeitung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_POLLUTION_CONTROL</code></td>
+<td>110</td>
+<td>Umweltschutz und Aufbereitung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RAILROADS</code></td>
+<td>111</td>
+<td>Eisenbahnen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RENTAL_LEASING</code></td>
+<td>112</td>
+<td>Vermietungs- und Leasingdienste</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SECURITY_PROTECTION</code></td>
+<td>113</td>
+<td>Sicherheits- und Schutzdienste</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SPEALITY_BUSINESS_SERVICES</code></td>
+<td>114</td>
+<td>Spezialisierte Geschäftsdienstleistungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SPEALITY_MACHINERY</code></td>
+<td>115</td>
+<td>Spezialisierte Industriemaschinen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_STUFFING_EMPLOYMENT</code></td>
+<td>116</td>
+<td>Personalvermittlungs- und Beschäftigungsdienste</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TOOLS_ACCESSORIES</code></td>
+<td>117</td>
+<td>Werkzeuge und Zubehör</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TRUCKING</code></td>
+<td>118</td>
+<td>Lkw-Transport</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_WASTE_MANAGEMENT</code></td>
+<td>119</td>
+<td>Abfallwirtschaft</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REAL_ESTATE_DEVELOPMENT</code></td>
+<td>120</td>
+<td>Immobilien - Entwicklung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REAL_ESTATE_DIVERSIFIED</code></td>
+<td>121</td>
+<td>Immobilien - diversifiziert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REAL_ESTATE_SERVICES</code></td>
+<td>122</td>
+<td>Immobiliendienstleistungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_DIVERSIFIED</code></td>
+<td>123</td>
+<td>REIT - diversifiziert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_HEALTCARE</code></td>
+<td>124</td>
+<td>REIT - Gesundheitseinrichtungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_HOTEL_MOTEL</code></td>
+<td>125</td>
+<td>REIT - Hotels und Motels</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_INDUSTRIAL</code></td>
+<td>126</td>
+<td>REIT - Industrie</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_MORTAGE</code></td>
+<td>127</td>
+<td>REIT - Hypotheken</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_OFFICE</code></td>
+<td>128</td>
+<td>REIT - Büro</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_RESIDENTAL</code></td>
+<td>129</td>
+<td>REIT - Wohnen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_RETAIL</code></td>
+<td>130</td>
+<td>REIT - Einzelhandel</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_SPECIALITY</code></td>
+<td>131</td>
+<td>REIT - spezialisiert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_COMMUNICATION_EQUIPMENT</code></td>
+<td>132</td>
+<td>Kommunikationsausrüstung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_COMPUTER_HARDWARE</code></td>
+<td>133</td>
+<td>Computer-Hardware</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CONSUMER_ELECTRONICS</code></td>
+<td>134</td>
+<td>Unterhaltungselektronik</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ELECTRONIC_COMPONENTS</code></td>
+<td>135</td>
+<td>Elektronische Komponenten</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ELECTRONIC_DISTRIBUTION</code></td>
+<td>136</td>
+<td>Vertrieb von Elektronik und Computern</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_IT_SERVICES</code></td>
+<td>137</td>
+<td>IT-Dienstleistungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SCIENTIFIC_INSTRUMENTS</code></td>
+<td>138</td>
+<td>Wissenschaftliche und technische Instrumente</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SEMICONDUCTOR_EQUIPMENT</code></td>
+<td>139</td>
+<td>Halbleiterausrüstung und -materialien</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SEMICONDUCTORS</code></td>
+<td>140</td>
+<td>Halbleiter</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SOFTWARE_APPLICATION</code></td>
+<td>141</td>
+<td>Software - Anwendungen</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SOFTWARE_INFRASTRUCTURE</code></td>
+<td>142</td>
+<td>Software - Infrastruktur</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SOLAR</code></td>
+<td>143</td>
+<td>Solarenergie</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_DIVERSIFIED</code></td>
+<td>144</td>
+<td>Versorger - diversifiziert</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_POWERPRODUCERS</code></td>
+<td>145</td>
+<td>Versorger - unabhängige Energieerzeuger</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_RENEWABLE</code></td>
+<td>146</td>
+<td>Versorger - erneuerbare Energien</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_REGULATED_ELECTRIC</code></td>
+<td>147</td>
+<td>Versorger - regulierte Stromversorgung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_REGULATED_GAS</code></td>
+<td>148</td>
+<td>Versorger - regulierte Gasversorgung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_REGULATED_WATER</code></td>
+<td>149</td>
+<td>Versorger - regulierte Wasserversorgung</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_FIRST</code></td>
+<td>150</td>
+<td>Versorger - erster (Bereichsmarkierung)</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_LAST</code></td>
+<td>151</td>
+<td>Versorger - letzter (Bereichsmarkierung)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_option_mode-fur-feld-option_mode"><code>BMT5_ENUM_SYMBOL_OPTION_MODE</code> (für Feld <code>option_mode</code>)<a class="headerlink" href="#bmt5_enum_symbol_option_mode-fur-feld-option_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_OPTION_MODE_EUROPEAN</code></td>
+<td>0</td>
+<td>Europäische Option - Ausübung nur bei Verfall</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_OPTION_MODE_AMERICAN</code></td>
+<td>1</td>
+<td>Amerikanische Option - Ausübung jederzeit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_option_right-fur-feld-option_right"><code>BMT5_ENUM_SYMBOL_OPTION_RIGHT</code> (für Feld <code>option_right</code>)<a class="headerlink" href="#bmt5_enum_symbol_option_right-fur-feld-option_right" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_OPTION_RIGHT_CALL</code></td>
+<td>0</td>
+<td>Call-Option - Recht zu kaufen</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_OPTION_RIGHT_PUT</code></td>
+<td>1</td>
+<td>Put-Option - Recht zu verkaufen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_order_gtc_mode-fur-feld-order_gtc_mode"><code>BMT5_ENUM_SYMBOL_ORDER_GTC_MODE</code> (für Feld <code>order_gtc_mode</code>)<a class="headerlink" href="#bmt5_enum_symbol_order_gtc_mode-fur-feld-order_gtc_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_ORDERS_GTC</code></td>
+<td>0</td>
+<td>Good-Till-Cancelled-Orders erlaubt</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_ORDERS_DAILY</code></td>
+<td>1</td>
+<td>Nur Tages-Orders</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_ORDERS_DAILY_EXCLUDING_STOPS</code></td>
+<td>2</td>
+<td>Täglich, außer Stops</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_order_type-fur-feld-order_mode"><code>BMT5_ENUM_ORDER_TYPE</code> (für Feld <code>order_mode</code>)<a class="headerlink" href="#bmt5_enum_order_type-fur-feld-order_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_ORDER_TYPE_BUY</code></td>
+<td>0</td>
+<td>Market-Buy-Order</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_SELL</code></td>
+<td>1</td>
+<td>Market-Sell-Order</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_BUY_LIMIT</code></td>
+<td>2</td>
+<td>Buy-Limit-Pending-Order</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_SELL_LIMIT</code></td>
+<td>3</td>
+<td>Sell-Limit-Pending-Order</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_BUY_STOP</code></td>
+<td>4</td>
+<td>Buy-Stop-Pending-Order</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_SELL_STOP</code></td>
+<td>5</td>
+<td>Sell-Stop-Pending-Order</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_BUY_STOP_LIMIT</code></td>
+<td>6</td>
+<td>Buy-Stop-Limit-Pending-Order</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_SELL_STOP_LIMIT</code></td>
+<td>7</td>
+<td>Sell-Stop-Limit-Pending-Order</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_CLOSE_BY</code></td>
+<td>8</td>
+<td>Close-By-Order</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_sector-fur-feld-sector"><code>BMT5_ENUM_SYMBOL_SECTOR</code> (für Feld <code>sector</code>)<a class="headerlink" href="#bmt5_enum_symbol_sector-fur-feld-sector" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SECTOR_UNDEFINED</code></td>
+<td>0</td>
+<td>Sektor nicht definiert</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_BASIC_MATERIALS</code></td>
+<td>1</td>
+<td>Grundstoffe</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_COMMUNICATION_SERVICES</code></td>
+<td>2</td>
+<td>Kommunikationsdienste</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_CONSUMER_CYCLICAL</code></td>
+<td>3</td>
+<td>Zyklische Konsumgüter</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_CONSUMER_DEFENSIVE</code></td>
+<td>4</td>
+<td>Defensive Konsumgüter</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_CURRENCY</code></td>
+<td>5</td>
+<td>Währung</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_CURRENCY_CRYPTO</code></td>
+<td>6</td>
+<td>Kryptowährung</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_ENERGY</code></td>
+<td>7</td>
+<td>Energie</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_FINANCIAL</code></td>
+<td>8</td>
+<td>Finanzen</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_HEALTHCARE</code></td>
+<td>9</td>
+<td>Gesundheitswesen</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_INDUSTRIALS</code></td>
+<td>10</td>
+<td>Industrie</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_REAL_ESTATE</code></td>
+<td>11</td>
+<td>Immobilien</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_TECHNOLOGY</code></td>
+<td>12</td>
+<td>Technologie</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_UTILITIES</code></td>
+<td>13</td>
+<td>Versorger</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_swap_mode-fur-feld-swap_mode"><code>BMT5_ENUM_SYMBOL_SWAP_MODE</code> (für Feld <code>swap_mode</code>)<a class="headerlink" href="#bmt5_enum_symbol_swap_mode-fur-feld-swap_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_DISABLED</code></td>
+<td>0</td>
+<td>Keine Swaps</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_POINTS</code></td>
+<td>1</td>
+<td>Swaps in Points</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_CURRENCY_SYMBOL</code></td>
+<td>2</td>
+<td>Swaps in der Basiswährung des Symbols</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_CURRENCY_MARGIN</code></td>
+<td>3</td>
+<td>Swaps in der Margin-Währung</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_CURRENCY_DEPOSIT</code></td>
+<td>4</td>
+<td>Swaps in der Einzahlungswährung</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_CURRENCY_PROFIT</code></td>
+<td>5</td>
+<td>Swaps in der Gewinnwährung</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_INTEREST_CURRENT</code></td>
+<td>6</td>
+<td>Jährlicher Zins vom aktuellen Kurs</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_INTEREST_OPEN</code></td>
+<td>7</td>
+<td>Jährlicher Zins vom Eröffnungskurs</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_REOPEN_CURRENT</code></td>
+<td>8</td>
+<td>Wiedereröffnung zum aktuellen Kurs</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_REOPEN_BID</code></td>
+<td>9</td>
+<td>Wiedereröffnung zum Bid-Kurs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_day_of_week-fur-feld-swap_rollover_3days"><code>BMT5_ENUM_DAY_OF_WEEK</code> (für Feld <code>swap_rollover_3days</code>)<a class="headerlink" href="#bmt5_enum_day_of_week-fur-feld-swap_rollover_3days" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SUNDAY</code></td>
+<td>0</td>
+<td>Sonntag</td>
+</tr>
+<tr>
+<td><code>BMT5_MONDAY</code></td>
+<td>1</td>
+<td>Montag</td>
+</tr>
+<tr>
+<td><code>BMT5_TUESDAY</code></td>
+<td>2</td>
+<td>Dienstag</td>
+</tr>
+<tr>
+<td><code>BMT5_WEDNESDAY</code></td>
+<td>3</td>
+<td>Mittwoch</td>
+</tr>
+<tr>
+<td><code>BMT5_THURSDAY</code></td>
+<td>4</td>
+<td>Donnerstag</td>
+</tr>
+<tr>
+<td><code>BMT5_FRIDAY</code></td>
+<td>5</td>
+<td>Freitag</td>
+</tr>
+<tr>
+<td><code>BMT5_SATURDAY</code></td>
+<td>6</td>
+<td>Samstag</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_calc_mode-fur-feld-trade_calc_mode"><code>BMT5_ENUM_SYMBOL_CALC_MODE</code> (für Feld <code>trade_calc_mode</code>)<a class="headerlink" href="#bmt5_enum_symbol_calc_mode-fur-feld-trade_calc_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_FOREX</code></td>
+<td>0</td>
+<td>Forex-Modus</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_FOREX_NO_LEVERAGE</code></td>
+<td>1</td>
+<td>Forex ohne Hebel</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_FUTURES</code></td>
+<td>2</td>
+<td>Futures</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_CFD</code></td>
+<td>3</td>
+<td>CFD</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_CFDINDEX</code></td>
+<td>4</td>
+<td>CFD auf Index</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_CFDLEVERAGE</code></td>
+<td>5</td>
+<td>CFD mit Hebel</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_STOCKS</code></td>
+<td>6</td>
+<td>Börsenaktien</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_FUTURES</code></td>
+<td>7</td>
+<td>Börsen-Futures</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_FUTURES_FORTS</code></td>
+<td>8</td>
+<td>FORTS-Futures</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_BONDS</code></td>
+<td>9</td>
+<td>Börsenanleihen</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_STOCKS_MOEX</code></td>
+<td>10</td>
+<td>MOEX-Aktien</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_BONDS_MOEX</code></td>
+<td>11</td>
+<td>MOEX-Anleihen</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_SERV_COLLATERAL</code></td>
+<td>12</td>
+<td>Sicherheitenhinterlegung</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_trade_execution-fur-feld-trade_exe_mode"><code>BMT5_ENUM_SYMBOL_TRADE_EXECUTION</code> (für Feld <code>trade_exe_mode</code>)<a class="headerlink" href="#bmt5_enum_symbol_trade_execution-fur-feld-trade_exe_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_EXECUTION_REQUEST</code></td>
+<td>0</td>
+<td>Ausführung auf Anfrage</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_EXECUTION_INSTANT</code></td>
+<td>1</td>
+<td>Sofortige Ausführung</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_EXECUTION_MARKET</code></td>
+<td>2</td>
+<td>Market-Ausführung</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_EXECUTION_EXCHANGE</code></td>
+<td>3</td>
+<td>Börsen-Ausführung</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_trade_mode-fur-feld-trade_mode"><code>BMT5_ENUM_SYMBOL_TRADE_MODE</code> (für Feld <code>trade_mode</code>)<a class="headerlink" href="#bmt5_enum_symbol_trade_mode-fur-feld-trade_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python-Konstanten:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Konstante</th>
+<th>Wert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_DISABLED</code></td>
+<td>0</td>
+<td>Handel deaktiviert</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_LONGONLY</code></td>
+<td>1</td>
+<td>Nur Long-Positionen erlaubt</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_SHORTONLY</code></td>
+<td>2</td>
+<td>Nur Short-Positionen erlaubt</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_CLOSEONLY</code></td>
+<td>3</td>
+<td>Nur Schließen</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_FULL</code></td>
+<td>4</td>
+<td>Voller Handelsmodus</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="hinweise-tipps">🧩 Hinweise &amp; Tipps<a class="headerlink" href="#hinweise-tipps" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Automatische Wiederverbindung:</strong> Eingebauter Schutz gegen vorübergehende gRPC-Fehler mit automatischer Wiederverbindung über <code>execute_with_reconnect</code>.</li>
+<li><strong>Standard-Timeout:</strong> Wenn <code>deadline</code> gleich <code>None</code> ist, wartet die Methode unbegrenzt (oder bis zum Server-Timeout).</li>
+<li><strong>EMPFOHLENE Methode:</strong> Dies ist der effizienteste Weg, um Symboldaten abzurufen - ein Aufruf gibt 100+ Felder zurück.</li>
+<li><strong>Performance:</strong> Alle Parameter in einem Aufruf abzurufen ist deutlich schneller als mehrere <code>symbol_info_*</code>-Aufrufe.</li>
+<li><strong>Aufbau der Anfrage:</strong> Erstellen Sie ein <code>SymbolParamsManyRequest</code>-Objekt und setzen Sie die gewünschten Felder.</li>
+<li><strong>Abfrage eines einzelnen Symbols:</strong> Setzen Sie <code>symbol_name</code> in der Anfrage, um Daten für ein bestimmtes Symbol zu erhalten.</li>
+<li><strong>Abfrage aller Symbole:</strong> Lassen Sie <code>symbol_name</code> leer, um alle Symbole zu erhalten.</li>
+<li><strong>Paginierung:</strong> Verwenden Sie <code>page_number</code> und <code>items_per_page</code> für große Symbollisten, um die Größe der Nutzlast zu steuern.</li>
+<li><strong>Sortierreihenfolge:</strong> Verwenden Sie <code>sort_type</code>, um die Reihenfolge der Ergebnisse zu steuern (alphabetisch oder nach MQL-Index).</li>
+<li><strong>Zugriff auf Felder:</strong> Greifen Sie direkt auf die Felder der <code>SymbolParameters</code>-Objekte zu (z. B. <code>info.bid</code>, <code>info.spread</code>).</li>
+<li><strong>Vollständige Daten:</strong> Jedes <code>SymbolParameters</code> enthält 112 Felder, darunter Kurse, Volumina, Margin, Swaps, Session-Zeiten usw.</li>
+<li><strong>Nullwerte:</strong> Einige Felder können null sein, wenn sie für den Symboltyp nicht zutreffen.</li>
+</ul>
+<hr />
+<h2 id="anwendungsbeispiele">🔗 Anwendungsbeispiele<a class="headerlink" href="#anwendungsbeispiele" title="Permanent link">¶</a></h2>
+<h3 id="1-alle-parameter-fur-ein-symbol-abrufen-empfohlen">1) Alle Parameter für ein Symbol abrufen (EMPFOHLEN)<a class="headerlink" href="#1-alle-parameter-fur-ein-symbol-abrufen-empfohlen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Anfrage für ein einzelnes Symbol erstellen</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol_name</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Alle Parameter von EURUSD abrufen</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">info</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Symbol: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Beschreibung: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">sym_description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"BID: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ASK: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Spread: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Nachkommastellen: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">digits</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kontraktgröße: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tick-Wert: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_tick_value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Min. Volumen: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_min</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Max. Volumen: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_max</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Volumen-Schritt: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_step</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Swap Long: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">swap_long</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Swap Short: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">swap_short</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="2-alle-symbole-mit-paginierung-abrufen">2) Alle Symbole mit Paginierung abrufen<a class="headerlink" href="#2-alle-symbole-mit-paginierung-abrufen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Anfrage mit Paginierung erstellen</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">request</span><span class="o">.</span><span class="n">page_number</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">request</span><span class="o">.</span><span class="n">items_per_page</span> <span class="o">=</span> <span class="mi">100</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">request</span><span class="o">.</span><span class="n">sort_type</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">AH_PARAMS_MANY_SORT_TYPE_SYMBOL_NAME_ASC</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># Erste Seite abrufen</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Symbole gesamt: </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">symbols_total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Abgerufen: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">)</span><span class="si">}</span><span class="s2"> Symbole auf Seite </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">page_number</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Einträge pro Seite: </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">items_per_page</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="c1"># Erste 10 Symbole anzeigen</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: BID=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">, ASK=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">, Spread=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="3-alle-seiten-durchlaufen">3) Alle Seiten durchlaufen<a class="headerlink" href="#3-alle-seiten-durchlaufen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_all_symbols</span><span class="p">(</span><span class="n">account</span><span class="p">):</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="sd">"""Alle Symbole mithilfe der Paginierung abrufen"""</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">all_symbols</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">page_number</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">items_per_page</span> <span class="o">=</span> <span class="mi">100</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        <span class="c1"># Anfrage für die aktuelle Seite erstellen</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        <span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        <span class="n">request</span><span class="o">.</span><span class="n">page_number</span> <span class="o">=</span> <span class="n">page_number</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>        <span class="n">request</span><span class="o">.</span><span class="n">items_per_page</span> <span class="o">=</span> <span class="n">items_per_page</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>        <span class="c1"># Seite abrufen</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>        <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        <span class="c1"># Symbole zur Liste hinzufügen</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        <span class="n">all_symbols</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">)</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Seite </span><span class="si">{</span><span class="n">page_number</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">)</span><span class="si">}</span><span class="s2"> Symbole abgerufen"</span><span class="p">)</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>        <span class="c1"># Prüfen, ob wir alle Symbole erhalten haben</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_symbols</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbols_total</span><span class="p">:</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>            <span class="k">break</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>        <span class="c1"># Prüfen, ob diese Seite leer war</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>            <span class="k">break</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>        <span class="n">page_number</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Abgerufene Symbole gesamt: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">all_symbols</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>    <span class="k">return</span> <span class="n">all_symbols</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a><span class="c1"># Verwendung</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="n">symbols</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_all_symbols</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="4-spreads-uber-symbole-hinweg-vergleichen">4) Spreads über Symbole hinweg vergleichen<a class="headerlink" href="#4-spreads-uber-symbole-hinweg-vergleichen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Alle Symbole abrufen</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># Nach Spread sortieren (niedrigster zuerst)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">sorted_symbols</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">spread</span><span class="p">)</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Symbole mit den niedrigsten Spreads:"</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Symbol'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Spread'</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Bid'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Ask'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">sorted_symbols</span><span class="p">[:</span><span class="mi">20</span><span class="p">]:</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">bid</span><span class="si">:</span><span class="s2">&lt;10.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">ask</span><span class="si">:</span><span class="s2">&lt;10.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="5-handelbare-symbole-nach-bestimmten-kriterien-finden">5) Handelbare Symbole nach bestimmten Kriterien finden<a class="headerlink" href="#5-handelbare-symbole-nach-bestimmten-kriterien-finden" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Alle Symbole abrufen</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Nach Kriterien filtern</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">tradeable</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="c1"># Prüfen, ob das Symbol die Handelskriterien erfüllt</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="k">if</span> <span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span> <span class="o">&lt;</span> <span class="mi">50</span> <span class="ow">and</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>        <span class="n">info</span><span class="o">.</span><span class="n">volume_min</span> <span class="o">&lt;=</span> <span class="mf">0.01</span> <span class="ow">and</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="n">info</span><span class="o">.</span><span class="n">volume_max</span> <span class="o">&gt;=</span> <span class="mf">1.0</span> <span class="ow">and</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>        <span class="n">tradeable</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>            <span class="s1">'name'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>            <span class="s1">'spread'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="p">,</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>            <span class="s1">'min_volume'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">volume_min</span><span class="p">,</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>            <span class="s1">'max_volume'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">volume_max</span><span class="p">,</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>            <span class="s1">'contract_size'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>        <span class="p">})</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tradeable</span><span class="p">)</span><span class="si">}</span><span class="s2"> handelbare Symbole gefunden:"</span><span class="p">)</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">tradeable</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">: Spread=</span><span class="si">{</span><span class="n">symbol</span><span class="p">[</span><span class="s1">'spread'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>          <span class="sa">f</span><span class="s2">"MinVol=</span><span class="si">{</span><span class="n">symbol</span><span class="p">[</span><span class="s1">'min_volume'</span><span class="p">]</span><span class="si">}</span><span class="s2">, MaxVol=</span><span class="si">{</span><span class="n">symbol</span><span class="p">[</span><span class="s1">'max_volume'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="6-symbol-vergleichstabelle-erstellen">6) Symbol-Vergleichstabelle erstellen<a class="headerlink" href="#6-symbol-vergleichstabelle-erstellen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Bestimmte Symbole abrufen</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">symbols_to_compare</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="s2">"GBPUSD"</span><span class="p">,</span> <span class="s2">"USDJPY"</span><span class="p">,</span> <span class="s2">"XAUUSD"</span><span class="p">]</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbols_to_compare</span><span class="p">:</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">request</span><span class="o">.</span><span class="n">symbol_name</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>        <span class="n">info</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">sym_description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Spread: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Tick-Wert: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_tick_value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Kontraktgröße: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Min./Max.-Volumen: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_min</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_max</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Swap Long/Short: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">swap_long</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">swap_short</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Initial-Margin: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">margin_initial</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="7-symbole-mit-timeout-abrufen">7) Symbole mit Timeout abrufen<a class="headerlink" href="#7-symbole-mit-timeout-abrufen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># Anfrage erstellen</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol_name</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="c1"># Deadline setzen</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">deadline</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>        <span class="n">request</span><span class="p">,</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="n">deadline</span><span class="o">=</span><span class="n">deadline</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="p">)</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>        <span class="n">info</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: Bid=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">, Ask=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Timeout oder Fehler: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="8-handelskosten-aus-den-symbol-parametern-berechnen">8) Handelskosten aus den Symbol-Parametern berechnen<a class="headerlink" href="#8-handelskosten-aus-den-symbol-parametern-berechnen" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">calculate_trading_costs</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="sd">"""Spread-Kosten und Margin-Anforderung berechnen"""</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="c1"># Symbol-Parameter abrufen</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="n">request</span><span class="o">.</span><span class="n">symbol_name</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Symbol </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> nicht gefunden"</span><span class="p">)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="k">return</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>    <span class="n">info</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>    <span class="c1"># Spread-Kosten berechnen</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>    <span class="n">spread_points</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">spread</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>    <span class="n">tick_value</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">trade_tick_value</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>    <span class="n">spread_cost</span> <span class="o">=</span> <span class="n">spread_points</span> <span class="o">*</span> <span class="n">tick_value</span> <span class="o">*</span> <span class="n">volume</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>    <span class="c1"># Margin-Anforderung</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>    <span class="n">margin_initial</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">margin_initial</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>
+<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> Handelskosten (Volumen: </span><span class="si">{</span><span class="n">volume</span><span class="si">}</span><span class="s2">):"</span><span class="p">)</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Spread: </span><span class="si">{</span><span class="n">spread_points</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Spread-Kosten: $</span><span class="si">{</span><span class="n">spread_cost</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Initial-Margin: $</span><span class="si">{</span><span class="n">margin_initial</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Tick-Wert: $</span><span class="si">{</span><span class="n">tick_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Kontraktgröße: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Währung: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">currency_base</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">currency_profit</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>
+<a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a>        <span class="s1">'spread_cost'</span><span class="p">:</span> <span class="n">spread_cost</span><span class="p">,</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a>        <span class="s1">'margin'</span><span class="p">:</span> <span class="n">margin_initial</span><span class="p">,</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a>        <span class="s1">'tick_value'</span><span class="p">:</span> <span class="n">tick_value</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a>    <span class="p">}</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a>
+<a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a><span class="c1"># Verwendung</span>
+<a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a><span class="n">costs</span> <span class="o">=</span> <span class="k">await</span> <span class="n">calculate_trading_costs</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="siehe-auch">📚 Siehe auch<a class="headerlink" href="#siehe-auch" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../symbol_info_double/">symbol_info_double</a> - Eine einzelne double-Eigenschaft abrufen</li>
+<li><a href="../symbol_info_integer/">symbol_info_integer</a> - Eine einzelne integer-Eigenschaft abrufen</li>
+<li><a href="../symbol_info_string/">symbol_info_string</a> - Eine einzelne string-Eigenschaft abrufen</li>
+<li><a href="../symbol_info_tick/">symbol_info_tick</a> - Aktuelle Tick-Daten abrufen</li>
+<li><a href="../symbol_name/">symbol_name</a> - Symbolnamen anhand des Index abrufen</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Zurück zum Seitenanfang
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Fußzeile" >
+        
+          
+          <a href="../symbol_name/" class="md-footer__link md-footer__link--prev" aria-label="Zurück: Symbolnamen anhand des Index abrufen">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Zurück
+              </span>
+              <div class="md-ellipsis">
+                Symbolnamen anhand des Index abrufen
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../symbol_select/" class="md-footer__link md-footer__link--next" aria-label="Weiter: Symbol zu Market Watch hinzufügen oder daraus entfernen">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Weiter
+              </span>
+              <div class="md-ellipsis">
+                Symbol zu Market Watch hinzufügen oder daraus entfernen
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

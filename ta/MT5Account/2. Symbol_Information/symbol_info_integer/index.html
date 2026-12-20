@@ -1,0 +1,2576 @@
+
+<!doctype html>
+<html lang="ta" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/ta/MT5Account/2.%20Symbol_Information/symbol_info_integer/">
+      
+      
+        <link rel="prev" href="../symbol_info_double/">
+      
+      
+        <link rel="next" href="../symbol_info_margin_rate/">
+      
+      
+        
+          <link rel="alternate" href="../../../../MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ru/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../../es/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="es">
+        
+          <link rel="alternate" href="../../../../de/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="de">
+        
+          <link rel="alternate" href="../../../../ar/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../cs/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../../da/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="da">
+        
+          <link rel="alternate" href="../../../../pt-BR/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../../fr/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../../it/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="it">
+        
+          <link rel="alternate" href="../../../../nl/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../../vi/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../../th/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="th">
+        
+          <link rel="alternate" href="../../../../sv/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../../tr/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../../pl/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../../fi/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../../el/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="el">
+        
+          <link rel="alternate" href="../../../../ja/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../../ko/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../../id/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="id">
+        
+          <link rel="alternate" href="../../../../zh-Hant/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../../zh-HK/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../../uk/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../../hi/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../../ms/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../../fa/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../../ur/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ur">
+        
+          <link rel="alternate" href="./" hreflang="ta">
+        
+          <link rel="alternate" href="../../../../my/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="my">
+        
+          <link rel="alternate" href="../../../../km/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="km">
+        
+          <link rel="alternate" href="../../../../lo/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../../he/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="he">
+        
+          <link rel="alternate" href="../../../../tl/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../../nb/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../../ro/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../../hu/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../../zh-Hans/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../../bn/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>symbol-இன் Integer வகை property-ஐப் பெறுதல் - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#symbol-integer-property-" class="md-skip">
+          உள்ளடக்கத்திற்கு செல்க
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="தலைப்பு">
+    <a href="../../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              symbol-இன் Integer வகை property-ஐப் பெறுதல்
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="மொழியைத் தேர்ந்தெடுக்கவும்">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">TA</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ru/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../es/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../de/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ar/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../cs/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../da/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../pt-BR/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fr/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../it/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../nl/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../vi/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../th/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../sv/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../tr/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../pl/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fi/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../el/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ja/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ko/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../id/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-Hant/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-HK/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../uk/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../hi/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ms/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fa/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ur/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="ta"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../my/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../km/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../lo/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../he/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../tl/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../nb/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ro/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../hu/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-Hans/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../bn/MT5Account/2.%20Symbol_Information/symbol_info_integer/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="தேடு" placeholder="தேடு" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="தேடு">
+        
+        <button type="reset" class="md-search__icon md-icon" title="அழிக்கவும்" aria-label="அழிக்கவும்" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            தேடலைத் துவக்குகிறது
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="களஞ்சியத்திற்குச் செல்லவும்" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="வழிசெலுத்தல்" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="களஞ்சியத்திற்குச் செல்லவும்" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    முகப்பு
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    வழிகாட்டிகள்
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    வழிகாட்டிகள்
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    தொடங்குதல்
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    உங்கள் முதல் திட்டம்
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    திட்ட வரைபடம்
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    சொற்களஞ்சியம்
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    தொடக்கர்களுக்கான MT5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC ஸ்ட்ரீமிங்
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    திரும்பும் குறியீடுகள்
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM குறிப்பு
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf ஆய்வு
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode சாண்ட்பாக்ஸ்
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK சூழல் அமைப்பு
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API குறிப்பு
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API குறிப்பு
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    உத்திகள்
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    உத்திகள்
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    முதன்மை மேற்பார்வை
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="உள்ளடக்க அட்டவணை">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      உள்ளடக்க அட்டவணை
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 சுருக்கமாக
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 நோக்கம்
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 வழிகாட்டி
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        செயல்முறையின் கையொப்பம்
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔽 உள்ளீடு
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⬆️ வெளியீடு
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enum-proto-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 தொடர்புடைய enum-கள் (proto-விலிருந்து)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧱 தொடர்புடைய enum-கள் (proto-விலிருந்து)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#symbolinfointegerproperty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SymbolInfoIntegerProperty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#symbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        symbol நிலை மற்றும் காட்சி
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        வகைப்பாடு
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        நேரம் மற்றும் துல்லியம்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spread-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spread மற்றும் Volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session தரவு
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trading-property-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trading property-கள்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-mode-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order மற்றும் காலாவதி mode-கள்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#swap-margin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swap மற்றும் Margin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        விருப்பங்கள்
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 குறிப்புகள் மற்றும் ஆலோசனைகள்
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 பயன்பாட்டு எடுத்துக்காட்டுகள்
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 பயன்பாட்டு எடுத்துக்காட்டுகள்">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-symbol-spread-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) symbol-இன் தசம இலக்கங்கள் மற்றும் spread-ஐப் பெறுதல்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-marketwatch-symbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) MarketWatch-இல் symbol தேர்ந்தெடுக்கப்பட்டுள்ளதா எனச் சரிபார்த்தல்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-trade-mode-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) trade mode-ஐப் பெறுதல்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-quote-timestamp-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) கடைசி quote timestamp-ஐப் பெறுதல்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-order-stops-level-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) order இடுவதற்கு முன் stops level-ஐச் சரிபார்த்தல்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-freeze-level-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6) freeze level-ஐப் பெறுதல்
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7) அனுமதிக்கப்பட்ட order வகைகளைச் சரிபார்த்தல்
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 மேலும் பார்க்க
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="symbol-integer-property-">symbol-இன் Integer வகை property-ஐப் பெறுதல்<a class="headerlink" href="#symbol-integer-property-" title="Permanent link">¶</a></h1>
+<blockquote>
+<p>ஒரு வர்த்தகக் குறியீட்டின் முழு எண் வகைப் பண்பின் மதிப்பைப் பெறலாம்.</p>
+</blockquote>
+<p><strong>API விவரங்கள்:</strong></p>
+<ul>
+<li><strong>கீழ்நிலை API:</strong> <code>MT5Account.symbol_info_integer(...)</code> (இங்கு வரையறுக்கப்பட்டுள்ளது: <code>package/MetaRpcMT5/mt5_account.py</code>)</li>
+<li><strong>gRPC சேவை:</strong> <code>mt5_term_api.MarketInfo</code></li>
+<li><strong>Proto வரையறை:</strong> <code>SymbolInfoInteger</code> (இங்கு வரையறுக்கப்பட்டுள்ளது: <code>mt5-term-api-market-info.proto</code>)</li>
+</ul>
+<h3 id="rpc">RPC<a class="headerlink" href="#rpc" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Service:</strong> <code>mt5_term_api.MarketInfo</code></li>
+<li><strong>Method:</strong> <code>SymbolInfoInteger(SymbolInfoIntegerRequest) -&gt; SymbolInfoIntegerReply</code></li>
+<li><strong>உருவாக்கப்பட்ட low-level client:</strong> <code>MarketInfoStub.SymbolInfoInteger(request, metadata, timeout)</code></li>
+</ul>
+<h2 id="_1">💬 சுருக்கமாக<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>இது என்ன?</strong> ஒரு symbol-இன் integer வகை property மதிப்பை (DIGITS, SPREAD, TRADE_MODE போன்றவை) பெறவும்.</li>
+<li><strong>எதற்குப் பயன்படும்?</strong> முழுத் தரவையும் கேட்காமல் தேவையான முழு எண் மதிப்புகளை மட்டும் பெறலாம்.</li>
+<li><strong>எப்போது பயன்படுத்த வேண்டும்?</strong> ஒரே பண்பைப் பெற இந்தச் செயல்முறையைப் பயன்படுத்துங்கள். பல பண்புகள் தேவைப்பட்டால் <code>symbol_params_many()</code> பயன்படுத்துங்கள்.</li>
+</ul>
+<hr />
+<h2 id="_2">🎯 நோக்கம்<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>குறிப்பிட்ட integer symbol property-களைப் பெற இதைப் பயன்படுத்துங்கள்:</p>
+<ul>
+<li>symbol விலைக்கான தசம இலக்கங்களின் எண்ணிக்கையைப் பெற</li>
+<li>தற்போதைய spread-ஐ point-களில் சரிபார்க்க</li>
+<li>trading mode மற்றும் execution mode-களைப் பெற</li>
+<li>timestamp-களைப் பெற (தொடக்க நேரம், காலாவதி)</li>
+<li>volume parameter-களைச் சரிபார்க்க</li>
+<li>trade stop மற்றும் freeze level-களைப் பெற</li>
+<li>swap rollover அமைப்புகளைப் பெற</li>
+<li>order மற்றும் filling mode-களைக் கண்காணிக்க</li>
+</ul>
+<hr />
+<h2 id="_3">📚 வழிகாட்டி<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>ஒவ்வொரு வரியும் எடுத்துக்காட்டுகளுடன் விளக்கப்பட்டுள்ள வழிகாட்டியைப் பார்க்கவும்:
+<strong>-&gt; <a href="../../HOW_IT_WORK/2.%20Symbol_information_HOW/symbol_info_integer_HOW/">symbol_info_integer - செயல்படும் விதம்</a></strong></p>
+<hr />
+<h2 id="_4">செயல்முறையின் கையொப்பம்<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="nb">property</span><span class="p">:</span> <span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SymbolInfoIntegerProperty</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SymbolInfoIntegerData</span>
+</code></pre></div>
+<p><strong>Request message:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolInfoIntegerRequest</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">symbol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="n">SymbolInfoIntegerProperty</span><span class="w"> </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Reply message:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolInfoIntegerReply</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="k">oneof</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">SymbolInfoIntegerData</span><span class="w"> </span><span class="na">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">Error</span><span class="w"> </span><span class="na">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolInfoIntegerData</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="kt">int64</span><span class="w"> </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="_5">🔽 உள்ளீடு<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>அளவுரு</th>
+<th>வகை</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>symbol</code></td>
+<td><code>str</code> (required)</td>
+<td>symbol பெயர்</td>
+</tr>
+<tr>
+<td><code>property</code></td>
+<td><code>SymbolInfoIntegerProperty</code> (enum)</td>
+<td>பெற வேண்டிய property (DIGITS, SPREAD போன்றவை)</td>
+</tr>
+<tr>
+<td><code>deadline</code></td>
+<td><code>datetime</code> (optional)</td>
+<td>gRPC call-க்கான deadline (UTC datetime)</td>
+</tr>
+<tr>
+<td><code>cancellation_event</code></td>
+<td><code>asyncio.Event</code> (optional)</td>
+<td>செயல்பாட்டை ரத்து செய்யும் நிகழ்வு</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_6">⬆️ வெளியீடு<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>புலம்</th>
+<th>வகை</th>
+<th>Python Type</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td><code>int64</code></td>
+<td><code>int</code></td>
+<td>property-இன் integer மதிப்பு</td>
+</tr>
+</tbody>
+</table>
+<p><strong>திரும்பும் மதிப்பு:</strong> இந்த method, கோரிய property மதிப்பைக் கொண்ட <code>value</code> புலத்துடன் <code>SymbolInfoIntegerData</code> object-ஐத் தரும்.</p>
+<hr />
+<h2 id="enum-proto-">🧱 தொடர்புடைய enum-கள் (proto-விலிருந்து)<a class="headerlink" href="#enum-proto-" title="Permanent link">¶</a></h2>
+<blockquote>
+<p><strong>குறிப்பு:</strong> Python code-இல் market_info module-இன் முழு enum path-ஐப் பயன்படுத்துங்கள்.</p>
+</blockquote>
+<h3 id="symbolinfointegerproperty"><code>SymbolInfoIntegerProperty</code><a class="headerlink" href="#symbolinfointegerproperty" title="Permanent link">¶</a></h3>
+<p><code>mt5-term-api-market-info.proto</code>-இல் வரையறுக்கப்பட்டுள்ளது.</p>
+<h3 id="symbol">symbol நிலை மற்றும் காட்சி<a class="headerlink" href="#symbol" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_EXIST</code></td>
+<td>6</td>
+<td>symbol இருப்பதைக் குறிக்கும் flag</td>
+</tr>
+<tr>
+<td><code>SYMBOL_SELECT</code></td>
+<td>7</td>
+<td>MarketWatch-இல் symbol தேர்ந்தெடுக்கப்பட்டுள்ளது</td>
+</tr>
+<tr>
+<td><code>SYMBOL_VISIBLE</code></td>
+<td>8</td>
+<td>MarketWatch-இல் symbol காணப்படுகிறது</td>
+</tr>
+<tr>
+<td><code>SYMBOL_SUBSCRIPTION_DELAY</code></td>
+<td>0</td>
+<td>subscription தாமதம்</td>
+</tr>
+<tr>
+<td><code>SYMBOL_CUSTOM</code></td>
+<td>3</td>
+<td>custom symbol என்பதைக் குறிக்கும் flag</td>
+</tr>
+<tr>
+<td><code>SYMBOL_BACKGROUND_COLOR</code></td>
+<td>4</td>
+<td>பின்னணி நிறம்</td>
+</tr>
+<tr>
+<td><code>SYMBOL_CHART_MODE</code></td>
+<td>5</td>
+<td>விலை வரைபட முறை</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_7">வகைப்பாடு<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_SECTOR</code></td>
+<td>1</td>
+<td>பொருளாதாரத் துறை</td>
+</tr>
+<tr>
+<td><code>SYMBOL_INDUSTRY</code></td>
+<td>2</td>
+<td>தொழில் பிரிவு</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">நேரம் மற்றும் துல்லியம்<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_TIME</code></td>
+<td>15</td>
+<td>கடைசி quote-இன் நேரம்</td>
+</tr>
+<tr>
+<td><code>SYMBOL_TIME_MSC</code></td>
+<td>16</td>
+<td>கடைசி quote-இன் நேரம் (மில்லி விநாடிகளில்)</td>
+</tr>
+<tr>
+<td><code>SYMBOL_DIGITS</code></td>
+<td>17</td>
+<td>தசமப் புள்ளிக்குப் பிந்தைய இலக்கங்களின் எண்ணிக்கை</td>
+</tr>
+<tr>
+<td><code>SYMBOL_START_TIME</code></td>
+<td>23</td>
+<td>symbol தொடங்கும் நேரம்</td>
+</tr>
+<tr>
+<td><code>SYMBOL_EXPIRATION_TIME</code></td>
+<td>24</td>
+<td>symbol காலாவதியாகும் நேரம்</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spread-volume">Spread மற்றும் Volume<a class="headerlink" href="#spread-volume" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_SPREAD</code></td>
+<td>19</td>
+<td>point-களில் Spread மதிப்பு</td>
+</tr>
+<tr>
+<td><code>SYMBOL_SPREAD_FLOAT</code></td>
+<td>18</td>
+<td>மாறும் Spread-ஐக் குறிக்கும் flag</td>
+</tr>
+<tr>
+<td><code>SYMBOL_VOLUME</code></td>
+<td>12</td>
+<td>கடைசி deal-இன் volume</td>
+</tr>
+<tr>
+<td><code>SYMBOL_VOLUMEHIGH</code></td>
+<td>13</td>
+<td>அன்றைய அதிகபட்ச volume</td>
+</tr>
+<tr>
+<td><code>SYMBOL_VOLUMELOW</code></td>
+<td>14</td>
+<td>அன்றைய குறைந்தபட்ச volume</td>
+</tr>
+<tr>
+<td><code>SYMBOL_TICKS_BOOKDEPTH</code></td>
+<td>20</td>
+<td>DOM-இல் காட்டப்படும் அதிகபட்ச அளவுப் பதிவுகளின் எண்ணிக்கை</td>
+</tr>
+</tbody>
+</table>
+<h3 id="session">Session தரவு<a class="headerlink" href="#session" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_SESSION_DEALS</code></td>
+<td>9</td>
+<td>நடப்பு session-இல் உள்ள deal-களின் எண்ணிக்கை</td>
+</tr>
+<tr>
+<td><code>SYMBOL_SESSION_BUY_ORDERS</code></td>
+<td>10</td>
+<td>BUY order-களின் எண்ணிக்கை</td>
+</tr>
+<tr>
+<td><code>SYMBOL_SESSION_SELL_ORDERS</code></td>
+<td>11</td>
+<td>SELL order-களின் எண்ணிக்கை</td>
+</tr>
+</tbody>
+</table>
+<h3 id="trading-property-">Trading property-கள்<a class="headerlink" href="#trading-property-" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_TRADE_CALC_MODE</code></td>
+<td>21</td>
+<td>contract விலையைக் கணக்கிடும் mode</td>
+</tr>
+<tr>
+<td><code>SYMBOL_TRADE_MODE</code></td>
+<td>22</td>
+<td>symbol-க்கான அனுமதிக்கப்பட்ட trading mode</td>
+</tr>
+<tr>
+<td><code>SYMBOL_TRADE_STOPS_LEVEL</code></td>
+<td>25</td>
+<td>stop-களுக்கான குறைந்தபட்ச இடைவெளி</td>
+</tr>
+<tr>
+<td><code>SYMBOL_TRADE_FREEZE_LEVEL</code></td>
+<td>26</td>
+<td>trading செயல்பாடுகளை freeze செய்ய வேண்டிய இடைவெளி</td>
+</tr>
+<tr>
+<td><code>SYMBOL_TRADE_EXEMODE</code></td>
+<td>27</td>
+<td>பரிவர்த்தனை நிறைவேற்ற முறை</td>
+</tr>
+</tbody>
+</table>
+<h3 id="order-mode-">Order மற்றும் காலாவதி mode-கள்<a class="headerlink" href="#order-mode-" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_EXPIRATION_MODE</code></td>
+<td>31</td>
+<td>அனுமதிக்கப்பட்ட expiration mode-களுக்கான flag-கள்</td>
+</tr>
+<tr>
+<td><code>SYMBOL_FILLING_MODE</code></td>
+<td>32</td>
+<td>அனுமதிக்கப்பட்ட filling mode-களுக்கான flag-கள்</td>
+</tr>
+<tr>
+<td><code>SYMBOL_ORDER_MODE</code></td>
+<td>33</td>
+<td>அனுமதிக்கப்பட்ட order வகைகளுக்கான flag-கள்</td>
+</tr>
+<tr>
+<td><code>SYMBOL_ORDER_GTC_MODE</code></td>
+<td>34</td>
+<td>GTC mode-இல் pending order-களின் expiration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="swap-margin">Swap மற்றும் Margin<a class="headerlink" href="#swap-margin" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_SWAP_MODE</code></td>
+<td>28</td>
+<td>swap கணக்கீட்டு முறை</td>
+</tr>
+<tr>
+<td><code>SYMBOL_SWAP_ROLLOVER3DAYS</code></td>
+<td>29</td>
+<td>3 நாள் swap வசூலிக்கப்படும் வாரநாள்</td>
+</tr>
+<tr>
+<td><code>SYMBOL_MARGIN_HEDGED_USE_LEG</code></td>
+<td>30</td>
+<td>பெரிய leg-ஐ வைத்து hedged margin கணக்கிடுதல்</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_9">விருப்பங்கள்<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>மதிப்பு</th>
+<th>விளக்கம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_OPTION_MODE</code></td>
+<td>35</td>
+<td>option வகை</td>
+</tr>
+<tr>
+<td><code>SYMBOL_OPTION_RIGHT</code></td>
+<td>36</td>
+<td>option உரிமை (Call/Put)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Python-இல் பயன்படுத்துவது:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_market_info_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">market_info_pb2</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># symbol-ஐப் பெறுதல் digits</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">digits_data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_DIGITS</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"தசம இலக்கங்கள்: </span><span class="si">{</span><span class="n">digits_data</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Spread-ஐச் சரிபார்த்தல்</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">spread_data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_SPREAD</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"விலை இடைவெளி: </span><span class="si">{</span><span class="n">spread_data</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> point-கள்"</span><span class="p">)</span>
+</code></pre></div></p>
+<hr />
+<h2 id="_10">🧩 குறிப்புகள் மற்றும் ஆலோசனைகள்<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>தானியங்கி reconnect:</strong> தற்காலிக gRPC error-களிலிருந்து பாதுகாக்க <code>execute_with_reconnect</code> மூலம் தானாக reconnect செய்யும் வசதி உள்ளது.</li>
+<li><strong>இயல்புநிலை timeout:</strong> <code>deadline</code> மதிப்பு <code>None</code> என்றால் method காலவரையின்றிக் காத்திருக்கும் (அல்லது server timeout ஆகும் வரை).</li>
+<li><strong>மதிப்பைப் பெறுதல்:</strong> திரும்ப வரும் <code>SymbolInfoIntegerData</code> object-இன் <code>.value</code> புலத்தில் integer மதிப்பு இருக்கும்.</li>
+<li><strong>Trading modes:</strong> mode property-கள் integer flag-களைத் தரும்; அவற்றின் பொருளுக்கு MT5 ஆவணத்தைப் பார்க்கவும்.</li>
+<li><strong>Timestamps:</strong> TIME மற்றும் TIME_MSC property-கள் Unix timestamp-களை (விநாடி அல்லது மில்லி விநாடி) தரும்.</li>
+<li><strong>Spread units:</strong> SYMBOL_SPREAD, pips-இல் அல்ல; point-களில் Spread-ஐத் தரும்.</li>
+<li><strong>ஆம்/இல்லை குறியீடுகள்:</strong> <code>SYMBOL_EXIST</code>, <code>SYMBOL_SELECT</code>, <code>SYMBOL_VISIBLE</code> போன்ற பண்புகள் <code>0</code> அல்லது <code>1</code> மதிப்பைத் தரும்.</li>
+</ul>
+<hr />
+<h2 id="_11">🔗 பயன்பாட்டு எடுத்துக்காட்டுகள்<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<h3 id="1-symbol-spread-">1) symbol-இன் தசம இலக்கங்கள் மற்றும் spread-ஐப் பெறுதல்<a class="headerlink" href="#1-symbol-spread-" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_market_info_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">market_info_pb2</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># தசம இலக்கங்களின் எண்ணிக்கையைப் பெறுதல்</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_DIGITS</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"தசம இலக்கங்கள்: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># வெளியீடு: தசம இலக்கங்கள்: 5</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># point-களில் Spread-ஐப் பெறுதல்</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">spread_result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_SPREAD</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"விலை இடைவெளி: </span><span class="si">{</span><span class="n">spread_result</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> point-கள்"</span><span class="p">)</span>  <span class="c1"># வெளியீடு: Spread: 10 points</span>
+</code></pre></div>
+<h3 id="2-marketwatch-symbol">2) MarketWatch-இல் symbol தேர்ந்தெடுக்கப்பட்டுள்ளதா எனச் சரிபார்த்தல்<a class="headerlink" href="#2-marketwatch-symbol" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_market_info_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">market_info_pb2</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"GBPUSD"</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_SELECT</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"symbol MarketWatch-இல் உள்ளது"</span><span class="p">)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"symbol MarketWatch-இல் இல்லை"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="3-trade-mode-">3) trade mode-ஐப் பெறுதல்<a class="headerlink" href="#3-trade-mode-" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_market_info_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">market_info_pb2</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"XAUUSD"</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_TRADE_MODE</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># trading mode-களின் பெயர்களுடன் பொருத்துதல்</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">trade_modes</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="mi">0</span><span class="p">:</span> <span class="s2">"DISABLED"</span><span class="p">,</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="mi">1</span><span class="p">:</span> <span class="s2">"LONG_ONLY"</span><span class="p">,</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="mi">2</span><span class="p">:</span> <span class="s2">"SHORT_ONLY"</span><span class="p">,</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="mi">3</span><span class="p">:</span> <span class="s2">"CLOSE_ONLY"</span><span class="p">,</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="mi">4</span><span class="p">:</span> <span class="s2">"FULL"</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="p">}</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="n">mode_name</span> <span class="o">=</span> <span class="n">trade_modes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="s2">"UNKNOWN"</span><span class="p">)</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"trading mode: </span><span class="si">{</span><span class="n">mode_name</span><span class="si">}</span><span class="s2"> (மதிப்பு: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="4-quote-timestamp-">4) கடைசி quote timestamp-ஐப் பெறுதல்<a class="headerlink" href="#4-quote-timestamp-" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_market_info_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">market_info_pb2</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># விநாடிகளில் timestamp-ஐப் பெறுதல்</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_TIME</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="c1"># datetime-ஆக மாற்றுதல்</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">quote_time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">utcfromtimestamp</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"கடைசி quote நேரம்: </span><span class="si">{</span><span class="n">quote_time</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="c1"># அல்லது மில்லி விநாடிகளில் timestamp-ஐப் பெறுதல்</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="n">result_msc</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_TIME_MSC</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="p">)</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="n">quote_time_msc</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">utcfromtimestamp</span><span class="p">(</span><span class="n">result_msc</span><span class="o">.</span><span class="n">value</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"கடைசி quote நேரம் (மில்லி விநாடி துல்லியத்தில்): </span><span class="si">{</span><span class="n">quote_time_msc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="5-order-stops-level-">5) order இடுவதற்கு முன் stops level-ஐச் சரிபார்த்தல்<a class="headerlink" href="#5-order-stops-level-" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_market_info_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">market_info_pb2</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_TRADE_STOPS_LEVEL</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">stops_level</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"குறைந்தபட்ச stop level: </span><span class="si">{</span><span class="n">stops_level</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SL/TP தற்போதைய விலையிலிருந்து குறைந்தது </span><span class="si">{</span><span class="n">stops_level</span><span class="si">}</span><span class="s2"> point தொலைவில் இருக்க வேண்டும்"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="6-freeze-level-">6) freeze level-ஐப் பெறுதல்<a class="headerlink" href="#6-freeze-level-" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_market_info_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">market_info_pb2</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_TRADE_FREEZE_LEVEL</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">freeze_level</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="k">if</span> <span class="n">freeze_level</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"freeze level: </span><span class="si">{</span><span class="n">freeze_level</span><span class="si">}</span><span class="s2"> point-கள்"</span><span class="p">)</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"விலை </span><span class="si">{</span><span class="n">freeze_level</span><span class="si">}</span><span class="s2"> point வரம்புக்குள் இருக்கும்போது order-களை மாற்ற முடியாது"</span><span class="p">)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"freeze level அமைக்கப்படவில்லை"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="7-order">7) அனுமதிக்கப்பட்ட order வகைகளைச் சரிபார்த்தல்<a class="headerlink" href="#7-order" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_market_info_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">market_info_pb2</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_info_integer</span><span class="p">(</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTCUSD"</span><span class="p">,</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="nb">property</span><span class="o">=</span><span class="n">market_info_pb2</span><span class="o">.</span><span class="n">SYMBOL_ORDER_MODE</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1"># ORDER_MODE என்பது bitfield</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">order_flags</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="c1"># குறிப்பிட்ட order வகைகளைச் சரிபார்த்தல் (flag மதிப்புகளுக்கான எடுத்துக்காட்டு)</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="k">if</span> <span class="n">order_flags</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Market order-கள் அனுமதிக்கப்படுகின்றன"</span><span class="p">)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="k">if</span> <span class="n">order_flags</span> <span class="o">&amp;</span> <span class="mi">2</span><span class="p">:</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Limit order-கள் அனுமதிக்கப்படுகின்றன"</span><span class="p">)</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="k">if</span> <span class="n">order_flags</span> <span class="o">&amp;</span> <span class="mi">4</span><span class="p">:</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Stop order-கள் அனுமதிக்கப்படுகின்றன"</span><span class="p">)</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="k">if</span> <span class="n">order_flags</span> <span class="o">&amp;</span> <span class="mi">8</span><span class="p">:</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Stop Limit order-கள் அனுமதிக்கப்படுகின்றன"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_12">📚 மேலும் பார்க்க<a class="headerlink" href="#_12" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../symbol_info_double/">symbol_info_double</a> - double property-களைப் பெற</li>
+<li><a href="../symbol_info_string/">symbol_info_string</a> - string property-களைப் பெற</li>
+<li><a href="../symbol_params_many/">symbol_params_many</a> - symbol parameter-கள் அனைத்தையும் ஒரே அழைப்பில் பெற</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  மீண்டும் மேலே
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="அடிக்குறிப்பு" >
+        
+          
+          <a href="../symbol_info_double/" class="md-footer__link md-footer__link--prev" aria-label="முந்தையது: symbol-இன் Double வகை property-ஐப் பெறுதல்">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                முந்தையது
+              </span>
+              <div class="md-ellipsis">
+                symbol-இன் Double வகை property-ஐப் பெறுதல்
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../symbol_info_margin_rate/" class="md-footer__link md-footer__link--next" aria-label="அடுத்தது: symbol-இன் Margin rate-களைப் பெறுதல்">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                அடுத்தது
+              </span>
+              <div class="md-ellipsis">
+                symbol-இன் Margin rate-களைப் பெறுதல்
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0b95\u0bbf\u0bb3\u0bbf\u0baa\u0bcd\u0baa\u0bcb\u0bb0\u0bcd\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0ba8\u0b95\u0bb2\u0bc6\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0ba4\u0bc1", "clipboard.copy": "\u0b95\u0bbf\u0bb3\u0bbf\u0baa\u0bcd\u0baa\u0bcb\u0bb0\u0bcd\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0ba8\u0b95\u0bb2\u0bc6\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0bb5\u0bc1\u0bae\u0bcd", "search.result.more.one": "\u0b87\u0ba8\u0bcd\u0ba4\u0baa\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0bae\u0bc7\u0bb2\u0bc1\u0bae\u0bcd 1", "search.result.more.other": "\u0b87\u0ba8\u0bcd\u0ba4\u0baa\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0bae\u0bc7\u0bb2\u0bc1\u0bae\u0bcd #", "search.result.none": "\u0baa\u0bca\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0b95\u0bcd\u0b95\u0bc2\u0b9f\u0bbf\u0baf \u0b86\u0bb5\u0ba3\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b87\u0bb2\u0bcd\u0bb2\u0bc8", "search.result.one": "1 \u0baa\u0bca\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1\u0bae\u0bcd \u0b86\u0bb5\u0ba3\u0bae\u0bcd", "search.result.other": "# \u0baa\u0bca\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1\u0bae\u0bcd \u0b86\u0bb5\u0ba3\u0b99\u0bcd\u0b95\u0bb3\u0bcd", "search.result.placeholder": "\u0ba4\u0bc7\u0b9f\u0bb2\u0bc8\u0ba4\u0bcd \u0ba4\u0bca\u0b9f\u0b99\u0bcd\u0b95 \u0ba4\u0b9f\u0bcd\u0b9f\u0b9a\u0bcd\u0b9a\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bb5\u0bc1\u0bae\u0bcd", "search.result.term.missing": "\u0b95\u0bbe\u0ba3\u0bb5\u0bbf\u0bb2\u0bcd\u0bb2\u0bc8", "select.version": "\u0baa\u0ba4\u0bbf\u0baa\u0bcd\u0baa\u0bc8\u0ba4\u0bcd \u0ba4\u0bc7\u0bb0\u0bcd\u0ba8\u0bcd\u0ba4\u0bc6\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0bb5\u0bc1\u0bae\u0bcd"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

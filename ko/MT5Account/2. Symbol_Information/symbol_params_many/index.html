@@ -1,0 +1,3962 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/ko/MT5Account/2.%20Symbol_Information/symbol_params_many/">
+      
+      
+        <link rel="prev" href="../symbol_name/">
+      
+      
+        <link rel="next" href="../symbol_select/">
+      
+      
+        
+          <link rel="alternate" href="../../../../MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ru/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../../es/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="es">
+        
+          <link rel="alternate" href="../../../../de/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="de">
+        
+          <link rel="alternate" href="../../../../ar/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../cs/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../../da/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="da">
+        
+          <link rel="alternate" href="../../../../pt-BR/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../../fr/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../../it/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="it">
+        
+          <link rel="alternate" href="../../../../nl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../../vi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../../th/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="th">
+        
+          <link rel="alternate" href="../../../../sv/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../../tr/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../../pl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../../fi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../../el/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="el">
+        
+          <link rel="alternate" href="../../../../ja/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ja">
+        
+          <link rel="alternate" href="./" hreflang="ko">
+        
+          <link rel="alternate" href="../../../../id/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="id">
+        
+          <link rel="alternate" href="../../../../zh-Hant/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../../zh-HK/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../../uk/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../../hi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../../ms/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../../fa/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../../ur/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../../ta/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../../my/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="my">
+        
+          <link rel="alternate" href="../../../../km/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="km">
+        
+          <link rel="alternate" href="../../../../lo/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../../he/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="he">
+        
+          <link rel="alternate" href="../../../../tl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../../nb/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../../ro/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../../hu/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../../zh-Hans/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../../bn/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>심볼 파라미터 전체 가져오기 - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              심볼 파라미터 전체 가져오기
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="언어설정">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">KR</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ru/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../es/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../de/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ar/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../cs/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../da/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../pt-BR/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fr/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../it/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../nl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../vi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../th/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../sv/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../tr/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../pl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../el/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ja/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="ko"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../id/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-Hant/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-HK/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../uk/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../hi/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ms/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../fa/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ur/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ta/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../my/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../km/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../lo/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../he/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../tl/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../nb/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../ro/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../hu/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../zh-Hans/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../../bn/MT5Account/2.%20Symbol_Information/symbol_params_many/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    가이드
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    가이드
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    시작하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    첫 번째 프로젝트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트 맵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    용어집
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    초보자를 위한 MT5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC 스트리밍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반환 코드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM 레퍼런스
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf 인스펙터
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode 샌드박스
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK 에코시스템
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 레퍼런스
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API 레퍼런스
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    전략
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    전략
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    전체 개요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 핵심만
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 목적
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 튜토리얼
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        메서드 시그니처
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔽 입력
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔽 입력">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        요청 필드:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⬆️ 출력
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enumproto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 관련 enum(proto에서)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧱 관련 enum(proto에서)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ah_symbol_params_many_sort_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AH_SYMBOL_PARAMS_MANY_SORT_TYPE (요청 파라미터)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_chart_mode-chart_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_CHART_MODE (필드 chart_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_order_type_filling-filling_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_ORDER_TYPE_FILLING (필드 filling_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_industry-industry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_INDUSTRY (필드 industry용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_option_mode-option_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_OPTION_MODE (필드 option_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_option_right-option_right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_OPTION_RIGHT (필드 option_right용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_order_gtc_mode-order_gtc_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_ORDER_GTC_MODE (필드 order_gtc_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_order_type-order_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_ORDER_TYPE (필드 order_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_sector-sector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_SECTOR (필드 sector용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_swap_mode-swap_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_SWAP_MODE (필드 swap_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_day_of_week-swap_rollover_3days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_DAY_OF_WEEK (필드 swap_rollover_3days용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_calc_mode-trade_calc_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_CALC_MODE (필드 trade_calc_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_trade_execution-trade_exe_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_TRADE_EXECUTION (필드 trade_exe_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmt5_enum_symbol_trade_mode-trade_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BMT5_ENUM_SYMBOL_TRADE_MODE (필드 trade_mode용)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 참고 및 팁
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 사용 예제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 사용 예제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) 한 심볼의 모든 파라미터 가져오기 (권장)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) 페이지네이션으로 모든 심볼 가져오기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) 모든 페이지 순회
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-spread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) 심볼 간 spread 비교
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) 특정 기준을 만족하는 거래 가능 심볼 찾기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6) 심볼 비교 테이블 구축
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7) timeout과 함께 심볼 가져오기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8) 심볼 파라미터로 거래 비용 계산
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 함께 보기
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">심볼 파라미터 전체 가져오기<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<blockquote>
+<p><strong>Request:</strong> 심볼의 모든 파라미터를 한 번에 조회합니다(여러 속성을 효율적으로 가져올 때 권장).</p>
+</blockquote>
+<p><strong>API 정보:</strong></p>
+<ul>
+<li><strong>Low-level API:</strong> <code>MT5Account.symbol_params_many(...)</code> (<code>package/MetaRpcMT5/mt5_account.py</code>에 정의됨)</li>
+<li><strong>gRPC service:</strong> <code>mt5_term_api.AccountHelper</code></li>
+<li><strong>Proto 정의:</strong> <code>SymbolParamsMany</code> (<code>mt5-term-api-account-helper.proto</code>에 정의됨)</li>
+</ul>
+<h3 id="rpc">RPC<a class="headerlink" href="#rpc" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Service:</strong> <code>mt5_term_api.AccountHelper</code></li>
+<li><strong>Method:</strong> <code>SymbolParamsMany(SymbolParamsManyRequest) -&gt; SymbolParamsManyReply</code></li>
+<li><strong>Low-level 클라이언트 (생성됨):</strong> <code>AccountHelperStub.SymbolParamsMany(request, metadata, timeout)</code></li>
+</ul>
+<h2 id="_2">💬 핵심만<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>무엇인가.</strong> 한 번의 호출로 포괄적인 심볼 파라미터(100개 이상의 필드: 가격, spread, 증거금, swap, volume)를 가져옵니다.</li>
+<li><strong>왜 필요한가.</strong> 여러 심볼 속성을 가져오는 가장 효율적인 메서드입니다 - 수십 번의 <code>symbol_info_*</code> 호출 대신 단일 호출로 해결합니다.</li>
+<li><strong>언제 사용하는가.</strong> 완전한 심볼 정보를 가져올 때 사용합니다. <code>symbol_info_*</code>는 개별 특정 속성 하나만 필요할 때만 사용하세요.</li>
+</ul>
+<hr />
+<h2 id="_3">🎯 목적<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>심볼 데이터를 효율적으로 조회하는 데 사용합니다:</p>
+<ul>
+<li>모든 심볼 파라미터를 단일 효율 호출로 가져오기</li>
+<li>특정 심볼 하나 또는 모든 심볼의 데이터 조회</li>
+<li>포괄적인 심볼 비교 테이블 구축</li>
+<li>거래 비용과 증거금을 효율적으로 계산</li>
+<li>다양한 기준으로 심볼 필터링 및 정렬</li>
+<li>대규모 심볼 목록 페이지네이션</li>
+<li>동일 심볼에 대한 다중 RPC 호출 회피</li>
+</ul>
+<hr />
+<h2 id="_4">📚 튜토리얼<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>예제와 함께 한 줄 한 줄 자세히 설명한 내용은 다음을 참조하세요:
+<strong>-&gt; <a href="../../HOW_IT_WORK/2.%20Symbol_information_HOW/symbol_params_many_HOW/">symbol_params_many - 작동 방식</a></strong></p>
+<hr />
+<h2 id="_5">메서드 시그니처<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">symbol_params_many</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyData</span>
+</code></pre></div>
+<p><strong>요청 메시지:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolParamsManyRequest</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">symbol_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="n">AH_SYMBOL_PARAMS_MANY_SORT_TYPE</span><span class="w"> </span><span class="na">sort_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">page_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">items_per_page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>응답 메시지:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolParamsManyReply</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="k">oneof</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">SymbolParamsManyData</span><span class="w"> </span><span class="na">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">Error</span><span class="w"> </span><span class="na">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="kd">message</span><span class="w"> </span><span class="nc">SymbolParamsManyData</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">SymbolParameters</span><span class="w"> </span><span class="na">symbol_infos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span><span class="kt">int32</span><span class="w"> </span><span class="na">symbols_total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">page_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">items_per_page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>SymbolParameters 구조:</strong></p>
+<p><code>SymbolParameters</code> 메시지는 카테고리별로 그룹화된 <strong>116개 필드</strong>를 포함합니다:</p>
+<p><strong>1. 가격 데이터 (9개 필드)</strong></p>
+<ul>
+<li><code>bid</code>, <code>ask</code>, <code>last</code> - 현재 가격</li>
+<li><code>bid_high</code>, <code>bid_low</code> - bid 가격 범위</li>
+<li><code>ask_high</code>, <code>ask_low</code> - ask 가격 범위</li>
+<li><code>last_high</code>, <code>last_low</code> - last 가격 범위</li>
+</ul>
+<p><strong>2. volume 데이터 (10개 필드)</strong></p>
+<ul>
+<li><code>volume</code>, <code>volume_high</code>, <code>volume_low</code> - lots 단위 volume</li>
+<li><code>volume_real</code>, <code>volume_high_real</code>, <code>volume_low_real</code> - 실제 volume</li>
+<li><code>volume_min</code>, <code>volume_max</code>, <code>volume_step</code>, <code>volume_limit</code> - volume 제약 조건</li>
+</ul>
+<p><strong>3. Spread 및 정밀도 (4개 필드)</strong></p>
+<ul>
+<li><code>spread</code> - points 단위 현재 spread</li>
+<li><code>spread_float</code> - 변동 spread 플래그</li>
+<li><code>digits</code> - 소수 자릿수</li>
+<li><code>point</code> - point 값</li>
+</ul>
+<p><strong>4. 계약 및 거래 파라미터 (10개 필드)</strong></p>
+<ul>
+<li><code>trade_contract_size</code> - 계약 크기</li>
+<li><code>trade_tick_size</code> - tick 크기</li>
+<li>
+<p><code>trade_tick_value</code>, <code>trade_tick_value_profit</code>, <code>trade_tick_value_loss</code> - tick 값</p>
+</li>
+<li>
+<p><code>trade_accrued_interest</code> - 미수 이자</p>
+</li>
+<li><code>trade_face_value</code> - 액면가</li>
+<li><code>trade_liquidity_rate</code> - 유동성 비율</li>
+<li><code>trade_stops_level</code>, <code>trade_freeze_level</code> - stop 레벨</li>
+</ul>
+<p><strong>5. 증거금 요건 (4개 필드)</strong></p>
+<ul>
+<li><code>margin_initial</code>, <code>margin_maintenance</code> - 초기 및 유지 증거금</li>
+<li><code>margin_hedged</code> - 헤지 증거금</li>
+<li><code>margin_hedged_use_leg</code> - 헤지 증거금에 leg 사용 여부</li>
+</ul>
+<p><strong>6. swap 데이터 (11개 필드)</strong></p>
+<ul>
+<li><code>swap_long</code>, <code>swap_short</code> - long/short swap</li>
+<li><code>swap_sunday</code>, <code>swap_monday</code>, <code>swap_tuesday</code>, <code>swap_wednesday</code>, <code>swap_thursday</code>, <code>swap_friday</code>, <code>swap_saturday</code> - 요일별 swap</li>
+<li><code>swap_mode</code> - swap 계산 모드</li>
+<li><code>swap_rollover_3days</code> - 3배 swap 요일</li>
+</ul>
+<p><strong>7. 세션 통계 (14개 필드)</strong></p>
+<ul>
+<li><code>session_volume</code>, <code>session_turnover</code>, <code>session_interest</code> - 세션 합계</li>
+<li><code>session_buy_orders_volume</code>, <code>session_sell_orders_volume</code> - 주문 volume</li>
+<li><code>session_open</code>, <code>session_close</code>, <code>session_aw</code> - 세션 가격</li>
+<li><code>session_price_settlement</code> - 정산 가격</li>
+<li><code>session_price_limit_min</code>, <code>session_price_limit_max</code> - 가격 한도</li>
+<li><code>session_deals</code> - 체결 수</li>
+<li><code>session_buy_orders</code>, <code>session_sell_orders</code> - 주문 수</li>
+</ul>
+<p><strong>8. 옵션 데이터 (3개 필드)</strong></p>
+<ul>
+<li><code>option_strike</code> - 행사 가격</li>
+<li><code>option_mode</code> - 옵션 모드</li>
+<li><code>option_right</code> - 옵션 권리(call/put)</li>
+</ul>
+<p><strong>9. Greeks 및 가격 산정 (8개 필드)</strong></p>
+<ul>
+<li><code>price_theoretical</code> - 이론 가격</li>
+<li><code>price_delta</code>, <code>price_theta</code>, <code>price_gamma</code>, <code>price_vega</code>, <code>price_rho</code>, <code>price_omega</code> - Greeks</li>
+<li><code>price_sensitivity</code> - 가격 민감도</li>
+</ul>
+<p><strong>10. 시장 통계 (2개 필드)</strong></p>
+<ul>
+<li><code>price_change</code> - 가격 변동</li>
+<li><code>price_volatility</code> - 변동성</li>
+</ul>
+<p><strong>11. 타임스탬프 (8개 필드)</strong></p>
+<ul>
+<li><code>time</code>, <code>time_msc</code> - 마지막 업데이트 시간(브로커 서버 시간대)</li>
+<li><code>start_time</code> - 거래 시작 시간</li>
+<li><code>expiration_time</code> - 만료 시간</li>
+<li><code>time_utc</code>, <code>time_msc_utc</code> - UTC 기준 마지막 업데이트 시간</li>
+<li><code>start_time_utc</code>, <code>expiration_time_utc</code> - UTC 기준 거래 시작 / 만료 시간</li>
+</ul>
+<p><strong>12. 거래 모드 (9개 필드)</strong></p>
+<ul>
+<li><code>trade_calc_mode</code> - 계산 모드</li>
+<li><code>trade_mode</code> - 거래 모드</li>
+<li><code>trade_exe_mode</code> - 실행 모드</li>
+<li><code>expiration_mode</code> - 주문 만료 모드</li>
+<li><code>filling_mode</code> - 주문 체결 모드</li>
+<li><code>order_mode</code> - 주문 모드</li>
+<li><code>order_gtc_mode</code> - GTC 모드</li>
+<li><code>chart_mode</code> - 차트 모드</li>
+<li><code>ticks_book_depth</code> - book 깊이</li>
+</ul>
+<p><strong>13. 식별자 및 설명 (11개 필드)</strong></p>
+<ul>
+<li><code>name</code> - 심볼 이름</li>
+<li><code>sym_description</code> - 심볼 설명(참고: 필드 이름은 <code>description</code>이 아니라 <code>sym_description</code>임)</li>
+<li><code>path</code> - 심볼 경로</li>
+<li><code>currency_base</code>, <code>currency_profit</code>, <code>currency_margin</code> - 통화</li>
+<li><code>isin</code> - ISIN 코드</li>
+<li><code>basis</code> - 기초 자산</li>
+<li><code>category</code> - 카테고리</li>
+<li><code>page</code> - 페이지</li>
+<li><code>formula</code> - 수식</li>
+</ul>
+<p><strong>14. 분류 (6개 필드)</strong></p>
+<ul>
+<li><code>sector</code>, <code>sector_name</code> - 섹터</li>
+<li><code>industry</code>, <code>industry_name</code> - 산업</li>
+<li><code>country</code> - 국가</li>
+<li><code>bank</code> - 은행</li>
+</ul>
+<p><strong>15. 표시 및 상태 (6개 필드)</strong></p>
+<ul>
+<li><code>exist</code> - 심볼 존재 여부</li>
+<li><code>select</code> - 심볼 선택 여부</li>
+<li><code>visible</code> - 심볼 표시 여부</li>
+<li><code>subscription_delay</code> - 구독 지연</li>
+<li><code>background_color</code> - 배경 색상</li>
+<li><code>custom</code> - 사용자 정의 데이터</li>
+</ul>
+<p><strong>16. 거래소 (1개 필드)</strong></p>
+<ul>
+<li><code>exchange</code> - 거래소 이름</li>
+</ul>
+<p><strong>총계: 116개 필드</strong>로, 단일 효율 호출로 포괄적인 심볼 정보를 제공합니다.</p>
+<hr />
+<h2 id="_6">🔽 입력<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>파라미터</th>
+<th>타입</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request</code></td>
+<td><code>SymbolParamsManyRequest</code> (required)</td>
+<td>필터/페이지네이션 파라미터가 포함된 요청 객체</td>
+</tr>
+<tr>
+<td><code>deadline</code></td>
+<td><code>datetime</code> (optional)</td>
+<td>gRPC 호출의 데드라인 (UTC datetime)</td>
+</tr>
+<tr>
+<td><code>cancellation_event</code></td>
+<td><code>asyncio.Event</code> (optional)</td>
+<td>작업을 취소하는 이벤트</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_7">요청 필드:<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>필드</th>
+<th>타입</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>symbol_name</code></td>
+<td><code>string</code> (optional)</td>
+<td>심볼 이름으로 필터링(생략하거나 비우면 = 전체 심볼)</td>
+</tr>
+<tr>
+<td><code>sort_type</code></td>
+<td><code>AH_SYMBOL_PARAMS_MANY_SORT_TYPE</code> (optional)</td>
+<td>결과 정렬 순서</td>
+</tr>
+<tr>
+<td><code>page_number</code></td>
+<td><code>int32</code> (optional)</td>
+<td>페이지네이션 페이지 번호(0부터 시작, 기본값 0)</td>
+</tr>
+<tr>
+<td><code>items_per_page</code></td>
+<td><code>int32</code> (optional)</td>
+<td>페이지당 항목 수(0이거나 생략 = 전체 항목)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_8">⬆️ 출력<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>필드</th>
+<th>타입</th>
+<th>Python 타입</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>symbol_infos</code></td>
+<td><code>repeated SymbolParameters</code></td>
+<td><code>list[SymbolParameters]</code></td>
+<td>심볼 파라미터 객체 목록</td>
+</tr>
+<tr>
+<td><code>symbols_total</code></td>
+<td><code>int32</code></td>
+<td><code>int</code></td>
+<td>전체 심볼 수</td>
+</tr>
+<tr>
+<td><code>page_number</code></td>
+<td><code>int32</code> (optional)</td>
+<td><code>int</code></td>
+<td>현재 페이지 번호</td>
+</tr>
+<tr>
+<td><code>items_per_page</code></td>
+<td><code>int32</code> (optional)</td>
+<td><code>int</code></td>
+<td>페이지당 항목 수</td>
+</tr>
+</tbody>
+</table>
+<p><strong>반환값:</strong> 이 메서드는 심볼 파라미터 목록과 페이지네이션 정보를 포함한 <code>SymbolParamsManyData</code> 객체를 반환합니다.</p>
+<hr />
+<h2 id="enumproto">🧱 관련 enum(proto에서)<a class="headerlink" href="#enumproto" title="Permanent link">¶</a></h2>
+<blockquote>
+<p><strong>참고:</strong> 모든 enum은 <code>mt5_term_api_account_helper_pb2</code> 모듈에서 접근합니다. 이 메서드는 총 <strong>231개 상수</strong>를 가진 <strong>14개 enum</strong>을 사용합니다.</p>
+</blockquote>
+<h3 id="ah_symbol_params_many_sort_type"><code>AH_SYMBOL_PARAMS_MANY_SORT_TYPE</code> (요청 파라미터)<a class="headerlink" href="#ah_symbol_params_many_sort_type" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AH_PARAMS_MANY_SORT_TYPE_SYMBOL_NAME_ASC</code></td>
+<td>0</td>
+<td>심볼 이름 오름차순 (A-Z)</td>
+</tr>
+<tr>
+<td><code>AH_PARAMS_MANY_SORT_TYPE_SYMBOL_NAME_DESC</code></td>
+<td>1</td>
+<td>심볼 이름 내림차순 (Z-A)</td>
+</tr>
+<tr>
+<td><code>AH_PARAMS_MANY_SORT_TYPE_MQL_INDEX_ASC</code></td>
+<td>2</td>
+<td>MQL 인덱스 오름차순</td>
+</tr>
+<tr>
+<td><code>AH_PARAMS_MANY_SORT_TYPE_MQL_INDEX_DESC</code></td>
+<td>3</td>
+<td>MQL 인덱스 내림차순</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_chart_mode-chart_mode"><code>BMT5_ENUM_SYMBOL_CHART_MODE</code> (필드 <code>chart_mode</code>용)<a class="headerlink" href="#bmt5_enum_symbol_chart_mode-chart_mode" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_CHART_MODE_BID</code></td>
+<td>0</td>
+<td>Bid 가격 기반 bar</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CHART_MODE_LAST</code></td>
+<td>1</td>
+<td>Last 가격 기반 bar</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_order_type_filling-filling_mode"><code>BMT5_ENUM_ORDER_TYPE_FILLING</code> (필드 <code>filling_mode</code>용)<a class="headerlink" href="#bmt5_enum_order_type_filling-filling_mode" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_ORDER_FILLING_FOK</code></td>
+<td>0</td>
+<td>Fill or Kill - 전량 체결 또는 취소</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_FILLING_IOC</code></td>
+<td>1</td>
+<td>Immediate or Cancel - 가능한 volume 체결</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_FILLING_RETURN</code></td>
+<td>2</td>
+<td>Return 실행 모드</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_FILLING_BOC</code></td>
+<td>3</td>
+<td>Book or Cancel - 주문을 book에 등록</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_industry-industry"><code>BMT5_ENUM_SYMBOL_INDUSTRY</code> (필드 <code>industry</code>용)<a class="headerlink" href="#bmt5_enum_symbol_industry-industry" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_INDUSTRY_UNDEFINED</code></td>
+<td>0</td>
+<td>미정의</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AGRICULTURAL_INPUTS</code></td>
+<td>1</td>
+<td>농업 투입재</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ALUMINIUM</code></td>
+<td>2</td>
+<td>알루미늄</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BUILDING_MATERIALS</code></td>
+<td>3</td>
+<td>건축 자재</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CHEMICALS</code></td>
+<td>4</td>
+<td>화학</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_COKING_COAL</code></td>
+<td>5</td>
+<td>코크스탄</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_COPPER</code></td>
+<td>6</td>
+<td>구리</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_GOLD</code></td>
+<td>7</td>
+<td>금</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_LUMBER_WOOD</code></td>
+<td>8</td>
+<td>목재 및 임산물</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INDUSTRIAL_METALS</code></td>
+<td>9</td>
+<td>산업용 금속</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PRECIOUS_METALS</code></td>
+<td>10</td>
+<td>귀금속</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PAPER</code></td>
+<td>11</td>
+<td>제지</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SILVER</code></td>
+<td>12</td>
+<td>은</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SPECIALTY_CHEMICALS</code></td>
+<td>13</td>
+<td>특수 화학</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_STEEL</code></td>
+<td>14</td>
+<td>철강</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ADVERTISING</code></td>
+<td>15</td>
+<td>광고</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BROADCASTING</code></td>
+<td>16</td>
+<td>방송</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_GAMING_MULTIMEDIA</code></td>
+<td>17</td>
+<td>게임 및 멀티미디어</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ENTERTAINMENT</code></td>
+<td>18</td>
+<td>엔터테인먼트</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INTERNET_CONTENT</code></td>
+<td>19</td>
+<td>인터넷 콘텐츠</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PUBLISHING</code></td>
+<td>20</td>
+<td>출판</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TELECOM</code></td>
+<td>21</td>
+<td>통신</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_APPAREL_MANUFACTURING</code></td>
+<td>22</td>
+<td>의류 제조</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_APPAREL_RETAIL</code></td>
+<td>23</td>
+<td>의류 소매</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AUTO_MANUFACTURERS</code></td>
+<td>24</td>
+<td>자동차 제조</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AUTO_PARTS</code></td>
+<td>25</td>
+<td>자동차 부품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AUTO_DEALERSHIP</code></td>
+<td>26</td>
+<td>자동차 판매점</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DEPARTMENT_STORES</code></td>
+<td>27</td>
+<td>백화점</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FOOTWEAR_ACCESSORIES</code></td>
+<td>28</td>
+<td>신발 및 액세서리</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FURNISHINGS</code></td>
+<td>29</td>
+<td>가구 및 생활용품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_GAMBLING</code></td>
+<td>30</td>
+<td>도박</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_HOME_IMPROV_RETAIL</code></td>
+<td>31</td>
+<td>주택 개조 소매</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INTERNET_RETAIL</code></td>
+<td>32</td>
+<td>인터넷 소매</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_LEISURE</code></td>
+<td>33</td>
+<td>레저</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_LODGING</code></td>
+<td>34</td>
+<td>숙박</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_LUXURY_GOODS</code></td>
+<td>35</td>
+<td>명품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PACKAGING_CONTAINERS</code></td>
+<td>36</td>
+<td>포장재 및 용기</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PERSONAL_SERVICES</code></td>
+<td>37</td>
+<td>개인 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RECREATIONAL_VEHICLES</code></td>
+<td>38</td>
+<td>레저용 차량</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RESIDENT_CONSTRUCTION</code></td>
+<td>39</td>
+<td>주택 건설</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RESORTS_CASINOS</code></td>
+<td>40</td>
+<td>리조트 및 카지노</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RESTAURANTS</code></td>
+<td>41</td>
+<td>음식점</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SPECIALTY_RETAIL</code></td>
+<td>42</td>
+<td>전문 소매</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TEXTILE_MANUFACTURING</code></td>
+<td>43</td>
+<td>섬유 제조</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TRAVEL_SERVICES</code></td>
+<td>44</td>
+<td>여행 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BEVERAGES_BREWERS</code></td>
+<td>45</td>
+<td>음료 - 양조</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BEVERAGES_NON_ALCO</code></td>
+<td>46</td>
+<td>음료 - 비알코올</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BEVERAGES_WINERIES</code></td>
+<td>47</td>
+<td>음료 - 와인 양조</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CONFECTIONERS</code></td>
+<td>48</td>
+<td>제과</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DISCOUNT_STORES</code></td>
+<td>49</td>
+<td>할인점</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_EDUCATION_TRAINIG</code></td>
+<td>50</td>
+<td>교육 및 훈련</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FARM_PRODUCTS</code></td>
+<td>51</td>
+<td>농산물</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FOOD_DISTRIBUTION</code></td>
+<td>52</td>
+<td>식품 유통</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_GROCERY_STORES</code></td>
+<td>53</td>
+<td>식료품점</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_HOUSEHOLD_PRODUCTS</code></td>
+<td>54</td>
+<td>생활용품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PACKAGED_FOODS</code></td>
+<td>55</td>
+<td>포장 식품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TOBACCO</code></td>
+<td>56</td>
+<td>담배</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_DRILLING</code></td>
+<td>57</td>
+<td>석유 및 가스 시추</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_EP</code></td>
+<td>58</td>
+<td>석유 및 가스 탐사·생산</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_EQUIPMENT</code></td>
+<td>59</td>
+<td>석유 및 가스 장비</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_INTEGRATED</code></td>
+<td>60</td>
+<td>석유 및 가스 통합</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_MIDSTREAM</code></td>
+<td>61</td>
+<td>석유 및 가스 미드스트림</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_OIL_GAS_REFINING</code></td>
+<td>62</td>
+<td>석유 및 가스 정제</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_THERMAL_COAL</code></td>
+<td>63</td>
+<td>발전용 석탄</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_URANIUM</code></td>
+<td>64</td>
+<td>우라늄</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_EXCHANGE_TRADED_FUND</code></td>
+<td>65</td>
+<td>상장지수펀드(ETF)</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ASSETS_MANAGEMENT</code></td>
+<td>66</td>
+<td>자산 운용</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BANKS_DIVERSIFIED</code></td>
+<td>67</td>
+<td>은행 - 종합</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BANKS_REGIONAL</code></td>
+<td>68</td>
+<td>은행 - 지역</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CAPITAL_MARKETS</code></td>
+<td>69</td>
+<td>자본 시장</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CLOSE_END_FUND_DEBT</code></td>
+<td>70</td>
+<td>폐쇄형 펀드 - 채권</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CLOSE_END_FUND_EQUITY</code></td>
+<td>71</td>
+<td>폐쇄형 펀드 - 주식</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CLOSE_END_FUND_FOREIGN</code></td>
+<td>72</td>
+<td>폐쇄형 펀드 - 해외</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CREDIT_SERVICES</code></td>
+<td>73</td>
+<td>신용 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FINANCIAL_CONGLOMERATE</code></td>
+<td>74</td>
+<td>금융 복합 기업</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FINANCIAL_DATA_EXCHANGE</code></td>
+<td>75</td>
+<td>금융 데이터 및 거래소</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_BROKERS</code></td>
+<td>76</td>
+<td>보험 중개</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_DIVERSIFIED</code></td>
+<td>77</td>
+<td>보험 - 종합</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_LIFE</code></td>
+<td>78</td>
+<td>보험 - 생명</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_PROPERTY</code></td>
+<td>79</td>
+<td>보험 - 재산 및 손해</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_REINSURANCE</code></td>
+<td>80</td>
+<td>보험 - 재보험</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INSURANCE_SPECIALTY</code></td>
+<td>81</td>
+<td>보험 - 특수</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MORTGAGE_FINANCE</code></td>
+<td>82</td>
+<td>모기지 금융</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SHELL_COMPANIES</code></td>
+<td>83</td>
+<td>페이퍼 컴퍼니</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BIOTECHNOLOGY</code></td>
+<td>84</td>
+<td>생명공학</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DIAGNOSTICS_RESEARCH</code></td>
+<td>85</td>
+<td>진단 및 연구</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DRUGS_MANUFACTURERS</code></td>
+<td>86</td>
+<td>제약 제조 - 일반</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_DRUGS_MANUFACTURERS_SPEC</code></td>
+<td>87</td>
+<td>제약 제조 - 특수</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_HEALTHCARE_PLANS</code></td>
+<td>88</td>
+<td>의료 보험</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_HEALTH_INFORMATION</code></td>
+<td>89</td>
+<td>의료 정보 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MEDICAL_FACILITIES</code></td>
+<td>90</td>
+<td>의료 시설</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MEDICAL_DEVICES</code></td>
+<td>91</td>
+<td>의료 기기</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MEDICAL_DISTRIBUTION</code></td>
+<td>92</td>
+<td>의료품 유통</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MEDICAL_INSTRUMENTS</code></td>
+<td>93</td>
+<td>의료 기구 및 용품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_PHARM_RETAILERS</code></td>
+<td>94</td>
+<td>의약품 소매</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AEROSPACE_DEFENSE</code></td>
+<td>95</td>
+<td>항공우주 및 방위</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AIRLINES</code></td>
+<td>96</td>
+<td>항공사</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_AIRPORTS_SERVICES</code></td>
+<td>97</td>
+<td>공항 및 항공 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BUILDING_PRODUCTS</code></td>
+<td>98</td>
+<td>건축 제품 및 장비</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_BUSINESS_EQUIPMENT</code></td>
+<td>99</td>
+<td>사무 장비 및 용품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CONGLOMERATES</code></td>
+<td>100</td>
+<td>복합 기업</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CONSULTING_SERVICES</code></td>
+<td>101</td>
+<td>컨설팅 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ELECTRICAL_EQUIPMENT</code></td>
+<td>102</td>
+<td>전기 장비 및 부품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ENGINEERING_CONSTRUCTION</code></td>
+<td>103</td>
+<td>엔지니어링 및 건설</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FARM_HEAVY_MACHINERY</code></td>
+<td>104</td>
+<td>농업 및 중장비</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INDUSTRIAL_DISTRIBUTION</code></td>
+<td>105</td>
+<td>산업재 유통</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_INFRASTRUCTURE_OPERATIONS</code></td>
+<td>106</td>
+<td>인프라 운영</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_FREIGHT_LOGISTICS</code></td>
+<td>107</td>
+<td>화물 및 물류 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_MARINE_SHIPPING</code></td>
+<td>108</td>
+<td>해운</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_METAL_FABRICATION</code></td>
+<td>109</td>
+<td>금속 가공</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_POLLUTION_CONTROL</code></td>
+<td>110</td>
+<td>오염 방지 및 처리</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RAILROADS</code></td>
+<td>111</td>
+<td>철도</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_RENTAL_LEASING</code></td>
+<td>112</td>
+<td>임대 및 리스 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SECURITY_PROTECTION</code></td>
+<td>113</td>
+<td>보안 및 경비 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SPEALITY_BUSINESS_SERVICES</code></td>
+<td>114</td>
+<td>전문 비즈니스 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SPEALITY_MACHINERY</code></td>
+<td>115</td>
+<td>특수 산업 기계</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_STUFFING_EMPLOYMENT</code></td>
+<td>116</td>
+<td>인력 채용 및 고용 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TOOLS_ACCESSORIES</code></td>
+<td>117</td>
+<td>공구 및 액세서리</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_TRUCKING</code></td>
+<td>118</td>
+<td>트럭 운송</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_WASTE_MANAGEMENT</code></td>
+<td>119</td>
+<td>폐기물 관리</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REAL_ESTATE_DEVELOPMENT</code></td>
+<td>120</td>
+<td>부동산 - 개발</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REAL_ESTATE_DIVERSIFIED</code></td>
+<td>121</td>
+<td>부동산 - 종합</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REAL_ESTATE_SERVICES</code></td>
+<td>122</td>
+<td>부동산 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_DIVERSIFIED</code></td>
+<td>123</td>
+<td>REIT - 종합</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_HEALTCARE</code></td>
+<td>124</td>
+<td>REIT - 의료 시설</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_HOTEL_MOTEL</code></td>
+<td>125</td>
+<td>REIT - 호텔 및 모텔</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_INDUSTRIAL</code></td>
+<td>126</td>
+<td>REIT - 산업용</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_MORTAGE</code></td>
+<td>127</td>
+<td>REIT - 모기지</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_OFFICE</code></td>
+<td>128</td>
+<td>REIT - 오피스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_RESIDENTAL</code></td>
+<td>129</td>
+<td>REIT - 주거용</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_RETAIL</code></td>
+<td>130</td>
+<td>REIT - 소매</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_REIT_SPECIALITY</code></td>
+<td>131</td>
+<td>REIT - 특수</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_COMMUNICATION_EQUIPMENT</code></td>
+<td>132</td>
+<td>통신 장비</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_COMPUTER_HARDWARE</code></td>
+<td>133</td>
+<td>컴퓨터 하드웨어</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_CONSUMER_ELECTRONICS</code></td>
+<td>134</td>
+<td>가전제품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ELECTRONIC_COMPONENTS</code></td>
+<td>135</td>
+<td>전자 부품</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_ELECTRONIC_DISTRIBUTION</code></td>
+<td>136</td>
+<td>전자 및 컴퓨터 유통</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_IT_SERVICES</code></td>
+<td>137</td>
+<td>정보 기술 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SCIENTIFIC_INSTRUMENTS</code></td>
+<td>138</td>
+<td>과학 및 기술 기기</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SEMICONDUCTOR_EQUIPMENT</code></td>
+<td>139</td>
+<td>반도체 장비 및 소재</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SEMICONDUCTORS</code></td>
+<td>140</td>
+<td>반도체</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SOFTWARE_APPLICATION</code></td>
+<td>141</td>
+<td>소프트웨어 - 애플리케이션</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SOFTWARE_INFRASTRUCTURE</code></td>
+<td>142</td>
+<td>소프트웨어 - 인프라</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_SOLAR</code></td>
+<td>143</td>
+<td>태양광</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_DIVERSIFIED</code></td>
+<td>144</td>
+<td>유틸리티 - 종합</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_POWERPRODUCERS</code></td>
+<td>145</td>
+<td>유틸리티 - 독립 발전 사업자</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_RENEWABLE</code></td>
+<td>146</td>
+<td>유틸리티 - 재생 에너지</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_REGULATED_ELECTRIC</code></td>
+<td>147</td>
+<td>유틸리티 - 규제 전력</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_REGULATED_GAS</code></td>
+<td>148</td>
+<td>유틸리티 - 규제 가스</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_REGULATED_WATER</code></td>
+<td>149</td>
+<td>유틸리티 - 규제 수도</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_FIRST</code></td>
+<td>150</td>
+<td>유틸리티 시작(범위 마커)</td>
+</tr>
+<tr>
+<td><code>BMT5_INDUSTRY_UTILITIES_LAST</code></td>
+<td>151</td>
+<td>유틸리티 끝(범위 마커)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_option_mode-option_mode"><code>BMT5_ENUM_SYMBOL_OPTION_MODE</code> (필드 <code>option_mode</code>용)<a class="headerlink" href="#bmt5_enum_symbol_option_mode-option_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_OPTION_MODE_EUROPEAN</code></td>
+<td>0</td>
+<td>유럽형 옵션 - 만기에만 행사 가능</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_OPTION_MODE_AMERICAN</code></td>
+<td>1</td>
+<td>미국형 옵션 - 언제든지 행사 가능</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_option_right-option_right"><code>BMT5_ENUM_SYMBOL_OPTION_RIGHT</code> (필드 <code>option_right</code>용)<a class="headerlink" href="#bmt5_enum_symbol_option_right-option_right" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_OPTION_RIGHT_CALL</code></td>
+<td>0</td>
+<td>Call 옵션 - 매수 권리</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_OPTION_RIGHT_PUT</code></td>
+<td>1</td>
+<td>Put 옵션 - 매도 권리</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_order_gtc_mode-order_gtc_mode"><code>BMT5_ENUM_SYMBOL_ORDER_GTC_MODE</code> (필드 <code>order_gtc_mode</code>용)<a class="headerlink" href="#bmt5_enum_symbol_order_gtc_mode-order_gtc_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_ORDERS_GTC</code></td>
+<td>0</td>
+<td>Good Till Cancelled 주문 허용</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_ORDERS_DAILY</code></td>
+<td>1</td>
+<td>일일 주문만 허용</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_ORDERS_DAILY_EXCLUDING_STOPS</code></td>
+<td>2</td>
+<td>stop 제외 일일 주문</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_order_type-order_mode"><code>BMT5_ENUM_ORDER_TYPE</code> (필드 <code>order_mode</code>용)<a class="headerlink" href="#bmt5_enum_order_type-order_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_ORDER_TYPE_BUY</code></td>
+<td>0</td>
+<td>Market Buy 주문</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_SELL</code></td>
+<td>1</td>
+<td>Market Sell 주문</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_BUY_LIMIT</code></td>
+<td>2</td>
+<td>Buy Limit 예약 주문</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_SELL_LIMIT</code></td>
+<td>3</td>
+<td>Sell Limit 예약 주문</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_BUY_STOP</code></td>
+<td>4</td>
+<td>Buy Stop 예약 주문</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_SELL_STOP</code></td>
+<td>5</td>
+<td>Sell Stop 예약 주문</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_BUY_STOP_LIMIT</code></td>
+<td>6</td>
+<td>Buy Stop Limit 예약 주문</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_SELL_STOP_LIMIT</code></td>
+<td>7</td>
+<td>Sell Stop Limit 예약 주문</td>
+</tr>
+<tr>
+<td><code>BMT5_ORDER_TYPE_CLOSE_BY</code></td>
+<td>8</td>
+<td>Close By 주문</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_sector-sector"><code>BMT5_ENUM_SYMBOL_SECTOR</code> (필드 <code>sector</code>용)<a class="headerlink" href="#bmt5_enum_symbol_sector-sector" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SECTOR_UNDEFINED</code></td>
+<td>0</td>
+<td>미정의 섹터</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_BASIC_MATERIALS</code></td>
+<td>1</td>
+<td>기초 소재</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_COMMUNICATION_SERVICES</code></td>
+<td>2</td>
+<td>커뮤니케이션 서비스</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_CONSUMER_CYCLICAL</code></td>
+<td>3</td>
+<td>경기 소비재</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_CONSUMER_DEFENSIVE</code></td>
+<td>4</td>
+<td>필수 소비재</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_CURRENCY</code></td>
+<td>5</td>
+<td>통화</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_CURRENCY_CRYPTO</code></td>
+<td>6</td>
+<td>암호화폐</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_ENERGY</code></td>
+<td>7</td>
+<td>에너지</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_FINANCIAL</code></td>
+<td>8</td>
+<td>금융</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_HEALTHCARE</code></td>
+<td>9</td>
+<td>헬스케어</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_INDUSTRIALS</code></td>
+<td>10</td>
+<td>산업재</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_REAL_ESTATE</code></td>
+<td>11</td>
+<td>부동산</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_TECHNOLOGY</code></td>
+<td>12</td>
+<td>기술</td>
+</tr>
+<tr>
+<td><code>BMT5_SECTOR_UTILITIES</code></td>
+<td>13</td>
+<td>유틸리티</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_swap_mode-swap_mode"><code>BMT5_ENUM_SYMBOL_SWAP_MODE</code> (필드 <code>swap_mode</code>용)<a class="headerlink" href="#bmt5_enum_symbol_swap_mode-swap_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_DISABLED</code></td>
+<td>0</td>
+<td>swap 없음</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_POINTS</code></td>
+<td>1</td>
+<td>points 단위 swap</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_CURRENCY_SYMBOL</code></td>
+<td>2</td>
+<td>심볼 기준 통화 단위 swap</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_CURRENCY_MARGIN</code></td>
+<td>3</td>
+<td>증거금 통화 단위 swap</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_CURRENCY_DEPOSIT</code></td>
+<td>4</td>
+<td>예치 통화 단위 swap</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_CURRENCY_PROFIT</code></td>
+<td>5</td>
+<td>이익 통화 단위 swap</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_INTEREST_CURRENT</code></td>
+<td>6</td>
+<td>현재 가격 기준 연이자</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_INTEREST_OPEN</code></td>
+<td>7</td>
+<td>오픈 가격 기준 연이자</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_REOPEN_CURRENT</code></td>
+<td>8</td>
+<td>현재 가격으로 재오픈</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_SWAP_MODE_REOPEN_BID</code></td>
+<td>9</td>
+<td>Bid 가격으로 재오픈</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_day_of_week-swap_rollover_3days"><code>BMT5_ENUM_DAY_OF_WEEK</code> (필드 <code>swap_rollover_3days</code>용)<a class="headerlink" href="#bmt5_enum_day_of_week-swap_rollover_3days" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SUNDAY</code></td>
+<td>0</td>
+<td>일요일</td>
+</tr>
+<tr>
+<td><code>BMT5_MONDAY</code></td>
+<td>1</td>
+<td>월요일</td>
+</tr>
+<tr>
+<td><code>BMT5_TUESDAY</code></td>
+<td>2</td>
+<td>화요일</td>
+</tr>
+<tr>
+<td><code>BMT5_WEDNESDAY</code></td>
+<td>3</td>
+<td>수요일</td>
+</tr>
+<tr>
+<td><code>BMT5_THURSDAY</code></td>
+<td>4</td>
+<td>목요일</td>
+</tr>
+<tr>
+<td><code>BMT5_FRIDAY</code></td>
+<td>5</td>
+<td>금요일</td>
+</tr>
+<tr>
+<td><code>BMT5_SATURDAY</code></td>
+<td>6</td>
+<td>토요일</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_calc_mode-trade_calc_mode"><code>BMT5_ENUM_SYMBOL_CALC_MODE</code> (필드 <code>trade_calc_mode</code>용)<a class="headerlink" href="#bmt5_enum_symbol_calc_mode-trade_calc_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_FOREX</code></td>
+<td>0</td>
+<td>Forex 모드</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_FOREX_NO_LEVERAGE</code></td>
+<td>1</td>
+<td>레버리지 없는 Forex</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_FUTURES</code></td>
+<td>2</td>
+<td>선물</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_CFD</code></td>
+<td>3</td>
+<td>CFD</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_CFDINDEX</code></td>
+<td>4</td>
+<td>CFD 지수</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_CFDLEVERAGE</code></td>
+<td>5</td>
+<td>CFD 레버리지</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_STOCKS</code></td>
+<td>6</td>
+<td>거래소 주식</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_FUTURES</code></td>
+<td>7</td>
+<td>거래소 선물</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_FUTURES_FORTS</code></td>
+<td>8</td>
+<td>FORTS 선물</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_BONDS</code></td>
+<td>9</td>
+<td>거래소 채권</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_STOCKS_MOEX</code></td>
+<td>10</td>
+<td>MOEX 주식</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_EXCH_BONDS_MOEX</code></td>
+<td>11</td>
+<td>MOEX 채권</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_CALC_MODE_SERV_COLLATERAL</code></td>
+<td>12</td>
+<td>서비스 담보</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_trade_execution-trade_exe_mode"><code>BMT5_ENUM_SYMBOL_TRADE_EXECUTION</code> (필드 <code>trade_exe_mode</code>용)<a class="headerlink" href="#bmt5_enum_symbol_trade_execution-trade_exe_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_EXECUTION_REQUEST</code></td>
+<td>0</td>
+<td>요청에 의한 실행</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_EXECUTION_INSTANT</code></td>
+<td>1</td>
+<td>즉시 실행</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_EXECUTION_MARKET</code></td>
+<td>2</td>
+<td>시장가 실행</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_EXECUTION_EXCHANGE</code></td>
+<td>3</td>
+<td>거래소 실행</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bmt5_enum_symbol_trade_mode-trade_mode"><code>BMT5_ENUM_SYMBOL_TRADE_MODE</code> (필드 <code>trade_mode</code>용)<a class="headerlink" href="#bmt5_enum_symbol_trade_mode-trade_mode" title="Permanent link">¶</a></h3>
+<p><strong>Python 상수:</strong></p>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_DISABLED</code></td>
+<td>0</td>
+<td>거래 비활성화</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_LONGONLY</code></td>
+<td>1</td>
+<td>long만 허용</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_SHORTONLY</code></td>
+<td>2</td>
+<td>short만 허용</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_CLOSEONLY</code></td>
+<td>3</td>
+<td>청산만 허용</td>
+</tr>
+<tr>
+<td><code>BMT5_SYMBOL_TRADE_MODE_FULL</code></td>
+<td>4</td>
+<td>전체 거래 모드</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_9">🧩 참고 및 팁<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>자동 재연결:</strong> <code>execute_with_reconnect</code>를 통한 자동 재연결로 일시적인 gRPC 오류에 대한 내장 보호 기능을 제공합니다.</li>
+<li><strong>기본 timeout:</strong> <code>deadline</code>이 <code>None</code>이면 메서드는 무기한(또는 서버 timeout이 발생할 때까지) 대기합니다.</li>
+<li><strong>권장 메서드:</strong> 심볼 데이터를 가져오는 가장 효율적인 방법으로, 단일 호출로 100개 이상의 필드를 반환합니다.</li>
+<li><strong>성능:</strong> 모든 파라미터를 한 번의 호출로 가져오는 것이 여러 번의 <code>symbol_info_*</code> 호출보다 훨씬 빠릅니다.</li>
+<li><strong>요청 구성:</strong> <code>SymbolParamsManyRequest</code> 객체를 생성하고 원하는 필드를 설정합니다.</li>
+<li><strong>단일 심볼 조회:</strong> 특정 심볼 하나의 데이터를 가져오려면 요청에서 <code>symbol_name</code>을 설정합니다.</li>
+<li><strong>전체 심볼 조회:</strong> 모든 심볼을 가져오려면 <code>symbol_name</code>을 비워 둡니다.</li>
+<li><strong>페이지네이션:</strong> 대규모 심볼 목록의 payload 크기를 제어하려면 <code>page_number</code>와 <code>items_per_page</code>를 사용합니다.</li>
+<li><strong>정렬 순서:</strong> 결과의 정렬(알파벳순 또는 MQL 인덱스순)을 제어하려면 <code>sort_type</code>을 사용합니다.</li>
+<li><strong>필드 접근:</strong> <code>SymbolParameters</code> 객체에서 필드에 직접 접근합니다(예: <code>info.bid</code>, <code>info.spread</code>).</li>
+<li><strong>포괄적인 데이터:</strong> 각 <code>SymbolParameters</code>는 가격, volume, 증거금, swap, 세션 시간 등을 포함한 112개 필드를 담고 있습니다.</li>
+<li><strong>0 값:</strong> 심볼 유형에 해당하지 않는 일부 필드는 0일 수 있습니다.</li>
+</ul>
+<hr />
+<h2 id="_10">🔗 사용 예제<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<h3 id="1">1) 한 심볼의 모든 파라미터 가져오기 (권장)<a class="headerlink" href="#1" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># 단일 심볼용 요청 생성</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol_name</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># 모든 EURUSD 파라미터 가져오기</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">info</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"심볼: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"설명: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">sym_description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"BID: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ASK: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Spread: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"자릿수: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">digits</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"계약 크기: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tick 값: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_tick_value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"최소 거래량: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_min</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"최대 거래량: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_max</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"거래량 스텝: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_step</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Swap 롱: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">swap_long</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Swap 숏: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">swap_short</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="2">2) 페이지네이션으로 모든 심볼 가져오기<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># 페이지네이션이 포함된 요청 생성</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">request</span><span class="o">.</span><span class="n">page_number</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">request</span><span class="o">.</span><span class="n">items_per_page</span> <span class="o">=</span> <span class="mi">100</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">request</span><span class="o">.</span><span class="n">sort_type</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">AH_PARAMS_MANY_SORT_TYPE_SYMBOL_NAME_ASC</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># 첫 페이지 가져오기</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"전체 심볼: </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">symbols_total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"가져옴: 페이지 </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">page_number</span><span class="si">}</span><span class="s2">에서 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">)</span><span class="si">}</span><span class="s2">개 심볼"</span><span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"페이지당 항목: </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">items_per_page</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="c1"># 처음 10개 심볼 표시</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: BID=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">, ASK=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">, Spread=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="3">3) 모든 페이지 순회<a class="headerlink" href="#3" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_all_symbols</span><span class="p">(</span><span class="n">account</span><span class="p">):</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="sd">"""페이지네이션을 사용하여 모든 심볼을 조회합니다"""</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">all_symbols</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">page_number</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">items_per_page</span> <span class="o">=</span> <span class="mi">100</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        <span class="c1"># 현재 페이지용 요청 생성</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        <span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        <span class="n">request</span><span class="o">.</span><span class="n">page_number</span> <span class="o">=</span> <span class="n">page_number</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>        <span class="n">request</span><span class="o">.</span><span class="n">items_per_page</span> <span class="o">=</span> <span class="n">items_per_page</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>        <span class="c1"># 페이지 가져오기</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>        <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        <span class="c1"># 심볼을 목록에 추가</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        <span class="n">all_symbols</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">)</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"페이지 </span><span class="si">{</span><span class="n">page_number</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">)</span><span class="si">}</span><span class="s2">개 심볼 가져옴"</span><span class="p">)</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>        <span class="c1"># 모든 심볼을 가져왔는지 확인</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_symbols</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbols_total</span><span class="p">:</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>            <span class="k">break</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>        <span class="c1"># 이 페이지가 비었는지 확인</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>            <span class="k">break</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>        <span class="n">page_number</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"가져온 전체 심볼: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">all_symbols</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>    <span class="k">return</span> <span class="n">all_symbols</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a><span class="c1"># 사용법</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="n">symbols</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_all_symbols</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="4-spread">4) 심볼 간 spread 비교<a class="headerlink" href="#4-spread" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># 모든 심볼 가져오기</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># spread 기준 정렬(낮은 순)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">sorted_symbols</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">spread</span><span class="p">)</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"spread가 가장 낮은 심볼:"</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'심볼'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Spread'</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Bid'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Ask'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">sorted_symbols</span><span class="p">[:</span><span class="mi">20</span><span class="p">]:</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">bid</span><span class="si">:</span><span class="s2">&lt;10.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">ask</span><span class="si">:</span><span class="s2">&lt;10.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="5">5) 특정 기준을 만족하는 거래 가능 심볼 찾기<a class="headerlink" href="#5" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># 모든 심볼 가져오기</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># 기준으로 필터링</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">tradeable</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="c1"># 심볼이 거래 기준을 충족하는지 확인</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="k">if</span> <span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span> <span class="o">&lt;</span> <span class="mi">50</span> <span class="ow">and</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>        <span class="n">info</span><span class="o">.</span><span class="n">volume_min</span> <span class="o">&lt;=</span> <span class="mf">0.01</span> <span class="ow">and</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="n">info</span><span class="o">.</span><span class="n">volume_max</span> <span class="o">&gt;=</span> <span class="mf">1.0</span> <span class="ow">and</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>        <span class="n">tradeable</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>            <span class="s1">'name'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>            <span class="s1">'spread'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="p">,</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>            <span class="s1">'min_volume'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">volume_min</span><span class="p">,</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>            <span class="s1">'max_volume'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">volume_max</span><span class="p">,</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>            <span class="s1">'contract_size'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>        <span class="p">})</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"거래 가능한 심볼 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tradeable</span><span class="p">)</span><span class="si">}</span><span class="s2">개 발견:"</span><span class="p">)</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">tradeable</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbol</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">: Spread=</span><span class="si">{</span><span class="n">symbol</span><span class="p">[</span><span class="s1">'spread'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>          <span class="sa">f</span><span class="s2">"최소거래량=</span><span class="si">{</span><span class="n">symbol</span><span class="p">[</span><span class="s1">'min_volume'</span><span class="p">]</span><span class="si">}</span><span class="s2">, 최대거래량=</span><span class="si">{</span><span class="n">symbol</span><span class="p">[</span><span class="s1">'max_volume'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="6">6) 심볼 비교 테이블 구축<a class="headerlink" href="#6" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># 특정 심볼 가져오기</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">symbols_to_compare</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="s2">"GBPUSD"</span><span class="p">,</span> <span class="s2">"USDJPY"</span><span class="p">,</span> <span class="s2">"XAUUSD"</span><span class="p">]</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbols_to_compare</span><span class="p">:</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">request</span><span class="o">.</span><span class="n">symbol_name</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>        <span class="n">info</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">sym_description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Spread: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">spread</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Tick 값: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_tick_value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  계약 크기: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  최소/최대 거래량: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_min</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">volume_max</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Swap 롱/숏: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">swap_long</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">swap_short</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  초기 증거금: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">margin_initial</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="7-timeout">7) timeout과 함께 심볼 가져오기<a class="headerlink" href="#7-timeout" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># 요청 생성</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">request</span><span class="o">.</span><span class="n">symbol_name</span> <span class="o">=</span> <span class="s2">"EURUSD"</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="c1"># 데드라인 설정</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">deadline</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>        <span class="n">request</span><span class="p">,</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="n">deadline</span><span class="o">=</span><span class="n">deadline</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="p">)</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>        <span class="n">info</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: Bid=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">, Ask=</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"타임아웃 또는 오류: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="8">8) 심볼 파라미터로 거래 비용 계산<a class="headerlink" href="#8" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_account_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">account_helper_pb2</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">calculate_trading_costs</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="sd">"""spread 비용과 증거금 요건을 계산합니다"""</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="c1"># 심볼 파라미터 가져오기</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">SymbolParamsManyRequest</span><span class="p">()</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="n">request</span><span class="o">.</span><span class="n">symbol_name</span> <span class="o">=</span> <span class="n">symbol</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">symbol_params_many</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">:</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"심볼 </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">을(를) 찾을 수 없음"</span><span class="p">)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="k">return</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>    <span class="n">info</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_infos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>    <span class="c1"># spread 비용 계산</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>    <span class="n">spread_points</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">spread</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>    <span class="n">tick_value</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">trade_tick_value</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>    <span class="n">spread_cost</span> <span class="o">=</span> <span class="n">spread_points</span> <span class="o">*</span> <span class="n">tick_value</span> <span class="o">*</span> <span class="n">volume</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>    <span class="c1"># 증거금 요건</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>    <span class="n">margin_initial</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">margin_initial</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>
+<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> 거래 비용(거래량: </span><span class="si">{</span><span class="n">volume</span><span class="si">}</span><span class="s2">):"</span><span class="p">)</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Spread: </span><span class="si">{</span><span class="n">spread_points</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Spread 비용: $</span><span class="si">{</span><span class="n">spread_cost</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  초기 증거금: $</span><span class="si">{</span><span class="n">margin_initial</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Tick 값: $</span><span class="si">{</span><span class="n">tick_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  계약 크기: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">trade_contract_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  통화: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">currency_base</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">currency_profit</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>
+<a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a>        <span class="s1">'spread_cost'</span><span class="p">:</span> <span class="n">spread_cost</span><span class="p">,</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a>        <span class="s1">'margin'</span><span class="p">:</span> <span class="n">margin_initial</span><span class="p">,</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a>        <span class="s1">'tick_value'</span><span class="p">:</span> <span class="n">tick_value</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a>    <span class="p">}</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a>
+<a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a><span class="c1"># 사용법</span>
+<a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a><span class="n">costs</span> <span class="o">=</span> <span class="k">await</span> <span class="n">calculate_trading_costs</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_11">📚 함께 보기<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../symbol_info_double/">symbol_info_double</a> - 단일 double 속성 가져오기</li>
+<li><a href="../symbol_info_integer/">symbol_info_integer</a> - 단일 integer 속성 가져오기</li>
+<li><a href="../symbol_info_string/">symbol_info_string</a> - 단일 string 속성 가져오기</li>
+<li><a href="../symbol_info_tick/">symbol_info_tick</a> - 현재 tick 데이터 가져오기</li>
+<li><a href="../symbol_name/">symbol_name</a> - 인덱스로 심볼 이름 가져오기</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../symbol_name/" class="md-footer__link md-footer__link--prev" aria-label="이전: 인덱스로 심볼 이름 가져오기">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                인덱스로 심볼 이름 가져오기
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../symbol_select/" class="md-footer__link md-footer__link--next" aria-label="다음: Market Watch에서 심볼 추가 또는 제거">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                Market Watch에서 심볼 추가 또는 제거
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>
