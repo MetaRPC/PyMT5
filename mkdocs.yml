@@ -53,6 +53,7 @@ extra_javascript:
 
 hooks:
   - hooks/prevnext.py
+  - hooks/search_split.py
 
 markdown_extensions:
   - admonition
