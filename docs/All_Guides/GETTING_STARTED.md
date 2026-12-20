@@ -6,7 +6,7 @@
 
 ## 🎯 What is PyMT5?
 
-**PyMT5** is an industrial-grade, type-safe Python client library for interacting with **MetaTrader 5** terminals via high-performance **gRPC**. It eliminates complex C++ DLL wrappers and provides direct, reliable programmatic trading.
+**PyMT5** is a Python client for managed **MetaTrader 5** terminals via **gRPC**. Start with [the bounded read-only examples](READ_ONLY_EXAMPLES.md) to check authentication, account reads and cleanup before submitting demo trades.
 
 It's organised in **three layers** you can mix freely:
 
@@ -18,10 +18,10 @@ See the [Project Map](PROJECT_MAP.md) for how they fit together.
 
 ### 🌟 Key Advantages
 
--  **High Throughput**: Native gRPC streaming for sub-millisecond price ticks and trade execution.
+-  **Streaming**: gRPC subscriptions deliver available price and trade events. Network conditions and broker execution determine timing; no latency guarantee is implied.
 -  **Three-Layer Architecture**: Low-level gRPC (`MT5Account`), typed wrapper methods (`MT5Service`), and high-level convenience (`MT5Sugar`).
--  **Resilient Connection**: Auto-reconnect, exponential backoff, and transparent channel healing.
--  **Full Coverage**: The complete MT5 terminal API — account, market data, trading, and real-time streaming — across three layers.
+-  **Connection recovery**: Selected terminal-not-found and unavailable errors trigger reconnect attempts. Applications still need deadlines, reconciliation and cleanup.
+-  **Documented operations**: Account, market data, trading and streaming methods across three layers. Check the reference for the operation and transport you need.
 
 ---
 
@@ -77,7 +77,7 @@ The raw **`.proto`** sources (to regenerate stubs for another language or versio
 
 Connecting to MetaRPC production endpoints (`mt5.mrpc.pro:443`) requires an API key:
 
-1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup).
+1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_docs_signup&utm_content=pymt5_en).
 2. **Generate API Key**: In your MetaRPC Portal dashboard at [https://mrpc.pro/my](https://mrpc.pro/my), go to **API Keys** to generate and copy your personal API token.
 3. **Configure Connection**: Pass your API key / token along with the server address (`mt5.mrpc.pro:443`) in your connection settings — or set the `MRPC_API_KEY` environment variable instead of hard-coding it.
 
