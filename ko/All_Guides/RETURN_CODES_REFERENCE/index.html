@@ -1,0 +1,3708 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/ko/All_Guides/RETURN_CODES_REFERENCE/">
+      
+      
+        <link rel="prev" href="../GRPC_STREAM_MANAGEMENT/">
+      
+      
+        <link rel="next" href="../ENUMS_USAGE_REFERENCE/">
+      
+      
+        
+          <link rel="alternate" href="../../../All_Guides/RETURN_CODES_REFERENCE/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/All_Guides/RETURN_CODES_REFERENCE/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/All_Guides/RETURN_CODES_REFERENCE/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/All_Guides/RETURN_CODES_REFERENCE/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/All_Guides/RETURN_CODES_REFERENCE/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/All_Guides/RETURN_CODES_REFERENCE/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/All_Guides/RETURN_CODES_REFERENCE/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/All_Guides/RETURN_CODES_REFERENCE/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/All_Guides/RETURN_CODES_REFERENCE/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/All_Guides/RETURN_CODES_REFERENCE/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/All_Guides/RETURN_CODES_REFERENCE/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ja">
+        
+          <link rel="alternate" href="./" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/All_Guides/RETURN_CODES_REFERENCE/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/All_Guides/RETURN_CODES_REFERENCE/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/All_Guides/RETURN_CODES_REFERENCE/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/All_Guides/RETURN_CODES_REFERENCE/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/All_Guides/RETURN_CODES_REFERENCE/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/All_Guides/RETURN_CODES_REFERENCE/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/All_Guides/RETURN_CODES_REFERENCE/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/All_Guides/RETURN_CODES_REFERENCE/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/All_Guides/RETURN_CODES_REFERENCE/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>반환 코드 - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5-retcode-python" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              반환 코드
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="언어설정">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">KR</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../All_Guides/RETURN_CODES_REFERENCE/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/All_Guides/RETURN_CODES_REFERENCE/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/All_Guides/RETURN_CODES_REFERENCE/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/All_Guides/RETURN_CODES_REFERENCE/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/All_Guides/RETURN_CODES_REFERENCE/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/All_Guides/RETURN_CODES_REFERENCE/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/All_Guides/RETURN_CODES_REFERENCE/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/All_Guides/RETURN_CODES_REFERENCE/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/All_Guides/RETURN_CODES_REFERENCE/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/All_Guides/RETURN_CODES_REFERENCE/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/All_Guides/RETURN_CODES_REFERENCE/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="ko"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/All_Guides/RETURN_CODES_REFERENCE/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/All_Guides/RETURN_CODES_REFERENCE/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/All_Guides/RETURN_CODES_REFERENCE/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/All_Guides/RETURN_CODES_REFERENCE/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/All_Guides/RETURN_CODES_REFERENCE/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/All_Guides/RETURN_CODES_REFERENCE/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/All_Guides/RETURN_CODES_REFERENCE/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/All_Guides/RETURN_CODES_REFERENCE/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/All_Guides/RETURN_CODES_REFERENCE/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    가이드
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    가이드
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    시작하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    첫 번째 프로젝트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트 맵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    용어집
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    초보자를 위한 MT5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC 스트리밍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반환 코드
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반환 코드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ RetCode란?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛡️ RetCode란?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#retcode_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        간단한 예: 올바른 RetCode 처리
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retcode_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RetCode 출처
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📥 API에서 RetCode는 어디에 사용되나?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📥 API에서 RetCode는 어디에 사용되나?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ordersend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. OrderSend (주문 개설)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ordermodify-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OrderModify (SL/TP 수정)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-positionclose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. PositionClose (포지션 청산)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retcode_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👁️ 왜 RetCode는 트레이딩 메서드에만 있나?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retcode_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        전체 RetCode 목록
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="전체 RetCode 목록">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        성공 코드
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requote 코드 (재시도 권장)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 요청 검증 오류
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚫 트레이딩 제한
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💰 리소스 한도
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔄 기술적 문제 (재시도 가능)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        상태 관리
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ 거부 코드
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packagemetarpcmt5helperserrorspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        중앙 집중식 오류 핸들러 (package/MetaRpcMT5/helpers/errors.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="중앙 집중식 오류 핸들러 (package/MetaRpcMT5/helpers/errors.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        내부 구성
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        왜 사용하나?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retcode_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        언제 RetCode를 명시적으로 확인하나
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 헬퍼 함수
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Python 헬퍼 함수">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_success" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_success()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_requote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_requote()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_retryable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_retryable()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_retcode_message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_retcode_message()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_retcode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        사용 예제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="사용 예제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 1: RetCode 확인을 포함한 기본 주문 배치
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ifelif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 2: 일반적인 오류 처리 (if/elif 문)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 3: 일시적 오류를 위한 재시도 로직
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-check_retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 4: check_retcode() 사용
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 5: 검증을 포함한 SL/TP 수정
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        모범 사례
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="모범 사례">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        해야 할 것:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ 하지 말아야 할 것:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ℹ️ 빠른 참조 표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        상수 레퍼런스
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        알 수 없는 거래 결과 (전송 실패)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM 레퍼런스
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf 인스펙터
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode 샌드박스
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK 에코시스템
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 레퍼런스
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API 레퍼런스
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    전략
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    전략
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    전체 개요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ RetCode란?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛡️ RetCode란?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#retcode_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        간단한 예: 올바른 RetCode 처리
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retcode_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RetCode 출처
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📥 API에서 RetCode는 어디에 사용되나?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📥 API에서 RetCode는 어디에 사용되나?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ordersend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. OrderSend (주문 개설)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ordermodify-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OrderModify (SL/TP 수정)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-positionclose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. PositionClose (포지션 청산)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retcode_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👁️ 왜 RetCode는 트레이딩 메서드에만 있나?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retcode_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        전체 RetCode 목록
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="전체 RetCode 목록">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        성공 코드
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requote 코드 (재시도 권장)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 요청 검증 오류
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚫 트레이딩 제한
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💰 리소스 한도
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔄 기술적 문제 (재시도 가능)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        상태 관리
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ 거부 코드
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packagemetarpcmt5helperserrorspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        중앙 집중식 오류 핸들러 (package/MetaRpcMT5/helpers/errors.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="중앙 집중식 오류 핸들러 (package/MetaRpcMT5/helpers/errors.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        내부 구성
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        왜 사용하나?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retcode_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        언제 RetCode를 명시적으로 확인하나
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 헬퍼 함수
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Python 헬퍼 함수">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_success" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_success()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_requote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_requote()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_retryable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_retryable()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_retcode_message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_retcode_message()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_retcode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        사용 예제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="사용 예제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 1: RetCode 확인을 포함한 기본 주문 배치
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ifelif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 2: 일반적인 오류 처리 (if/elif 문)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 3: 일시적 오류를 위한 재시도 로직
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-check_retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 4: check_retcode() 사용
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        예제 5: 검증을 포함한 SL/TP 수정
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        모범 사례
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="모범 사례">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        해야 할 것:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ 하지 말아야 할 것:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ℹ️ 빠른 참조 표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        상수 레퍼런스
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        알 수 없는 거래 결과 (전송 실패)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5-retcode-python">MT5 반환 코드 (RetCode) 레퍼런스 - Python<a class="headerlink" href="#mt5-retcode-python" title="Permanent link">¶</a></h1>
+<h2 id="retcode">🛡️ RetCode란?<a class="headerlink" href="#retcode" title="Permanent link">¶</a></h2>
+<p><strong>RetCode</strong>(Return Code)는 MT5 터미널이 트레이딩 작업을 실행한 후 반환하는 상태 코드입니다. 이 코드는 성공 또는 실패 사유를 나타냅니다.</p>
+<p>RetCode는 <strong>트레이딩 메서드에서만 나타납니다</strong>. 트레이딩 작업만 브로커를 거치며 여러 이유(증거금 부족, 잘못된 가격, 시장 종료 등)로 거부될 수 있기 때문입니다.</p>
+<h3 id="retcode_1">간단한 예: 올바른 RetCode 처리<a class="headerlink" href="#retcode_1" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span> <span class="n">get_retcode_message</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># 주문 전송</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># ✅ 항상 returned_code를 명시적으로 확인</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ 거래 성공! 주문 #</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ 거래 실패: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="c1"># 예: "Insufficient funds" (10019) 또는 "Market closed" (10018)</span>
+</code></pre></div>
+<p><strong>핵심:</strong> 예외 없음 = API 동작함, 하지만 <strong>거래 성공</strong> 여부를 알려면 <strong>RetCode를 확인</strong>하세요.</p>
+<hr />
+<h2 id="retcode_2">RetCode 출처<a class="headerlink" href="#retcode_2" title="Permanent link">¶</a></h2>
+<p>RetCode는 공식 MetaQuotes 문서에 정의된 <strong>표준 MQL5 코드</strong>입니다:</p>
+<p><strong>MQL5 문서</strong>: <a href="https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes">Trade Result Codes (ENUM_TRADE_RETCODE)</a></p>
+<p>이 코드들은:</p>
+<ul>
+<li><strong>모든 언어에서 통일됨</strong> (C#, Python, Java, Node.js, Go, PHP)</li>
+<li><strong>MT5 터미널과 통일됨</strong> - 트레이딩 서버에서 직접 반환</li>
+<li><strong>protobuf에 정의됨</strong> - 트레이딩 결과 구조에서 <code>uint32</code> 필드 <code>returned_code</code>로 반환</li>
+<li><strong>Python 상수로 제공됨</strong> - <code>package/MetaRpcMT5/helpers/errors.py</code>에 정의</li>
+</ul>
+<hr />
+<h2 id="api-retcode">📥 API에서 RetCode는 어디에 사용되나?<a class="headerlink" href="#api-retcode" title="Permanent link">¶</a></h2>
+<p>RetCode는 포지션이나 주문을 수정하는 <strong>모든 트레이딩 작업</strong>에서 반환됩니다:</p>
+<h3 id="1-ordersend">1. OrderSend (주문 개설)<a class="headerlink" href="#1-ordersend" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">ApiError</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">get_retcode_message</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">is_retcode_success</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># Sugar API 사용</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[OK] 주문 개설됨: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="c1"># RetCode가 있는 트레이드 오류인지 확인</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">retcode</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RetCode: </span><span class="si">{</span><span class="n">retcode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"설명: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_description</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="c1"># Service API 사용 (중간 레벨)</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[OK] 주문 개설됨! 티켓: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] 주문 실패: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="2-ordermodify-sltp">2. OrderModify (SL/TP 수정)<a class="headerlink" href="#2-ordermodify-sltp" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span> <span class="n">is_retcode_success</span><span class="p">,</span> <span class="n">get_retcode_message</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Sugar API 사용</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">modify_position_sltp</span><span class="p">(</span><span class="n">ticket</span><span class="p">,</span> <span class="n">sl</span><span class="o">=</span><span class="mf">1.0850</span><span class="p">,</span> <span class="n">tp</span><span class="o">=</span><span class="mf">1.0950</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] SL/TP가 성공적으로 수정됨"</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] 수정 실패: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_description</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Service API 사용</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">modify_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">if</span> <span class="n">is_retcode_success</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] SL/TP가 성공적으로 수정됨"</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] 수정 실패: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="3-positionclose">3. PositionClose (포지션 청산)<a class="headerlink" href="#3-positionclose" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ApiError</span><span class="p">,</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span> <span class="n">TRADE_RETCODE_POSITION_CLOSED</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Sugar API 사용</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">close_position</span><span class="p">(</span><span class="n">ticket</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] 포지션 청산됨"</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_POSITION_CLOSED</span><span class="p">:</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] 포지션이 이미 청산됨"</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] 청산 실패: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="c1"># Service API 사용</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">close_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] 포지션 청산됨"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="retcode_3">👁️ 왜 RetCode는 트레이딩 메서드에만 있나?<a class="headerlink" href="#retcode_3" title="Permanent link">¶</a></h2>
+<p><strong>정보성 메서드</strong>(가격, 심볼, 잔고 조회)는 <strong>RetCode를 반환하지 않습니다</strong>. 이유는:</p>
+<ul>
+<li>브로커를 거치지 않음</li>
+<li>"거부"될 수 없음 - 데이터가 존재하거나 gRPC 오류가 발생</li>
+<li>로컬 터미널 데이터로 동작</li>
+</ul>
+<p><strong>트레이딩 메서드</strong>는 RetCode를 반환합니다. 이유는:</p>
+<ul>
+<li>요청이 트레이딩 서버를 통해 브로커로 전송됨</li>
+<li>브로커가 검증: 증거금, 심볼 규칙, 트레이딩 시간, 한도</li>
+<li>브로커가 수십 가지 이유로 요청을 거부할 수 있음</li>
+<li>각 이유는 고유한 코드를 가짐</li>
+</ul>
+<hr />
+<h2 id="retcode_4">전체 RetCode 목록<a class="headerlink" href="#retcode_4" title="Permanent link">¶</a></h2>
+<h3 id="_1">성공 코드<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>Python 상수</th>
+<th>설명</th>
+<th>반환 시점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10009</strong></td>
+<td><code>TRADE_RETCODE_DONE</code></td>
+<td><strong>요청 성공적으로 완료</strong></td>
+<td>시장가 주문 개설/청산</td>
+</tr>
+<tr>
+<td><strong>10010</strong></td>
+<td><code>TRADE_RETCODE_DONE_PARTIAL</code></td>
+<td><strong>부분 체결</strong></td>
+<td>볼륨의 일부만 체결됨</td>
+</tr>
+<tr>
+<td><strong>10008</strong></td>
+<td><code>TRADE_RETCODE_PLACED</code></td>
+<td><strong>대기 주문 배치됨</strong></td>
+<td>Limit/Stop 주문 배치됨</td>
+</tr>
+</tbody>
+</table>
+<h3 id="requote">Requote 코드 (재시도 권장)<a class="headerlink" href="#requote" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>Python 상수</th>
+<th>설명</th>
+<th>조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10004</strong></td>
+<td><code>TRADE_RETCODE_REQUOTE</code></td>
+<td><strong>Requote</strong></td>
+<td>가격 변경됨, 요청 재시도</td>
+</tr>
+<tr>
+<td><strong>10020</strong></td>
+<td><code>TRADE_RETCODE_PRICE_CHANGED</code></td>
+<td><strong>가격 변경됨</strong></td>
+<td>requote와 유사, 재시도</td>
+</tr>
+</tbody>
+</table>
+<p><strong>헬퍼 함수:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_retcode_requote</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="c1"># 업데이트된 가격으로 재시도</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+<h3 id="_2">⚠️ 요청 검증 오류<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>Python 상수</th>
+<th>설명</th>
+<th>흔한 원인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10013</strong></td>
+<td><code>TRADE_RETCODE_INVALID_REQUEST</code></td>
+<td><strong>잘못된 요청</strong></td>
+<td>잘못된 파라미터</td>
+</tr>
+<tr>
+<td><strong>10014</strong></td>
+<td><code>TRADE_RETCODE_INVALID_VOLUME</code></td>
+<td><strong>잘못된 볼륨</strong></td>
+<td>Volume &lt; MinVolume 또는 &gt; MaxVolume</td>
+</tr>
+<tr>
+<td><strong>10015</strong></td>
+<td><code>TRADE_RETCODE_INVALID_PRICE</code></td>
+<td><strong>잘못된 가격</strong></td>
+<td>가격이 심볼 규칙과 맞지 않음</td>
+</tr>
+<tr>
+<td><strong>10016</strong></td>
+<td><code>TRADE_RETCODE_INVALID_STOPS</code></td>
+<td><strong>잘못된 stops</strong></td>
+<td>SL/TP가 가격에 너무 가까움 (StopLevel 확인)</td>
+</tr>
+<tr>
+<td><strong>10022</strong></td>
+<td><code>TRADE_RETCODE_INVALID_EXPIRATION</code></td>
+<td><strong>잘못된 만료</strong></td>
+<td>만료 시간이 잘못됨</td>
+</tr>
+<tr>
+<td><strong>10030</strong></td>
+<td><code>TRADE_RETCODE_INVALID_FILL</code></td>
+<td><strong>잘못된 주문 체결 유형</strong></td>
+<td>체결 유형이 허용되지 않음</td>
+</tr>
+<tr>
+<td><strong>10035</strong></td>
+<td><code>TRADE_RETCODE_INVALID_ORDER</code></td>
+<td><strong>잘못된 주문 유형</strong></td>
+<td>심볼에 대해 금지된 주문 유형</td>
+</tr>
+<tr>
+<td><strong>10038</strong></td>
+<td><code>TRADE_RETCODE_INVALID_CLOSE_VOLUME</code></td>
+<td><strong>잘못된 청산 볼륨</strong></td>
+<td>청산 볼륨이 포지션 볼륨을 초과</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">🚫 트레이딩 제한<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>Python 상수</th>
+<th>설명</th>
+<th>사유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10017</strong></td>
+<td><code>TRADE_RETCODE_TRADE_DISABLED</code></td>
+<td><strong>트레이딩 비활성화</strong></td>
+<td>심볼에 대해 트레이딩 비활성화됨</td>
+</tr>
+<tr>
+<td><strong>10018</strong></td>
+<td><code>TRADE_RETCODE_MARKET_CLOSED</code></td>
+<td><strong>시장 종료</strong></td>
+<td>트레이딩 시간 외</td>
+</tr>
+<tr>
+<td><strong>10026</strong></td>
+<td><code>TRADE_RETCODE_SERVER_DISABLES_AT</code></td>
+<td><strong>서버가 자동매매 비활성화</strong></td>
+<td>서버가 자동매매를 비활성화함</td>
+</tr>
+<tr>
+<td><strong>10027</strong></td>
+<td><code>TRADE_RETCODE_CLIENT_DISABLES_AT</code></td>
+<td><strong>클라이언트가 자동매매 비활성화</strong></td>
+<td>터미널이 자동매매를 비활성화함</td>
+</tr>
+<tr>
+<td><strong>10032</strong></td>
+<td><code>TRADE_RETCODE_ONLY_REAL</code></td>
+<td><strong>실계좌 전용</strong></td>
+<td>데모에서 사용 불가</td>
+</tr>
+<tr>
+<td><strong>10042</strong></td>
+<td><code>TRADE_RETCODE_LONG_ONLY</code></td>
+<td><strong>롱 포지션만 허용</strong></td>
+<td>숏 포지션 금지</td>
+</tr>
+<tr>
+<td><strong>10043</strong></td>
+<td><code>TRADE_RETCODE_SHORT_ONLY</code></td>
+<td><strong>숏 포지션만 허용</strong></td>
+<td>롱 포지션 금지</td>
+</tr>
+<tr>
+<td><strong>10044</strong></td>
+<td><code>TRADE_RETCODE_CLOSE_ONLY</code></td>
+<td><strong>포지션 청산만 허용</strong></td>
+<td>새 포지션 개설 금지</td>
+</tr>
+<tr>
+<td><strong>10045</strong></td>
+<td><code>TRADE_RETCODE_FIFO_CLOSE</code></td>
+<td><strong>FIFO 규칙으로만 포지션 청산</strong></td>
+<td>FIFO 규칙 적용됨</td>
+</tr>
+<tr>
+<td><strong>10046</strong></td>
+<td><code>TRADE_RETCODE_HEDGE_PROHIBITED</code></td>
+<td><strong>반대 포지션 금지</strong></td>
+<td>헤징 비활성화됨</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">💰 리소스 한도<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>Python 상수</th>
+<th>설명</th>
+<th>해결 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10019</strong></td>
+<td><code>TRADE_RETCODE_NO_MONEY</code></td>
+<td><strong>자금 부족</strong></td>
+<td>여유 증거금 확인</td>
+</tr>
+<tr>
+<td><strong>10033</strong></td>
+<td><code>TRADE_RETCODE_LIMIT_ORDERS</code></td>
+<td><strong>대기 주문 한도</strong></td>
+<td>일부 대기 주문 청산</td>
+</tr>
+<tr>
+<td><strong>10034</strong></td>
+<td><code>TRADE_RETCODE_LIMIT_VOLUME</code></td>
+<td><strong>볼륨 한도</strong></td>
+<td>포지션 볼륨 축소</td>
+</tr>
+<tr>
+<td><strong>10040</strong></td>
+<td><code>TRADE_RETCODE_LIMIT_POSITIONS</code></td>
+<td><strong>포지션 한도</strong></td>
+<td>일부 포지션 청산</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">🔄 기술적 문제 (재시도 가능)<a class="headerlink" href="#_5" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>Python 상수</th>
+<th>설명</th>
+<th>재시도 가능</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10011</strong></td>
+<td><code>TRADE_RETCODE_ERROR</code></td>
+<td><strong>처리 오류</strong></td>
+<td>아니오</td>
+</tr>
+<tr>
+<td><strong>10012</strong></td>
+<td><code>TRADE_RETCODE_TIMEOUT</code></td>
+<td><strong>요청 타임아웃</strong></td>
+<td>예</td>
+</tr>
+<tr>
+<td><strong>10021</strong></td>
+<td><code>TRADE_RETCODE_NO_QUOTES</code></td>
+<td><strong>호가 없음</strong></td>
+<td>예</td>
+</tr>
+<tr>
+<td><strong>10024</strong></td>
+<td><code>TRADE_RETCODE_TOO_MANY_REQUESTS</code></td>
+<td><strong>속도 제한</strong></td>
+<td>예 (지연 후)</td>
+</tr>
+<tr>
+<td><strong>10028</strong></td>
+<td><code>TRADE_RETCODE_LOCKED</code></td>
+<td><strong>처리를 위해 요청 잠김</strong></td>
+<td>예</td>
+</tr>
+<tr>
+<td><strong>10029</strong></td>
+<td><code>TRADE_RETCODE_FROZEN</code></td>
+<td><strong>주문 또는 포지션 동결됨</strong></td>
+<td>예</td>
+</tr>
+<tr>
+<td><strong>10031</strong></td>
+<td><code>TRADE_RETCODE_NO_CONNECTION</code></td>
+<td><strong>연결 없음</strong></td>
+<td>예</td>
+</tr>
+</tbody>
+</table>
+<p><strong>헬퍼 함수:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_retcode_retryable</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">if</span> <span class="n">is_retcode_retryable</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="c1"># 지수 백오프로 재시도 안전</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="c1"># 작업 재시도...</span>
+</code></pre></div></p>
+<h3 id="_6">상태 관리<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>Python 상수</th>
+<th>설명</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10023</strong></td>
+<td><code>TRADE_RETCODE_ORDER_CHANGED</code></td>
+<td><strong>주문 상태 변경됨</strong></td>
+<td>주문이 이미 수정/청산됨</td>
+</tr>
+<tr>
+<td><strong>10025</strong></td>
+<td><code>TRADE_RETCODE_NO_CHANGES</code></td>
+<td><strong>변경 없음</strong></td>
+<td>새 파라미터 = 현재 파라미터</td>
+</tr>
+<tr>
+<td><strong>10036</strong></td>
+<td><code>TRADE_RETCODE_POSITION_CLOSED</code></td>
+<td><strong>포지션 청산됨</strong></td>
+<td>포지션이 존재하지 않음</td>
+</tr>
+<tr>
+<td><strong>10039</strong></td>
+<td><code>TRADE_RETCODE_CLOSE_ORDER_EXIST</code></td>
+<td><strong>청산 주문 존재</strong></td>
+<td>포지션 볼륨보다 많이 청산 불가</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_7">❌ 거부 코드<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>Python 상수</th>
+<th>설명</th>
+<th>사유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10006</strong></td>
+<td><code>TRADE_RETCODE_REJECT</code></td>
+<td><strong>요청 거부됨</strong></td>
+<td>브로커가 거부함</td>
+</tr>
+<tr>
+<td><strong>10007</strong></td>
+<td><code>TRADE_RETCODE_CANCEL</code></td>
+<td><strong>요청 취소됨</strong></td>
+<td>트레이더가 취소함</td>
+</tr>
+<tr>
+<td><strong>10041</strong></td>
+<td><code>TRADE_RETCODE_REJECT_CANCEL</code></td>
+<td><strong>대기 주문 활성화 거부됨</strong></td>
+<td>활성화가 거부되고 취소됨</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="packagemetarpcmt5helperserrorspy">중앙 집중식 오류 핸들러 (<code>package/MetaRpcMT5/helpers/errors.py</code>)<a class="headerlink" href="#packagemetarpcmt5helperserrorspy" title="Permanent link">¶</a></h2>
+<p><strong>PyMT5는 RetCode 작업을 단순화하는 중앙 집중식 오류 처리 모듈을 제공합니다.</strong></p>
+<p>반환 코드를 수동으로 확인하고 직접 오류 메시지를 작성하는 대신, <code>package/MetaRpcMT5/helpers/errors.py</code>의 내장 헬퍼 함수를 사용할 수 있습니다:</p>
+<h3 id="_8">내부 구성<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
+<p>이 모듈에는 다음이 들어 있습니다:</p>
+<ul>
+<li>
+<p><strong>모든 RetCode 상수</strong> (예: <code>TRADE_RETCODE_DONE</code>, <code>TRADE_RETCODE_NO_MONEY</code>)</p>
+</li>
+<li>
+<p>반환 코드를 확인하는 <strong>헬퍼 함수</strong> (<code>is_retcode_success</code>, <code>is_retcode_requote</code> 등)</p>
+</li>
+<li>
+<p>모든 RetCode에 대한 <strong>사람이 읽을 수 있는 오류 메시지</strong></p>
+</li>
+<li>
+<p>일반적인 시나리오를 위한 <strong>미리 구축된 오류 처리 로직</strong></p>
+</li>
+</ul>
+<h3 id="_9">왜 사용하나?<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
+<p>✅ <strong>매직 넘버 없음</strong> - <code>10009</code>, <code>10019</code> 대신 이름 있는 상수 사용</p>
+<p>✅ <strong>자동 오류 설명</strong> - 모든 RetCode에 대해 사람이 읽을 수 있는 메시지 획득</p>
+<p>✅ <strong>스마트 분류</strong> - requote, 재시도 가능 오류 등을 쉽게 식별</p>
+<p>✅ <strong>일관된 오류 처리</strong> - 프로젝트 전체에서 동일한 로직 사용</p>
+<h3 id="retcode_5">언제 RetCode를 명시적으로 확인하나<a class="headerlink" href="#retcode_5" title="Permanent link">¶</a></h3>
+<p><strong>매우 중요:</strong> 모든 트레이딩 작업 후 <code>returned_code</code>를 <strong>반드시 명시적으로 확인</strong>해야 합니다:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># ❌ 잘못됨 - 예외만 잡는 것으로는 충분하지 않음!</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"주문 배치됨: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># ← 이것은 성공을 의미하지 않음!</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"오류: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># ✅ 올바름 - 항상 returned_code 확인</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="c1"># RetCode를 반드시 명시적으로 확인</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ 주문 배치됨: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ 주문 실패: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"API 오류: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>왜?</strong> 왜냐하면:</p>
+<ul>
+<li>
+<p>예외가 없다는 것은 <strong>API 호출이 성공했음</strong>을 의미 (연결 OK, 터미널 응답함)</p>
+</li>
+<li>
+<p>하지만 <strong>거래가 성공했다는</strong> 의미는 <strong>아님</strong> (브로커가 거부했을 수 있음)</p>
+</li>
+<li>
+<p><strong>실제 거래 결과</strong>를 알려면 <code>returned_code</code>를 확인해야 함</p>
+</li>
+</ul>
+<hr />
+<h2 id="python">Python 헬퍼 함수<a class="headerlink" href="#python" title="Permanent link">¶</a></h2>
+<p><code>package/MetaRpcMT5/helpers/errors.py</code> 모듈은 RetCode 작업을 위한 헬퍼 함수를 제공합니다:</p>
+<h3 id="is_retcode_success">is_retcode_success()<a class="headerlink" href="#is_retcode_success" title="Permanent link">¶</a></h3>
+<p>RetCode가 성공적인 거래 실행을 나타내는지 확인합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_retcode_success</span><span class="p">,</span> <span class="n">TRADE_RETCODE_DONE</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># 사용</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">if</span> <span class="n">is_retcode_success</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">):</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"거래 성공!"</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># retcode == 10009 (TRADE_RETCODE_DONE)에 대해서만 True 반환</span>
+</code></pre></div>
+<h3 id="is_retcode_requote">is_retcode_requote()<a class="headerlink" href="#is_retcode_requote" title="Permanent link">¶</a></h3>
+<p>RetCode가 가격 변경(requote)을 나타내는지 확인 - 즉시 재시도해도 안전.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_retcode_requote</span><span class="p">,</span> <span class="n">TRADE_RETCODE_REQUOTE</span><span class="p">,</span> <span class="n">TRADE_RETCODE_PRICE_CHANGED</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># 사용</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">):</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"가격 변경됨, 재시도 중..."</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="c1"># 업데이트된 가격으로 재시도</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="c1"># 10004 또는 10020에 대해 True 반환</span>
+</code></pre></div>
+<h3 id="is_retcode_retryable">is_retcode_retryable()<a class="headerlink" href="#is_retcode_retryable" title="Permanent link">¶</a></h3>
+<p>RetCode가 일시적 오류를 나타내는지 확인 - 지연 후 재시도해도 안전.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">is_retcode_retryable</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">TRADE_RETCODE_TIMEOUT</span><span class="p">,</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">TRADE_RETCODE_NO_CONNECTION</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">TRADE_RETCODE_FROZEN</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># 사용</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="k">if</span> <span class="n">is_retcode_retryable</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">):</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="c1"># 이 오류들은 일시적이므로 지연 후 재시도</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="c1"># 작업 재시도</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="c1"># 다음에 대해 True 반환: Timeout, NoConnection, Frozen, Locked, TooManyRequests, NoQuotes</span>
+</code></pre></div>
+<h3 id="get_retcode_message">get_retcode_message()<a class="headerlink" href="#get_retcode_message" title="Permanent link">¶</a></h3>
+<p>모든 RetCode에 대해 사람이 읽을 수 있는 설명을 반환합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_retcode_message</span><span class="p">,</span> <span class="n">TRADE_RETCODE_DONE</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># 사용</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">!=</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"오류: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># 모든 RetCode에 대해 사람이 읽을 수 있는 설명 반환</span>
+</code></pre></div>
+<h3 id="check_retcode">check_retcode()<a class="headerlink" href="#check_retcode" title="Permanent link">¶</a></h3>
+<p>힌트와 함께 형식화된 메시지를 출력하고 성공 시 <code>True</code>를 반환합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_retcode</span><span class="p">,</span> <span class="n">TRADE_RETCODE_DONE</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># 사용</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">if</span> <span class="n">check_retcode</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">,</span> <span class="s2">"Order placement"</span><span class="p">):</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"주문 티켓: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="c1"># 형식화된 메시지와 일반적인 오류에 대한 유용한 힌트 출력</span>
+</code></pre></div>
+<hr />
+<h2 id="_10">사용 예제<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<h3 id="1-retcode">예제 1: RetCode 확인을 포함한 기본 주문 배치<a class="headerlink" href="#1-retcode" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">uuid4</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Account</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5.mt5_service</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Service</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5.mt5_sugar</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Sugar</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span> <span class="n">get_retcode_message</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_trading_helper_pb2</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderSendRequest</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_trading_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pb_trading</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="c1"># MT5Account 인스턴스 생성</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="n">account</span> <span class="o">=</span> <span class="n">MT5Account</span><span class="p">(</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>        <span class="n">user</span><span class="o">=</span><span class="mi">12345678</span><span class="p">,</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>        <span class="n">password</span><span class="o">=</span><span class="s2">"your_password"</span><span class="p">,</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>        <span class="n">grpc_server</span><span class="o">=</span><span class="s2">"mt5.mrpc.pro:443"</span><span class="p">,</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>        <span class="n">id_</span><span class="o">=</span><span class="n">uuid4</span><span class="p">()</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>    <span class="p">)</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>    <span class="c1"># MT5 서버에 연결</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>    <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">connect_by_server_name</span><span class="p">(</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>        <span class="n">server_name</span><span class="o">=</span><span class="s2">"MetaQuotes-Demo"</span><span class="p">,</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>        <span class="n">base_chart_symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>        <span class="n">timeout_seconds</span><span class="o">=</span><span class="mi">120</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>    <span class="p">)</span>
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>        <span class="c1"># service와 sugar 생성</span>
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>        <span class="n">service</span> <span class="o">=</span> <span class="n">MT5Service</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
+<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a>        <span class="n">sugar</span> <span class="o">=</span> <span class="n">MT5Sugar</span><span class="p">(</span><span class="n">service</span><span class="p">,</span> <span class="n">default_symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+<a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a>
+<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a>        <span class="c1"># 매수 시장가 주문 배치</span>
+<a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a>        <span class="n">request</span> <span class="o">=</span> <span class="n">OrderSendRequest</span><span class="p">(</span>
+<a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a>            <span class="n">symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a>            <span class="n">volume</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-12-35" name="__codelineno-12-35" href="#__codelineno-12-35"></a>            <span class="n">operation</span><span class="o">=</span><span class="n">pb_trading</span><span class="o">.</span><span class="n">TMT5_ORDER_TYPE_BUY</span><span class="p">,</span>
+<a id="__codelineno-12-36" name="__codelineno-12-36" href="#__codelineno-12-36"></a>            <span class="n">price</span><span class="o">=</span><span class="mf">0.0</span>  <span class="c1"># 시장가 주문</span>
+<a id="__codelineno-12-37" name="__codelineno-12-37" href="#__codelineno-12-37"></a>        <span class="p">)</span>
+<a id="__codelineno-12-38" name="__codelineno-12-38" href="#__codelineno-12-38"></a>
+<a id="__codelineno-12-39" name="__codelineno-12-39" href="#__codelineno-12-39"></a>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-12-40" name="__codelineno-12-40" href="#__codelineno-12-40"></a>
+<a id="__codelineno-12-41" name="__codelineno-12-41" href="#__codelineno-12-41"></a>        <span class="c1"># RetCode 확인</span>
+<a id="__codelineno-12-42" name="__codelineno-12-42" href="#__codelineno-12-42"></a>        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-12-43" name="__codelineno-12-43" href="#__codelineno-12-43"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[OK] 주문이 성공적으로 개설됨!"</span><span class="p">)</span>
+<a id="__codelineno-12-44" name="__codelineno-12-44" href="#__codelineno-12-44"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   티켓: #</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-45" name="__codelineno-12-45" href="#__codelineno-12-45"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   볼륨: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">volume</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">)</span>
+<a id="__codelineno-12-46" name="__codelineno-12-46" href="#__codelineno-12-46"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   가격: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-47" name="__codelineno-12-47" href="#__codelineno-12-47"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-12-48" name="__codelineno-12-48" href="#__codelineno-12-48"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] 주문 실패!"</span><span class="p">)</span>
+<a id="__codelineno-12-49" name="__codelineno-12-49" href="#__codelineno-12-49"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   RetCode: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-50" name="__codelineno-12-50" href="#__codelineno-12-50"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   설명: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-51" name="__codelineno-12-51" href="#__codelineno-12-51"></a>
+<a id="__codelineno-12-52" name="__codelineno-12-52" href="#__codelineno-12-52"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-12-53" name="__codelineno-12-53" href="#__codelineno-12-53"></a>        <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+<a id="__codelineno-12-54" name="__codelineno-12-54" href="#__codelineno-12-54"></a>
+<a id="__codelineno-12-55" name="__codelineno-12-55" href="#__codelineno-12-55"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-12-56" name="__codelineno-12-56" href="#__codelineno-12-56"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<h3 id="2-ifelif">예제 2: 일반적인 오류 처리 (if/elif 문)<a class="headerlink" href="#2-ifelif" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">ApiError</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">TRADE_RETCODE_NO_MONEY</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">TRADE_RETCODE_MARKET_CLOSED</span><span class="p">,</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">TRADE_RETCODE_INVALID_STOPS</span><span class="p">,</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">TRADE_RETCODE_INVALID_VOLUME</span><span class="p">,</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">TRADE_RETCODE_REQUOTE</span><span class="p">,</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="n">TRADE_RETCODE_PRICE_CHANGED</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="p">)</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market</span><span class="p">(</span><span class="s2">"GBPUSD"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[OK] 주문 #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> 개설됨"</span><span class="p">)</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="n">retcode</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="k">if</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_NO_MONEY</span><span class="p">:</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] 자금 부족!"</span><span class="p">)</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"   해결: 볼륨을 줄이거나 증거금 추가"</span><span class="p">)</span>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_MARKET_CLOSED</span><span class="p">:</span>
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] 시장 종료"</span><span class="p">)</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"   해결: 트레이딩 시간에 시도"</span><span class="p">)</span>
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_INVALID_STOPS</span><span class="p">:</span>
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] SL/TP가 시장 가격에 너무 가까움"</span><span class="p">)</span>
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"   해결: 거리 늘리기 (StopLevel 확인)"</span><span class="p">)</span>
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_INVALID_VOLUME</span><span class="p">:</span>
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] 잘못된 볼륨"</span><span class="p">)</span>
+<a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a>        <span class="c1"># 심볼 한도 가져오기</span>
+<a id="__codelineno-13-34" name="__codelineno-13-34" href="#__codelineno-13-34"></a>        <span class="n">symbol_info</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_symbol_info</span><span class="p">(</span><span class="s2">"GBPUSD"</span><span class="p">)</span>
+<a id="__codelineno-13-35" name="__codelineno-13-35" href="#__codelineno-13-35"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Min: </span><span class="si">{</span><span class="n">symbol_info</span><span class="o">.</span><span class="n">volume_min</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a>              <span class="sa">f</span><span class="s2">"Max: </span><span class="si">{</span><span class="n">symbol_info</span><span class="o">.</span><span class="n">volume_max</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-13-37" name="__codelineno-13-37" href="#__codelineno-13-37"></a>              <span class="sa">f</span><span class="s2">"Step: </span><span class="si">{</span><span class="n">symbol_info</span><span class="o">.</span><span class="n">volume_step</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-38" name="__codelineno-13-38" href="#__codelineno-13-38"></a>
+<a id="__codelineno-13-39" name="__codelineno-13-39" href="#__codelineno-13-39"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="ow">in</span> <span class="p">(</span><span class="n">TRADE_RETCODE_REQUOTE</span><span class="p">,</span> <span class="n">TRADE_RETCODE_PRICE_CHANGED</span><span class="p">):</span>
+<a id="__codelineno-13-40" name="__codelineno-13-40" href="#__codelineno-13-40"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] 가격 변경됨, 재시도 중..."</span><span class="p">)</span>
+<a id="__codelineno-13-41" name="__codelineno-13-41" href="#__codelineno-13-41"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<a id="__codelineno-13-42" name="__codelineno-13-42" href="#__codelineno-13-42"></a>        <span class="c1"># 주문 재시도</span>
+<a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a>
+<a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] 오류: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_description</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="3">예제 3: 일시적 오류를 위한 재시도 로직<a class="headerlink" href="#3" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">ApiError</span><span class="p">,</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">is_retcode_requote</span><span class="p">,</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">is_retcode_retryable</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="p">)</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">place_order_with_retry</span><span class="p">(</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    <span class="n">sugar</span><span class="p">,</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    <span class="n">max_retries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="p">):</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">    </span><span class="sd">"""자동 재시도 로직으로 주문을 배치합니다."""</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_retries</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>            <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>            <span class="c1"># 성공</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>            <span class="k">return</span> <span class="n">ticket</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>        <span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>            <span class="n">retcode</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>            <span class="c1"># Requote - 즉시 재시도</span>
+<a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a>            <span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">번째 시도에서 Requote, 재시도 중..."</span><span class="p">)</span>
+<a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a>                <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a>                <span class="k">continue</span>
+<a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a>
+<a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a>            <span class="c1"># 재시도 가능 오류 - 지수 백오프</span>
+<a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a>            <span class="k">if</span> <span class="n">is_retcode_retryable</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a>                <span class="n">wait_time</span> <span class="o">=</span> <span class="n">attempt</span>  <span class="c1"># 1초, 2초, 3초</span>
+<a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">번째 시도에서 일시적 오류, "</span>
+<a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a>                      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wait_time</span><span class="si">}</span><span class="s2">초 대기 중..."</span><span class="p">)</span>
+<a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a>                <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">wait_time</span><span class="p">)</span>
+<a id="__codelineno-14-37" name="__codelineno-14-37" href="#__codelineno-14-37"></a>                <span class="k">continue</span>
+<a id="__codelineno-14-38" name="__codelineno-14-38" href="#__codelineno-14-38"></a>
+<a id="__codelineno-14-39" name="__codelineno-14-39" href="#__codelineno-14-39"></a>            <span class="c1"># 영구 오류 - 재시도 중단</span>
+<a id="__codelineno-14-40" name="__codelineno-14-40" href="#__codelineno-14-40"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+<a id="__codelineno-14-41" name="__codelineno-14-41" href="#__codelineno-14-41"></a>                <span class="sa">f</span><span class="s2">"영구 오류: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_description</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-14-42" name="__codelineno-14-42" href="#__codelineno-14-42"></a>            <span class="p">)</span>
+<a id="__codelineno-14-43" name="__codelineno-14-43" href="#__codelineno-14-43"></a>
+<a id="__codelineno-14-44" name="__codelineno-14-44" href="#__codelineno-14-44"></a>        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-14-45" name="__codelineno-14-45" href="#__codelineno-14-45"></a>            <span class="c1"># 기타 오류 (네트워크 등)</span>
+<a id="__codelineno-14-46" name="__codelineno-14-46" href="#__codelineno-14-46"></a>            <span class="k">raise</span>
+<a id="__codelineno-14-47" name="__codelineno-14-47" href="#__codelineno-14-47"></a>
+<a id="__codelineno-14-48" name="__codelineno-14-48" href="#__codelineno-14-48"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">max_retries</span><span class="si">}</span><span class="s2">번 시도 후 실패"</span><span class="p">)</span>
+<a id="__codelineno-14-49" name="__codelineno-14-49" href="#__codelineno-14-49"></a>
+<a id="__codelineno-14-50" name="__codelineno-14-50" href="#__codelineno-14-50"></a><span class="c1"># 사용</span>
+<a id="__codelineno-14-51" name="__codelineno-14-51" href="#__codelineno-14-51"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-14-52" name="__codelineno-14-52" href="#__codelineno-14-52"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">place_order_with_retry</span><span class="p">(</span><span class="n">sugar</span><span class="p">,</span> <span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">max_retries</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-14-53" name="__codelineno-14-53" href="#__codelineno-14-53"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"주문 배치됨: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-54" name="__codelineno-14-54" href="#__codelineno-14-54"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-14-55" name="__codelineno-14-55" href="#__codelineno-14-55"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"주문 배치 실패: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="4-check_retcode">예제 4: check_retcode() 사용<a class="headerlink" href="#4-check_retcode" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_retcode</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># check_retcode는 형식화된 메시지를 출력하고 성공 시 True를 반환</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="k">if</span> <span class="n">check_retcode</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">,</span> <span class="s2">"Order placement"</span><span class="p">):</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"주문 티켓: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1"># 성공 시 출력:</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="c1">#   [OK] Order placement successful (RetCode: 10009)</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="c1"># 실패 시 출력 (예: 시장 종료):</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="c1">#   [FAIL] Order placement failed (RetCode: 10018)</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="c1">#      Market is closed</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="c1">#      Hint: Market is closed - check trading hours</span>
+</code></pre></div>
+<h3 id="5-sltp">예제 5: 검증을 포함한 SL/TP 수정<a class="headerlink" href="#5-sltp" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">TRADE_RETCODE_NO_CHANGES</span><span class="p">,</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">TRADE_RETCODE_POSITION_CLOSED</span><span class="p">,</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="n">TRADE_RETCODE_INVALID_STOPS</span><span class="p">,</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="n">get_retcode_message</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="p">)</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">modify_position_sltp</span><span class="p">(</span><span class="mi">123456</span><span class="p">,</span> <span class="n">sl</span><span class="o">=</span><span class="mf">1.0850</span><span class="p">,</span> <span class="n">tp</span><span class="o">=</span><span class="mf">1.0950</span><span class="p">)</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] SL/TP가 성공적으로 업데이트됨"</span><span class="p">)</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>    <span class="n">retcode</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>    <span class="k">if</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_NO_CHANGES</span><span class="p">:</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] 새 SL/TP가 현재와 동일 - 조치 없음"</span><span class="p">)</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_POSITION_CLOSED</span><span class="p">:</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] SL/TP 또는 수동으로 포지션이 이미 청산됨"</span><span class="p">)</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_INVALID_STOPS</span><span class="p">:</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[X] 잘못된 SL/TP 거리"</span><span class="p">)</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>        <span class="c1"># 심볼 stop level 가져오기</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>        <span class="n">symbol_info</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_symbol_info</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   최소 거리: </span><span class="si">{</span><span class="n">symbol_info</span><span class="o">.</span><span class="n">spread</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] 수정 실패: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">retcode</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_11">모범 사례<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<h3 id="_12">해야 할 것:<a class="headerlink" href="#_12" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>트레이딩 작업 후 <strong>항상 returned_code를 확인</strong>
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="c1"># 성공</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+</li>
+<li>
+<p>더 깔끔한 코드를 위해 <strong>헬퍼 함수 사용</strong>
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">if</span> <span class="n">is_retcode_success</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span> <span class="o">...</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span> <span class="o">...</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>requote 재시도</strong> (10004, 10020)
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    <span class="c1"># 업데이트된 가격으로 재시도</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+</li>
+<li>
+<p>10019를 피하기 위해 <strong>트레이딩 전 증거금 확인</strong>
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">free_margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_free_margin</span><span class="p">()</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">required_margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_required_margin</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">if</span> <span class="n">free_margin</span> <span class="o">&lt;</span> <span class="n">required_margin</span><span class="p">:</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"증거금 부족!"</span><span class="p">)</span>
+</code></pre></div></p>
+</li>
+</ol>
+<h3 id="_13">❌ 하지 말아야 할 것:<a class="headerlink" href="#_13" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p><strong>returned_code를 무시하지 마세요</strong> - 예외만 잡는 것으로는 충분하지 않음!
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># ❌ 잘못됨 - 위험! 성공처럼 보이지만 거래가 실패했을 수 있음!</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"주문: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># ← 안 됨! 거래 실패 시 0일 수 있음</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    <span class="c1"># RetCode 확인 누락 = 조용한 실패!</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="k">except</span> <span class="n">ApiError</span><span class="p">:</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    <span class="k">pass</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="c1"># ✅ 올바름 - 항상 returned_code 확인</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>        <span class="c1"># 이제 거래 성공을 확실히 앎</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"주문: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>        <span class="c1"># 거래 실패 - 오류 처리</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"실패: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>    <span class="c1"># API/연결 오류 처리</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"API 오류: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>매직 넘버를 사용하지 마세요</strong> - 상수 사용
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># 잘못됨:</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">if</span> <span class="n">retcode</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span> <span class="o">...</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="c1"># 올바름:</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="k">if</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span> <span class="o">...</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>영구 오류를 재시도하지 마세요</strong> (증거금 부족, 시장 종료)
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># 확인하려면 is_retcode_retryable() 사용</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">if</span> <span class="n">is_retcode_retryable</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    <span class="c1"># 재시도 안전</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>예외 없음 = 성공이라고 가정하지 마세요</strong>
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># 예외와 RetCode 둘 다 확인해야 함</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">!=</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trade failed: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>    <span class="c1"># 오류 처리</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+</li>
+</ol>
+<hr />
+<h2 id="i">ℹ️ 빠른 참조 표<a class="headerlink" href="#i" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>범주</th>
+<th>RetCode</th>
+<th>조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>성공</strong></td>
+<td>10008, 10009, 10010</td>
+<td>정상 진행</td>
+</tr>
+<tr>
+<td><strong>Requote</strong></td>
+<td>10004, 10020</td>
+<td>즉시 재시도</td>
+</tr>
+<tr>
+<td><strong>일시적</strong></td>
+<td>10012, 10021, 10024, 10028, 10029, 10031</td>
+<td>지연 후 재시도</td>
+</tr>
+<tr>
+<td><strong>검증</strong></td>
+<td>10013-10016, 10022, 10030, 10035, 10038</td>
+<td>파라미터 수정</td>
+</tr>
+<tr>
+<td><strong>제한</strong></td>
+<td>10017, 10018, 10026, 10027, 10032, 10042-10046</td>
+<td>트레이딩 조건 확인</td>
+</tr>
+<tr>
+<td><strong>한도</strong></td>
+<td>10019, 10033, 10034, 10040</td>
+<td>볼륨/포지션 축소</td>
+</tr>
+<tr>
+<td><strong>상태</strong></td>
+<td>10023, 10025, 10036, 10039</td>
+<td>현재 상태 확인</td>
+</tr>
+<tr>
+<td><strong>거부</strong></td>
+<td>10006, 10007, 10041</td>
+<td>요청 확인</td>
+</tr>
+<tr>
+<td><strong>기술적</strong></td>
+<td>10011</td>
+<td>지원팀 문의</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_14">상수 레퍼런스<a class="headerlink" href="#_14" title="Permanent link">¶</a></h2>
+<p>모든 RetCode 상수는 <code>package/MetaRpcMT5/helpers/errors.py</code>에 정의되어 있습니다:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># 성공 코드</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">TRADE_RETCODE_SUCCESS</span> <span class="o">=</span> <span class="mi">0</span>           <span class="c1"># 성공 (일반, 거의 안 쓰임 - DONE 권장)</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="n">TRADE_RETCODE_DONE</span> <span class="o">=</span> <span class="mi">10009</span>          <span class="c1"># 요청 성공적으로 완료</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="n">TRADE_RETCODE_DONE_PARTIAL</span> <span class="o">=</span> <span class="mi">10010</span>  <span class="c1"># 요청의 일부만 완료됨</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="n">TRADE_RETCODE_PLACED</span> <span class="o">=</span> <span class="mi">10008</span>        <span class="c1"># 주문 배치됨 (대기 주문 활성화됨)</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="c1"># Requote 코드</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="n">TRADE_RETCODE_REQUOTE</span> <span class="o">=</span> <span class="mi">10004</span>       <span class="c1"># Requote (가격 변경됨, 재시도 필요)</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="n">TRADE_RETCODE_PRICE_CHANGED</span> <span class="o">=</span> <span class="mi">10020</span> <span class="c1"># 가격 변경됨 (requote와 동일)</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="c1"># 요청 거부 코드</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="n">TRADE_RETCODE_REJECT</span> <span class="o">=</span> <span class="mi">10006</span>        <span class="c1"># 서버가 요청 거부함</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="n">TRADE_RETCODE_CANCEL</span> <span class="o">=</span> <span class="mi">10007</span>        <span class="c1"># 트레이더가 요청 취소함</span>
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="n">TRADE_RETCODE_INVALID_REQUEST</span> <span class="o">=</span> <span class="mi">10013</span>       <span class="c1"># 잘못된 요청</span>
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="n">TRADE_RETCODE_INVALID_VOLUME</span> <span class="o">=</span> <span class="mi">10014</span>        <span class="c1"># 요청의 잘못된 볼륨</span>
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="n">TRADE_RETCODE_INVALID_PRICE</span> <span class="o">=</span> <span class="mi">10015</span>         <span class="c1"># 요청의 잘못된 가격</span>
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="n">TRADE_RETCODE_INVALID_STOPS</span> <span class="o">=</span> <span class="mi">10016</span>         <span class="c1"># 잘못된 stops (SL/TP가 가격에 너무 가까움)</span>
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="n">TRADE_RETCODE_INVALID_EXPIRATION</span> <span class="o">=</span> <span class="mi">10022</span>    <span class="c1"># 잘못된 주문 만료 날짜</span>
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="n">TRADE_RETCODE_INVALID_FILL</span> <span class="o">=</span> <span class="mi">10030</span>          <span class="c1"># 잘못된 주문 체결 유형</span>
+<a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a><span class="n">TRADE_RETCODE_INVALID_ORDER</span> <span class="o">=</span> <span class="mi">10035</span>         <span class="c1"># 잘못되거나 금지된 주문 유형</span>
+<a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a><span class="n">TRADE_RETCODE_INVALID_CLOSE_VOLUME</span> <span class="o">=</span> <span class="mi">10038</span>  <span class="c1"># 잘못된 청산 볼륨</span>
+<a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a>
+<a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a><span class="c1"># 하위 호환성 별칭</span>
+<a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a><span class="n">TRADE_RETCODE_INVALID</span> <span class="o">=</span> <span class="n">TRADE_RETCODE_INVALID_REQUEST</span>
+<a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a>
+<a id="__codelineno-25-26" name="__codelineno-25-26" href="#__codelineno-25-26"></a><span class="c1"># 트레이딩 제한 코드</span>
+<a id="__codelineno-25-27" name="__codelineno-25-27" href="#__codelineno-25-27"></a><span class="n">TRADE_RETCODE_TRADE_DISABLED</span> <span class="o">=</span> <span class="mi">10017</span>    <span class="c1"># 트레이딩 비활성화됨</span>
+<a id="__codelineno-25-28" name="__codelineno-25-28" href="#__codelineno-25-28"></a><span class="n">TRADE_RETCODE_MARKET_CLOSED</span> <span class="o">=</span> <span class="mi">10018</span>     <span class="c1"># 시장 종료됨</span>
+<a id="__codelineno-25-29" name="__codelineno-25-29" href="#__codelineno-25-29"></a><span class="n">TRADE_RETCODE_SERVER_DISABLES_AT</span> <span class="o">=</span> <span class="mi">10026</span> <span class="c1"># 서버가 자동매매 비활성화</span>
+<a id="__codelineno-25-30" name="__codelineno-25-30" href="#__codelineno-25-30"></a><span class="n">TRADE_RETCODE_CLIENT_DISABLES_AT</span> <span class="o">=</span> <span class="mi">10027</span> <span class="c1"># 클라이언트 터미널이 자동매매 비활성화</span>
+<a id="__codelineno-25-31" name="__codelineno-25-31" href="#__codelineno-25-31"></a><span class="n">TRADE_RETCODE_ONLY_REAL</span> <span class="o">=</span> <span class="mi">10032</span>         <span class="c1"># 실계좌에서만 작업 허용</span>
+<a id="__codelineno-25-32" name="__codelineno-25-32" href="#__codelineno-25-32"></a><span class="n">TRADE_RETCODE_LONG_ONLY</span> <span class="o">=</span> <span class="mi">10042</span>         <span class="c1"># 롱 포지션만 허용</span>
+<a id="__codelineno-25-33" name="__codelineno-25-33" href="#__codelineno-25-33"></a><span class="n">TRADE_RETCODE_SHORT_ONLY</span> <span class="o">=</span> <span class="mi">10043</span>        <span class="c1"># 숏 포지션만 허용</span>
+<a id="__codelineno-25-34" name="__codelineno-25-34" href="#__codelineno-25-34"></a><span class="n">TRADE_RETCODE_CLOSE_ONLY</span> <span class="o">=</span> <span class="mi">10044</span>        <span class="c1"># 포지션 청산 작업만 허용</span>
+<a id="__codelineno-25-35" name="__codelineno-25-35" href="#__codelineno-25-35"></a><span class="n">TRADE_RETCODE_FIFO_CLOSE</span> <span class="o">=</span> <span class="mi">10045</span>        <span class="c1"># FIFO 규칙으로만 포지션 청산</span>
+<a id="__codelineno-25-36" name="__codelineno-25-36" href="#__codelineno-25-36"></a><span class="n">TRADE_RETCODE_HEDGE_PROHIBITED</span> <span class="o">=</span> <span class="mi">10046</span>  <span class="c1"># 반대 포지션 금지 (헤징 비활성화)</span>
+<a id="__codelineno-25-37" name="__codelineno-25-37" href="#__codelineno-25-37"></a>
+<a id="__codelineno-25-38" name="__codelineno-25-38" href="#__codelineno-25-38"></a><span class="c1"># 리소스 한도 코드</span>
+<a id="__codelineno-25-39" name="__codelineno-25-39" href="#__codelineno-25-39"></a><span class="n">TRADE_RETCODE_NO_MONEY</span> <span class="o">=</span> <span class="mi">10019</span>          <span class="c1"># 자금 부족 (증거금 부족)</span>
+<a id="__codelineno-25-40" name="__codelineno-25-40" href="#__codelineno-25-40"></a><span class="n">TRADE_RETCODE_LIMIT_ORDERS</span> <span class="o">=</span> <span class="mi">10033</span>      <span class="c1"># 대기 주문 수가 한도에 도달</span>
+<a id="__codelineno-25-41" name="__codelineno-25-41" href="#__codelineno-25-41"></a><span class="n">TRADE_RETCODE_LIMIT_VOLUME</span> <span class="o">=</span> <span class="mi">10034</span>      <span class="c1"># 주문 및 포지션 볼륨이 한도에 도달</span>
+<a id="__codelineno-25-42" name="__codelineno-25-42" href="#__codelineno-25-42"></a><span class="n">TRADE_RETCODE_LIMIT_POSITIONS</span> <span class="o">=</span> <span class="mi">10040</span>   <span class="c1"># 열린 포지션 수가 한도에 도달</span>
+<a id="__codelineno-25-43" name="__codelineno-25-43" href="#__codelineno-25-43"></a>
+<a id="__codelineno-25-44" name="__codelineno-25-44" href="#__codelineno-25-44"></a><span class="c1"># 기술적 문제 코드</span>
+<a id="__codelineno-25-45" name="__codelineno-25-45" href="#__codelineno-25-45"></a><span class="n">TRADE_RETCODE_ERROR</span> <span class="o">=</span> <span class="mi">10011</span>             <span class="c1"># 요청 처리 오류</span>
+<a id="__codelineno-25-46" name="__codelineno-25-46" href="#__codelineno-25-46"></a><span class="n">TRADE_RETCODE_TIMEOUT</span> <span class="o">=</span> <span class="mi">10012</span>           <span class="c1"># 타임아웃으로 요청 취소됨</span>
+<a id="__codelineno-25-47" name="__codelineno-25-47" href="#__codelineno-25-47"></a><span class="n">TRADE_RETCODE_NO_QUOTES</span> <span class="o">=</span> <span class="mi">10021</span>         <span class="c1"># 요청을 처리할 호가 없음</span>
+<a id="__codelineno-25-48" name="__codelineno-25-48" href="#__codelineno-25-48"></a><span class="n">TRADE_RETCODE_TOO_MANY_REQUESTS</span> <span class="o">=</span> <span class="mi">10024</span> <span class="c1"># 너무 잦은 요청</span>
+<a id="__codelineno-25-49" name="__codelineno-25-49" href="#__codelineno-25-49"></a><span class="n">TRADE_RETCODE_LOCKED</span> <span class="o">=</span> <span class="mi">10028</span>            <span class="c1"># 처리를 위해 요청 잠김</span>
+<a id="__codelineno-25-50" name="__codelineno-25-50" href="#__codelineno-25-50"></a><span class="n">TRADE_RETCODE_FROZEN</span> <span class="o">=</span> <span class="mi">10029</span>            <span class="c1"># 주문 또는 포지션 동결됨</span>
+<a id="__codelineno-25-51" name="__codelineno-25-51" href="#__codelineno-25-51"></a><span class="n">TRADE_RETCODE_NO_CONNECTION</span> <span class="o">=</span> <span class="mi">10031</span>     <span class="c1"># 트레이드 서버와 연결 없음</span>
+<a id="__codelineno-25-52" name="__codelineno-25-52" href="#__codelineno-25-52"></a>
+<a id="__codelineno-25-53" name="__codelineno-25-53" href="#__codelineno-25-53"></a><span class="c1"># 하위 호환성 별칭</span>
+<a id="__codelineno-25-54" name="__codelineno-25-54" href="#__codelineno-25-54"></a><span class="n">TRADE_RETCODE_PRICE_OFF</span> <span class="o">=</span> <span class="n">TRADE_RETCODE_NO_QUOTES</span>
+<a id="__codelineno-25-55" name="__codelineno-25-55" href="#__codelineno-25-55"></a><span class="n">TRADE_RETCODE_CONNECTION</span> <span class="o">=</span> <span class="n">TRADE_RETCODE_NO_CONNECTION</span>
+<a id="__codelineno-25-56" name="__codelineno-25-56" href="#__codelineno-25-56"></a>
+<a id="__codelineno-25-57" name="__codelineno-25-57" href="#__codelineno-25-57"></a><span class="c1"># 상태 관리 코드</span>
+<a id="__codelineno-25-58" name="__codelineno-25-58" href="#__codelineno-25-58"></a><span class="n">TRADE_RETCODE_ORDER_CHANGED</span> <span class="o">=</span> <span class="mi">10023</span>     <span class="c1"># 요청 중 주문 상태 변경됨</span>
+<a id="__codelineno-25-59" name="__codelineno-25-59" href="#__codelineno-25-59"></a><span class="n">TRADE_RETCODE_NO_CHANGES</span> <span class="o">=</span> <span class="mi">10025</span>        <span class="c1"># 요청에 변경 없음</span>
+<a id="__codelineno-25-60" name="__codelineno-25-60" href="#__codelineno-25-60"></a><span class="n">TRADE_RETCODE_POSITION_CLOSED</span> <span class="o">=</span> <span class="mi">10036</span>   <span class="c1"># 지정된 ID의 포지션이 이미 청산됨</span>
+<a id="__codelineno-25-61" name="__codelineno-25-61" href="#__codelineno-25-61"></a><span class="n">TRADE_RETCODE_CLOSE_ORDER_EXIST</span> <span class="o">=</span> <span class="mi">10039</span> <span class="c1"># 포지션에 대한 청산 주문이 이미 존재</span>
+<a id="__codelineno-25-62" name="__codelineno-25-62" href="#__codelineno-25-62"></a><span class="n">TRADE_RETCODE_REJECT_CANCEL</span> <span class="o">=</span> <span class="mi">10041</span>     <span class="c1"># 대기 주문 활성화 거부 및 취소됨</span>
+</code></pre></div>
+<h2 id="_15">알 수 없는 거래 결과 (전송 실패)<a class="headerlink" href="#_15" title="Permanent link">¶</a></h2>
+<p>트레이드 호출 — <code>order_send</code>, <code>order_modify</code>, <code>order_close</code> — 은 <strong>요청이 이미 터미널에 도달했을 수 있는 시점 이후에</strong> <strong>전송</strong> 수준(gRPC <code>UNAVAILABLE</code>, <code>DEADLINE_EXCEEDED</code>, <code>UNKNOWN</code> 또는 <code>INTERNAL</code>)에서 실패할 수 있습니다. 재전송하면 <strong>중복</strong> 거래가 배치될 수 있으므로, SDK는 이를 자동으로 재시도하지 <strong>않고</strong> — 대신 <code>TradeOutcomeUnknownError</code>를 발생시킵니다. 트레이드가 아닌(읽기 전용) 호출은 여전히 투명하게 재시도/재연결됩니다.</p>
+<p><code>TradeOutcomeUnknownError</code>는 동시에 <code>ApiError</code>(그 <code>error_code</code>는 <code>"TRADE_OUTCOME_UNKNOWN"</code>)이자 <code>grpc.aio.AioRpcError</code>이며, 그 <code>code()</code> / <code>details()</code>가 원래의 전송 상태를 담고 있어 <code>except ApiError</code>와 <code>except grpc.RpcError</code> 둘 다로 잡힙니다. 그 <code>operation</code> 속성은 실패한 호출을 가리킵니다.</p>
+<p><strong>무턱대고 재전송하지 마세요.</strong> 주문이 실행되었을 수도, 아닐 수도 있습니다. 먼저 실제 상태(<code>order_history</code>, <code>opened_orders</code>)와 대조하고, 거래가 실행되지 않았음을 확인한 경우에만 재전송하세요.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">TradeOutcomeUnknownError</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">order_send</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="k">except</span> <span class="n">TradeOutcomeUnknownError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>    <span class="c1"># 요청이 터미널에 도달했을 수 있는 시점 이후에 전송 실패 - 재전송하지 마세요.</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>    <span class="c1"># 재시도 전에 order_history / opened_orders와 대조하세요.</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">operation</span><span class="si">}</span><span class="s2">의 알 수 없는 결과: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">code</span><span class="p">()</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">details</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../GRPC_STREAM_MANAGEMENT/" class="md-footer__link md-footer__link--prev" aria-label="이전: gRPC 스트리밍">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                gRPC 스트리밍
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ENUMS_USAGE_REFERENCE/" class="md-footer__link md-footer__link--next" aria-label="다음: ENUM 레퍼런스">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                ENUM 레퍼런스
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2990 @@
+
+<!doctype html>
+<html lang="da" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/da/MT5Service/6.%20Streaming_Methods/">
+      
+      
+        <link rel="prev" href="../5.%20Trading_Operations/">
+      
+      
+        <link rel="next" href="../../MT5Sugar/MT5Sugar.Master.Overview/">
+      
+      
+        
+          <link rel="alternate" href="../../../MT5Service/6.%20Streaming_Methods/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/MT5Service/6.%20Streaming_Methods/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/MT5Service/6.%20Streaming_Methods/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/MT5Service/6.%20Streaming_Methods/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/MT5Service/6.%20Streaming_Methods/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/MT5Service/6.%20Streaming_Methods/" hreflang="cs">
+        
+          <link rel="alternate" href="./" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/MT5Service/6.%20Streaming_Methods/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/MT5Service/6.%20Streaming_Methods/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/MT5Service/6.%20Streaming_Methods/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/MT5Service/6.%20Streaming_Methods/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/MT5Service/6.%20Streaming_Methods/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/MT5Service/6.%20Streaming_Methods/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/MT5Service/6.%20Streaming_Methods/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/MT5Service/6.%20Streaming_Methods/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/MT5Service/6.%20Streaming_Methods/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/MT5Service/6.%20Streaming_Methods/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/MT5Service/6.%20Streaming_Methods/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/MT5Service/6.%20Streaming_Methods/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/MT5Service/6.%20Streaming_Methods/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/MT5Service/6.%20Streaming_Methods/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/MT5Service/6.%20Streaming_Methods/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/MT5Service/6.%20Streaming_Methods/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/MT5Service/6.%20Streaming_Methods/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/MT5Service/6.%20Streaming_Methods/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/MT5Service/6.%20Streaming_Methods/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/MT5Service/6.%20Streaming_Methods/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/MT5Service/6.%20Streaming_Methods/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/MT5Service/6.%20Streaming_Methods/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/MT5Service/6.%20Streaming_Methods/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/MT5Service/6.%20Streaming_Methods/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/MT5Service/6.%20Streaming_Methods/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/MT5Service/6.%20Streaming_Methods/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/MT5Service/6.%20Streaming_Methods/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/MT5Service/6.%20Streaming_Methods/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/MT5Service/6.%20Streaming_Methods/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/MT5Service/6.%20Streaming_Methods/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5Service - Streaming-metoder (mellemniveau-API) - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5service-streaming-metoder-mellemniveau-api" class="md-skip">
+          Gå til indholdet
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Sidehoved">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5Service - Streaming-metoder (mellemniveau-API)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="Vælg sprog">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">DA</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../MT5Service/6.%20Streaming_Methods/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/MT5Service/6.%20Streaming_Methods/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/MT5Service/6.%20Streaming_Methods/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/MT5Service/6.%20Streaming_Methods/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/MT5Service/6.%20Streaming_Methods/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/MT5Service/6.%20Streaming_Methods/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="da"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/MT5Service/6.%20Streaming_Methods/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/MT5Service/6.%20Streaming_Methods/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/MT5Service/6.%20Streaming_Methods/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/MT5Service/6.%20Streaming_Methods/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/MT5Service/6.%20Streaming_Methods/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/MT5Service/6.%20Streaming_Methods/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/MT5Service/6.%20Streaming_Methods/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/MT5Service/6.%20Streaming_Methods/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/MT5Service/6.%20Streaming_Methods/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/MT5Service/6.%20Streaming_Methods/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/MT5Service/6.%20Streaming_Methods/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/MT5Service/6.%20Streaming_Methods/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/MT5Service/6.%20Streaming_Methods/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/MT5Service/6.%20Streaming_Methods/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/MT5Service/6.%20Streaming_Methods/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/MT5Service/6.%20Streaming_Methods/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/MT5Service/6.%20Streaming_Methods/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/MT5Service/6.%20Streaming_Methods/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/MT5Service/6.%20Streaming_Methods/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/MT5Service/6.%20Streaming_Methods/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/MT5Service/6.%20Streaming_Methods/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/MT5Service/6.%20Streaming_Methods/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/MT5Service/6.%20Streaming_Methods/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/MT5Service/6.%20Streaming_Methods/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/MT5Service/6.%20Streaming_Methods/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/MT5Service/6.%20Streaming_Methods/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/MT5Service/6.%20Streaming_Methods/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/MT5Service/6.%20Streaming_Methods/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/MT5Service/6.%20Streaming_Methods/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/MT5Service/6.%20Streaming_Methods/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Søg" placeholder="Søg" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Søg">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Nulstil søgning" aria-label="Nulstil søgning" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Start søgning
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="Åbn arkiv" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="Åbn arkiv" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hjem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vejledninger
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vejledninger
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kom godt i gang
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dit første projekt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projektoversigt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordliste
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 for begyndere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC-streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returkoder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM-reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf-inspektør
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode-sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK-økosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API-reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API-reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Strategier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samlet oversigt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indholdsfortegnelse">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indholdsfortegnelse
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#vigtigt-ls-dette-frst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Vigtigt: Læs dette først
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ Vigtigt: Læs dette først">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forstaelse-af-de-5-streaming-metoder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forståelse af de 5 streaming-metoder:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hvad-dette-betyder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hvad dette betyder:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hvorfor-disse-metoder-findes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hvorfor disse metoder findes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hvorfor disse metoder findes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reel-vrdi-blandet-behandling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reel værdi: Blandet behandling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alle-5-streaming-metoder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alle 5 streaming-metoder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nglebegreber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nøglebegreber
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nøglebegreber">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#async-generatorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async-generatorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#annullering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annullering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automatisk-genopkobling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatisk genopkobling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metodesignaturer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metodesignaturer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metodesignaturer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stream_ticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) stream_ticks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-stream_trade_updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) stream_trade_updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-stream_position_profits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) stream_position_profits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-stream_opened_tickets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) stream_opened_tickets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-stream_transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) stream_transactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anvendelseseksempler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 Anvendelseseksempler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 Anvendelseseksempler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eksempel-1-streaming-af-ticks-med-auto-konverteret-datetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksempel 1: Streaming af ticks med auto-konverteret datetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksempel-2-overvagning-af-flere-symboler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksempel 2: Overvågning af flere symboler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksempel-3-registrering-af-nye-positioner-med-stream_trade_updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksempel 3: Registrering af nye positioner med stream_trade_updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksempel-4-realtids-p-l-overvagning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksempel 4: Realtids-P-L-overvågning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksempel-5-let-ticket-overvagning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksempel 5: Let ticket-overvågning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksempel-6-detaljeret-transaktionsovervagning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksempel 6: Detaljeret transaktionsovervågning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksempel-7-kombineret-overvagnings-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksempel 7: Kombineret overvågnings-dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hvornar-skal-man-bruge-hver-metode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hvornår skal man bruge hver metode
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hvornår skal man bruge hver metode">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#brug-stream_ticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brug stream_ticks()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brug-stream_trade_updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brug stream_trade_updates()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brug-stream_position_profits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brug stream_position_profits()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brug-stream_opened_tickets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brug stream_opened_tickets()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brug-stream_transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brug stream_transactions()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anbefalinger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anbefalinger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ydeevnesammenligning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ydeevnesammenligning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relaterede-afsnit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Relaterede afsnit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opsummering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opsummering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Opsummering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vurdering-af-reel-vrdi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vurdering af reel værdi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5service-streaming-metoder-mellemniveau-api">MT5Service - Streaming-metoder (mellemniveau-API)<a class="headerlink" href="#mt5service-streaming-metoder-mellemniveau-api" title="Permanent link">¶</a></h1>
+<h2 id="vigtigt-ls-dette-frst">⚠️ Vigtigt: Læs dette først<a class="headerlink" href="#vigtigt-ls-dette-frst" title="Permanent link">¶</a></h2>
+<p><strong>MT5Service er et arkitektonisk lag</strong> mellem højniveau- (Sugar) og lavniveau- (Account) API'erne.</p>
+<h3 id="forstaelse-af-de-5-streaming-metoder">Forståelse af de 5 streaming-metoder:<a class="headerlink" href="#forstaelse-af-de-5-streaming-metoder" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Direkte brugsværdi</th>
+<th>Arkitektonisk rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stream_ticks()</code></td>
+<td>✅ <strong>HØJ</strong> - Konverterer protobuf Timestamp → datetime + opretter SymbolTick-dataclass (8 felter)</td>
+<td>✅ Bruges af Sugar</td>
+</tr>
+<tr>
+<td><code>stream_trade_updates()</code></td>
+<td>⚪ <strong>INGEN</strong> - Direkte gennemløb (<code>yield data</code>) uden konvertering</td>
+<td>✅ Bruges af Sugar</td>
+</tr>
+<tr>
+<td><code>stream_position_profits()</code></td>
+<td>⚪ <strong>INGEN</strong> - Direkte gennemløb (<code>yield data</code>) uden konvertering</td>
+<td>✅ Bruges af Sugar</td>
+</tr>
+<tr>
+<td><code>stream_opened_tickets()</code></td>
+<td>⚪ <strong>INGEN</strong> - Direkte gennemløb (<code>yield data</code>) uden konvertering</td>
+<td>✅ Bruges af Sugar</td>
+</tr>
+<tr>
+<td><code>stream_transactions()</code></td>
+<td>⚪ <strong>INGEN</strong> - Direkte gennemløb (<code>yield data</code>) uden konvertering</td>
+<td>✅ Bruges af Sugar</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hvad-dette-betyder">Hvad dette betyder:<a class="headerlink" href="#hvad-dette-betyder" title="Permanent link">¶</a></h3>
+<p><strong>Arkitektur (3 lag):</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>MT5Sugar (HØJ)      →  service.stream_ticks()          ← Sugar bruger Service-metoder
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>MT5Service (MID)    →  account.on_symbol_tick()        ← Service konverterer datetime + opretter dataclass
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>MT5Account (LAV)    →  gRPC-stream → protobuf-objekter
+</code></pre></div>
+<p><strong>Værdifordeling:</strong></p>
+<ul>
+<li>✅ <strong>HØJ</strong> (1 metode): <code>stream_ticks()</code> - protobuf Timestamp → datetime + SymbolTick-dataclass-konvertering</li>
+<li>⚪ <strong>INGEN</strong> (4 metoder): Direkte gennemløb - bare <code>yield data</code> fra Account-laget</li>
+</ul>
+<p><strong>Ved direkte brug af MT5Service:</strong></p>
+<ul>
+<li>✅ <strong>Brug</strong> <code>stream_ticks()</code> - sparer dig for manuel Timestamp-konvertering</li>
+<li>⚪ <strong>Valgfrit</strong>: De øvrige 4 metoder - ingen konvertering, kunne kalde Account direkte</li>
+</ul>
+<p><strong>For MT5Sugar-brugere:</strong></p>
+<ul>
+<li>✅ Alle metoder fungerer perfekt - laget opfylder sit arkitektoniske formål</li>
+</ul>
+<hr />
+<p><strong>API-lag:</strong> <strong>MELLEMNIVEAU</strong> - wrappers over MT5Account med automatisk datetime-konvertering</p>
+<p><strong>Implementering:</strong></p>
+<p>Disse metoder er implementeret i <code>src/pymt5/mt5_service.py</code>, som wrapper lavniveau-API'et i <code>package/MetaRpcMT5/helpers/mt5_account.py</code> med dataclass-konvertering og automatisk genopkobling.</p>
+<p><strong>Eksempelfiler:</strong></p>
+<ul>
+<li><code>examples/2_service/05_service_streaming.py</code> - omfattende demo af alle MT5Service-streaming-metoder</li>
+</ul>
+<hr />
+<h2 id="hvorfor-disse-metoder-findes">Hvorfor disse metoder findes<a class="headerlink" href="#hvorfor-disse-metoder-findes" title="Permanent link">¶</a></h2>
+<h3 id="reel-vrdi-blandet-behandling">Reel værdi: Blandet behandling<a class="headerlink" href="#reel-vrdi-blandet-behandling" title="Permanent link">¶</a></h3>
+<p><strong>Kun 1 metode tilføjer værdi</strong> gennem datetime-konvertering + oprettelse af dataclass, <strong>4 metoder er direkte gennemløb</strong>:</p>
+<p><strong>Problem med MT5Account</strong> (lavniveau):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># stream_ticks() - MT5Account returnerer protobuf med Timestamp</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_symbol_tick</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="c1"># data.symbol_tick.time er protobuf Timestamp - kræver manuel konvertering!</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">tick_time</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">ToDatetime</span><span class="p">()</span>  <span class="c1"># ← Manuel datetime-konvertering</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">bid</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">ask</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">ask</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="c1"># ... manuel feltudtrækning fra protobuf</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># Andre streams - allerede rene protobuf-objekter:</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_trade</span><span class="p">(</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="c1"># data er OnTradeData: type + event_data (grupperede samlinger) + account_info</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Nye positioner: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, nye ordrer: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Løsning med MT5Service</strong> (mellemniveau):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># stream_ticks() - automatisk datetime-konvertering + dataclass:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="c1"># tick er en SymbolTick-dataclass, hvor time allerede er datetime!</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: Bid=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">, Ask=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="c1"># ✅ VÆRDI: Ingen manuel ToDatetime() nødvendig, ren dataclass</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Andre streams - direkte gennemløb (INGEN konvertering):</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="c1"># ⚪ INGEN VÆRDI: Samme OnTradeData-protobuf som i Account-laget</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Nye positioner: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, nye ordrer: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Hvad MT5Service leverer:</strong></p>
+<ol>
+<li>
+<p><strong>Datetime-konvertering + dataclass</strong> (1 metode med HØJ værdi):</p>
+</li>
+<li>
+<p><code>stream_ticks()</code>: Konverterer protobuf Timestamp → Python datetime + opretter SymbolTick-dataclass (8 felter)</p>
+</li>
+<li>
+<p>Implementering: <code>tick_time = data.symbol_tick.time.ToDatetime()</code> + <code>yield SymbolTick(...)</code></p>
+</li>
+<li>
+<p><strong>Direkte gennemløb</strong> (4 metoder med INGEN værdi):</p>
+</li>
+<li>
+<p><code>stream_trade_updates()</code>: <code>async for data in account.on_trade(): yield data</code></p>
+</li>
+<li><code>stream_position_profits()</code>: <code>async for data in account.on_position_profit(): yield data</code></li>
+<li><code>stream_opened_tickets()</code>: <code>async for data in account.on_positions_and_pending_orders_tickets(): yield data</code></li>
+<li><code>stream_transactions()</code>: <code>async for data in account.on_trade_transaction(): yield data</code></li>
+<li>
+<p>Disse videresender bogstaveligt talt bare protobuf-objekter uden nogen behandling</p>
+</li>
+<li>
+<p><strong>Automatisk genopkobling</strong> (ALLE metoder):</p>
+</li>
+<li>
+<p>Alle streaming-metoder drager fordel af <code>execute_stream_with_reconnect()</code>-infrastrukturen</p>
+</li>
+<li>Men dette er også tilgængeligt i Account-laget</li>
+</ol>
+<p><strong>Arkitektonisk formål:</strong></p>
+<ul>
+<li>✅ <strong>MT5Sugar</strong> bruger disse metoder til at bevare den lagdelte arkitektur (Sugar → Service → Account)</li>
+<li>✅ <strong>stream_ticks()</strong> tilføjer reel værdi gennem datetime-konvertering</li>
+<li>⚪ <strong>De øvrige 4 metoder</strong> - kun arkitektonisk konsistens, ingen behandling</li>
+</ul>
+<hr />
+<h2 id="alle-5-streaming-metoder">Alle 5 streaming-metoder<a class="headerlink" href="#alle-5-streaming-metoder" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Yielder</th>
+<th>Beskrivelse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>stream_ticks()</code></strong></td>
+<td><code>SymbolTick</code></td>
+<td>Realtids-tick-datastream (time auto-konverteret)</td>
+</tr>
+<tr>
+<td><strong><code>stream_trade_updates()</code></strong></td>
+<td><code>OnTradeData</code></td>
+<td>Handelsbegivenheder (nye/lukkede positioner)</td>
+</tr>
+<tr>
+<td><strong><code>stream_position_profits()</code></strong></td>
+<td><code>OnPositionProfitData</code></td>
+<td>Realtids-positions-P-L-opdateringer</td>
+</tr>
+<tr>
+<td><strong><code>stream_opened_tickets()</code></strong></td>
+<td><code>OnPositionsAndPendingOrdersTicketsData</code></td>
+<td>Positions-/ordre-ticket-opdateringer (let)</td>
+</tr>
+<tr>
+<td><strong><code>stream_transactions()</code></strong></td>
+<td><code>OnTradeTransactionData</code></td>
+<td>Detaljerede handelstransaktions-begivenheder</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="nglebegreber">Nøglebegreber<a class="headerlink" href="#nglebegreber" title="Permanent link">¶</a></h2>
+<h3 id="async-generatorer">Async-generatorer<a class="headerlink" href="#async-generatorer" title="Permanent link">¶</a></h3>
+<p>Alle streaming-metoder er <strong>async-generatorer</strong> - brug <code>async for</code> til at iterere:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>  <span class="c1"># Behandl hvert tick, efterhånden som det ankommer</span>
+</code></pre></div>
+<h3 id="annullering">Annullering<a class="headerlink" href="#annullering" title="Permanent link">¶</a></h3>
+<p>Brug <code>cancellation_event</code> (asyncio.Event) til at stoppe streaming:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">tick</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">if</span> <span class="n">some_condition</span><span class="p">:</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>  <span class="c1"># Stop streaming</span>
+</code></pre></div>
+<h3 id="automatisk-genopkobling">Automatisk genopkobling<a class="headerlink" href="#automatisk-genopkobling" title="Permanent link">¶</a></h3>
+<p>Alle streaming-metoder bruger <code>execute_stream_with_reconnect()</code> internt - automatisk genopkobling ved tab af forbindelse!</p>
+<hr />
+<h2 id="metodesignaturer">Metodesignaturer<a class="headerlink" href="#metodesignaturer" title="Permanent link">¶</a></h2>
+<h3 id="1-stream_ticks">1) stream_ticks<a class="headerlink" href="#1-stream_ticks" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_ticks</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">symbols</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">SymbolTick</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>Realtids-tick-datastream.</strong></p>
+<p><strong>Argumenter:</strong></p>
+<ul>
+<li><code>symbols</code>: Liste af symbolnavne, der skal streames (f.eks. <code>["EURUSD", "GBPUSD"]</code>)</li>
+<li><code>cancellation_event</code>: Valgfri asyncio.Event til at stoppe streamen</li>
+</ul>
+<p><strong>Yielder:</strong> <code>SymbolTick</code>-dataclass med:</p>
+<ul>
+<li><code>time</code>: <strong>datetime</strong> (allerede konverteret fra protobuf Timestamp!)</li>
+<li><code>bid</code>, <code>ask</code>, <code>last</code>: float-priser</li>
+<li><code>volume</code>, <code>time_ms</code>, <code>flags</code>, <code>volume_real</code>: tick-detaljer</li>
+</ul>
+<p><strong>Teknisk:</strong> Lavniveau streamer OnSymbolTickData med <code>symbol_tick.time</code> som protobuf Timestamp. Denne wrapper konverterer hvert Timestamp til Python datetime via <code>ToDatetime()</code> for hvert tick.</p>
+<p><strong>Automatisk genopkobling:</strong> Streamen fortsætter, indtil <code>cancellation_event.set()</code> eller tab af forbindelse (genopkobler automatisk via <code>execute_stream_with_reconnect</code>).</p>
+<p><strong>Brug:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="2-stream_trade_updates">2) stream_trade_updates<a class="headerlink" href="#2-stream_trade_updates" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_trade_updates</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>Realtids-stream af handelsbegivenheder (nye/lukkede positioner).</strong></p>
+<p><strong>Argumenter:</strong></p>
+<ul>
+<li><code>cancellation_event</code>: Valgfri asyncio.Event til at stoppe streamen</li>
+</ul>
+<p><strong>Yielder:</strong> <code>OnTradeData</code>-protobuf-begivenheder med:</p>
+<ul>
+<li><code>position_info</code>: Positionsdetaljer, når en position åbner/lukker</li>
+<li><code>order_info</code>: Ordredetaljer, når en afventende ordre placeres/slettes</li>
+</ul>
+<p><strong>Teknisk:</strong> Serveren pusher OnTradeData, når:</p>
+<ul>
+<li>En position åbner eller lukker</li>
+<li>En afventende ordre placeres eller slettes</li>
+</ul>
+<p>Hver begivenhed bærer en grupperet <code>event_data</code>-struktur, der indeholder samlinger af ændringer:
+<code>new_orders</code>, <code>disappeared_orders</code>, <code>state_changed_orders</code>, <code>new_positions</code>,
+<code>disappeared_positions</code>, <code>updated_positions</code>, plus historik-ordrer/-handler — hver en
+repeated liste af poster med fulde detaljer (ticket, symbol, volume, type osv.).</p>
+<p><strong>Tynd wrapper:</strong> Videregiver protobuf OnTradeData uden konvertering (minimal overhead).</p>
+<p><strong>Brug:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Begivenhedstype: </span><span class="si">{</span><span class="n">trade</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ny position: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ny ordre: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="3-stream_position_profits">3) stream_position_profits<a class="headerlink" href="#3-stream_position_profits" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">ignore_empty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>Realtids-stream af positions-profit-opdateringer.</strong></p>
+<p><strong>Argumenter:</strong></p>
+<ul>
+<li><code>interval_ms</code>: Polling-interval i millisekunder (standard: 1000ms = 1 sekund)</li>
+<li><code>ignore_empty</code>: Spring frames uden ændringer over (standard: True)</li>
+<li><code>cancellation_event</code>: Valgfri asyncio.Event til at stoppe streamen</li>
+</ul>
+<p><strong>Yielder:</strong> <code>OnPositionProfitData</code>-protobuf med:</p>
+<ul>
+<li><code>new_positions</code>, <code>updated_positions</code>, <code>deleted_positions</code>: repeated lister af
+  OnPositionProfitPositionInfo (<code>ticket</code>, <code>profit</code>, <code>position_symbol</code>)</li>
+<li><code>account_info</code>: snapshot af kontoens saldo/egenkapital/margin/profit</li>
+</ul>
+<p><strong>Teknisk:</strong> Serveren poller positioner hvert <code>interval_ms</code> og pusher opdateringer, når profit ændrer sig.</p>
+<p><strong>ignore_empty=True</strong> filtrerer frames fra, hvor ingen positions-P-L ændrede sig, hvilket reducerer båndbredden.</p>
+<p>Hver OnPositionProfitData grupperer ændringer i <code>new_positions</code> / <code>updated_positions</code> / <code>deleted_positions</code>.</p>
+<p><strong>Brug:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">500</span><span class="p">):</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">:</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ticket </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">position_symbol</span><span class="si">}</span><span class="s2">): $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="4-stream_opened_tickets">4) stream_opened_tickets<a class="headerlink" href="#4-stream_opened_tickets" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_opened_tickets</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>Realtids-stream af positions-/ordre-ticket-opdateringer (let).</strong></p>
+<p><strong>Argumenter:</strong></p>
+<ul>
+<li><code>interval_ms</code>: Polling-interval i millisekunder (standard: 1000ms = 1 sekund)</li>
+<li><code>cancellation_event</code>: Valgfri asyncio.Event til at stoppe streamen</li>
+</ul>
+<p><strong>Yielder:</strong> <code>OnPositionsAndPendingOrdersTicketsData</code>-protobuf med:</p>
+<ul>
+<li><code>position_tickets</code>: Liste af positions-ticket-numre (repeated int64)</li>
+<li><code>pending_order_tickets</code>: Liste af afventende ordre-ticket-numre (repeated int64)</li>
+</ul>
+<p><strong>Teknisk:</strong> Serveren poller hvert <code>interval_ms</code> og pusher OnPositionsAndPendingOrdersTicketsData.</p>
+<p><strong>Fordel:</strong> 10-20x mindre båndbredde end <code>stream_trade_updates()</code> - brug den, når du kun har brug for at spore ticket-ændringer.</p>
+<p><strong>Brug:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">2000</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Positioner: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ordrer: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">pending_order_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="5-stream_transactions">5) stream_transactions<a class="headerlink" href="#5-stream_transactions" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_transactions</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>Realtids-stream af handelstransaktioner (detaljeret).</strong></p>
+<p><strong>Argumenter:</strong></p>
+<ul>
+<li><code>cancellation_event</code>: Valgfri asyncio.Event til at stoppe streamen</li>
+</ul>
+<p><strong>Yielder:</strong> <code>OnTradeTransactionData</code>-protobuf-begivenheder med:</p>
+<ul>
+<li><code>type</code>: Begivenhedsgruppetype</li>
+<li><code>trade_transaction</code>: MqlTradeTransaction (dens <code>type</code>-felt er transaktionstypen — DEAL_ADD, ORDER_DELETE osv.)</li>
+<li><code>trade_request</code>: MqlTradeRequest (den oprindelige anmodning)</li>
+<li><code>trade_result</code>: MqlTradeResult (broker-svar)</li>
+</ul>
+<p><strong>Teknisk:</strong> Serveren pusher OnTradeTransactionData for hvert trin i en handelsoperation (anmodning → broker → resultat).</p>
+<p><strong>Mere detaljeret end stream_trade_updates():</strong> Inkluderer den fulde <code>trade_transaction</code> (med dens transaktionstype), <code>trade_request</code> og <code>trade_result</code>.</p>
+<p><strong>Tynd wrapper:</strong> Videregiver protobuf OnTradeTransactionData uden konvertering.</p>
+<p><strong>Brug:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">transaction</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>        <span class="n">tx</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_transaction</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Transaktionstype: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">, order=</span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">order_ticket</span><span class="si">}</span><span class="s2">, deal=</span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">deal_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="anvendelseseksempler">🔗 Anvendelseseksempler<a class="headerlink" href="#anvendelseseksempler" title="Permanent link">¶</a></h2>
+<h3 id="eksempel-1-streaming-af-ticks-med-auto-konverteret-datetime">Eksempel 1: Streaming af ticks med auto-konverteret datetime<a class="headerlink" href="#eksempel-1-streaming-af-ticks-med-auto-konverteret-datetime" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Service</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_eurusd_ticks</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">duration_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">):</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="sd">"""Stream EURUSD-ticks i et angivet tidsrum."""</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="c1"># Stop automatisk efter tidsrummet</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">auto_stop</span><span class="p">():</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">duration_seconds</span><span class="p">)</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">auto_stop</span><span class="p">())</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Streamer EURUSD-ticks i </span><span class="si">{</span><span class="n">duration_seconds</span><span class="si">}</span><span class="s2"> sekunder..."</span><span class="p">)</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>            <span class="c1"># tick.time er allerede datetime - ingen konvertering nødvendig!</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>            <span class="n">timestamp</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%H:%M:%S.</span><span class="si">%f</span><span class="s1">'</span><span class="p">)[:</span><span class="o">-</span><span class="mi">3</span><span class="p">]</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>            <span class="n">spread</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span> <span class="o">-</span> <span class="n">tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">] Bid: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | "</span>
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a>                  <span class="sa">f</span><span class="s2">"Ask: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | "</span>
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>                  <span class="sa">f</span><span class="s2">"Spread: </span><span class="si">{</span><span class="n">spread</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>    <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"Stream annulleret"</span><span class="p">)</span>
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Streaming stoppet"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="eksempel-2-overvagning-af-flere-symboler">Eksempel 2: Overvågning af flere symboler<a class="headerlink" href="#eksempel-2-overvagning-af-flere-symboler" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_multiple_symbols</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">duration_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">):</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span><span class="sd">"""Stream ticks for flere symboler samtidigt."""</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="c1"># Stop automatisk efter tidsrummet</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">auto_cancel</span><span class="p">(</span><span class="n">cancel_event</span><span class="p">,</span> <span class="n">duration_seconds</span><span class="p">))</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Overvåger </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span><span class="si">}</span><span class="s2"> symboler: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>    <span class="n">tick_counts</span> <span class="o">=</span> <span class="p">{</span><span class="n">symbol</span><span class="p">:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">}</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>    <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="n">symbols</span><span class="p">,</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>        <span class="c1"># Spor hvilket symbol dette tick gælder</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>        <span class="c1"># Bemærk: tick har ikke et symbol-felt, skal spores via abonnementet</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>        <span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># Forenklet</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>        <span class="k">if</span> <span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Modtog </span><span class="si">{</span><span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2"> ticks for </span><span class="si">{</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Ticks modtaget i alt: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">tick_counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>
+<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">auto_cancel</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
+<a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a>    <span class="n">event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h3 id="eksempel-3-registrering-af-nye-positioner-med-stream_trade_updates">Eksempel 3: Registrering af nye positioner med stream_trade_updates<a class="headerlink" href="#eksempel-3-registrering-af-nye-positioner-med-stream_trade_updates" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_trades</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="sd">"""Overvåg for nye positioner og lukkede positioner."""</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Overvåger handelsbegivenheder (Ctrl+C for at stoppe)..."</span><span class="p">)</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>                <span class="k">continue</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>            <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>            <span class="c1"># Nye / ændrede positioner</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>            <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">POSITIONSOPDATERING:"</span><span class="p">)</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Ticket: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Type: </span><span class="si">{</span><span class="s1">'BUY'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">pos</span><span class="o">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'SELL'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Volumen: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Åbningskurs: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">price_open</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Profit: $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>            <span class="c1"># Nye ordrer</span>
+<a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a>            <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">ORDREOPDATERING:"</span><span class="p">)</span>
+<a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Ticket: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  State: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">state</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Aktuel kurs: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">price_current</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a>
+<a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Overvågning stoppet"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="eksempel-4-realtids-p-l-overvagning">Eksempel 4: Realtids-P-L-overvågning<a class="headerlink" href="#eksempel-4-realtids-p-l-overvagning" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_position_profits</span><span class="p">(</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="n">update_interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">):</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="sd">"""Overvåg positions-profit i realtid."""</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Overvåger positions-profit (opdatering hvert </span><span class="si">{</span><span class="n">update_interval_ms</span><span class="si">}</span><span class="s2">ms)..."</span><span class="p">)</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Tryk Ctrl+C for at stoppe</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>    <span class="n">total_profit</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>            <span class="n">interval_ms</span><span class="o">=</span><span class="n">update_interval_ms</span><span class="p">,</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>            <span class="n">ignore_empty</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Vis kun, når profit ændrer sig</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>        <span class="p">):</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>            <span class="c1"># Beregn samlet profit på tværs af alle positioner</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>            <span class="n">current_total</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"POSITIONS-PROFIT:"</span><span class="p">)</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>            <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">:</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>                <span class="n">current_total</span> <span class="o">+=</span> <span class="n">pos</span><span class="o">.</span><span class="n">profit</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ticket #</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">position_symbol</span><span class="si">}</span><span class="s2">): $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SAMLET PROFIT: $</span><span class="si">{</span><span class="n">current_total</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a>
+<a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a>            <span class="c1"># Alarmér ved væsentlige ændringer</span>
+<a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a>            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">current_total</span> <span class="o">-</span> <span class="n">total_profit</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">10.0</span><span class="p">:</span>
+<a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a>                <span class="nb">print</span><span class="p">(</span><span class="s2">"ALARM: Væsentlig P-L-ændring!"</span><span class="p">)</span>
+<a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a>
+<a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a>            <span class="n">total_profit</span> <span class="o">=</span> <span class="n">current_total</span>
+<a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a>
+<a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">Overvågning stoppet"</span><span class="p">)</span>
+<a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Endelig samlet profit: $</span><span class="si">{</span><span class="n">total_profit</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="eksempel-5-let-ticket-overvagning">Eksempel 5: Let ticket-overvågning<a class="headerlink" href="#eksempel-5-let-ticket-overvagning" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_opened_tickets</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="sd">"""Overvåg for nye/lukkede positioner ved hjælp af den lette ticket-stream."""</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="n">known_position_tickets</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="n">known_order_tickets</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Overvåger åbne tickets (let)..."</span><span class="p">)</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>            <span class="c1"># Konvertér til sæt for nem sammenligning</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>            <span class="n">current_positions</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>            <span class="n">current_orders</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">pending_order_tickets</span><span class="p">)</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>            <span class="c1"># Registrér nye positioner</span>
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>            <span class="n">new_positions</span> <span class="o">=</span> <span class="n">current_positions</span> <span class="o">-</span> <span class="n">known_position_tickets</span>
+<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>            <span class="k">if</span> <span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"NY POSITION: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>
+<a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>            <span class="c1"># Registrér lukkede positioner</span>
+<a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>            <span class="n">closed_positions</span> <span class="o">=</span> <span class="n">known_position_tickets</span> <span class="o">-</span> <span class="n">current_positions</span>
+<a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>            <span class="k">if</span> <span class="n">closed_positions</span><span class="p">:</span>
+<a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">closed_positions</span><span class="p">:</span>
+<a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"LUKKET POSITION: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a>
+<a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>            <span class="c1"># Registrér nye afventende ordrer</span>
+<a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a>            <span class="n">new_orders</span> <span class="o">=</span> <span class="n">current_orders</span> <span class="o">-</span> <span class="n">known_order_tickets</span>
+<a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a>            <span class="k">if</span> <span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"NY ORDRE: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-32" name="__codelineno-19-32" href="#__codelineno-19-32"></a>
+<a id="__codelineno-19-33" name="__codelineno-19-33" href="#__codelineno-19-33"></a>            <span class="c1"># Registrér slettede ordrer</span>
+<a id="__codelineno-19-34" name="__codelineno-19-34" href="#__codelineno-19-34"></a>            <span class="n">deleted_orders</span> <span class="o">=</span> <span class="n">known_order_tickets</span> <span class="o">-</span> <span class="n">current_orders</span>
+<a id="__codelineno-19-35" name="__codelineno-19-35" href="#__codelineno-19-35"></a>            <span class="k">if</span> <span class="n">deleted_orders</span><span class="p">:</span>
+<a id="__codelineno-19-36" name="__codelineno-19-36" href="#__codelineno-19-36"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">deleted_orders</span><span class="p">:</span>
+<a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SLETTET ORDRE: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a>
+<a id="__codelineno-19-39" name="__codelineno-19-39" href="#__codelineno-19-39"></a>            <span class="c1"># Opdatér kendte tickets</span>
+<a id="__codelineno-19-40" name="__codelineno-19-40" href="#__codelineno-19-40"></a>            <span class="n">known_position_tickets</span> <span class="o">=</span> <span class="n">current_positions</span>
+<a id="__codelineno-19-41" name="__codelineno-19-41" href="#__codelineno-19-41"></a>            <span class="n">known_order_tickets</span> <span class="o">=</span> <span class="n">current_orders</span>
+<a id="__codelineno-19-42" name="__codelineno-19-42" href="#__codelineno-19-42"></a>
+<a id="__codelineno-19-43" name="__codelineno-19-43" href="#__codelineno-19-43"></a>            <span class="c1"># Vis aktuel status</span>
+<a id="__codelineno-19-44" name="__codelineno-19-44" href="#__codelineno-19-44"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Status] Positioner: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">current_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-19-45" name="__codelineno-19-45" href="#__codelineno-19-45"></a>                  <span class="sa">f</span><span class="s2">"Ordrer: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">current_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-46" name="__codelineno-19-46" href="#__codelineno-19-46"></a>
+<a id="__codelineno-19-47" name="__codelineno-19-47" href="#__codelineno-19-47"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-19-48" name="__codelineno-19-48" href="#__codelineno-19-48"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Overvågning stoppet"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="eksempel-6-detaljeret-transaktionsovervagning">Eksempel 6: Detaljeret transaktionsovervågning<a class="headerlink" href="#eksempel-6-detaljeret-transaktionsovervagning" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_transactions</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="sd">"""Overvåg detaljerede handelstransaktioner."""</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Overvåger handelstransaktioner (detaljeret)..."</span><span class="p">)</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">transaction</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">TRANSAKTION:"</span><span class="p">)</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Begivenhedstype: </span><span class="si">{</span><span class="n">transaction</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>                <span class="n">tx</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_transaction</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Transaktionstype: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Ordre: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">order_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Handel: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">deal_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Symbol: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Volumen: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Pris: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a>
+<a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_request"</span><span class="p">):</span>
+<a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>                <span class="n">req</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_request</span>
+<a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Anmodning: </span><span class="si">{</span><span class="n">req</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a>
+<a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_result"</span><span class="p">):</span>
+<a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Resultatkode: </span><span class="si">{</span><span class="n">transaction</span><span class="o">.</span><span class="n">trade_result</span><span class="o">.</span><span class="n">trade_return_int_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a>
+<a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Overvågning stoppet"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="eksempel-7-kombineret-overvagnings-dashboard">Eksempel 7: Kombineret overvågnings-dashboard<a class="headerlink" href="#eksempel-7-kombineret-overvagnings-dashboard" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">trading_dashboard</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">    </span><span class="sd">"""Omfattende handels-dashboard med flere streams."""</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>    <span class="c1"># Opgave 1: Overvåg ticks</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">tick_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>            <span class="n">spread</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span> <span class="o">-</span> <span class="n">tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[TICK] </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%H:%M:%S'</span><span class="p">)</span><span class="si">}</span><span class="s2">: "</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>                  <span class="sa">f</span><span class="s2">"Bid=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, Ask=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, Spread=</span><span class="si">{</span><span class="n">spread</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>    <span class="c1"># Opgave 2: Overvåg handler</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">trade_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">(</span><span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>            <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>                <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[TRADE] Position </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">: "</span>
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>                          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'BUY'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">pos</span><span class="o">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'SELL'</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">)</span>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a>
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a>    <span class="c1"># Opgave 3: Overvåg profit</span>
+<a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">profit_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-21-27" name="__codelineno-21-27" href="#__codelineno-21-27"></a>            <span class="n">interval_ms</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
+<a id="__codelineno-21-28" name="__codelineno-21-28" href="#__codelineno-21-28"></a>            <span class="n">ignore_empty</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-21-29" name="__codelineno-21-29" href="#__codelineno-21-29"></a>            <span class="n">cancellation_event</span><span class="o">=</span><span class="n">cancel_event</span>
+<a id="__codelineno-21-30" name="__codelineno-21-30" href="#__codelineno-21-30"></a>        <span class="p">):</span>
+<a id="__codelineno-21-31" name="__codelineno-21-31" href="#__codelineno-21-31"></a>            <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">profit</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">)</span>
+<a id="__codelineno-21-32" name="__codelineno-21-32" href="#__codelineno-21-32"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[PROFIT] Samlet P-L: $</span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-33" name="__codelineno-21-33" href="#__codelineno-21-33"></a>
+<a id="__codelineno-21-34" name="__codelineno-21-34" href="#__codelineno-21-34"></a>    <span class="c1"># Kør alle overvågere samtidigt</span>
+<a id="__codelineno-21-35" name="__codelineno-21-35" href="#__codelineno-21-35"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Starter handels-dashboard..."</span><span class="p">)</span>
+<a id="__codelineno-21-36" name="__codelineno-21-36" href="#__codelineno-21-36"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Tryk Ctrl+C for at stoppe</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-37" name="__codelineno-21-37" href="#__codelineno-21-37"></a>
+<a id="__codelineno-21-38" name="__codelineno-21-38" href="#__codelineno-21-38"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-21-39" name="__codelineno-21-39" href="#__codelineno-21-39"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span>
+<a id="__codelineno-21-40" name="__codelineno-21-40" href="#__codelineno-21-40"></a>            <span class="n">tick_monitor</span><span class="p">(),</span>
+<a id="__codelineno-21-41" name="__codelineno-21-41" href="#__codelineno-21-41"></a>            <span class="n">trade_monitor</span><span class="p">(),</span>
+<a id="__codelineno-21-42" name="__codelineno-21-42" href="#__codelineno-21-42"></a>            <span class="n">profit_monitor</span><span class="p">()</span>
+<a id="__codelineno-21-43" name="__codelineno-21-43" href="#__codelineno-21-43"></a>        <span class="p">)</span>
+<a id="__codelineno-21-44" name="__codelineno-21-44" href="#__codelineno-21-44"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-21-45" name="__codelineno-21-45" href="#__codelineno-21-45"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">Lukker dashboard ned..."</span><span class="p">)</span>
+<a id="__codelineno-21-46" name="__codelineno-21-46" href="#__codelineno-21-46"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-21-47" name="__codelineno-21-47" href="#__codelineno-21-47"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Giv streams tid til at lukke</span>
+<a id="__codelineno-21-48" name="__codelineno-21-48" href="#__codelineno-21-48"></a>
+<a id="__codelineno-21-49" name="__codelineno-21-49" href="#__codelineno-21-49"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Dashboard stoppet"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="hvornar-skal-man-bruge-hver-metode">Hvornår skal man bruge hver metode<a class="headerlink" href="#hvornar-skal-man-bruge-hver-metode" title="Permanent link">¶</a></h2>
+<h3 id="brug-stream_ticks">Brug stream_ticks()<a class="headerlink" href="#brug-stream_ticks" title="Permanent link">¶</a></h3>
+<p><strong>Brug når:</strong></p>
+<ul>
+<li>Du har brug for realtids-prisopdateringer</li>
+<li>Du bygger prischarts eller -indikatorer</li>
+<li>Du overvåger markedsbevægelser</li>
+<li>Tidspræcision er vigtig</li>
+</ul>
+<p><strong>Fordel:</strong> Time allerede konverteret til datetime!</p>
+<p><strong>Eksempel:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="brug-stream_trade_updates">Brug stream_trade_updates()<a class="headerlink" href="#brug-stream_trade_updates" title="Permanent link">¶</a></h3>
+<p><strong>Brug når:</strong></p>
+<ul>
+<li>Du overvåger positionsåbninger/-lukninger</li>
+<li>Du sporer nye ordrer</li>
+<li>Du bygger handelsnotifikationer</li>
+<li>Du har brug for fulde positions-/ordredetaljer</li>
+</ul>
+<p><strong>Eksempel:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>        <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ny position: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="brug-stream_position_profits">Brug stream_position_profits()<a class="headerlink" href="#brug-stream_position_profits" title="Permanent link">¶</a></h3>
+<p><strong>Brug når:</strong></p>
+<ul>
+<li>Realtids-P-L-overvågning</li>
+<li>Automatiske stop-loss-triggere</li>
+<li>Profit-alarmer</li>
+<li>Opbygning af P-L-dashboards</li>
+</ul>
+<p><strong>Eksempel:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">():</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">profit</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">)</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">100</span><span class="p">:</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"ALARM: Stort tab!"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="brug-stream_opened_tickets">Brug stream_opened_tickets()<a class="headerlink" href="#brug-stream_opened_tickets" title="Permanent link">¶</a></h3>
+<p><strong>Brug når:</strong></p>
+<ul>
+<li>Let positionsovervågning</li>
+<li>Du kun har brug for ticket-numre (ikke fulde detaljer)</li>
+<li>Båndbredden er begrænset</li>
+<li>Højfrekvent overvågning</li>
+</ul>
+<p><strong>Fordel:</strong> 10-20x mindre båndbredde end stream_trade_updates()</p>
+<p><strong>Eksempel:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">():</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Åbne positioner: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="brug-stream_transactions">Brug stream_transactions()<a class="headerlink" href="#brug-stream_transactions" title="Permanent link">¶</a></h3>
+<p><strong>Brug når:</strong></p>
+<ul>
+<li>Du har brug for detaljeret transaktionshistorik</li>
+<li>Du fejlfinder handelsudførelse</li>
+<li>Du logger al handelsaktivitet</li>
+<li>Du bygger et revisionsspor</li>
+</ul>
+<p><strong>Mere detaljeret end stream_trade_updates()</strong></p>
+<p><strong>Eksempel:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tx</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="k">if</span> <span class="n">tx</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Transaktion: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">trade_transaction</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="anbefalinger">Anbefalinger<a class="headerlink" href="#anbefalinger" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Brug cancellation_event</strong> - Sørg altid for en måde at stoppe streams på en pæn måde</li>
+<li><strong>Håndtér KeyboardInterrupt</strong> - Brug try/except for ren nedlukning</li>
+<li><strong>Blokér ikke loopet</strong> - Behandl data hurtigt i async for-loopet</li>
+<li><strong>Brug stream_opened_tickets() til overvågning</strong> - 10-20x mere effektiv</li>
+<li><strong>Brug stream_ticks() til priser</strong> - Time er allerede datetime!</li>
+<li><strong>Sæt passende intervaller</strong> - Balancér mellem latens og ydeevne</li>
+<li><strong>Brug ignore_empty=True</strong> - Reducér båndbredden for profit-streaming</li>
+</ol>
+<p><strong>Annulleringsmønster:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>    <span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>        <span class="k">if</span> <span class="n">should_stop</span><span class="p">:</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>            <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>    <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h2 id="ydeevnesammenligning">Ydeevnesammenligning<a class="headerlink" href="#ydeevnesammenligning" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Båndbredde</th>
+<th>Opdateringsfrekvens</th>
+<th>Anvendelsestilfælde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stream_ticks()</td>
+<td>Høj</td>
+<td>Hvert tick</td>
+<td>Prisovervågning</td>
+</tr>
+<tr>
+<td>stream_trade_updates()</td>
+<td>Mellem</td>
+<td>Ved begivenhed</td>
+<td>Positionsændringer</td>
+</tr>
+<tr>
+<td>stream_position_profits()</td>
+<td>Lav</td>
+<td>Konfigurerbar</td>
+<td>P-L-overvågning</td>
+</tr>
+<tr>
+<td>stream_opened_tickets()</td>
+<td>Meget lav</td>
+<td>Konfigurerbar</td>
+<td>Let overvågning</td>
+</tr>
+<tr>
+<td>stream_transactions()</td>
+<td>Høj</td>
+<td>Hver transaktion</td>
+<td>Detaljeret logning</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bedst til overvågning:</strong> <code>stream_opened_tickets()</code> (meget lav båndbredde, konfigurerbart interval)</p>
+<p><strong>Bedst til priser:</strong> <code>stream_ticks()</code> (realtid, datetime auto-konverteret)</p>
+<p><strong>Bedst til P-L:</strong> <code>stream_position_profits()</code> med <code>ignore_empty=True</code></p>
+<hr />
+<h2 id="relaterede-afsnit">📚 Relaterede afsnit<a class="headerlink" href="#relaterede-afsnit" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../MT5Service.Overview/">MT5Service Overview</a> - overblik over mellemniveau-API</li>
+<li><a href="../2.%20Symbol_Information/">Symbol Methods (Mid-Level)</a> - hentning af tick-snapshots</li>
+<li><a href="../3.%20Positions_Orders/">Positions &amp; Orders (Mid-Level)</a> - hentning af positions-snapshots</li>
+<li><a href="../5.%20Trading_Operations/">Trading Methods (Mid-Level)</a> - placering af ordrer</li>
+<li><a href="../../MT5Account/MT5Account.Master.Overview/">Streaming Methods (Low-Level)</a> - lavniveau-streaming-API</li>
+<li><a href="../MT5Service.Overview/">MT5Service API Reference</a> - komplet reference for mellemniveau-API</li>
+</ul>
+<hr />
+<h2 id="opsummering">Opsummering<a class="headerlink" href="#opsummering" title="Permanent link">¶</a></h2>
+<h3 id="vurdering-af-reel-vrdi">Vurdering af reel værdi<a class="headerlink" href="#vurdering-af-reel-vrdi" title="Permanent link">¶</a></h3>
+<p><strong>5 streaming-metoder med minimal behandling</strong> - kun 1 tilføjer værdi, 4 er direkte gennemløb:</p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Værdiniveau</th>
+<th>Hvad den gør</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stream_ticks()</code></td>
+<td>✅ <strong>HØJ</strong></td>
+<td>Konverterer protobuf Timestamp → datetime + opretter SymbolTick-dataclass (8 felter)</td>
+</tr>
+<tr>
+<td><code>stream_trade_updates()</code></td>
+<td>⚪ <strong>INGEN</strong></td>
+<td>Direkte gennemløb: <code>async for data in account.on_trade(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_position_profits()</code></td>
+<td>⚪ <strong>INGEN</strong></td>
+<td>Direkte gennemløb: <code>async for data in account.on_position_profit(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_opened_tickets()</code></td>
+<td>⚪ <strong>INGEN</strong></td>
+<td>Direkte gennemløb: <code>async for data in account.on_positions_and_pending_orders_tickets(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_transactions()</code></td>
+<td>⚪ <strong>INGEN</strong></td>
+<td>Direkte gennemløb: <code>async for data in account.on_trade_transaction(): yield data</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hvorfor disse metoder har værdi (eller ikke):</strong></p>
+<p>MT5Account streamer protobuf-objekter:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># Lavniveau streamer:</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_symbol_tick</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># OnSymbolTickData med protobuf Timestamp</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_trade</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># OnTradeData-protobuf (allerede tilgængelig)</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_position_profit</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># OnPositionProfitData-protobuf (allerede tilgængelig)</span>
+</code></pre></div></p>
+<p>MT5Service-behandling:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1"># Kun stream_ticks() har behandling:</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>    <span class="c1"># ✅ Konverterer: data.symbol_tick.time.ToDatetime() + SymbolTick-dataclass</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="c1"># De øvrige 4 metoder - ingen behandling:</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>    <span class="c1"># ⚪ Yielder bare: Samme OnTradeData-protobuf fra Account</span>
+</code></pre></div></p>
+<p><strong>Vigtigste indsigter:</strong></p>
+<ol>
+<li>
+<p><strong>Kun 1 metode tilføjer værdi</strong> (stream_ticks):</p>
+</li>
+<li>
+<p>Automatisk datetime-konvertering sparer dig for manuelt at kalde <code>.ToDatetime()</code></p>
+</li>
+<li>SymbolTick-dataclass med 8 felter er renere end protobuf-adgang</li>
+<li>
+<p>Reel funktionel forbedring</p>
+</li>
+<li>
+<p><strong>4 metoder tilføjer INGEN værdi</strong> (direkte gennemløb):</p>
+</li>
+<li>
+<p>Bogstaveligt talt bare <code>async for data in account.method(): yield data</code></p>
+</li>
+<li>Ingen konvertering, ingen behandling, ingen udpakning</li>
+<li>Samme protobuf-objekter som i Account-laget</li>
+<li>
+<p>Findes kun for arkitektonisk konsistens (MT5Sugar har brug for dem)</p>
+</li>
+<li>
+<p><strong>Alle metoder har automatisk genopkobling</strong>:</p>
+</li>
+<li>
+<p>Men dette er også tilgængeligt i Account-laget via <code>execute_stream_with_reconnect()</code></p>
+</li>
+</ol>
+<p><strong>Ydeevnetips:</strong></p>
+<ul>
+<li>Brug <code>stream_opened_tickets()</code> til hyppig overvågning (meget effektiv - lav båndbredde)</li>
+<li>Brug <code>ignore_empty=True</code> til profit-streaming (reducér båndbredden)</li>
+<li>Sæt passende <code>interval_ms</code> (balancér latens vs. ydeevne)</li>
+<li>Angiv altid <code>cancellation_event</code> for en pæn nedlukning</li>
+</ul>
+<p><strong>Annulleringsmønster:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="n">symbols</span><span class="p">,</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>    <span class="k">if</span> <span class="n">should_stop</span><span class="p">:</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>Konklusion:</strong></p>
+<ul>
+<li>✅ <strong>For direkte brugere</strong>: Kun <code>stream_ticks()</code> tilføjer værdi - de øvrige 4 metoder kunne kalde Account direkte</li>
+<li>⚪ <strong>De øvrige 4 metoder</strong>: Ingen behandling - overvej at kalde Account-laget direkte for disse</li>
+<li>✅ <strong>For Sugar-brugere</strong>: Alle metoder opfylder deres arkitektoniske formål perfekt</li>
+<li>✅ <strong>vs. MT5Account</strong>: Betydelig forbedring kun for stream_ticks() gennem datetime-konvertering</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Tilbage til start
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Sidefod" >
+        
+          
+          <a href="../5.%20Trading_Operations/" class="md-footer__link md-footer__link--prev" aria-label="Forrige: MT5Service - Trading Operations-metoder (mellemniveau-API)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Forrige
+              </span>
+              <div class="md-ellipsis">
+                MT5Service - Trading Operations-metoder (mellemniveau-API)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-footer__link md-footer__link--next" aria-label="Næste: MT5Sugar">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Næste
+              </span>
+              <div class="md-ellipsis">
+                MT5Sugar
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopieret til udklipsholderen", "clipboard.copy": "Kopi\u00e9r til udklipsholderen", "search.result.more.one": "1 resultat mere p\u00e5 denne side", "search.result.more.other": "# resultater mere p\u00e5 denne side", "search.result.none": "Ingen resultater fundet", "search.result.one": "1 resultat", "search.result.other": "# resultater", "search.result.placeholder": "Indtast s\u00f8geord", "search.result.term.missing": "Mangler", "select.version": "V\u00e6lg version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

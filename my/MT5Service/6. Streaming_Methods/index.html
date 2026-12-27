@@ -1,0 +1,2990 @@
+
+<!doctype html>
+<html lang="my" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/my/MT5Service/6.%20Streaming_Methods/">
+      
+      
+        <link rel="prev" href="../5.%20Trading_Operations/">
+      
+      
+        <link rel="next" href="../../MT5Sugar/MT5Sugar.Master.Overview/">
+      
+      
+        
+          <link rel="alternate" href="../../../MT5Service/6.%20Streaming_Methods/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/MT5Service/6.%20Streaming_Methods/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/MT5Service/6.%20Streaming_Methods/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/MT5Service/6.%20Streaming_Methods/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/MT5Service/6.%20Streaming_Methods/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/MT5Service/6.%20Streaming_Methods/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/MT5Service/6.%20Streaming_Methods/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/MT5Service/6.%20Streaming_Methods/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/MT5Service/6.%20Streaming_Methods/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/MT5Service/6.%20Streaming_Methods/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/MT5Service/6.%20Streaming_Methods/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/MT5Service/6.%20Streaming_Methods/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/MT5Service/6.%20Streaming_Methods/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/MT5Service/6.%20Streaming_Methods/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/MT5Service/6.%20Streaming_Methods/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/MT5Service/6.%20Streaming_Methods/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/MT5Service/6.%20Streaming_Methods/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/MT5Service/6.%20Streaming_Methods/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/MT5Service/6.%20Streaming_Methods/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/MT5Service/6.%20Streaming_Methods/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/MT5Service/6.%20Streaming_Methods/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/MT5Service/6.%20Streaming_Methods/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/MT5Service/6.%20Streaming_Methods/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/MT5Service/6.%20Streaming_Methods/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/MT5Service/6.%20Streaming_Methods/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/MT5Service/6.%20Streaming_Methods/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/MT5Service/6.%20Streaming_Methods/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/MT5Service/6.%20Streaming_Methods/" hreflang="ta">
+        
+          <link rel="alternate" href="./" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/MT5Service/6.%20Streaming_Methods/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/MT5Service/6.%20Streaming_Methods/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/MT5Service/6.%20Streaming_Methods/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/MT5Service/6.%20Streaming_Methods/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/MT5Service/6.%20Streaming_Methods/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/MT5Service/6.%20Streaming_Methods/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/MT5Service/6.%20Streaming_Methods/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/MT5Service/6.%20Streaming_Methods/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5Service - stream မက်သဒ် (အလယ်အဆင့် API) - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5service-stream-api" class="md-skip">
+          အကြောင်းအရာသို့ ကရန်
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ခေါင်းပိုင်း">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5Service - stream မက်သဒ် (အလယ်အဆင့် API)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="ဘာသာစကား ရွေးချယ်ရန်">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">MM</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../MT5Service/6.%20Streaming_Methods/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/MT5Service/6.%20Streaming_Methods/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/MT5Service/6.%20Streaming_Methods/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/MT5Service/6.%20Streaming_Methods/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/MT5Service/6.%20Streaming_Methods/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/MT5Service/6.%20Streaming_Methods/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/MT5Service/6.%20Streaming_Methods/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/MT5Service/6.%20Streaming_Methods/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/MT5Service/6.%20Streaming_Methods/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/MT5Service/6.%20Streaming_Methods/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/MT5Service/6.%20Streaming_Methods/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/MT5Service/6.%20Streaming_Methods/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/MT5Service/6.%20Streaming_Methods/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/MT5Service/6.%20Streaming_Methods/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/MT5Service/6.%20Streaming_Methods/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/MT5Service/6.%20Streaming_Methods/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/MT5Service/6.%20Streaming_Methods/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/MT5Service/6.%20Streaming_Methods/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/MT5Service/6.%20Streaming_Methods/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/MT5Service/6.%20Streaming_Methods/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/MT5Service/6.%20Streaming_Methods/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/MT5Service/6.%20Streaming_Methods/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/MT5Service/6.%20Streaming_Methods/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/MT5Service/6.%20Streaming_Methods/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/MT5Service/6.%20Streaming_Methods/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/MT5Service/6.%20Streaming_Methods/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/MT5Service/6.%20Streaming_Methods/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/MT5Service/6.%20Streaming_Methods/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="my"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/MT5Service/6.%20Streaming_Methods/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/MT5Service/6.%20Streaming_Methods/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/MT5Service/6.%20Streaming_Methods/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/MT5Service/6.%20Streaming_Methods/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/MT5Service/6.%20Streaming_Methods/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/MT5Service/6.%20Streaming_Methods/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/MT5Service/6.%20Streaming_Methods/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/MT5Service/6.%20Streaming_Methods/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/MT5Service/6.%20Streaming_Methods/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="ရှာရန်" placeholder="ရှာရန်" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="ရှာဖွေရန်">
+        
+        <button type="reset" class="md-search__icon md-icon" title="ရှင်းလင်း" aria-label="ရှင်းလင်း" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            ရှာဖွေမှုကို စတင်နေသည်
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="repository သို့ သွားရန်" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="လမ်းညွှန်" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="repository သို့ သွားရန်" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ပင်မစာမျက်နှာ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    လမ်းညွှန်
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    လမ်းညွှန်
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    စတင်အသုံးပြုခြင်း
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ပထမဆုံး ပရောဂျက်
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ပရောဂျက် မြေပုံ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ဝေါဟာရ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 စတင်သူများ အတွက်
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    return code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM ကိုးကားချက်
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf Inspector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode Sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK မိသားစု
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API ကိုးကားချက်
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API ကိုးကားချက်
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    နည်းဗျူဟာ
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    နည်းဗျူဟာ
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    အဓိက အကျဉ်းချုပ်
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="မာတိကာ">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      မာတိကာ
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ အရေးကြီး: အရင် ဖတ်ပါ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ အရေးကြီး: အရင် ဖတ်ပါ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream မက်သဒ် ၅ ခု နားလည်ခြင်း:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဒါက ဘာကို ဆိုလိုလဲ:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဒီ မက်သဒ် တွေ ဘာလို့ ရှိလဲ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ဒီ မက်သဒ် တွေ ဘာလို့ ရှိလဲ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        တကယ် တန်ဖိုး: လုပ်ဆောင်ချက် ရော
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stream_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream မက်သဒ် ၅ ခု အားလုံး
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        အဓိက အယူအဆ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="အဓိက အယူအဆ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#async-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        async generator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ပယ်ဖျက်
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        အလိုအလျောက် ပြန်ချိတ်
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        မက်သဒ် လက်မှတ်
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="မက်သဒ် လက်မှတ်">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stream_ticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) stream_ticks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-stream_trade_updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) stream_trade_updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-stream_position_profits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) stream_position_profits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-stream_opened_tickets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) stream_opened_tickets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-stream_transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) stream_transactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 သုံးပုံ ဥပမာ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 သုံးပုံ ဥပမာ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-datetime-tick-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဥပမာ 1: datetime အလိုအလျောက် ပြောင်းပြီး tick stream
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-symbol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဥပမာ 2: symbol အများ စောင့်ကြည့်ခြင်း
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-stream_trade_updates-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဥပမာ 3: stream_trade_updates နဲ့ position အသစ် တွေ့ခြင်း
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဥပမာ 4: ချက်ချင်း ရောက်လာတဲ့ အမြတ်/အရှုံး စောင့်ကြည့်ခြင်း
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-ticket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဥပမာ 5: ပေါ့တဲ့ ticket စောင့်ကြည့်ခြင်း
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဥပမာ 6: အသေးစိတ် transaction စောင့်ကြည့်ခြင်း
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ဥပမာ 7: ပေါင်း စောင့်ကြည့် dashboard ရေးခြင်း
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        မက်သဒ် တစ်ခုချင်း ဘယ်အချိန် သုံးမလဲ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="မက်သဒ် တစ်ခုချင်း ဘယ်အချိန် သုံးမလဲ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stream_ticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream_ticks() သုံး
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_trade_updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream_trade_updates() သုံး
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_position_profits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream_position_profits() သုံး
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_opened_tickets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream_opened_tickets() သုံး
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream_transactions() သုံး
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        အကြံပြု
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        မြန်နှုန်း ယှဉ်
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 ဆက်စပ် အပိုင်း
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        အကျဉ်းချုပ်
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="အကျဉ်းချုပ်">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        တကယ် တန်ဖိုး ချိန်
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5service-stream-api">MT5Service - stream မက်သဒ် (အလယ်အဆင့် API)<a class="headerlink" href="#mt5service-stream-api" title="Permanent link">¶</a></h1>
+<h2 id="_1">⚠️ အရေးကြီး: အရင် ဖတ်ပါ<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p><strong>MT5Service က ကြားခံ အလွှာ</strong> - အဆင့်မြင့် (Sugar) နဲ့ အနိမ့်အဆင့် (Account) API ကြား မှာ ရှိတယ်။</p>
+<h3 id="stream">stream မက်သဒ် ၅ ခု နားလည်ခြင်း:<a class="headerlink" href="#stream" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>မက်သဒ်</th>
+<th>တိုက်ရိုက် သုံးတဲ့ တန်ဖိုး</th>
+<th>အလွှာ တာဝန်</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stream_ticks()</code></td>
+<td>✅ <strong>မြင့်</strong> - protobuf Timestamp ကို datetime ပြောင်း + SymbolTick dataclass (အကွက် ၈ ခု) ဖန်တီး</td>
+<td>✅ Sugar က သုံးတယ်</td>
+</tr>
+<tr>
+<td><code>stream_trade_updates()</code></td>
+<td>⚪ <strong>မရှိ</strong> - ပြောင်းလဲမှု မပါဘဲ တိုက်ရိုက် ဆက်ပေး (<code>yield data</code>)</td>
+<td>✅ Sugar က သုံးတယ်</td>
+</tr>
+<tr>
+<td><code>stream_position_profits()</code></td>
+<td>⚪ <strong>မရှိ</strong> - ပြောင်းလဲမှု မပါဘဲ တိုက်ရိုက် ဆက်ပေး (<code>yield data</code>)</td>
+<td>✅ Sugar က သုံးတယ်</td>
+</tr>
+<tr>
+<td><code>stream_opened_tickets()</code></td>
+<td>⚪ <strong>မရှိ</strong> - ပြောင်းလဲမှု မပါဘဲ တိုက်ရိုက် ဆက်ပေး (<code>yield data</code>)</td>
+<td>✅ Sugar က သုံးတယ်</td>
+</tr>
+<tr>
+<td><code>stream_transactions()</code></td>
+<td>⚪ <strong>မရှိ</strong> - ပြောင်းလဲမှု မပါဘဲ တိုက်ရိုက် ဆက်ပေး (<code>yield data</code>)</td>
+<td>✅ Sugar က သုံးတယ်</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">ဒါက ဘာကို ဆိုလိုလဲ:<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<p><strong>အလွှာ ၃ ခု:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>MT5Sugar (HIGH)     →  service.stream_ticks()          ← Sugar uses Service methods
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>MT5Service (MID)    →  account.on_symbol_tick()        ← Service converts datetime + creates dataclass
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>MT5Account (LOW)    →  gRPC stream → protobuf objects
+</code></pre></div>
+<p><strong>တန်ဖိုး ခွဲ:</strong></p>
+<ul>
+<li>✅ <strong>မြင့်</strong> (မက်သဒ် ၁ ခု): <code>stream_ticks()</code> - protobuf Timestamp → datetime + SymbolTick dataclass ပြောင်း</li>
+<li>⚪ <strong>မရှိ</strong> (မက်သဒ် ၄ ခု): တိုက်ရိုက် ဆက်ပေး - Account အလွှာ က <code>yield data</code> ပဲ</li>
+</ul>
+<p><strong>MT5Service တိုက်ရိုက် သုံးရင်:</strong></p>
+<ul>
+<li>✅ <strong><code>stream_ticks()</code> သုံး</strong> - Timestamp ကို လက်နဲ့ ပြောင်းစရာ မလို</li>
+<li>⚪ <strong>ရွေးချယ်</strong>: ကျန် မက်သဒ် ၄ ခု - ပြောင်းလဲမှု မရှိ၊ Account တိုက်ရိုက် ခေါ်လို့ရ</li>
+</ul>
+<p><strong>MT5Sugar သုံးသူ အတွက်:</strong></p>
+<ul>
+<li>✅ မက်သဒ် အားလုံး ကောင်းကောင်း အလုပ်လုပ်တယ် - အလွှာ က သူ့ ရည်ရွယ်ချက် ကို ဖြည့်တယ်</li>
+</ul>
+<hr />
+<p><strong>API အလွှာ:</strong> <strong>အလယ်အဆင့်</strong> - MT5Account အပေါ် datetime အလိုအလျောက် ပြောင်းတဲ့ အလွှာ</p>
+<p><strong>အကောင်အထည်:</strong></p>
+<p>ဒီ မက်သဒ် တွေ ကို <code>src/pymt5/mt5_service.py</code> မှာ ရေးထားတယ်။ အဲဒါ က <code>package/MetaRpcMT5/helpers/mt5_account.py</code> အနိမ့်အဆင့် API ကို dataclass ပြောင်း နဲ့ အလိုအလျောက် ပြန်ချိတ် နဲ့ ထုပ်တယ်။</p>
+<p><strong>ဥပမာ ဖိုင်:</strong></p>
+<ul>
+<li><code>examples/2_service/05_service_streaming.py</code> - MT5Service stream မက်သဒ် အားလုံး ရဲ့ အပြည့် ဥပမာ</li>
+</ul>
+<hr />
+<h2 id="_3">ဒီ မက်သဒ် တွေ ဘာလို့ ရှိလဲ<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h3 id="_4">တကယ် တန်ဖိုး: လုပ်ဆောင်ချက် ရော<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
+<p><strong>မက်သဒ် ၁ ခု ပဲ တန်ဖိုး ထည့်တယ်</strong>၊ datetime ပြောင်း + dataclass ဖန်တီး လို့။ <strong>မက်သဒ် ၄ ခု က အပို လုပ်ဆောင်ချက် မပါဘဲ တိုက်ရိုက် ဆက်ပေး</strong>:</p>
+<p><strong>MT5Account ပြဿနာ</strong> (အနိမ့်အဆင့်):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># stream_ticks() - MT5Account က Timestamp ပါတဲ့ protobuf ပြန်တယ်</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_symbol_tick</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="c1"># data.symbol_tick.time က protobuf Timestamp - လက်နဲ့ ပြောင်းရမယ်!</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">tick_time</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">ToDatetime</span><span class="p">()</span>  <span class="c1"># ← datetime ကို လက်နဲ့ ပြောင်း</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">bid</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">ask</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">symbol_tick</span><span class="o">.</span><span class="n">ask</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="c1"># ... protobuf ကနေ အကွက် ကို လက်နဲ့ ထုတ်</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># တခြား stream - protobuf object က ရှင်းပြီးသား:</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_trade</span><span class="p">(</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="c1"># data က OnTradeData: type + event_data (အုပ်စု စု) + account_info</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position အသစ်: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, order အသစ်: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>MT5Service ဖြေရှင်းချက်</strong> (အလယ်အဆင့်):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># stream_ticks() - datetime အလိုအလျောက် ပြောင်း + dataclass:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="c1"># tick က SymbolTick dataclass၊ time က datetime ဖြစ်ပြီးသား!</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: bid=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">, ask=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="c1"># ✅ တန်ဖိုး: ToDatetime() လက်နဲ့ ခေါ်စရာ မလို၊ dataclass ရှင်း</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># တခြား stream - တိုက်ရိုက် ဆက်ပေး (ပြောင်းတာ မရှိ):</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="c1"># ⚪ တန်ဖိုး မရှိ: Account အလွှာ နဲ့ OnTradeData protobuf အတူတူ</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position အသစ်: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, order အသစ်: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>MT5Service က ပေးတာ:</strong></p>
+<ol>
+<li>
+<p><strong>datetime ပြောင်း + dataclass</strong> (တန်ဖိုး မြင့် မက်သဒ် ၁ ခု):</p>
+</li>
+<li>
+<p><code>stream_ticks()</code>: protobuf Timestamp ကို Python datetime ပြောင်း + SymbolTick dataclass (အကွက် ၈ ခု) ဖန်တီး</p>
+</li>
+<li>
+<p>အကောင်အထည်: <code>tick_time = data.symbol_tick.time.ToDatetime()</code> + <code>yield SymbolTick(...)</code></p>
+</li>
+<li>
+<p><strong>တိုက်ရိုက် ဆက်ပေး</strong> (တန်ဖိုး မရှိ မက်သဒ် ၄ ခု):</p>
+</li>
+<li>
+<p><code>stream_trade_updates()</code>: <code>async for data in account.on_trade(): yield data</code></p>
+</li>
+<li><code>stream_position_profits()</code>: <code>async for data in account.on_position_profit(): yield data</code></li>
+<li><code>stream_opened_tickets()</code>: <code>async for data in account.on_positions_and_pending_orders_tickets(): yield data</code></li>
+<li><code>stream_transactions()</code>: <code>async for data in account.on_trade_transaction(): yield data</code></li>
+<li>
+<p>ဒါ တွေ က protobuf ကို အပို လုပ်ဆောင်ချက် မပါဘဲ တိုက်ရိုက် ဆက်ပေးတာ ပဲ</p>
+</li>
+<li>
+<p><strong>အလိုအလျောက် ပြန်ချိတ်</strong> (မက်သဒ် အားလုံး):</p>
+</li>
+<li>
+<p>stream မက်သဒ် အားလုံး က <code>execute_stream_with_reconnect()</code> အခြေခံ က အကျိုး ရှိတယ်</p>
+</li>
+<li>ဒါပေမဲ့ Account အလွှာ မှာ လည်း ရှိတယ်</li>
+</ol>
+<p><strong>အလွှာ ရည်ရွယ်ချက်:</strong></p>
+<ul>
+<li>✅ <strong>MT5Sugar</strong> က အလွှာ အစဉ် ထိန်းဖို့ ဒီ မက်သဒ် တွေ သုံးတယ် (Sugar → Service → Account)</li>
+<li>✅ <strong>stream_ticks()</strong> က datetime ပြောင်းတာ နဲ့ တကယ် တန်ဖိုး ထည့်တယ်</li>
+<li>⚪ <strong>ကျန် မက်သဒ် ၄ ခု</strong> - အလွှာ တညီတညွတ် အတွက် ပဲ၊ လုပ်ဆောင်ချက် မရှိ</li>
+</ul>
+<hr />
+<h2 id="stream_1">stream မက်သဒ် ၅ ခု အားလုံး<a class="headerlink" href="#stream_1" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>မက်သဒ်</th>
+<th>ထုတ်ပေးတာ</th>
+<th>ဖော်ပြချက်</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>stream_ticks()</code></strong></td>
+<td><code>SymbolTick</code></td>
+<td>ချက်ချင်း ရောက်လာတဲ့ tick ဒေတာ stream (အချိန် အလိုအလျောက် ပြောင်း)</td>
+</tr>
+<tr>
+<td><strong><code>stream_trade_updates()</code></strong></td>
+<td><code>OnTradeData</code></td>
+<td>အရောင်းအဝယ် ဖြစ်ရပ် (position အသစ်/ပိတ်)</td>
+</tr>
+<tr>
+<td><strong><code>stream_position_profits()</code></strong></td>
+<td><code>OnPositionProfitData</code></td>
+<td>ချက်ချင်း ရောက်လာတဲ့ position အမြတ်/အရှုံး အပ်ဒိတ်</td>
+</tr>
+<tr>
+<td><strong><code>stream_opened_tickets()</code></strong></td>
+<td><code>OnPositionsAndPendingOrdersTicketsData</code></td>
+<td>position/order ticket အပ်ဒိတ် (ပေါ့)</td>
+</tr>
+<tr>
+<td><strong><code>stream_transactions()</code></strong></td>
+<td><code>OnTradeTransactionData</code></td>
+<td>အသေးစိတ် အရောင်းအဝယ် transaction ဖြစ်ရပ်</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_5">အဓိက အယူအဆ<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h3 id="async-generator">async generator<a class="headerlink" href="#async-generator" title="Permanent link">¶</a></h3>
+<p>stream မက်သဒ် အားလုံး က <strong>async generator</strong> - လှည့်ဖို့ <code>async for</code> သုံး:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>  <span class="c1"># tick ရောက်တိုင်း လုပ်</span>
+</code></pre></div>
+<h3 id="_6">ပယ်ဖျက်<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<p>stream ရပ်ဖို့ <code>cancellation_event</code> (asyncio.Event) သုံး:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">tick</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">if</span> <span class="n">some_condition</span><span class="p">:</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>  <span class="c1"># stream ရပ်</span>
+</code></pre></div>
+<h3 id="_7">အလိုအလျောက် ပြန်ချိတ်<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<p>stream မက်သဒ် အားလုံး က အတွင်း <code>execute_stream_with_reconnect()</code> သုံးတယ် - ချိတ်ဆက်မှု ပြတ်ရင် အလိုအလျောက် ပြန်ချိတ်။</p>
+<hr />
+<h2 id="_8">မက်သဒ် လက်မှတ်<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<h3 id="1-stream_ticks">1) stream_ticks<a class="headerlink" href="#1-stream_ticks" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_ticks</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">symbols</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">SymbolTick</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>ချက်ချင်း ရောက်လာတဲ့ tick ဒေတာ stream။</strong></p>
+<p><strong>ပါရာမီတာ:</strong></p>
+<ul>
+<li><code>symbols</code>: stream လုပ်မယ့် symbol အမည် စာရင်း (ဥပမာ <code>["EURUSD", "GBPUSD"]</code>)</li>
+<li><code>cancellation_event</code>: stream ရပ်ဖို့ ထည့်စရာ မလိုတဲ့ asyncio.Event</li>
+</ul>
+<p><strong>ထုတ်ပေးတာ:</strong> ဒီ အကွက် တွေ ပါတဲ့ <code>SymbolTick</code> dataclass:</p>
+<ul>
+<li><code>time</code>: <strong>datetime</strong> (protobuf Timestamp ကနေ ပြောင်းပြီးသား)</li>
+<li><code>bid</code>, <code>ask</code>, <code>last</code>: float ဈေး</li>
+<li><code>volume</code>, <code>time_ms</code>, <code>flags</code>, <code>volume_real</code>: tick အသေးစိတ်</li>
+</ul>
+<p><strong>နည်းပညာ:</strong> အနိမ့်အဆင့် က <code>symbol_tick.time</code> ကို protobuf Timestamp အနေနဲ့ OnSymbolTickData stream လုပ်တယ်။ ဒီ အလွှာ က tick တိုင်း ရဲ့ Timestamp ကို <code>ToDatetime()</code> နဲ့ Python datetime ပြောင်းတယ်။</p>
+<p><strong>အလိုအလျောက် ပြန်ချိတ်:</strong> <code>cancellation_event.set()</code> သို့မဟုတ် ချိတ်ဆက်မှု ပြတ်တဲ့အထိ stream ဆက်တယ် (<code>execute_stream_with_reconnect</code> နဲ့ အလိုအလျောက် ပြန်ချိတ်)။</p>
+<p><strong>သုံးပုံ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="2-stream_trade_updates">2) stream_trade_updates<a class="headerlink" href="#2-stream_trade_updates" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_trade_updates</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>ချက်ချင်း ရောက်လာတဲ့ အရောင်းအဝယ် ဖြစ်ရပ် stream (position အသစ်/ပိတ်)။</strong></p>
+<p><strong>ပါရာမီတာ:</strong></p>
+<ul>
+<li><code>cancellation_event</code>: stream ရပ်ဖို့ ထည့်စရာ မလိုတဲ့ asyncio.Event</li>
+</ul>
+<p><strong>ထုတ်ပေးတာ:</strong> ဒီ အကွက် တွေ ပါတဲ့ <code>OnTradeData</code> protobuf ဖြစ်ရပ်:</p>
+<ul>
+<li><code>position_info</code>: position ဖွင့်/ပိတ် တဲ့အခါ position အသေးစိတ်</li>
+<li><code>order_info</code>: စောင့်နေတဲ့ order တင်/ဖျက် တဲ့အခါ order အသေးစိတ်</li>
+</ul>
+<p><strong>နည်းပညာ:</strong> ဒီ အခါ server ဆီက OnTradeData အပ်ဒိတ် ရောက်လာတယ်:</p>
+<ul>
+<li>position ဖွင့် သို့မဟုတ် ပိတ်</li>
+<li>စောင့်နေတဲ့ order တင် သို့မဟုတ် ဖျက်</li>
+</ul>
+<p>ဖြစ်ရပ် တစ်ခုစီ မှာ ပြောင်းလဲမှု စု ထားတဲ့ <code>event_data</code> ဖွဲ့စည်းပုံ ပါ:
+<code>new_orders</code>, <code>disappeared_orders</code>, <code>state_changed_orders</code>, <code>new_positions</code>,
+<code>disappeared_positions</code>, <code>updated_positions</code>၊ နောက် မှတ်တမ်း order/deal — တစ်ခုစီ က
+အသေးစိတ် အပြည့် (ticket, symbol, volume, အမျိုးအစား စသဖြင့်) ပါတဲ့ repeated စာရင်း။</p>
+<p><strong>ပါးတဲ့ အလွှာ:</strong> protobuf OnTradeData ကို ပြောင်းလဲမှု မပါဘဲ တိုက်ရိုက် ဆက်ပေး (အပို ပေါ့)။</p>
+<p><strong>သုံးပုံ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ဖြစ်ရပ် အမျိုးအစား: </span><span class="si">{</span><span class="n">trade</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position အသစ်: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"order အသစ်: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="3-stream_position_profits">3) stream_position_profits<a class="headerlink" href="#3-stream_position_profits" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">ignore_empty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>ချက်ချင်း ရောက်လာတဲ့ position အမြတ် အပ်ဒိတ် stream။</strong></p>
+<p><strong>ပါရာမီတာ:</strong></p>
+<ul>
+<li><code>interval_ms</code>: မီလီစက္ကန့် နဲ့ စစ် ကြားအချိန် (မူလ: 1000ms = ၁ စက္ကန့်)</li>
+<li><code>ignore_empty</code>: ပြောင်းလဲမှု မရှိတဲ့ frame ကျော် (မူလ: True)</li>
+<li><code>cancellation_event</code>: stream ရပ်ဖို့ ထည့်စရာ မလိုတဲ့ asyncio.Event</li>
+</ul>
+<p><strong>ထုတ်ပေးတာ:</strong> ဒီ အကွက် တွေ ပါတဲ့ <code>OnPositionProfitData</code> protobuf:</p>
+<ul>
+<li><code>new_positions</code>, <code>updated_positions</code>, <code>deleted_positions</code>: OnPositionProfitPositionInfo
+  (<code>ticket</code>, <code>profit</code>, <code>position_symbol</code>) ရဲ့ repeated စာရင်း</li>
+<li><code>account_info</code>: အကောင့် balance/equity/margin/အမြတ် ရဲ့ လက်ရှိ အခြေအနေ</li>
+</ul>
+<p><strong>နည်းပညာ:</strong> server က <code>interval_ms</code> တိုင်း position စစ်တယ်။ အမြတ် ပြောင်းရင် server ဆီက အပ်ဒိတ် ရောက်လာတယ်။</p>
+<p><strong>ignore_empty=True</strong> က position အမြတ်/အရှုံး မပြောင်းတဲ့ frame ကို ချန်၊ bandwidth လျှော့။</p>
+<p>OnPositionProfitData တစ်ခုစီ က ပြောင်းလဲမှု ကို <code>new_positions</code> / <code>updated_positions</code> / <code>deleted_positions</code> ထဲ စုတယ်။</p>
+<p><strong>သုံးပုံ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">500</span><span class="p">):</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">:</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ticket </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">position_symbol</span><span class="si">}</span><span class="s2">): $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="4-stream_opened_tickets">4) stream_opened_tickets<a class="headerlink" href="#4-stream_opened_tickets" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_opened_tickets</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>ချက်ချင်း ရောက်လာတဲ့ position/order ticket အပ်ဒိတ် stream (ပေါ့)။</strong></p>
+<p><strong>ပါရာမီတာ:</strong></p>
+<ul>
+<li><code>interval_ms</code>: မီလီစက္ကန့် နဲ့ စစ် ကြားအချိန် (မူလ: 1000ms = ၁ စက္ကန့်)</li>
+<li><code>cancellation_event</code>: stream ရပ်ဖို့ ထည့်စရာ မလိုတဲ့ asyncio.Event</li>
+</ul>
+<p><strong>ထုတ်ပေးတာ:</strong> ဒီ အကွက် တွေ ပါတဲ့ <code>OnPositionsAndPendingOrdersTicketsData</code> protobuf:</p>
+<ul>
+<li><code>position_tickets</code>: position ticket နံပါတ် စာရင်း (repeated int64)</li>
+<li><code>pending_order_tickets</code>: စောင့်နေတဲ့ order ticket နံပါတ် စာရင်း (repeated int64)</li>
+</ul>
+<p><strong>နည်းပညာ:</strong> server က <code>interval_ms</code> တိုင်း စစ်ပြီး server ဆီက OnPositionsAndPendingOrdersTicketsData အပ်ဒိတ် ရောက်လာတယ်။</p>
+<p><strong>အကျိုး:</strong> <code>stream_trade_updates()</code> ထက် bandwidth အဆ ၁၀-၂၀ နည်း - ticket ပြောင်းလဲမှု ပဲ ခြေရာခံရင် သုံး။</p>
+<p><strong>သုံးပုံ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">2000</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"order: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">pending_order_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="5-stream_transactions">5) stream_transactions<a class="headerlink" href="#5-stream_transactions" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_transactions</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>ချက်ချင်း ရောက်လာတဲ့ အရောင်းအဝယ် transaction stream (အသေးစိတ်)။</strong></p>
+<p><strong>ပါရာမီတာ:</strong></p>
+<ul>
+<li><code>cancellation_event</code>: stream ရပ်ဖို့ ထည့်စရာ မလိုတဲ့ asyncio.Event</li>
+</ul>
+<p><strong>ထုတ်ပေးတာ:</strong> ဒီ အကွက် တွေ ပါတဲ့ <code>OnTradeTransactionData</code> protobuf ဖြစ်ရပ်:</p>
+<ul>
+<li><code>type</code>: ဖြစ်ရပ် အုပ်စု အမျိုးအစား</li>
+<li><code>trade_transaction</code>: MqlTradeTransaction (<code>type</code> အကွက် က transaction အမျိုးအစား — DEAL_ADD, ORDER_DELETE စသဖြင့်)</li>
+<li><code>trade_request</code>: MqlTradeRequest (မူလ တောင်းဆိုမှု)</li>
+<li><code>trade_result</code>: MqlTradeResult (broker အဖြေ)</li>
+</ul>
+<p><strong>နည်းပညာ:</strong> တောင်းဆိုမှု → broker → ရလဒ် ဆိုတဲ့ အဆင့် အပြည့် တိုင်း မှာ server ဆီက OnTradeTransactionData အပ်ဒိတ် ရောက်လာတယ်။</p>
+<p><strong>stream_trade_updates() ထက် ပိုအသေးစိတ်:</strong> <code>trade_transaction</code> အပြည့် (transaction အမျိုးအစား ပါ)၊ <code>trade_request</code> နဲ့ <code>trade_result</code> ပါတယ်။</p>
+<p><strong>ပါးတဲ့ အလွှာ:</strong> protobuf OnTradeTransactionData ကို ပြောင်းလဲမှု မပါဘဲ တိုက်ရိုက် ဆက်ပေး။</p>
+<p><strong>သုံးပုံ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">transaction</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>        <span class="n">tx</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_transaction</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"transaction အမျိုးအစား: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">, order=</span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">order_ticket</span><span class="si">}</span><span class="s2">, deal=</span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">deal_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_9">🔗 သုံးပုံ ဥပမာ<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<h3 id="1-datetime-tick-stream">ဥပမာ 1: datetime အလိုအလျောက် ပြောင်းပြီး tick stream<a class="headerlink" href="#1-datetime-tick-stream" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Service</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_eurusd_ticks</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span> <span class="n">duration_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">):</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="sd">"""သတ်မှတ်ထားတဲ့ ကြာချိန် အတွက် EURUSD tick တွေ stream လုပ်တယ်။"""</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="c1"># ကြာချိန် ပြည့်ရင် အလိုအလျောက် ရပ်</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">auto_stop</span><span class="p">():</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">duration_seconds</span><span class="p">)</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">auto_stop</span><span class="p">())</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EURUSD tick ကို </span><span class="si">{</span><span class="n">duration_seconds</span><span class="si">}</span><span class="s2"> စက္ကန့် stream လုပ်နေတယ်..."</span><span class="p">)</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>            <span class="c1"># tick.time က datetime ဖြစ်ပြီးသား - ပြောင်းစရာ မလို!</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>            <span class="n">timestamp</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%H:%M:%S.</span><span class="si">%f</span><span class="s1">'</span><span class="p">)[:</span><span class="o">-</span><span class="mi">3</span><span class="p">]</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>            <span class="n">spread</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span> <span class="o">-</span> <span class="n">tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">] bid: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | "</span>
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a>                  <span class="sa">f</span><span class="s2">"ask: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | "</span>
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>                  <span class="sa">f</span><span class="s2">"spread: </span><span class="si">{</span><span class="n">spread</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>    <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"stream ပယ်ဖျက်ပြီး"</span><span class="p">)</span>
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"stream ရပ်ပြီး"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="2-symbol">ဥပမာ 2: symbol အများ စောင့်ကြည့်ခြင်း<a class="headerlink" href="#2-symbol" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_multiple_symbols</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">duration_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">):</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span><span class="sd">"""symbol အများ ရဲ့ tick ကို တစ်ပြိုင်နက် stream လုပ်တယ်။"""</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="c1"># ကြာချိန် ပြည့်ရင် အလိုအလျောက် ရပ်</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">auto_cancel</span><span class="p">(</span><span class="n">cancel_event</span><span class="p">,</span> <span class="n">duration_seconds</span><span class="p">))</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"symbol </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span><span class="si">}</span><span class="s2"> ခု စောင့်ကြည့်နေတယ်: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>    <span class="n">tick_counts</span> <span class="o">=</span> <span class="p">{</span><span class="n">symbol</span><span class="p">:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">}</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>    <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="n">symbols</span><span class="p">,</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>        <span class="c1"># ဒီ tick က ဘယ် symbol လဲ မှတ်</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>        <span class="c1"># မှတ်ချက်: tick မှာ symbol အကွက် မရှိ၊ subscribe ကနေ ခြေရာခံ</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>        <span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># ရိုးအောင် ချ</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>        <span class="k">if</span> <span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> အတွက် tick </span><span class="si">{</span><span class="n">tick_counts</span><span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2"> ခု ရောက်ပြီး"</span><span class="p">)</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">ရောက်လာတဲ့ tick စုစုပေါင်း: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">tick_counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>
+<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">auto_cancel</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
+<a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a>    <span class="n">event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h3 id="3-stream_trade_updates-position">ဥပမာ 3: stream_trade_updates နဲ့ position အသစ် တွေ့ခြင်း<a class="headerlink" href="#3-stream_trade_updates-position" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_trades</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="sd">"""position အသစ် နဲ့ ပိတ်ပြီးသား position ကို စောင့်ကြည့်တယ်။"""</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"အရောင်းအဝယ် ဖြစ်ရပ် စောင့်ကြည့်နေတယ် (ရပ်ဖို့ Ctrl+C)..."</span><span class="p">)</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>                <span class="k">continue</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>            <span class="n">ed</span> <span class="o">=</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>            <span class="c1"># position အသစ် / ပြောင်းသွားတာ</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>            <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">position အပ်ဒိတ်:"</span><span class="p">)</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ticket: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  အမျိုးအစား: </span><span class="si">{</span><span class="s1">'BUY'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">pos</span><span class="o">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'SELL'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  volume: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ဖွင့်ဈေး: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">price_open</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  အမြတ်: $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>            <span class="c1"># order အသစ်</span>
+<a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a>            <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">ed</span><span class="o">.</span><span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">order အပ်ဒိတ်:"</span><span class="p">)</span>
+<a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ticket: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  အခြေအနေ: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">state</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  လက်ရှိ ဈေး: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">price_current</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a>
+<a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">စောင့်ကြည့်တာ ရပ်ပြီး"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="4">ဥပမာ 4: ချက်ချင်း ရောက်လာတဲ့ အမြတ်/အရှုံး စောင့်ကြည့်ခြင်း<a class="headerlink" href="#4" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_position_profits</span><span class="p">(</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">,</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="n">update_interval_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">):</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="sd">"""position အမြတ် ကို ချက်ချင်း စောင့်ကြည့်တယ်။"""</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position အမြတ် စောင့်ကြည့်နေတယ် (</span><span class="si">{</span><span class="n">update_interval_ms</span><span class="si">}</span><span class="s2">ms တိုင်း အပ်ဒိတ်)..."</span><span class="p">)</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ရပ်ဖို့ Ctrl+C နှိပ်</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>    <span class="n">total_profit</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>            <span class="n">interval_ms</span><span class="o">=</span><span class="n">update_interval_ms</span><span class="p">,</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>            <span class="n">ignore_empty</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># အမြတ် ပြောင်းမှ ပြ</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>        <span class="p">):</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>            <span class="c1"># position အားလုံး ရဲ့ စုစုပေါင်း အမြတ် တွက်</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>            <span class="n">current_total</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"position အမြတ်:"</span><span class="p">)</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>            <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">:</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>                <span class="n">current_total</span> <span class="o">+=</span> <span class="n">pos</span><span class="o">.</span><span class="n">profit</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ticket #</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">position_symbol</span><span class="si">}</span><span class="s2">): $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>            <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"အမြတ် စုစုပေါင်း: $</span><span class="si">{</span><span class="n">current_total</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a>
+<a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a>            <span class="c1"># ပြောင်းလဲမှု ကြီးရင် သတိပေး</span>
+<a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a>            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">current_total</span> <span class="o">-</span> <span class="n">total_profit</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">10.0</span><span class="p">:</span>
+<a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a>                <span class="nb">print</span><span class="p">(</span><span class="s2">"သတိ: အမြတ်/အရှုံး ပြောင်းလဲမှု ကြီးတယ်!"</span><span class="p">)</span>
+<a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a>
+<a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a>            <span class="n">total_profit</span> <span class="o">=</span> <span class="n">current_total</span>
+<a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a>
+<a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">စောင့်ကြည့်တာ ရပ်ပြီး"</span><span class="p">)</span>
+<a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"နောက်ဆုံး အမြတ် စုစုပေါင်း: $</span><span class="si">{</span><span class="n">total_profit</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="5-ticket">ဥပမာ 5: ပေါ့တဲ့ ticket စောင့်ကြည့်ခြင်း<a class="headerlink" href="#5-ticket" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_opened_tickets</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="sd">"""ပေါ့တဲ့ ticket stream နဲ့ position အသစ်/ပိတ်တာ ကို စောင့်ကြည့်တယ်။"""</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="n">known_position_tickets</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="n">known_order_tickets</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ဖွင့်ထားတဲ့ ticket ကို စောင့်ကြည့်နေတယ် (ပေါ့)..."</span><span class="p">)</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">(</span><span class="n">interval_ms</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>            <span class="c1"># ယှဉ်လွယ်အောင် set ပြောင်း</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>            <span class="n">current_positions</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>            <span class="n">current_orders</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">pending_order_tickets</span><span class="p">)</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>            <span class="c1"># position အသစ် ရှာ</span>
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>            <span class="n">new_positions</span> <span class="o">=</span> <span class="n">current_positions</span> <span class="o">-</span> <span class="n">known_position_tickets</span>
+<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>            <span class="k">if</span> <span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position အသစ်: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>
+<a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>            <span class="c1"># ပိတ်သွားတဲ့ position ရှာ</span>
+<a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>            <span class="n">closed_positions</span> <span class="o">=</span> <span class="n">known_position_tickets</span> <span class="o">-</span> <span class="n">current_positions</span>
+<a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>            <span class="k">if</span> <span class="n">closed_positions</span><span class="p">:</span>
+<a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">closed_positions</span><span class="p">:</span>
+<a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ပိတ်ပြီးသား position: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a>
+<a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>            <span class="c1"># စောင့်နေတဲ့ order အသစ် ရှာ</span>
+<a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a>            <span class="n">new_orders</span> <span class="o">=</span> <span class="n">current_orders</span> <span class="o">-</span> <span class="n">known_order_tickets</span>
+<a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a>            <span class="k">if</span> <span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">new_orders</span><span class="p">:</span>
+<a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"order အသစ်: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-32" name="__codelineno-19-32" href="#__codelineno-19-32"></a>
+<a id="__codelineno-19-33" name="__codelineno-19-33" href="#__codelineno-19-33"></a>            <span class="c1"># ဖျက်သွားတဲ့ order ရှာ</span>
+<a id="__codelineno-19-34" name="__codelineno-19-34" href="#__codelineno-19-34"></a>            <span class="n">deleted_orders</span> <span class="o">=</span> <span class="n">known_order_tickets</span> <span class="o">-</span> <span class="n">current_orders</span>
+<a id="__codelineno-19-35" name="__codelineno-19-35" href="#__codelineno-19-35"></a>            <span class="k">if</span> <span class="n">deleted_orders</span><span class="p">:</span>
+<a id="__codelineno-19-36" name="__codelineno-19-36" href="#__codelineno-19-36"></a>                <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">deleted_orders</span><span class="p">:</span>
+<a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ဖျက်ပြီးသား order: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a>
+<a id="__codelineno-19-39" name="__codelineno-19-39" href="#__codelineno-19-39"></a>            <span class="c1"># သိပြီးသား ticket တွေ ပြင်</span>
+<a id="__codelineno-19-40" name="__codelineno-19-40" href="#__codelineno-19-40"></a>            <span class="n">known_position_tickets</span> <span class="o">=</span> <span class="n">current_positions</span>
+<a id="__codelineno-19-41" name="__codelineno-19-41" href="#__codelineno-19-41"></a>            <span class="n">known_order_tickets</span> <span class="o">=</span> <span class="n">current_orders</span>
+<a id="__codelineno-19-42" name="__codelineno-19-42" href="#__codelineno-19-42"></a>
+<a id="__codelineno-19-43" name="__codelineno-19-43" href="#__codelineno-19-43"></a>            <span class="c1"># အခု အနေအထား ပြ</span>
+<a id="__codelineno-19-44" name="__codelineno-19-44" href="#__codelineno-19-44"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Status] position: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">current_positions</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-19-45" name="__codelineno-19-45" href="#__codelineno-19-45"></a>                  <span class="sa">f</span><span class="s2">"order: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">current_orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-46" name="__codelineno-19-46" href="#__codelineno-19-46"></a>
+<a id="__codelineno-19-47" name="__codelineno-19-47" href="#__codelineno-19-47"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-19-48" name="__codelineno-19-48" href="#__codelineno-19-48"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">စောင့်ကြည့်တာ ရပ်ပြီး"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="6-transaction">ဥပမာ 6: အသေးစိတ် transaction စောင့်ကြည့်ခြင်း<a class="headerlink" href="#6-transaction" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">monitor_transactions</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="sd">"""အရောင်းအဝယ် transaction အသေးစိတ် ကို စောင့်ကြည့်တယ်။"""</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"အရောင်းအဝယ် transaction ကို စောင့်ကြည့်နေတယ် (အသေးစိတ်)..."</span><span class="p">)</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">transaction</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">transaction:"</span><span class="p">)</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ဖြစ်ရပ် အမျိုးအစား: </span><span class="si">{</span><span class="n">transaction</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>                <span class="n">tx</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_transaction</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  transaction အမျိုးအစား: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  order: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">order_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  deal: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">deal_ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  symbol: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  volume: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ဈေး: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a>
+<a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_request"</span><span class="p">):</span>
+<a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>                <span class="n">req</span> <span class="o">=</span> <span class="n">transaction</span><span class="o">.</span><span class="n">trade_request</span>
+<a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  တောင်းဆိုမှု: </span><span class="si">{</span><span class="n">req</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a>
+<a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a>            <span class="k">if</span> <span class="n">transaction</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_result"</span><span class="p">):</span>
+<a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ရလဒ် ကုဒ်: </span><span class="si">{</span><span class="n">transaction</span><span class="o">.</span><span class="n">trade_result</span><span class="o">.</span><span class="n">trade_return_int_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a>
+<a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">စောင့်ကြည့်တာ ရပ်ပြီး"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="7-dashboard">ဥပမာ 7: ပေါင်း စောင့်ကြည့် dashboard ရေးခြင်း<a class="headerlink" href="#7-dashboard" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">trading_dashboard</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">    </span><span class="sd">"""stream အများ ပါတဲ့ အရောင်းအဝယ် dashboard။"""</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    <span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>    <span class="c1"># အလုပ် ၁: tick စောင့်ကြည့်</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">tick_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>            <span class="n">spread</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">ask</span> <span class="o">-</span> <span class="n">tick</span><span class="o">.</span><span class="n">bid</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[TICK] </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%H:%M:%S'</span><span class="p">)</span><span class="si">}</span><span class="s2">: "</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>                  <span class="sa">f</span><span class="s2">"bid=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, ask=</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">ask</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, spread=</span><span class="si">{</span><span class="n">spread</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>    <span class="c1"># အလုပ် ၂: အရောင်းအဝယ် စောင့်ကြည့်</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">trade_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">(</span><span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>            <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>                <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[TRADE] position </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">: "</span>
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>                          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'BUY'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">pos</span><span class="o">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'SELL'</span><span class="si">}</span><span class="s2"> lot </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a>
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a>    <span class="c1"># အလုပ် ၃: အမြတ် စောင့်ကြည့်</span>
+<a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">profit_monitor</span><span class="p">():</span>
+<a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">(</span>
+<a id="__codelineno-21-27" name="__codelineno-21-27" href="#__codelineno-21-27"></a>            <span class="n">interval_ms</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
+<a id="__codelineno-21-28" name="__codelineno-21-28" href="#__codelineno-21-28"></a>            <span class="n">ignore_empty</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-21-29" name="__codelineno-21-29" href="#__codelineno-21-29"></a>            <span class="n">cancellation_event</span><span class="o">=</span><span class="n">cancel_event</span>
+<a id="__codelineno-21-30" name="__codelineno-21-30" href="#__codelineno-21-30"></a>        <span class="p">):</span>
+<a id="__codelineno-21-31" name="__codelineno-21-31" href="#__codelineno-21-31"></a>            <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">profit</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">)</span>
+<a id="__codelineno-21-32" name="__codelineno-21-32" href="#__codelineno-21-32"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[PROFIT] စုစုပေါင်း အမြတ်/အရှုံး: $</span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-33" name="__codelineno-21-33" href="#__codelineno-21-33"></a>
+<a id="__codelineno-21-34" name="__codelineno-21-34" href="#__codelineno-21-34"></a>    <span class="c1"># စောင့်ကြည့်တာ အားလုံး ကို တစ်ပြိုင်နက် မောင်း</span>
+<a id="__codelineno-21-35" name="__codelineno-21-35" href="#__codelineno-21-35"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"အရောင်းအဝယ် dashboard စနေပြီ..."</span><span class="p">)</span>
+<a id="__codelineno-21-36" name="__codelineno-21-36" href="#__codelineno-21-36"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ရပ်ဖို့ Ctrl+C နှိပ်</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-37" name="__codelineno-21-37" href="#__codelineno-21-37"></a>
+<a id="__codelineno-21-38" name="__codelineno-21-38" href="#__codelineno-21-38"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-21-39" name="__codelineno-21-39" href="#__codelineno-21-39"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span>
+<a id="__codelineno-21-40" name="__codelineno-21-40" href="#__codelineno-21-40"></a>            <span class="n">tick_monitor</span><span class="p">(),</span>
+<a id="__codelineno-21-41" name="__codelineno-21-41" href="#__codelineno-21-41"></a>            <span class="n">trade_monitor</span><span class="p">(),</span>
+<a id="__codelineno-21-42" name="__codelineno-21-42" href="#__codelineno-21-42"></a>            <span class="n">profit_monitor</span><span class="p">()</span>
+<a id="__codelineno-21-43" name="__codelineno-21-43" href="#__codelineno-21-43"></a>        <span class="p">)</span>
+<a id="__codelineno-21-44" name="__codelineno-21-44" href="#__codelineno-21-44"></a>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-21-45" name="__codelineno-21-45" href="#__codelineno-21-45"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">dashboard ပိတ်နေတယ်..."</span><span class="p">)</span>
+<a id="__codelineno-21-46" name="__codelineno-21-46" href="#__codelineno-21-46"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-21-47" name="__codelineno-21-47" href="#__codelineno-21-47"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># stream ပိတ်ဖို့ အချိန် ပေး</span>
+<a id="__codelineno-21-48" name="__codelineno-21-48" href="#__codelineno-21-48"></a>
+<a id="__codelineno-21-49" name="__codelineno-21-49" href="#__codelineno-21-49"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"dashboard ရပ်ပြီး"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_10">မက်သဒ် တစ်ခုချင်း ဘယ်အချိန် သုံးမလဲ<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<h3 id="stream_ticks">stream_ticks() သုံး<a class="headerlink" href="#stream_ticks" title="Permanent link">¶</a></h3>
+<p><strong>သုံးမယ့် အခါ:</strong></p>
+<ul>
+<li>ချက်ချင်း ရောက်လာတဲ့ ဈေး အပ်ဒိတ် လို</li>
+<li>ဈေး ဇယား သို့မဟုတ် ညွှန်ကိန်း ရေး</li>
+<li>ဈေးကွက် ရွေ့လျားမှု စောင့်ကြည့်</li>
+<li>အချိန် တိကျမှု အရေးကြီး</li>
+</ul>
+<p><strong>အကျိုး:</strong> အချိန် က datetime ဖြစ်ပြီးသား။</p>
+<p><strong>ဥပမာ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">]):</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tick</span><span class="o">.</span><span class="n">bid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="stream_trade_updates">stream_trade_updates() သုံး<a class="headerlink" href="#stream_trade_updates" title="Permanent link">¶</a></h3>
+<p><strong>သုံးမယ့် အခါ:</strong></p>
+<ul>
+<li>position ဖွင့်/ပိတ် စောင့်ကြည့်</li>
+<li>order အသစ် ခြေရာခံ</li>
+<li>အရောင်းအဝယ် အကြောင်းကြား ရေး</li>
+<li>position/order အသေးစိတ် အပြည့် လို</li>
+</ul>
+<p><strong>ဥပမာ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">():</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="k">if</span> <span class="n">trade</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"event_data"</span><span class="p">):</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>        <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">trade</span><span class="o">.</span><span class="n">event_data</span><span class="o">.</span><span class="n">new_positions</span><span class="p">:</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"position အသစ်: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="stream_position_profits">stream_position_profits() သုံး<a class="headerlink" href="#stream_position_profits" title="Permanent link">¶</a></h3>
+<p><strong>သုံးမယ့် အခါ:</strong></p>
+<ul>
+<li>ချက်ချင်း ရောက်လာတဲ့ အမြတ်/အရှုံး စောင့်ကြည့်</li>
+<li>အလိုအလျောက် stop-loss ခလုတ်</li>
+<li>အမြတ် သတိပေး</li>
+<li>အမြတ်/အရှုံး dashboard ရေး</li>
+</ul>
+<p><strong>ဥပမာ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">profit_data</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_position_profits</span><span class="p">():</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">profit</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profit_data</span><span class="o">.</span><span class="n">updated_positions</span><span class="p">)</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">100</span><span class="p">:</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"သတိ: အရှုံး ကြီးတယ်!"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="stream_opened_tickets">stream_opened_tickets() သုံး<a class="headerlink" href="#stream_opened_tickets" title="Permanent link">¶</a></h3>
+<p><strong>သုံးမယ့် အခါ:</strong></p>
+<ul>
+<li>ပေါ့တဲ့ position စောင့်ကြည့်</li>
+<li>ticket နံပါတ် ပဲ လို (အသေးစိတ် အပြည့် မဟုတ်)</li>
+<li>bandwidth ကန့်သတ်</li>
+<li>ကြိမ်နှုန်း မြင့် စောင့်ကြည့်</li>
+</ul>
+<p><strong>အကျိုး:</strong> stream_trade_updates() ထက် bandwidth အဆ ၁၀-၂၀ နည်း</p>
+<p><strong>ဥပမာ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_opened_tickets</span><span class="p">():</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ဖွင့်ထားတဲ့ position: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">position_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="stream_transactions">stream_transactions() သုံး<a class="headerlink" href="#stream_transactions" title="Permanent link">¶</a></h3>
+<p><strong>သုံးမယ့် အခါ:</strong></p>
+<ul>
+<li>အသေးစိတ် transaction မှတ်တမ်း လို</li>
+<li>အရောင်းအဝယ် အကောင်အထည် ရှာဖွေ</li>
+<li>အရောင်းအဝယ် လုပ်ဆောင်ချက် အားလုံး မှတ်တမ်း ရေး</li>
+<li>စစ်ဆေး မှတ်တမ်း ရေး</li>
+</ul>
+<p><strong>stream_trade_updates() ထက် ပိုအသေးစိတ်</strong></p>
+<p><strong>ဥပမာ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tx</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_transactions</span><span class="p">():</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="k">if</span> <span class="n">tx</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">"trade_transaction"</span><span class="p">):</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"transaction: </span><span class="si">{</span><span class="n">tx</span><span class="o">.</span><span class="n">trade_transaction</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="_11">အကြံပြု<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>cancellation_event သုံး</strong> - stream ကို သေသေချာချာ ရပ်နိုင်အောင် အမြဲ ပေး</li>
+<li><strong>KeyboardInterrupt ကိုင်</strong> - သန့်သန့် ရှင်းရှင်း ပိတ်ဖို့ try/except သုံး</li>
+<li><strong>loop ကို မပိတ်ဆို့နဲ့</strong> - async for loop ထဲ ဒေတာ ကို မြန်မြန် ကိုင်</li>
+<li><strong>စောင့်ကြည့်ဖို့ stream_opened_tickets() သုံး</strong> - အဆ ၁၀-၂၀ ပိုထိရောက်</li>
+<li><strong>ဈေး အတွက် stream_ticks() သုံး</strong> - အချိန် က datetime ဖြစ်ပြီးသား</li>
+<li><strong>ကြားအချိန် သင့်သလို သတ်</strong> - နောက်ကျမှု နဲ့ မြန်နှုန်း ကြား ချိန်ဆ</li>
+<li><strong>ignore_empty=True သုံး</strong> - အမြတ် stream အတွက် bandwidth လျှော့</li>
+</ol>
+<p><strong>ပယ်ဖျက် ပုံစံ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>    <span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">([</span><span class="s2">"EURUSD"</span><span class="p">],</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>        <span class="k">if</span> <span class="n">should_stop</span><span class="p">:</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>            <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>    <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h2 id="_12">မြန်နှုန်း ယှဉ်<a class="headerlink" href="#_12" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>မက်သဒ်</th>
+<th>bandwidth</th>
+<th>အပ်ဒိတ် ကြိမ်နှုန်း</th>
+<th>သုံးမယ့် နေရာ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stream_ticks()</td>
+<td>မြင့်</td>
+<td>tick တိုင်း</td>
+<td>ဈေး စောင့်ကြည့်</td>
+</tr>
+<tr>
+<td>stream_trade_updates()</td>
+<td>အလယ်အလတ်</td>
+<td>ဖြစ်ရပ် တိုင်း</td>
+<td>position ပြောင်းလဲမှု</td>
+</tr>
+<tr>
+<td>stream_position_profits()</td>
+<td>နည်း</td>
+<td>သတ်လို့ရ</td>
+<td>အမြတ်/အရှုံး စောင့်ကြည့်</td>
+</tr>
+<tr>
+<td>stream_opened_tickets()</td>
+<td>အလွန် နည်း</td>
+<td>သတ်လို့ရ</td>
+<td>ပေါ့တဲ့ စောင့်ကြည့်</td>
+</tr>
+<tr>
+<td>stream_transactions()</td>
+<td>မြင့်</td>
+<td>transaction တိုင်း</td>
+<td>အသေးစိတ် မှတ်တမ်း</td>
+</tr>
+</tbody>
+</table>
+<p><strong>စောင့်ကြည့် အတွက် အကောင်းဆုံး:</strong> <code>stream_opened_tickets()</code> (bandwidth အလွန် နည်း၊ ကြားအချိန် သတ်လို့ရ)</p>
+<p><strong>ဈေး အတွက် အကောင်းဆုံး:</strong> <code>stream_ticks()</code> (ချက်ချင်း ရောက်လာတဲ့၊ datetime အလိုအလျောက် ပြောင်း)</p>
+<p><strong>အမြတ်/အရှုံး အတွက် အကောင်းဆုံး:</strong> <code>ignore_empty=True</code> နဲ့ <code>stream_position_profits()</code></p>
+<hr />
+<h2 id="_13">📚 ဆက်စပ် အပိုင်း<a class="headerlink" href="#_13" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../MT5Service.Overview/">MT5Service အကျဉ်းချုပ်</a> - အလယ်အဆင့် API အကျဉ်းချုပ်</li>
+<li><a href="../2.%20Symbol_Information/">symbol မက်သဒ် (အလယ်အဆင့်)</a> - tick ရဲ့ လက်ရှိ အခြေအနေ ယူ</li>
+<li><a href="../3.%20Positions_Orders/">position နဲ့ order (အလယ်အဆင့်)</a> - position ရဲ့ လက်ရှိ အခြေအနေ ယူ</li>
+<li><a href="../5.%20Trading_Operations/">အရောင်းအဝယ် မက်သဒ် (အလယ်အဆင့်)</a> - order တင်</li>
+<li><a href="../../MT5Account/MT5Account.Master.Overview/">stream မက်သဒ် (အနိမ့်အဆင့်)</a> - အနိမ့်အဆင့် stream API</li>
+<li><a href="../MT5Service.Overview/">MT5Service API ကိုးကား</a> - အလယ်အဆင့် API ကိုးကား အပြည့်</li>
+</ul>
+<hr />
+<h2 id="_14">အကျဉ်းချုပ်<a class="headerlink" href="#_14" title="Permanent link">¶</a></h2>
+<h3 id="_15">တကယ် တန်ဖိုး ချိန်<a class="headerlink" href="#_15" title="Permanent link">¶</a></h3>
+<p><strong>လုပ်ဆောင်ချက် နည်းတဲ့ stream မက်သဒ် ၅ ခု</strong> - တန်ဖိုး ထည့်တာ ၁ ခု ပဲ၊ ၄ ခု က တိုက်ရိုက် ဆက်ပေး:</p>
+<table>
+<thead>
+<tr>
+<th>မက်သဒ်</th>
+<th>တန်ဖိုး အဆင့်</th>
+<th>ဘာလုပ်လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stream_ticks()</code></td>
+<td>✅ <strong>မြင့်</strong></td>
+<td>protobuf Timestamp ကို datetime ပြောင်း + SymbolTick dataclass (အကွက် ၈ ခု) ဖန်တီး</td>
+</tr>
+<tr>
+<td><code>stream_trade_updates()</code></td>
+<td>⚪ <strong>မရှိ</strong></td>
+<td>တိုက်ရိုက် ဆက်ပေး: <code>async for data in account.on_trade(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_position_profits()</code></td>
+<td>⚪ <strong>မရှိ</strong></td>
+<td>တိုက်ရိုက် ဆက်ပေး: <code>async for data in account.on_position_profit(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_opened_tickets()</code></td>
+<td>⚪ <strong>မရှိ</strong></td>
+<td>တိုက်ရိုက် ဆက်ပေး: <code>async for data in account.on_positions_and_pending_orders_tickets(): yield data</code></td>
+</tr>
+<tr>
+<td><code>stream_transactions()</code></td>
+<td>⚪ <strong>မရှိ</strong></td>
+<td>တိုက်ရိုက် ဆက်ပေး: <code>async for data in account.on_trade_transaction(): yield data</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ဒီ မက်သဒ် တွေ ဘာလို့ တန်ဖိုး ရှိ (သို့မဟုတ် မရှိ) လဲ:</strong></p>
+<p>MT5Account က protobuf stream လုပ်တယ်:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># အနိမ့်အဆင့် stream:</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_symbol_tick</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># OnSymbolTickData၊ protobuf Timestamp ပါ</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_trade</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># OnTradeData protobuf (သုံးလို့ ရပြီးသား)</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="k">async</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">account</span><span class="o">.</span><span class="n">on_position_profit</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>  <span class="c1"># OnPositionProfitData protobuf (သုံးလို့ ရပြီးသား)</span>
+</code></pre></div></p>
+<p>MT5Service လုပ်ဆောင်ချက်:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1"># stream_ticks() ပဲ လုပ်ဆောင်ချက် ရှိ:</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>    <span class="c1"># ✅ ပြောင်း: data.symbol_tick.time.ToDatetime() + SymbolTick dataclass</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="c1"># ကျန်တဲ့ မက်သဒ် ၄ ခု - လုပ်ဆောင်ချက် မရှိ:</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="k">async</span> <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_trade_updates</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>    <span class="c1"># ⚪ ပဲ ပို့: Account က OnTradeData protobuf အတူတူ</span>
+</code></pre></div></p>
+<p><strong>အဓိက အချက်:</strong></p>
+<ol>
+<li>
+<p><strong>တန်ဖိုး ထည့်တာ မက်သဒ် ၁ ခု ပဲ</strong> (stream_ticks):</p>
+</li>
+<li>
+<p>datetime အလိုအလျောက် ပြောင်းတာ က <code>.ToDatetime()</code> ကို လက်နဲ့ ခေါ်စရာ မလို</p>
+</li>
+<li>အကွက် ၈ ခု ပါတဲ့ SymbolTick dataclass က protobuf ဖတ်တာ ထက် ရှင်း</li>
+<li>
+<p>လုပ်ဆောင်ချက် တကယ် တိုးတက်တယ်</p>
+</li>
+<li>
+<p><strong>မက်သဒ် ၄ ခု က တန်ဖိုး မထည့်</strong> (တိုက်ရိုက် ဆက်ပေး):</p>
+</li>
+<li>
+<p><code>async for data in account.method(): yield data</code> ပဲ</p>
+</li>
+<li>ပြောင်းလဲမှု မရှိ၊ လုပ်ဆောင်ချက် မရှိ၊ ထုတ်တာ မရှိ</li>
+<li>Account အလွှာ နဲ့ protobuf အတူတူ</li>
+<li>
+<p>အလွှာ တညီတညွတ် အတွက် ပဲ ရှိတယ် (MT5Sugar လို)</p>
+</li>
+<li>
+<p><strong>မက်သဒ် အားလုံး မှာ အလိုအလျောက် ပြန်ချိတ် ရှိ</strong>:</p>
+</li>
+<li>
+<p>ဒါပေမဲ့ Account အလွှာ မှာ လည်း <code>execute_stream_with_reconnect()</code> နဲ့ ရှိတယ်</p>
+</li>
+</ol>
+<p><strong>မြန်နှုန်း အကြံ:</strong></p>
+<ul>
+<li>မကြာခဏ စောင့်ကြည့်ဖို့ <code>stream_opened_tickets()</code> သုံး (အလွန် ထိရောက် - bandwidth နည်း)</li>
+<li>အမြတ် stream အတွက် <code>ignore_empty=True</code> သုံး (bandwidth လျှော့)</li>
+<li><code>interval_ms</code> သင့်သလို သတ် (နောက်ကျမှု နဲ့ မြန်နှုန်း ချိန်ဆ)</li>
+<li>သေသေချာချာ ပိတ်ဖို့ <code>cancellation_event</code> အမြဲ ပေး</li>
+</ul>
+<p><strong>ပယ်ဖျက် ပုံစံ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">cancel_event</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="k">async</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">service</span><span class="o">.</span><span class="n">stream_ticks</span><span class="p">(</span><span class="n">symbols</span><span class="p">,</span> <span class="n">cancel_event</span><span class="p">):</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>    <span class="k">if</span> <span class="n">should_stop</span><span class="p">:</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>        <span class="n">cancel_event</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>အနှစ်ချုပ်:</strong></p>
+<ul>
+<li>✅ <strong>တိုက်ရိုက် သုံးသူ အတွက်</strong>: <code>stream_ticks()</code> ပဲ တန်ဖိုး ထည့်တယ် - ကျန် ၄ ခု က Account တိုက်ရိုက် ခေါ်လို့ရ</li>
+<li>⚪ <strong>ကျန် မက်သဒ် ၄ ခု</strong>: လုပ်ဆောင်ချက် မရှိ - ဒါ တွေ အတွက် Account အလွှာ တိုက်ရိုက် ခေါ်ဖို့ စဉ်းစား</li>
+<li>✅ <strong>Sugar သုံးသူ အတွက်</strong>: မက်သဒ် အားလုံး က အလွှာ ရည်ရွယ်ချက် ကို ကောင်းကောင်း ဖြည့်တယ်</li>
+<li>✅ <strong>MT5Account နဲ့ ယှဉ်</strong>: datetime ပြောင်းတာ ကြောင့် stream_ticks() မှာ ပဲ သိသာ တိုးတက်တယ်</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  အပေါ်သို့ ပြန်သွားရန်
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="အောက်ခြေ" >
+        
+          
+          <a href="../5.%20Trading_Operations/" class="md-footer__link md-footer__link--prev" aria-label="နောက်သို့: MT5Service - အရောင်းအဝယ် လုပ်ဆောင်ချက် မက်သဒ် (အလယ်အဆင့် API)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                နောက်သို့
+              </span>
+              <div class="md-ellipsis">
+                MT5Service - အရောင်းအဝယ် လုပ်ဆောင်ချက် မက်သဒ် (အလယ်အဆင့် API)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-footer__link md-footer__link--next" aria-label="ရှေ့သို့: MT5Sugar">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                ရှေ့သို့
+              </span>
+              <div class="md-ellipsis">
+                MT5Sugar
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u1000\u101c\u1005\u103a\u1018\u102f\u1010\u103a\u101e\u102d\u102f\u1037 \u1000\u1030\u1038\u101a\u1030\u1015\u103c\u102e\u1038\u1015\u102b\u1015\u103c\u102e", "clipboard.copy": "\u1000\u101c\u1005\u103a\u1018\u102f\u1010\u103a\u101e\u102d\u102f\u1037 \u1000\u1030\u1038\u101a\u1030\u101b\u1014\u103a", "search.result.more.one": "\u1024\u1005\u102c\u1019\u103b\u1000\u103a\u1014\u103e\u102c\u1010\u103d\u1004\u103a \u1014\u1031\u102c\u1000\u103a\u1011\u1015\u103a \u1041 \u1001\u102f", "search.result.more.other": "\u1024\u1005\u102c\u1019\u103b\u1000\u103a\u1014\u103e\u102c\u1010\u103d\u1004\u103a \u1014\u1031\u102c\u1000\u103a\u1011\u1015\u103a # \u1001\u102f", "search.result.none": "\u1010\u1030\u100a\u102e\u101e\u1031\u102c \u1005\u102c\u101b\u103d\u1000\u103a\u1005\u102c\u1010\u1019\u103a\u1038\u1019\u103b\u102c\u1038 \u1019\u101b\u103e\u102d\u1015\u102b", "search.result.one": "\u1005\u102c\u101b\u103d\u1000\u103a\u1005\u102c\u1010\u1019\u103a\u1038 \u1041 \u1001\u102f \u1010\u1030\u100a\u102e\u101e\u100a\u103a", "search.result.other": "\u1005\u102c\u101b\u103d\u1000\u103a\u1005\u102c\u1010\u1019\u103a\u1038 # \u1001\u102f \u1010\u1030\u100a\u102e\u101e\u100a\u103a", "search.result.placeholder": "\u101b\u103e\u102c\u1016\u103d\u1031\u101b\u1014\u103a \u1005\u102c\u101b\u102d\u102f\u1000\u103a\u1015\u102b", "search.result.term.missing": "\u1015\u103b\u1031\u102c\u1000\u103a\u1006\u102f\u1036\u1038\u1014\u1031\u101e\u100a\u103a", "select.version": "\u1017\u102c\u1038\u101b\u103e\u1004\u103a\u1038 \u101b\u103d\u1031\u1038\u1001\u103b\u101a\u103a\u101b\u1014\u103a"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3708 @@
+
+<!doctype html>
+<html lang="vi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/vi/All_Guides/RETURN_CODES_REFERENCE/">
+      
+      
+        <link rel="prev" href="../GRPC_STREAM_MANAGEMENT/">
+      
+      
+        <link rel="next" href="../ENUMS_USAGE_REFERENCE/">
+      
+      
+        
+          <link rel="alternate" href="../../../All_Guides/RETURN_CODES_REFERENCE/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/All_Guides/RETURN_CODES_REFERENCE/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/All_Guides/RETURN_CODES_REFERENCE/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/All_Guides/RETURN_CODES_REFERENCE/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/All_Guides/RETURN_CODES_REFERENCE/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/All_Guides/RETURN_CODES_REFERENCE/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/All_Guides/RETURN_CODES_REFERENCE/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="nl">
+        
+          <link rel="alternate" href="./" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/All_Guides/RETURN_CODES_REFERENCE/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/All_Guides/RETURN_CODES_REFERENCE/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/All_Guides/RETURN_CODES_REFERENCE/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/All_Guides/RETURN_CODES_REFERENCE/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/All_Guides/RETURN_CODES_REFERENCE/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/All_Guides/RETURN_CODES_REFERENCE/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/All_Guides/RETURN_CODES_REFERENCE/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/All_Guides/RETURN_CODES_REFERENCE/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/All_Guides/RETURN_CODES_REFERENCE/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/All_Guides/RETURN_CODES_REFERENCE/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/All_Guides/RETURN_CODES_REFERENCE/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/All_Guides/RETURN_CODES_REFERENCE/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/All_Guides/RETURN_CODES_REFERENCE/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Mã trả về - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tai-lieu-tham-khao-ma-tra-ve-mt5-retcodes-python" class="md-skip">
+          Bỏ qua
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Đầu trang">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Mã trả về
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="Chọn ngôn ngữ">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">VN</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../All_Guides/RETURN_CODES_REFERENCE/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/All_Guides/RETURN_CODES_REFERENCE/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/All_Guides/RETURN_CODES_REFERENCE/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/All_Guides/RETURN_CODES_REFERENCE/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/All_Guides/RETURN_CODES_REFERENCE/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/All_Guides/RETURN_CODES_REFERENCE/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/All_Guides/RETURN_CODES_REFERENCE/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="vi"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/All_Guides/RETURN_CODES_REFERENCE/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/All_Guides/RETURN_CODES_REFERENCE/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/All_Guides/RETURN_CODES_REFERENCE/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/All_Guides/RETURN_CODES_REFERENCE/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/All_Guides/RETURN_CODES_REFERENCE/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/All_Guides/RETURN_CODES_REFERENCE/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/All_Guides/RETURN_CODES_REFERENCE/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/All_Guides/RETURN_CODES_REFERENCE/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/All_Guides/RETURN_CODES_REFERENCE/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/All_Guides/RETURN_CODES_REFERENCE/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/All_Guides/RETURN_CODES_REFERENCE/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/All_Guides/RETURN_CODES_REFERENCE/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/All_Guides/RETURN_CODES_REFERENCE/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/All_Guides/RETURN_CODES_REFERENCE/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/All_Guides/RETURN_CODES_REFERENCE/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/All_Guides/RETURN_CODES_REFERENCE/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/All_Guides/RETURN_CODES_REFERENCE/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/All_Guides/RETURN_CODES_REFERENCE/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Tìm kiếm" placeholder="Tìm kiếm" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Tìm kiếm">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Xoá" aria-label="Xoá" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="Xem mã nguồn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Thanh điều hướng" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="Xem mã nguồn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trang chủ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hướng dẫn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hướng dẫn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bắt đầu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dự án đầu tiên của bạn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sơ đồ dự án
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bảng thuật ngữ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 cho người mới bắt đầu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC Streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mã trả về
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mã trả về
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#retcode-la-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ RetCode là gì?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛡️ RetCode là gì?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-nhanh-xu-ly-retcode-ung-cach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ nhanh: xử lý RetCode đúng cách
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nguon-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nguồn RetCode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retcode-uoc-dung-o-au-trong-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📥 RetCode được dùng ở đâu trong API?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📥 RetCode được dùng ở đâu trong API?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ordersend-mo-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. OrderSend (mở order)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ordermodify-ieu-chinh-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OrderModify (điều chỉnh SL/TP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-positionclose-ong-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. PositionClose (đóng position)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-sao-chi-method-giao-dich-moi-tra-ve-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👁️ Vì sao chỉ method giao dịch mới trả về RetCode?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#danh-sach-retcode-ay-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Danh sách RetCode đầy đủ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Danh sách RetCode đầy đủ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ma-thanh-cong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mã thành công
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ma-requote-nen-thu-lai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mã requote (nên thử lại)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cac-error-do-request-khong-hop-le" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Các error do request không hợp lệ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#han-che-giao-dich" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚫 Hạn chế giao dịch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resource-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💰 Resource Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#van-e-ky-thuat-co-the-thu-lai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔄 Vấn đề kỹ thuật (có thể thử lại)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ma-tu-choi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Mã từ chối
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bo-error-handler-tap-trung-packagemetarpcmt5helperserrorspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bộ error handler tập trung (package/MetaRpcMT5/helpers/errors.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bộ error handler tập trung (package/MetaRpcMT5/helpers/errors.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ben-trong-co-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bên trong có gì
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-sao-nen-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vì sao nên dùng?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-can-chu-ong-kiem-tra-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào cần chủ động kiểm tra RetCode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cac-ham-helper-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các hàm helper Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Các hàm helper Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_success" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_success()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_requote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_requote()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_retryable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_retryable()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_retcode_message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_retcode_message()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_retcode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-su-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ sử dụng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ sử dụng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-1-at-order-co-ban-va-kiem-tra-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 1: Đặt order cơ bản và kiểm tra RetCode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-2-xu-ly-loi-thuong-gap-cau-lenh-ifelif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 2: Xử lý lỗi thường gặp (câu lệnh if/elif)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-3-logic-thu-lai-khi-gap-loi-tam-thoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 3: Logic thử lại khi gặp lỗi tạm thời
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-4-dung-check_retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 4: Dùng check_retcode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-5-ieu-chinh-sltp-va-kiem-tra-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 5: Điều chỉnh SL/TP và kiểm tra kết quả
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành tốt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành tốt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nen-lam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NÊN LÀM:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khong-nen-lam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ KHÔNG NÊN LÀM:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-bang-tra-cuu-nhanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ℹ️ Bảng tra cứu nhanh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tra-cuu-constant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tra cứu constant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khong-xac-inh-uoc-ket-qua-giao-dich-loi-truyen-tai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Không xác định được kết quả giao dịch (lỗi truyền tải)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tham khảo ENUM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf Inspector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode Sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hệ sinh thái SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tham khảo API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tham khảo API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiến lược
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chiến lược
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tổng quan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#retcode-la-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ RetCode là gì?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛡️ RetCode là gì?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-nhanh-xu-ly-retcode-ung-cach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ nhanh: xử lý RetCode đúng cách
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nguon-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nguồn RetCode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retcode-uoc-dung-o-au-trong-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📥 RetCode được dùng ở đâu trong API?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📥 RetCode được dùng ở đâu trong API?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ordersend-mo-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. OrderSend (mở order)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ordermodify-ieu-chinh-sltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OrderModify (điều chỉnh SL/TP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-positionclose-ong-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. PositionClose (đóng position)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-sao-chi-method-giao-dich-moi-tra-ve-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👁️ Vì sao chỉ method giao dịch mới trả về RetCode?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#danh-sach-retcode-ay-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Danh sách RetCode đầy đủ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Danh sách RetCode đầy đủ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ma-thanh-cong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mã thành công
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ma-requote-nen-thu-lai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mã requote (nên thử lại)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cac-error-do-request-khong-hop-le" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Các error do request không hợp lệ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#han-che-giao-dich" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚫 Hạn chế giao dịch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resource-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💰 Resource Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#van-e-ky-thuat-co-the-thu-lai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔄 Vấn đề kỹ thuật (có thể thử lại)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ma-tu-choi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Mã từ chối
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bo-error-handler-tap-trung-packagemetarpcmt5helperserrorspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bộ error handler tập trung (package/MetaRpcMT5/helpers/errors.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bộ error handler tập trung (package/MetaRpcMT5/helpers/errors.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ben-trong-co-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bên trong có gì
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-sao-nen-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vì sao nên dùng?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-can-chu-ong-kiem-tra-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào cần chủ động kiểm tra RetCode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cac-ham-helper-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Các hàm helper Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Các hàm helper Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_success" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_success()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_requote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_requote()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_retcode_retryable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_retcode_retryable()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_retcode_message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_retcode_message()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_retcode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-su-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ sử dụng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ sử dụng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-1-at-order-co-ban-va-kiem-tra-retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 1: Đặt order cơ bản và kiểm tra RetCode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-2-xu-ly-loi-thuong-gap-cau-lenh-ifelif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 2: Xử lý lỗi thường gặp (câu lệnh if/elif)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-3-logic-thu-lai-khi-gap-loi-tam-thoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 3: Logic thử lại khi gặp lỗi tạm thời
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-4-dung-check_retcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 4: Dùng check_retcode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vi-du-5-ieu-chinh-sltp-va-kiem-tra-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ 5: Điều chỉnh SL/TP và kiểm tra kết quả
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành tốt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành tốt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nen-lam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NÊN LÀM:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khong-nen-lam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ KHÔNG NÊN LÀM:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-bang-tra-cuu-nhanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ℹ️ Bảng tra cứu nhanh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tra-cuu-constant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tra cứu constant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khong-xac-inh-uoc-ket-qua-giao-dich-loi-truyen-tai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Không xác định được kết quả giao dịch (lỗi truyền tải)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tai-lieu-tham-khao-ma-tra-ve-mt5-retcodes-python">Tài liệu tham khảo mã trả về MT5 (RetCodes) - Python<a class="headerlink" href="#tai-lieu-tham-khao-ma-tra-ve-mt5-retcodes-python" title="Permanent link">¶</a></h1>
+<h2 id="retcode-la-gi">🛡️ RetCode là gì?<a class="headerlink" href="#retcode-la-gi" title="Permanent link">¶</a></h2>
+<p><strong>RetCode</strong> (Return Code) là mã trạng thái mà MT5 terminal trả về sau khi thực hiện thao tác giao dịch. Mã này cho biết thao tác thành công hay nguyên nhân thất bại.</p>
+<p>RetCode <strong>chỉ xuất hiện trong các phương thức giao dịch</strong>, vì chỉ các thao tác này mới được gửi qua broker và có thể bị từ chối vì nhiều lý do (không đủ margin, giá không hợp lệ, thị trường đóng cửa, v.v.).</p>
+<h3 id="vi-du-nhanh-xu-ly-retcode-ung-cach">Ví dụ nhanh: xử lý RetCode đúng cách<a class="headerlink" href="#vi-du-nhanh-xu-ly-retcode-ung-cach" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span> <span class="n">get_retcode_message</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Gửi order</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># ✅ LUÔN kiểm tra rõ ràng returned_code</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Giao dịch thành công! Lệnh #</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ Giao dịch thất bại: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="c1"># Ví dụ: "Không đủ tiền" (10019) hoặc "Thị trường đóng cửa" (10018)</span>
+</code></pre></div>
+<p><strong>Điểm cần nhớ:</strong> Không có exception nghĩa là API đã hoạt động, nhưng hãy <strong>kiểm tra RetCode</strong> để biết <strong>giao dịch có thành công hay không</strong>.</p>
+<hr />
+<h2 id="nguon-retcode">Nguồn RetCode<a class="headerlink" href="#nguon-retcode" title="Permanent link">¶</a></h2>
+<p>RetCode là <strong>các mã MQL5 tiêu chuẩn</strong> được định nghĩa trong tài liệu chính thức của MetaQuotes:</p>
+<p><strong>Tài liệu MQL5</strong>: <a href="https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes">Trade Result Codes (ENUM_TRADE_RETCODE)</a></p>
+<p>Các mã này:</p>
+<ul>
+<li><strong>Thống nhất giữa các ngôn ngữ</strong> (C#, Python, Java, Node.js, Go, PHP)</li>
+<li><strong>Thống nhất với MT5 terminal</strong> - được trả về trực tiếp từ trade server</li>
+<li><strong>Được định nghĩa trong protobuf</strong> - trả về dưới dạng field <code>uint32</code> <code>returned_code</code> trong cấu trúc kết quả giao dịch</li>
+<li><strong>Có sẵn dưới dạng hằng số Python</strong> - được định nghĩa trong <code>package/MetaRpcMT5/helpers/errors.py</code></li>
+</ul>
+<hr />
+<h2 id="retcode-uoc-dung-o-au-trong-api">📥 RetCode được dùng ở đâu trong API?<a class="headerlink" href="#retcode-uoc-dung-o-au-trong-api" title="Permanent link">¶</a></h2>
+<p>RetCode được trả về trong <strong>mọi thao tác giao dịch</strong> làm thay đổi position hoặc order:</p>
+<h3 id="1-ordersend-mo-order">1. OrderSend (mở order)<a class="headerlink" href="#1-ordersend-mo-order" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">ApiError</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">get_retcode_message</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">is_retcode_success</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># Dùng Sugar API</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[OK] Đã mở lệnh: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="c1"># Kiểm tra lỗi giao dịch bằng RetCode</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">retcode</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RetCode: </span><span class="si">{</span><span class="n">retcode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mô tả: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_description</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="c1"># Dùng Service API (cấp trung)</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[OK] Đã mở lệnh! Mã lệnh: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] Gửi lệnh thất bại: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="2-ordermodify-ieu-chinh-sltp">2. OrderModify (điều chỉnh SL/TP)<a class="headerlink" href="#2-ordermodify-ieu-chinh-sltp" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span> <span class="n">is_retcode_success</span><span class="p">,</span> <span class="n">get_retcode_message</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Dùng Sugar API</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">modify_position_sltp</span><span class="p">(</span><span class="n">ticket</span><span class="p">,</span> <span class="n">sl</span><span class="o">=</span><span class="mf">1.0850</span><span class="p">,</span> <span class="n">tp</span><span class="o">=</span><span class="mf">1.0950</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] Đã sửa SL/TP thành công"</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] Sửa đổi thất bại: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_description</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Dùng Service API</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">modify_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">if</span> <span class="n">is_retcode_success</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] Đã sửa SL/TP thành công"</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] Sửa đổi thất bại: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="3-positionclose-ong-position">3. PositionClose (đóng position)<a class="headerlink" href="#3-positionclose-ong-position" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ApiError</span><span class="p">,</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span> <span class="n">TRADE_RETCODE_POSITION_CLOSED</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Dùng Sugar API</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">close_position</span><span class="p">(</span><span class="n">ticket</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] Đã đóng vị thế"</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_POSITION_CLOSED</span><span class="p">:</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] Vị thế đã được đóng"</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] Đóng vị thế thất bại: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="c1"># Dùng Service API</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">close_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] Đã đóng vị thế"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="vi-sao-chi-method-giao-dich-moi-tra-ve-retcode">👁️ Vì sao chỉ method giao dịch mới trả về RetCode?<a class="headerlink" href="#vi-sao-chi-method-giao-dich-moi-tra-ve-retcode" title="Permanent link">¶</a></h2>
+<p><strong>Method truy vấn thông tin</strong> (lấy giá, symbol, balance) <strong>KHÔNG trả về RetCode</strong> vì:</p>
+<ul>
+<li>Chúng không gửi yêu cầu qua broker</li>
+<li>Chúng không thể bị "từ chối" - hoặc dữ liệu tồn tại, hoặc xảy ra lỗi gRPC</li>
+<li>Chúng làm việc với dữ liệu cục bộ của terminal</li>
+</ul>
+<p><strong>Method giao dịch</strong> trả về RetCode vì:</p>
+<ul>
+<li>Request được gửi đến broker qua trading server</li>
+<li>Broker kiểm tra margin, quy tắc của symbol, giờ giao dịch và các giới hạn</li>
+<li>Broker có thể từ chối request vì nhiều lý do</li>
+<li>Mỗi lý do có một code riêng</li>
+</ul>
+<hr />
+<h2 id="danh-sach-retcode-ay-u">Danh sách RetCode đầy đủ<a class="headerlink" href="#danh-sach-retcode-ay-u" title="Permanent link">¶</a></h2>
+<h3 id="ma-thanh-cong">Mã thành công<a class="headerlink" href="#ma-thanh-cong" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Python constant</th>
+<th>Mô tả</th>
+<th>Khi nào được trả về</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10009</strong></td>
+<td><code>TRADE_RETCODE_DONE</code></td>
+<td><strong>request hoàn tất thành công</strong></td>
+<td>Market order được mở/đóng</td>
+</tr>
+<tr>
+<td><strong>10010</strong></td>
+<td><code>TRADE_RETCODE_DONE_PARTIAL</code></td>
+<td><strong>Khớp lệnh một phần</strong></td>
+<td>Chỉ một phần khối lượng được khớp</td>
+</tr>
+<tr>
+<td><strong>10008</strong></td>
+<td><code>TRADE_RETCODE_PLACED</code></td>
+<td><strong>Đã đặt pending order</strong></td>
+<td>Limit/Stop order đã được đặt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ma-requote-nen-thu-lai">Mã requote (nên thử lại)<a class="headerlink" href="#ma-requote-nen-thu-lai" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Python constant</th>
+<th>Mô tả</th>
+<th>Hành động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10004</strong></td>
+<td><code>TRADE_RETCODE_REQUOTE</code></td>
+<td><strong>Requote</strong></td>
+<td>Giá thay đổi; thử gửi lại request</td>
+</tr>
+<tr>
+<td><strong>10020</strong></td>
+<td><code>TRADE_RETCODE_PRICE_CHANGED</code></td>
+<td><strong>Giá đã thay đổi</strong></td>
+<td>Tương tự requote; hãy thử lại</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hàm helper:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_retcode_requote</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="c1"># Thử lại với giá mới</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+<h3 id="cac-error-do-request-khong-hop-le">⚠️ Các error do request không hợp lệ<a class="headerlink" href="#cac-error-do-request-khong-hop-le" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Python constant</th>
+<th>Mô tả</th>
+<th>Nguyên nhân thường gặp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10013</strong></td>
+<td><code>TRADE_RETCODE_INVALID_REQUEST</code></td>
+<td><strong>Request không hợp lệ</strong></td>
+<td>Tham số không chính xác</td>
+</tr>
+<tr>
+<td><strong>10014</strong></td>
+<td><code>TRADE_RETCODE_INVALID_VOLUME</code></td>
+<td><strong>Volume không hợp lệ</strong></td>
+<td>Volume nhỏ hơn mức tối thiểu hoặc lớn hơn mức tối đa</td>
+</tr>
+<tr>
+<td><strong>10015</strong></td>
+<td><code>TRADE_RETCODE_INVALID_PRICE</code></td>
+<td><strong>Price không hợp lệ</strong></td>
+<td>Price không đáp ứng quy tắc của symbol</td>
+</tr>
+<tr>
+<td><strong>10016</strong></td>
+<td><code>TRADE_RETCODE_INVALID_STOPS</code></td>
+<td><strong>Stops không hợp lệ</strong></td>
+<td>SL/TP quá gần giá (kiểm tra StopLevel)</td>
+</tr>
+<tr>
+<td><strong>10022</strong></td>
+<td><code>TRADE_RETCODE_INVALID_EXPIRATION</code></td>
+<td><strong>Thời điểm hết hạn không hợp lệ</strong></td>
+<td>Thời điểm hết hạn không chính xác</td>
+</tr>
+<tr>
+<td><strong>10030</strong></td>
+<td><code>TRADE_RETCODE_INVALID_FILL</code></td>
+<td><strong>Kiểu khớp order không hợp lệ</strong></td>
+<td>Không cho phép kiểu khớp này</td>
+</tr>
+<tr>
+<td><strong>10035</strong></td>
+<td><code>TRADE_RETCODE_INVALID_ORDER</code></td>
+<td><strong>Loại order không hợp lệ</strong></td>
+<td>Symbol này không cho phép loại order đó</td>
+</tr>
+<tr>
+<td><strong>10038</strong></td>
+<td><code>TRADE_RETCODE_INVALID_CLOSE_VOLUME</code></td>
+<td><strong>Volume đóng không hợp lệ</strong></td>
+<td>Volume đóng vượt quá volume của position</td>
+</tr>
+</tbody>
+</table>
+<h3 id="han-che-giao-dich">🚫 Hạn chế giao dịch<a class="headerlink" href="#han-che-giao-dich" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Python constant</th>
+<th>Mô tả</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10017</strong></td>
+<td><code>TRADE_RETCODE_TRADE_DISABLED</code></td>
+<td><strong>Đã tắt giao dịch</strong></td>
+<td>Không được phép giao dịch với symbol này</td>
+</tr>
+<tr>
+<td><strong>10018</strong></td>
+<td><code>TRADE_RETCODE_MARKET_CLOSED</code></td>
+<td><strong>Thị trường đóng cửa</strong></td>
+<td>Ngoài giờ giao dịch</td>
+</tr>
+<tr>
+<td><strong>10026</strong></td>
+<td><code>TRADE_RETCODE_SERVER_DISABLES_AT</code></td>
+<td><strong>Server đã tắt autotrading</strong></td>
+<td>Server đã vô hiệu hóa giao dịch tự động</td>
+</tr>
+<tr>
+<td><strong>10027</strong></td>
+<td><code>TRADE_RETCODE_CLIENT_DISABLES_AT</code></td>
+<td><strong>Terminal đã tắt autotrading</strong></td>
+<td>Terminal đã vô hiệu hóa giao dịch tự động</td>
+</tr>
+<tr>
+<td><strong>10032</strong></td>
+<td><code>TRADE_RETCODE_ONLY_REAL</code></td>
+<td><strong>Chỉ tài khoản live</strong></td>
+<td>Thao tác này không khả dụng trên tài khoản demo</td>
+</tr>
+<tr>
+<td><strong>10042</strong></td>
+<td><code>TRADE_RETCODE_LONG_ONLY</code></td>
+<td><strong>Chỉ cho phép position Long</strong></td>
+<td>Không cho phép position Short</td>
+</tr>
+<tr>
+<td><strong>10043</strong></td>
+<td><code>TRADE_RETCODE_SHORT_ONLY</code></td>
+<td><strong>Chỉ cho phép position Short</strong></td>
+<td>Không cho phép position Long</td>
+</tr>
+<tr>
+<td><strong>10044</strong></td>
+<td><code>TRADE_RETCODE_CLOSE_ONLY</code></td>
+<td><strong>Chỉ cho phép đóng position</strong></td>
+<td>Không cho phép mở position mới</td>
+</tr>
+<tr>
+<td><strong>10045</strong></td>
+<td><code>TRADE_RETCODE_FIFO_CLOSE</code></td>
+<td><strong>Chỉ đóng position theo quy tắc FIFO</strong></td>
+<td>Bắt buộc tuân thủ quy tắc FIFO</td>
+</tr>
+<tr>
+<td><strong>10046</strong></td>
+<td><code>TRADE_RETCODE_HEDGE_PROHIBITED</code></td>
+<td><strong>Không cho phép position ngược chiều</strong></td>
+<td>Đã tắt hedging</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resource-limits">💰 Resource Limits<a class="headerlink" href="#resource-limits" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Python constant</th>
+<th>Mô tả</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10019</strong></td>
+<td><code>TRADE_RETCODE_NO_MONEY</code></td>
+<td><strong>Không đủ tiền</strong></td>
+<td>Kiểm tra free margin</td>
+</tr>
+<tr>
+<td><strong>10033</strong></td>
+<td><code>TRADE_RETCODE_LIMIT_ORDERS</code></td>
+<td><strong>Đạt giới hạn pending order</strong></td>
+<td>Đóng bớt pending order</td>
+</tr>
+<tr>
+<td><strong>10034</strong></td>
+<td><code>TRADE_RETCODE_LIMIT_VOLUME</code></td>
+<td><strong>Đạt giới hạn volume</strong></td>
+<td>Giảm volume của position</td>
+</tr>
+<tr>
+<td><strong>10040</strong></td>
+<td><code>TRADE_RETCODE_LIMIT_POSITIONS</code></td>
+<td><strong>Đạt giới hạn position</strong></td>
+<td>Đóng bớt position</td>
+</tr>
+</tbody>
+</table>
+<h3 id="van-e-ky-thuat-co-the-thu-lai">🔄 Vấn đề kỹ thuật (có thể thử lại)<a class="headerlink" href="#van-e-ky-thuat-co-the-thu-lai" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Python constant</th>
+<th>Mô tả</th>
+<th>Có thể retry không</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10011</strong></td>
+<td><code>TRADE_RETCODE_ERROR</code></td>
+<td><strong>error trong quá trình xử lý</strong></td>
+<td>Không</td>
+</tr>
+<tr>
+<td><strong>10012</strong></td>
+<td><code>TRADE_RETCODE_TIMEOUT</code></td>
+<td><strong>request hết thời gian chờ</strong></td>
+<td>Có</td>
+</tr>
+<tr>
+<td><strong>10021</strong></td>
+<td><code>TRADE_RETCODE_NO_QUOTES</code></td>
+<td><strong>Không có báo giá</strong></td>
+<td>Có</td>
+</tr>
+<tr>
+<td><strong>10024</strong></td>
+<td><code>TRADE_RETCODE_TOO_MANY_REQUESTS</code></td>
+<td><strong>Vượt giới hạn tần suất request</strong></td>
+<td>Có (sau khi chờ một lúc)</td>
+</tr>
+<tr>
+<td><strong>10028</strong></td>
+<td><code>TRADE_RETCODE_LOCKED</code></td>
+<td><strong>Request đang bị khóa để xử lý</strong></td>
+<td>Có</td>
+</tr>
+<tr>
+<td><strong>10029</strong></td>
+<td><code>TRADE_RETCODE_FROZEN</code></td>
+<td><strong>Order hoặc position đang bị đóng băng</strong></td>
+<td>Có</td>
+</tr>
+<tr>
+<td><strong>10031</strong></td>
+<td><code>TRADE_RETCODE_NO_CONNECTION</code></td>
+<td><strong>Không có kết nối</strong></td>
+<td>Có</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hàm helper:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_retcode_retryable</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">if</span> <span class="n">is_retcode_retryable</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="c1"># Có thể thử lại với thời gian chờ tăng dần theo cấp số nhân</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="c1"># Đang thử lại thao tác...</span>
+</code></pre></div></p>
+<h3 id="state-management">State Management<a class="headerlink" href="#state-management" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Python constant</th>
+<th>Mô tả</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10023</strong></td>
+<td><code>TRADE_RETCODE_ORDER_CHANGED</code></td>
+<td><strong>State của order đã thay đổi</strong></td>
+<td>Order đã được sửa đổi hoặc đóng</td>
+</tr>
+<tr>
+<td><strong>10025</strong></td>
+<td><code>TRADE_RETCODE_NO_CHANGES</code></td>
+<td><strong>Không có thay đổi</strong></td>
+<td>Các tham số mới trùng với tham số hiện tại</td>
+</tr>
+<tr>
+<td><strong>10036</strong></td>
+<td><code>TRADE_RETCODE_POSITION_CLOSED</code></td>
+<td><strong>Position đã đóng</strong></td>
+<td>Position không còn tồn tại</td>
+</tr>
+<tr>
+<td><strong>10039</strong></td>
+<td><code>TRADE_RETCODE_CLOSE_ORDER_EXIST</code></td>
+<td><strong>Đã tồn tại order đóng</strong></td>
+<td>Không thể đóng volume lớn hơn volume của position</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ma-tu-choi">❌ Mã từ chối<a class="headerlink" href="#ma-tu-choi" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Python constant</th>
+<th>Mô tả</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10006</strong></td>
+<td><code>TRADE_RETCODE_REJECT</code></td>
+<td><strong>Request bị từ chối</strong></td>
+<td>Broker đã từ chối request</td>
+</tr>
+<tr>
+<td><strong>10007</strong></td>
+<td><code>TRADE_RETCODE_CANCEL</code></td>
+<td><strong>Request đã bị hủy</strong></td>
+<td>Trader đã hủy request</td>
+</tr>
+<tr>
+<td><strong>10041</strong></td>
+<td><code>TRADE_RETCODE_REJECT_CANCEL</code></td>
+<td><strong>Kích hoạt pending order bị từ chối</strong></td>
+<td>Order bị từ chối và hủy khi kích hoạt</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="bo-error-handler-tap-trung-packagemetarpcmt5helperserrorspy">Bộ error handler tập trung (<code>package/MetaRpcMT5/helpers/errors.py</code>)<a class="headerlink" href="#bo-error-handler-tap-trung-packagemetarpcmt5helperserrorspy" title="Permanent link">¶</a></h2>
+<p><strong>PyMT5 cung cấp module error-handling tập trung</strong> giúp xử lý RetCode đơn giản hơn.</p>
+<p>Thay vì tự kiểm tra return code và viết thông báo lỗi, bạn có thể dùng các helper function có sẵn trong <code>package/MetaRpcMT5/helpers/errors.py</code>:</p>
+<h3 id="ben-trong-co-gi">Bên trong có gì<a class="headerlink" href="#ben-trong-co-gi" title="Permanent link">¶</a></h3>
+<p>Module này gồm:</p>
+<ul>
+<li>
+<p><strong>Toàn bộ constant RetCode</strong> (ví dụ: <code>TRADE_RETCODE_DONE</code>, <code>TRADE_RETCODE_NO_MONEY</code>)</p>
+</li>
+<li>
+<p><strong>Helper function</strong> để kiểm tra return code (<code>is_retcode_success</code>, <code>is_retcode_requote</code>, v.v.)</p>
+</li>
+<li>
+<p><strong>Thông báo lỗi dễ hiểu</strong> cho mọi RetCode</p>
+</li>
+<li>
+<p><strong>Logic error-handling dựng sẵn</strong> cho các tình huống thường gặp</p>
+</li>
+</ul>
+<h3 id="vi-sao-nen-dung">Vì sao nên dùng?<a class="headerlink" href="#vi-sao-nen-dung" title="Permanent link">¶</a></h3>
+<p>✅ <strong>Không dùng magic number</strong> - Dùng constant có tên thay cho <code>10009</code>, <code>10019</code></p>
+<p>✅ <strong>Mô tả lỗi tự động</strong> - Nhận thông báo dễ hiểu cho mọi RetCode</p>
+<p>✅ <strong>Phân loại thông minh</strong> - Dễ dàng nhận biết requote, lỗi có thể thử lại, v.v.</p>
+<p>✅ <strong>Error-handling nhất quán</strong> - Dùng cùng một logic trong toàn bộ dự án</p>
+<h3 id="khi-nao-can-chu-ong-kiem-tra-retcode">Khi nào cần chủ động kiểm tra RetCode<a class="headerlink" href="#khi-nao-can-chu-ong-kiem-tra-retcode" title="Permanent link">¶</a></h3>
+<p><strong>QUAN TRỌNG:</strong> Bạn <strong>PHẢI chủ động kiểm tra</strong> <code>returned_code</code> sau mỗi thao tác giao dịch:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># ❌ SAI — chỉ bắt exception là CHƯA ĐỦ!</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Đã đặt lệnh: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># ← Điều này không có nghĩa là thao tác đã thành công!</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lỗi: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># ✅ ĐÚNG — luôn kiểm tra returned_code</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="c1"># BẮT BUỘC kiểm tra RetCode một cách tường minh</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Đã đặt lệnh: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ Gửi lệnh thất bại: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"API Lỗi: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Vì sao?</strong> Vì:</p>
+<ul>
+<li>
+<p>Không có exception nghĩa là <strong>lời gọi API thành công</strong> (kết nối ổn, terminal đã phản hồi)</p>
+</li>
+<li>
+<p>Nhưng điều đó <strong>KHÔNG</strong> có nghĩa là <strong>giao dịch thành công</strong> (broker vẫn có thể đã từ chối)</p>
+</li>
+<li>
+<p>Cần kiểm tra <code>returned_code</code> để biết <strong>kết quả giao dịch thực tế</strong></p>
+</li>
+</ul>
+<hr />
+<h2 id="cac-ham-helper-python">Các hàm helper Python<a class="headerlink" href="#cac-ham-helper-python" title="Permanent link">¶</a></h2>
+<p>Module <code>package/MetaRpcMT5/helpers/errors.py</code> cung cấp helper function để xử lý RetCode:</p>
+<h3 id="is_retcode_success">is_retcode_success()<a class="headerlink" href="#is_retcode_success" title="Permanent link">¶</a></h3>
+<p>Kiểm tra RetCode có cho biết giao dịch đã được thực hiện thành công hay không.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_retcode_success</span><span class="p">,</span> <span class="n">TRADE_RETCODE_DONE</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Cách dùng</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">if</span> <span class="n">is_retcode_success</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">):</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Giao dịch thành công!"</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Chỉ trả về True khi retcode == 10009 (TRADE_RETCODE_DONE)</span>
+</code></pre></div>
+<h3 id="is_retcode_requote">is_retcode_requote()<a class="headerlink" href="#is_retcode_requote" title="Permanent link">¶</a></h3>
+<p>Kiểm tra RetCode có báo giá đã thay đổi (requote) hay không - có thể thử lại ngay.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_retcode_requote</span><span class="p">,</span> <span class="n">TRADE_RETCODE_REQUOTE</span><span class="p">,</span> <span class="n">TRADE_RETCODE_PRICE_CHANGED</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Cách dùng</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">):</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Giá đã thay đổi, đang thử lại..."</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="c1"># Thử lại với giá mới</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="c1"># Trả về True với 10004 hoặc 10020</span>
+</code></pre></div>
+<h3 id="is_retcode_retryable">is_retcode_retryable()<a class="headerlink" href="#is_retcode_retryable" title="Permanent link">¶</a></h3>
+<p>Kiểm tra RetCode có báo lỗi tạm thời hay không - có thể thử lại sau một khoảng chờ.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">is_retcode_retryable</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">TRADE_RETCODE_TIMEOUT</span><span class="p">,</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">TRADE_RETCODE_NO_CONNECTION</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">TRADE_RETCODE_FROZEN</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># Cách dùng</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="k">if</span> <span class="n">is_retcode_retryable</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">):</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="c1"># Đây là lỗi tạm thời; hãy thử lại sau một khoảng chờ</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="c1"># Thử lại thao tác</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="c1"># Trả về True với các lỗi: Timeout, NoConnection, Frozen, Locked, TooManyRequests, NoQuotes</span>
+</code></pre></div>
+<h3 id="get_retcode_message">get_retcode_message()<a class="headerlink" href="#get_retcode_message" title="Permanent link">¶</a></h3>
+<p>Trả về mô tả dễ hiểu cho RetCode bất kỳ.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_retcode_message</span><span class="p">,</span> <span class="n">TRADE_RETCODE_DONE</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Cách dùng</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">!=</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lỗi: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Trả về mô tả dễ hiểu cho RetCode bất kỳ</span>
+</code></pre></div>
+<h3 id="check_retcode">check_retcode()<a class="headerlink" href="#check_retcode" title="Permanent link">¶</a></h3>
+<p>In thông báo đã định dạng kèm gợi ý và trả về <code>True</code> nếu thành công.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_retcode</span><span class="p">,</span> <span class="n">TRADE_RETCODE_DONE</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Cách dùng</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">if</span> <span class="n">check_retcode</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">,</span> <span class="s2">"Order placement"</span><span class="p">):</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mã lệnh: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="c1"># In thông báo đã định dạng cùng gợi ý cho các lỗi thường gặp</span>
+</code></pre></div>
+<hr />
+<h2 id="vi-du-su-dung">Ví dụ sử dụng<a class="headerlink" href="#vi-du-su-dung" title="Permanent link">¶</a></h2>
+<h3 id="vi-du-1-at-order-co-ban-va-kiem-tra-retcode">Ví dụ 1: Đặt order cơ bản và kiểm tra RetCode<a class="headerlink" href="#vi-du-1-at-order-co-ban-va-kiem-tra-retcode" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">uuid4</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Account</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5.mt5_service</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Service</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pymt5.mt5_sugar</span><span class="w"> </span><span class="kn">import</span> <span class="n">MT5Sugar</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span> <span class="n">get_retcode_message</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_trading_helper_pb2</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderSendRequest</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="kn">import</span><span class="w"> </span><span class="nn">MetaRpcMT5.mt5_term_api_trading_helper_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pb_trading</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="c1"># Tạo instance MT5Account</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="n">account</span> <span class="o">=</span> <span class="n">MT5Account</span><span class="p">(</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>        <span class="n">user</span><span class="o">=</span><span class="mi">12345678</span><span class="p">,</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>        <span class="n">password</span><span class="o">=</span><span class="s2">"your_password"</span><span class="p">,</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>        <span class="n">grpc_server</span><span class="o">=</span><span class="s2">"mt5.mrpc.pro:443"</span><span class="p">,</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>        <span class="n">id_</span><span class="o">=</span><span class="n">uuid4</span><span class="p">()</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>    <span class="p">)</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>    <span class="c1"># Kết nối đến MT5 server</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>    <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">connect_by_server_name</span><span class="p">(</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>        <span class="n">server_name</span><span class="o">=</span><span class="s2">"MetaQuotes-Demo"</span><span class="p">,</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>        <span class="n">base_chart_symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>        <span class="n">timeout_seconds</span><span class="o">=</span><span class="mi">120</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>    <span class="p">)</span>
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>        <span class="c1"># Tạo service và sugar</span>
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>        <span class="n">service</span> <span class="o">=</span> <span class="n">MT5Service</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
+<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a>        <span class="n">sugar</span> <span class="o">=</span> <span class="n">MT5Sugar</span><span class="p">(</span><span class="n">service</span><span class="p">,</span> <span class="n">default_symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+<a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a>
+<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a>        <span class="c1"># Đặt lệnh mua theo giá thị trường</span>
+<a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a>        <span class="n">request</span> <span class="o">=</span> <span class="n">OrderSendRequest</span><span class="p">(</span>
+<a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a>            <span class="n">symbol</span><span class="o">=</span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a>            <span class="n">volume</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-12-35" name="__codelineno-12-35" href="#__codelineno-12-35"></a>            <span class="n">operation</span><span class="o">=</span><span class="n">pb_trading</span><span class="o">.</span><span class="n">TMT5_ORDER_TYPE_BUY</span><span class="p">,</span>
+<a id="__codelineno-12-36" name="__codelineno-12-36" href="#__codelineno-12-36"></a>            <span class="n">price</span><span class="o">=</span><span class="mf">0.0</span>  <span class="c1"># Market order</span>
+<a id="__codelineno-12-37" name="__codelineno-12-37" href="#__codelineno-12-37"></a>        <span class="p">)</span>
+<a id="__codelineno-12-38" name="__codelineno-12-38" href="#__codelineno-12-38"></a>
+<a id="__codelineno-12-39" name="__codelineno-12-39" href="#__codelineno-12-39"></a>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-12-40" name="__codelineno-12-40" href="#__codelineno-12-40"></a>
+<a id="__codelineno-12-41" name="__codelineno-12-41" href="#__codelineno-12-41"></a>        <span class="c1"># Kiểm tra RetCode</span>
+<a id="__codelineno-12-42" name="__codelineno-12-42" href="#__codelineno-12-42"></a>        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-12-43" name="__codelineno-12-43" href="#__codelineno-12-43"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[OK] Đã mở lệnh thành công!"</span><span class="p">)</span>
+<a id="__codelineno-12-44" name="__codelineno-12-44" href="#__codelineno-12-44"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Mã lệnh: #</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-45" name="__codelineno-12-45" href="#__codelineno-12-45"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Khối lượng: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">volume</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> lot"</span><span class="p">)</span>
+<a id="__codelineno-12-46" name="__codelineno-12-46" href="#__codelineno-12-46"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Giá: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-47" name="__codelineno-12-47" href="#__codelineno-12-47"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-12-48" name="__codelineno-12-48" href="#__codelineno-12-48"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] Gửi lệnh thất bại!"</span><span class="p">)</span>
+<a id="__codelineno-12-49" name="__codelineno-12-49" href="#__codelineno-12-49"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   RetCode: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-50" name="__codelineno-12-50" href="#__codelineno-12-50"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Mô tả: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-51" name="__codelineno-12-51" href="#__codelineno-12-51"></a>
+<a id="__codelineno-12-52" name="__codelineno-12-52" href="#__codelineno-12-52"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-12-53" name="__codelineno-12-53" href="#__codelineno-12-53"></a>        <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+<a id="__codelineno-12-54" name="__codelineno-12-54" href="#__codelineno-12-54"></a>
+<a id="__codelineno-12-55" name="__codelineno-12-55" href="#__codelineno-12-55"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-12-56" name="__codelineno-12-56" href="#__codelineno-12-56"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<h3 id="vi-du-2-xu-ly-loi-thuong-gap-cau-lenh-ifelif">Ví dụ 2: Xử lý lỗi thường gặp (câu lệnh if/elif)<a class="headerlink" href="#vi-du-2-xu-ly-loi-thuong-gap-cau-lenh-ifelif" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">ApiError</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">TRADE_RETCODE_NO_MONEY</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">TRADE_RETCODE_MARKET_CLOSED</span><span class="p">,</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">TRADE_RETCODE_INVALID_STOPS</span><span class="p">,</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">TRADE_RETCODE_INVALID_VOLUME</span><span class="p">,</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">TRADE_RETCODE_REQUOTE</span><span class="p">,</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="n">TRADE_RETCODE_PRICE_CHANGED</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="p">)</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market</span><span class="p">(</span><span class="s2">"GBPUSD"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[OK] Đã mở lệnh #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="n">retcode</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="k">if</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_NO_MONEY</span><span class="p">:</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] Không đủ tiền!"</span><span class="p">)</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"   Cách khắc phục: Giảm khối lượng hoặc bổ sung margin"</span><span class="p">)</span>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_MARKET_CLOSED</span><span class="p">:</span>
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] Thị trường đã đóng cửa"</span><span class="p">)</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"   Cách khắc phục: Thử lại trong giờ giao dịch"</span><span class="p">)</span>
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_INVALID_STOPS</span><span class="p">:</span>
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] SL/TP quá gần giá thị trường"</span><span class="p">)</span>
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"   Cách khắc phục: Tăng khoảng cách (kiểm tra StopLevel)"</span><span class="p">)</span>
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_INVALID_VOLUME</span><span class="p">:</span>
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] Khối lượng không hợp lệ"</span><span class="p">)</span>
+<a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a>        <span class="c1"># Lấy giới hạn của symbol</span>
+<a id="__codelineno-13-34" name="__codelineno-13-34" href="#__codelineno-13-34"></a>        <span class="n">symbol_info</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_symbol_info</span><span class="p">(</span><span class="s2">"GBPUSD"</span><span class="p">)</span>
+<a id="__codelineno-13-35" name="__codelineno-13-35" href="#__codelineno-13-35"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Min: </span><span class="si">{</span><span class="n">symbol_info</span><span class="o">.</span><span class="n">volume_min</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a>              <span class="sa">f</span><span class="s2">"Max: </span><span class="si">{</span><span class="n">symbol_info</span><span class="o">.</span><span class="n">volume_max</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-13-37" name="__codelineno-13-37" href="#__codelineno-13-37"></a>              <span class="sa">f</span><span class="s2">"Step: </span><span class="si">{</span><span class="n">symbol_info</span><span class="o">.</span><span class="n">volume_step</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-38" name="__codelineno-13-38" href="#__codelineno-13-38"></a>
+<a id="__codelineno-13-39" name="__codelineno-13-39" href="#__codelineno-13-39"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="ow">in</span> <span class="p">(</span><span class="n">TRADE_RETCODE_REQUOTE</span><span class="p">,</span> <span class="n">TRADE_RETCODE_PRICE_CHANGED</span><span class="p">):</span>
+<a id="__codelineno-13-40" name="__codelineno-13-40" href="#__codelineno-13-40"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] Giá đã thay đổi, đang thử lại..."</span><span class="p">)</span>
+<a id="__codelineno-13-41" name="__codelineno-13-41" href="#__codelineno-13-41"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<a id="__codelineno-13-42" name="__codelineno-13-42" href="#__codelineno-13-42"></a>        <span class="c1"># Thử lại order</span>
+<a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a>
+<a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] Lỗi: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_description</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="vi-du-3-logic-thu-lai-khi-gap-loi-tam-thoi">Ví dụ 3: Logic thử lại khi gặp lỗi tạm thời<a class="headerlink" href="#vi-du-3-logic-thu-lai-khi-gap-loi-tam-thoi" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">ApiError</span><span class="p">,</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">is_retcode_requote</span><span class="p">,</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">is_retcode_retryable</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="p">)</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">place_order_with_retry</span><span class="p">(</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    <span class="n">sugar</span><span class="p">,</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    <span class="n">max_retries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="p">):</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">    </span><span class="sd">"""Đặt order và tự động retry khi cần."""</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_retries</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>            <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>            <span class="c1"># Thành công</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>            <span class="k">return</span> <span class="n">ticket</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>        <span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>            <span class="n">retcode</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>            <span class="c1"># Requote - thử lại ngay</span>
+<a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a>            <span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Báo giá lại ở lần thử </span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">, đang thử lại..."</span><span class="p">)</span>
+<a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a>                <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a>                <span class="k">continue</span>
+<a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a>
+<a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a>            <span class="c1"># Lỗi có thể thử lại - tăng dần thời gian chờ theo cấp số nhân</span>
+<a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a>            <span class="k">if</span> <span class="n">is_retcode_retryable</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a>                <span class="n">wait_time</span> <span class="o">=</span> <span class="n">attempt</span>  <span class="c1"># 1s, 2s, 3s</span>
+<a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lỗi tạm thời ở lần thử </span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a>                      <span class="sa">f</span><span class="s2">"waiting </span><span class="si">{</span><span class="n">wait_time</span><span class="si">}</span><span class="s2">s..."</span><span class="p">)</span>
+<a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a>                <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">wait_time</span><span class="p">)</span>
+<a id="__codelineno-14-37" name="__codelineno-14-37" href="#__codelineno-14-37"></a>                <span class="k">continue</span>
+<a id="__codelineno-14-38" name="__codelineno-14-38" href="#__codelineno-14-38"></a>
+<a id="__codelineno-14-39" name="__codelineno-14-39" href="#__codelineno-14-39"></a>            <span class="c1"># Lỗi cố định - dừng thử lại</span>
+<a id="__codelineno-14-40" name="__codelineno-14-40" href="#__codelineno-14-40"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+<a id="__codelineno-14-41" name="__codelineno-14-41" href="#__codelineno-14-41"></a>                <span class="sa">f</span><span class="s2">"Permanent error: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_description</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-14-42" name="__codelineno-14-42" href="#__codelineno-14-42"></a>            <span class="p">)</span>
+<a id="__codelineno-14-43" name="__codelineno-14-43" href="#__codelineno-14-43"></a>
+<a id="__codelineno-14-44" name="__codelineno-14-44" href="#__codelineno-14-44"></a>        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-14-45" name="__codelineno-14-45" href="#__codelineno-14-45"></a>            <span class="c1"># Lỗi khác (mạng, v.v.)</span>
+<a id="__codelineno-14-46" name="__codelineno-14-46" href="#__codelineno-14-46"></a>            <span class="k">raise</span>
+<a id="__codelineno-14-47" name="__codelineno-14-47" href="#__codelineno-14-47"></a>
+<a id="__codelineno-14-48" name="__codelineno-14-48" href="#__codelineno-14-48"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed after </span><span class="si">{</span><span class="n">max_retries</span><span class="si">}</span><span class="s2"> attempts"</span><span class="p">)</span>
+<a id="__codelineno-14-49" name="__codelineno-14-49" href="#__codelineno-14-49"></a>
+<a id="__codelineno-14-50" name="__codelineno-14-50" href="#__codelineno-14-50"></a><span class="c1"># Cách dùng</span>
+<a id="__codelineno-14-51" name="__codelineno-14-51" href="#__codelineno-14-51"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-14-52" name="__codelineno-14-52" href="#__codelineno-14-52"></a>    <span class="n">ticket</span> <span class="o">=</span> <span class="k">await</span> <span class="n">place_order_with_retry</span><span class="p">(</span><span class="n">sugar</span><span class="p">,</span> <span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">max_retries</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-14-53" name="__codelineno-14-53" href="#__codelineno-14-53"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Đã đặt lệnh: #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-54" name="__codelineno-14-54" href="#__codelineno-14-54"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-14-55" name="__codelineno-14-55" href="#__codelineno-14-55"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Không thể đặt lệnh: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="vi-du-4-dung-check_retcode">Ví dụ 4: Dùng check_retcode()<a class="headerlink" href="#vi-du-4-dung-check_retcode" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_retcode</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># check_retcode in thông báo đã định dạng và trả về True nếu thành công</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="k">if</span> <span class="n">check_retcode</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">,</span> <span class="s2">"Order placement"</span><span class="p">):</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mã lệnh: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1"># Kết quả khi thành công:</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="c1">#   [OK] Đặt lệnh thành công (RetCode: 10009)</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="c1"># Kết quả khi thất bại (ví dụ: thị trường đóng cửa):</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="c1">#   [FAIL] Đặt lệnh thất bại (RetCode: 10018)</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="c1">#      Thị trường đang đóng cửa</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="c1">#      Gợi ý: Thị trường đang đóng cửa - hãy kiểm tra giờ giao dịch</span>
+</code></pre></div>
+<h3 id="vi-du-5-ieu-chinh-sltp-va-kiem-tra-ket-qua">Ví dụ 5: Điều chỉnh SL/TP và kiểm tra kết quả<a class="headerlink" href="#vi-du-5-ieu-chinh-sltp-va-kiem-tra-ket-qua" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5.helpers.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">TRADE_RETCODE_DONE</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">TRADE_RETCODE_NO_CHANGES</span><span class="p">,</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">TRADE_RETCODE_POSITION_CLOSED</span><span class="p">,</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="n">TRADE_RETCODE_INVALID_STOPS</span><span class="p">,</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="n">get_retcode_message</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="p">)</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">modify_position_sltp</span><span class="p">(</span><span class="mi">123456</span><span class="p">,</span> <span class="n">sl</span><span class="o">=</span><span class="mf">1.0850</span><span class="p">,</span> <span class="n">tp</span><span class="o">=</span><span class="mf">1.0950</span><span class="p">)</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[OK] Đã cập nhật SL/TP thành công"</span><span class="p">)</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>    <span class="n">retcode</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">mql_error_trade_int_code</span><span class="p">()</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>    <span class="k">if</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_NO_CHANGES</span><span class="p">:</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] SL/TP mới trùng với giá trị hiện tại — không thực hiện thay đổi"</span><span class="p">)</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_POSITION_CLOSED</span><span class="p">:</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[WARN] Vị thế đã được đóng by SL/TP or manually"</span><span class="p">)</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>    <span class="k">elif</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_INVALID_STOPS</span><span class="p">:</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"[X] Khoảng cách SL/TP không hợp lệ"</span><span class="p">)</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>        <span class="c1"># Lấy stop level của symbol</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>        <span class="n">symbol_info</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_symbol_info</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Khoảng cách tối thiểu: </span><span class="si">{</span><span class="n">symbol_info</span><span class="o">.</span><span class="n">spread</span><span class="si">}</span><span class="s2"> point"</span><span class="p">)</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[X] Sửa đổi thất bại: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">retcode</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="thuc-hanh-tot">Thực hành tốt<a class="headerlink" href="#thuc-hanh-tot" title="Permanent link">¶</a></h2>
+<h3 id="nen-lam">NÊN LÀM:<a class="headerlink" href="#nen-lam" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p><strong>Luôn kiểm tra returned_code</strong> sau thao tác giao dịch
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="c1"># Thành công</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Dùng helper function</strong> để code gọn hơn
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">if</span> <span class="n">is_retcode_success</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span> <span class="o">...</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span> <span class="o">...</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Retry requote</strong> (10004, 10020)
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">if</span> <span class="n">is_retcode_requote</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    <span class="c1"># Thử lại với giá mới</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Kiểm tra margin trước khi giao dịch</strong> để tránh mã 10019
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">free_margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">get_free_margin</span><span class="p">()</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">required_margin</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_required_margin</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">if</span> <span class="n">free_margin</span> <span class="o">&lt;</span> <span class="n">required_margin</span><span class="p">:</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Không đủ margin!"</span><span class="p">)</span>
+</code></pre></div></p>
+</li>
+</ol>
+<h3 id="khong-nen-lam">❌ KHÔNG NÊN LÀM:<a class="headerlink" href="#khong-nen-lam" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p><strong>Không được bỏ qua returned_code</strong> - chỉ bắt exception là CHƯA đủ!
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># ❌ SAI — nguy hiểm! Trông có vẻ thành công nhưng giao dịch có thể đã thất bại!</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lệnh: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># ← KHÔNG! Giá trị này có thể là 0 nếu giao dịch thất bại</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    <span class="c1"># Bỏ qua kiểm tra RetCode = lỗi xảy ra mà không được phát hiện!</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="k">except</span> <span class="n">ApiError</span><span class="p">:</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    <span class="k">pass</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="c1"># ✅ ĐÚNG — luôn kiểm tra returned_code</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>        <span class="c1"># Bây giờ đã BIẾT giao dịch thành công</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lệnh: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>        <span class="c1"># Giao dịch thất bại - xử lý lỗi</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Thất bại: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="k">except</span> <span class="n">ApiError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>    <span class="c1"># Xử lý lỗi API/kết nối</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"API Lỗi: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Không dùng magic number</strong> - hãy dùng constant
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># SAI:</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">if</span> <span class="n">retcode</span> <span class="o">==</span> <span class="mi">10009</span><span class="p">:</span> <span class="o">...</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="c1"># ĐÚNG:</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="k">if</span> <span class="n">retcode</span> <span class="o">==</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span> <span class="o">...</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Không thử lại với lỗi cố định</strong> (không đủ margin, thị trường đóng cửa)
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Dùng is_retcode_retryable() để kiểm tra</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">if</span> <span class="n">is_retcode_retryable</span><span class="p">(</span><span class="n">retcode</span><span class="p">):</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    <span class="c1"># Có thể thử lại</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Đừng cho rằng không có exception đồng nghĩa với thành công</strong>
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Cần kiểm tra cả exception VÀ RetCode</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returned_code</span> <span class="o">!=</span> <span class="n">TRADE_RETCODE_DONE</span><span class="p">:</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trade failed: </span><span class="si">{</span><span class="n">get_retcode_message</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returned_code</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>    <span class="c1"># Xử lý lỗi</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>    <span class="k">pass</span>
+</code></pre></div></p>
+</li>
+</ol>
+<hr />
+<h2 id="i-bang-tra-cuu-nhanh">ℹ️ Bảng tra cứu nhanh<a class="headerlink" href="#i-bang-tra-cuu-nhanh" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>RetCodes</th>
+<th>Hành động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thành công</strong></td>
+<td>10008, 10009, 10010</td>
+<td>Continue normally</td>
+</tr>
+<tr>
+<td><strong>Requote</strong></td>
+<td>10004, 10020</td>
+<td>Retry ngay</td>
+</tr>
+<tr>
+<td><strong>Tạm thời</strong></td>
+<td>10012, 10021, 10024, 10028, 10029, 10031</td>
+<td>Retry with delay</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>10013-10016, 10022, 10030, 10035, 10038</td>
+<td>Sửa parameter</td>
+</tr>
+<tr>
+<td><strong>Hạn chế</strong></td>
+<td>10017, 10018, 10026, 10027, 10032, 10042-10046</td>
+<td>Check trading conditions</td>
+</tr>
+<tr>
+<td><strong>Giới hạn</strong></td>
+<td>10019, 10033, 10034, 10040</td>
+<td>Reduce volume/positions</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>10023, 10025, 10036, 10039</td>
+<td>Kiểm tra state hiện tại</td>
+</tr>
+<tr>
+<td><strong>Từ chối</strong></td>
+<td>10006, 10007, 10041</td>
+<td>Check request</td>
+</tr>
+<tr>
+<td><strong>Kỹ thuật</strong></td>
+<td>10011</td>
+<td>Contact support</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tra-cuu-constant">Tra cứu constant<a class="headerlink" href="#tra-cuu-constant" title="Permanent link">¶</a></h2>
+<p>Tất cả constant RetCode được định nghĩa trong <code>package/MetaRpcMT5/helpers/errors.py</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Thành công codes</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">TRADE_RETCODE_SUCCESS</span> <span class="o">=</span> <span class="mi">0</span>           <span class="c1"># Thành công (mã chung, ít dùng — nên dùng DONE)</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="n">TRADE_RETCODE_DONE</span> <span class="o">=</span> <span class="mi">10009</span>          <span class="c1"># request hoàn tất thành công</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="n">TRADE_RETCODE_DONE_PARTIAL</span> <span class="o">=</span> <span class="mi">10010</span>  <span class="c1"># request chỉ hoàn tất một phần</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="n">TRADE_RETCODE_PLACED</span> <span class="o">=</span> <span class="mi">10008</span>        <span class="c1"># order đã được đặt (pending order đã kích hoạt)</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="c1"># Code requote</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="n">TRADE_RETCODE_REQUOTE</span> <span class="o">=</span> <span class="mi">10004</span>       <span class="c1"># Requote (giá đã thay đổi, cần retry)</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="n">TRADE_RETCODE_PRICE_CHANGED</span> <span class="o">=</span> <span class="mi">10020</span> <span class="c1"># Giá đã thay đổi (tương tự requote)</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="c1"># Code từ chối request</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="n">TRADE_RETCODE_REJECT</span> <span class="o">=</span> <span class="mi">10006</span>        <span class="c1"># server từ chối request</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="n">TRADE_RETCODE_CANCEL</span> <span class="o">=</span> <span class="mi">10007</span>        <span class="c1"># trader đã hủy request</span>
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="n">TRADE_RETCODE_INVALID_REQUEST</span> <span class="o">=</span> <span class="mi">10013</span>       <span class="c1"># request không hợp lệ</span>
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="n">TRADE_RETCODE_INVALID_VOLUME</span> <span class="o">=</span> <span class="mi">10014</span>        <span class="c1"># volume trong request không hợp lệ</span>
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="n">TRADE_RETCODE_INVALID_PRICE</span> <span class="o">=</span> <span class="mi">10015</span>         <span class="c1"># price trong request không hợp lệ</span>
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="n">TRADE_RETCODE_INVALID_STOPS</span> <span class="o">=</span> <span class="mi">10016</span>         <span class="c1"># stops không hợp lệ (SL/TP quá gần giá)</span>
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="n">TRADE_RETCODE_INVALID_EXPIRATION</span> <span class="o">=</span> <span class="mi">10022</span>    <span class="c1"># ngày hết hạn của order không hợp lệ</span>
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="n">TRADE_RETCODE_INVALID_FILL</span> <span class="o">=</span> <span class="mi">10030</span>          <span class="c1"># kiểu khớp order không hợp lệ</span>
+<a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a><span class="n">TRADE_RETCODE_INVALID_ORDER</span> <span class="o">=</span> <span class="mi">10035</span>         <span class="c1"># loại order không đúng hoặc bị cấm</span>
+<a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a><span class="n">TRADE_RETCODE_INVALID_CLOSE_VOLUME</span> <span class="o">=</span> <span class="mi">10038</span>  <span class="c1"># volume đóng không hợp lệ</span>
+<a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a>
+<a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a><span class="c1"># Alias để tương thích ngược</span>
+<a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a><span class="n">TRADE_RETCODE_INVALID</span> <span class="o">=</span> <span class="n">TRADE_RETCODE_INVALID_REQUEST</span>
+<a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a>
+<a id="__codelineno-25-26" name="__codelineno-25-26" href="#__codelineno-25-26"></a><span class="c1"># Code giới hạn giao dịch</span>
+<a id="__codelineno-25-27" name="__codelineno-25-27" href="#__codelineno-25-27"></a><span class="n">TRADE_RETCODE_TRADE_DISABLED</span> <span class="o">=</span> <span class="mi">10017</span>    <span class="c1"># đã tắt giao dịch</span>
+<a id="__codelineno-25-28" name="__codelineno-25-28" href="#__codelineno-25-28"></a><span class="n">TRADE_RETCODE_MARKET_CLOSED</span> <span class="o">=</span> <span class="mi">10018</span>     <span class="c1"># thị trường đã đóng cửa</span>
+<a id="__codelineno-25-29" name="__codelineno-25-29" href="#__codelineno-25-29"></a><span class="n">TRADE_RETCODE_SERVER_DISABLES_AT</span> <span class="o">=</span> <span class="mi">10026</span> <span class="c1"># server đã tắt autotrading</span>
+<a id="__codelineno-25-30" name="__codelineno-25-30" href="#__codelineno-25-30"></a><span class="n">TRADE_RETCODE_CLIENT_DISABLES_AT</span> <span class="o">=</span> <span class="mi">10027</span> <span class="c1"># terminal client đã tắt autotrading</span>
+<a id="__codelineno-25-31" name="__codelineno-25-31" href="#__codelineno-25-31"></a><span class="n">TRADE_RETCODE_ONLY_REAL</span> <span class="o">=</span> <span class="mi">10032</span>         <span class="c1"># chỉ tài khoản live mới được phép thực hiện thao tác này</span>
+<a id="__codelineno-25-32" name="__codelineno-25-32" href="#__codelineno-25-32"></a><span class="n">TRADE_RETCODE_LONG_ONLY</span> <span class="o">=</span> <span class="mi">10042</span>         <span class="c1"># chỉ cho phép position Long</span>
+<a id="__codelineno-25-33" name="__codelineno-25-33" href="#__codelineno-25-33"></a><span class="n">TRADE_RETCODE_SHORT_ONLY</span> <span class="o">=</span> <span class="mi">10043</span>        <span class="c1"># chỉ cho phép position Short</span>
+<a id="__codelineno-25-34" name="__codelineno-25-34" href="#__codelineno-25-34"></a><span class="n">TRADE_RETCODE_CLOSE_ONLY</span> <span class="o">=</span> <span class="mi">10044</span>        <span class="c1"># chỉ cho phép thao tác đóng position</span>
+<a id="__codelineno-25-35" name="__codelineno-25-35" href="#__codelineno-25-35"></a><span class="n">TRADE_RETCODE_FIFO_CLOSE</span> <span class="o">=</span> <span class="mi">10045</span>        <span class="c1"># chỉ được đóng position theo quy tắc FIFO</span>
+<a id="__codelineno-25-36" name="__codelineno-25-36" href="#__codelineno-25-36"></a><span class="n">TRADE_RETCODE_HEDGE_PROHIBITED</span> <span class="o">=</span> <span class="mi">10046</span>  <span class="c1"># Không cho phép giữ các position ngược chiều (đã tắt hedging)</span>
+<a id="__codelineno-25-37" name="__codelineno-25-37" href="#__codelineno-25-37"></a>
+<a id="__codelineno-25-38" name="__codelineno-25-38" href="#__codelineno-25-38"></a><span class="c1"># Code giới hạn tài nguyên</span>
+<a id="__codelineno-25-39" name="__codelineno-25-39" href="#__codelineno-25-39"></a><span class="n">TRADE_RETCODE_NO_MONEY</span> <span class="o">=</span> <span class="mi">10019</span>          <span class="c1"># Không đủ tiền (margin không đủ)</span>
+<a id="__codelineno-25-40" name="__codelineno-25-40" href="#__codelineno-25-40"></a><span class="n">TRADE_RETCODE_LIMIT_ORDERS</span> <span class="o">=</span> <span class="mi">10033</span>      <span class="c1"># Đã đạt giới hạn số lượng lệnh chờ</span>
+<a id="__codelineno-25-41" name="__codelineno-25-41" href="#__codelineno-25-41"></a><span class="n">TRADE_RETCODE_LIMIT_VOLUME</span> <span class="o">=</span> <span class="mi">10034</span>      <span class="c1"># Đã đạt giới hạn tổng khối lượng lệnh và position</span>
+<a id="__codelineno-25-42" name="__codelineno-25-42" href="#__codelineno-25-42"></a><span class="n">TRADE_RETCODE_LIMIT_POSITIONS</span> <span class="o">=</span> <span class="mi">10040</span>   <span class="c1"># Đã đạt giới hạn số position đang mở</span>
+<a id="__codelineno-25-43" name="__codelineno-25-43" href="#__codelineno-25-43"></a>
+<a id="__codelineno-25-44" name="__codelineno-25-44" href="#__codelineno-25-44"></a><span class="c1"># Code báo sự cố kỹ thuật</span>
+<a id="__codelineno-25-45" name="__codelineno-25-45" href="#__codelineno-25-45"></a><span class="n">TRADE_RETCODE_ERROR</span> <span class="o">=</span> <span class="mi">10011</span>             <span class="c1"># Request processing error</span>
+<a id="__codelineno-25-46" name="__codelineno-25-46" href="#__codelineno-25-46"></a><span class="n">TRADE_RETCODE_TIMEOUT</span> <span class="o">=</span> <span class="mi">10012</span>           <span class="c1"># Request canceled by timeout</span>
+<a id="__codelineno-25-47" name="__codelineno-25-47" href="#__codelineno-25-47"></a><span class="n">TRADE_RETCODE_NO_QUOTES</span> <span class="o">=</span> <span class="mi">10021</span>         <span class="c1"># No quotes to process the request</span>
+<a id="__codelineno-25-48" name="__codelineno-25-48" href="#__codelineno-25-48"></a><span class="n">TRADE_RETCODE_TOO_MANY_REQUESTS</span> <span class="o">=</span> <span class="mi">10024</span> <span class="c1"># Too frequent requests</span>
+<a id="__codelineno-25-49" name="__codelineno-25-49" href="#__codelineno-25-49"></a><span class="n">TRADE_RETCODE_LOCKED</span> <span class="o">=</span> <span class="mi">10028</span>            <span class="c1"># request đang bị khóa để xử lý</span>
+<a id="__codelineno-25-50" name="__codelineno-25-50" href="#__codelineno-25-50"></a><span class="n">TRADE_RETCODE_FROZEN</span> <span class="o">=</span> <span class="mi">10029</span>            <span class="c1"># order hoặc position đang bị đóng băng</span>
+<a id="__codelineno-25-51" name="__codelineno-25-51" href="#__codelineno-25-51"></a><span class="n">TRADE_RETCODE_NO_CONNECTION</span> <span class="o">=</span> <span class="mi">10031</span>     <span class="c1"># Không có kết nối tới máy chủ giao dịch</span>
+<a id="__codelineno-25-52" name="__codelineno-25-52" href="#__codelineno-25-52"></a>
+<a id="__codelineno-25-53" name="__codelineno-25-53" href="#__codelineno-25-53"></a><span class="c1"># Alias để tương thích ngượces</span>
+<a id="__codelineno-25-54" name="__codelineno-25-54" href="#__codelineno-25-54"></a><span class="n">TRADE_RETCODE_PRICE_OFF</span> <span class="o">=</span> <span class="n">TRADE_RETCODE_NO_QUOTES</span>
+<a id="__codelineno-25-55" name="__codelineno-25-55" href="#__codelineno-25-55"></a><span class="n">TRADE_RETCODE_CONNECTION</span> <span class="o">=</span> <span class="n">TRADE_RETCODE_NO_CONNECTION</span>
+<a id="__codelineno-25-56" name="__codelineno-25-56" href="#__codelineno-25-56"></a>
+<a id="__codelineno-25-57" name="__codelineno-25-57" href="#__codelineno-25-57"></a><span class="c1"># Code quản lý state</span>
+<a id="__codelineno-25-58" name="__codelineno-25-58" href="#__codelineno-25-58"></a><span class="n">TRADE_RETCODE_ORDER_CHANGED</span> <span class="o">=</span> <span class="mi">10023</span>     <span class="c1"># Trạng thái order thay đổi trong lúc xử lý request</span>
+<a id="__codelineno-25-59" name="__codelineno-25-59" href="#__codelineno-25-59"></a><span class="n">TRADE_RETCODE_NO_CHANGES</span> <span class="o">=</span> <span class="mi">10025</span>        <span class="c1"># No changes in request</span>
+<a id="__codelineno-25-60" name="__codelineno-25-60" href="#__codelineno-25-60"></a><span class="n">TRADE_RETCODE_POSITION_CLOSED</span> <span class="o">=</span> <span class="mi">10036</span>   <span class="c1"># Position có ID được chỉ định đã đóng</span>
+<a id="__codelineno-25-61" name="__codelineno-25-61" href="#__codelineno-25-61"></a><span class="n">TRADE_RETCODE_CLOSE_ORDER_EXIST</span> <span class="o">=</span> <span class="mi">10039</span> <span class="c1"># Đã có lệnh đóng cho position này</span>
+<a id="__codelineno-25-62" name="__codelineno-25-62" href="#__codelineno-25-62"></a><span class="n">TRADE_RETCODE_REJECT_CANCEL</span> <span class="o">=</span> <span class="mi">10041</span>     <span class="c1"># Việc kích hoạt lệnh chờ bị từ chối và lệnh đã bị hủy</span>
+</code></pre></div>
+<h2 id="khong-xac-inh-uoc-ket-qua-giao-dich-loi-truyen-tai">Không xác định được kết quả giao dịch (lỗi truyền tải)<a class="headerlink" href="#khong-xac-inh-uoc-ket-qua-giao-dich-loi-truyen-tai" title="Permanent link">¶</a></h2>
+<p>Lời gọi giao dịch — <code>order_send</code>, <code>order_modify</code>, <code>order_close</code> — có thể gặp lỗi ở tầng <strong>transport</strong> (gRPC <code>UNAVAILABLE</code>, <code>DEADLINE_EXCEEDED</code>, <code>UNKNOWN</code> hoặc <code>INTERNAL</code>) <strong>sau khi request có thể đã đến terminal</strong>. Gửi lại có thể tạo giao dịch <strong>trùng lặp</strong>, vì vậy SDK <strong>không</strong> tự retry mà sẽ raise <code>TradeOutcomeUnknownError</code>. Các lời gọi không giao dịch (chỉ đọc) vẫn được retry/reconnect tự động.</p>
+<p><code>TradeOutcomeUnknownError</code> vừa là <code>ApiError</code> (có <code>error_code</code> là <code>"TRADE_OUTCOME_UNKNOWN"</code>), vừa là <code>grpc.aio.AioRpcError</code>; <code>code()</code> / <code>details()</code> của lỗi này chứa trạng thái truyền tải ban đầu nên có thể bắt bằng cả <code>except ApiError</code> lẫn <code>except grpc.RpcError</code>. Attribute <code>operation</code> cho biết lời gọi nào đã thất bại.</p>
+<p><strong>Không gửi lại một cách tùy tiện.</strong> Order có thể đã được thực hiện hoặc chưa. Trước tiên hãy đối chiếu trạng thái thực tế (<code>order_history</code>, <code>opened_orders</code>), rồi chỉ gửi lại nếu đã xác nhận giao dịch chưa được thực hiện.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">TradeOutcomeUnknownError</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">order_send</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="k">except</span> <span class="n">TradeOutcomeUnknownError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>    <span class="c1"># Lỗi truyền tải xảy ra SAU KHI request có thể đã đến terminal - KHÔNG gửi lại.</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>    <span class="c1"># Đối chiếu với order_history / opened_orders trước khi thử lại.</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Không xác định được kết quả của </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">operation</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">code</span><span class="p">()</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">details</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Trở lại mục lục
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Chân trang" >
+        
+          
+          <a href="../GRPC_STREAM_MANAGEMENT/" class="md-footer__link md-footer__link--prev" aria-label="Trước: gRPC Streaming">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Trước
+              </span>
+              <div class="md-ellipsis">
+                gRPC Streaming
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ENUMS_USAGE_REFERENCE/" class="md-footer__link md-footer__link--next" aria-label="Sau: Tham khảo ENUM">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sau
+              </span>
+              <div class="md-ellipsis">
+                Tham khảo ENUM
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0110\u00e3 sao ch\u00e9p", "clipboard.copy": "Sao ch\u00e9p v\u00e0o b\u1ed9 nh\u1edb t\u1ea1m", "search.result.more.one": "1 t\u1eeb kh\u00e1c trong trang", "search.result.more.other": "# t\u1eeb kh\u00e1c trong trang", "search.result.none": "Kh\u00f4ng t\u00ecm th\u1ea5y t\u00e0i li\u1ec7u li\u00ean quan", "search.result.one": "1 t\u00e0i li\u1ec7u li\u00ean quan", "search.result.other": "# t\u00e0i li\u1ec7u li\u00ean quan", "search.result.placeholder": "Nh\u1eadp \u0111\u1ec3 b\u1eaft \u0111\u1ea7u t\u00ecm ki\u1ebfm", "search.result.term.missing": "Kh\u00f4ng", "select.version": "Ch\u1ecdn phi\u00ean b\u1ea3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

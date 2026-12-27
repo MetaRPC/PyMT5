@@ -1,0 +1,2562 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/tr/MT5Service/3.%20Positions_Orders/">
+      
+      
+        <link rel="prev" href="../2.%20Symbol_Information/">
+      
+      
+        <link rel="next" href="../4.%20Market_Depth/">
+      
+      
+        
+          <link rel="alternate" href="../../../MT5Service/3.%20Positions_Orders/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/MT5Service/3.%20Positions_Orders/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/MT5Service/3.%20Positions_Orders/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/MT5Service/3.%20Positions_Orders/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/MT5Service/3.%20Positions_Orders/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/MT5Service/3.%20Positions_Orders/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/MT5Service/3.%20Positions_Orders/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/MT5Service/3.%20Positions_Orders/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/MT5Service/3.%20Positions_Orders/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/MT5Service/3.%20Positions_Orders/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/MT5Service/3.%20Positions_Orders/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/MT5Service/3.%20Positions_Orders/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/MT5Service/3.%20Positions_Orders/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/MT5Service/3.%20Positions_Orders/" hreflang="sv">
+        
+          <link rel="alternate" href="./" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/MT5Service/3.%20Positions_Orders/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/MT5Service/3.%20Positions_Orders/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/MT5Service/3.%20Positions_Orders/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/MT5Service/3.%20Positions_Orders/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/MT5Service/3.%20Positions_Orders/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/MT5Service/3.%20Positions_Orders/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/MT5Service/3.%20Positions_Orders/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/MT5Service/3.%20Positions_Orders/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/MT5Service/3.%20Positions_Orders/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/MT5Service/3.%20Positions_Orders/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/MT5Service/3.%20Positions_Orders/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/MT5Service/3.%20Positions_Orders/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/MT5Service/3.%20Positions_Orders/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/MT5Service/3.%20Positions_Orders/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/MT5Service/3.%20Positions_Orders/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/MT5Service/3.%20Positions_Orders/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/MT5Service/3.%20Positions_Orders/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/MT5Service/3.%20Positions_Orders/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/MT5Service/3.%20Positions_Orders/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/MT5Service/3.%20Positions_Orders/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/MT5Service/3.%20Positions_Orders/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/MT5Service/3.%20Positions_Orders/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/MT5Service/3.%20Positions_Orders/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/MT5Service/3.%20Positions_Orders/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5Service - Pozisyon ve Emir Metotları (Orta Seviye API) - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5service-pozisyon-ve-emir-metotlar-orta-seviye-api" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5Service - Pozisyon ve Emir Metotları (Orta Seviye API)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="Dil seç">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">TR</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../MT5Service/3.%20Positions_Orders/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/MT5Service/3.%20Positions_Orders/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/MT5Service/3.%20Positions_Orders/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/MT5Service/3.%20Positions_Orders/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/MT5Service/3.%20Positions_Orders/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/MT5Service/3.%20Positions_Orders/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/MT5Service/3.%20Positions_Orders/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/MT5Service/3.%20Positions_Orders/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/MT5Service/3.%20Positions_Orders/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/MT5Service/3.%20Positions_Orders/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/MT5Service/3.%20Positions_Orders/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/MT5Service/3.%20Positions_Orders/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/MT5Service/3.%20Positions_Orders/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/MT5Service/3.%20Positions_Orders/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="tr"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/MT5Service/3.%20Positions_Orders/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/MT5Service/3.%20Positions_Orders/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/MT5Service/3.%20Positions_Orders/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/MT5Service/3.%20Positions_Orders/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/MT5Service/3.%20Positions_Orders/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/MT5Service/3.%20Positions_Orders/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/MT5Service/3.%20Positions_Orders/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/MT5Service/3.%20Positions_Orders/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/MT5Service/3.%20Positions_Orders/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/MT5Service/3.%20Positions_Orders/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/MT5Service/3.%20Positions_Orders/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/MT5Service/3.%20Positions_Orders/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/MT5Service/3.%20Positions_Orders/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/MT5Service/3.%20Positions_Orders/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/MT5Service/3.%20Positions_Orders/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/MT5Service/3.%20Positions_Orders/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/MT5Service/3.%20Positions_Orders/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/MT5Service/3.%20Positions_Orders/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/MT5Service/3.%20Positions_Orders/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/MT5Service/3.%20Positions_Orders/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/MT5Service/3.%20Positions_Orders/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/MT5Service/3.%20Positions_Orders/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/MT5Service/3.%20Positions_Orders/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/MT5Service/3.%20Positions_Orders/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kılavuzlar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kılavuzlar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Başlarken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    İlk projeniz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proje haritası
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sözlük
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yeni başlayanlar için MT5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC Streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dönüş kodları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM Başvurusu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf Inspector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode Sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../All_Guides/SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK Ekosistemi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Başvurusu
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Başvurusu
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stratejiler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stratejiler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel bakış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#onemli-once-bunu-okuyun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Önemli: Önce bunu okuyun
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ Önemli: Önce bunu okuyun">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bu-bes-metodu-tanyalm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bu beş metodu tanıyalım:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bunun-anlam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bunun anlamı:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bu-metotlar-neden-var" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bu metotlar neden var
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bu metotlar neden var">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#asl-fayda-get_opened_tickets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asıl fayda: get_opened_tickets()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diger-metotlar-cagry-ileten-katman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diğer metotlar: çağrıyı ileten katman
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bes-metodun-tamam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beş metodun tamamı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#temel-kavramlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel kavramlar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Temel kavramlar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pozisyonlar-ve-emirler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pozisyonlar ve emirler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ticket-numaralar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ticket numaraları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metot-imzalar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metot imzaları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metot imzaları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-get_positions_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) get_positions_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-get_opened_orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) get_opened_orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-get_opened_tickets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) get_opened_tickets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-get_order_history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) get_order_history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-get_positions_history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) get_positions_history
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kullanm-ornekleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 Kullanım örnekleri
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 Kullanım örnekleri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-1-ticket-numaralarn-alma-hzl-ve-faydal-yontem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 1: Ticket numaralarını alma (hızlı ve faydalı yöntem)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-2-pozisyonlarn-tum-ayrntlarn-alma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 2: Pozisyonların tüm ayrıntılarını alma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-3-kapatlms-pozisyonlar-pl-bilgileriyle-alma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 3: Kapatılmış pozisyonları P&amp;L bilgileriyle alma
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hangi-metodu-ne-zaman-kullanmal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hangi metodu ne zaman kullanmalı?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hangi metodu ne zaman kullanmalı?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get_opened_tickets-kullann" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_opened_tickets() kullanın
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_opened_orders-kullann" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_opened_orders() kullanın
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_positions_total-kullann" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_positions_total() kullanın
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_order_history-kullann" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_order_history() kullanın
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_positions_history-kullann" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_positions_history() kullanın
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oneriler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Öneriler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ilgili-bolumler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 İlgili bölümler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ozet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5service-pozisyon-ve-emir-metotlar-orta-seviye-api">MT5Service - Pozisyon ve Emir Metotları (Orta Seviye API)<a class="headerlink" href="#mt5service-pozisyon-ve-emir-metotlar-orta-seviye-api" title="Permanent link">¶</a></h1>
+<h2 id="onemli-once-bunu-okuyun">⚠️ Önemli: Önce bunu okuyun<a class="headerlink" href="#onemli-once-bunu-okuyun" title="Permanent link">¶</a></h2>
+<p><strong>MT5Service,</strong> üst seviye (Sugar) ve düşük seviye (Account) API’leri arasında bulunan bir mimari katmandır.</p>
+<h3 id="bu-bes-metodu-tanyalm">Bu beş metodu tanıyalım:<a class="headerlink" href="#bu-bes-metodu-tanyalm" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metot</th>
+<th>Doğrudan kullanım değeri</th>
+<th>Mimari rolü</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_opened_tickets()</code></td>
+<td>✅ <strong>ORTA</strong> - protobuf repeated alanlarını Python listelerine dönüştürür</td>
+<td>✅ Sugar tarafından kullanılır</td>
+</tr>
+<tr>
+<td><code>get_positions_total()</code></td>
+<td>⚪ <strong>DÜŞÜK</strong> - protobuf içindeki <code>data.total_positions</code> alanını çıkarır</td>
+<td>✅ Sugar tarafından kullanılır</td>
+</tr>
+<tr>
+<td><code>get_opened_orders()</code></td>
+<td>⚪ <strong>YOK</strong> - Yalnızca <code>account.opened_orders()</code> metodunu çağırır</td>
+<td>✅ Sugar tarafından kullanılır</td>
+</tr>
+<tr>
+<td><code>get_order_history()</code></td>
+<td>⚪ <strong>YOK</strong> - Yalnızca <code>account.order_history()</code> metodunu çağırır</td>
+<td>✅ Sugar tarafından kullanılır</td>
+</tr>
+<tr>
+<td><code>get_positions_history()</code></td>
+<td>⚪ <strong>YOK</strong> - Yalnızca <code>account.positions_history()</code> metodunu çağırır</td>
+<td>✅ Sugar tarafından kullanılır</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bunun-anlam">Bunun anlamı:<a class="headerlink" href="#bunun-anlam" title="Permanent link">¶</a></h3>
+<p><strong>Mimari (3 katman):</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>MT5Sugar (YÜKSEK)     →  service.get_opened_tickets()   ← Sugar, Service metotlarını kullanır
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>MT5Service (ORTA)    →  account.opened_orders_tickets() ← Service, Python listelerine dönüştürür
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>MT5Account (DÜŞÜK)    →  gRPC çağrısı → protobuf repeated alanlar
+</code></pre></div></p>
+<p><strong>Sembol metotlarından temel farkı:</strong></p>
+<ul>
+<li>✅ <strong>Yalnızca 1 metot gerçek fayda sağlar</strong> - <code>get_opened_tickets()</code>, protobuf repeated alanlarını Python listelerine dönüştürür</li>
+<li>⚪ <strong>4 metot çağrıyı doğrudan iletir</strong> - MT5Account metodunu doğrudan çağırmakla aynı sonucu verir</li>
+<li>⚪ <strong>Protobuf alanını çıkarma</strong> - yalnızca <code>get_positions_total()</code> tek bir alanı (<code>data.total_positions</code>) çıkarır</li>
+</ul>
+<p><strong>MT5Service’i doğrudan kullanıyorsanız:</strong></p>
+<ul>
+<li>✅ <strong><code>get_opened_tickets()</code> kullanın</strong> - protobuf repeated alanlarına göre daha düzenli olan Python listelerine dönüştürür</li>
+<li>⚪ <strong>Diğer 4 metot</strong> - ek fayda sağlamaz; MT5Account metodunu doğrudan çağırın</li>
+</ul>
+<p><strong>MT5Sugar kullanıcıları için:</strong></p>
+<ul>
+<li>✅ Tüm metotlar sorunsuz çalışır; bu katman mimari amacına hizmet eder.</li>
+</ul>
+<hr />
+<p><strong>API katmanı:</strong> <strong>ORTA SEVİYE</strong> - Python’un yerel türlerini kullanan MT5Account wrapper’ları</p>
+<p><strong>Uygulama:</strong></p>
+<p>Bu metotlar, <code>package/MetaRpcMT5/helpers/mt5_account.py</code> içindeki düşük seviye API’yi saran <code>src/pymt5/mt5_service.py</code> dosyasında uygulanmıştır.</p>
+<p><strong>Örnek dosyalar:</strong></p>
+<ul>
+<li><code>examples/2_service/04_service_demo.py</code> - pozisyon ve emirler dâhil tüm MT5Service metotlarını gösteren kapsamlı demo</li>
+</ul>
+<hr />
+<h2 id="bu-metotlar-neden-var">Bu metotlar neden var<a class="headerlink" href="#bu-metotlar-neden-var" title="Permanent link">¶</a></h2>
+<h3 id="asl-fayda-get_opened_tickets">Asıl fayda: get_opened_tickets()<a class="headerlink" href="#asl-fayda-get_opened_tickets" title="Permanent link">¶</a></h3>
+<p>Yalnızca <code>get_opened_tickets()</code>, protobuf repeated alanlarını Python listelerine dönüştürerek <strong>gerçek fayda sağlar</strong>:</p>
+<p><strong>MT5Account ile ilgili sorun</strong> (düşük seviye):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># MT5Account protobuf repeated alanları döndürür; bunları elle listeye çevirmek gerekir</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">tickets_data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">account</span><span class="o">.</span><span class="n">opened_orders_tickets</span><span class="p">()</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">position_tickets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">tickets_data</span><span class="o">.</span><span class="n">opened_position_tickets</span><span class="p">)</span>  <span class="c1"># ← Elle dönüştürme</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">order_tickets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">tickets_data</span><span class="o">.</span><span class="n">opened_orders_tickets</span><span class="p">)</span>       <span class="c1"># ← Elle dönüştürme</span>
+</code></pre></div>
+<p><strong>MT5Service ile çözüm</strong> (orta seviye):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Service, verileri otomatik olarak Python listelerine dönüştürür</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">position_tickets</span><span class="p">,</span> <span class="n">order_tickets</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_opened_tickets</span><span class="p">()</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># ← Bunlar protobuf repeated alanları değil, doğrudan Python listeleridir!</span>
+</code></pre></div>
+<h3 id="diger-metotlar-cagry-ileten-katman">Diğer metotlar: çağrıyı ileten katman<a class="headerlink" href="#diger-metotlar-cagry-ileten-katman" title="Permanent link">¶</a></h3>
+<p><code>get_opened_orders()</code>, <code>get_order_history()</code> ve <code>get_positions_history()</code> çağrıyı doğrudan ileten <strong>wrapper’lardır</strong>:</p>
+<p><strong>Uygulama:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># get_opened_orders - çağrı doğrudan iletilir</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_opened_orders</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_account</span><span class="o">.</span><span class="n">opened_orders</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>  <span class="c1"># ← İşleme yapılmıyor!</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># get_order_history - çağrı doğrudan iletilir</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_order_history</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_account</span><span class="o">.</span><span class="n">order_history</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>  <span class="c1"># ← İşleme yapılmıyor!</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># get_positions_history - çağrı doğrudan iletilir</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_positions_history</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_account</span><span class="o">.</span><span class="n">positions_history</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>  <span class="c1"># ← İşleme yapılmıyor!</span>
+</code></pre></div>
+<p><strong>Neden varlar:</strong></p>
+<ul>
+<li>✅ <strong>MT5Sugar (üst seviye) bu metotları kullanır</strong> - katmanlı mimariyi (Sugar → Service → Account) korur</li>
+<li>✅ <strong>Birleşik arayüz</strong> - tüm metotlara tek bir sınıf üzerinden erişilebilir</li>
+<li>✅ <strong>Tutarlı adlandırma</strong> - tüm Service metotlarında <code>get_*</code> ön eki kullanılır</li>
+<li>⚪ <strong>Ek işlem yapmaz</strong> - çağrıyı doğrudan MT5Account’a aktarır</li>
+</ul>
+<p><strong>Son kullanıcılar için:</strong> MT5Service’i doğrudan (Sugar olmadan) kullanıyorsanız, MT5Account metodunu çağırmakla aynı sonucu alırsınız. Bu wrapper’lar ek fayda sağlamaz.</p>
+<p><strong>MT5Sugar için:</strong> Bu metotlar gereklidir; katmanlı mimari nedeniyle Sugar, Account ile doğrudan değil Service üzerinden çalışmalıdır.</p>
+<hr />
+<h2 id="bes-metodun-tamam">Beş metodun tamamı<a class="headerlink" href="#bes-metodun-tamam" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metot</th>
+<th>Döndürdüğü değer</th>
+<th>Uygulama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_opened_tickets()</code></td>
+<td><code>Tuple[List[int], List[int]]</code></td>
+<td>✅ protobuf repeated alanlarını <code>(list(...), list(...))</code> biçimine dönüştürür</td>
+</tr>
+<tr>
+<td><code>get_positions_total()</code></td>
+<td><code>int</code></td>
+<td>⚪ protobuf içindeki <code>data.total_positions</code> alanını çıkarır</td>
+</tr>
+<tr>
+<td><code>get_opened_orders()</code></td>
+<td><code>OpenedOrdersData</code></td>
+<td>⚪ <code>return await self._account.opened_orders(...)</code></td>
+</tr>
+<tr>
+<td><code>get_order_history()</code></td>
+<td><code>OrdersHistoryData</code></td>
+<td>⚪ <code>return await self._account.order_history(...)</code></td>
+</tr>
+<tr>
+<td><code>get_positions_history()</code></td>
+<td><code>PositionsHistoryData</code></td>
+<td>⚪ <code>return await self._account.positions_history(...)</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="temel-kavramlar">Temel kavramlar<a class="headerlink" href="#temel-kavramlar" title="Permanent link">¶</a></h2>
+<h3 id="pozisyonlar-ve-emirler">Pozisyonlar ve emirler<a class="headerlink" href="#pozisyonlar-ve-emirler" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Pozisyon:</strong> Hâlen açık olan bir piyasa pozisyonu (BUY veya SELL)</li>
+<li><strong>Bekleyen emir:</strong> Gerçekleşmeyi bekleyen limit/stop emri</li>
+<li><strong>Geçmiş emir:</strong> Geçmiş emirler (gerçekleşmiş, iptal edilmiş veya reddedilmiş)</li>
+<li><strong>Kapatılmış pozisyon:</strong> Açılıp daha sonra kapatılmış, P&amp;L bilgileri bulunan pozisyon</li>
+</ul>
+<h3 id="ticket-numaralar">Ticket numaraları<a class="headerlink" href="#ticket-numaralar" title="Permanent link">¶</a></h3>
+<ul>
+<li>Her pozisyonun ve emrin benzersiz bir <strong>ticket numarası</strong> (int64) vardır</li>
+<li>Ticket numaraları pozisyonları ve emirleri tanımlamak, değiştirmek ve kapatmak için kullanılır</li>
+<li>Varlık kontrolünü hızlı yapmak için <code>get_opened_tickets()</code> kullanın (tüm veriyi almaktan çok daha hızlıdır)</li>
+</ul>
+<hr />
+<h2 id="metot-imzalar">Metot imzaları<a class="headerlink" href="#metot-imzalar" title="Permanent link">¶</a></h2>
+<h3 id="1-get_positions_total">1) get_positions_total<a class="headerlink" href="#1-get_positions_total" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_positions_total</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p><strong>Açık pozisyonların toplam sayısını döndürür.</strong></p>
+<p><strong>Döndürdüğü değer:</strong> doğrudan <code>int</code> türünde sayı (Data yapısı yoktur)</p>
+<p><strong>Kullanım:</strong> Tüm pozisyonları kapatmadan önce açık pozisyon olup olmadığını hızlıca kontrol edin.</p>
+<p><strong>Teknik ayrıntı:</strong> Düşük seviye API, <code>data.total_positions</code> alanı içeren protobuf döndürür. Bu metot sayıyı otomatik olarak çıkarır.</p>
+<hr />
+<h3 id="2-get_opened_orders">2) get_opened_orders<a class="headerlink" href="#2-get_opened_orders" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_opened_orders</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">sort_mode</span><span class="p">:</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">BMT5_ENUM_OPENED_ORDER_SORT_TYPE</span> <span class="o">=</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">BMT5_OPENED_ORDER_SORT_BY_OPEN_TIME_ASC</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>  <span class="c1"># OpenedOrdersData</span>
+</code></pre></div>
+<p><strong>Tüm açık pozisyonları ve bekleyen emirleri ayrıntılarıyla alır.</strong></p>
+<p><strong>Argümanlar:</strong></p>
+<ul>
+<li><code>sort_mode</code>: sonuçların sıralama biçimi (varsayılan: açılış zamanına göre artan)</li>
+</ul>
+<p><strong>Döndürdüğü değer:</strong> aşağıdakileri içeren <code>OpenedOrdersData</code> protobuf nesnesi:</p>
+<ul>
+<li><code>position_infos</code>: PositionInfo listesi (ticket, symbol, hacim, kâr, SL/TP vb.)</li>
+<li><code>opened_orders</code>: OpenedOrderInfo listesi (ticket, symbol, hacim, tür, SL/TP vb.)</li>
+</ul>
+<p><strong>Kullanılabilir sıralama biçimleri:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">BMT5_OPENED_ORDER_SORT_BY_OPEN_TIME_ASC</span>     <span class="c1"># Önce en eskiler</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">BMT5_OPENED_ORDER_SORT_BY_OPEN_TIME_DESC</span>    <span class="c1"># Önce en yeniler</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">BMT5_OPENED_ORDER_SORT_BY_ORDER_TICKET_ID_ASC</span>   <span class="c1"># Ticket numarasına göre artan sıralama</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">BMT5_OPENED_ORDER_SORT_BY_ORDER_TICKET_ID_DESC</span>  <span class="c1"># Ticket numarasına göre azalan sıralama</span>
+</code></pre></div>
+<p><strong>Teknik ayrıntı:</strong> Pozisyon ve emirlerle ilgili tüm ayrıntıları içeren protobuf verisini döndürür. Yalnızca ticket numaraları gerekiyorsa (daha hızlıdır) <code>get_opened_tickets()</code> kullanın.</p>
+<hr />
+<h3 id="3-get_opened_tickets">3) get_opened_tickets<a class="headerlink" href="#3-get_opened_tickets" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_opened_tickets</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span>
+</code></pre></div>
+<p><strong>Yalnızca ticket numaralarını alır (hafif ve hızlı).</strong></p>
+<p><strong>Döndürdüğü değer:</strong> <code>Tuple[position_tickets, order_tickets]</code></p>
+<ul>
+<li><code>position_tickets</code>: pozisyon ticket numaralarının listesi</li>
+<li><code>order_tickets</code>: bekleyen emir ticket numaralarının listesi</li>
+</ul>
+<p><strong>Teknik ayrıntı:</strong> Düşük seviye API, iki tekrarlanan int64 alanı içeren OpenedOrdersTicketsData döndürür. Bu metot, pozisyon ve emirlerin tüm ayrıntılarını ayrıştırmadan her iki listeyi de çıkarır.</p>
+<p><strong>Avantajı:</strong> Varlık kontrolü veya sayım için yalnızca ticket ID’leri gerekiyorsa <code>get_opened_orders()</code> metodundan 10-20 kat daha hızlıdır.</p>
+<p><strong>Kullanım alanları:</strong></p>
+<ul>
+<li>Belirli bir ticket’ın mevcut olup olmadığını kontrol etme</li>
+<li>Pozisyonları ve emirleri hızlıca sayma</li>
+<li>Yeni pozisyonları izleme (ticket listelerini karşılaştırma)</li>
+<li>Değişiklik yapmadan önce ticket’ı doğrulama</li>
+</ul>
+<hr />
+<h3 id="4-get_order_history">4) get_order_history<a class="headerlink" href="#4-get_order_history" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_order_history</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">from_dt</span><span class="p">:</span> <span class="n">datetime</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">to_dt</span><span class="p">:</span> <span class="n">datetime</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">sort_mode</span><span class="p">:</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">BMT5_ENUM_ORDER_HISTORY_SORT_TYPE</span> <span class="o">=</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">BMT5_SORT_BY_CLOSE_TIME_DESC</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">page_number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">items_per_page</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>  <span class="c1"># OrdersHistoryData</span>
+</code></pre></div>
+<p><strong>Belirli bir zaman aralığındaki geçmiş emirleri ve işlemleri alır.</strong></p>
+<p><strong>Argümanlar:</strong></p>
+<ul>
+<li><code>from_dt</code>: başlangıç zamanı (datetime)</li>
+<li><code>to_dt</code>: bitiş zamanı (datetime)</li>
+<li><code>sort_mode</code>: sıralama biçimi (varsayılan: kapanış zamanına göre azalan)</li>
+<li><code>page_number</code>: sayfalama için sayfa numarası (0’dan başlar)</li>
+<li><code>items_per_page</code>: sayfa başına öğe sayısı (varsayılan: 50)</li>
+</ul>
+<p><strong>Döndürdüğü değer:</strong> aşağıdakileri içeren <code>OrdersHistoryData</code> protobuf nesnesi:
+- <code>order_history_infos</code>: OrderHistoryInfo listesi (emirler ve ilişkili işlemler)</p>
+<p><strong>Kullanılabilir sıralama biçimleri:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">BMT5_SORT_BY_CLOSE_TIME_DESC</span>    <span class="c1"># Önce en yeniler (varsayılan)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">BMT5_SORT_BY_CLOSE_TIME_ASC</span>     <span class="c1"># Önce en eskiler</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">BMT5_SORT_BY_TICKET_DESC</span>        <span class="c1"># Ticket numarasına göre azalan sıralama</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">BMT5_SORT_BY_TICKET_ASC</span>         <span class="c1"># Ticket numarasına göre artan sıralama</span>
+</code></pre></div>
+<p><strong>Teknik ayrıntı:</strong> Tekrarlanan alan içeren protobuf OrdersHistoryData döndürür. Büyük sonuç kümelerinde sayfalamayı destekler.</p>
+<p><strong>Not:</strong> P&amp;L hesaplamalarıyla birlikte kapatılmış pozisyonlar için bunun yerine <code>get_positions_history()</code> kullanın (kâr bilgilerini daha ayrıntılı sunar).</p>
+<hr />
+<h3 id="5-get_positions_history">5) get_positions_history<a class="headerlink" href="#5-get_positions_history" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_positions_history</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">sort_type</span><span class="p">:</span> <span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">AH_ENUM_POSITIONS_HISTORY_SORT_TYPE</span><span class="p">,</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">open_from</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">open_to</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">page</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="n">deadline</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="n">cancellation_event</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>  <span class="c1"># PositionsHistoryData</span>
+</code></pre></div>
+<p><strong>Kapatılmış pozisyonların geçmişini P&amp;L ayrıntılarıyla alır.</strong></p>
+<p><strong>Argümanlar:</strong></p>
+<ul>
+<li><code>sort_type</code>: sıralama türü (zorunlu)</li>
+<li><code>open_from</code>: açılış zamanı filtresinin başlangıcı (isteğe bağlı)</li>
+<li><code>open_to</code>: açılış zamanı filtresinin bitişi (isteğe bağlı)</li>
+<li><code>page</code>: sayfa numarası (0’dan başlar; varsayılan: 0)</li>
+<li><code>size</code>: sayfa başına öğe sayısı (varsayılan: 10)</li>
+</ul>
+<p><strong>Döndürdüğü değer:</strong> aşağıdakileri içeren <code>PositionsHistoryData</code> protobuf nesnesi:</p>
+<ul>
+<li>
+<p><code>history_positions</code>: aşağıdaki bilgileri içeren PositionHistoryInfo listesi:</p>
+</li>
+<li>
+<p>Ticket, sembol, hacim ve tür</p>
+</li>
+<li>Açılış ve kapanış zamanı</li>
+<li>Açılış ve kapanış fiyatı</li>
+<li>Kâr, komisyon ve swap</li>
+<li>SL ve TP</li>
+</ul>
+<p><strong>Kullanılabilir sıralama türleri:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">AH_POSITION_OPEN_TIME_ASC</span>       <span class="c1"># Önce en eski açılış zamanı</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">AH_POSITION_OPEN_TIME_DESC</span>      <span class="c1"># Önce en yeni açılış zamanı</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">AH_POSITION_TICKET_ASC</span>          <span class="c1"># Pozisyon ticket numarasına göre artan sıralama</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">AH_POSITION_TICKET_DESC</span>         <span class="c1"># Pozisyon ticket numarasına göre azalan sıralama</span>
+</code></pre></div>
+<p><strong>Teknik ayrıntı:</strong> protobuf PositionsHistoryData döndürür. Her PositionHistoryInfo içinde kâr, komisyon, swap, açılış/kapanış saatleri ve fiyatları bulunur.</p>
+<p><strong>Not:</strong> Pozisyonları açılış zamanına göre filtreler (kapanış zamanına göre değil). Kâr hesaplama ve kapatılmış pozisyon analizi için <code>get_order_history()</code> metodundan daha uygundur.</p>
+<hr />
+<h2 id="kullanm-ornekleri">🔗 Kullanım örnekleri<a class="headerlink" href="#kullanm-ornekleri" title="Permanent link">¶</a></h2>
+<h3 id="ornek-1-ticket-numaralarn-alma-hzl-ve-faydal-yontem">Örnek 1: Ticket numaralarını alma (hızlı ve faydalı yöntem)<a class="headerlink" href="#ornek-1-ticket-numaralarn-alma-hzl-ve-faydal-yontem" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list_open_tickets</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="sd">"""Yalnızca ticket numaralarını alır (tüm veriyi almaktan 10-20 kat hızlıdır)."""</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="c1"># Hızlı yöntem: yalnızca ticket numaraları</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">position_tickets</span><span class="p">,</span> <span class="n">order_tickets</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_opened_tickets</span><span class="p">()</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Açık pozisyonlar (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">position_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">):"</span><span class="p">)</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">position_tickets</span><span class="p">:</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Pozisyon #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Bekleyen emirler (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">order_tickets</span><span class="p">)</span><span class="si">}</span><span class="s2">):"</span><span class="p">)</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">order_tickets</span><span class="p">:</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Emir #</span><span class="si">{</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>    <span class="k">return</span> <span class="n">position_tickets</span><span class="p">,</span> <span class="n">order_tickets</span>
+</code></pre></div>
+<hr />
+<h3 id="ornek-2-pozisyonlarn-tum-ayrntlarn-alma">Örnek 2: Pozisyonların tüm ayrıntılarını alma<a class="headerlink" href="#ornek-2-pozisyonlarn-tum-ayrntlarn-alma" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">mt5_term_api_account_helper_pb2</span> <span class="k">as</span> <span class="n">account_helper_pb2</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">display_open_positions</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="sd">"""Tüm açık pozisyonların ve emirlerin ayrıntılarını alır."""</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="c1"># Tüm verileri al (açılış zamanına göre, en yeniden başlayarak)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_opened_orders</span><span class="p">(</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>        <span class="n">sort_mode</span><span class="o">=</span><span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">BMT5_OPENED_ORDER_SORT_BY_OPEN_TIME_DESC</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="p">)</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"AÇIK POZİSYONLAR:"</span><span class="p">)</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">80</span><span class="p">)</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">position_infos</span><span class="p">:</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ticket: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Sembol: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Tür: </span><span class="si">{</span><span class="s1">'BUY'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">pos</span><span class="o">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'SELL'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Hacim: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Açılış fiyatı: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">price_open</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Güncel fiyat: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">price_current</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Kâr: $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  SL: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">stop_loss</span><span class="si">}</span><span class="s2">, TP: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">take_profit</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>        <span class="nb">print</span><span class="p">()</span>
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">BEKLEYEN EMİRLER:"</span><span class="p">)</span>
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">80</span><span class="p">)</span>
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>    <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">opened_orders</span><span class="p">:</span>
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ticket: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Sembol: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Tür: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Hacim: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">volume_current</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Fiyat: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">price_open</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-34" name="__codelineno-13-34" href="#__codelineno-13-34"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  SL: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">stop_loss</span><span class="si">}</span><span class="s2">, TP: </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">take_profit</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-35" name="__codelineno-13-35" href="#__codelineno-13-35"></a>        <span class="nb">print</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h3 id="ornek-3-kapatlms-pozisyonlar-pl-bilgileriyle-alma">Örnek 3: Kapatılmış pozisyonları P&amp;L bilgileriyle alma<a class="headerlink" href="#ornek-3-kapatlms-pozisyonlar-pl-bilgileriyle-alma" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">MetaRpcMT5</span><span class="w"> </span><span class="kn">import</span> <span class="n">mt5_term_api_account_helper_pb2</span> <span class="k">as</span> <span class="n">account_helper_pb2</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">analyze_closed_positions</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="n">MT5Service</span><span class="p">):</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="sd">"""Son 30 günde kapatılmış pozisyonları analiz eder."""</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">to_dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    <span class="n">from_dt</span> <span class="o">=</span> <span class="n">to_dt</span> <span class="o">-</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    <span class="c1"># Pozisyon geçmişini açılış zamanına göre sırala (en yeniden başlayarak)</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_positions_history</span><span class="p">(</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>        <span class="n">sort_type</span><span class="o">=</span><span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">AH_POSITION_OPEN_TIME_DESC</span><span class="p">,</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>        <span class="n">open_from</span><span class="o">=</span><span class="n">from_dt</span><span class="p">,</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>        <span class="n">open_to</span><span class="o">=</span><span class="n">to_dt</span><span class="p">,</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        <span class="n">page</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>        <span class="n">size</span><span class="o">=</span><span class="mi">50</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>    <span class="p">)</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>    <span class="n">total_profit</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>    <span class="n">wins</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>    <span class="n">losses</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"KAPATILMIŞ POZİSYONLAR (Son 30 gün):"</span><span class="p">)</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">80</span><span class="p">)</span>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>
+<a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a>    <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">history</span><span class="o">.</span><span class="n">history_positions</span><span class="p">:</span>
+<a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>        <span class="n">profit</span> <span class="o">=</span> <span class="n">pos</span><span class="o">.</span><span class="n">profit</span> <span class="o">+</span> <span class="n">pos</span><span class="o">.</span><span class="n">swap</span> <span class="o">-</span> <span class="n">pos</span><span class="o">.</span><span class="n">commission</span>
+<a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a>
+<a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ticket: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">ticket</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Sembol: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Tür: </span><span class="si">{</span><span class="s1">'BUY'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">pos</span><span class="o">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'SELL'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Hacim: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Açılış: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">open_price</span><span class="si">}</span><span class="s2"> -&gt; Kapanış: </span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">close_price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Kâr: $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Swap: $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">swap</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Komisyon: $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">commission</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-37" name="__codelineno-14-37" href="#__codelineno-14-37"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Net P&amp;L: $</span><span class="si">{</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-38" name="__codelineno-14-38" href="#__codelineno-14-38"></a>        <span class="nb">print</span><span class="p">()</span>
+<a id="__codelineno-14-39" name="__codelineno-14-39" href="#__codelineno-14-39"></a>
+<a id="__codelineno-14-40" name="__codelineno-14-40" href="#__codelineno-14-40"></a>        <span class="n">total_profit</span> <span class="o">+=</span> <span class="n">profit</span>
+<a id="__codelineno-14-41" name="__codelineno-14-41" href="#__codelineno-14-41"></a>        <span class="k">if</span> <span class="n">profit</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-14-42" name="__codelineno-14-42" href="#__codelineno-14-42"></a>            <span class="n">wins</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-14-43" name="__codelineno-14-43" href="#__codelineno-14-43"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-14-44" name="__codelineno-14-44" href="#__codelineno-14-44"></a>            <span class="n">losses</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-14-45" name="__codelineno-14-45" href="#__codelineno-14-45"></a>
+<a id="__codelineno-14-46" name="__codelineno-14-46" href="#__codelineno-14-46"></a>    <span class="c1"># İstatistikler</span>
+<a id="__codelineno-14-47" name="__codelineno-14-47" href="#__codelineno-14-47"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">80</span><span class="p">)</span>
+<a id="__codelineno-14-48" name="__codelineno-14-48" href="#__codelineno-14-48"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Toplam işlem: </span><span class="si">{</span><span class="n">wins</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">losses</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-49" name="__codelineno-14-49" href="#__codelineno-14-49"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kârlı: </span><span class="si">{</span><span class="n">wins</span><span class="si">}</span><span class="s2">, Zararlı: </span><span class="si">{</span><span class="n">losses</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-14-50" name="__codelineno-14-50" href="#__codelineno-14-50"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kârlı işlem oranı: </span><span class="si">{</span><span class="n">wins</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">wins</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">losses</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<a id="__codelineno-14-51" name="__codelineno-14-51" href="#__codelineno-14-51"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Toplam P&amp;L: $</span><span class="si">{</span><span class="n">total_profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="hangi-metodu-ne-zaman-kullanmal">Hangi metodu ne zaman kullanmalı?<a class="headerlink" href="#hangi-metodu-ne-zaman-kullanmal" title="Permanent link">¶</a></h2>
+<h3 id="get_opened_tickets-kullann">get_opened_tickets() kullanın<a class="headerlink" href="#get_opened_tickets-kullann" title="Permanent link">¶</a></h3>
+<p><strong>Şu durumlarda kullanın:</strong></p>
+<ul>
+<li>Tüm ayrıntılar yerine yalnızca ticket numaralarına ihtiyacınız varsa</li>
+<li>Belirli bir ticket’ın mevcut olup olmadığını kontrol ediyorsanız</li>
+<li>Pozisyon veya emir sayısını öğreniyorsanız</li>
+<li>Yeni pozisyonları düzenli sorgulamayla izliyorsanız</li>
+<li>Performans sizin için kritikse</li>
+</ul>
+<p><strong>Avantajı:</strong> <code>get_opened_orders()</code> metodundan 10-20 kat daha hızlıdır</p>
+<p><strong>Örnek:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">pos_tickets</span><span class="p">,</span> <span class="n">order_tickets</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_opened_tickets</span><span class="p">()</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">if</span> <span class="mi">12345</span> <span class="ow">in</span> <span class="n">pos_tickets</span><span class="p">:</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Pozisyon açık"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="get_opened_orders-kullann">get_opened_orders() kullanın<a class="headerlink" href="#get_opened_orders-kullann" title="Permanent link">¶</a></h3>
+<p><strong>Şu durumlarda kullanın:</strong></p>
+<ul>
+<li>Pozisyon ve emirlerin tüm ayrıntılarına ihtiyacınız varsa</li>
+<li>Pozisyon bilgilerini (kâr, SL/TP, fiyatlar) gösteriyorsanız</li>
+<li>Açık işlemleri analiz ediyorsanız</li>
+<li>pano hazırlıyorsanız</li>
+</ul>
+<p><strong>Örnek:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_opened_orders</span><span class="p">()</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">position_infos</span><span class="p">:</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">symbol</span><span class="si">}</span><span class="s2">: Kâr $</span><span class="si">{</span><span class="n">pos</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="get_positions_total-kullann">get_positions_total() kullanın<a class="headerlink" href="#get_positions_total-kullann" title="Permanent link">¶</a></h3>
+<p><strong>Şu durumlarda kullanın:</strong></p>
+<ul>
+<li>Sayıyı hızlıca kontrol ediyorsanız</li>
+<li>Basit bir evet/hayır kontrolü yapıyorsanız (açık pozisyon var mı?)</li>
+<li>Tüm pozisyonları kapatmadan önce</li>
+</ul>
+<p><strong>Örnek:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">if</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_positions_total</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Açık pozisyon yok"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="get_order_history-kullann">get_order_history() kullanın<a class="headerlink" href="#get_order_history-kullann" title="Permanent link">¶</a></h3>
+<p><strong>Şu durumlarda kullanın:</strong></p>
+<ul>
+<li>Emir gerçekleşme geçmişini analiz ediyorsanız</li>
+<li>Emir durumlarını (gerçekleşti, iptal edildi, reddedildi) kontrol ediyorsanız</li>
+<li>Tüm alım satım etkinliğini (emirler ve işlemler) gözden geçiriyorsanız</li>
+</ul>
+<p><strong>Örnek:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_order_history</span><span class="p">(</span><span class="n">from_dt</span><span class="p">,</span> <span class="n">to_dt</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="get_positions_history-kullann">get_positions_history() kullanın<a class="headerlink" href="#get_positions_history-kullann" title="Permanent link">¶</a></h3>
+<p><strong>Şu durumlarda kullanın:</strong></p>
+<ul>
+<li>Alım satım performansını (P&amp;L) hesaplıyorsanız</li>
+<li>Yalnızca kapatılmış pozisyonları analiz ediyorsanız</li>
+<li>Kâr, komisyon ve swap ayrıntılarına ihtiyacınız varsa</li>
+<li>İşlem günlüğü hazırlıyorsanız</li>
+</ul>
+<p><strong>Örnek:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">get_positions_history</span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    <span class="n">sort_type</span><span class="o">=</span><span class="n">account_helper_pb2</span><span class="o">.</span><span class="n">AH_POSITION_OPEN_TIME_DESC</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="oneriler">Öneriler<a class="headerlink" href="#oneriler" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Ticket listeleri için</strong> - <code>get_opened_tickets()</code> kullanın (protobuf repeated alanlarını Python listelerine dönüştürür)</li>
+<li><strong>Pozisyonları görüntülemek için</strong> - <code>get_opened_orders()</code> kullanın veya doğrudan MT5Account’ı çağırın (aynı sonucu verir)</li>
+<li><strong>Hızlı sayım için</strong> - <code>get_positions_total()</code> kullanın veya doğrudan MT5Account’ı çağırın (aynı sonucu verir)</li>
+<li><strong>P&amp;L analizi için</strong> - <code>get_positions_history()</code> kullanın veya doğrudan MT5Account’ı çağırın (aynı sonucu verir)</li>
+<li><strong>Emirleri takip etmek için</strong> - <code>get_order_history()</code> kullanın veya doğrudan MT5Account’ı çağırın (aynı sonucu verir)</li>
+</ol>
+<p><strong>Özet:</strong> Yalnızca <code>get_opened_tickets()</code> listelere dönüştürme yaparak ek fayda sağlar. Diğer metotlar çağrıyı doğrudan iletir; Service’i tek başına kullanıyorsanız MT5Account’ı çağırın.</p>
+<hr />
+<h2 id="ilgili-bolumler">📚 İlgili bölümler<a class="headerlink" href="#ilgili-bolumler" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../MT5Service.Overview/">MT5Service genel bakış</a> - orta seviye API’ye genel bakış</li>
+<li><a href="../1.%20Account_Information/">Hesap metotları (orta seviye)</a> - hesap bilgisi metotları</li>
+<li><a href="../2.%20Symbol_Information/">Sembol metotları (orta seviye)</a> - sembol bilgisi metotları</li>
+<li><a href="../5.%20Trading_Operations/">Alım satım metotları (orta seviye)</a> - emir gönderme ve değiştirme</li>
+<li><a href="../6.%20Streaming_Methods/">veri akışı metotları (orta seviye)</a> - gerçek zamanlı pozisyon güncellemeleri</li>
+<li><a href="../../MT5Account/MT5Account.Master.Overview/">Pozisyonlar ve emirler (düşük seviye)</a> - düşük seviye API</li>
+<li><a href="../MT5Service.Overview/">MT5Service API başvurusu</a> - orta seviye API’nin tüm açıklamaları</li>
+</ul>
+<hr />
+<h2 id="ozet">Özet<a class="headerlink" href="#ozet" title="Permanent link">¶</a></h2>
+<p><strong>Son kullanıcılar için gerçek fayda:</strong></p>
+<ul>
+<li>✅ <code>get_opened_tickets()</code> - protobuf repeated alanlarını Python listelerine dönüştürür (elle <code>list()</code> kullanmaktan daha düzenli)</li>
+<li>⚪ <code>get_positions_total()</code> - Basit alan çıkarma (<code>data.total_positions</code>)</li>
+</ul>
+<p><strong>Mimari katman (MT5Sugar için):</strong></p>
+<ul>
+<li>⚪ <code>get_opened_orders()</code>, <code>get_order_history()</code>, <code>get_positions_history()</code> - Çağrıyı doğrudan MT5Account’a aktarır</li>
+<li>Katmanlı mimariyi (Sugar → Service → Account) korumak için MT5Sugar tarafından kullanılır</li>
+<li>MT5Service’i doğrudan kullanıyorsanız ek fayda sağlamaz; bunun yerine MT5Account’ı çağırın</li>
+</ul>
+<p><strong>Sembol metotlarından temel farkı:</strong></p>
+<ul>
+<li>Sembol metotları: MT5Account protobuf Data döndürür → Service alanları çıkarır ve dönüştürür → <strong>gerçek fayda sağlar</strong></li>
+<li>Pozisyon metotları: MT5Account protobuf Data döndürür → Service çoğunlukla çağrıyı iletir → <strong>sınırlı fayda sağlar</strong></li>
+</ul>
+<p><strong>Öneri:</strong></p>
+<ul>
+<li><strong>MT5Sugar mı kullanıyorsunuz?</strong> Bu metotlar mimari katmanlar üzerinden sorunsuz çalışır</li>
+<li><strong>MT5Service’i doğrudan mı kullanıyorsunuz?</strong> Daha düzenli listeler için yalnızca <code>get_opened_tickets()</code> kullanın. Diğer işlemler için MT5Account’ı çağırın.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Altbilgi" >
+        
+          
+          <a href="../2.%20Symbol_Information/" class="md-footer__link md-footer__link--prev" aria-label="Önceki: ✅ MT5Service - Sembol Metotları (Orta Seviye API)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Önceki
+              </span>
+              <div class="md-ellipsis">
+                ✅ MT5Service - Sembol Metotları (Orta Seviye API)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../4.%20Market_Depth/" class="md-footer__link md-footer__link--next" aria-label="Sonraki: MT5Service - Piyasa Derinliği Metotları (Orta Seviye API)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sonraki
+              </span>
+              <div class="md-ellipsis">
+                MT5Service - Piyasa Derinliği Metotları (Orta Seviye API)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

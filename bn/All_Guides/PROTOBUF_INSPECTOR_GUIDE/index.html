@@ -1,0 +1,3571 @@
+
+<!doctype html>
+<html lang="bn" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/bn/All_Guides/PROTOBUF_INSPECTOR_GUIDE/">
+      
+      
+        <link rel="prev" href="../ENUMS_USAGE_REFERENCE/">
+      
+      
+        <link rel="next" href="../USERCODE_SANDBOX_GUIDE/">
+      
+      
+        
+          <link rel="alternate" href="../../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ro">
+        
+          <link rel="alternate" href="../../../hu/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="./" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Protobuf Inspector - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#protobuf-inspector-" class="md-skip">
+          কনটেন্টে যান
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="হেডার">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Protobuf Inspector
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="ভাষা নির্বাচন করুণ">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">BD</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hu/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="hu"
+               class="md-select__link lang-link">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/All_Guides/PROTOBUF_INSPECTOR_GUIDE/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="bn"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="অনুসন্ধান করুন" placeholder="অনুসন্ধান করুন" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="অনুসন্ধান করুন">
+        
+        <button type="reset" class="md-search__icon md-icon" title="রিসেট" aria-label="রিসেট" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            অনুসন্ধান শুরু করা হচ্ছে
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="রিপোজিটরিতে যান" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ন্যাভিগেশন" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="রিপোজিটরিতে যান" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    মূল পৃষ্ঠা
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    গাইড
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    গাইড
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    শুরু করুন
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    প্রথম প্রজেক্ট
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    প্রজেক্ট ম্যাপ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    গ্লসারি
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MT5_For_Beginners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 নতুনদের জন্য
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC স্ট্রিমিং
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    রিটার্ন কোড
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM নির্দেশিকা
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf Inspector
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf Inspector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="সূচি তালিকা">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      সূচি তালিকা
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏛️ এই টুলটি কী করে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 শুরু করা
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏁 শুরু করা">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspector চালানো
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧰 উপলব্ধ কমান্ডসমূহ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারিক উদাহরণ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ব্যবহারিক উদাহরণ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positioninfo-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ১: PositionInfo-তে কোন কোন ফিল্ড রয়েছে তা খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ticket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ২: কোন টাইপগুলোতে "ticket" ফিল্ড রয়েছে তা খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order_type-enum-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৩: ORDER_TYPE enum-এর সব মান দেখা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-order_type-enum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৩a: স্ট্রিমিং ইভেন্টের ORDER_TYPE enum দেখা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#position-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৪: "Position"-সম্পর্কিত সব টাইপ খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৫: উপলব্ধ সব টাইপ প্রদর্শন করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#double" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৬: সব double ফিল্ড খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৭: enum কোথায় ব্যবহৃত হয়েছে তা খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৮: টাইপ JSON-এ এক্সপোর্ট করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৯: পরিসংখ্যান প্রদর্শন করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ১০: শুধু Request টাইপের তালিকা প্রদর্শন করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📦 সাধারণ ব্যবহারের ক্ষেত্রসমূহ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📦 সাধারণ ব্যবহারের ক্ষেত্রসমূহ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#field-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ১: "'field not found' এরর পাওয়া যাচ্ছে"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ২: "X-এ কোন কোন ফিল্ড রয়েছে?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enum-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৩: "enum-এর বৈধ মানগুলো কী কী?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৪: "পজিশন-সম্পর্কিত টাইপগুলো খুঁজে বের করতে হবে"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৫: "কী কী উপলব্ধ রয়েছে তা দেখতে চাই"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৬: "মূল্য-সম্পর্কিত সব ফিল্ড প্রয়োজন"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enum_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৭: "এই enum কোথায় ব্যবহৃত হয়েছে?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৮: "ডকুমেন্টেশন তৈরি করা"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ℹ️ পরিসংখ্যান
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enum_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        গুরুত্বপূর্ণ enum (নিয়মিত ব্যবহৃত)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        বৈশিষ্ট্যসমূহ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ইন্টারঅ্যাক্টিভ সেশনের উদাহরণ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        বাস্তবায়নের বিস্তারিত
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        প্রযুক্তিগত নোট
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কখন এই টুলটি ব্যবহার করবেন
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        টিপস ও কৌশল
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        দ্রুত শুরু করার কার্যপ্রবাহ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        শেখার সেশনের উদাহরণ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        সমস্যা সমাধান
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কমান্ডের সংক্ষিপ্ত রেফারেন্স
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Code Sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK পরিবার
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API রেফারেন্স
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API রেফারেন্স
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    কৌশল
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    কৌশল
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    প্রধান পরিচিতি
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="সূচি তালিকা">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      সূচি তালিকা
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏛️ এই টুলটি কী করে
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 শুরু করা
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏁 শুরু করা">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspector চালানো
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧰 উপলব্ধ কমান্ডসমূহ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারিক উদাহরণ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ব্যবহারিক উদাহরণ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positioninfo-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ১: PositionInfo-তে কোন কোন ফিল্ড রয়েছে তা খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ticket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ২: কোন টাইপগুলোতে "ticket" ফিল্ড রয়েছে তা খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order_type-enum-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৩: ORDER_TYPE enum-এর সব মান দেখা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-order_type-enum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৩a: স্ট্রিমিং ইভেন্টের ORDER_TYPE enum দেখা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#position-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৪: "Position"-সম্পর্কিত সব টাইপ খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৫: উপলব্ধ সব টাইপ প্রদর্শন করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#double" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৬: সব double ফিল্ড খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৭: enum কোথায় ব্যবহৃত হয়েছে তা খুঁজে বের করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৮: টাইপ JSON-এ এক্সপোর্ট করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ৯: পরিসংখ্যান প্রদর্শন করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        উদাহরণ ১০: শুধু Request টাইপের তালিকা প্রদর্শন করা
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📦 সাধারণ ব্যবহারের ক্ষেত্রসমূহ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📦 সাধারণ ব্যবহারের ক্ষেত্রসমূহ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#field-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ১: "'field not found' এরর পাওয়া যাচ্ছে"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ২: "X-এ কোন কোন ফিল্ড রয়েছে?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enum-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৩: "enum-এর বৈধ মানগুলো কী কী?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৪: "পজিশন-সম্পর্কিত টাইপগুলো খুঁজে বের করতে হবে"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৫: "কী কী উপলব্ধ রয়েছে তা দেখতে চাই"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৬: "মূল্য-সম্পর্কিত সব ফিল্ড প্রয়োজন"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enum_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৭: "এই enum কোথায় ব্যবহৃত হয়েছে?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ব্যবহারের ক্ষেত্র ৮: "ডকুমেন্টেশন তৈরি করা"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ℹ️ পরিসংখ্যান
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enum_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        গুরুত্বপূর্ণ enum (নিয়মিত ব্যবহৃত)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        বৈশিষ্ট্যসমূহ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ইন্টারঅ্যাক্টিভ সেশনের উদাহরণ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        বাস্তবায়নের বিস্তারিত
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        প্রযুক্তিগত নোট
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কখন এই টুলটি ব্যবহার করবেন
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        টিপস ও কৌশল
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        দ্রুত শুরু করার কার্যপ্রবাহ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        শেখার সেশনের উদাহরণ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        সমস্যা সমাধান
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        কমান্ডের সংক্ষিপ্ত রেফারেন্স
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="protobuf-inspector-">Protobuf Inspector - ইন্টারঅ্যাক্টিভ টাইপ এক্সপ্লোরার<a class="headerlink" href="#protobuf-inspector-" title="Permanent link">¶</a></h1>
+<blockquote>
+<p><strong>MT5 gRPC API-এর protobuf টাইপ, ফিল্ড, enum এবং ডেটা স্ট্রাকচার অন্বেষণের জন্য ইন্টারঅ্যাক্টিভ ডেভেলপার ইউটিলিটি</strong></p>
+</blockquote>
+<hr />
+<h2 id="_1">🏛️ এই টুলটি কী করে<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>Protobuf Inspector হলো একটি <strong>ইন্টারঅ্যাক্টিভ কমান্ড-লাইন টুল</strong>, যা আপনাকে MT5 gRPC API-এর স্ট্রাকচার অন্বেষণ করতে সাহায্য করে:</p>
+<ul>
+<li>টাইপ, ফিল্ড এবং enum-এর ইন্টারঅ্যাক্টিভ অনুসন্ধান</li>
+<li>protobuf মেসেজ স্ট্রাকচারের রিয়েল-টাইম পরিদর্শন</li>
+<li>ফিল্ড-ভিত্তিক অনুসন্ধান — কোন টাইপে নির্দিষ্ট ফিল্ড রয়েছে তা খুঁজে বের করা</li>
+<li>ফিল্ডের ডেটা টাইপ অনুযায়ী অনুসন্ধান — double, string, enum ইত্যাদি</li>
+<li>enum-এর সম্ভাব্য সব মান অন্বেষণ</li>
+<li>enum ব্যবহারের অবস্থান শনাক্তকরণ — নির্দিষ্ট enum কোথায় ব্যবহৃত হয়েছে তা খুঁজে বের করা</li>
+<li>ফিল্টারসহ টাইপ ব্রাউজিং — ক্যাটাগরি অনুযায়ী টাইপের তালিকা প্রদর্শন</li>
+<li>JSON এক্সপোর্ট — টাইপ স্ট্রাকচার JSON হিসেবে এক্সপোর্ট করে ডকুমেন্টেশনে ব্যবহার</li>
+<li>পরিসংখ্যান: ফিল্ডের ধরন, enum-এর সংখ্যা ও অন্যান্য মেট্রিক</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">এই গাইডের সংখ্যাগুলো বর্তমান অবস্থার একটি স্ন্যাপশট</p>
+<p>নিচের সংখ্যা এবং নমুনা আউটপুটগুলো বর্তমান <code>MetaRpcMT5</code> protobuf প্যাকেজ থেকে সংগ্রহ করা হয়েছে। API-এর উন্নয়নের সঙ্গে সঙ্গে <strong>এগুলোর সংখ্যা বৃদ্ধি পায়</strong>, তাই আপনার ক্ষেত্রে মোট সংখ্যা ভিন্ন হতে পারে — বর্তমান মান জানতে নিজে <code>stats</code> এবং অন্যান্য কমান্ড চালান। কমান্ড এবং কাজের পদ্ধতি একই থাকবে।</p>
+</div>
+<hr />
+<h2 id="_2">🏁 শুরু করা<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h3 id="inspector">Inspector চালানো<a class="headerlink" href="#inspector" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>examples
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>main.py<span class="w"> </span>inspect
+</code></pre></div>
+<p>আপনি একটি ইন্টারঅ্যাক্টিভ প্রম্পট দেখতে পাবেন:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>===========================================================
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>MT5 PROTOBUF TYPES INSPECTOR
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>===========================================================
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  Discovered 216 protobuf message types
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  Discovered 60 enum types
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  Type 'help' to see available commands
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>  Type 'list' to see all types
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>===========================================================
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>&gt;
+</code></pre></div>
+<hr />
+<h2 id="_3">🧰 উপলব্ধ কমান্ডসমূহ<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>কমান্ড</th>
+<th>বিবরণ</th>
+<th>উদাহরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list</code> অথবা <code>ls</code></td>
+<td>উপলব্ধ সব protobuf টাইপ প্রদর্শন করে</td>
+<td><code>list</code></td>
+</tr>
+<tr>
+<td><code>list --request</code></td>
+<td>শুধু Request টাইপ প্রদর্শন করে</td>
+<td><code>list --request</code></td>
+</tr>
+<tr>
+<td><code>list --reply</code></td>
+<td>শুধু Reply টাইপ প্রদর্শন করে</td>
+<td><code>list --reply</code></td>
+</tr>
+<tr>
+<td><code>list --data</code></td>
+<td>শুধু Data টাইপ প্রদর্শন করে</td>
+<td><code>list --data</code></td>
+</tr>
+<tr>
+<td><code>list --info</code></td>
+<td>শুধু Info টাইপ প্রদর্শন করে</td>
+<td><code>list --info</code></td>
+</tr>
+<tr>
+<td><code>&lt;TypeName&gt;</code></td>
+<td>নির্দিষ্ট টাইপের স্ট্রাকচার পরিদর্শন করে</td>
+<td><code>PositionInfo</code></td>
+</tr>
+<tr>
+<td><code>search &lt;text&gt;</code> অথবা <code>find &lt;text&gt;</code></td>
+<td>নির্দিষ্ট টেক্সট রয়েছে এমন টাইপ অনুসন্ধান করে</td>
+<td><code>search Order</code></td>
+</tr>
+<tr>
+<td><code>field &lt;name&gt;</code></td>
+<td>নির্দিষ্ট ফিল্ড রয়েছে এমন সব টাইপ খুঁজে বের করে</td>
+<td><code>field ticket</code></td>
+</tr>
+<tr>
+<td><code>findtype &lt;type&gt;</code></td>
+<td>নির্দিষ্ট টাইপের সব ফিল্ড খুঁজে বের করে</td>
+<td><code>findtype double</code></td>
+</tr>
+<tr>
+<td><code>enum &lt;name&gt;</code></td>
+<td>enum-এর সব মান প্রদর্শন করে</td>
+<td><code>enum ENUM_ORDER_TYPE_TF</code></td>
+</tr>
+<tr>
+<td><code>whereenum &lt;name&gt;</code></td>
+<td>enum কোথায় ব্যবহৃত হয়েছে তা খুঁজে বের করে</td>
+<td><code>whereenum ENUM_ORDER_TYPE_TF</code></td>
+</tr>
+<tr>
+<td><code>export &lt;TypeName&gt;</code></td>
+<td>টাইপ স্ট্রাকচার JSON-এ এক্সপোর্ট করে</td>
+<td><code>export PositionInfo</code></td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td>বিস্তারিত পরিসংখ্যান প্রদর্শন করে</td>
+<td><code>stats</code></td>
+</tr>
+<tr>
+<td><code>help</code> অথবা <code>?</code></td>
+<td>সহায়তা বার্তা প্রদর্শন করে</td>
+<td><code>help</code></td>
+</tr>
+<tr>
+<td><code>exit</code> অথবা <code>quit</code></td>
+<td>Inspector থেকে বের হয়ে যায়</td>
+<td><code>exit</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">ব্যবহারিক উদাহরণ<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h3 id="positioninfo-">উদাহরণ ১: PositionInfo-তে কোন কোন ফিল্ড রয়েছে তা খুঁজে বের করা<a class="headerlink" href="#positioninfo-" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&gt; PositionInfo
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>===========================================================
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>TYPE: PositionInfo
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>===========================================================
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>FIELDS (20):
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>-----------------------------------------------------------
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  #  1 index                          : uint32
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  #  2 ticket                         : uint64
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  #  3 open_time                      : Timestamp
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>  #  4 volume                         : double
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>  #  5 price_open                     : double
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>  #  6 stop_loss                      : double
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>  #  7 take_profit                    : double
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>  #  8 price_current                  : double
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>  #  9 swap                           : double
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>  # 10 profit                         : double
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>  # 11 last_update_time               : Timestamp
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>  # 12 type                           : BMT5_ENUM_POSITION_TYPE
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>  # 13 magic_number                   : int64
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>  # 14 identifier                     : int64
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>  # 15 reason                         : BMT5_ENUM_POSITION_REASON
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>  # 16 symbol                         : string
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>  # 17 comment                        : string
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>  # 18 external_id                    : string
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>  # 19 position_commission            : double
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>  # 20 account_login                  : int64
+</code></pre></div>
+<hr />
+<h3 id="ticket">উদাহরণ ২: কোন টাইপগুলোতে "ticket" ফিল্ড রয়েছে তা খুঁজে বের করা<a class="headerlink" href="#ticket" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&gt; field ticket
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>EXACT MATCH: field 'ticket' found in:
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>-----------------------------------------------------------
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    1. DealHistoryData
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    2. HistoryOrderInfo
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    3. OnPositionProfitPositionInfo
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    4. OnTradeHistoryDealInfo
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    5. OnTradeHistoryOrderInfo
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    6. OnTradeOrderInfo
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    7. OnTradePositionInfo
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    8. OpenedOrderInfo
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    9. OrderCloseRequest
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>   10. OrderHistoryData
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>   11. OrderModifyRequest
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>   12. PositionInfo
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>PARTIAL MATCHES (field contains 'ticket'):
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>-----------------------------------------------------------
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    1. MqlTradeRequest
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    2. MqlTradeResult
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    3. MqlTradeTransaction
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    4. OnPositionsAndPendingOrdersTicketsData
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    5. OpenedOrdersTicketsData
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    6. PositionHistoryInfo
+</code></pre></div>
+<hr />
+<h3 id="order_type-enum-">উদাহরণ ৩: ORDER_TYPE enum-এর সব মান দেখা<a class="headerlink" href="#order_type-enum-" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>&gt; enum ENUM_ORDER_TYPE_TF
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ENUM: ENUM_ORDER_TYPE_TF
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>===========================================================
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  ORDER_TYPE_TF_BUY                        = 0
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  ORDER_TYPE_TF_SELL                       = 1
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  ORDER_TYPE_TF_BUY_LIMIT                  = 2
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  ORDER_TYPE_TF_SELL_LIMIT                 = 3
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  ORDER_TYPE_TF_BUY_STOP                   = 4
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>  ORDER_TYPE_TF_SELL_STOP                  = 5
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>  ORDER_TYPE_TF_BUY_STOP_LIMIT             = 6
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>  ORDER_TYPE_TF_SELL_STOP_LIMIT            = 7
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>  ORDER_TYPE_TF_CLOSE_BY                   = 8
+</code></pre></div>
+<hr />
+<h3 id="a-order_type-enum">উদাহরণ ৩a: স্ট্রিমিং ইভেন্টের ORDER_TYPE enum দেখা<a class="headerlink" href="#a-order_type-enum" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>&gt; enum SUB_ENUM_ORDER_TYPE
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ENUM: SUB_ENUM_ORDER_TYPE
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>===========================================================
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  SUB_ORDER_TYPE_BUY                       = 0
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  SUB_ORDER_TYPE_SELL                      = 1
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  SUB_ORDER_TYPE_BUY_LIMIT                 = 2
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  SUB_ORDER_TYPE_SELL_LIMIT                = 3
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>  SUB_ORDER_TYPE_BUY_STOP                  = 4
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>  SUB_ORDER_TYPE_SELL_STOP                 = 5
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>  SUB_ORDER_TYPE_BUY_STOP_LIMIT            = 6
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  SUB_ORDER_TYPE_SELL_STOP_LIMIT           = 7
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>  SUB_ORDER_TYPE_CLOSE_BY                  = 8
+</code></pre></div>
+<p><strong>দ্রষ্টব্য:</strong> স্ট্রিমিং ইভেন্টের (on_trade, on_trade_transaction ইত্যাদি) জন্য <code>SUB_ENUM_*</code> enum এবং ট্রেডিং ফাংশনের (order_send, order_modify ইত্যাদি) জন্য <code>ENUM_*_TF</code> enum ব্যবহার করুন।</p>
+<hr />
+<h3 id="position-">উদাহরণ ৪: "Position"-সম্পর্কিত সব টাইপ খুঁজে বের করা<a class="headerlink" href="#position-" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>&gt; search Position
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>FOUND 16 TYPES MATCHING 'Position':
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>-----------------------------------------------------------
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    1. OnPositionProfitData
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    2. OnPositionProfitPositionInfo
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    3. OnPositionProfitReply
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    4. OnPositionProfitRequest
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    5. OnPositionsAndPendingOrdersTicketsData
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    6. OnPositionsAndPendingOrdersTicketsReply
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    7. OnPositionsAndPendingOrdersTicketsRequest
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    8. OnTradePositionInfo
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>    9. OnTradePositionUpdate
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>   10. PositionHistoryInfo
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>   11. PositionInfo
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>   12. PositionsHistoryData
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>   13. PositionsHistoryReply
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>   14. PositionsHistoryRequest
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>   15. PositionsTotalData
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>   16. PositionsTotalReply
+</code></pre></div>
+<hr />
+<h3 id="_5">উদাহরণ ৫: উপলব্ধ সব টাইপ প্রদর্শন করা<a class="headerlink" href="#_5" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>&gt; list
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>AVAILABLE PROTOBUF TYPES (216)
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>-----------------------------------------------------------
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>[Request] (64 types):
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    1. AccountInfoDoubleRequest
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    2. AccountInfoIntegerRequest
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    3. AccountInfoStringRequest
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    ...
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>[Reply] (60 types):
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    1. AccountInfoDoubleReply
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    2. AccountInfoIntegerReply
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    ...
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>[Data] (61 types):
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>    1. AccountInfoDoubleData
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    2. AccountSummaryData
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>    3. AllHistoryOrdersData
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    ...
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>[Info] (12 types):
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>    1. HistoryOrderInfo
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>    2. MrpcMqlBookInfo
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>    3. OnEventAccountInfo
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>    4. OnPositionProfitPositionInfo
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>    5. OnTradeHistoryDealInfo
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>    ...
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>[Other] (19 types):
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>    1. ConnectStreamEvent
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a>    2. EaLogRow
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>    3. MqlTradeResult
+<a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a>    ...
+</code></pre></div>
+<hr />
+<h3 id="double">উদাহরণ ৬: সব double ফিল্ড খুঁজে বের করা<a class="headerlink" href="#double" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>&gt; findtype double
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>FIELDS OF TYPE 'double' (228 fields):
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>===========================================================
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>  AccountInfoDoubleData:
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    - requested_value
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>  AccountSummaryData:
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    - account_balance
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    - account_credit
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    - account_equity
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>  DealHistoryData:
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    - commission
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    - fee
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>    - price
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>    - profit
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>    - stop_loss
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>    - swap
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>    - take_profit
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>    - volume
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>  PositionInfo:
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>    - position_commission
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>    - price_current
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a>    - price_open
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>    - profit
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>    - stop_loss
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>    - swap
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>    - take_profit
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>    - volume
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>
+<a id="__codelineno-15-32" name="__codelineno-15-32" href="#__codelineno-15-32"></a>  ... (and more)
+</code></pre></div>
+<hr />
+<h3 id="enum">উদাহরণ ৭: enum কোথায় ব্যবহৃত হয়েছে তা খুঁজে বের করা<a class="headerlink" href="#enum" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>&gt; whereenum ENUM_ORDER_TYPE_TF
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>ENUM 'ENUM_ORDER_TYPE_TF' USED IN (3 fields):
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>===========================================================
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>  MrpcMqlTradeRequest:
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    - order_type
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>  OrderCalcMarginRequest:
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    - order_type
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>  OrderCalcProfitRequest:
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>    - order_type
+</code></pre></div>
+<hr />
+<h3 id="json-">উদাহরণ ৮: টাইপ JSON-এ এক্সপোর্ট করা<a class="headerlink" href="#json-" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>&gt; export PositionInfo
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>TYPE: PositionInfo (JSON export)
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>===========================================================
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>{
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  "type_name": "PositionInfo",
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>  "full_name": "mt5_term_api.PositionInfo",
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>  "fields": [
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    {
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>      "number": 1,
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>      "name": "index",
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>      "type": "uint32",
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>      "label": "optional"
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>    },
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>    {
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>      "number": 2,
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>      "name": "ticket",
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>      "type": "uint64",
+<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>      "label": "optional"
+<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>    },
+<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a>    {
+<a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>      "number": 12,
+<a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>      "name": "type",
+<a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>      "type": "BMT5_ENUM_POSITION_TYPE",
+<a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>      "label": "optional",
+<a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>      "enum_name": "BMT5_ENUM_POSITION_TYPE",
+<a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>      "enum_values": {
+<a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a>        "BMT5_POSITION_TYPE_BUY": 0,
+<a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>        "BMT5_POSITION_TYPE_SELL": 1
+<a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a>      }
+<a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a>    },
+<a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a>    ...
+<a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a>  ]
+<a id="__codelineno-19-32" name="__codelineno-19-32" href="#__codelineno-19-32"></a>}
+</code></pre></div>
+<hr />
+<h3 id="_6">উদাহরণ ৯: পরিসংখ্যান প্রদর্শন করা<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>&gt; stats
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>PROTOBUF INSPECTOR STATISTICS
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>===========================================================
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>Message Types: 216 total
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>-----------------------------------------------------------
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>  Request         :  64 types
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>  Reply           :  60 types
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>  Data            :  61 types
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>  Info            :  12 types
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>  Other           :  19 types
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>Enum Types: 60 total
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>-----------------------------------------------------------
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>  Total enum values  : 644
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>  Top 5 largest enums:
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>    BMT5_ENUM_SYMBOL_INDUSTRY                : 152 values
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>    SymbolInfoDoubleProperty                 :  60 values
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>    SymbolInfoIntegerProperty                :  37 values
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>    EnumOpenTerminalChartWithEaChatPeriod    :  22 values
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a>    BMT5_ENUM_DEAL_TYPE                      :  18 values
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a>Field Types: 167 distinct types
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a>-----------------------------------------------------------
+<a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a>  Top 10 most common field types:
+<a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a>    double               : 228 fields
+<a id="__codelineno-21-27" name="__codelineno-21-27" href="#__codelineno-21-27"></a>    string               : 167 fields
+<a id="__codelineno-21-28" name="__codelineno-21-28" href="#__codelineno-21-28"></a>    int64                :  66 fields
+<a id="__codelineno-21-29" name="__codelineno-21-29" href="#__codelineno-21-29"></a>    error                :  62 fields
+<a id="__codelineno-21-30" name="__codelineno-21-30" href="#__codelineno-21-30"></a>    int32                :  53 fields
+<a id="__codelineno-21-31" name="__codelineno-21-31" href="#__codelineno-21-31"></a>    timestamp            :  49 fields
+<a id="__codelineno-21-32" name="__codelineno-21-32" href="#__codelineno-21-32"></a>    uint64               :  43 fields
+<a id="__codelineno-21-33" name="__codelineno-21-33" href="#__codelineno-21-33"></a>    bool                 :  36 fields
+<a id="__codelineno-21-34" name="__codelineno-21-34" href="#__codelineno-21-34"></a>    uint32               :  24 fields
+<a id="__codelineno-21-35" name="__codelineno-21-35" href="#__codelineno-21-35"></a>    bmt5_enum_order_type :   4 fields
+<a id="__codelineno-21-36" name="__codelineno-21-36" href="#__codelineno-21-36"></a>
+<a id="__codelineno-21-37" name="__codelineno-21-37" href="#__codelineno-21-37"></a>Total Fields: 945
+<a id="__codelineno-21-38" name="__codelineno-21-38" href="#__codelineno-21-38"></a>===========================================================
+</code></pre></div>
+<hr />
+<h3 id="request">উদাহরণ ১০: শুধু Request টাইপের তালিকা প্রদর্শন করা<a class="headerlink" href="#request" title="Permanent link">¶</a></h3>
+<p><strong>কমান্ড:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>&gt; list --request
+</code></pre></div>
+<p><strong>আউটপুট:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>REQUEST TYPES
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>-----------------------------------------------------------
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>[Request] (64 types):
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    1. AccountInfoDoubleRequest
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>    2. AccountInfoIntegerRequest
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>    3. AccountInfoStringRequest
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>    4. AccountSummaryRequest
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>    5. AllHistoryOrdersRequest
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>    6. AttachEaRequest
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>    7. CheckConnectRequest
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>    8. ConnectByTokenRequest
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>    9. ConnectExRequest
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>   10. ConnectRequest
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>   11. MarketBookAddRequest
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>   12. MarketBookGetRequest
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a>   13. OpenedOrdersRequest
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a>   14. OrderCalcMarginRequest
+<a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a>   15. OrderCalcProfitRequest
+<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a>   16. OrderCheckRequest
+<a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a>   17. OrderCloseRequest
+<a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a>   18. OrderModifyRequest
+<a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a>   19. OrderSendRequest
+<a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a>   20. SymbolInfoDoubleRequest
+<a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a>    ... (and more)
+</code></pre></div>
+<hr />
+<h2 id="_7">📦 সাধারণ ব্যবহারের ক্ষেত্রসমূহ<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h3 id="field-not-found">ব্যবহারের ক্ষেত্র ১: "'field not found' এরর পাওয়া যাচ্ছে"<a class="headerlink" href="#field-not-found" title="Permanent link">¶</a></h3>
+<p><strong>সমস্যা:</strong> আপনার কোড <code>position.balance</code> পড়ার চেষ্টা করছে, কিন্তু এটি কাজ করছে না।</p>
+<p><strong>সমাধান:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>&gt; field balance
+</code></pre></div>
+<p><strong>ফলাফল:</strong> কোন টাইপগুলোতে প্রকৃতপক্ষে balance ফিল্ড রয়েছে তা প্রদর্শন করে।</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>EXACT MATCH: field 'balance' found in:
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>-----------------------------------------------------------
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>    1. OnEventAccountInfo
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>PARTIAL MATCHES (field contains 'balance'):
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>-----------------------------------------------------------
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>    1. AccountSummaryData
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>    2. MrpcMqlTradeCheckResult
+</code></pre></div>
+<p><strong>সংশোধন:</strong> Balance অ্যাকাউন্টের অন্তর্ভুক্ত, পজিশনের নয় — <code>AccountSummaryData.account_balance</code> পড়ুন (<code>MT5Service.get_account_summary()</code> অথবা <code>MT5Sugar.balance</code>-এর মাধ্যমে)।</p>
+<hr />
+<h3 id="x-">ব্যবহারের ক্ষেত্র ২: "X-এ কোন কোন ফিল্ড রয়েছে?"<a class="headerlink" href="#x-" title="Permanent link">¶</a></h3>
+<p><strong>সমস্যা:</strong> <code>PositionInfo</code>-তে কী কী ডেটা রয়েছে তা জানা নেই।</p>
+<p><strong>সমাধান:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>&gt; PositionInfo
+</code></pre></div>
+<p><strong>ফলাফল:</strong> সব 20টি ফিল্ড প্রদর্শন করে (ticket, type, symbol, profit ইত্যাদি)।</p>
+<hr />
+<h3 id="enum-">ব্যবহারের ক্ষেত্র ৩: "enum-এর বৈধ মানগুলো কী কী?"<a class="headerlink" href="#enum-" title="Permanent link">¶</a></h3>
+<p><strong>সমস্যা:</strong> <code>order_type</code>-এর জন্য কোন মান ব্যবহার করতে হবে তা জানা নেই।</p>
+<p><strong>সমাধান:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>&gt; enum ENUM_ORDER_TYPE_TF
+</code></pre></div>
+<p><strong>ফলাফল:</strong> সব মান প্রদর্শন করে:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ORDER_TYPE_TF_BUY = 0
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>ORDER_TYPE_TF_SELL = 1
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>ORDER_TYPE_TF_BUY_LIMIT = 2
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>ORDER_TYPE_TF_SELL_LIMIT = 3
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>...
+</code></pre></div>
+<hr />
+<h3 id="-">ব্যবহারের ক্ষেত্র ৪: "পজিশন-সম্পর্কিত টাইপগুলো খুঁজে বের করতে হবে"<a class="headerlink" href="#-" title="Permanent link">¶</a></h3>
+<p><strong>সমস্যা:</strong> API অন্বেষণ করছেন এবং পজিশন-সম্পর্কিত সব স্ট্রাকচার দেখতে চান।</p>
+<p><strong>সমাধান:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>&gt; search Position
+</code></pre></div>
+<p><strong>ফলাফল:</strong> যেসব টাইপের নামে "Position" রয়েছে, সেই সব 16টি টাইপ প্রদর্শন করে।</p>
+<hr />
+<h3 id="_8">ব্যবহারের ক্ষেত্র ৫: "কী কী উপলব্ধ রয়েছে তা দেখতে চাই"<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
+<p><strong>সমস্যা:</strong> API ব্যবহারে নতুন এবং এটি অন্বেষণ করতে চান।</p>
+<p><strong>সমাধান:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>&gt; list
+</code></pre></div>
+<p><strong>ফলাফল:</strong> ক্যাটাগরি অনুযায়ী সাজানো উপলব্ধ সব টাইপ প্রদর্শন করে।</p>
+<hr />
+<h3 id="-_1">ব্যবহারের ক্ষেত্র ৬: "মূল্য-সম্পর্কিত সব ফিল্ড প্রয়োজন"<a class="headerlink" href="#-_1" title="Permanent link">¶</a></h3>
+<p><strong>সমস্যা:</strong> API-এর মূল্য-সম্পর্কিত সব ফিল্ড খুঁজে বের করতে চান।</p>
+<p><strong>সমাধান:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>&gt; findtype double
+</code></pre></div>
+<p><strong>ফলাফল:</strong> টাইপ অনুযায়ী গ্রুপ করা সব double ফিল্ড প্রদর্শন করে (মূল্য, ভলিউম, মুনাফা ইত্যাদি)।</p>
+<hr />
+<h3 id="enum_1">ব্যবহারের ক্ষেত্র ৭: "এই enum কোথায় ব্যবহৃত হয়েছে?"<a class="headerlink" href="#enum_1" title="Permanent link">¶</a></h3>
+<p><strong>সমস্যা:</strong> একটি enum রয়েছে এবং কোন টাইপগুলো এটি ব্যবহার করে তা জানতে চান।</p>
+<p><strong>সমাধান:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>&gt; whereenum ENUM_ORDER_TYPE_TF
+</code></pre></div>
+<p><strong>ফলাফল:</strong> এই enum ব্যবহার করে এমন সব টাইপ এবং ফিল্ড প্রদর্শন করে।</p>
+<hr />
+<h3 id="_9">ব্যবহারের ক্ষেত্র ৮: "ডকুমেন্টেশন তৈরি করা"<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
+<p><strong>সমস্যা:</strong> টিম অথবা বাহ্যিক টুলের জন্য টাইপ স্ট্রাকচারের ডকুমেন্টেশন তৈরি করতে হবে।</p>
+<p><strong>সমাধান:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>&gt; export PositionInfo
+</code></pre></div>
+<p><strong>ফলাফল:</strong> ফিল্ড নম্বর, টাইপ এবং enum-এর মানসহ সম্পূর্ণ JSON স্ট্রাকচার পাওয়া যায়।</p>
+<hr />
+<h2 id="i">ℹ️ পরিসংখ্যান<a class="headerlink" href="#i" title="Permanent link">¶</a></h2>
+<p>Inspector চালানোর সময় এটি বর্তমান protobuf প্যাকেজের সম্পূর্ণ কভারেজ প্রদান করে:</p>
+<ul>
+<li><strong>মোট মেসেজ টাইপ:</strong> 216 (MT5 gRPC-এর সব protobuf মেসেজ টাইপ)</li>
+<li><strong>মোট enum:</strong> 60 (644টি enum মানসহ)</li>
+<li><strong>মোট ফিল্ড:</strong> 945 (সব টাইপ মিলিয়ে)</li>
+<li><strong>ফিল্ড টাইপ:</strong> 167টি স্বতন্ত্র protobuf টাইপ</li>
+<li><strong>কভারেজ:</strong> স্ক্যান করা MT5 gRPC মডিউলগুলোর 100%</li>
+</ul>
+<hr />
+<h2 id="enum_2">গুরুত্বপূর্ণ enum (নিয়মিত ব্যবহৃত)<a class="headerlink" href="#enum_2" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Enum-এর নাম</th>
+<th>বিবরণ</th>
+<th>সাধারণ মানসমূহ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENUM_ORDER_TYPE_TF</code></td>
+<td>অর্ডারের টাইপ (ট্রেডিং ফাংশন)</td>
+<td>BUY, SELL, BUY_LIMIT, SELL_LIMIT, BUY_STOP, SELL_STOP (9টি মান)</td>
+</tr>
+<tr>
+<td><code>TMT5_ENUM_ORDER_TYPE</code></td>
+<td>অর্ডারের টাইপ (order_send)</td>
+<td>TMT5_ORDER_TYPE_BUY, …_SELL, …_BUY_LIMIT ইত্যাদি (9টি মান)</td>
+</tr>
+<tr>
+<td><code>SUB_ENUM_ORDER_TYPE</code></td>
+<td>অর্ডারের টাইপ (স্ট্রিমিং ইভেন্ট)</td>
+<td>SUB_ORDER_TYPE_BUY, SUB_ORDER_TYPE_SELL ইত্যাদি (9টি মান)</td>
+</tr>
+<tr>
+<td><code>BMT5_ENUM_POSITION_TYPE</code></td>
+<td>পজিশনের দিক</td>
+<td>BMT5_POSITION_TYPE_BUY, …_SELL (2টি মান)</td>
+</tr>
+<tr>
+<td><code>BMT5_ENUM_ORDER_STATE</code></td>
+<td>অর্ডারের অবস্থা</td>
+<td>STARTED, PLACED, CANCELED, PARTIAL, FILLED, REJECTED (10টি মান)</td>
+</tr>
+<tr>
+<td><code>SUB_ENUM_DEAL_TYPE</code></td>
+<td>ডিলের টাইপ (স্ট্রিমিং)</td>
+<td>SUB_DEAL_TYPE_BUY, SUB_DEAL_TYPE_SELL ইত্যাদি (18টি মান)</td>
+</tr>
+<tr>
+<td><code>BMT5_ENUM_DEAL_REASON</code></td>
+<td>ডিল সম্পাদনের কারণ</td>
+<td>Client, Expert, SL, TP, Mobile (11টি মান)</td>
+</tr>
+<tr>
+<td><code>BMT5_ENUM_POSITION_REASON</code></td>
+<td>পজিশন খোলার কারণ</td>
+<td>Client, Mobile, Web, Expert, SL, TP, SO (7টি মান)</td>
+</tr>
+<tr>
+<td><code>SymbolInfoDoubleProperty</code></td>
+<td>সিম্বলের মূল্য-সংক্রান্ত প্রপার্টি</td>
+<td>BID, ASK, POINT, SWAP_LONG, SWAP_SHORT (60টি মান)</td>
+</tr>
+<tr>
+<td><code>SymbolInfoIntegerProperty</code></td>
+<td>সিম্বলের integer প্রপার্টি</td>
+<td>DIGITS, SPREAD, TRADE_MODE ইত্যাদি (37টি মান)</td>
+</tr>
+<tr>
+<td><code>AccountInfoDoublePropertyType</code></td>
+<td>অ্যাকাউন্টের double প্রপার্টি</td>
+<td>BALANCE, EQUITY, MARGIN ইত্যাদি (14টি মান)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>দ্রষ্টব্য:</strong> enum-এর নামের প্রিফিক্স তার ব্যবহারের ক্ষেত্র নির্দেশ করে:</p>
+<ul>
+<li><code>TMT5_*</code> / <code>ENUM_*_TF</code> — ট্রেডিং ফাংশনের enum (order_send, order_calc_*)</li>
+<li><code>BMT5_*</code> — MT5-এর মৌলিক enum (পজিশন, অর্ডার, ঐতিহাসিক ডেটা, কারণ)</li>
+<li><code>SUB_*</code> — সাবস্ক্রিপশন/স্ট্রিমিং enum (রিয়েল-টাইম ইভেন্ট)</li>
+</ul>
+<hr />
+<h2 id="_10">বৈশিষ্ট্যসমূহ<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>বৈশিষ্ট্য</th>
+<th>বিবরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>বড় ও ছোট হাতের অক্ষর-নিরপেক্ষ অনুসন্ধান</strong></td>
+<td><code>search Order</code> = <code>search order</code></td>
+</tr>
+<tr>
+<td><strong>ফিল্ডের নামের আংশিক মিল</strong></td>
+<td><code>field profit</code> কমান্ডটি <code>profit</code> এবং <code>take_profit</code> উভয়ই খুঁজে পায়</td>
+</tr>
+<tr>
+<td><strong>টাইপের শ্রেণিবিন্যাস</strong></td>
+<td><code>[Request]</code>, <code>[Reply]</code>, <code>[Data]</code>, <code>[Info]</code> ট্যাগ প্রদর্শন করে</td>
+</tr>
+<tr>
+<td><strong>ক্যাটাগরি অনুযায়ী ফিল্টারিং</strong></td>
+<td><code>list --request</code>, <code>list --reply</code> ইত্যাদি</td>
+</tr>
+<tr>
+<td><strong>ফিল্ডের টাইপ অনুযায়ী অনুসন্ধান</strong></td>
+<td><code>findtype double</code> সব double ফিল্ড খুঁজে বের করে</td>
+</tr>
+<tr>
+<td><strong>enum ব্যবহারের অবস্থান শনাক্তকরণ</strong></td>
+<td><code>whereenum &lt;name&gt;</code> enum কোথায় ব্যবহৃত হয়েছে তা প্রদর্শন করে</td>
+</tr>
+<tr>
+<td><strong>JSON এক্সপোর্ট</strong></td>
+<td><code>export &lt;TypeName&gt;</code> সুসংগঠিত JSON আউটপুট প্রদান করে</td>
+</tr>
+<tr>
+<td><strong>বিস্তারিত পরিসংখ্যান</strong></td>
+<td><code>stats</code> বিস্তারিত মেট্রিকস প্রদর্শন করে</td>
+</tr>
+<tr>
+<td><strong>অ্যারে নির্দেশক</strong></td>
+<td>repeated/array ফিল্ডের জন্য <code>[]</code> সাফিক্স</td>
+</tr>
+<tr>
+<td><strong>Protobuf ফিল্ড নম্বর</strong></td>
+<td>প্রতিটি ফিল্ডের জন্য <code>#N</code> প্রদর্শন করে</td>
+</tr>
+<tr>
+<td><strong>স্মার্ট এরর বার্তা</strong></td>
+<td>টাইপ খুঁজে পাওয়া না গেলে বিকল্প টাইপের পরামর্শ দেয়</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_11">ইন্টারঅ্যাক্টিভ সেশনের উদাহরণ<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>examples
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>$<span class="w"> </span>python<span class="w"> </span>main.py<span class="w"> </span><span class="nv">inspect</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="o">===========================================================</span>
+<a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a>MT5<span class="w"> </span>PROTOBUF<span class="w"> </span>TYPES<span class="w"> </span><span class="nv">INSPECTOR</span>
+<a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="o">===========================================================</span>
+<a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a>
+<a id="__codelineno-34-8" name="__codelineno-34-8" href="#__codelineno-34-8"></a>&gt;<span class="w"> </span>search<span class="w"> </span>Order
+<a id="__codelineno-34-9" name="__codelineno-34-9" href="#__codelineno-34-9"></a>FOUND<span class="w"> </span><span class="m">40</span><span class="w"> </span>TYPES<span class="w"> </span>MATCHING<span class="w"> </span><span class="s1">'Order'</span>:
+<a id="__codelineno-34-10" name="__codelineno-34-10" href="#__codelineno-34-10"></a>-----------------------------------------------------------
+<a id="__codelineno-34-11" name="__codelineno-34-11" href="#__codelineno-34-11"></a><span class="w">    </span><span class="m">1</span>.<span class="w"> </span>AllHistoryOrdersData
+<a id="__codelineno-34-12" name="__codelineno-34-12" href="#__codelineno-34-12"></a><span class="w">    </span><span class="m">2</span>.<span class="w"> </span>HistoryOrderInfo
+<a id="__codelineno-34-13" name="__codelineno-34-13" href="#__codelineno-34-13"></a><span class="w">    </span><span class="m">3</span>.<span class="w"> </span>OnTradeOrderInfo
+<a id="__codelineno-34-14" name="__codelineno-34-14" href="#__codelineno-34-14"></a><span class="w">    </span><span class="m">4</span>.<span class="w"> </span>OpenedOrderInfo
+<a id="__codelineno-34-15" name="__codelineno-34-15" href="#__codelineno-34-15"></a><span class="w">    </span><span class="m">5</span>.<span class="w"> </span>OpenedOrdersData
+<a id="__codelineno-34-16" name="__codelineno-34-16" href="#__codelineno-34-16"></a><span class="w">    </span><span class="m">6</span>.<span class="w"> </span>OrderCalcMarginRequest
+<a id="__codelineno-34-17" name="__codelineno-34-17" href="#__codelineno-34-17"></a><span class="w">    </span><span class="m">7</span>.<span class="w"> </span>OrderCheckRequest
+<a id="__codelineno-34-18" name="__codelineno-34-18" href="#__codelineno-34-18"></a><span class="w">    </span><span class="m">8</span>.<span class="w"> </span>OrderCloseRequest
+<a id="__codelineno-34-19" name="__codelineno-34-19" href="#__codelineno-34-19"></a><span class="w">    </span><span class="m">9</span>.<span class="w"> </span>OrderModifyRequest
+<a id="__codelineno-34-20" name="__codelineno-34-20" href="#__codelineno-34-20"></a><span class="w">   </span><span class="m">10</span>.<span class="w"> </span>OrderSendRequest
+<a id="__codelineno-34-21" name="__codelineno-34-21" href="#__codelineno-34-21"></a><span class="w">   </span>...
+<a id="__codelineno-34-22" name="__codelineno-34-22" href="#__codelineno-34-22"></a>
+<a id="__codelineno-34-23" name="__codelineno-34-23" href="#__codelineno-34-23"></a>&gt;<span class="w"> </span><span class="nv">OpenedOrderInfo</span>
+<a id="__codelineno-34-24" name="__codelineno-34-24" href="#__codelineno-34-24"></a><span class="o">===========================================================</span>
+<a id="__codelineno-34-25" name="__codelineno-34-25" href="#__codelineno-34-25"></a>TYPE:<span class="w"> </span><span class="nv">OpenedOrderInfo</span>
+<a id="__codelineno-34-26" name="__codelineno-34-26" href="#__codelineno-34-26"></a><span class="o">===========================================================</span>
+<a id="__codelineno-34-27" name="__codelineno-34-27" href="#__codelineno-34-27"></a>FIELDS<span class="w"> </span><span class="o">(</span><span class="m">24</span><span class="o">)</span>:
+<a id="__codelineno-34-28" name="__codelineno-34-28" href="#__codelineno-34-28"></a>-----------------------------------------------------------
+<a id="__codelineno-34-29" name="__codelineno-34-29" href="#__codelineno-34-29"></a><span class="w">  </span><span class="c1">#  1 index                          : uint32</span>
+<a id="__codelineno-34-30" name="__codelineno-34-30" href="#__codelineno-34-30"></a><span class="w">  </span><span class="c1">#  2 ticket                         : uint64</span>
+<a id="__codelineno-34-31" name="__codelineno-34-31" href="#__codelineno-34-31"></a><span class="w">  </span><span class="c1">#  3 price_current                  : double</span>
+<a id="__codelineno-34-32" name="__codelineno-34-32" href="#__codelineno-34-32"></a><span class="w">  </span><span class="c1">#  4 price_open                     : double</span>
+<a id="__codelineno-34-33" name="__codelineno-34-33" href="#__codelineno-34-33"></a><span class="w">  </span><span class="c1">#  5 stop_limit                     : double</span>
+<a id="__codelineno-34-34" name="__codelineno-34-34" href="#__codelineno-34-34"></a><span class="w">  </span><span class="c1">#  6 stop_loss                      : double</span>
+<a id="__codelineno-34-35" name="__codelineno-34-35" href="#__codelineno-34-35"></a><span class="w">  </span><span class="c1">#  7 take_profit                    : double</span>
+<a id="__codelineno-34-36" name="__codelineno-34-36" href="#__codelineno-34-36"></a><span class="w">  </span><span class="c1">#  8 volume_current                 : double</span>
+<a id="__codelineno-34-37" name="__codelineno-34-37" href="#__codelineno-34-37"></a><span class="w">  </span><span class="c1">#  9 volume_initial                 : double</span>
+<a id="__codelineno-34-38" name="__codelineno-34-38" href="#__codelineno-34-38"></a><span class="w">  </span><span class="c1"># 10 magic_number                   : int64</span>
+<a id="__codelineno-34-39" name="__codelineno-34-39" href="#__codelineno-34-39"></a><span class="w">  </span><span class="c1"># 11 reason                         : int32</span>
+<a id="__codelineno-34-40" name="__codelineno-34-40" href="#__codelineno-34-40"></a><span class="w">  </span><span class="c1"># 12 type                           : BMT5_ENUM_ORDER_TYPE</span>
+<a id="__codelineno-34-41" name="__codelineno-34-41" href="#__codelineno-34-41"></a><span class="w">  </span><span class="c1"># 13 state                          : BMT5_ENUM_ORDER_STATE</span>
+<a id="__codelineno-34-42" name="__codelineno-34-42" href="#__codelineno-34-42"></a><span class="w">  </span><span class="c1"># 14 time_expiration                : Timestamp</span>
+<a id="__codelineno-34-43" name="__codelineno-34-43" href="#__codelineno-34-43"></a><span class="w">  </span><span class="c1"># 15 time_setup                     : Timestamp</span>
+<a id="__codelineno-34-44" name="__codelineno-34-44" href="#__codelineno-34-44"></a><span class="w">  </span><span class="c1"># 16 time_done                      : Timestamp</span>
+<a id="__codelineno-34-45" name="__codelineno-34-45" href="#__codelineno-34-45"></a><span class="w">  </span><span class="c1"># 17 type_filling                   : BMT5_ENUM_ORDER_TYPE_FILLING</span>
+<a id="__codelineno-34-46" name="__codelineno-34-46" href="#__codelineno-34-46"></a><span class="w">  </span><span class="c1"># 18 type_time                      : BMT5_ENUM_ORDER_TYPE_TIME</span>
+<a id="__codelineno-34-47" name="__codelineno-34-47" href="#__codelineno-34-47"></a><span class="w">  </span><span class="c1"># 19 position_id                    : int64</span>
+<a id="__codelineno-34-48" name="__codelineno-34-48" href="#__codelineno-34-48"></a><span class="w">  </span><span class="c1"># 20 position_by_id                 : int64</span>
+<a id="__codelineno-34-49" name="__codelineno-34-49" href="#__codelineno-34-49"></a><span class="w">  </span><span class="c1"># 21 symbol                         : string</span>
+<a id="__codelineno-34-50" name="__codelineno-34-50" href="#__codelineno-34-50"></a><span class="w">  </span><span class="c1"># 22 external_id                    : string</span>
+<a id="__codelineno-34-51" name="__codelineno-34-51" href="#__codelineno-34-51"></a><span class="w">  </span><span class="c1"># 23 comment                        : string</span>
+<a id="__codelineno-34-52" name="__codelineno-34-52" href="#__codelineno-34-52"></a><span class="w">  </span><span class="c1"># 24 account_login                  : int64</span>
+<a id="__codelineno-34-53" name="__codelineno-34-53" href="#__codelineno-34-53"></a>
+<a id="__codelineno-34-54" name="__codelineno-34-54" href="#__codelineno-34-54"></a>&gt;<span class="w"> </span>field<span class="w"> </span>magic
+<a id="__codelineno-34-55" name="__codelineno-34-55" href="#__codelineno-34-55"></a>EXACT<span class="w"> </span>MATCH:<span class="w"> </span>field<span class="w"> </span><span class="s1">'magic'</span><span class="w"> </span>found<span class="w"> </span><span class="k">in</span>:
+<a id="__codelineno-34-56" name="__codelineno-34-56" href="#__codelineno-34-56"></a>-----------------------------------------------------------
+<a id="__codelineno-34-57" name="__codelineno-34-57" href="#__codelineno-34-57"></a><span class="w">    </span><span class="m">1</span>.<span class="w"> </span>HistoryOrderInfo
+<a id="__codelineno-34-58" name="__codelineno-34-58" href="#__codelineno-34-58"></a><span class="w">    </span><span class="m">2</span>.<span class="w"> </span>MqlTradeRequest
+<a id="__codelineno-34-59" name="__codelineno-34-59" href="#__codelineno-34-59"></a><span class="w">    </span><span class="m">3</span>.<span class="w"> </span>OnTradeHistoryDealInfo
+<a id="__codelineno-34-60" name="__codelineno-34-60" href="#__codelineno-34-60"></a><span class="w">    </span><span class="m">4</span>.<span class="w"> </span>OnTradeHistoryOrderInfo
+<a id="__codelineno-34-61" name="__codelineno-34-61" href="#__codelineno-34-61"></a><span class="w">    </span><span class="m">5</span>.<span class="w"> </span>OnTradeOrderInfo
+<a id="__codelineno-34-62" name="__codelineno-34-62" href="#__codelineno-34-62"></a><span class="w">    </span><span class="m">6</span>.<span class="w"> </span>OnTradePositionInfo
+<a id="__codelineno-34-63" name="__codelineno-34-63" href="#__codelineno-34-63"></a><span class="w">    </span><span class="m">7</span>.<span class="w"> </span>PositionHistoryInfo
+<a id="__codelineno-34-64" name="__codelineno-34-64" href="#__codelineno-34-64"></a>
+<a id="__codelineno-34-65" name="__codelineno-34-65" href="#__codelineno-34-65"></a>PARTIAL<span class="w"> </span>MATCHES<span class="w"> </span><span class="o">(</span>field<span class="w"> </span>contains<span class="w"> </span><span class="s1">'magic'</span><span class="o">)</span>:
+<a id="__codelineno-34-66" name="__codelineno-34-66" href="#__codelineno-34-66"></a>-----------------------------------------------------------
+<a id="__codelineno-34-67" name="__codelineno-34-67" href="#__codelineno-34-67"></a><span class="w">    </span><span class="m">1</span>.<span class="w"> </span>MrpcMqlTradeRequest
+<a id="__codelineno-34-68" name="__codelineno-34-68" href="#__codelineno-34-68"></a><span class="w">    </span><span class="m">2</span>.<span class="w"> </span>OpenedOrderInfo
+<a id="__codelineno-34-69" name="__codelineno-34-69" href="#__codelineno-34-69"></a><span class="w">    </span><span class="m">3</span>.<span class="w"> </span>OrderHistoryData
+<a id="__codelineno-34-70" name="__codelineno-34-70" href="#__codelineno-34-70"></a><span class="w">    </span><span class="m">4</span>.<span class="w"> </span>PositionInfo
+<a id="__codelineno-34-71" name="__codelineno-34-71" href="#__codelineno-34-71"></a>
+<a id="__codelineno-34-72" name="__codelineno-34-72" href="#__codelineno-34-72"></a>&gt;<span class="w"> </span>enum<span class="w"> </span><span class="nv">BMT5_ENUM_ORDER_STATE</span>
+<a id="__codelineno-34-73" name="__codelineno-34-73" href="#__codelineno-34-73"></a><span class="o">===========================================================</span>
+<a id="__codelineno-34-74" name="__codelineno-34-74" href="#__codelineno-34-74"></a>ENUM:<span class="w"> </span><span class="nv">BMT5_ENUM_ORDER_STATE</span>
+<a id="__codelineno-34-75" name="__codelineno-34-75" href="#__codelineno-34-75"></a><span class="o">===========================================================</span>
+<a id="__codelineno-34-76" name="__codelineno-34-76" href="#__codelineno-34-76"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_STARTED</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<a id="__codelineno-34-77" name="__codelineno-34-77" href="#__codelineno-34-77"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_PLACED</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-34-78" name="__codelineno-34-78" href="#__codelineno-34-78"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_CANCELED</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
+<a id="__codelineno-34-79" name="__codelineno-34-79" href="#__codelineno-34-79"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_PARTIAL</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>
+<a id="__codelineno-34-80" name="__codelineno-34-80" href="#__codelineno-34-80"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_FILLED</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="m">4</span>
+<a id="__codelineno-34-81" name="__codelineno-34-81" href="#__codelineno-34-81"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_REJECTED</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>
+<a id="__codelineno-34-82" name="__codelineno-34-82" href="#__codelineno-34-82"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_EXPIRED</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="m">6</span>
+<a id="__codelineno-34-83" name="__codelineno-34-83" href="#__codelineno-34-83"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_REQUEST_ADD</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="m">7</span>
+<a id="__codelineno-34-84" name="__codelineno-34-84" href="#__codelineno-34-84"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_REQUEST_MODIFY</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="m">8</span>
+<a id="__codelineno-34-85" name="__codelineno-34-85" href="#__codelineno-34-85"></a><span class="w">  </span><span class="nv">BMT5_ORDER_STATE_REQUEST_CANCEL</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="m">9</span>
+<a id="__codelineno-34-86" name="__codelineno-34-86" href="#__codelineno-34-86"></a>
+<a id="__codelineno-34-87" name="__codelineno-34-87" href="#__codelineno-34-87"></a>&gt;<span class="w"> </span>whereenum<span class="w"> </span>ENUM_ORDER_TYPE_TF
+<a id="__codelineno-34-88" name="__codelineno-34-88" href="#__codelineno-34-88"></a>ENUM<span class="w"> </span><span class="s1">'ENUM_ORDER_TYPE_TF'</span><span class="w"> </span>USED<span class="w"> </span>IN<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="w"> </span>fields<span class="o">)</span>:
+<a id="__codelineno-34-89" name="__codelineno-34-89" href="#__codelineno-34-89"></a><span class="o">===========================================================</span>
+<a id="__codelineno-34-90" name="__codelineno-34-90" href="#__codelineno-34-90"></a>
+<a id="__codelineno-34-91" name="__codelineno-34-91" href="#__codelineno-34-91"></a><span class="w">  </span>MrpcMqlTradeRequest:
+<a id="__codelineno-34-92" name="__codelineno-34-92" href="#__codelineno-34-92"></a><span class="w">    </span>-<span class="w"> </span>order_type
+<a id="__codelineno-34-93" name="__codelineno-34-93" href="#__codelineno-34-93"></a>
+<a id="__codelineno-34-94" name="__codelineno-34-94" href="#__codelineno-34-94"></a><span class="w">  </span>OrderCalcMarginRequest:
+<a id="__codelineno-34-95" name="__codelineno-34-95" href="#__codelineno-34-95"></a><span class="w">    </span>-<span class="w"> </span>order_type
+<a id="__codelineno-34-96" name="__codelineno-34-96" href="#__codelineno-34-96"></a>
+<a id="__codelineno-34-97" name="__codelineno-34-97" href="#__codelineno-34-97"></a><span class="w">  </span>OrderCalcProfitRequest:
+<a id="__codelineno-34-98" name="__codelineno-34-98" href="#__codelineno-34-98"></a><span class="w">    </span>-<span class="w"> </span>order_type
+<a id="__codelineno-34-99" name="__codelineno-34-99" href="#__codelineno-34-99"></a>
+<a id="__codelineno-34-100" name="__codelineno-34-100" href="#__codelineno-34-100"></a>&gt;<span class="w"> </span><span class="nb">exit</span>
+<a id="__codelineno-34-101" name="__codelineno-34-101" href="#__codelineno-34-101"></a>
+<a id="__codelineno-34-102" name="__codelineno-34-102" href="#__codelineno-34-102"></a><span class="o">[</span>+<span class="o">]</span><span class="w"> </span>Goodbye!
+</code></pre></div>
+<hr />
+<h2 id="_12">বাস্তবায়নের বিস্তারিত<a class="headerlink" href="#_12" title="Permanent link">¶</a></h2>
+<p>Protobuf Inspector নিম্নলিখিত কাজগুলো সম্পাদনের জন্য Python reflection ব্যবহার করে:</p>
+<ol>
+<li>চালু হওয়ার সময় সব protobuf টাইপ রেজিস্টার করা</li>
+<li>নিম্নলিখিত বিষয়গুলোর জন্য ইন-মেমরি ইনডেক্স তৈরি করা:</li>
+<li>ফিল্ডের নাম → টাইপের ম্যাপিং</li>
+<li>ফিল্ডের টাইপ → ফিল্ডের ম্যাপিং</li>
+<li>enum-এর নাম → ব্যবহারের অবস্থানের ম্যাপিং</li>
+<li>তাৎক্ষণিক অনুসন্ধান এবং তথ্য খুঁজে বের করার সুবিধা প্রদান করা</li>
+<li>আউটপুট সুসংগঠিত ও সহজবোধ্যভাবে ফরম্যাট করা</li>
+<li>সম্পূর্ণ মেটাডেটাসহ JSON-এ এক্সপোর্ট করা</li>
+</ol>
+<p><strong>সোর্স ফাইল:</strong> <code>examples/0_common/16_protobuf_inspector.py</code></p>
+<p><strong>স্ক্যান করা মডিউলসমূহ:</strong></p>
+<ul>
+<li><code>mt5_term_api_account_helper_pb2</code></li>
+<li><code>mt5_term_api_account_information_pb2</code></li>
+<li><code>mt5_term_api_market_info_pb2</code></li>
+<li><code>mt5_term_api_trade_functions_pb2</code></li>
+<li><code>mt5_term_api_trading_helper_pb2</code></li>
+<li><code>mt5_term_api_subscriptions_pb2</code> (স্ট্রিমিং ইভেন্ট, SUB_ENUM_* enum)</li>
+<li><code>mt5_term_api_connection_pb2</code> (সংযোগ ব্যবস্থাপনা)</li>
+</ul>
+<hr />
+<h2 id="_13">প্রযুক্তিগত নোট<a class="headerlink" href="#_13" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>MT5 সংযোগের প্রয়োজন নেই</strong> — এটি সম্পূর্ণ অফলাইন একটি টুল, যা টাইপের সংজ্ঞা পরিদর্শন করে।</li>
+<li><strong>সম্পূর্ণ কভারেজ</strong> — স্ক্যান করা MT5 gRPC মডিউলগুলোর সব টাইপ এবং enum।</li>
+<li><strong>তাৎক্ষণিক অনুসন্ধান</strong> — দ্রুত তথ্য খুঁজে বের করার জন্য ইন-মেমরি ইনডেক্স।</li>
+<li><strong>শুধু ডেভেলপমেন্টের জন্য</strong> — প্রোডাকশন ব্যবহারের উদ্দেশ্যে তৈরি নয়।</li>
+<li><strong>Python reflection</strong> — ইন্ট্রোস্পেকশনের জন্য protobuf DESCRIPTOR API ব্যবহার করে।</li>
+<li><strong>JSON এক্সপোর্ট</strong> — বাহ্যিক ডকুমেন্টেশন টুলের সঙ্গে সামঞ্জস্যপূর্ণ।</li>
+</ul>
+<hr />
+<h2 id="_14">কখন এই টুলটি ব্যবহার করবেন<a class="headerlink" href="#_14" title="Permanent link">¶</a></h2>
+<p><strong>নিম্নলিখিত ক্ষেত্রে Inspector ব্যবহার করুন:</strong></p>
+<ul>
+<li>MT5 gRPC API-এর স্ট্রাকচার শেখার সময়</li>
+<li>"field not found" এরর ডিবাগ করার সময়</li>
+<li>উপলব্ধ protobuf টাইপ অন্বেষণ করার সময়</li>
+<li>enum-এর মান খুঁজে বের করার সময়</li>
+<li>API কলের জন্য সঠিক request/response টাইপ খুঁজে বের করার সময়</li>
+<li>কোড লেখার আগে মেসেজ স্ট্রাকচার বোঝার জন্য</li>
+<li>নির্দিষ্ট টাইপের সব ফিল্ড শনাক্ত করার জন্য (যেমন, সব double ফিল্ড)</li>
+<li>API জুড়ে enum-এর ব্যবহার শনাক্ত করার জন্য</li>
+<li>টাইপের ডকুমেন্টেশন তৈরি করার জন্য</li>
+<li>API-এর পরিসংখ্যান বিশ্লেষণ করার জন্য</li>
+</ul>
+<p><strong>নিম্নলিখিত ক্ষেত্রে ব্যবহার করবেন না:</strong></p>
+<ul>
+<li>রানটাইম ডেটা পরিদর্শনের জন্য (পরিবর্তে ডিবাগার ব্যবহার করুন)</li>
+<li>প্রোডাকশন কোডে (এটি একটি ডেভেলপমেন্ট টুল)</li>
+<li>API সংযোগ পরীক্ষা করার জন্য (পরিবর্তে ডেমো সংযোগ ব্যবহার করুন)</li>
+</ul>
+<hr />
+<h2 id="_15">টিপস ও কৌশল<a class="headerlink" href="#_15" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>অনুসন্ধান দিয়ে শুরু করুন</strong> — আপনি যদি সাধারণ বিষয়টি জানেন, তাহলে প্রথমে <code>search &lt;keyword&gt;</code> ব্যবহার করুন।</li>
+<li><strong>ফিল্ড অনুসন্ধান ব্যবহার করুন</strong> — কোনো ফিল্ডের নাম জানেন, কিন্তু সেটি কোন টাইপের অন্তর্ভুক্ত তা জানেন না, তাহলে <code>field &lt;name&gt;</code> ব্যবহার করুন।</li>
+<li><strong>শুরুতেই enum অন্বেষণ করুন</strong> — enum-এর মানগুলো বুঝতে পারলে পরবর্তী সময়ে ডিবাগিংয়ের সময় সাশ্রয় হয়।</li>
+<li><strong>list কমান্ড আপনার সহায়ক</strong> — কোথাও আটকে গেলে উপলব্ধ টাইপগুলো ব্রাউজ করতে <code>list</code> ব্যবহার করুন।</li>
+<li><strong>বড় বা ছোট হাতের অক্ষর গুরুত্বপূর্ণ নয়</strong> — দ্রুত কাজ করার জন্য ছোট হাতের অক্ষরে কমান্ড লিখুন।</li>
+<li><strong>ফিল্টার ব্যবহার করুন</strong> — <code>list --request</code> শুধু আপনার প্রয়োজনীয় টাইপগুলো প্রদর্শন করে।</li>
+<li><strong>টাইপ অনুযায়ী অনুসন্ধান করুন</strong> — মূল্য/ভলিউম-সংক্রান্ত সব ফিল্ড দেখতে <code>findtype double</code> ব্যবহার করুন।</li>
+<li><strong>enum-এর ব্যবহার শনাক্ত করুন</strong> — <code>whereenum</code> টাইপগুলোর মধ্যকার সম্পর্ক প্রদর্শন করে।</li>
+<li><strong>ডকুমেন্টেশনের জন্য এক্সপোর্ট করুন</strong> — টিমের ডকুমেন্টেশনের জন্য JSON তৈরি করতে <code>export</code> ব্যবহার করুন।</li>
+<li><strong>পরিসংখ্যান পরীক্ষা করুন</strong> — API-এর সামগ্রিক স্ট্রাকচার বুঝতে <code>stats</code> ব্যবহার করুন।</li>
+</ol>
+<hr />
+<h2 id="_16">দ্রুত শুরু করার কার্যপ্রবাহ<a class="headerlink" href="#_16" title="Permanent link">¶</a></h2>
+<p><strong>নতুনদের জন্য API অন্বেষণের কার্যপ্রবাহ:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="c1"># 1. Inspector চালু করুন</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="nb">cd</span><span class="w"> </span>examples
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>python<span class="w"> </span>main.py<span class="w"> </span>inspect
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="c1"># 2. কী কী উপলব্ধ রয়েছে তা ব্রাউজ করুন</span>
+<a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>&gt;<span class="w"> </span>list
+<a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a>
+<a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a><span class="c1"># 3. আপনার প্রয়োজনীয় বিষয় অনুসন্ধান করুন</span>
+<a id="__codelineno-35-9" name="__codelineno-35-9" href="#__codelineno-35-9"></a>&gt;<span class="w"> </span>search<span class="w"> </span>Position
+<a id="__codelineno-35-10" name="__codelineno-35-10" href="#__codelineno-35-10"></a>
+<a id="__codelineno-35-11" name="__codelineno-35-11" href="#__codelineno-35-11"></a><span class="c1"># 4. একটি টাইপ পরিদর্শন করুন</span>
+<a id="__codelineno-35-12" name="__codelineno-35-12" href="#__codelineno-35-12"></a>&gt;<span class="w"> </span>PositionInfo
+<a id="__codelineno-35-13" name="__codelineno-35-13" href="#__codelineno-35-13"></a>
+<a id="__codelineno-35-14" name="__codelineno-35-14" href="#__codelineno-35-14"></a><span class="c1"># 5. enum-এর মান পরীক্ষা করুন</span>
+<a id="__codelineno-35-15" name="__codelineno-35-15" href="#__codelineno-35-15"></a>&gt;<span class="w"> </span>enum<span class="w"> </span>ENUM_ORDER_TYPE_TF
+<a id="__codelineno-35-16" name="__codelineno-35-16" href="#__codelineno-35-16"></a>
+<a id="__codelineno-35-17" name="__codelineno-35-17" href="#__codelineno-35-17"></a><span class="c1"># 6. সম্পর্কিত টাইপগুলো খুঁজে বের করুন</span>
+<a id="__codelineno-35-18" name="__codelineno-35-18" href="#__codelineno-35-18"></a>&gt;<span class="w"> </span>field<span class="w"> </span>ticket
+<a id="__codelineno-35-19" name="__codelineno-35-19" href="#__codelineno-35-19"></a>
+<a id="__codelineno-35-20" name="__codelineno-35-20" href="#__codelineno-35-20"></a><span class="c1"># 7. টাইপ অনুযায়ী ফিল্ড খুঁজে বের করুন</span>
+<a id="__codelineno-35-21" name="__codelineno-35-21" href="#__codelineno-35-21"></a>&gt;<span class="w"> </span>findtype<span class="w"> </span>double
+<a id="__codelineno-35-22" name="__codelineno-35-22" href="#__codelineno-35-22"></a>
+<a id="__codelineno-35-23" name="__codelineno-35-23" href="#__codelineno-35-23"></a><span class="c1"># 8. enum-এর ব্যবহার পরীক্ষা করুন</span>
+<a id="__codelineno-35-24" name="__codelineno-35-24" href="#__codelineno-35-24"></a>&gt;<span class="w"> </span>whereenum<span class="w"> </span>ENUM_ORDER_TYPE_TF
+<a id="__codelineno-35-25" name="__codelineno-35-25" href="#__codelineno-35-25"></a>
+<a id="__codelineno-35-26" name="__codelineno-35-26" href="#__codelineno-35-26"></a><span class="c1"># 9. বিস্তারিত পরিসংখ্যান সংগ্রহ করুন</span>
+<a id="__codelineno-35-27" name="__codelineno-35-27" href="#__codelineno-35-27"></a>&gt;<span class="w"> </span>stats
+<a id="__codelineno-35-28" name="__codelineno-35-28" href="#__codelineno-35-28"></a>
+<a id="__codelineno-35-29" name="__codelineno-35-29" href="#__codelineno-35-29"></a><span class="c1"># 10. JSON-এ এক্সপোর্ট করুন</span>
+<a id="__codelineno-35-30" name="__codelineno-35-30" href="#__codelineno-35-30"></a>&gt;<span class="w"> </span><span class="nb">export</span><span class="w"> </span>PositionInfo
+</code></pre></div>
+<hr />
+<h2 id="_17">শেখার সেশনের উদাহরণ<a class="headerlink" href="#_17" title="Permanent link">¶</a></h2>
+<p><strong>লক্ষ্য:</strong> "আমি একটি পজিশন বন্ধ করতে চাই, এর জন্য আমার কী প্রয়োজন?"</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>&gt;<span class="w"> </span>field<span class="w"> </span>ticket
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>EXACT<span class="w"> </span>MATCH:<span class="w"> </span>field<span class="w"> </span><span class="s1">'ticket'</span><span class="w"> </span>found<span class="w"> </span><span class="k">in</span>:
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>-----------------------------------------------------------
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">    </span>...
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="w">    </span><span class="m">8</span>.<span class="w"> </span>OpenedOrderInfo
+<a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="w">    </span><span class="m">9</span>.<span class="w"> </span>OrderCloseRequest
+<a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a><span class="w">   </span>...
+<a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a>
+<a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a>&gt;<span class="w"> </span><span class="nv">OrderCloseRequest</span>
+<a id="__codelineno-36-10" name="__codelineno-36-10" href="#__codelineno-36-10"></a><span class="o">===========================================================</span>
+<a id="__codelineno-36-11" name="__codelineno-36-11" href="#__codelineno-36-11"></a>TYPE:<span class="w"> </span><span class="nv">OrderCloseRequest</span>
+<a id="__codelineno-36-12" name="__codelineno-36-12" href="#__codelineno-36-12"></a><span class="o">===========================================================</span>
+<a id="__codelineno-36-13" name="__codelineno-36-13" href="#__codelineno-36-13"></a>FIELDS<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="o">)</span>:
+<a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a>-----------------------------------------------------------
+<a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a><span class="w">  </span><span class="c1">#  1 ticket                         : uint64</span>
+<a id="__codelineno-36-16" name="__codelineno-36-16" href="#__codelineno-36-16"></a><span class="w">  </span><span class="c1">#  2 volume                         : double</span>
+<a id="__codelineno-36-17" name="__codelineno-36-17" href="#__codelineno-36-17"></a><span class="w">  </span><span class="c1">#  5 slippage                       : int32</span>
+<a id="__codelineno-36-18" name="__codelineno-36-18" href="#__codelineno-36-18"></a>
+<a id="__codelineno-36-19" name="__codelineno-36-19" href="#__codelineno-36-19"></a><span class="c1"># এখন আপনি জানেন:</span>
+<a id="__codelineno-36-20" name="__codelineno-36-20" href="#__codelineno-36-20"></a><span class="c1"># - OrderCloseRequest-এর মাধ্যমে পজিশন বন্ধ করুন (ticket, ঐচ্ছিক আংশিক ভলিউম, slippage)</span>
+<a id="__codelineno-36-21" name="__codelineno-36-21" href="#__codelineno-36-21"></a><span class="c1"># - আপনি প্রতিক্রিয়া হিসেবে OrderCloseReply পাবেন — সফলতা নিশ্চিত করতে returned_code == 10009 পরীক্ষা করুন</span>
+<a id="__codelineno-36-22" name="__codelineno-36-22" href="#__codelineno-36-22"></a><span class="c1">#   (RETURN_CODES_REFERENCE.md দেখুন)</span>
+<a id="__codelineno-36-23" name="__codelineno-36-23" href="#__codelineno-36-23"></a><span class="c1"># - বাস্তবে, MT5Sugar.close_position(ticket) আপনার জন্য এই সম্পূর্ণ প্রক্রিয়াটি পরিচালনা করে</span>
+</code></pre></div>
+<hr />
+<h2 id="_18">সমস্যা সমাধান<a class="headerlink" href="#_18" title="Permanent link">¶</a></h2>
+<p><strong>প্রশ্ন: টাইপ খুঁজে পাওয়া যাচ্ছে না</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>&gt; MyType
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>[!] Type not found: MyType
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>    Did you mean: MqlTradeRequest, MqlTradeResult, ...
+</code></pre></div>
+<p><strong>উত্তর:</strong> অনুরূপ টাইপ খুঁজে বের করতে নামের একটি অংশ দিয়ে search কমান্ড ব্যবহার করুন।</p>
+<hr />
+<p><strong>প্রশ্ন: একাধিক টাইপের সঙ্গে মিল পাওয়া গেছে</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>&gt; OrderInfo
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>[!] Multiple types match 'OrderInfo':
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>    1. HistoryOrderInfo
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>    2. OnTradeHistoryOrderInfo
+<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>    3. OnTradeOrderInfo
+<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>    4. OpenedOrderInfo
+</code></pre></div>
+<p><strong>উত্তর:</strong> আপনার প্রয়োজনীয় নির্দিষ্ট টাইপটি নির্বাচন করুন (যেমন, বর্তমানে সক্রিয় পেন্ডিং/খোলা অর্ডারের জন্য <code>OpenedOrderInfo</code>)।</p>
+<hr />
+<p><strong>প্রশ্ন: OpenedOrderInfo এবং OrderSendRequest-এর মধ্যে পার্থক্য কী?</strong></p>
+<p><strong>উত্তর:</strong> Inspector ব্যবহার করুন:</p>
+<ul>
+<li><code>OpenedOrderInfo</code> — বিদ্যমান অর্ডার সম্পর্কে তথ্য (24টি ফিল্ড: অবস্থা, সময়সমূহ, টাইপ ইত্যাদি)।</li>
+<li><code>OrderSendRequest</code> — নতুন অর্ডার তৈরি করার রিকোয়েস্ট (অর্ডারের প্যারামিটার-সংক্রান্ত 13টি ফিল্ড)।</li>
+</ul>
+<p>নিয়ম:</p>
+<ul>
+<li><code>*Request</code> — API মেথডের ইনপুট (আপনি যা পাঠান)।</li>
+<li><code>*Reply</code> — API মেথডের আউটপুট (আপনি যা গ্রহণ করেন)।</li>
+<li><code>*Info</code> — বিভিন্ন এনটিটি সম্পর্কে সুসংগঠিত ডেটা (পজিশন, অর্ডার, ডিল, সিম্বল)।</li>
+<li><code>*Data</code> — Reply-এর মধ্যে ফেরত দেওয়া পেলোড ডেটা স্ট্রাকচার।</li>
+</ul>
+<hr />
+<p><strong>প্রশ্ন: কোন ফিল্ডগুলো double এবং কোনগুলো int64?</strong></p>
+<p><strong>উত্তর:</strong> ফিল্ডের টাইপ অনুযায়ী অনুসন্ধান ব্যবহার করুন:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>&gt; findtype double    # মূল্য/ভলিউম/মুনাফা-সংক্রান্ত সব ফিল্ড
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>&gt; findtype int64     # ID/magic/ticket-সংক্রান্ত সব ফিল্ড
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>&gt; findtype string    # সব টেক্সট ফিল্ড (symbol, comment ইত্যাদি)
+</code></pre></div>
+<hr />
+<p><strong>প্রশ্ন: X enum কোথায় ব্যবহৃত হয়েছে?</strong></p>
+<p><strong>উত্তর:</strong> enum ব্যবহারের অবস্থান অনুসন্ধান করুন:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>&gt; whereenum ENUM_ORDER_TYPE_TF
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a># এই enum ব্যবহার করে এমন সব টাইপ এবং ফিল্ড প্রদর্শন করে
+</code></pre></div>
+<hr />
+<h2 id="_19">কমান্ডের সংক্ষিপ্ত রেফারেন্স<a class="headerlink" href="#_19" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>মৌলিক কমান্ডসমূহ:
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>  list               - সব টাইপ প্রদর্শন করুন
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>  list --request     - শুধু Request টাইপ প্রদর্শন করুন
+<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>  &lt;TypeName&gt;         - টাইপের স্ট্রাকচার পরিদর্শন করুন
+<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>  search &lt;text&gt;      - নাম অনুযায়ী টাইপ খুঁজে বের করুন
+<a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>  field &lt;name&gt;       - নির্দিষ্ট ফিল্ড রয়েছে এমন টাইপ খুঁজে বের করুন
+<a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a>  enum &lt;name&gt;        - enum-এর মান প্রদর্শন করুন
+<a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>
+<a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>অতিরিক্ত কমান্ডসমূহ:
+<a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>  findtype &lt;type&gt;    - টাইপ অনুযায়ী ফিল্ড খুঁজে বের করুন
+<a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a>  whereenum &lt;name&gt;   - enum ব্যবহারের অবস্থান খুঁজে বের করুন
+<a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a>  export &lt;TypeName&gt;  - JSON-এ এক্সপোর্ট করুন
+<a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a>  stats              - পরিসংখ্যান প্রদর্শন করুন
+<a id="__codelineno-41-14" name="__codelineno-41-14" href="#__codelineno-41-14"></a>
+<a id="__codelineno-41-15" name="__codelineno-41-15" href="#__codelineno-41-15"></a>নেভিগেশন:
+<a id="__codelineno-41-16" name="__codelineno-41-16" href="#__codelineno-41-16"></a>  help               - সহায়তা প্রদর্শন করুন
+<a id="__codelineno-41-17" name="__codelineno-41-17" href="#__codelineno-41-17"></a>  exit               - Inspector থেকে বের হয়ে যান
+</code></pre></div>
+<hr />
+<p><strong>পরবর্তী পদক্ষেপ:</strong></p>
+<ul>
+<li><code>python main.py inspect</code> চালান এবং অন্বেষণ শুরু করুন!</li>
+<li>সম্পূর্ণ API ডকুমেন্টেশনের জন্য <a href="../../MT5Account/MT5Account.Master.Overview/">MT5Account-এর প্রধান ওভারভিউ</a> দেখুন।</li>
+<li><code>examples/</code>-এ থাকা ডেমো উদাহরণগুলো চেষ্টা করে দেখুন।</li>
+<li>এরর কোডের জন্য <a href="../RETURN_CODES_REFERENCE/">RETURN_CODES_REFERENCE.md</a> দেখুন।</li>
+<li>কোডিংয়ের উদাহরণের জন্য <a href="../USERCODE_SANDBOX_GUIDE/">USERCODE_SANDBOX_GUIDE.md</a> দেখুন।</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  উপরে ফিরে যাও
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="ফুটার" >
+        
+          
+          <a href="../ENUMS_USAGE_REFERENCE/" class="md-footer__link md-footer__link--prev" aria-label="পূর্ববর্তী: ENUM নির্দেশিকা">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                পূর্ববর্তী
+              </span>
+              <div class="md-ellipsis">
+                ENUM নির্দেশিকা
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../USERCODE_SANDBOX_GUIDE/" class="md-footer__link md-footer__link--next" aria-label="পরে: User Code Sandbox">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                পরে
+              </span>
+              <div class="md-ellipsis">
+                User Code Sandbox
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0995\u09cd\u09b2\u09bf\u09aa\u09ac\u09cb\u09b0\u09cd\u09a1\u09c7 \u0995\u09aa\u09bf \u09b9\u09df\u09c7\u099b\u09c7", "clipboard.copy": "\u0995\u09cd\u09b2\u09bf\u09aa\u09ac\u09cb\u09b0\u09cd\u09a1\u09c7 \u0995\u09aa\u09bf \u0995\u09b0\u09c1\u09a8", "search.result.more.one": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u0986\u09b0\u0993 \u09e7\u099f\u09bf \u0986\u099b\u09c7", "search.result.more.other": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u0986\u09b0\u0993 #\u099f\u09bf \u0986\u099b\u09c7", "search.result.none": "\u0995\u09bf\u099b\u09c1 \u09aa\u09be\u0993\u09df\u09be \u09af\u09be\u09df\u09a8\u09bf", "search.result.one": "\u09e7 \u099f\u09be \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f", "search.result.other": "# \u099f\u09be \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f", "search.result.placeholder": "\u09b8\u09be\u09b0\u09cd\u099a \u099f\u09be\u0987\u09aa \u0995\u09b0\u09c1\u09a8", "search.result.term.missing": "\u0985\u09a8\u09c1\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4", "select.version": "\u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a3"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>

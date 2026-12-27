@@ -1,0 +1,3107 @@
+
+<!doctype html>
+<html lang="hu" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete Python SDK for MetaTrader 5 trading automation via gRPC">
+      
+      
+      
+        <link rel="canonical" href="https://metarpc.github.io/PyMT5/hu/All_Guides/MT5_For_Beginners/">
+      
+      
+        <link rel="prev" href="../GLOSSARY/">
+      
+      
+        <link rel="next" href="../GRPC_STREAM_MANAGEMENT/">
+      
+      
+        
+          <link rel="alternate" href="../../../All_Guides/MT5_For_Beginners/" hreflang="en">
+        
+          <link rel="alternate" href="../../../ru/All_Guides/MT5_For_Beginners/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../es/All_Guides/MT5_For_Beginners/" hreflang="es">
+        
+          <link rel="alternate" href="../../../de/All_Guides/MT5_For_Beginners/" hreflang="de">
+        
+          <link rel="alternate" href="../../../ar/All_Guides/MT5_For_Beginners/" hreflang="ar">
+        
+          <link rel="alternate" href="../../../cs/All_Guides/MT5_For_Beginners/" hreflang="cs">
+        
+          <link rel="alternate" href="../../../da/All_Guides/MT5_For_Beginners/" hreflang="da">
+        
+          <link rel="alternate" href="../../../pt-BR/All_Guides/MT5_For_Beginners/" hreflang="pt-BR">
+        
+          <link rel="alternate" href="../../../fr/All_Guides/MT5_For_Beginners/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/All_Guides/MT5_For_Beginners/" hreflang="it">
+        
+          <link rel="alternate" href="../../../nl/All_Guides/MT5_For_Beginners/" hreflang="nl">
+        
+          <link rel="alternate" href="../../../vi/All_Guides/MT5_For_Beginners/" hreflang="vi">
+        
+          <link rel="alternate" href="../../../th/All_Guides/MT5_For_Beginners/" hreflang="th">
+        
+          <link rel="alternate" href="../../../sv/All_Guides/MT5_For_Beginners/" hreflang="sv">
+        
+          <link rel="alternate" href="../../../tr/All_Guides/MT5_For_Beginners/" hreflang="tr">
+        
+          <link rel="alternate" href="../../../pl/All_Guides/MT5_For_Beginners/" hreflang="pl">
+        
+          <link rel="alternate" href="../../../fi/All_Guides/MT5_For_Beginners/" hreflang="fi">
+        
+          <link rel="alternate" href="../../../el/All_Guides/MT5_For_Beginners/" hreflang="el">
+        
+          <link rel="alternate" href="../../../ja/All_Guides/MT5_For_Beginners/" hreflang="ja">
+        
+          <link rel="alternate" href="../../../ko/All_Guides/MT5_For_Beginners/" hreflang="ko">
+        
+          <link rel="alternate" href="../../../id/All_Guides/MT5_For_Beginners/" hreflang="id">
+        
+          <link rel="alternate" href="../../../zh-Hant/All_Guides/MT5_For_Beginners/" hreflang="zh-Hant">
+        
+          <link rel="alternate" href="../../../zh-HK/All_Guides/MT5_For_Beginners/" hreflang="zh-HK">
+        
+          <link rel="alternate" href="../../../uk/All_Guides/MT5_For_Beginners/" hreflang="uk">
+        
+          <link rel="alternate" href="../../../hi/All_Guides/MT5_For_Beginners/" hreflang="hi">
+        
+          <link rel="alternate" href="../../../ms/All_Guides/MT5_For_Beginners/" hreflang="ms">
+        
+          <link rel="alternate" href="../../../fa/All_Guides/MT5_For_Beginners/" hreflang="fa">
+        
+          <link rel="alternate" href="../../../ur/All_Guides/MT5_For_Beginners/" hreflang="ur">
+        
+          <link rel="alternate" href="../../../ta/All_Guides/MT5_For_Beginners/" hreflang="ta">
+        
+          <link rel="alternate" href="../../../my/All_Guides/MT5_For_Beginners/" hreflang="my">
+        
+          <link rel="alternate" href="../../../km/All_Guides/MT5_For_Beginners/" hreflang="km">
+        
+          <link rel="alternate" href="../../../lo/All_Guides/MT5_For_Beginners/" hreflang="lo">
+        
+          <link rel="alternate" href="../../../he/All_Guides/MT5_For_Beginners/" hreflang="he">
+        
+          <link rel="alternate" href="../../../tl/All_Guides/MT5_For_Beginners/" hreflang="tl">
+        
+          <link rel="alternate" href="../../../nb/All_Guides/MT5_For_Beginners/" hreflang="nb">
+        
+          <link rel="alternate" href="../../../ro/All_Guides/MT5_For_Beginners/" hreflang="ro">
+        
+          <link rel="alternate" href="./" hreflang="hu">
+        
+          <link rel="alternate" href="../../../zh-Hans/All_Guides/MT5_For_Beginners/" hreflang="zh-Hans">
+        
+          <link rel="alternate" href="../../../bn/All_Guides/MT5_For_Beginners/" hreflang="bn">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>MT5 kezdőknek - PyMT5 SDK Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../styles/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mt5-kezdoknek-az-elso-lepeseid-a-kereskedesben" class="md-skip">
+          Kihagyás
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Élőfej">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-header__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyMT5 SDK Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MT5 kezdőknek
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<div class="md-header__option">
+  <div class="md-select md-select--lang">
+    <button class="md-header__button md-lang-button" aria-label="Nyelvváltás">
+      
+      <span class="md-lang-globe md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span>
+      <span class="md-lang-current">HU</span>
+      <span class="md-lang-caret">▾</span>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          <li class="md-select__item">
+            <a href="../../../All_Guides/MT5_For_Beginners/" hreflang="en"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EN</span>
+              <span class="lang-name">English</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ru/All_Guides/MT5_For_Beginners/" hreflang="ru"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RU</span>
+              <span class="lang-name">Русский</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../es/All_Guides/MT5_For_Beginners/" hreflang="es"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ES</span>
+              <span class="lang-name">Español</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../de/All_Guides/MT5_For_Beginners/" hreflang="de"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DE</span>
+              <span class="lang-name">Deutsch</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ar/All_Guides/MT5_For_Beginners/" hreflang="ar"
+               class="md-select__link lang-link">
+              <span class="lang-badge">AR</span>
+              <span class="lang-name">العربية</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../cs/All_Guides/MT5_For_Beginners/" hreflang="cs"
+               class="md-select__link lang-link">
+              <span class="lang-badge">CS</span>
+              <span class="lang-name">Čeština</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../da/All_Guides/MT5_For_Beginners/" hreflang="da"
+               class="md-select__link lang-link">
+              <span class="lang-badge">DA</span>
+              <span class="lang-name">Dansk</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pt-BR/All_Guides/MT5_For_Beginners/" hreflang="pt-BR"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BR</span>
+              <span class="lang-name">Português (BR)</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fr/All_Guides/MT5_For_Beginners/" hreflang="fr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FR</span>
+              <span class="lang-name">Français</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../it/All_Guides/MT5_For_Beginners/" hreflang="it"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IT</span>
+              <span class="lang-name">Italiano</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nl/All_Guides/MT5_For_Beginners/" hreflang="nl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NL</span>
+              <span class="lang-name">Nederlands</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../vi/All_Guides/MT5_For_Beginners/" hreflang="vi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">VN</span>
+              <span class="lang-name">Tiếng Việt</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../th/All_Guides/MT5_For_Beginners/" hreflang="th"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TH</span>
+              <span class="lang-name">ไทย</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../sv/All_Guides/MT5_For_Beginners/" hreflang="sv"
+               class="md-select__link lang-link">
+              <span class="lang-badge">SV</span>
+              <span class="lang-name">Svenska</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tr/All_Guides/MT5_For_Beginners/" hreflang="tr"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TR</span>
+              <span class="lang-name">Türkçe</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../pl/All_Guides/MT5_For_Beginners/" hreflang="pl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PL</span>
+              <span class="lang-name">Polski</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fi/All_Guides/MT5_For_Beginners/" hreflang="fi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">FI</span>
+              <span class="lang-name">Suomi</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../el/All_Guides/MT5_For_Beginners/" hreflang="el"
+               class="md-select__link lang-link">
+              <span class="lang-badge">EL</span>
+              <span class="lang-name">Ελληνικά</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ja/All_Guides/MT5_For_Beginners/" hreflang="ja"
+               class="md-select__link lang-link">
+              <span class="lang-badge">JP</span>
+              <span class="lang-name">日本語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ko/All_Guides/MT5_For_Beginners/" hreflang="ko"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KR</span>
+              <span class="lang-name">한국어</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../id/All_Guides/MT5_For_Beginners/" hreflang="id"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ID</span>
+              <span class="lang-name">Bahasa Indonesia</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hant/All_Guides/MT5_For_Beginners/" hreflang="zh-Hant"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANT</span>
+              <span class="lang-name">繁體中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-HK/All_Guides/MT5_For_Beginners/" hreflang="zh-HK"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HK</span>
+              <span class="lang-name">粵語</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../uk/All_Guides/MT5_For_Beginners/" hreflang="uk"
+               class="md-select__link lang-link">
+              <span class="lang-badge">UK</span>
+              <span class="lang-name">Українська</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../hi/All_Guides/MT5_For_Beginners/" hreflang="hi"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IN</span>
+              <span class="lang-name">हिन्दी</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ms/All_Guides/MT5_For_Beginners/" hreflang="ms"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MY</span>
+              <span class="lang-name">Bahasa Melayu</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../fa/All_Guides/MT5_For_Beginners/" hreflang="fa"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IR</span>
+              <span class="lang-name">فارسی</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ur/All_Guides/MT5_For_Beginners/" hreflang="ur"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PK</span>
+              <span class="lang-name">اردو</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ta/All_Guides/MT5_For_Beginners/" hreflang="ta"
+               class="md-select__link lang-link">
+              <span class="lang-badge">TA</span>
+              <span class="lang-name">தமிழ்</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../my/All_Guides/MT5_For_Beginners/" hreflang="my"
+               class="md-select__link lang-link">
+              <span class="lang-badge">MM</span>
+              <span class="lang-name">မြန်မာ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../km/All_Guides/MT5_For_Beginners/" hreflang="km"
+               class="md-select__link lang-link">
+              <span class="lang-badge">KH</span>
+              <span class="lang-name">ខ្មែរ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../lo/All_Guides/MT5_For_Beginners/" hreflang="lo"
+               class="md-select__link lang-link">
+              <span class="lang-badge">LA</span>
+              <span class="lang-name">ລາວ</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../he/All_Guides/MT5_For_Beginners/" hreflang="he"
+               class="md-select__link lang-link">
+              <span class="lang-badge">IL</span>
+              <span class="lang-name">עברית</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../tl/All_Guides/MT5_For_Beginners/" hreflang="tl"
+               class="md-select__link lang-link">
+              <span class="lang-badge">PH</span>
+              <span class="lang-name">Filipino</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../nb/All_Guides/MT5_For_Beginners/" hreflang="nb"
+               class="md-select__link lang-link">
+              <span class="lang-badge">NB</span>
+              <span class="lang-name">Norsk bokmål</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../ro/All_Guides/MT5_For_Beginners/" hreflang="ro"
+               class="md-select__link lang-link">
+              <span class="lang-badge">RO</span>
+              <span class="lang-name">Română</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="hu"
+               class="md-select__link lang-link lang-link--active">
+              <span class="lang-badge">HU</span>
+              <span class="lang-name">Magyar</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../zh-Hans/All_Guides/MT5_For_Beginners/" hreflang="zh-Hans"
+               class="md-select__link lang-link">
+              <span class="lang-badge">ZH-HANS</span>
+              <span class="lang-name">简体中文</span>
+            </a>
+          </li>
+        
+          
+          <li class="md-select__item">
+            <a href="../../../bn/All_Guides/MT5_For_Beginners/" hreflang="bn"
+               class="md-select__link lang-link">
+              <span class="lang-badge">BD</span>
+              <span class="lang-name">বাংলা</span>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Keresés" placeholder="Keresés" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Keresés">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Törlés" aria-label="Törlés" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Keresés inicializálása
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MetaRPC/PyMT5" title="Főoldalra ugrás" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigáció" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="PyMT5 SDK Documentation" class="md-nav__button md-logo" aria-label="PyMT5 SDK Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg>
+
+    </a>
+    PyMT5 SDK Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MetaRPC/PyMT5" title="Főoldalra ugrás" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MetaRPC/PyMT5
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kezdőlap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Útmutatók
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Útmutatók
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GETTING_STARTED/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Első lépések
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../READ_ONLY_EXAMPLES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read-only examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Your_First_Project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Az első projekted
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projekt-térkép
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Szójegyzék
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 kezdőknek
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5 kezdőknek
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tartalomjegyzék">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tartalomjegyzék
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#mi-a-metatrader-5-mt5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mi a MetaTrader 5 (MT5)?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demo-vs-elo-szamla-kezdj-biztonsagosan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demo vs élő számla: kezdj biztonságosan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Demo vs élő számla: kezdj biztonságosan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#miert-demoval-kezdj" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miért demóval kezdj?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elo-szamla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Élő számla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gyorskezdes-demo-szamla-letrehozasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gyorskezdés: demo számla létrehozása
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gyorskezdés: demo számla létrehozása">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leggyorsabb-egy-kattintas-a-mrpcpro-n-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚡ Leggyorsabb — egy kattintás a mrpc.pro-n ($1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingyenes-demo-letrehozasa-az-mt5-terminalban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🖥️ Ingyenes — demo létrehozása az MT5 terminálban
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-lepes-toltsd-le-es-telepitsd-az-mt5-terminalt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣. lépés: Töltsd le és telepítsd az MT5 terminált
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-lepes-inditsd-az-mt5-ot-es-keresd-meg-a-navigator-panelt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣. lépés: Indítsd az MT5-öt, és keresd meg a Navigator panelt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-lepes-uj-demo-szamla-nyitasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣. lépés: Új demo számla nyitása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-lepes-metaquotes-demo-szerver-kivalasztasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣. lépés: MetaQuotes Demo szerver kiválasztása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-lepes-szamlatipus-valasztasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣. lépés: Számlatípus választása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-lepes-toltsd-ki-a-szemelyes-adatokat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6️⃣. lépés: Töltsd ki a személyes adatokat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-lepes-mentsd-el-a-szamla-hitelesito-adatait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7️⃣. lépés: Mentsd el a számla hitelesítő adatait
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-lepes-konfigurald-a-pymt5-ot-a-hitelesito-adatokkal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8️⃣. lépés: Konfiguráld a PyMT5-öt a hitelesítő adatokkal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-lepes-ellenorizd-az-mt5-kapcsolatot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9️⃣. lépés: Ellenőrizd az MT5 kapcsolatot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lepes-kezdd-el-tesztelni-a-pymt5-ot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔟. lépés: Kezdd el tesztelni a PyMT5-öt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alapveto-kereskedesi-fogalmak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 Alapvető kereskedési fogalmak
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💡 Alapvető kereskedési fogalmak">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-penzes-szavak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A pénzes szavak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vetel-es-eladas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vétel és eladás
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-vedelme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade védelme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#megbizasok-poziciok-deal-ek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Megbízások, pozíciók, deal-ek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#az-mt5-jelszotipusok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Az MT5 jelszótípusok
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Az MT5 jelszótípusok">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#master-password-fo-jelszo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master Password (fő jelszó)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#investor-password-csak-olvashato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investor Password (csak olvasható)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broker-valasztasa-opcionalis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bróker választása (opcionális)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bróker választása (opcionális)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nepszeru-mt5-brokerek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Népszerű MT5 brókerek:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mire-figyelj" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mire figyelj:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mi-jon-ezutan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mi jön ezután?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mi jön ezután?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pymt5-beallitasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. PyMT5 beállítása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-az-api-architektura-megertese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Az API architektúra megértése
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fontos-emlekeztetok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fontos emlékeztetők
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fontos emlékeztetők">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#biztonsag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ Biztonság
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kockazatkezeles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Kockázatkezelés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teszteles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧪 Tesztelés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tanulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Tanulás
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hasznos-python-parancsok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hasznos Python parancsok
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hasznos Python parancsok">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#telepites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telepítés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#peldak-futtatasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Példák futtatása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kornyezet-ellenorzese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Környezet ellenőrzése
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GRPC_STREAM_MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC streamelés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RETURN_CODES_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visszatérési kódok
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ENUMS_USAGE_REFERENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ENUM-referencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROTOBUF_INSPECTOR_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protobuf-vizsgáló
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USERCODE_SANDBOX_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserCode-homokozó
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SYNC_VS_ASYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK-ökoszisztéma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API-referencia
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API-referencia
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Account/MT5Account.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Service/MT5Service.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MT5Sugar/MT5Sugar.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MT5Sugar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stratégiák
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stratégiák
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Strategies.Master.Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fő áttekintés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/TrailingStop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trailing Stop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PositionScaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position Scaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/GridTrader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/RiskManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Strategies/Orchestrators/PortfolioRebalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio Rebalancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tartalomjegyzék">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tartalomjegyzék
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#mi-a-metatrader-5-mt5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mi a MetaTrader 5 (MT5)?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demo-vs-elo-szamla-kezdj-biztonsagosan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demo vs élő számla: kezdj biztonságosan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Demo vs élő számla: kezdj biztonságosan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#miert-demoval-kezdj" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miért demóval kezdj?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elo-szamla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Élő számla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gyorskezdes-demo-szamla-letrehozasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gyorskezdés: demo számla létrehozása
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gyorskezdés: demo számla létrehozása">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leggyorsabb-egy-kattintas-a-mrpcpro-n-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚡ Leggyorsabb — egy kattintás a mrpc.pro-n ($1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingyenes-demo-letrehozasa-az-mt5-terminalban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🖥️ Ingyenes — demo létrehozása az MT5 terminálban
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-lepes-toltsd-le-es-telepitsd-az-mt5-terminalt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣. lépés: Töltsd le és telepítsd az MT5 terminált
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-lepes-inditsd-az-mt5-ot-es-keresd-meg-a-navigator-panelt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣. lépés: Indítsd az MT5-öt, és keresd meg a Navigator panelt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-lepes-uj-demo-szamla-nyitasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣. lépés: Új demo számla nyitása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-lepes-metaquotes-demo-szerver-kivalasztasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣. lépés: MetaQuotes Demo szerver kiválasztása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-lepes-szamlatipus-valasztasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣. lépés: Számlatípus választása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-lepes-toltsd-ki-a-szemelyes-adatokat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6️⃣. lépés: Töltsd ki a személyes adatokat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-lepes-mentsd-el-a-szamla-hitelesito-adatait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7️⃣. lépés: Mentsd el a számla hitelesítő adatait
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-lepes-konfigurald-a-pymt5-ot-a-hitelesito-adatokkal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8️⃣. lépés: Konfiguráld a PyMT5-öt a hitelesítő adatokkal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-lepes-ellenorizd-az-mt5-kapcsolatot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9️⃣. lépés: Ellenőrizd az MT5 kapcsolatot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lepes-kezdd-el-tesztelni-a-pymt5-ot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔟. lépés: Kezdd el tesztelni a PyMT5-öt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alapveto-kereskedesi-fogalmak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 Alapvető kereskedési fogalmak
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💡 Alapvető kereskedési fogalmak">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-penzes-szavak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A pénzes szavak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vetel-es-eladas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vétel és eladás
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-vedelme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade védelme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#megbizasok-poziciok-deal-ek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Megbízások, pozíciók, deal-ek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#az-mt5-jelszotipusok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Az MT5 jelszótípusok
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Az MT5 jelszótípusok">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#master-password-fo-jelszo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master Password (fő jelszó)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#investor-password-csak-olvashato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investor Password (csak olvasható)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broker-valasztasa-opcionalis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bróker választása (opcionális)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bróker választása (opcionális)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nepszeru-mt5-brokerek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Népszerű MT5 brókerek:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mire-figyelj" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mire figyelj:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mi-jon-ezutan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mi jön ezután?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mi jön ezután?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pymt5-beallitasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. PyMT5 beállítása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-az-api-architektura-megertese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Az API architektúra megértése
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fontos-emlekeztetok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fontos emlékeztetők
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fontos emlékeztetők">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#biztonsag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ Biztonság
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kockazatkezeles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Kockázatkezelés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teszteles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧪 Tesztelés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tanulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Tanulás
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hasznos-python-parancsok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hasznos Python parancsok
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hasznos Python parancsok">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#telepites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telepítés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#peldak-futtatasa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Példák futtatása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kornyezet-ellenorzese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Környezet ellenőrzése
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mt5-kezdoknek-az-elso-lepeseid-a-kereskedesben">MT5 kezdőknek: az első lépéseid a kereskedésben<a class="headerlink" href="#mt5-kezdoknek-az-elso-lepeseid-a-kereskedesben" title="Permanent link">¶</a></h1>
+<p>Üdv! Ez az útmutató azoknak szól, akik még soha nem dolgoztak MetaTrader 5-tel vagy kereskedéssel. Végigvezetünk mindenen, amit a kezdéshez tudnod kell.</p>
+<hr />
+<h2 id="mi-a-metatrader-5-mt5">Mi a MetaTrader 5 (MT5)?<a class="headerlink" href="#mi-a-metatrader-5-mt5" title="Permanent link">¶</a></h2>
+<p>A <strong>MetaTrader 5</strong> erős kereskedési platform, amelyet világszerte milliók használnak. Lehetővé teszi, hogy:</p>
+<ul>
+<li>Forexet, részvényeket, árucikkeket és kriptót kereskedj</li>
+<li>Piaconokot elemezz chartokkal és indikátorokkal</li>
+<li>Automatizált stratégiákat futtass</li>
+<li>Pozícióidat valós időben figyeld</li>
+</ul>
+<p>Gondolj az MT5-re mint a pénzügyi piacok „cockpitjére”. A PyMT5-tel Pythonból programozottan irányíthatod ezt a cockpitot.</p>
+<hr />
+<h2 id="demo-vs-elo-szamla-kezdj-biztonsagosan">Demo vs élő számla: kezdj biztonságosan<a class="headerlink" href="#demo-vs-elo-szamla-kezdj-biztonsagosan" title="Permanent link">¶</a></h2>
+<h3 id="miert-demoval-kezdj">Miért demóval kezdj?<a class="headerlink" href="#miert-demoval-kezdj" title="Permanent link">¶</a></h3>
+<p>A <strong>demo számla</strong> kockázatmentes gyakorlószámla virtuális pénzzel. <strong>Erősen ajánljuk</strong> a démót több okból:</p>
+<ul>
+<li>✅ <strong>Nulla kockázat</strong> — virtuális tőkével gyakorolsz (tipikusan $10,000 – $100,000)</li>
+<li>✅ <strong>Valódi piaci körülmények</strong> — élő árak és piaci viselkedés</li>
+<li>✅ <strong>Tanuld a platformot</strong> — értsd meg az MT5-öt, mielőtt valódi pénzt kockáztatnál</li>
+<li>✅ <strong>Teszteld a kódodat</strong> — tökéletes PyMT5 alkalmazások fejlesztéséhez és teszteléséhez</li>
+</ul>
+<h3 id="elo-szamla">Élő számla<a class="headerlink" href="#elo-szamla" title="Permanent link">¶</a></h3>
+<p>Az <strong>élő számla</strong> a valódi pénzedet használja. Csak akkor menj élőre, ha:</p>
+<ul>
+<li>Érted, hogyan működik az MT5</li>
+<li>Alaposan letesztelted a stratégiáidat démón</li>
+<li>Tisztában vagy a kockázatokkal</li>
+</ul>
+<hr />
+<h2 id="gyorskezdes-demo-szamla-letrehozasa">Gyorskezdés: demo számla létrehozása<a class="headerlink" href="#gyorskezdes-demo-szamla-letrehozasa" title="Permanent link">¶</a></h2>
+<p>MT5 demo számlát kétféleképpen kaphatsz — <strong>azonnal $1-ért</strong> a MetaRPC Exploreren, vagy <strong>ingyen</strong> az MT5 terminálban (a lépésről lépésre út lent).</p>
+<h3 id="leggyorsabb-egy-kattintas-a-mrpcpro-n-1">⚡ Leggyorsabb — egy kattintás a mrpc.pro-n ($1)<a class="headerlink" href="#leggyorsabb-egy-kattintas-a-mrpcpro-n-1" title="Permanent link">¶</a></h3>
+<p>Az <strong><a href="https://mrpc.pro/explorer/mt5-client">MT5 Client API Explorer</a></strong> (élő API playground) azonnal felpörget egy démót — termináltelepítés nélkül:</p>
+<ol>
+<li>Nyisd meg az <strong><a href="https://mrpc.pro/explorer/mt5-client">MT5 Client API Explorer</a></strong>-t (előbb jelentkezz be). Az <strong>API-kulcsod</strong> már felül látszik (<em>Active</em> · <strong>Copy key</strong>).</li>
+<li>A demo <strong>szerver rögzítve <code>MetaQuotes-Demo</code></strong>. Kattints az <strong>Open demo account ($1)</strong>-re. A <strong>$1 a MetaRPC egyenlegedről</strong> megy (az a fiók, amelyik az API-kulcsodat tartja) — <em>nem</em> a brókertől.</li>
+<li>A demo <strong>azonnal</strong> létrejön kész <strong>login / jelszó / szerver</strong> párossal — akár valódi API-hívásokat is futtathatsz ugyanazon az oldalon (a kulcs automatikusan csatolva).</li>
+</ol>
+<p>Másold a demo <strong>login / jelszó / szerver</strong> adatait, és ugorj az <a href="../GETTING_STARTED/">Első lépések</a>-hez a Python csatlakozáshoz.</p>
+<h3 id="ingyenes-demo-letrehozasa-az-mt5-terminalban">🖥️ Ingyenes — demo létrehozása az MT5 terminálban<a class="headerlink" href="#ingyenes-demo-letrehozasa-az-mt5-terminalban" title="Permanent link">¶</a></h3>
+<p>A költségmentes út: MetaQuotes demo számla közvetlenül az MT5 terminálalkalmazáson keresztül. A szekció többi része lépésről lépésre végigvisz.</p>
+<h3 id="1-lepes-toltsd-le-es-telepitsd-az-mt5-terminalt">1️⃣. lépés: Töltsd le és telepítsd az MT5 terminált<a class="headerlink" href="#1-lepes-toltsd-le-es-telepitsd-az-mt5-terminalt" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Látogasd meg a hivatalos MetaTrader oldalt: <a href="https://www.metatrader5.com/en/download">https://www.metatrader5.com/en/download</a></p>
+</li>
+<li>
+<p>Töltsd le a rendszeredhez való verziót (Windows/Mac/Linux)</p>
+</li>
+<li>
+<p>Telepítsd az alkalmazást</p>
+</li>
+</ol>
+<hr />
+<h3 id="2-lepes-inditsd-az-mt5-ot-es-keresd-meg-a-navigator-panelt">2️⃣. lépés: Indítsd az MT5-öt, és keresd meg a Navigator panelt<a class="headerlink" href="#2-lepes-inditsd-az-mt5-ot-es-keresd-meg-a-navigator-panelt" title="Permanent link">¶</a></h3>
+<p>Amikor megnyitod a MetaTrader 5-öt, tipikusan egy felugró ablak kínálja:</p>
+<ul>
+<li>
+<p>Regisztrációt az MQL közösségbe</p>
+</li>
+<li>
+<p>Új számla nyitását vagy meglévőbe belépést</p>
+</li>
+</ul>
+<p>Ha a felugró nem jelenik meg automatikusan, keresd meg a <strong>Navigator</strong> panelt.</p>
+<p><img alt="Navigator Panel Location" src="../../../Guide_Images/1.%20NAV.png" /></p>
+<p><strong>A Navigator panel megtalálása:</strong></p>
+<p>A <strong>Navigator</strong> panel általában a képernyő <strong>bal oldalán</strong> van, a <strong>Market Watch</strong> panel alatt.</p>
+<p><strong>A Navigator panelben</strong> több szekciót látsz:</p>
+<ul>
+<li>Accounts</li>
+<li>Subscriptions</li>
+<li>Indicators</li>
+<li>Expert Advisors</li>
+<li>És mások</li>
+</ul>
+<hr />
+<h3 id="3-lepes-uj-demo-szamla-nyitasa">3️⃣. lépés: Új demo számla nyitása<a class="headerlink" href="#3-lepes-uj-demo-szamla-nyitasa" title="Permanent link">¶</a></h3>
+<ol>
+<li>A <strong>Navigator</strong> panelben keresd meg az <strong>Accounts</strong> szekciót</li>
+<li><strong>Jobb kattintás</strong> az „Accounts”-ra</li>
+<li>Válaszd az <strong>„Open an account”</strong>-ot a helyi menüből</li>
+</ol>
+<p>Ez megnyitja a brókerszerver-kereső panelt.</p>
+<hr />
+<h3 id="4-lepes-metaquotes-demo-szerver-kivalasztasa">4️⃣. lépés: MetaQuotes Demo szerver kiválasztása<a class="headerlink" href="#4-lepes-metaquotes-demo-szerver-kivalasztasa" title="Permanent link">¶</a></h3>
+<p>A brókerkereső ablakban elérhető MT5 szerverek listáját látod.</p>
+<p><strong>Az első demo számládhoz a legegyszerűbb opciót használjuk:</strong></p>
+<ul>
+<li>Keresd a <strong>„MetaQuotes-Demo”</strong> vagy <strong>„MetaQuotes Ltd”</strong> elemet a listában</li>
+<li>Ez a MetaTrader fejlesztők standard demo szervere</li>
+<li>Ha nem látod azonnal, használd a felső keresőmezőt</li>
+</ul>
+<p><strong>Jelöld ki a MetaQuotes szervert</strong>, majd kattints a <strong>Next</strong>-re.</p>
+<p><img alt="MetaQuotes Server Selection" src="../../../Guide_Images/2.%20META.png" /></p>
+<hr />
+<h3 id="5-lepes-szamlatipus-valasztasa">5️⃣. lépés: Számlatípus választása<a class="headerlink" href="#5-lepes-szamlatipus-valasztasa" title="Permanent link">¶</a></h3>
+<p>A következő képernyőn opciók vannak:</p>
+<ul>
+<li><strong>Open a new demo account</strong> (felső opció)</li>
+<li>Belépés meglévő számlába (demo vagy élő)</li>
+</ul>
+<p><strong>Válaszd az „Open a new demo account”-ot</strong>, majd kattints a <strong>Next</strong>-re.</p>
+<p><img alt="Open New Demo Account" src="../../../Guide_Images/3.%20OPEN.png" /></p>
+<hr />
+<h3 id="6-lepes-toltsd-ki-a-szemelyes-adatokat">6️⃣. lépés: Töltsd ki a személyes adatokat<a class="headerlink" href="#6-lepes-toltsd-ki-a-szemelyes-adatokat" title="Permanent link">¶</a></h3>
+<p>Most egy űrlapot látsz:</p>
+<ul>
+<li><strong>Name</strong>: keresztneved</li>
+<li><strong>Last Name</strong>: vezetéknév</li>
+<li><strong>Email</strong>: e-mail címed</li>
+<li><strong>Phone</strong>: opcionális (démónál kihagyható)</li>
+<li><strong>Account Type</strong>: preferált számla beállítások</li>
+<li><strong>Deposit</strong>: virtuális összeg (pl. $10,000)</li>
+<li><strong>Leverage</strong>: 1:100 jó kiindulópont</li>
+<li><strong>Currency</strong>: USD, EUR stb.</li>
+</ul>
+<p><strong>Pipáld be</strong> a feltételek elfogadását, majd kattints a <strong>Next</strong>-re.</p>
+<p><img alt="Personal Information Form" src="../../../Guide_Images/4.%20creator.png" /></p>
+<hr />
+<h3 id="7-lepes-mentsd-el-a-szamla-hitelesito-adatait">7️⃣. lépés: Mentsd el a számla hitelesítő adatait<a class="headerlink" href="#7-lepes-mentsd-el-a-szamla-hitelesito-adatait" title="Permanent link">¶</a></h3>
+<p>Az MT5 most létrehozza a démódat, és megjeleníti a hitelesítő adatokat:</p>
+<p><strong>Fontos megjelenített adatok:</strong></p>
+<ul>
+<li><strong>Login</strong>: számlaszámod (pl. 591129415)</li>
+<li><strong>Password</strong>: mesterjelszó a kereskedéshez</li>
+<li><strong>Investor Password</strong>: csak olvasható jelszó (monitorozáshoz)</li>
+<li><strong>Server</strong>: szervernév (pl. „MetaQuotes-Demo”)</li>
+</ul>
+<p><strong>⚠️ KRITIKUSAN FONTOS</strong>: <strong>Mentsd el azonnal ezeket az adatokat!</strong> Szükséged lesz rájuk:</p>
+<ul>
+<li>Újra belépéshez az MT5-be</li>
+<li>A PyMT5 konfigurálásához az <code>examples/0_common/settings.json</code>-ben</li>
+</ul>
+<p>Kattints a <strong>Finish</strong>-re a számla létrehozásának befejezéséhez.</p>
+<p><img alt="Account Credentials" src="../../../Guide_Images/5.%20OKK.png" /></p>
+<hr />
+<h3 id="8-lepes-konfigurald-a-pymt5-ot-a-hitelesito-adatokkal">8️⃣. lépés: Konfiguráld a PyMT5-öt a hitelesítő adatokkal<a class="headerlink" href="#8-lepes-konfigurald-a-pymt5-ot-a-hitelesito-adatokkal" title="Permanent link">¶</a></h3>
+<p>Most, hogy van MT5 démód, állítsd be a PyMT5-öt a csatlakozáshoz.</p>
+<ol>
+<li>Nyisd meg a PyMT5 projektedet</li>
+<li>Menj az <strong><code>examples/0_common/settings.json</code></strong>-höz</li>
+<li>Töltsd ki az imént elmentett adatokat:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="mi">591129415</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"YourPasswordHere"</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mt5.mrpc.pro"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">443</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">"grpc_server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mt5.mrpc.pro:443"</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">"mt_cluster"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MetaQuotes-Demo"</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="nt">"test_symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EURUSD"</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="nt">"test_volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nt">"api_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TRIAL"</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Fontos megjegyzések:</strong></p>
+<ul>
+<li><strong>user</strong>: cseréld a login számodra</li>
+<li><strong>password</strong>: cseréld a jelszavadra</li>
+<li><strong>mt_cluster</strong>: használd az MT5 pontos szervernevet (pl. „MetaQuotes-Demo”)</li>
+<li><strong>host, port, grpc_server</strong>: a MetaRPC csapat adja (hagyd így)</li>
+<li><strong>api_key</strong>: a MetaRPC kulcsod; a <code>"TRIAL"</code> kipróbáláshoz jó (vagy állítsd a <code>MRPC_API_KEY</code>-t)</li>
+</ul>
+<hr />
+<h3 id="9-lepes-ellenorizd-az-mt5-kapcsolatot">9️⃣. lépés: Ellenőrizd az MT5 kapcsolatot<a class="headerlink" href="#9-lepes-ellenorizd-az-mt5-kapcsolatot" title="Permanent link">¶</a></h3>
+<p>Vissza az MT5 terminálban:</p>
+<ol>
+<li>Az MT5-nek automatikusan be kell lépnie az új démódba</li>
+<li>Nézd a terminálablak <strong>jobb alsó sarkát</strong> — látnod kell:</li>
+<li><strong>Zöld kapcsolatjelzőt</strong> (szerverhez csatlakozva)</li>
+<li><strong>A számla egyenlegedet</strong> (pl. $10,000)</li>
+</ol>
+<p><strong>Készen állsz a tesztre!</strong></p>
+<hr />
+<h3 id="lepes-kezdd-el-tesztelni-a-pymt5-ot">🔟. lépés: Kezdd el tesztelni a PyMT5-öt<a class="headerlink" href="#lepes-kezdd-el-tesztelni-a-pymt5-ot" title="Permanent link">¶</a></h3>
+<p>A demo számla és a <code>settings.json</code> beállítása után futtathatod a példákat:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Navigate to the examples folder</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>examples
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Run your first example</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>python<span class="w"> </span>main.py<span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Or run interactively</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>python<span class="w"> </span>main.py
+</code></pre></div>
+<p>Amikor kereskedési műveletek történnek, a demo egyenleged nő vagy csökken. <strong>Kísérletezz szabadon</strong> — virtuális pénz, nincs kockázat!</p>
+<p>A PyMT5 által végrehajtott összes trade valós időben megjelenik az MT5 terminálodban.</p>
+<hr />
+<h2 id="alapveto-kereskedesi-fogalmak">💡 Alapvető kereskedési fogalmak<a class="headerlink" href="#alapveto-kereskedesi-fogalmak" title="Permanent link">¶</a></h2>
+<p>Mielőtt bármit automatizálnál, ezek a fogalmak teszik érthetővé a többi dokumentumot.</p>
+<h3 id="a-penzes-szavak">A pénzes szavak<a class="headerlink" href="#a-penzes-szavak" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fogalom</th>
+<th>Egy mondatban</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Balance</strong></td>
+<td>A lezárt pénzed (nyitott trade-ek nélkül).</td>
+</tr>
+<tr>
+<td><strong>Equity</strong></td>
+<td>Az egyenleg <strong>plusz</strong> a most nyitott trade-ek profitja/vesztesége.</td>
+</tr>
+<tr>
+<td><strong>Margin</strong></td>
+<td>„Lefoglalt” pénz, amíg a trade nyitva van.</td>
+</tr>
+<tr>
+<td><strong>Free margin</strong></td>
+<td>Ami új trade-ek nyitására marad.</td>
+</tr>
+</tbody>
+</table>
+<p>Amikor trade-et nyitsz, az equity tickről tickre mozog. Amikor zárod, az eredmény beleolvad a balance-be. PyMT5-ben ezek: <code>sugar.get_balance()</code>, <code>sugar.get_equity()</code>, <code>sugar.get_margin()</code> és <code>sugar.get_free_margin()</code>.</p>
+<h3 id="vetel-es-eladas">Vétel és eladás<a class="headerlink" href="#vetel-es-eladas" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Buy</strong> (long) — akkor nyersz, ha az ár <strong>emelkedik</strong>.</li>
+<li><strong>Sell</strong> (short) — akkor nyersz, ha az ár <strong>esik</strong>.</li>
+</ul>
+<p><strong>Lotokban</strong> (volumen) kereskedsz. A <code>0.01</code> mikro lot — tipikusan a legkisebb méret, tanuláshoz tökéletes.</p>
+<p>Két belépési mód:</p>
+<ul>
+<li><strong>Market order</strong> — kitöltés <strong>most</strong>, aktuális áron (<code>sugar.buy_market</code> / <code>sugar.sell_market</code>).</li>
+<li><strong>Pending order</strong> — vár egy árra. A <strong>LIMIT</strong> jobb árat vár; a <strong>STOP</strong> kitörést (<code>sugar.buy_limit</code> / <code>sugar.sell_stop</code>, …).</li>
+</ul>
+<h3 id="trade-vedelme">Trade védelme<a class="headerlink" href="#trade-vedelme" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Stop-Loss (SL)</strong> — automatikus zárás, ha az ár ennyit ellenetek megy. Korlátozza a veszteséget.</li>
+<li><strong>Take-Profit (TP)</strong> — automatikus zárás, ha eléred a célt.</li>
+</ul>
+<p>Árként állítsd be őket, vagy hagyd, hogy az SDK <strong>pip</strong> távolságból számolja:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 20-pip stop, 40-pip target, sized automatically (risk 1% of balance)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">lots</span> <span class="o">=</span> <span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">calculate_position_size</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">risk_percent</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">await</span> <span class="n">sugar</span><span class="o">.</span><span class="n">buy_market_with_pips</span><span class="p">(</span><span class="s2">"EURUSD"</span><span class="p">,</span> <span class="n">lots</span><span class="p">,</span> <span class="n">sl_pips</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">tp_pips</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="megbizasok-poziciok-deal-ek">Megbízások, pozíciók, deal-ek<a class="headerlink" href="#megbizasok-poziciok-deal-ek" title="Permanent link">¶</a></h3>
+<p>Ez megzavarja az újakat, ezért jegyezd meg:</p>
+<ul>
+<li>Az <strong>order</strong> az <em>utasítás</em>.</li>
+<li>A <strong>position</strong> a keletkező <em>nyitott trade</em>.</li>
+<li>A <strong>deal</strong> minden <em>végrehajtás</em> (fill), amely pozíciót épít.</li>
+</ul>
+<p>MT5-ön ezek <strong>külön</strong> dolgok (ellentétben az MT4-gyel). Egy kitöltött piaci BUY <strong>pozíciót</strong> ad, <strong>ticket</strong> azonosítóval — ezt adja vissza a <code>buy_market()</code>, és ezt veszi a <code>close_position(ticket)</code>.</p>
+<hr />
+<h2 id="az-mt5-jelszotipusok">🧩 Az MT5 jelszótípusok<a class="headerlink" href="#az-mt5-jelszotipusok" title="Permanent link">¶</a></h2>
+<p>Az MT5 <strong>két jelszótípust</strong> használ a biztonságért és a rugalmasságért:</p>
+<h3 id="master-password-fo-jelszo">Master Password (fő jelszó)<a class="headerlink" href="#master-password-fo-jelszo" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Teljes hozzáférés</strong> a kereskedési számládhoz</li>
+<li>Trade-eket nyithat/zárhat, befizetés/kivét, beállítások</li>
+<li><strong>Ez a regisztrációkor létrehozott jelszó</strong></li>
+<li>Használd:</li>
+<li>kereskedéshez (beleértve a PyMT5 alkalmazásokat)</li>
+<li>számla beállításainak változtatásához</li>
+<li>pénzkivételhez (élő számlákon)</li>
+</ul>
+<h3 id="investor-password-csak-olvashato">Investor Password (csak olvasható)<a class="headerlink" href="#investor-password-csak-olvashato" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Csak megtekintés</strong> a számládhoz</li>
+<li>Látja a trade-eket, egyenleget, historikot — <strong>de nem kereskedhet</strong></li>
+<li>Hasznos:</li>
+<li>teljesítmény megosztásához (befektetők, barátok)</li>
+<li>számlamonitorozáshoz kockázat nélkül</li>
+<li>audit- és analitikai eszközökhöz</li>
+</ul>
+<p><strong>Hogyan kapod az investor jelszót:</strong></p>
+<ol>
+<li>MT5-ben menj a <strong>Tools → Options</strong>-re</li>
+<li>Válaszd a <strong>Server</strong> fület</li>
+<li>Kattints a <strong>Change</strong>-re az „Investor Password” mellett</li>
+<li>Állíts be új investor jelszót</li>
+</ol>
+<hr />
+<h2 id="broker-valasztasa-opcionalis">Bróker választása (opcionális)<a class="headerlink" href="#broker-valasztasa-opcionalis" title="Permanent link">¶</a></h2>
+<p>Bár a MetaQuotes demo szerverrel gyakorolhatsz, később konkrét brókert választhatsz:</p>
+<ul>
+<li>Élő kereskedéshez</li>
+<li>Jobb demo feltételekhez (spreadek, instrumentumok)</li>
+<li>Regionális támogatáshoz</li>
+</ul>
+<h3 id="nepszeru-mt5-brokerek">Népszerű MT5 brókerek:<a class="headerlink" href="#nepszeru-mt5-brokerek" title="Permanent link">¶</a></h3>
+<p><strong>Megjegyzés</strong>: ez nem pénzügyi tanács. Mindig magad kutass, mielőtt brókert választasz.</p>
+<ul>
+<li><strong>IC Markets</strong> — népszerű forexhez és alacsony spreadekhez</li>
+<li><strong>Pepperstone</strong> — jól szabályozott, kezdőbarát</li>
+<li><strong>OANDA</strong> — erős hírnév, US ügyfeleket is fogad</li>
+<li><strong>XM</strong> — könnyű számlanyitás, sok számlatípus</li>
+<li><strong>RoboForex</strong> — jó automatizált kereskedéshez</li>
+<li><strong>FxPro</strong> — kiváló demo feltételek (a PyMT5 példákban is)</li>
+</ul>
+<h3 id="mire-figyelj">Mire figyelj:<a class="headerlink" href="#mire-figyelj" title="Permanent link">¶</a></h3>
+<ul>
+<li>
+<p>✅ <strong>Szabályozás</strong> — FCA, ASIC, CySEC stb.</p>
+</li>
+<li>
+<p>✅ <strong>MT5 támogatás</strong> — legyen MT5 (ne csak MT4).</p>
+</li>
+<li>
+<p>✅ <strong>Demo számla</strong> — ingyenes demo lejárat nélkül (bár a démók tipikusan 30 napig aktívak, aztán inaktívak).</p>
+</li>
+<li>
+<p>✅ <strong>Jó spreadek</strong> — alacsonyabb spread = alacsonyabb költség.</p>
+</li>
+<li>
+<p>✅ <strong>Ügyfélszolgálat</strong> — gyors támogatás a nyelveden.</p>
+</li>
+</ul>
+<hr />
+<h2 id="mi-jon-ezutan">Mi jön ezután?<a class="headerlink" href="#mi-jon-ezutan" title="Permanent link">¶</a></h2>
+<p>Most, hogy van démód és érted az alapokat, készen állsz:</p>
+<h3 id="1-pymt5-beallitasa">1. PyMT5 beállítása<a class="headerlink" href="#1-pymt5-beallitasa" title="Permanent link">¶</a></h3>
+<p>Kövesd a fő első lépések útmutatót a PyMT5 csatlakoztatásához:</p>
+<p>👉 <strong><a href="../GETTING_STARTED/">Első lépések a PyMT5-tel</a></strong></p>
+<h3 id="2-az-api-architektura-megertese">2. Az API architektúra megértése<a class="headerlink" href="#2-az-api-architektura-megertese" title="Permanent link">¶</a></h3>
+<p>A PyMT5 <strong>három szinten</strong> épül, alacsony szinttől magasig. Azt választod, ahonnan a szükséged szerint indulsz:</p>
+<h4 id="1-szint-mt5account-alacsony-szintu-grpc-alap">1. szint: MT5Account (alacsony szintű gRPC alap)<a class="headerlink" href="#1-szint-mt5account-alacsony-szintu-grpc-alap" title="Permanent link">¶</a></h4>
+<p>👉 <strong><a href="../../MT5Account/MT5Account.Master.Overview/">MT5Account áttekintés</a></strong></p>
+<ul>
+<li><strong>Közvetlen gRPC hívások</strong> az MT5 terminálhoz</li>
+<li><strong>Minden alapja</strong> — a többi szint belül ezt használja</li>
+<li>Maximális kontroll és rugalmasság</li>
+<li>Legjobb: haladóknak, akik finom kontrollt akarnak</li>
+</ul>
+<h4 id="2-szint-mt5service-kenyelmes-wrapperek">2. szint: MT5Service (kényelmes wrapperek)<a class="headerlink" href="#2-szint-mt5service-kenyelmes-wrapperek" title="Permanent link">¶</a></h4>
+<p>👉 <strong><a href="../../MT5Service/MT5Service.Overview/">MT5Service áttekintés</a></strong></p>
+<ul>
+<li><strong>Wrapper metódusok</strong> az MT5Account gRPC hívások felett</li>
+<li>Egyszerűsített hibakezelés és válasz-parsing</li>
+<li>Könnyebb, mint a nyers gRPC</li>
+<li>Legjobb: a legtöbb gyakori kereskedési forgatókönyvhöz</li>
+</ul>
+<h4 id="3-szint-mt5sugar-magas-szintu-segedek">3. szint: MT5Sugar (magas szintű segédek)<a class="headerlink" href="#3-szint-mt5sugar-magas-szintu-segedek" title="Permanent link">¶</a></h4>
+<p>👉 <strong><a href="../../MT5Sugar/MT5Sugar.Master.Overview/">MT5Sugar API áttekintés</a></strong></p>
+<ul>
+<li><strong>Syntactic sugar</strong> és kényelmi metódusok</li>
+<li>Láncolható műveletek, okos alapértelmezések</li>
+<li>Legintuitívabb és kezdőbarát</li>
+<li>Legjobb: gyors prototípusokhoz és egyszerű stratégiákhoz</li>
+</ul>
+<hr />
+<h2 id="fontos-emlekeztetok">Fontos emlékeztetők<a class="headerlink" href="#fontos-emlekeztetok" title="Permanent link">¶</a></h2>
+<h3 id="biztonsag">🛡️ Biztonság<a class="headerlink" href="#biztonsag" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Soha ne oszd meg a mesterjelszavad</strong> senkivel</li>
+<li>Investor jelszót használj monitorozáshoz/analitikához</li>
+<li>Tartsd biztonságban a hitelesítő adatokat (jelszókezelők)</li>
+</ul>
+<h3 id="kockazatkezeles">📊 Kockázatkezelés<a class="headerlink" href="#kockazatkezeles" title="Permanent link">¶</a></h3>
+<ul>
+<li>A démók <strong>kockázatmentesek</strong>, de alakíts ki jó szokásokat:</li>
+<li>Mindig használj Stop Loss-t</li>
+<li>Ne kockáztass trade-enként 1–2%-nál többet</li>
+<li>Értsd a pozícióméret-számítást</li>
+</ul>
+<h3 id="teszteles">🧪 Tesztelés<a class="headerlink" href="#teszteles" title="Permanent link">¶</a></h3>
+<ul>
+<li>Minden PyMT5 kódot <strong>először démón</strong> tesztelj</li>
+<li>Stratégiákat hetek/hónapok alatt igazold, ne napok alatt</li>
+<li>A paper trading (demo) nem garantál élő eredményt</li>
+</ul>
+<h3 id="tanulas">📚 Tanulás<a class="headerlink" href="#tanulas" title="Permanent link">¶</a></h3>
+<ul>
+<li>A kereskedésnek meredek a tanulási görbéje</li>
+<li>A tanulásra fókuszálj, ne a keresetre</li>
+<li>Fontolj meg kurzusokat, könyveket és közösségeket</li>
+</ul>
+<hr />
+<h2 id="hasznos-python-parancsok">Hasznos Python parancsok<a class="headerlink" href="#hasznos-python-parancsok" title="Permanent link">¶</a></h2>
+<h3 id="telepites">Telepítés<a class="headerlink" href="#telepites" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Install PyMT5 package with all dependencies</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pip<span class="w"> </span>install<span class="w"> </span>MetaRpcMT5
+</code></pre></div>
+<h3 id="peldak-futtatasa">Példák futtatása<a class="headerlink" href="#peldak-futtatasa" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Navigate to examples folder first</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">cd</span><span class="w"> </span>examples
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Option 1: Run specific example by number</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>python<span class="w"> </span>main.py<span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Option 2: Interactive menu</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>python<span class="w"> </span>main.py
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># Option 3: Run example file directly</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>python<span class="w"> </span>1_lowlevel/01_general_operations.py
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>python<span class="w"> </span>3_sugar/06_sugar_basics.py
+</code></pre></div>
+<h3 id="kornyezet-ellenorzese">Környezet ellenőrzése<a class="headerlink" href="#kornyezet-ellenorzese" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Verify Python version (requires 3.8+)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>--version
+</code></pre></div>
+<hr />
+<p><strong>Készen állsz kódolni?</strong> Menj az <a href="../GETTING_STARTED/">Első lépések</a>-hez, és csatlakoztasd a PyMT5-öt az MT5 számládhoz!</p>
+<p><strong>Sok sikert a kereskedési utadon! 🚀</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Vissza a tetejére
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Élőláb" >
+        
+          
+          <a href="../GLOSSARY/" class="md-footer__link md-footer__link--prev" aria-label="Előző: Szójegyzék">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Előző
+              </span>
+              <div class="md-ellipsis">
+                Szójegyzék
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../GRPC_STREAM_MANAGEMENT/" class="md-footer__link md-footer__link--next" aria-label="Következő: gRPC streamelés">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Következő
+              </span>
+              <div class="md-ellipsis">
+                gRPC streamelés
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2024–2025 MetaRPC. MT5 is a trademark of MetaQuotes Software Corp. This documentation is community-maintained and not affiliated with MetaQuotes.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/MetaRPC/PyMT5" target="_blank" rel="noopener" title="PyMT5 on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.expand", "navigation.top", "navigation.footer", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "V\u00e1g\u00f3lapra m\u00e1solva", "clipboard.copy": "M\u00e1sol\u00e1s v\u00e1g\u00f3lapra", "search.result.more.one": "1 tov\u00e1bbi tal\u00e1lat az oldalon", "search.result.more.other": "# tov\u00e1bbi tal\u00e1lat az oldalon", "search.result.none": "Nincs tal\u00e1lat", "search.result.one": "1 egyez\u0151 dokumentum", "search.result.other": "# egyez\u0151 dokumentum", "search.result.placeholder": "Keres\u00e9shez \u00edrj ide valamit", "search.result.term.missing": "\u00dcres", "select.version": "Verzi\u00f3v\u00e1lt\u00e1s"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ux.js"></script>
+      
+    
+  </body>
+</html>
