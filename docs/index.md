@@ -26,6 +26,21 @@ Start with [three bounded read-only examples](All_Guides/READ_ONLY_EXAMPLES.md):
 [Read an MT5 account summary in Python](https://mrpc.pro/sdks/python?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_docs_code&utm_content=pymt5_en&platform=mt5#request) using REST. This separate example needs a connected demo terminal. Keep the API key on your server.
 
 <details>
+<summary>MT5 tutorials and demo videos in English</summary>
+<ul>
+<li><a href="https://mrpc.pro/tutorials/console/workflow?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Your first MT5 console workflow (4:33)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/connect-errors?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Connection error handling (3:08)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/trading-errors?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Trading error handling (4:14)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/other-errors?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Other methods: results and errors (3:16)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/websocket?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Live MT5 quotes with WebSockets (3:55)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/python?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Run MT5 from Python (4:13)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/pending-orders?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Manage a pending order (4:04)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/history?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Turn MT5 history into a report (4:04)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/reconnect?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_docs_walkthrough&utm_content=pymt5_en">Handle interruptions and rate limits (4:57)</a></li>
+</ul>
+</details>
+
+<details>
 <summary>Read-only example in 16 languages</summary>
 <p>
 <a lang="en" dir="auto" href="https://mrpc.pro/sdks/python?lang=en&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_en&amp;platform=mt5#request">English</a> ·

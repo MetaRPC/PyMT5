@@ -1,0 +1,2347 @@
+[
+  {
+    "line": 1,
+    "en": "# PyMT5 Glossary",
+    "id": "# Glosarium PyMT5"
+  },
+  {
+    "line": 3,
+    "en": "> Project-specific terms and concepts. This glossary covers PyMT5 architecture, components, and trading automation terminology used throughout the codebase.",
+    "id": "> Istilah dan konsep khusus proyek. Glosarium ini mencakup arsitektur PyMT5, komponen, dan terminologi otomasi trading yang dipakai di seluruh basis kode."
+  },
+  {
+    "line": 7,
+    "en": "## 🏗️ Architectural Terms",
+    "id": "## 🏗️ Istilah Arsitektur"
+  },
+  {
+    "line": 9,
+    "en": "### Three-Tier Architecture",
+    "id": "### Arsitektur Tiga Lapis"
+  },
+  {
+    "line": 11,
+    "en": "Core design pattern of PyMT5 with three abstraction levels:",
+    "id": "Pola desain inti PyMT5 dengan tiga tingkat abstraksi:"
+  },
+  {
+    "line": 13,
+    "en": "- **Tier 1 (MT5Account):** Low-level gRPC communication with MT5 terminal",
+    "id": "- **Tier 1 (MT5Account):** Komunikasi gRPC tingkat rendah dengan terminal MT5"
+  },
+  {
+    "line": 14,
+    "en": "- **Tier 2 (MT5Service):** Wrapper methods with dataclasses and Python types",
+    "id": "- **Tier 2 (MT5Service):** Metode wrapper dengan dataclass dan tipe Python"
+  },
+  {
+    "line": 15,
+    "en": "- **Tier 3 (MT5Sugar):** High-level convenience methods with ready patterns",
+    "id": "- **Tier 3 (MT5Sugar):** Metode praktis tingkat tinggi dengan pola siap pakai"
+  },
+  {
+    "line": 21,
+    "en": "**🔹 Tier 1 - Low-Level API**",
+    "id": "**🔹 Tier 1 - API Tingkat Rendah**"
+  },
+  {
+    "line": 23,
+    "en": "Base layer providing direct access to MT5 terminal via gRPC protocol.",
+    "id": "Lapis dasar yang menyediakan akses langsung ke terminal MT5 melalui protokol gRPC."
+  },
+  {
+    "line": 25,
+    "en": "**Key characteristics:**",
+    "id": "**Karakteristik utama:**"
+  },
+  {
+    "line": 27,
+    "en": "- Raw gRPC calls to MT5 terminal",
+    "id": "- Panggilan gRPC mentah ke terminal MT5"
+  },
+  {
+    "line": 28,
+    "en": "- Built-in connection resilience with automatic reconnection",
+    "id": "- Ketahanan koneksi bawaan dengan koneksi ulang otomatis"
+  },
+  {
+    "line": 29,
+    "en": "- Works with protobuf Request/Response objects",
+    "id": "- Bekerja dengan objek Request/Response protobuf"
+  },
+  {
+    "line": 30,
+    "en": "- Full control, maximum complexity",
+    "id": "- Kontrol penuh, kompleksitas maksimum"
+  },
+  {
+    "line": 31,
+    "en": "- **43 async methods**, covering all MT5 operations",
+    "id": "- **43 metode async**, mencakup semua operasi MT5"
+  },
+  {
+    "line": 32,
+    "en": "- Returns protobuf Data objects",
+    "id": "- Mengembalikan objek Data protobuf"
+  },
+  {
+    "line": 33,
+    "en": "- Automatic reconnection with exponential backoff",
+    "id": "- Koneksi ulang otomatis dengan exponential backoff"
+  },
+  {
+    "line": 34,
+    "en": "- Session management with UUID tracking",
+    "id": "- Manajemen sesi dengan pelacakan UUID"
+  },
+  {
+    "line": 36,
+    "en": "**When to use:** Advanced users who need granular control, custom integrations, building custom wrappers.",
+    "id": "**Kapan digunakan:** Pengguna tingkat lanjut yang butuh kontrol rinci, integrasi khusus, membangun wrapper khusus."
+  },
+  {
+    "line": 38,
+    "en": "**Location:** `package/MetaRpcMT5/mt5_account.py` (~1900 lines) — the class exported by `MetaRpcMT5`",
+    "id": "**Lokasi:** `package/MetaRpcMT5/mt5_account.py` (~1900 baris) — kelas yang diekspor oleh `MetaRpcMT5`"
+  },
+  {
+    "line": 40,
+    "en": "**Documentation:** [MT5Account.Master.Overview.md](../MT5Account/MT5Account.Master.Overview.md)",
+    "id": "**Dokumentasi:** [MT5Account.Master.Overview.md](../MT5Account/MT5Account.Master.Overview.md)"
+  },
+  {
+    "line": 46,
+    "en": "**🔸 Tier 2 - Wrappers API**",
+    "id": "**🔸 Tier 2 - API Wrapper**"
+  },
+  {
+    "line": 48,
+    "en": "Middle layer providing simplified method signatures without proto complexity.",
+    "id": "Lapis tengah yang menyediakan signature metode yang disederhanakan tanpa kompleksitas proto."
+  },
+  {
+    "line": 50,
+    "en": "**Key characteristics:**",
+    "id": "**Karakteristik utama:**"
+  },
+  {
+    "line": 52,
+    "en": "- Returns clean Python types (float, int, str, datetime)",
+    "id": "- Mengembalikan tipe Python yang bersih (float, int, str, datetime)"
+  },
+  {
+    "line": 53,
+    "en": "- Automatically unpacks protobuf .data wrappers",
+    "id": "- Secara otomatis membongkar wrapper .data protobuf"
+  },
+  {
+    "line": 54,
+    "en": "- Converts Timestamp to datetime objects",
+    "id": "- Mengonversi Timestamp menjadi objek datetime"
+  },
+  {
+    "line": 55,
+    "en": "- Type conversion (proto to Python primitives/dataclasses)",
+    "id": "- Konversi tipe (proto ke primitif/dataclass Python)"
+  },
+  {
+    "line": 56,
+    "en": "- Simplified method names",
+    "id": "- Nama metode yang disederhanakan"
+  },
+  {
+    "line": 57,
+    "en": "- No auto-normalization (you control precision)",
+    "id": "- Tanpa normalisasi otomatis (Anda yang mengontrol presisi)"
+  },
+  {
+    "line": 58,
+    "en": "- **37 methods** for common scenarios",
+    "id": "- **37 metode** untuk skenario umum"
+  },
+  {
+    "line": 59,
+    "en": "- Primary purpose: Architectural middleware layer for MT5Sugar",
+    "id": "- Tujuan utama: Lapis middleware arsitektural untuk MT5Sugar"
+  },
+  {
+    "line": 61,
+    "en": "**Value distribution:**",
+    "id": "**Distribusi nilai:**"
+  },
+  {
+    "line": 63,
+    "en": "- ✅ **11 HIGH/VERY HIGH value methods** - Aggregate multiple RPC calls, complex protobuf unpacking, datetime conversions",
+    "id": "- ✅ **11 metode bernilai HIGH/VERY HIGH** - Mengagregasi beberapa panggilan RPC, pembongkaran protobuf kompleks, konversi datetime"
+  },
+  {
+    "line": 65,
+    "en": "- ⚪ **25 NONE/LOW value methods** - Direct pass-through or simple single-field extraction",
+    "id": "- ⚪ **25 metode bernilai NONE/LOW** - Pass-through langsung atau ekstraksi satu field sederhana"
+  },
+  {
+    "line": 67,
+    "en": "**When to use:** Building custom strategies that need more control than Sugar but less complexity than MT5Account.",
+    "id": "**Kapan digunakan:** Membangun strategi khusus yang butuh lebih banyak kontrol daripada Sugar tetapi lebih sedikit kompleksitas daripada MT5Account."
+  },
+  {
+    "line": 69,
+    "en": "**Location:** `src/pymt5/mt5_service.py` (1200+ lines)",
+    "id": "**Lokasi:** `src/pymt5/mt5_service.py` (1200+ baris)"
+  },
+  {
+    "line": 71,
+    "en": "**Documentation:** [MT5Service.Overview.md](../MT5Service/MT5Service.Overview.md)",
+    "id": "**Dokumentasi:** [MT5Service.Overview.md](../MT5Service/MT5Service.Overview.md)"
+  },
+  {
+    "line": 77,
+    "en": "**🔺 Tier 3 - Convenience API**",
+    "id": "**🔺 Tier 3 - API Praktis**"
+  },
+  {
+    "line": 79,
+    "en": "High-level API for common trading operations.",
+    "id": "API tingkat tinggi untuk operasi trading umum."
+  },
+  {
+    "line": 81,
+    "en": "**Key characteristics:**",
+    "id": "**Karakteristik utama:**"
+  },
+  {
+    "line": 83,
+    "en": "- Properties for instant access (`await sugar.balance`)",
+    "id": "- Properti untuk akses instan (`await sugar.balance`)"
+  },
+  {
+    "line": 84,
+    "en": "- Context manager support (`async with MT5Sugar(service) as sugar`)",
+    "id": "- Dukungan context manager (`async with MT5Sugar(service) as sugar`)"
+  },
+  {
+    "line": 85,
+    "en": "- Enums instead of magic numbers (`Period.TODAY`, `OrderType.BUY`)",
+    "id": "- Enum alih-alih magic number (`Period.TODAY`, `OrderType.BUY`)"
+  },
+  {
+    "line": 86,
+    "en": "- Unified methods with smart defaults",
+    "id": "- Metode terpadu dengan default cerdas"
+  },
+  {
+    "line": 87,
+    "en": "- One-line operations",
+    "id": "- Operasi satu baris"
+  },
+  {
+    "line": 88,
+    "en": "- Type hints everywhere",
+    "id": "- Type hint di mana-mana"
+  },
+  {
+    "line": 89,
+    "en": "- Simplest API, handles edge cases",
+    "id": "- API paling sederhana, menangani kasus tepi"
+  },
+  {
+    "line": 90,
+    "en": "- **Best starting point** for 95% of use cases",
+    "id": "- **Titik awal terbaik** untuk 95% kasus penggunaan"
+  },
+  {
+    "line": 91,
+    "en": "- **62 methods + 7 properties = 69 total**",
+    "id": "- **62 metode + 7 properti = 69 total**"
+  },
+  {
+    "line": 93,
+    "en": "**Key features:**",
+    "id": "**Fitur utama:**"
+  },
+  {
+    "line": 95,
+    "en": "- `buy_market(symbol, volume)` - one line to open a position",
+    "id": "- `buy_market(symbol, volume)` - satu baris untuk membuka posisi"
+  },
+  {
+    "line": 96,
+    "en": "- `calculate_position_size(symbol, risk_percent, sl_pips)` - automatic volume calculation by risk",
+    "id": "- `calculate_position_size(symbol, risk_percent, sl_pips)` - perhitungan volume otomatis berdasarkan risiko"
+  },
+  {
+    "line": 97,
+    "en": "- `buy_market_with_pips(symbol, volume, sl_pips, tp_pips)` - open with SL/TP in pips",
+    "id": "- `buy_market_with_pips(symbol, volume, sl_pips, tp_pips)` - buka dengan SL/TP dalam pips"
+  },
+  {
+    "line": 98,
+    "en": "- `get_balance()`, `get_equity()` - async methods for account information",
+    "id": "- `get_balance()`, `get_equity()` - metode async untuk informasi akun"
+  },
+  {
+    "line": 99,
+    "en": "- `close_all_positions()` - emergency exit",
+    "id": "- `close_all_positions()` - keluar darurat"
+  },
+  {
+    "line": 101,
+    "en": "**When to use:** Rapid development, prototyping, simple strategies, quick scripts.",
+    "id": "**Kapan digunakan:** Pengembangan cepat, prototyping, strategi sederhana, skrip cepat."
+  },
+  {
+    "line": 103,
+    "en": "**Location:** `src/pymt5/mt5_sugar.py` (2100+ lines)",
+    "id": "**Lokasi:** `src/pymt5/mt5_sugar.py` (2100+ baris)"
+  },
+  {
+    "line": 105,
+    "en": "**Documentation:** [MT5Sugar Overview](../MT5Sugar/MT5Sugar.Master.Overview.md)",
+    "id": "**Dokumentasi:** [Ikhtisar MT5Sugar](../MT5Sugar/MT5Sugar.Master.Overview.md)"
+  },
+  {
+    "line": 110,
+    "en": "## 🧩 Python-Specific Concepts",
+    "id": "## 🧩 Konsep Khusus Python"
+  },
+  {
+    "line": 112,
+    "en": "### Async/Await Pattern",
+    "id": "### Pola Async/Await"
+  },
+  {
+    "line": 113,
+    "en": "Python's built-in asynchronous programming model.",
+    "id": "Model pemrograman asinkron bawaan Python."
+  },
+  {
+    "line": 115,
+    "en": "**All methods in PyMT5 are async:**",
+    "id": "**Semua metode di PyMT5 bersifat async:**"
+  },
+  {
+    "line": 122,
+    "en": "    # Create and connect",
+    "id": "    # Buat dan connect"
+  },
+  {
+    "line": 126,
+    "en": "    # Must use 'await' for all async operations",
+    "id": "    # Harus memakai 'await' untuk semua operasi async"
+  },
+  {
+    "line": 134,
+    "en": "# Run async function",
+    "id": "# Jalankan fungsi async"
+  },
+  {
+    "line": 138,
+    "en": "**Why async?**",
+    "id": "**Mengapa async?**"
+  },
+  {
+    "line": 140,
+    "en": "- Non-blocking I/O for gRPC calls",
+    "id": "- I/O non-blocking untuk panggilan gRPC"
+  },
+  {
+    "line": 141,
+    "en": "- Better performance for multiple operations",
+    "id": "- Performa lebih baik untuk banyak operasi"
+  },
+  {
+    "line": 142,
+    "en": "- Can handle streaming data efficiently",
+    "id": "- Dapat menangani data streaming secara efisien"
+  },
+  {
+    "line": 143,
+    "en": "- Standard Python pattern for network operations",
+    "id": "- Pola Python standar untuk operasi jaringan"
+  },
+  {
+    "line": 145,
+    "en": "**Documentation:** [Python asyncio](https://docs.python.org/3/library/asyncio.html)",
+    "id": "**Dokumentasi:** [Python asyncio](https://docs.python.org/3/library/asyncio.html)"
+  },
+  {
+    "line": 149,
+    "en": "### Dataclasses",
+    "id": "### Dataclass"
+  },
+  {
+    "line": 150,
+    "en": "Python's structured data containers.",
+    "id": "Kontainer data terstruktur milik Python."
+  },
+  {
+    "line": 152,
+    "en": "**MT5Service uses dataclasses for clean data structures:**",
+    "id": "**MT5Service memakai dataclass untuk struktur data yang bersih:**"
+  },
+  {
+    "line": 159,
+    "en": "    login: int                                      # Account login number",
+    "id": "    login: int                                      # Nomor login akun"
+  },
+  {
+    "line": 160,
+    "en": "    balance: float                                  # Account balance",
+    "id": "    balance: float                                  # Saldo akun"
+  },
+  {
+    "line": 161,
+    "en": "    equity: float                                   # Equity (balance + floating P&L)",
+    "id": "    equity: float                                   # Equity (saldo + P&L mengambang)"
+  },
+  {
+    "line": 162,
+    "en": "    user_name: str                                  # Client name",
+    "id": "    user_name: str                                  # Nama klien"
+  },
+  {
+    "line": 163,
+    "en": "    leverage: int                                   # Account leverage (e.g., 100)",
+    "id": "    leverage: int                                   # Leverage akun (mis., 100)"
+  },
+  {
+    "line": 164,
+    "en": "    trade_mode: Any                                 # Trade mode (demo/real/contest)",
+    "id": "    trade_mode: Any                                 # Mode trade (demo/real/kontes)"
+  },
+  {
+    "line": 165,
+    "en": "    company_name: str                               # Broker company name",
+    "id": "    company_name: str                               # Nama perusahaan broker"
+  },
+  {
+    "line": 166,
+    "en": "    currency: str                                   # Deposit currency",
+    "id": "    currency: str                                   # Mata uang deposit"
+  },
+  {
+    "line": 167,
+    "en": "    server_time: Optional[datetime]                 # Server time",
+    "id": "    server_time: Optional[datetime]                 # Waktu server"
+  },
+  {
+    "line": 168,
+    "en": "    utc_timezone_shift_minutes: int                 # UTC timezone shift",
+    "id": "    utc_timezone_shift_minutes: int                 # Pergeseran zona waktu UTC"
+  },
+  {
+    "line": 169,
+    "en": "    credit: float                                   # Credit facility",
+    "id": "    credit: float                                   # Fasilitas kredit"
+  },
+  {
+    "line": 170,
+    "en": "    margin: float                                   # Used margin",
+    "id": "    margin: float                                   # Margin terpakai"
+  },
+  {
+    "line": 171,
+    "en": "    free_margin: float                              # Free margin",
+    "id": "    free_margin: float                              # Margin bebas"
+  },
+  {
+    "line": 172,
+    "en": "    margin_level: float                             # Margin level %",
+    "id": "    margin_level: float                             # Level margin %"
+  },
+  {
+    "line": 173,
+    "en": "    profit: float                                   # Floating P&L",
+    "id": "    profit: float                                   # P&L mengambang"
+  },
+  {
+    "line": 175,
+    "en": "# Usage",
+    "id": "# Penggunaan"
+  },
+  {
+    "line": 177,
+    "en": "print(f\"Balance: {summary.balance}\")  # Clean attribute access",
+    "id": "print(f\"Saldo: {summary.balance}\")  # Akses atribut yang bersih"
+  },
+  {
+    "line": 178,
+    "en": "print(f\"Time: {summary.server_time}\")  # Already datetime object",
+    "id": "print(f\"Waktu: {summary.server_time}\")  # Sudah berupa objek datetime"
+  },
+  {
+    "line": 181,
+    "en": "**Benefits:**",
+    "id": "**Manfaat:**"
+  },
+  {
+    "line": 183,
+    "en": "- Type hints for IDE autocomplete",
+    "id": "- Type hint untuk autocomplete IDE"
+  },
+  {
+    "line": 184,
+    "en": "- Clean attribute access (no dict keys)",
+    "id": "- Akses atribut yang bersih (tanpa key dict)"
+  },
+  {
+    "line": 185,
+    "en": "- Automatic __repr__ and __eq__",
+    "id": "- __repr__ dan __eq__ otomatis"
+  },
+  {
+    "line": 186,
+    "en": "- Immutable with frozen=True",
+    "id": "- Immutable dengan frozen=True"
+  },
+  {
+    "line": 190,
+    "en": "### Async Generators",
+    "id": "### Generator Async"
+  },
+  {
+    "line": 191,
+    "en": "Python's way to stream data asynchronously.",
+    "id": "Cara Python mem-streaming data secara asinkron."
+  },
+  {
+    "line": 193,
+    "en": "**Streaming methods return async generators:**",
+    "id": "**Metode streaming mengembalikan generator async:**"
+  },
+  {
+    "line": 195,
+    "en": "# Streaming returns async generator",
+    "id": "# Streaming mengembalikan generator async"
+  },
+  {
+    "line": 199,
+    "en": "    print(f\"Time: {tick.time}\")",
+    "id": "    print(f\"Waktu: {tick.time}\")"
+  },
+  {
+    "line": 201,
+    "en": "    # Can break anytime",
+    "id": "    # Bisa break kapan saja"
+  },
+  {
+    "line": 205,
+    "en": "# Auto cleanup when loop exits",
+    "id": "# Pembersihan otomatis saat loop keluar"
+  },
+  {
+    "line": 208,
+    "en": "**Critical rules:**",
+    "id": "**Aturan penting:**"
+  },
+  {
+    "line": 210,
+    "en": "- Use `async for` to consume data",
+    "id": "- Gunakan `async for` untuk mengonsumsi data"
+  },
+  {
+    "line": 211,
+    "en": "- Generator auto-stops when you break",
+    "id": "- Generator berhenti otomatis saat Anda break"
+  },
+  {
+    "line": 212,
+    "en": "- No manual cleanup needed",
+    "id": "- Tidak perlu pembersihan manual"
+  },
+  {
+    "line": 213,
+    "en": "- Can use `async with` for scoped streaming",
+    "id": "- Bisa memakai `async with` untuk streaming yang terlingkup"
+  },
+  {
+    "line": 215,
+    "en": "**Example with timeout:**",
+    "id": "**Contoh dengan timeout:**"
+  },
+  {
+    "line": 224,
+    "en": "    print(\"Processing timeout\")",
+    "id": "    print(\"Timeout pemrosesan\")"
+  },
+  {
+    "line": 229,
+    "en": "### ➕ Properties",
+    "id": "### ➕ Properti"
+  },
+  {
+    "line": 230,
+    "en": "Python's computed attributes that look like simple fields.",
+    "id": "Atribut terkomputasi milik Python yang tampak seperti field sederhana."
+  },
+  {
+    "line": 232,
+    "en": "**MT5Sugar uses properties for instant access:**",
+    "id": "**MT5Sugar memakai properti untuk akses instan:**"
+  },
+  {
+    "line": 235,
+    "en": "# Properties - no parentheses needed!",
+    "id": "# Properti - tidak perlu tanda kurung!"
+  },
+  {
+    "line": 236,
+    "en": "balance = await sugar.balance       # Not sugar.get_balance()",
+    "id": "balance = await sugar.balance       # Bukan sugar.get_balance()"
+  },
+  {
+    "line": 237,
+    "en": "equity = await sugar.equity         # Not sugar.get_equity()",
+    "id": "equity = await sugar.equity         # Bukan sugar.get_equity()"
+  },
+  {
+    "line": 238,
+    "en": "margin = await sugar.margin         # Not sugar.get_margin()",
+    "id": "margin = await sugar.margin         # Bukan sugar.get_margin()"
+  },
+  {
+    "line": 243,
+    "en": "# All are async properties",
+    "id": "# Semuanya adalah properti async"
+  },
+  {
+    "line": 249,
+    "en": "**Benefits:**",
+    "id": "**Manfaat:**"
+  },
+  {
+    "line": 251,
+    "en": "- Cleaner syntax",
+    "id": "- Sintaks lebih bersih"
+  },
+  {
+    "line": 252,
+    "en": "- Looks like attribute access",
+    "id": "- Terlihat seperti akses atribut"
+  },
+  {
+    "line": 253,
+    "en": "- Still async under the hood",
+    "id": "- Tetap async di baliknya"
+  },
+  {
+    "line": 254,
+    "en": "- Better for quick scripts",
+    "id": "- Lebih baik untuk skrip cepat"
+  },
+  {
+    "line": 258,
+    "en": "### Context Managers",
+    "id": "### Context Manager"
+  },
+  {
+    "line": 259,
+    "en": "Python's pattern for automatic resource cleanup.",
+    "id": "Pola Python untuk pembersihan resource otomatis."
+  },
+  {
+    "line": 261,
+    "en": "**MT5Sugar supports async with:**",
+    "id": "**MT5Sugar mendukung async with:**"
+  },
+  {
+    "line": 263,
+    "en": "# Create full stack",
+    "id": "# Buat full stack"
+  },
+  {
+    "line": 277,
+    "en": "# Use sugar with context manager",
+    "id": "# Gunakan sugar dengan context manager"
+  },
+  {
+    "line": 282,
+    "en": "# Clean up when done",
+    "id": "# Bersihkan setelah selesai"
+  },
+  {
+    "line": 286,
+    "en": "**Why context managers?**",
+    "id": "**Mengapa context manager?**"
+  },
+  {
+    "line": 288,
+    "en": "- Cleaner code structure",
+    "id": "- Struktur kode lebih bersih"
+  },
+  {
+    "line": 289,
+    "en": "- Standard Python pattern",
+    "id": "- Pola Python standar"
+  },
+  {
+    "line": 290,
+    "en": "- Scoped resource usage",
+    "id": "- Penggunaan resource yang terlingkup"
+  },
+  {
+    "line": 292,
+    "en": "**Important: Manual cleanup required**",
+    "id": "**Penting: Pembersihan manual diperlukan**"
+  },
+  {
+    "line": 294,
+    "en": "Call `await account.disconnect()` when you're done. It closes the persistent gRPC connection (`account.channel`) and releases resources:",
+    "id": "Panggil `await account.disconnect()` saat Anda selesai. Ini menutup koneksi gRPC persisten (`account.channel`) dan melepaskan resource:"
+  },
+  {
+    "line": 296,
+    "en": "- Close the persistent gRPC connection",
+    "id": "- Menutup koneksi gRPC persisten"
+  },
+  {
+    "line": 297,
+    "en": "- Release network resources",
+    "id": "- Melepaskan resource jaringan"
+  },
+  {
+    "line": 298,
+    "en": "- Prevent connection leaks",
+    "id": "- Mencegah kebocoran koneksi"
+  },
+  {
+    "line": 299,
+    "en": "- Avoid DEADLINE_EXCEEDED errors on exit",
+    "id": "- Menghindari error DEADLINE_EXCEEDED saat keluar"
+  },
+  {
+    "line": 301,
+    "en": "Without `disconnect()`, the connection stays open and may cause resource leaks or errors on program shutdown.",
+    "id": "Tanpa `disconnect()`, koneksi tetap terbuka dan dapat menyebabkan kebocoran resource atau error saat program dimatikan."
+  },
+  {
+    "line": 303,
+    "en": "**Recommended pattern with proper cleanup:**",
+    "id": "**Pola yang direkomendasikan dengan pembersihan yang benar:**"
+  },
+  {
+    "line": 321,
+    "en": "    # Work here",
+    "id": "    # Bekerja di sini"
+  },
+  {
+    "line": 326,
+    "en": "    await account.disconnect()  # Always cleanup",
+    "id": "    await account.disconnect()  # Selalu bersihkan"
+  },
+  {
+    "line": 331,
+    "en": "## 📦 Technical Concepts",
+    "id": "## 📦 Konsep Teknis"
+  },
+  {
+    "line": 333,
+    "en": "### Auto-Normalization",
+    "id": "### Normalisasi Otomatis"
+  },
+  {
+    "line": 334,
+    "en": "Automatic adjustment of trading parameters to broker requirements.",
+    "id": "Penyesuaian otomatis parameter trading ke persyaratan broker."
+  },
+  {
+    "line": 336,
+    "en": "**What gets normalized:**",
+    "id": "**Apa yang dinormalkan:**"
+  },
+  {
+    "line": 338,
+    "en": "- **Volumes:** Rounded to broker's volume step (e.g., 0.01 lot)",
+    "id": "- **Volume:** Dibulatkan ke volume step broker (mis., 0.01 lot)"
+  },
+  {
+    "line": 339,
+    "en": "- **Prices:** Rounded to symbol's tick size/digits (e.g., 5 decimal places for EURUSD)",
+    "id": "- **Harga:** Dibulatkan ke tick size/digit simbol (mis., 5 tempat desimal untuk EURUSD)"
+  },
+  {
+    "line": 340,
+    "en": "- **Stop Loss / Take Profit:** Adjusted to symbol precision",
+    "id": "- **Stop Loss / Take Profit:** Disesuaikan ke presisi simbol"
+  },
+  {
+    "line": 342,
+    "en": "**Where:** MT5 terminal itself handles normalization (both MT5Service and MT5Sugar benefit)",
+    "id": "**Di mana:** Terminal MT5 sendiri menangani normalisasi (MT5Service maupun MT5Sugar sama-sama mendapat manfaat)"
+  },
+  {
+    "line": 344,
+    "en": "**Example:**",
+    "id": "**Contoh:**"
+  },
+  {
+    "line": 346,
+    "en": "# You pass: volume=0.0234",
+    "id": "# Anda memberikan: volume=0.0234"
+  },
+  {
+    "line": 347,
+    "en": "# Terminal normalizes to: volume=0.02 (if broker's step is 0.01)",
+    "id": "# Terminal menormalkan menjadi: volume=0.02 (jika step broker 0.01)"
+  },
+  {
+    "line": 351,
+    "en": "**Manual normalization if needed:**",
+    "id": "**Normalisasi manual jika diperlukan:**"
+  },
+  {
+    "line": 355,
+    "en": "# Get volume step",
+    "id": "# Ambil volume step"
+  },
+  {
+    "line": 361,
+    "en": "# Round to step",
+    "id": "# Bulatkan ke step"
+  },
+  {
+    "line": 364,
+    "en": "# Result: 0.02",
+    "id": "# Hasil: 0.02"
+  },
+  {
+    "line": 366,
+    "en": "# Get symbol digits for price normalization",
+    "id": "# Ambil digit simbol untuk normalisasi harga"
+  },
+  {
+    "line": 372,
+    "en": "# Round price to digits",
+    "id": "# Bulatkan harga ke digit"
+  },
+  {
+    "line": 375,
+    "en": "# Result: 1.09877 (for 5-digit broker)",
+    "id": "# Hasil: 1.09877 (untuk broker 5-digit)"
+  },
+  {
+    "line": 380,
+    "en": "### Risk-Based Volume Calculation",
+    "id": "### Perhitungan Volume Berbasis Risiko"
+  },
+  {
+    "line": 382,
+    "en": "Calculate position size based on dollar risk rather than fixed lot size.",
+    "id": "Hitung ukuran posisi berdasarkan risiko dolar alih-alih ukuran lot tetap."
+  },
+  {
+    "line": 384,
+    "en": "**Formula:** `volume = risk_amount / (stop_loss_pips * pip_value)`",
+    "id": "**Rumus:** `volume = risk_amount / (stop_loss_pips * pip_value)`"
+  },
+  {
+    "line": 386,
+    "en": "**Parameters:**",
+    "id": "**Parameter:**"
+  },
+  {
+    "line": 388,
+    "en": "- `risk_amount` - Dollar amount you're willing to risk (e.g., $50)",
+    "id": "- `risk_amount` - Jumlah dolar yang bersedia Anda risikokan (mis., $50)"
+  },
+  {
+    "line": 389,
+    "en": "- `stop_loss_pips` - Distance to SL in pips (e.g., 20 pips)",
+    "id": "- `stop_loss_pips` - Jarak ke SL dalam pips (mis., 20 pips)"
+  },
+  {
+    "line": 390,
+    "en": "- Result: Lot size that risks exactly $50 if SL hits",
+    "id": "- Hasil: Ukuran lot yang merisikokan tepat $50 jika SL kena"
+  },
+  {
+    "line": 392,
+    "en": "**Methods (MT5Sugar):**",
+    "id": "**Metode (MT5Sugar):**"
+  },
+  {
+    "line": 395,
+    "en": "# Calculate volume for given risk",
+    "id": "# Hitung volume untuk risiko tertentu"
+  },
+  {
+    "line": 397,
+    "en": "# 2% risk with 50 pip SL",
+    "id": "# risiko 2% dengan SL 50 pip"
+  },
+  {
+    "line": 399,
+    "en": "# Buy with risk-based calculation",
+    "id": "# Buy dengan perhitungan berbasis risiko"
+  },
+  {
+    "line": 404,
+    "en": "**Use case:** Consistent risk management across all trades.",
+    "id": "**Kasus penggunaan:** Manajemen risiko yang konsisten di semua trade."
+  },
+  {
+    "line": 409,
+    "en": "**Point:** Smallest price movement for a symbol (1 tick).",
+    "id": "**Point:** Pergerakan harga terkecil untuk sebuah simbol (1 tick)."
+  },
+  {
+    "line": 411,
+    "en": "**Pip:** Traditional forex unit (0.0001 for most pairs).",
+    "id": "**Pip:** Satuan forex tradisional (0.0001 untuk kebanyakan pasangan)."
+  },
+  {
+    "line": 413,
+    "en": "**Relationship:**",
+    "id": "**Hubungan:**"
+  },
+  {
+    "line": 415,
+    "en": "- **5-digit brokers:** 1 pip = 10 points (EURUSD: 1.10000 to 1.10010 = 1 pip)",
+    "id": "- **Broker 5-digit:** 1 pip = 10 points (EURUSD: 1.10000 ke 1.10010 = 1 pip)"
+  },
+  {
+    "line": 416,
+    "en": "- **3-digit brokers:** 1 pip = 1 point (USDJPY: 110.00 to 110.01 = 1 pip)",
+    "id": "- **Broker 3-digit:** 1 pip = 1 point (USDJPY: 110.00 ke 110.01 = 1 pip)"
+  },
+  {
+    "line": 418,
+    "en": "**In PyMT5:** All APIs use **points** for consistency.",
+    "id": "**Di PyMT5:** Semua API memakai **points** demi konsistensi."
+  },
+  {
+    "line": 420,
+    "en": "**Conversion:**",
+    "id": "**Konversi:**"
+  },
+  {
+    "line": 424,
+    "en": "# Get point size",
+    "id": "# Ambil ukuran point"
+  },
+  {
+    "line": 426,
+    "en": "# point = 0.00001 for 5-digit broker",
+    "id": "# point = 0.00001 untuk broker 5-digit"
+  },
+  {
+    "line": 428,
+    "en": "# Convert pips to points",
+    "id": "# Konversi pips ke points"
+  },
+  {
+    "line": 430,
+    "en": "points = pips * 10  # For 5-digit pairs",
+    "id": "points = pips * 10  # Untuk pasangan 5-digit"
+  },
+  {
+    "line": 433,
+    "en": "**Why points?** Universal across all instruments (forex, metals, indices, crypto).",
+    "id": "**Mengapa points?** Universal untuk semua instrumen (forex, logam, indeks, kripto)."
+  },
+  {
+    "line": 437,
+    "en": "### Pip-Based Methods",
+    "id": "### Metode Berbasis Pip"
+  },
+  {
+    "line": 438,
+    "en": "Convenience methods that work with pips instead of points for forex traders.",
+    "id": "Metode praktis yang bekerja dengan pips alih-alih points untuk trader forex."
+  },
+  {
+    "line": 440,
+    "en": "**Methods (MT5Sugar):**",
+    "id": "**Metode (MT5Sugar):**"
+  },
+  {
+    "line": 443,
+    "en": "# Market orders with SL/TP in pips",
+    "id": "# Market order dengan SL/TP dalam pips"
+  },
+  {
+    "line": 445,
+    "en": "# Or use alias:",
+    "id": "# Atau gunakan alias:"
+  },
+  {
+    "line": 449,
+    "en": "# Or use alias:",
+    "id": "# Atau gunakan alias:"
+  },
+  {
+    "line": 452,
+    "en": "# Pending orders with SL/TP in pips (requires absolute price)",
+    "id": "# Order tertunda dengan SL/TP dalam pips (butuh harga absolut)"
+  },
+  {
+    "line": 460,
+    "en": "**Benefits:**",
+    "id": "**Manfaat:**"
+  },
+  {
+    "line": 462,
+    "en": "- SL/TP specified in pips (familiar for forex traders)",
+    "id": "- SL/TP dinyatakan dalam pips (familiar bagi trader forex)"
+  },
+  {
+    "line": 463,
+    "en": "- Automatic conversion to prices",
+    "id": "- Konversi otomatis ke harga"
+  },
+  {
+    "line": 464,
+    "en": "- Fewer errors than manual calculations",
+    "id": "- Lebih sedikit error daripada perhitungan manual"
+  },
+  {
+    "line": 470,
+    "en": "Dynamic Stop Loss that follows price in profit direction.",
+    "id": "Stop Loss dinamis yang mengikuti harga ke arah keuntungan."
+  },
+  {
+    "line": 472,
+    "en": "**How it works:**",
+    "id": "**Cara kerjanya:**"
+  },
+  {
+    "line": 474,
+    "en": "1. Position opens with initial SL",
+    "id": "1. Posisi dibuka dengan SL awal"
+  },
+  {
+    "line": 475,
+    "en": "2. When profit reaches threshold (e.g., +40 pips)",
+    "id": "2. Ketika keuntungan mencapai ambang (mis., +40 pips)"
+  },
+  {
+    "line": 476,
+    "en": "3. SL moves to breakeven or better",
+    "id": "3. SL bergerak ke breakeven atau lebih baik"
+  },
+  {
+    "line": 477,
+    "en": "4. SL continues to follow price at fixed distance",
+    "id": "4. SL terus mengikuti harga pada jarak tetap"
+  },
+  {
+    "line": 478,
+    "en": "5. Locks in profit as price moves favorably",
+    "id": "5. Mengunci keuntungan saat harga bergerak menguntungkan"
+  },
+  {
+    "line": 480,
+    "en": "**Implementation example:**",
+    "id": "**Contoh implementasi:**"
+  },
+  {
+    "line": 486,
+    "en": "    # Get position to check profit",
+    "id": "    # Ambil posisi untuk memeriksa keuntungan"
+  },
+  {
+    "line": 492,
+    "en": "    trailing_threshold = 40.0  # dollars",
+    "id": "    trailing_threshold = 40.0  # dolar"
+  },
+  {
+    "line": 498,
+    "en": "    trailing_distance = trailing_distance_pips * 10 * point  # For 5-digit",
+    "id": "    trailing_distance = trailing_distance_pips * 10 * point  # Untuk 5-digit"
+  },
+  {
+    "line": 504,
+    "en": "        # Only move SL up (for BUY position)",
+    "id": "        # Hanya naikkan SL (untuk posisi BUY)"
+  },
+  {
+    "line": 509,
+    "en": "**Use case:** Locking in profit on trending markets.",
+    "id": "**Kasus penggunaan:** Mengunci keuntungan pada pasar yang sedang tren."
+  },
+  {
+    "line": 514,
+    "en": "Opening opposite position to lock in current profit/loss level.",
+    "id": "Membuka posisi berlawanan untuk mengunci level keuntungan/kerugian saat ini."
+  },
+  {
+    "line": 516,
+    "en": "**How it works:**",
+    "id": "**Cara kerjanya:**"
+  },
+  {
+    "line": 518,
+    "en": "1. Main position open (e.g., BUY EURUSD 0.1 lot)",
+    "id": "1. Posisi utama terbuka (mis., BUY EURUSD 0.1 lot)"
+  },
+  {
+    "line": 519,
+    "en": "2. Price moves against you (-50 pips)",
+    "id": "2. Harga bergerak melawan Anda (-50 pips)"
+  },
+  {
+    "line": 520,
+    "en": "3. Hedge triggered: SELL EURUSD 0.1 lot",
+    "id": "3. Hedge terpicu: SELL EURUSD 0.1 lot"
+  },
+  {
+    "line": 521,
+    "en": "4. Net position = 0 (loss locked at -50 pips)",
+    "id": "4. Posisi net = 0 (loss terkunci di -50 pips)"
+  },
+  {
+    "line": 523,
+    "en": "**Purpose:**",
+    "id": "**Tujuan:**"
+  },
+  {
+    "line": 525,
+    "en": "- Lock losses instead of closing at stop-loss",
+    "id": "- Mengunci kerugian alih-alih menutup pada stop-loss"
+  },
+  {
+    "line": 526,
+    "en": "- Protect position during volatility/news",
+    "id": "- Melindungi posisi saat volatilitas/berita"
+  },
+  {
+    "line": 527,
+    "en": "- Wait for better opportunity to exit",
+    "id": "- Menunggu peluang keluar yang lebih baik"
+  },
+  {
+    "line": 529,
+    "en": "**Implementation:**",
+    "id": "**Implementasi:**"
+  },
+  {
+    "line": 531,
+    "en": "# Main position",
+    "id": "# Posisi utama"
+  },
+  {
+    "line": 534,
+    "en": "# ... price moves against you ...",
+    "id": "# ... harga bergerak melawan Anda ..."
+  },
+  {
+    "line": 538,
+    "en": "# Net position = 0, loss locked",
+    "id": "# Posisi net = 0, loss terkunci"
+  },
+  {
+    "line": 541,
+    "en": "**WARNING:** Not all brokers/regulations allow hedging. US brokers typically do not support hedging.",
+    "id": "**PERINGATAN:** Tidak semua broker/regulasi mengizinkan hedging. Broker AS biasanya tidak mendukung hedging."
+  },
+  {
+    "line": 545,
+    "en": "### Pending Order",
+    "id": "### Order Tertunda"
+  },
+  {
+    "line": 546,
+    "en": "Order that executes automatically when price reaches specified level.",
+    "id": "Order yang dieksekusi otomatis ketika harga mencapai level yang ditentukan."
+  },
+  {
+    "line": 548,
+    "en": "**Types:**",
+    "id": "**Tipe:**"
+  },
+  {
+    "line": 550,
+    "en": "- **BUY LIMIT:** Buy at price BELOW current (expect pullback, then up)",
+    "id": "- **BUY LIMIT:** Beli pada harga DI BAWAH harga sekarang (perkirakan pullback, lalu naik)"
+  },
+  {
+    "line": 551,
+    "en": "- **SELL LIMIT:** Sell at price ABOVE current (expect rally, then down)",
+    "id": "- **SELL LIMIT:** Jual pada harga DI ATAS harga sekarang (perkirakan rally, lalu turun)"
+  },
+  {
+    "line": 552,
+    "en": "- **BUY STOP:** Buy at price ABOVE current (breakout up)",
+    "id": "- **BUY STOP:** Beli pada harga DI ATAS harga sekarang (breakout naik)"
+  },
+  {
+    "line": 553,
+    "en": "- **SELL STOP:** Sell at price BELOW current (breakout down)",
+    "id": "- **SELL STOP:** Jual pada harga DI BAWAH harga sekarang (breakout turun)"
+  },
+  {
+    "line": 555,
+    "en": "**Methods (MT5Sugar):**",
+    "id": "**Metode (MT5Sugar):**"
+  },
+  {
+    "line": 558,
+    "en": "# Buy limit without SL/TP",
+    "id": "# Buy limit tanpa SL/TP"
+  },
+  {
+    "line": 561,
+    "en": "# Buy limit with SL/TP",
+    "id": "# Buy limit dengan SL/TP"
+  },
+  {
+    "line": 564,
+    "en": "# Sell stop without SL/TP",
+    "id": "# Sell stop tanpa SL/TP"
+  },
+  {
+    "line": 567,
+    "en": "# Sell stop with SL/TP (no dedicated method, use sell_stop + modify)",
+    "id": "# Sell stop dengan SL/TP (tidak ada metode khusus, pakai sell_stop + modify)"
+  },
+  {
+    "line": 574,
+    "en": "## 🔌 gRPC and Protocol Terms",
+    "id": "## 🔌 Istilah gRPC dan Protokol"
+  },
+  {
+    "line": 578,
+    "en": "High-performance RPC (Remote Procedure Call) framework using HTTP/2.",
+    "id": "Framework RPC (Remote Procedure Call) berkinerja tinggi yang memakai HTTP/2."
+  },
+  {
+    "line": 580,
+    "en": "**In PyMT5:**",
+    "id": "**Di PyMT5:**"
+  },
+  {
+    "line": 582,
+    "en": "- MT5Account tier sends gRPC requests to MT5 terminal",
+    "id": "- Tier MT5Account mengirim permintaan gRPC ke terminal MT5"
+  },
+  {
+    "line": 583,
+    "en": "- Terminal runs gRPC server (configured via gateway)",
+    "id": "- Terminal menjalankan server gRPC (dikonfigurasi melalui gateway)"
+  },
+  {
+    "line": 584,
+    "en": "- Request/Response pattern for all operations",
+    "id": "- Pola Request/Response untuk semua operasi"
+  },
+  {
+    "line": 585,
+    "en": "- Async/await for non-blocking calls",
+    "id": "- Async/await untuk panggilan non-blocking"
+  },
+  {
+    "line": 587,
+    "en": "**Connection setup:**",
+    "id": "**Penyiapan koneksi:**"
+  },
+  {
+    "line": 601,
+    "en": "**Documentation:** [gRPC Python](https://grpc.io/docs/languages/python/)",
+    "id": "**Dokumentasi:** [gRPC Python](https://grpc.io/docs/languages/python/)"
+  },
+  {
+    "line": 607,
+    "en": "Protocol Buffers - Google's language-neutral data serialization format.",
+    "id": "Protocol Buffers - format serialisasi data netral-bahasa dari Google."
+  },
+  {
+    "line": 609,
+    "en": "**In PyMT5:**",
+    "id": "**Di PyMT5:**"
+  },
+  {
+    "line": 611,
+    "en": "- All MT5Account methods use protobuf Request/Response",
+    "id": "- Semua metode MT5Account memakai Request/Response protobuf"
+  },
+  {
+    "line": 612,
+    "en": "- Generated from .proto files",
+    "id": "- Dihasilkan dari file .proto"
+  },
+  {
+    "line": 613,
+    "en": "- Efficient binary serialization",
+    "id": "- Serialisasi biner yang efisien"
+  },
+  {
+    "line": 614,
+    "en": "- Type-safe message structures",
+    "id": "- Struktur pesan yang type-safe"
+  },
+  {
+    "line": 616,
+    "en": "**Example:**",
+    "id": "**Contoh:**"
+  },
+  {
+    "line": 621,
+    "en": "# MT5Account level - already unpacks protobuf response internally",
+    "id": "# Level MT5Account - sudah membongkar balasan protobuf secara internal"
+  },
+  {
+    "line": 625,
+    "en": "# Returns: float (e.g., 10000.0)",
+    "id": "# Mengembalikan: float (mis., 10000.0)"
+  },
+  {
+    "line": 626,
+    "en": "# NOTE: The method internally extracts res.data.requested_value before returning",
+    "id": "# CATATAN: Metode ini secara internal mengekstrak res.data.requested_value sebelum mengembalikan"
+  },
+  {
+    "line": 628,
+    "en": "# MT5Service level - same result, just different method name",
+    "id": "# Level MT5Service - hasil sama, hanya nama metode yang berbeda"
+  },
+  {
+    "line": 632,
+    "en": "# Returns: float (e.g., 10000.0)",
+    "id": "# Mengembalikan: float (mis., 10000.0)"
+  },
+  {
+    "line": 635,
+    "en": "**Both MT5Account and MT5Service return clean Python types (float, int, str), not protobuf objects.**",
+    "id": "**Baik MT5Account maupun MT5Service mengembalikan tipe Python yang bersih (float, int, str), bukan objek protobuf.**"
+  },
+  {
+    "line": 641,
+    "en": "Protobuf return codes indicating operation success/failure.",
+    "id": "Return code protobuf yang menunjukkan keberhasilan/kegagalan operasi."
+  },
+  {
+    "line": 643,
+    "en": "**Common codes:**",
+    "id": "**Kode umum:**"
+  },
+  {
+    "line": 645,
+    "en": "- **10009** = Success (TRADE_RETCODE_DONE)",
+    "id": "- **10009** = Berhasil (TRADE_RETCODE_DONE)"
+  },
+  {
+    "line": 646,
+    "en": "- **10008** = Pending order placed (TRADE_RETCODE_PLACED)",
+    "id": "- **10008** = Order tertunda ditempatkan (TRADE_RETCODE_PLACED)"
+  },
+  {
+    "line": 648,
+    "en": "- **10006** = Request rejected",
+    "id": "- **10006** = Permintaan ditolak"
+  },
+  {
+    "line": 649,
+    "en": "- **10013** = Invalid request",
+    "id": "- **10013** = Permintaan tidak valid"
+  },
+  {
+    "line": 650,
+    "en": "- **10014** = Invalid volume",
+    "id": "- **10014** = Volume tidak valid"
+  },
+  {
+    "line": 651,
+    "en": "- **10015** = Invalid price",
+    "id": "- **10015** = Harga tidak valid"
+  },
+  {
+    "line": 652,
+    "en": "- **10016** = Invalid stops",
+    "id": "- **10016** = Stop tidak valid"
+  },
+  {
+    "line": 653,
+    "en": "- **10018** = Market closed",
+    "id": "- **10018** = Pasar tutup"
+  },
+  {
+    "line": 654,
+    "en": "- **10019** = Not enough money",
+    "id": "- **10019** = Uang tidak cukup"
+  },
+  {
+    "line": 655,
+    "en": "- **10031** = No connection to trade server",
+    "id": "- **10031** = Tidak ada koneksi ke server trade"
+  },
+  {
+    "line": 657,
+    "en": "**Always check returned_code in trading operations.**",
+    "id": "**Selalu periksa returned_code dalam operasi trading.**"
+  },
+  {
+    "line": 659,
+    "en": "**Example:**",
+    "id": "**Contoh:**"
+  },
+  {
+    "line": 665,
+    "en": "    print(f\"Trade successful! Ticket: {result.order}\")",
+    "id": "    print(f\"Trade berhasil! Ticket: {result.order}\")"
+  },
+  {
+    "line": 667,
+    "en": "    print(\"Not enough money\")",
+    "id": "    print(\"Uang tidak cukup\")"
+  },
+  {
+    "line": 669,
+    "en": "    print(f\"Trade failed: code {result.returned_code}\")",
+    "id": "    print(f\"Trade gagal: kode {result.returned_code}\")"
+  },
+  {
+    "line": 672,
+    "en": "**Documentation:** [Return Codes Reference](RETURN_CODES_REFERENCE.md)",
+    "id": "**Dokumentasi:** [Referensi Return Code](RETURN_CODES_REFERENCE.md)"
+  },
+  {
+    "line": 676,
+    "en": "### 📡 Streaming Pattern",
+    "id": "### 📡 Pola Streaming"
+  },
+  {
+    "line": 677,
+    "en": "Real-time data streams using async generators.",
+    "id": "Stream data real-time memakai generator async."
+  },
+  {
+    "line": 679,
+    "en": "**Streaming methods:**",
+    "id": "**Metode streaming:**"
+  },
+  {
+    "line": 681,
+    "en": "# Stream tick data",
+    "id": "# Stream data tick"
+  },
+  {
+    "line": 687,
+    "en": "        break  # Auto cleanup",
+    "id": "        break  # Pembersihan otomatis"
+  },
+  {
+    "line": 689,
+    "en": "# Stream trade events",
+    "id": "# Stream event trade"
+  },
+  {
+    "line": 691,
+    "en": "    print(f\"Type: {trade_data.type}\")",
+    "id": "    print(f\"Tipe: {trade_data.type}\")"
+  },
+  {
+    "line": 693,
+    "en": "        print(f\"New orders: {len(trade_data.event_data.new_orders)}\")",
+    "id": "        print(f\"Order baru: {len(trade_data.event_data.new_orders)}\")"
+  },
+  {
+    "line": 695,
+    "en": "# Stream position profit (poll every 500ms)",
+    "id": "# Stream keuntungan posisi (polling tiap 500ms)"
+  },
+  {
+    "line": 701,
+    "en": "**Critical rules:**",
+    "id": "**Aturan penting:**"
+  },
+  {
+    "line": 703,
+    "en": "- Use `async for` to consume stream",
+    "id": "- Gunakan `async for` untuk mengonsumsi stream"
+  },
+  {
+    "line": 704,
+    "en": "- Break to stop stream (auto cleanup)",
+    "id": "- Break untuk menghentikan stream (pembersihan otomatis)"
+  },
+  {
+    "line": 705,
+    "en": "- No manual cleanup needed",
+    "id": "- Tidak perlu pembersihan manual"
+  },
+  {
+    "line": 706,
+    "en": "- Can use asyncio.timeout for time limits (Python 3.11+)",
+    "id": "- Bisa memakai asyncio.timeout untuk batas waktu (Python 3.11+)"
+  },
+  {
+    "line": 708,
+    "en": "**With timeout:**",
+    "id": "**Dengan timeout:**"
+  },
+  {
+    "line": 713,
+    "en": "async with asyncio.timeout(60):  # 60 seconds max",
+    "id": "async with asyncio.timeout(60):  # maksimal 60 detik"
+  },
+  {
+    "line": 718,
+    "en": "# Python 3.10 and earlier - use asyncio.wait_for instead",
+    "id": "# Python 3.10 dan sebelumnya - pakai asyncio.wait_for sebagai gantinya"
+  },
+  {
+    "line": 725,
+    "en": "**Documentation:** [gRPC Stream Management](GRPC_STREAM_MANAGEMENT.md)",
+    "id": "**Dokumentasi:** [Manajemen Stream gRPC](GRPC_STREAM_MANAGEMENT.md)"
+  },
+  {
+    "line": 729,
+    "en": "## 🏛️ Trading Terms",
+    "id": "## 🏛️ Istilah Trading"
+  },
+  {
+    "line": 731,
+    "en": "### Basic Trading Terms",
+    "id": "### Istilah Trading Dasar"
+  },
+  {
+    "line": 733,
+    "en": "Core trading concepts that every trader must understand before working with MT5.",
+    "id": "Konsep trading inti yang harus dipahami setiap trader sebelum bekerja dengan MT5."
+  },
+  {
+    "line": 735,
+    "en": "| Term | Description | Example / Details |",
+    "id": "| Istilah | Deskripsi | Contoh / Detail |"
+  },
+  {
+    "line": 737,
+    "en": "| **Bid** | Price at which broker **buys** from you (you **sell** at Bid) | EURUSD Bid: 1.10000 |",
+    "id": "| **Bid** | Harga saat broker **membeli** dari Anda (Anda **menjual** di Bid) | EURUSD Bid: 1.10000 |"
+  },
+  {
+    "line": 738,
+    "en": "| **Ask** | Price at which broker **sells** to you (you **buy** at Ask) | EURUSD Ask: 1.10002 |",
+    "id": "| **Ask** | Harga saat broker **menjual** kepada Anda (Anda **membeli** di Ask) | EURUSD Ask: 1.10002 |"
+  },
+  {
+    "line": 739,
+    "en": "| **Spread** | Difference between Ask and Bid (broker's commission) | Ask 1.10002 - Bid 1.10000 = 2 pips spread |",
+    "id": "| **Spread** | Selisih antara Ask dan Bid (komisi broker) | Ask 1.10002 - Bid 1.10000 = 2 pips spread |"
+  },
+  {
+    "line": 740,
+    "en": "| **Long / Buy** | Opening a BUY position (profit when price goes up) | Buy EURUSD at 1.10000, close at 1.10050 = +50 pips profit |",
+    "id": "| **Long / Buy** | Membuka posisi BUY (untung saat harga naik) | Buy EURUSD di 1.10000, tutup di 1.10050 = +50 pips keuntungan |"
+  },
+  {
+    "line": 741,
+    "en": "| **Short / Sell** | Opening a SELL position (profit when price goes down) | Sell EURUSD at 1.10000, close at 1.09950 = +50 pips profit |",
+    "id": "| **Short / Sell** | Membuka posisi SELL (untung saat harga turun) | Sell EURUSD di 1.10000, tutup di 1.09950 = +50 pips keuntungan |"
+  },
+  {
+    "line": 742,
+    "en": "| **Position** | Open trade (BUY or SELL) that can result in profit or loss | BUY 0.1 lot EURUSD at 1.10000 (currently in profit +$50) |",
+    "id": "| **Position** | Trade terbuka (BUY atau SELL) yang bisa menghasilkan keuntungan atau kerugian | BUY 0.1 lot EURUSD di 1.10000 (saat ini untung +$50) |"
+  },
+  {
+    "line": 743,
+    "en": "| **Order** | Command to open a position | Market Order (immediate), Pending Order (at specific price) |",
+    "id": "| **Order** | Perintah untuk membuka posisi | Market Order (langsung), Pending Order (pada harga tertentu) |"
+  },
+  {
+    "line": 744,
+    "en": "| **Market Order** | Order that executes immediately at current price | BUY EURUSD at current Ask price |",
+    "id": "| **Market Order** | Order yang dieksekusi langsung pada harga sekarang | BUY EURUSD pada harga Ask sekarang |"
+  },
+  {
+    "line": 745,
+    "en": "| **Pending Order** | Order that triggers automatically when price reaches level | BUY LIMIT at 1.09950 (when price drops to that level) |",
+    "id": "| **Pending Order** | Order yang terpicu otomatis ketika harga mencapai level | BUY LIMIT di 1.09950 (saat harga turun ke level itu) |"
+  },
+  {
+    "line": 746,
+    "en": "| **Lot / Volume** | Position size (1 lot = 100,000 units of base currency) | 0.01 lot = 1,000 units (micro lot) |",
+    "id": "| **Lot / Volume** | Ukuran posisi (1 lot = 100,000 unit mata uang dasar) | 0.01 lot = 1,000 unit (micro lot) |"
+  },
+  {
+    "line": 747,
+    "en": "| **Stop Loss (SL)** | Price level for automatic loss-limiting exit | SL at 1.09950 limits loss to 50 pips |",
+    "id": "| **Stop Loss (SL)** | Level harga untuk keluar otomatis yang membatasi kerugian | SL di 1.09950 membatasi kerugian ke 50 pips |"
+  },
+  {
+    "line": 748,
+    "en": "| **Take Profit (TP)** | Price level for automatic profit-taking exit | TP at 1.10050 locks in 50 pips profit |",
+    "id": "| **Take Profit (TP)** | Level harga untuk keluar otomatis yang mengambil keuntungan | TP di 1.10050 mengunci keuntungan 50 pips |"
+  },
+  {
+    "line": 749,
+    "en": "| **Pip** | Standard unit of price movement (0.0001 for most forex) | EURUSD: 1.10000 to 1.10001 = 1 pip |",
+    "id": "| **Pip** | Satuan standar pergerakan harga (0.0001 untuk kebanyakan forex) | EURUSD: 1.10000 ke 1.10001 = 1 pip |"
+  },
+  {
+    "line": 750,
+    "en": "| **Point** | Smallest price movement (1 tick) | For 5-digit broker: 1 pip = 10 points |",
+    "id": "| **Point** | Pergerakan harga terkecil (1 tick) | Untuk broker 5-digit: 1 pip = 10 points |"
+  },
+  {
+    "line": 751,
+    "en": "| **Leverage** | Borrowed capital from broker (e.g., 1:100) | With 1:100, you control $100,000 with $1,000 margin |",
+    "id": "| **Leverage** | Modal pinjaman dari broker (mis., 1:100) | Dengan 1:100, Anda mengendalikan $100,000 dengan $1,000 margin |"
+  },
+  {
+    "line": 752,
+    "en": "| **Margin** | Funds locked as collateral for open positions | Open 1 lot EURUSD with 1:100 leverage = $1,000 margin |",
+    "id": "| **Margin** | Dana yang terkunci sebagai jaminan untuk posisi terbuka | Buka 1 lot EURUSD dengan leverage 1:100 = $1,000 margin |"
+  },
+  {
+    "line": 753,
+    "en": "| **Free Margin** | Available funds for opening new positions | Balance $10,000 - Margin $1,000 = Free Margin $9,000 |",
+    "id": "| **Free Margin** | Dana tersedia untuk membuka posisi baru | Saldo $10,000 - Margin $1,000 = Free Margin $9,000 |"
+  },
+  {
+    "line": 754,
+    "en": "| **Balance** | Account funds without considering open positions | Initial deposit + closed trades profit/loss |",
+    "id": "| **Balance** | Dana akun tanpa memperhitungkan posisi terbuka | Deposit awal + keuntungan/kerugian trade yang ditutup |"
+  },
+  {
+    "line": 755,
+    "en": "| **Equity** | Current account value (Balance +/- floating profit/loss) | Balance $10,000 + Floating profit $500 = Equity $10,500 |",
+    "id": "| **Equity** | Nilai akun saat ini (Saldo +/- keuntungan/kerugian mengambang) | Saldo $10,000 + keuntungan mengambang $500 = Equity $10,500 |"
+  },
+  {
+    "line": 756,
+    "en": "| **Floating P/L** | Unrealized profit/loss of open positions | Position currently in +$50 profit (not yet closed) |",
+    "id": "| **Floating P/L** | Keuntungan/kerugian belum terealisasi dari posisi terbuka | Posisi saat ini untung +$50 (belum ditutup) |"
+  },
+  {
+    "line": 757,
+    "en": "| **Margin Level** | Ratio of Equity to Margin (%) | Equity $10,500 / Margin $1,000 = 1050% |",
+    "id": "| **Margin Level** | Rasio Equity terhadap Margin (%) | Equity $10,500 / Margin $1,000 = 1050% |"
+  },
+  {
+    "line": 758,
+    "en": "| **Margin Call** | Warning when Margin Level drops below threshold | Broker warns at 100% Margin Level |",
+    "id": "| **Margin Call** | Peringatan ketika Margin Level turun di bawah ambang | Broker memperingatkan pada Margin Level 100% |"
+  },
+  {
+    "line": 759,
+    "en": "| **Stop Out** | Forced closure of positions when Margin Level critically low | Broker closes positions at 50% Margin Level |",
+    "id": "| **Stop Out** | Penutupan paksa posisi ketika Margin Level sangat rendah | Broker menutup posisi pada Margin Level 50% |"
+  },
+  {
+    "line": 760,
+    "en": "| **Drawdown** | Decline from peak balance/equity | Peak $11,000 to Current $10,000 = $1,000 drawdown (9.09%) |",
+    "id": "| **Drawdown** | Penurunan dari puncak saldo/equity | Puncak $11,000 ke Sekarang $10,000 = $1,000 drawdown (9.09%) |"
+  },
+  {
+    "line": 761,
+    "en": "| **Slippage** | Difference between expected and executed price | Requested 1.10000, executed at 1.10003 = 3 pips slippage |",
+    "id": "| **Slippage** | Selisih antara harga yang diharapkan dan yang dieksekusi | Diminta 1.10000, dieksekusi di 1.10003 = 3 pips slippage |"
+  },
+  {
+    "line": 763,
+    "en": "**Critical for API usage:**",
+    "id": "**Penting untuk penggunaan API:**"
+  },
+  {
+    "line": 766,
+    "en": "# Get prices",
+    "id": "# Ambil harga"
+  },
+  {
+    "line": 770,
+    "en": "# Get account state",
+    "id": "# Ambil status akun"
+  },
+  {
+    "line": 776,
+    "en": "# Open positions",
+    "id": "# Buka posisi"
+  },
+  {
+    "line": 780,
+    "en": "# Close positions",
+    "id": "# Tutup posisi"
+  },
+  {
+    "line": 783,
+    "en": "# Modify SL/TP",
+    "id": "# Modifikasi SL/TP"
+  },
+  {
+    "line": 790,
+    "en": "Dollar amount you're willing to risk if Stop Loss hits.",
+    "id": "Jumlah dolar yang bersedia Anda risikokan jika Stop Loss kena."
+  },
+  {
+    "line": 792,
+    "en": "**Example:** $50 risk per trade means if SL hits, you lose exactly $50.",
+    "id": "**Contoh:** Risiko $50 per trade berarti jika SL kena, Anda kehilangan tepat $50."
+  },
+  {
+    "line": 794,
+    "en": "**Used in:**",
+    "id": "**Dipakai di:**"
+  },
+  {
+    "line": 797,
+    "en": "# Calculate volume for 2% risk with 50 pip SL",
+    "id": "# Hitung volume untuk risiko 2% dengan SL 50 pip"
+  },
+  {
+    "line": 800,
+    "en": "# Open with risk-based calculation",
+    "id": "# Buka dengan perhitungan berbasis risiko"
+  },
+  {
+    "line": 803,
+    "en": "# Risk exactly 2% of balance",
+    "id": "# Risiko tepat 2% dari saldo"
+  },
+  {
+    "line": 809,
+    "en": "Moving Stop Loss to entry price to eliminate risk.",
+    "id": "Memindahkan Stop Loss ke harga entry untuk menghilangkan risiko."
+  },
+  {
+    "line": 811,
+    "en": "**Example:**",
+    "id": "**Contoh:**"
+  },
+  {
+    "line": 813,
+    "en": "- Entry: BUY at 1.10000",
+    "id": "- Entry: BUY di 1.10000"
+  },
+  {
+    "line": 814,
+    "en": "- Price rises to 1.10050 (+50 pips profit)",
+    "id": "- Harga naik ke 1.10050 (+50 pips keuntungan)"
+  },
+  {
+    "line": 815,
+    "en": "- Move SL from 1.09950 to 1.10000 (breakeven)",
+    "id": "- Pindahkan SL dari 1.09950 ke 1.10000 (breakeven)"
+  },
+  {
+    "line": 816,
+    "en": "- Now risk-free: worst case = breakeven",
+    "id": "- Kini bebas risiko: skenario terburuk = breakeven"
+  },
+  {
+    "line": 818,
+    "en": "**Implementation:**",
+    "id": "**Implementasi:**"
+  },
+  {
+    "line": 832,
+    "en": "Strategy placing multiple pending orders at equal intervals above and below current price.",
+    "id": "Strategi yang menempatkan beberapa order tertunda pada interval yang sama di atas dan di bawah harga sekarang."
+  },
+  {
+    "line": 834,
+    "en": "**How it works:**",
+    "id": "**Cara kerjanya:**"
+  },
+  {
+    "line": 836,
+    "en": "1. Place Buy Limit orders below current price (e.g., every 20 pips)",
+    "id": "1. Tempatkan order Buy Limit di bawah harga sekarang (mis., setiap 20 pips)"
+  },
+  {
+    "line": 837,
+    "en": "2. Place Sell Limit orders above current price (e.g., every 20 pips)",
+    "id": "2. Tempatkan order Sell Limit di atas harga sekarang (mis., setiap 20 pips)"
+  },
+  {
+    "line": 838,
+    "en": "3. As price oscillates, orders trigger and close at TP",
+    "id": "3. Saat harga berosilasi, order terpicu dan ditutup pada TP"
+  },
+  {
+    "line": 839,
+    "en": "4. Works best in ranging markets",
+    "id": "4. Bekerja paling baik di pasar ranging"
+  },
+  {
+    "line": 841,
+    "en": "**Example:**",
+    "id": "**Contoh:**"
+  },
+  {
+    "line": 843,
+    "en": "Price: 1.10000",
+    "id": "Harga: 1.10000"
+  },
+  {
+    "line": 848,
+    "en": "**Implementation:**",
+    "id": "**Implementasi:**"
+  },
+  {
+    "line": 860,
+    "en": "    offset = i * grid_step_pips * 10 * point  # Convert pips to points",
+    "id": "    offset = i * grid_step_pips * 10 * point  # Konversi pips ke points"
+  },
+  {
+    "line": 862,
+    "en": "    # Buy Limit below Ask",
+    "id": "    # Buy Limit di bawah Ask"
+  },
+  {
+    "line": 866,
+    "en": "    # Sell Limit above Bid",
+    "id": "    # Sell Limit di atas Bid"
+  },
+  {
+    "line": 871,
+    "en": "**WARNING:** High volatility can trigger many orders, increasing exposure.",
+    "id": "**PERINGATAN:** Volatilitas tinggi dapat memicu banyak order, meningkatkan eksposur."
+  },
+  {
+    "line": 876,
+    "en": "Fast trading strategy with small profits (5-25 pips) and tight stops (10-20 pips).",
+    "id": "Strategi trading cepat dengan keuntungan kecil (5-25 pips) dan stop ketat (10-20 pips)."
+  },
+  {
+    "line": 878,
+    "en": "**Characteristics:**",
+    "id": "**Karakteristik:**"
+  },
+  {
+    "line": 880,
+    "en": "- Very short hold times (seconds-minutes)",
+    "id": "- Waktu tahan sangat singkat (detik-menit)"
+  },
+  {
+    "line": 881,
+    "en": "- High win rate, small profit per trade",
+    "id": "- Win rate tinggi, keuntungan kecil per trade"
+  },
+  {
+    "line": 882,
+    "en": "- Risk:Reward typically 1:1 to 1:2",
+    "id": "- Risk:Reward biasanya 1:1 hingga 1:2"
+  },
+  {
+    "line": 883,
+    "en": "- Requires low spreads",
+    "id": "- Membutuhkan spread rendah"
+  },
+  {
+    "line": 885,
+    "en": "**Implementation:**",
+    "id": "**Implementasi:**"
+  },
+  {
+    "line": 887,
+    "en": "# Scalp with 10 pip SL, 15 pip TP",
+    "id": "# Scalp dengan SL 10 pip, TP 15 pip"
+  },
+  {
+    "line": 894,
+    "en": "Placing orders on both sides of price before major news events.",
+    "id": "Menempatkan order di kedua sisi harga sebelum peristiwa berita besar."
+  },
+  {
+    "line": 896,
+    "en": "**How it works:**",
+    "id": "**Cara kerjanya:**"
+  },
+  {
+    "line": 898,
+    "en": "1. Before news: Place Buy Stop above + Sell Stop below",
+    "id": "1. Sebelum berita: Tempatkan Buy Stop di atas + Sell Stop di bawah"
+  },
+  {
+    "line": 899,
+    "en": "2. News releases: Price breaks in one direction",
+    "id": "2. Berita rilis: Harga menembus ke satu arah"
+  },
+  {
+    "line": 900,
+    "en": "3. One order triggers, cancel the other",
+    "id": "3. Satu order terpicu, batalkan yang lain"
+  },
+  {
+    "line": 901,
+    "en": "4. Capture volatility spike",
+    "id": "4. Tangkap lonjakan volatilitas"
+  },
+  {
+    "line": 903,
+    "en": "**Example:**",
+    "id": "**Contoh:**"
+  },
+  {
+    "line": 905,
+    "en": "Current price: 1.10000",
+    "id": "Harga saat ini: 1.10000"
+  },
+  {
+    "line": 908,
+    "en": "News -> Price spikes to 1.10050 -> Buy Stop triggers -> Cancel Sell Stop",
+    "id": "Berita -> Harga melonjak ke 1.10050 -> Buy Stop terpicu -> Batalkan Sell Stop"
+  },
+  {
+    "line": 911,
+    "en": "**Implementation:**",
+    "id": "**Implementasi:**"
+  },
+  {
+    "line": 924,
+    "en": "# ... wait for news ...",
+    "id": "# ... tunggu berita ..."
+  },
+  {
+    "line": 926,
+    "en": "# NOTE: MT5Sugar doesn't have delete_order method",
+    "id": "# CATATAN: MT5Sugar tidak punya metode delete_order"
+  },
+  {
+    "line": 927,
+    "en": "# To cancel pending orders, use MT5Service or MT5Account level methods",
+    "id": "# Untuk membatalkan order tertunda, pakai metode level MT5Service atau MT5Account"
+  },
+  {
+    "line": 930,
+    "en": "**WARNING:** Slippage during news can trigger both orders.",
+    "id": "**PERINGATAN:** Slippage saat berita dapat memicu kedua order."
+  },
+  {
+    "line": 934,
+    "en": "### Volume Limits",
+    "id": "### Batas Volume"
+  },
+  {
+    "line": 935,
+    "en": "Broker restrictions on position size.",
+    "id": "Pembatasan broker pada ukuran posisi."
+  },
+  {
+    "line": 937,
+    "en": "**Get via:**",
+    "id": "**Ambil melalui:**"
+  },
+  {
+    "line": 946,
+    "en": "**Used for:** Volume validation.",
+    "id": "**Dipakai untuk:** Validasi volume."
+  },
+  {
+    "line": 948,
+    "en": "**Validation:**",
+    "id": "**Validasi:**"
+  },
+  {
+    "line": 962,
+    "en": "    # Round to step",
+    "id": "    # Bulatkan ke step"
+  },
+  {
+    "line": 969,
+    "en": "## 🔑 Configuration Terms",
+    "id": "## 🔑 Istilah Konfigurasi"
+  },
+  {
+    "line": 973,
+    "en": "The examples read their configuration from **`examples/0_common/settings.json`** — plain JSON loaded by `load_settings()` in `examples/0_common/demo_helpers.py`. There is no `.env` / environment-variable layer in this project.",
+    "id": "Contoh-contoh membaca konfigurasinya dari **`examples/0_common/settings.json`** — JSON biasa yang dimuat oleh `load_settings()` di `examples/0_common/demo_helpers.py`. Tidak ada lapis `.env` / variabel-lingkungan di proyek ini."
+  },
+  {
+    "line": 975,
+    "en": "**Fields:**",
+    "id": "**Field:**"
+  },
+  {
+    "line": 990,
+    "en": "- **Required** (validated by `load_settings()`): `user`, `password`, `grpc_server`, `mt_cluster`, `test_symbol`.",
+    "id": "- **Wajib** (divalidasi oleh `load_settings()`): `user`, `password`, `grpc_server`, `mt_cluster`, `test_symbol`."
+  },
+  {
+    "line": 991,
+    "en": "- **Optional:** `api_key` — falls back to the `MRPC_API_KEY` environment variable, then to `\"TRIAL\"`.",
+    "id": "- **Opsional:** `api_key` — jatuh ke variabel lingkungan `MRPC_API_KEY`, lalu ke `\"TRIAL\"`."
+  },
+  {
+    "line": 992,
+    "en": "- `host`, `port` and `test_volume` are kept for reference but are **not** read by `load_settings()` / `create_and_connect_mt5()`.",
+    "id": "- `host`, `port` dan `test_volume` disimpan sebagai referensi tetapi **tidak** dibaca oleh `load_settings()` / `create_and_connect_mt5()`."
+  },
+  {
+    "line": 994,
+    "en": "`grpc_server` is the MetaRPC gateway address; `mt_cluster` is the MT5 server name passed to `connect_by_server_name()`.",
+    "id": "`grpc_server` adalah alamat gateway MetaRPC; `mt_cluster` adalah nama server MT5 yang diteruskan ke `connect_by_server_name()`."
+  },
+  {
+    "line": 996,
+    "en": "**Usage:**",
+    "id": "**Penggunaan:**"
+  },
+  {
+    "line": 1000,
+    "en": "config = load_settings()                        # reads settings.json",
+    "id": "config = load_settings()                        # membaca settings.json"
+  },
+  {
+    "line": 1001,
+    "en": "account = await create_and_connect_mt5(config)  # builds MT5Account, then connect_by_server_name(server_name=config[\"mt_cluster\"])",
+    "id": "account = await create_and_connect_mt5(config)  # membangun MT5Account, lalu connect_by_server_name(server_name=config[\"mt_cluster\"])"
+  },
+  {
+    "line": 1004,
+    "en": "**WARNING:** `settings.json` holds real credentials — keep it out of git (add it to `.gitignore`).",
+    "id": "**PERINGATAN:** `settings.json` menyimpan kredensial asli — jangan masukkan ke git (tambahkan ke `.gitignore`)."
+  },
+  {
+    "line": 1008,
+    "en": "## Cross-Component Terms",
+    "id": "## Istilah Lintas-Komponen"
+  },
+  {
+    "line": 1010,
+    "en": "### Batch Operations",
+    "id": "### Operasi Batch"
+  },
+  {
+    "line": 1011,
+    "en": "Executing action across multiple positions/orders at once.",
+    "id": "Menjalankan aksi pada beberapa posisi/order sekaligus."
+  },
+  {
+    "line": 1013,
+    "en": "**Methods (MT5Sugar):**",
+    "id": "**Metode (MT5Sugar):**"
+  },
+  {
+    "line": 1015,
+    "en": "# Close all positions",
+    "id": "# Tutup semua posisi"
+  },
+  {
+    "line": 1016,
+    "en": "count = await sugar.close_all_positions()          # All positions",
+    "id": "count = await sugar.close_all_positions()          # Semua posisi"
+  },
+  {
+    "line": 1017,
+    "en": "count = await sugar.close_all_positions(\"EURUSD\")  # By symbol only",
+    "id": "count = await sugar.close_all_positions(\"EURUSD\")  # Hanya berdasarkan simbol"
+  },
+  {
+    "line": 1020,
+    "en": "**Note:** To delete pending orders, use MT5Service or MT5Account level methods.",
+    "id": "**Catatan:** Untuk menghapus order tertunda, pakai metode level MT5Service atau MT5Account."
+  },
+  {
+    "line": 1022,
+    "en": "**Use case:** Emergency exits, end-of-session cleanup, strategy resets.",
+    "id": "**Kasus penggunaan:** Keluar darurat, pembersihan akhir sesi, reset strategi."
+  },
+  {
+    "line": 1026,
+    "en": "### 📝 History Queries",
+    "id": "### 📝 Query Riwayat"
+  },
+  {
+    "line": 1027,
+    "en": "Retrieving past orders and positions for analysis.",
+    "id": "Mengambil order dan posisi lampau untuk analisis."
+  },
+  {
+    "line": 1029,
+    "en": "**Methods (MT5Account):**",
+    "id": "**Metode (MT5Account):**"
+  },
+  {
+    "line": 1034,
+    "en": "# Get order history",
+    "id": "# Ambil riwayat order"
+  },
+  {
+    "line": 1046,
+    "en": "# Get position history",
+    "id": "# Ambil riwayat posisi"
+  },
+  {
+    "line": 1056,
+    "en": "**Use case:** Performance analysis, trade logs, strategy validation.",
+    "id": "**Kasus penggunaan:** Analisis performa, log trade, validasi strategi."
+  },
+  {
+    "line": 1060,
+    "en": "### Educational Project",
+    "id": "### Proyek Edukasi"
+  },
+  {
+    "line": 1062,
+    "en": "PyMT5 examples and helpers are educational materials and API demonstrations, NOT production trading systems.",
+    "id": "Contoh dan helper PyMT5 adalah materi edukasi dan demonstrasi API, BUKAN sistem trading produksi."
+  },
+  {
+    "line": 1064,
+    "en": "**Implications:**",
+    "id": "**Implikasi:**"
+  },
+  {
+    "line": 1066,
+    "en": "- Study code and patterns (YES)",
+    "id": "- Pelajari kode dan pola (YA)"
+  },
+  {
+    "line": 1067,
+    "en": "- Modify for your needs (YES)",
+    "id": "- Modifikasi sesuai kebutuhan Anda (YA)"
+  },
+  {
+    "line": 1068,
+    "en": "- Test on demo accounts (YES)",
+    "id": "- Uji pada akun demo (YA)"
+  },
+  {
+    "line": 1069,
+    "en": "- Use as templates for building your strategies (YES)",
+    "id": "- Pakai sebagai templat untuk membangun strategi Anda (YA)"
+  },
+  {
+    "line": 1070,
+    "en": "- Don't use as-is with real money (NO)",
+    "id": "- Jangan pakai apa adanya dengan uang asli (TIDAK)"
+  },
+  {
+    "line": 1071,
+    "en": "- Don't expect production-grade risk management (NO)",
+    "id": "- Jangan harapkan manajemen risiko kelas produksi (TIDAK)"
+  },
+  {
+    "line": 1072,
+    "en": "- Don't expect proper error handling for all edge cases (NO)",
+    "id": "- Jangan harapkan penanganan error yang benar untuk semua kasus tepi (TIDAK)"
+  },
+  {
+    "line": 1074,
+    "en": "**Remember:** These are educational examples, not battle-tested production systems.",
+    "id": "**Ingat:** Ini adalah contoh edukasi, bukan sistem produksi yang teruji di lapangan."
+  },
+  {
+    "line": 1078,
+    "en": "## Python-Specific Patterns",
+    "id": "## Pola Khusus Python"
+  },
+  {
+    "line": 1080,
+    "en": "### Exception Handling",
+    "id": "### Penanganan Exception"
+  },
+  {
+    "line": 1081,
+    "en": "Python's error handling mechanism for API errors.",
+    "id": "Mekanisme penanganan error milik Python untuk error API."
+  },
+  {
+    "line": 1083,
+    "en": "**Custom exceptions:**",
+    "id": "**Exception khusus:**"
+  },
+  {
+    "line": 1093,
+    "en": "    print(f\"Connection failed: {e}\")",
+    "id": "    print(f\"Koneksi gagal: {e}\")"
+  },
+  {
+    "line": 1095,
+    "en": "    print(f\"API error: {e}\")",
+    "id": "    print(f\"Error API: {e}\")"
+  },
+  {
+    "line": 1098,
+    "en": "**Trading operation errors:**",
+    "id": "**Error operasi trading:**"
+  },
+  {
+    "line": 1102,
+    "en": "    print(f\"Position opened: ticket {ticket}\")",
+    "id": "    print(f\"Posisi dibuka: ticket {ticket}\")"
+  },
+  {
+    "line": 1104,
+    "en": "    # MT5Sugar raises RuntimeError if returned_code != 10009",
+    "id": "    # MT5Sugar melempar RuntimeError jika returned_code != 10009"
+  },
+  {
+    "line": 1105,
+    "en": "    print(f\"Trade failed: {e}\")",
+    "id": "    print(f\"Trade gagal: {e}\")"
+  },
+  {
+    "line": 1107,
+    "en": "    print(f\"Unexpected error: {e}\")",
+    "id": "    print(f\"Error tak terduga: {e}\")"
+  },
+  {
+    "line": 1113,
+    "en": "Python's optional static typing for better IDE support.",
+    "id": "Pengetikan statis opsional milik Python untuk dukungan IDE yang lebih baik."
+  },
+  {
+    "line": 1115,
+    "en": "**All PyMT5 code uses type hints:**",
+    "id": "**Semua kode PyMT5 memakai type hint:**"
+  },
+  {
+    "line": 1121,
+    "en": "    \"\"\"Get account balance.\"\"\"",
+    "id": "    \"\"\"Ambil saldo akun.\"\"\""
+  },
+  {
+    "line": 1134,
+    "en": "    \"\"\"Open BUY position at market price.",
+    "id": "    \"\"\"Buka posisi BUY pada harga pasar."
+  },
+  {
+    "line": 1136,
+    "en": "    Returns:",
+    "id": "    Mengembalikan:"
+  },
+  {
+    "line": 1137,
+    "en": "        int: Ticket number",
+    "id": "        int: Nomor ticket"
+  },
+  {
+    "line": 1142,
+    "en": "**Benefits:**",
+    "id": "**Manfaat:**"
+  },
+  {
+    "line": 1144,
+    "en": "- IDE autocomplete",
+    "id": "- Autocomplete IDE"
+  },
+  {
+    "line": 1145,
+    "en": "- Static type checking (mypy)",
+    "id": "- Pemeriksaan tipe statis (mypy)"
+  },
+  {
+    "line": 1146,
+    "en": "- Better documentation",
+    "id": "- Dokumentasi lebih baik"
+  },
+  {
+    "line": 1147,
+    "en": "- Catch errors before runtime",
+    "id": "- Menangkap error sebelum runtime"
+  },
+  {
+    "line": 1151,
+    "en": "### 🧱 Enums",
+    "id": "### 🧱 Enum"
+  },
+  {
+    "line": 1152,
+    "en": "Python's enumeration types for named constants.",
+    "id": "Tipe enumerasi milik Python untuk konstanta bernama."
+  },
+  {
+    "line": 1154,
+    "en": "**PyMT5 uses enums instead of magic numbers:**",
+    "id": "**PyMT5 memakai enum alih-alih magic number:**"
+  },
+  {
+    "line": 1156,
+    "en": "# MT5Sugar enums",
+    "id": "# Enum MT5Sugar"
+  },
+  {
+    "line": 1159,
+    "en": "# Protobuf enums",
+    "id": "# Enum Protobuf"
+  },
+  {
+    "line": 1163,
+    "en": "# Instead of magic numbers",
+    "id": "# Alih-alih magic number"
+  },
+  {
+    "line": 1164,
+    "en": "order_type = OrderType.BUY  # Not 0",
+    "id": "order_type = OrderType.BUY  # Bukan 0"
+  },
+  {
+    "line": 1165,
+    "en": "period = Period.TODAY       # Not 0",
+    "id": "period = Period.TODAY       # Bukan 0"
+  },
+  {
+    "line": 1167,
+    "en": "# Symbol properties",
+    "id": "# Properti simbol"
+  },
+  {
+    "line": 1170,
+    "en": "    market_info_pb2.SymbolInfoDoubleProperty.SYMBOL_BID  # Not 1",
+    "id": "    market_info_pb2.SymbolInfoDoubleProperty.SYMBOL_BID  # Bukan 1"
+  },
+  {
+    "line": 1173,
+    "en": "# Account properties",
+    "id": "# Properti akun"
+  },
+  {
+    "line": 1175,
+    "en": "    account_info_pb2.AccountInfoDoublePropertyType.ACCOUNT_BALANCE  # Not 0",
+    "id": "    account_info_pb2.AccountInfoDoublePropertyType.ACCOUNT_BALANCE  # Bukan 0"
+  },
+  {
+    "line": 1179,
+    "en": "**Documentation:** [Enums Usage Reference](ENUMS_USAGE_REFERENCE.md)",
+    "id": "**Dokumentasi:** [Referensi Penggunaan Enum](ENUMS_USAGE_REFERENCE.md)"
+  },
+  {
+    "line": 1183,
+    "en": "## See Also",
+    "id": "## Lihat Juga"
+  },
+  {
+    "line": 1185,
+    "en": "- **[MT5Account Master Overview](../MT5Account/MT5Account.Master.Overview.md)** - Complete low-level API reference",
+    "id": "- **[Ikhtisar Utama MT5Account](../MT5Account/MT5Account.Master.Overview.md)** - Referensi API tingkat rendah yang lengkap"
+  },
+  {
+    "line": 1186,
+    "en": "- **[MT5Service API Overview](../MT5Service/MT5Service.Overview.md)** - Mid-level wrappers API",
+    "id": "- **[Ikhtisar API MT5Service](../MT5Service/MT5Service.Overview.md)** - API wrapper tingkat menengah"
+  },
+  {
+    "line": 1187,
+    "en": "- **[MT5Sugar API Reference](../MT5Sugar/MT5Sugar.Master.Overview.md)** - High-level Sugar API",
+    "id": "- **[Referensi API MT5Sugar](../MT5Sugar/MT5Sugar.Master.Overview.md)** - API Sugar tingkat tinggi"
+  },
+  {
+    "line": 1188,
+    "en": "- **[gRPC Stream Management](GRPC_STREAM_MANAGEMENT.md)** - Guide to streaming subscriptions",
+    "id": "- **[Manajemen Stream gRPC](GRPC_STREAM_MANAGEMENT.md)** - Panduan untuk langganan streaming"
+  },
+  {
+    "line": 1189,
+    "en": "- **[Return Codes Reference](RETURN_CODES_REFERENCE.md)** - Complete return codes reference",
+    "id": "- **[Referensi Return Code](RETURN_CODES_REFERENCE.md)** - Referensi return code yang lengkap"
+  },
+  {
+    "line": 1190,
+    "en": "- **[User Code Sandbox Guide](USERCODE_SANDBOX_GUIDE.md)** - How to write custom code",
+    "id": "- **[Panduan Sandbox User Code](USERCODE_SANDBOX_GUIDE.md)** - Cara menulis kode khusus"
+  },
+  {
+    "line": 1191,
+    "en": "- **[Your First Project](Your_First_Project.md)** - Setup and quick start guide",
+    "id": "- **[Proyek Pertama Anda](Your_First_Project.md)** - Panduan penyiapan dan mulai cepat"
+  },
+  {
+    "line": 1192,
+    "en": "- **[Enums Usage Reference](ENUMS_USAGE_REFERENCE.md)** - All available enums",
+    "id": "- **[Referensi Penggunaan Enum](ENUMS_USAGE_REFERENCE.md)** - Semua enum yang tersedia"
+  },
+  {
+    "line": 1193,
+    "en": "- **[Protobuf Inspector Guide](PROTOBUF_INSPECTOR_GUIDE.md)** - Explore protobuf types",
+    "id": "- **[Panduan Protobuf Inspector](PROTOBUF_INSPECTOR_GUIDE.md)** - Jelajahi tipe protobuf"
+  },
+  {
+    "line": 1197,
+    "en": "\"Trade safely, code cleanly, and may your async functions always await gracefully.\"",
+    "id": "\"Trading dengan aman, tulis kode dengan rapi, dan semoga fungsi async Anda selalu await dengan anggun.\""
+  }
+]

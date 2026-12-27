@@ -8,6 +8,57 @@ hide:
 
 > ℹ️ **Account ID / Session ID**: Khi kết nối qua `Connect` / `ConnectEx`, MetaRPC tự động tạo một GUID phiên terminal và trả về trong `terminalInstanceGuid`. Bạn không cần gọi `GetId` hay cung cấp header `id` trước khi kết nối. Các lệnh gọi tiếp theo (như đăng ký hoặc yêu cầu lệnh) tự động dùng ID phiên này.
 
+!!! info "Dùng SDK MT5 cùng MetaRPC"
+
+    MetaRPC cung cấp API và hạ tầng terminal được lưu trữ cho lập trình viên. Bạn xây ứng dụng khách trên Windows, macOS hoặc Linux; tài khoản sàn và quyết định giao dịch vẫn thuộc về bạn.
+
+    Bắt đầu với hướng dẫn thiết lập API, thử khu thử nghiệm trên trình duyệt, hoặc nối quy trình sao chép lệnh.
+
+    [Thiết lập API và giá](https://mrpc.pro/start/api?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_sdk_discovery&utm_content=pymt5_setup)
+
+    [Thử khu thử nghiệm API](https://mrpc.pro/api?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_sdk_discovery&utm_content=pymt5_playground#live-code)
+
+    [Xem sao chép lệnh](https://mrpc.pro/start/copier?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_sdk_discovery&utm_content=pymt5_copier)
+
+[Đọc tóm tắt tài khoản MT5 bằng Python](https://mrpc.pro/sdks/python?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=sdk_docs_code&utm_content=pymt5_vi&platform=mt5#request) qua REST. Ví dụ riêng này cần một terminal dùng thử đã kết nối. Giữ khóa API trên máy chủ của bạn.
+
+<details>
+<summary>Hướng dẫn và video demo MT5</summary>
+<ul>
+<li><a href="https://mrpc.pro/tutorials/console/workflow?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Your first MT5 console workflow (4:33)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/connect-errors?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Connection error handling (3:08)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/trading-errors?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Trading error handling (4:14)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/other-errors?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Other methods: results and errors (3:16)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/websocket?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Live MT5 quotes with WebSockets (3:55)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/python?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Run MT5 from Python (4:13)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/pending-orders?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Manage a pending order (4:04)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/history?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Turn MT5 history into a report (4:04)</a></li>
+<li><a href="https://mrpc.pro/tutorials/console/reconnect?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mt5_docs_walkthrough&amp;utm_content=pymt5_vi">Handle interruptions and rate limits (4:57)</a></li>
+</ul>
+</details>
+
+<details>
+<summary>Ví dụ chỉ đọc bằng 16 ngôn ngữ</summary>
+<p>
+<a lang="en" dir="auto" href="https://mrpc.pro/sdks/python?lang=en&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_en&amp;platform=mt5#request">English</a> ·
+<a lang="es" dir="auto" href="https://mrpc.pro/sdks/python?lang=es&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_es&amp;platform=mt5#request">Español</a> ·
+<a lang="pt" dir="auto" href="https://mrpc.pro/sdks/python?lang=pt&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_pt&amp;platform=mt5#request">Português</a> ·
+<a lang="fr" dir="auto" href="https://mrpc.pro/sdks/python?lang=fr&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_fr&amp;platform=mt5#request">Français</a> ·
+<a lang="ru" dir="auto" href="https://mrpc.pro/sdks/python?lang=ru&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_ru&amp;platform=mt5#request">Русский</a> ·
+<a lang="zh" dir="auto" href="https://mrpc.pro/sdks/python?lang=zh&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_zh&amp;platform=mt5#request">中文</a> ·
+<a lang="ja" dir="auto" href="https://mrpc.pro/sdks/python?lang=ja&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_ja&amp;platform=mt5#request">日本語</a> ·
+<a lang="ko" dir="auto" href="https://mrpc.pro/sdks/python?lang=ko&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_ko&amp;platform=mt5#request">한국어</a> ·
+<a lang="vi" dir="auto" href="https://mrpc.pro/sdks/python?lang=vi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_vi&amp;platform=mt5#request">Tiếng Việt</a> ·
+<a lang="id" dir="auto" href="https://mrpc.pro/sdks/python?lang=id&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_id&amp;platform=mt5#request">Bahasa Indonesia</a> ·
+<a lang="th" dir="auto" href="https://mrpc.pro/sdks/python?lang=th&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_th&amp;platform=mt5#request">ไทย</a> ·
+<a lang="tr" dir="auto" href="https://mrpc.pro/sdks/python?lang=tr&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_tr&amp;platform=mt5#request">Türkçe</a> ·
+<a lang="ar" dir="auto" href="https://mrpc.pro/sdks/python?lang=ar&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_ar&amp;platform=mt5#request">العربية</a> ·
+<a lang="hi" dir="auto" href="https://mrpc.pro/sdks/python?lang=hi&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_hi&amp;platform=mt5#request">हिन्दी</a> ·
+<a lang="bn" dir="auto" href="https://mrpc.pro/sdks/python?lang=bn&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_bn&amp;platform=mt5#request">বাংলা</a> ·
+<a lang="ur" dir="auto" href="https://mrpc.pro/sdks/python?lang=ur&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sdk_docs_code&amp;utm_content=pymt5_ur&amp;platform=mt5#request">اردو</a>
+</p>
+</details>
+
 <div class="hx-wrap" markdown="0">
 
 <div class="hx-hero">

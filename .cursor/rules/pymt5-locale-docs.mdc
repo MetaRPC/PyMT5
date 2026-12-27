@@ -1,0 +1,30 @@
+---
+description: Rules for translating/polishing PyMT5 docs locales (docs/<code>/)
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# PyMT5 locale docs — agent rules
+
+## Source of truth
+- Translate **only from English**: `docs/<path>` (repo root English tree), same relative path under `docs/<locale>/`.
+- **Never** translate from a sibling locale (`fa`, `id`, `he`, `tl`, …) — shared script ≠ same language.
+
+## Forbidden
+- `deep_translator`, `googletrans`, urllib/HTTP to Google/Bing/DeepL, or any batch MT pipeline.
+- Scripts like `fa_to_*`, `*_to_ur`, `id_to_fil`, `translate_*_docs.py` that auto-convert locales.
+- Leaving machine tone, mixed-language mashups, or untranslated EN section chrome after a “done” claim.
+
+## How to work
+- Edit `.md` **directly** (Write / StrReplace). Keep code, API names, types, paths, protobuf/gRPC identifiers.
+- Translate prose: headings, tables (description columns), tips, narrative code comments.
+- Prefer natural target language (e.g. Urdu `پوزیشن`, Filipino `posisyon`) — not calques from Persian/Indonesian/EN.
+
+## After each locale (cleanup ritual)
+1. Delete leftover MT helpers under `scripts/` (`*translate*`, `*_to_*`, `fa_to_*`, `*.log`).
+2. Grep for **contamination markers** (adjust per pair), e.g. FA→UR: `می‌کند|برای |اینکه|فراخوانی`; ID→FIL: `\byang\b|\buntuk\b|Menghitung`.
+3. Grep leftover EN chrome: `Returns |Example [0-9]:|Input Parameters|Method Signature|Bottom line:`.
+4. Only then wire `mkdocs.yml` `nav_translations`, `1.md` / `LANGUAGES.md`, and mark ✅.
+
+## Subagent prompts
+Paste `LOCALE_AGENT_RULES.md` (repo root) into every Task/subagent prompt for locale work.

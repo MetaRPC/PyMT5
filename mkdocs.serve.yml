@@ -1,0 +1,53 @@
+INHERIT: mkdocs.yml
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: id
+          name: Bahasa Indonesia
+          build: true
+          nav_translations:
+            Home: Beranda
+            Guides: Panduan
+            API Reference: Referensi API
+            Strategies: Strategi
+            Getting Started: Memulai
+            Your First Project: Proyek Pertama Anda
+            Project Map: Peta Proyek
+            Glossary: Glosarium
+            MT5 for Beginners: MT5 untuk Pemula
+            gRPC Streaming: Streaming gRPC
+            Return Codes: Kode Pengembalian
+            ENUMs Reference: Referensi ENUM
+            Protobuf Inspector: Protobuf Inspector
+            UserCode Sandbox: Sandbox UserCode
+            SDK Ecosystem: Ekosistem SDK
+            Master Overview: Gambaran Umum
+        - locale: zh-Hant
+          name: 繁體中文
+          build: true
+          nav_translations:
+            Home: 首頁
+            Guides: 指南
+            API Reference: API 參考
+            Strategies: 策略
+            Getting Started: 入門
+            Your First Project: 您的第一個專案
+            Project Map: 專案地圖
+            Glossary: 詞彙表
+            MT5 for Beginners: MT5 新手入門
+            gRPC Streaming: gRPC 串流
+            Return Codes: 回傳代碼
+            ENUMs Reference: ENUM 參考
+            Protobuf Inspector: Protobuf 檢視器
+            UserCode Sandbox: UserCode 沙箱
+            SDK Ecosystem: SDK 生態系
+            Master Overview: 總覽

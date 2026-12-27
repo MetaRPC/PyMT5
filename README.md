@@ -34,6 +34,18 @@ python -m pip install ./package
 python examples/read_account.py
 ```
 
+The repository also stores the documentation, including every translation. Those files are most of the download. The SDK, examples and tests run without the local `docs/` folder. To clone everything except the documentation:
+
+```bash
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/MetaRPC/PyMT5.git
+cd PyMT5
+git sparse-checkout set --no-cone '/*' '!/docs/**'
+git checkout
+python -m pip install ./package
+```
+
+The published guides remain at [https://metarpc.github.io/PyMT5/](https://metarpc.github.io/PyMT5/).
+
 Get your API key from [the portal](https://mrpc.pro/my). Do not paste passwords or API keys into issues, screenshots, source files or command-line arguments. The SDK supplies authentication metadata and uses the connection identifier returned by the server. Keep that identifier private too.
 
 The example displays amounts in the account currency, not necessarily USD. A network failure can leave connection status uncertain; check the portal and stop an unused terminal. The SDK's disconnect method suppresses server errors, so returning from cleanup alone is not proof of remote shutdown.
